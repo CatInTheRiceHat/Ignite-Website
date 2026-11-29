@@ -1,6 +1,6 @@
 import { RedirectArrow } from '../ui/redirect-arrow';
 import { Link } from 'react-router-dom';
-import { LEARNING_HUB_URL, INTERN_FORM_URL, STUDENT_PREENROLLMENT_URL } from '../../lib/links';
+import { LEARNING_HUB_URL, INTERN_FORM_URL, REFERRAL_PAGE_PATH, REFERRAL_PORTAL_URL, STUDENT_PREENROLLMENT_URL } from '../../lib/links';
 import { RECORDS_PAGE } from '../../config/records';
 
 const Footer = () => {
@@ -14,6 +14,7 @@ const Footer = () => {
     { name: 'FAQ', path: '/faq' },
     { name: RECORDS_PAGE.label, path: RECORDS_PAGE.path },
     { name: 'Hiring', path: '/hiring' },
+    ...(REFERRAL_PORTAL_URL ? [{ name: 'Refer a Friend', path: REFERRAL_PAGE_PATH }] : []),
   ];
 
   return (

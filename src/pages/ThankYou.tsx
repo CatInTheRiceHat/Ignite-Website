@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { RedirectArrow } from '../components/ui/redirect-arrow';
+import { REFERRAL_PORTAL_URL } from '../lib/links';
 import './thank-you.css';
 
 export default function ThankYou() {
@@ -29,9 +30,18 @@ export default function ThankYou() {
       <div className="thank-you-next">
         <p>We’ll contact you by email with updates about course availability, enrollment, and next steps. In the meantime, explore more of what Ignite has to offer at <Link to="/">ignitefindyourfire.org</Link>.</p>
       </div>
-      <Link className="thank-you-home" to="/">
-        Back to home <RedirectArrow />
-      </Link>
+      {REFERRAL_PORTAL_URL && <div className="thank-you-refer" id="refer">
+        <h2>Know someone who’d love Ignite?</h2>
+        <p>Get your own referral link to share with friends and family. You can come back to this page anytime from the bottom of our website.</p>
+      </div>}
+      <div className="thank-you-actions">
+        {REFERRAL_PORTAL_URL && <a className="thank-you-refer-link" href={REFERRAL_PORTAL_URL} target="_blank" rel="noopener noreferrer">
+          Get your referral link <RedirectArrow />
+        </a>}
+        <Link className="thank-you-home" to="/">
+          Back to home <RedirectArrow />
+        </Link>
+      </div>
     </section>
   </div>;
 }

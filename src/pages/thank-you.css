@@ -28,6 +28,10 @@
 .thank-you-next p a { text-decoration: underline; text-underline-offset: 4px; }
 .thank-you-home { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; margin-top: 4px; padding: 12px 28px; border: 2px solid #FFFFFF; border-radius: 999px; font-size: var(--button-font-size); font-weight: 800; line-height: 1.4; transition: background 0.2s; }
 .thank-you-home:hover { background: #ffffff1a; }
+.thank-you-refer { display: grid; justify-items: center; gap: 14px; scroll-margin-top: 24px; }
+.thank-you-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; }
+.thank-you-refer-link { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; margin-top: 4px; padding: 12px 28px; border-radius: 999px; background: var(--primary-orange); font-size: var(--button-font-size); font-weight: 800; line-height: 1.4; transition: background 0.2s; }
+.thank-you-refer-link:hover { background: var(--primary-orange-dark); }
 .thank-you-page a:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 5px; box-shadow: none; }
 
 @media (max-width: 639px) {
@@ -39,5 +43,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .thank-you-home { transition: none; }
+  .thank-you-home, .thank-you-refer-link { transition: none; }
 }
