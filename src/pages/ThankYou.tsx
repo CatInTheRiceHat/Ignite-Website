@@ -5,7 +5,7 @@ import { REFERRAL_PORTAL_URL } from '../lib/links';
 import './thank-you.css';
 
 // A taste of the referral prize path. The full path lives in the family referral portal.
-const REFERRAL_TIERS = [['6', '$5'], ['25', '$10'], ['50', '$20'], ['100', '$40']];
+const REFERRAL_TIERS = [['10', '$5'], ['25', '$10'], ['50', '$25'], ['100', '$50']];
 
 export default function ThankYou() {
   useEffect(() => {
@@ -37,7 +37,7 @@ export default function ThankYou() {
         <h2>Want free gift cards?</h2>
         <p>Share your Ignite link. Every student who joins through it counts toward gift cards worth up to $900.</p>
         <ul className="thank-you-tiers" aria-label="A few of the rewards">
-          {REFERRAL_TIERS.map(([students, reward]) => <li key={students}><b>{reward}</b> at {students} students</li>)}
+          {REFERRAL_TIERS.map(([students, reward]) => <li key={students}><b>{reward}</b> for {students} students</li>)}
           <li>…and it keeps growing</li>
         </ul>
       </div>}
