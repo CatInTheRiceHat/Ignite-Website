@@ -29,6 +29,9 @@
 .thank-you-home { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; margin-top: 4px; padding: 12px 28px; border: 2px solid #FFFFFF; border-radius: 999px; font-size: var(--button-font-size); font-weight: 800; line-height: 1.4; transition: background 0.2s; }
 .thank-you-home:hover { background: #ffffff1a; }
 .thank-you-refer { display: grid; justify-items: center; gap: 14px; scroll-margin-top: 24px; }
+.thank-you-tiers { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.thank-you-tiers li { padding: 8px 18px; border: 1px solid #ffffff40; border-radius: 999px; background: #ffffff1f; font-size: 18px; font-weight: 700; line-height: 1.4; }
+.thank-you-tiers b { color: var(--primary-orange); font-size: 20px; font-weight: 800; }
 .thank-you-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; }
 .thank-you-refer-link { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; margin-top: 4px; padding: 12px 28px; border-radius: 999px; background: var(--primary-orange); font-size: var(--button-font-size); font-weight: 800; line-height: 1.4; transition: background 0.2s; }
 .thank-you-refer-link:hover { background: var(--primary-orange-dark); }
@@ -40,6 +43,9 @@
   .thank-you-brand { gap: 6px; font-size: 23px; }
   .thank-you-brand img { width: 30px; height: 30px; }
   .thank-you-content { justify-content: flex-start; padding: 32px 24px 64px; }
+  .thank-you-tiers { gap: 8px; }
+  .thank-you-tiers li { padding: 6px 12px; font-size: 15px; }
+  .thank-you-tiers b { font-size: 17px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

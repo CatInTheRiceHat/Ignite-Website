@@ -4,6 +4,9 @@ import { RedirectArrow } from '../components/ui/redirect-arrow';
 import { REFERRAL_PORTAL_URL } from '../lib/links';
 import './thank-you.css';
 
+// A taste of the referral prize path. The full path lives in the family referral portal.
+const REFERRAL_TIERS = [['6', '$5'], ['25', '$10'], ['50', '$20'], ['100', '$40']];
+
 export default function ThankYou() {
   useEffect(() => {
     const existing = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
@@ -31,8 +34,12 @@ export default function ThankYou() {
         <p>We’ll contact you by email with updates about course availability, enrollment, and next steps. In the meantime, explore more of what Ignite has to offer at <Link to="/">ignitefindyourfire.org</Link>.</p>
       </div>
       {REFERRAL_PORTAL_URL && <div className="thank-you-refer" id="refer">
-        <h2>Know someone who’d love Ignite?</h2>
-        <p>Get your own referral link to share with friends and family. You can come back to this page anytime from the bottom of our website.</p>
+        <h2>Want free gift cards?</h2>
+        <p>Share your Ignite link. Every student who joins through it counts toward gift cards worth up to $900.</p>
+        <ul className="thank-you-tiers" aria-label="A few of the rewards">
+          {REFERRAL_TIERS.map(([students, reward]) => <li key={students}><b>{reward}</b> at {students} students</li>)}
+          <li>…and it keeps growing</li>
+        </ul>
       </div>}
       <div className="thank-you-actions">
         {REFERRAL_PORTAL_URL && <a className="thank-you-refer-link" href={REFERRAL_PORTAL_URL} target="_blank" rel="noopener noreferrer">
