@@ -6,7 +6,7 @@ import { ChevronDown, Megaphone, Menu, X } from 'lucide-react';
 import { RECORDS_PAGE } from '../../config/records';
 import { STUDENT_PREENROLLMENT_URL } from '../../lib/links';
 
-const announcementText = '5,000+ students have started enrolling. Join them!';
+const announcementText = '10,000+ students have started enrolling. Join them!';
 const navSections = [
   {
     id: 'program',
