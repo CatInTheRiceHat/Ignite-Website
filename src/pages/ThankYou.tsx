@@ -35,7 +35,7 @@ export default function ThankYou() {
       </div>
       {REFERRAL_PORTAL_URL && <div className="thank-you-refer" id="refer">
         <h2>Want free gift cards?</h2>
-        <p>Share your Ignite link. Every student who joins through it counts toward gift cards worth up to $900.</p>
+        <p>Share your Ignite link. Every student who joins through it counts toward gift cards worth up to $340.</p>
         <ul className="thank-you-tiers" aria-label="A few of the rewards">
           {REFERRAL_TIERS.map(([students, reward]) => <li key={students}><b>{reward}</b> for {students} students</li>)}
           <li>…and it keeps growing</li>
