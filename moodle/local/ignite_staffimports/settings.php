@@ -9,5 +9,8 @@ if ($hassiteconfig) {
     $settings->add(new admin_setting_configcheckbox('local_ignite_staffimports/enabled',
         get_string('enabled', 'local_ignite_staffimports'),
         get_string('enabled_desc', 'local_ignite_staffimports'), 1));
+    $settings->add(new admin_setting_configcheckbox('local_ignite_staffimports/mergesignups',
+        get_string('mergesignups', 'local_ignite_staffimports'),
+        get_string('mergesignups_desc', 'local_ignite_staffimports'), 1));
     $ADMIN->add('localplugins', $settings);
 }

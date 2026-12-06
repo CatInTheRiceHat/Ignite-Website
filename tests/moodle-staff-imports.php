@@ -11,8 +11,10 @@ if (!str_contains($CFG->dbname, '_staffimports_test_') || empty($CFG->noemaileve
 require_once($CFG->libdir . '/csvlib.class.php');
 require_once($CFG->dirroot . '/admin/tool/uploaduser/locallib.php');
 require_once($CFG->dirroot . '/user/lib.php');
+require_once($CFG->dirroot . '/local/ignite_staffimports/lib.php');
 
 use local_ignite_staffimports\import_defaults;
+use local_ignite_staffimports\signup_merge;
 
 function check_import(bool $condition, string $message): void {
     if (!$condition) {
@@ -164,6 +166,89 @@ check_import(!has_capability('moodle/course:update', $context, $newdeveloper, fa
 check_import(!has_capability('moodle/site:config', context_system::instance(), $newdeveloper, false),
     'Default developer gained site administration');
 check_import((int)$CFG->creatornewroleid === 3, 'Automatic local Teacher default changed');
+
+// A repeat sign-up is connected to the one never-used staff-made account with that name.
+$premade = static function (string $suffix, string $first, array $extra = []) use ($tag): stdClass {
+    global $DB, $CFG;
+    $id = user_create_user((object)($extra + [
+        'username' => $tag . $suffix, 'firstname' => $first, 'lastname' => 'Merge' . $tag,
+        'email' => $tag . $suffix . '@example.invalid', 'auth' => 'manual', 'confirmed' => 1,
+        'password' => 'Premade!7391xQ', 'mnethostid' => $CFG->mnet_localhost_id,
+    ]), true, false);
+    set_user_preference('create_password', 1, $id);
+    return $DB->get_record('user', ['id' => $id], '*', MUST_EXIST);
+};
+$signup = static fn(string $first, string $email): stdClass => (object)[
+    'username' => 'signup' . bin2hex(random_bytes(3)), 'firstname' => $first, 'lastname' => 'merge' . strtoupper($tag),
+    'email' => $email, 'password' => 'Chosen!5560bK',
+];
+$unchanged = static function (stdClass $before, string $message): void {
+    global $DB;
+    $after = $DB->get_record('user', ['id' => $before->id], '*', MUST_EXIST);
+    check_import($after->email === $before->email && $after->password === $before->password, $message);
+};
+set_config('mergesignups', 1, 'local_ignite_staffimports');
+$actor = $USER;
+\core\session\manager::init_empty_session();
+$mergeaccounts = $DB->count_records('user');
+
+$target = $premade('_mergeok', 'Okay');
+$merged = signup_merge::merge($signup('  OKAY ', $tag . '_new@example.invalid'));
+check_import($merged && (int)$merged->id === (int)$target->id, 'Repeat sign-up was not connected to the unused account');
+$after = $DB->get_record('user', ['id' => $target->id], '*', MUST_EXIST);
+check_import($after->email === $tag . '_new@example.invalid' && $after->username === $target->username,
+    'Connected account did not take the sign-up email, or lost its username');
+check_import(validate_internal_user_password($after, 'Chosen!5560bK') &&
+    !validate_internal_user_password($after, 'Premade!7391xQ'), 'Connected account did not take the sign-up password');
+check_import(!$DB->record_exists('user_preferences', ['userid' => $target->id, 'name' => 'create_password']),
+    'Pending generated password would overwrite the chosen one');
+check_import($DB->count_records('user') === $mergeaccounts + 1, 'Connecting a sign-up created another account');
+$notice = $DB->get_records('notifications', ['component' => 'local_ignite_staffimports',
+    'eventtype' => 'signupmerged', 'useridto' => get_admin()->id], 'id DESC', '*', 0, 1);
+check_import($notice && str_contains(reset($notice)->fullmessage, $target->email),
+    'Administrators were not told which email address was replaced');
+
+$used = $premade('_mergeused', 'Used', ['lastaccess' => time(), 'lastlogin' => time()]);
+check_import(signup_merge::merge($signup('Used', $tag . '_used2@example.invalid')) === null, 'A used account was handed over');
+$unchanged($used, 'A used account was changed');
+
+$twin = $premade('_mergetwin1', 'Twin');
+$premade('_mergetwin2', 'Twin');
+check_import(signup_merge::merge($signup('Twin', $tag . '_twin3@example.invalid')) === null, 'An ambiguous name was connected');
+$unchanged($twin, 'An ambiguous name changed an account');
+
+$manager = $premade('_mergemanager', 'Manager');
+role_assign((int)$DB->get_field('role', 'id', ['shortname' => 'manager'], MUST_EXIST), $manager->id,
+    context_system::instance()->id);
+check_import(signup_merge::merge($signup('Manager', $tag . '_manager2@example.invalid')) === null,
+    'A site manager account was handed over');
+$unchanged($manager, 'A site manager account was changed');
+
+$suspended = $premade('_mergesuspended', 'Suspended', ['suspended' => 1]);
+$selfmade = $premade('_mergeself', 'Selfmade', ['auth' => 'email']);
+check_import(signup_merge::merge($signup('Suspended', $tag . '_suspended2@example.invalid')) === null &&
+    signup_merge::merge($signup('Selfmade', $tag . '_self2@example.invalid')) === null,
+    'A suspended or self-registered account was handed over');
+$unchanged($suspended, 'A suspended account was changed');
+$unchanged($selfmade, 'A self-registered account was changed');
+
+$taken = $premade('_mergetaken', 'Taken');
+check_import(signup_merge::merge($signup('Taken', strtoupper($used->email))) === null,
+    'An email address that belongs to someone else was reused');
+$unchanged($taken, 'A reused email address changed an account');
+
+// Only the sign-up page triggers it, and the switch turns it off there.
+$quiet = $premade('_mergequiet', 'Quiet');
+$SCRIPT = '/user/editadvanced.php';
+signup_merge::handle($signup('Quiet', $tag . '_quiet2@example.invalid'));
+$SCRIPT = '/login/signup.php';
+set_config('mergesignups', 0, 'local_ignite_staffimports');
+local_ignite_staffimports_post_signup_requests($signup('Quiet', $tag . '_quiet3@example.invalid'));
+set_config('mergesignups', 1, 'local_ignite_staffimports');
+$unchanged($quiet, 'A sign-up was connected outside the sign-up page or while switched off');
+\core\session\manager::set_user($actor);
+echo "PASS: repeat sign-ups connect to the one unused staff-made account; used, shared-name, manager, suspended, "
+    . "self-registered and switched-off cases are left alone.\n";
 
 $shutdown = csv_upload(array_slice($columns, 0, 5), [array_slice($row('_shutdown'), 0, 5)], UU_USER_ADDNEW, false);
 $shutdownid = (int)$shutdown[$tag . '_shutdown']->id;

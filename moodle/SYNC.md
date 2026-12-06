@@ -36,6 +36,8 @@ The `local_ignite_staffimports` plugin, sourced from `moodle/local/ignite_staffi
 
 The default runs after the native importer finishes its explicit assignments. It retains the course-creator permission model: developers can create courses and automatically receive Teacher access within the courses they create. It refuses to assign the default if Course Developer has been changed into a role with site-wide course editing or administration rights. The switch is under **Site administration → Plugins → Local plugins → Ignite staff imports**.
 
+From 1.1.0 the plugin also connects repeat sign-ups. When someone uses the public sign-up page with the same first and last name as exactly one staff-made (`manual`) account that has never been signed in to, that account takes the sign-up's email address and password, no second account is created, and the person is sent to log in. The match is by name only, so whoever types the name receives the account; administrator and manager accounts, used accounts, suspended accounts and shared names are never connected, and every site administrator gets an in-site notification naming the replaced address. The switch is **Connect repeat sign-ups to unused accounts** on the same settings page.
+
 Deploy this plugin separately through Moodle's normal local-plugin installation/upgrade process; `moodle:deploy` only manages the theme and dashboard. Preserve the plugin during Moodle core upgrades. The integration checks in `tests/moodle-staff-imports.php` require a private Moodle database with `_staffimports_test_` in its name and outbound email disabled.
 
 ## Markdown in TinyMCE
