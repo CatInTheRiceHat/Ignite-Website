@@ -91,7 +91,7 @@ const Program = () => {
       <section className="mx-auto max-w-7xl px-4 py-12" aria-labelledby="sample-week-heading">
         <div className="flex flex-col gap-6 rounded-[2rem] border-2 border-orange-100 bg-white p-7 md:flex-row md:items-center md:justify-between md:p-10">
           <div className="max-w-2xl"><p className="text-sm font-bold text-[var(--text-light)]">A complete sample week · No account needed</p><h2 id="sample-week-heading" className="mt-2 text-2xl md:text-3xl">Experience learning on Ignite.</h2><p className="mt-3 text-[var(--text-light)]">Explore Week {featuredCourse.weekNumber} of {featuredCourse.course.title}. {featuredCourse.summary} {featuredCourse.workload}, at your pace.</p></div>
-          <Link to={featuredCourse.path} className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-[var(--primary-orange)] px-7 py-4 text-white transition-colors hover:bg-[var(--primary-orange-dark)] font-sans font-bold text-button">Explore a sample week<RedirectArrow /></Link>
+          <Link to={featuredCourse.path} className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-[var(--primary-orange)] shadow-button-depth px-7 py-4 text-white transition-colors hover:bg-[var(--primary-orange-dark)] font-sans font-bold text-button">Explore a sample week<RedirectArrow /></Link>
         </div>
       </section>
 
@@ -181,7 +181,7 @@ const Program = () => {
             {visibleCourses.length === 0 && (
               <div className="rounded-3xl border-2 border-orange-100 bg-white p-8 text-center">
                 <p className="text-[var(--text-light)]">No courses match these filters.</p>
-                <button type="button" onClick={() => { setField('all'); setFormat('all'); }} className="mt-4 min-h-12 rounded-full bg-[var(--primary-orange)] px-6 py-3 font-bold text-white">Show all courses</button>
+                <button type="button" onClick={() => { setField('all'); setFormat('all'); }} className="mt-4 min-h-12 rounded-full bg-[var(--primary-orange)] shadow-button-depth px-6 py-3 font-bold text-white">Show all courses</button>
               </div>
             )}
           </div>

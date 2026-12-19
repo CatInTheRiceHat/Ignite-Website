@@ -12,7 +12,7 @@ const ProgramNextSteps = () => (
         Fill out the student pre-enrollment form to get started.
       </p>
       <div className="flex flex-wrap justify-center gap-4">
-        <a href={STUDENT_PREENROLLMENT_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 bg-[var(--primary-orange)] text-white px-8 py-4 rounded-full hover:scale-105 active:scale-95 transition-all shadow-lg font-sans font-bold text-button">
+        <a href={STUDENT_PREENROLLMENT_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 bg-[var(--primary-orange)] text-white px-8 py-4 rounded-full hover:scale-105 active:scale-95 transition-all shadow-button-depth font-sans font-bold text-button">
           Enroll Now
           <RedirectArrow />
         </a>

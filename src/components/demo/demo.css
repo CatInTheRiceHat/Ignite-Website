@@ -62,7 +62,7 @@ body[data-course-demo] sol-widget { display: none !important; }
 .demo-objectives { display: grid; gap: 1rem; }
 .demo-objectives li { display: flex; gap: .75rem; align-items: baseline; }
 .demo-objectives svg { flex-shrink: 0; align-self: flex-start; margin-top: .4rem; color: var(--primary-orange); }
-.demo-button { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 52px; border: 2px solid var(--primary-orange); border-radius: 999px; padding: .8rem 1.5rem; background: var(--primary-orange); color: var(--card-white); font: 700 var(--button-font-size)/1.4 Nunito, sans-serif; text-align: center; text-decoration: none; box-shadow: 0 4px 12px rgb(240 123 42 / 12%); }
+.demo-button { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 52px; border: 2px solid var(--primary-orange); border-radius: 999px; padding: .8rem 1.5rem; background: var(--primary-orange); color: var(--card-white); font: 700 var(--button-font-size)/1.4 Nunito, sans-serif; text-align: center; text-decoration: none; box-shadow: 0 4px 0 var(--primary-orange-dark); }
 .demo-button:hover:not(:disabled) { background: var(--primary-orange-dark); border-color: var(--primary-orange-dark); }
 .demo-button-secondary { box-shadow: none; }
 .demo-button:disabled { background: var(--bg-cream); border-color: var(--demo-border); color: var(--text-light); cursor: not-allowed; box-shadow: none; }

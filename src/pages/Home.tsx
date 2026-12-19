@@ -153,7 +153,7 @@ const Home = () => {
           </BlurFade>
           <BlurFade delay={0.25}>
             <div className="flex flex-wrap gap-4 justify-center">
-              <a href={STUDENT_PREENROLLMENT_URL} target="_blank" rel="noopener noreferrer" className="inline-flex w-full max-w-xs items-center justify-center gap-2 bg-[var(--primary-orange)] text-white hover:bg-[var(--primary-orange-dark)] px-8 py-5 rounded-full hover:scale-105 active:scale-95 transition-transform sm:w-auto sm:px-10 font-sans font-bold text-button">
+              <a href={STUDENT_PREENROLLMENT_URL} target="_blank" rel="noopener noreferrer" className="inline-flex w-full max-w-xs items-center justify-center gap-2 bg-[var(--primary-orange)] shadow-button-depth text-white hover:bg-[var(--primary-orange-dark)] px-8 py-5 rounded-full hover:scale-105 active:scale-95 transition-transform sm:w-auto sm:px-10 font-sans font-bold text-button">
                 Enroll Now
                 <RedirectArrow />
               </a>
@@ -283,7 +283,7 @@ const Home = () => {
             Meet our 50+ interns helping students build skills and find their fire.
           </p>
           <div className="flex justify-center">
-            <Link to="/team" className="bg-[var(--primary-orange)] text-white px-6 py-3 sm:px-12 sm:py-5 rounded-full hover:scale-105 transition-all shadow-xl font-sans font-bold text-button">
+            <Link to="/team" className="bg-[var(--primary-orange)] text-white px-6 py-3 sm:px-12 sm:py-5 rounded-full hover:scale-105 transition-all shadow-button-depth font-sans font-bold text-button">
               Meet the Team
             </Link>
           </div>

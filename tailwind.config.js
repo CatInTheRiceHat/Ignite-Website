@@ -9,6 +9,10 @@ export default {
       fontSize: {
         button: ['var(--button-font-size)', { lineHeight: '1.4' }],
       },
+      boxShadow: {
+        // Orange button depth: solid dark orange edge (style guide: #D46A20 for button depth)
+        'button-depth': '0 4px 0 var(--primary-orange-dark)',
+      },
       animation: {
         'marquee': 'marquee 35s linear infinite',
         'marquee-reverse': 'marquee-reverse 35s linear infinite',

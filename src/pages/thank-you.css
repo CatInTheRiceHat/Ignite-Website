@@ -33,7 +33,7 @@
 .thank-you-tiers li { padding: 8px 18px; border: 1px solid #ffffff40; border-radius: 999px; background: #ffffff1f; font-size: 18px; font-weight: 700; line-height: 1.4; }
 .thank-you-tiers b { color: var(--primary-orange); font-size: 20px; font-weight: 800; }
 .thank-you-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; }
-.thank-you-refer-link { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; margin-top: 4px; padding: 12px 28px; border-radius: 999px; background: var(--primary-orange); font-size: var(--button-font-size); font-weight: 800; line-height: 1.4; transition: background 0.2s; }
+.thank-you-refer-link { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; margin-top: 4px; padding: 12px 28px; border-radius: 999px; background: var(--primary-orange); font-size: var(--button-font-size); font-weight: 800; line-height: 1.4; transition: background 0.2s; box-shadow: 0 4px 0 var(--primary-orange-dark); }
 .thank-you-refer-link:hover { background: var(--primary-orange-dark); }
 .thank-you-page a:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 5px; box-shadow: none; }
 
