@@ -33,6 +33,9 @@
     },
     "api/status.ts": {
       "maxDuration": 30
+    },
+    "api/mentor.ts": {
+      "maxDuration": 60
     }
   }
 }

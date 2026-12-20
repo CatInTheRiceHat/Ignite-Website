@@ -15,6 +15,7 @@
     "../api/apply.ts",
     "../api/chat.ts",
     "../api/status.ts",
+    "../api/mentor.ts",
     "../server/sol",
     "../src/sol/shared",
     "../src/data/program.ts"

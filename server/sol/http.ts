@@ -12,13 +12,13 @@ type Dependencies = {
   fetcher?: typeof fetch;
 };
 
-class BodyTooLarge extends Error {}
+export class BodyTooLarge extends Error {}
 
-async function readBody(req: ApiRequest) {
-  if (Number(req.headers['content-length']) > MAX_BODY_BYTES) throw new BodyTooLarge();
+export async function readBody(req: ApiRequest, maxBytes: number = MAX_BODY_BYTES) {
+  if (Number(req.headers['content-length']) > maxBytes) throw new BodyTooLarge();
   if (req.body !== undefined) {
     const raw = typeof req.body === 'string' ? req.body : JSON.stringify(req.body);
-    if (Buffer.byteLength(raw) > MAX_BODY_BYTES) throw new BodyTooLarge();
+    if (Buffer.byteLength(raw) > maxBytes) throw new BodyTooLarge();
     return JSON.parse(raw) as unknown;
   }
   let bytes = 0;
@@ -26,7 +26,7 @@ async function readBody(req: ApiRequest) {
   for await (const chunk of req) {
     const buffer = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk as string);
     bytes += buffer.length;
-    if (bytes > MAX_BODY_BYTES) throw new BodyTooLarge();
+    if (bytes > maxBytes) throw new BodyTooLarge();
     chunks.push(buffer);
   }
   return JSON.parse(Buffer.concat(chunks).toString('utf8')) as unknown;
