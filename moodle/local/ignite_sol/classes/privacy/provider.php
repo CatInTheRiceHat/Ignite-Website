@@ -21,11 +21,16 @@ final class provider implements \core_privacy\local\metadata\provider,
             'question' => 'privacy:question', 'selection' => 'privacy:selection', 'answer' => 'privacy:answer',
             'concern' => 'privacy:concern', 'lang' => 'privacy:lang', 'timecreated' => 'privacy:timecreated',
         ], 'privacy:messages');
+        $collection->add_database_table('local_ignite_sol_work', [
+            'userid' => 'privacy:userid', 'courseid' => 'privacy:courseid', 'cmid' => 'privacy:cmid',
+            'verdict' => 'privacy:verdict', 'feedback' => 'privacy:feedback', 'concern' => 'privacy:concern',
+            'timemodified' => 'privacy:timecreated',
+        ], 'privacy:work');
         $collection->add_user_preference('local_ignite_sol_notice', 'privacy:notice');
         $collection->add_user_preference('local_ignite_sol_lang', 'privacy:lang');
         // No name, email address or account ID leaves Moodle: only the lesson and the student's own words.
         $collection->add_external_location_link('solservice', [
-            'question' => 'privacy:question', 'selection' => 'privacy:selection',
+            'question' => 'privacy:question', 'selection' => 'privacy:selection', 'work' => 'privacy:sentwork',
         ], 'privacy:service');
         return $collection;
     }
@@ -33,7 +38,7 @@ final class provider implements \core_privacy\local\metadata\provider,
     public static function get_contexts_for_userid(int $userid): contextlist {
         global $DB;
         $list = new contextlist();
-        if ($DB->record_exists('local_ignite_sol_msg', ['userid' => $userid])) {
+        if (self::has_data($userid)) {
             $list->add_user_context($userid);
         }
         return $list;
@@ -43,7 +48,7 @@ final class provider implements \core_privacy\local\metadata\provider,
         global $DB;
         $context = $userlist->get_context();
         if ($context instanceof \context_user &&
-                $DB->record_exists('local_ignite_sol_msg', ['userid' => $context->instanceid])) {
+                self::has_data((int)$context->instanceid)) {
             $userlist->add_user($context->instanceid);
         }
     }
@@ -60,8 +65,13 @@ final class provider implements \core_privacy\local\metadata\provider,
         foreach ($rows as $row) {
             unset($row->id);
         }
+        $checked = $DB->get_records('local_ignite_sol_work', ['userid' => $userid], 'id',
+            'id, kind, courseid, cmid, state, verdict, feedback, concern, timecreated, timemodified');
+        foreach ($checked as $row) {
+            unset($row->id);
+        }
         writer::with_context($context)->export_data([get_string('pluginname', 'local_ignite_sol')],
-            (object)['chats' => array_values($rows)]);
+            (object)['chats' => array_values($rows), 'checked' => array_values($checked)]);
     }
 
     public static function delete_data_for_all_users_in_context(\context $context): void {
@@ -87,6 +97,13 @@ final class provider implements \core_privacy\local\metadata\provider,
     public static function erase_user(int $userid): void {
         global $DB;
         $DB->delete_records('local_ignite_sol_msg', ['userid' => $userid]);
+        $DB->delete_records('local_ignite_sol_work', ['userid' => $userid]);
+    }
+
+    private static function has_data(int $userid): bool {
+        global $DB;
+        return $DB->record_exists('local_ignite_sol_msg', ['userid' => $userid])
+            || $DB->record_exists('local_ignite_sol_work', ['userid' => $userid]);
     }
 
     /** A deleted account takes its chats with it. */
