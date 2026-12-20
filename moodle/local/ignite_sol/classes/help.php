@@ -59,6 +59,26 @@ final class help {
         return $value === false ? self::DEFAULT : (string)$value;
     }
 
+    /** Where "Talk to a person" leads: the link from the settings, or Moodle's own contact page when none is set. */
+    public static function human(): string {
+        $human = trim((string)get_config('local_ignite_sol', 'humanhelp'));
+        return preg_match('~^(https://|mailto:)\S+$~D', $human) ? $human
+            : (new \moodle_url('/user/contactsitesupport.php'))->out(false);
+    }
+
+    /** The help card as plain text, for a notice. Services are listed only once an adult has confirmed the list. */
+    public static function words(string $country): string {
+        $lines = [get_string('ui_help_title', 'local_ignite_sol')];
+        if (get_config('local_ignite_sol', 'helpconfirmed')) {
+            foreach (self::for_country(self::configured(), $country) as $service) {
+                $lines[] = $service['name'] . ': ' . $service['contact'] . ($service['note'] === '' ? '' : ' (' . $service['note'] . ')');
+            }
+        }
+        $lines[] = get_string('ui_help_fallback', 'local_ignite_sol');
+        $lines[] = get_string('ui_help_directory', 'local_ignite_sol') . ': ' . self::DIRECTORY;
+        return implode("\n", $lines);
+    }
+
     /** The services for the signed-in student's country. */
     public static function current(): array {
         global $USER;

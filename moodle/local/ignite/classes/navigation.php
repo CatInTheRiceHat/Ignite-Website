@@ -28,6 +28,17 @@ final class navigation {
             if ($key === 'local_ignite' && $SCRIPT === '/local/ignite/index.php') { $node->make_active(); }
         }
     }
+    /** The signed-in learner's lifetime level, linking to the profile that explains it. */
+    public static function level(\renderer_base $renderer): string {
+        if (!self::items() || \core_user::awaiting_action()) { return ''; }
+        $progress = xp::profile_current();
+        return $renderer->render_from_template('local_ignite/nav_level', [
+            'label' => get_string('navlevel', 'local_ignite', $progress->level),
+            'detail' => get_string('xpnextlevel', 'local_ignite', $progress),
+            'percent' => (int)floor(100 * $progress->withinlevel / max(1, $progress->levelstep)),
+            'url' => (new \moodle_url('/user/profile.php'))->out(false),
+        ]);
+    }
     /** Keep native course and authorized administration destinations in Moodle's account menu. */
     public static function user_menu(\core_user\hook\extend_user_menu $hook): void {
         global $CFG, $PAGE;

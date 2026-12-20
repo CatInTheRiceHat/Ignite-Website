@@ -17,6 +17,7 @@ import FadingCarousel from '../components/ui/fading-carousel';
 import { programCopy } from '../data/program';
 import { STUDENT_PREENROLLMENT_URL } from '../lib/links';
 import FeaturedCourse from '../components/program/FeaturedCourse';
+import LaunchPopup from '../components/program/LaunchPopup';
 
 // ---------------------------------------------------------------------------
 // Sub-components
@@ -289,6 +290,8 @@ const Home = () => {
           </div>
         </BlurFade>
       </section>
+
+      <LaunchPopup />
 
     </div>
   );

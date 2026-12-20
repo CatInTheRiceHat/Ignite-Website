@@ -1,0 +1,243 @@
+<?php
+// This file is part of Moodle - https://moodle.org/
+// Licensed under the GNU GPL v3 or later.
+namespace local_ignite;
+
+defined('MOODLE_INTERNAL') || die();
+
+/**
+ * Home's "Your courses": a panel for each of the learner's courses, with a trail of the course's weeks along
+ * the bottom. The panels take the place of Moodle's Course overview on Home.
+ */
+final class my_courses {
+    /** The panels the Ignite block has handed on, to be shown on Home under Moodle's own blocks. */
+    public static array $handed = [];
+
+    /**
+     * A section's name as a short label and the rest of it: "Week 1: What Makes a Leader?" gives "Week 1" and
+     * "What Makes a Leader?". A name with no numbered lead-in is the label, whole.
+     */
+    public static function label(string $name): array {
+        $name = trim(preg_replace('/\s+/u', ' ', $name));
+        if (preg_match('/^(\D{1,12}?#?\d{1,3})\s*(?:[:|·]|\s[-–—])\s*(\S.*)$/u', $name, $match)) {
+            return [trim($match[1]), $match[2]];
+        }
+        return [$name, ''];
+    }
+
+    /**
+     * The stops of one course's trail, in order. Each section gives its name, url, whether it is locked, how many
+     * activities it holds, and how many of those are tracked and done. $here is the stop the learner is at, if known.
+     * With $proof the course tracks completion: stops say how much is done and the trail is lit as far as the
+     * learner has got. Without it Moodle only knows where they last were, so nothing is lit.
+     */
+    public static function trail(array $sections, ?int $here, bool $proof, bool $complete): array {
+        $reach = -1;
+        if ($proof && $complete) {
+            $reach = count($sections) - 1;
+        } else if ($proof && $here !== null) {
+            $reach = $here;
+        } else if ($proof) {
+            foreach ($sections as $index => $section) {
+                if ($section['done'] > 0) {
+                    $reach = $index;
+                }
+            }
+        }
+        $stops = [];
+        foreach ($sections as $index => $section) {
+            [$label, $title] = self::label($section['name']);
+            $tracked = $proof ? $section['tracked'] : 0;
+            if (!$section['activities']) {
+                [$state, $note] = ['empty', get_string('courses_stop_empty', 'local_ignite')];
+            } else if ($section['locked']) {
+                [$state, $note] = ['locked', get_string('courses_stop_locked', 'local_ignite')];
+            } else if ($tracked && $section['done'] >= $tracked) {
+                [$state, $note] = ['done', get_string('courses_stop_done', 'local_ignite')];
+            } else if ($tracked && $section['done']) {
+                [$state, $note] = ['partial', get_string('courses_stop_progress', 'local_ignite',
+                    (object)['done' => $section['done'], 'total' => $tracked])];
+            } else if ($tracked) {
+                [$state, $note] = ['ahead', get_string('courses_stop_todo', 'local_ignite', $tracked)];
+            } else {
+                [$state, $note] = ['open', $section['activities'] === 1 ? get_string('courses_stop_activity', 'local_ignite')
+                    : get_string('courses_stop_activities', 'local_ignite', $section['activities'])];
+            }
+            // There is nothing to open in an empty or locked section, so its stop is not a link.
+            $linked = !in_array($state, ['empty', 'locked'], true);
+            $stops[] = ['label' => $label, 'title' => $title, 'hastitle' => $title !== '',
+                'url' => $linked ? $section['url'] : '', 'haslink' => $linked, 'state' => $state, 'note' => $note,
+                'here' => $index === $here,
+                'heretext' => $index === $here ? get_string($proof ? 'courses_here' : 'courses_washere', 'local_ignite') : '',
+                'litin' => $index > 0 && $index <= $reach, 'litout' => $index < $reach];
+        }
+        return $stops;
+    }
+
+    /**
+     * One course's panel. $course is dashboard::course()'s reading of the course, $facts its catalog card, and
+     * $sections its sections in order, each with its counts and the ids of the activities in it. $visited is the
+     * activity the learner last opened in the course, where Moodle has a record of one: its cmid, name and url.
+     */
+    public static function panel(array $course, array $facts, string $image, array $sections, ?array $visited): array {
+        $proof = !empty($course['known']);
+        $complete = !empty($course['complete']);
+        $next = $proof && !$complete && !empty($course['next']['cmid']) ? $course['next'] : null;
+        // Without completion tracking, where the learner last was is all there is to go on.
+        $marker = $next ?? ($proof ? null : $visited);
+        $here = null;
+        foreach ($sections as $index => $section) {
+            if ($marker && in_array((int)$marker['cmid'], $section['cmids'], true)) {
+                $here = $index;
+            }
+        }
+        $step = false;
+        if ($complete) {
+            $action = ['label' => get_string('courses_review', 'local_ignite'), 'url' => $course['url'], 'quiet' => true];
+        } else if ($next) {
+            $step = ['label' => get_string('dash_upnext', 'local_ignite'), 'name' => $next['name']];
+            $action = ['label' => get_string(empty($course['done']) ? 'courses_start' : 'catalog_continue', 'local_ignite'),
+                'url' => $next['url'], 'quiet' => false];
+        } else if (!$proof && $visited) {
+            $step = ['label' => get_string('courses_lastopened', 'local_ignite'), 'name' => $visited['name']];
+            $action = ['label' => get_string('courses_jump', 'local_ignite'), 'url' => $visited['url'], 'quiet' => false];
+        } else {
+            $action = ['label' => get_string('courses_open', 'local_ignite'), 'url' => $course['url'], 'quiet' => false];
+        }
+        $progress = '';
+        if ($complete) {
+            $progress = get_string('courses_complete', 'local_ignite');
+        } else if ($proof) {
+            $progress = get_string('courses_progress', 'local_ignite',
+                (object)['done' => $course['done'], 'total' => $course['total']]);
+        }
+        $chips = [];
+        foreach (['audience' => false, 'weeks' => false, 'topic' => true] as $fact => $topic) {
+            if (($facts[$fact] ?? '') !== '') {
+                $chips[] = ['text' => $fact === 'weeks' ? get_string('catalog_weeks', 'local_ignite', $facts[$fact]) : $facts[$fact],
+                    'topic' => $topic];
+            }
+        }
+        $teachers = array_values($facts['teachers'] ?? []);
+        $stops = self::trail($sections, $here, $proof, $complete);
+        return ['id' => $course['id'], 'name' => $course['name'], 'url' => $course['url'], 'image' => $image,
+            'teachers' => $teachers, 'hasteachers' => (bool)$teachers, 'chips' => $chips, 'haschips' => (bool)$chips,
+            'progress' => $progress, 'complete' => $complete, 'step' => $step, 'action' => $action,
+            'stops' => $stops, 'hasstops' => (bool)$stops,
+            'trailname' => get_string('courses_trail', 'local_ignite', $course['name'])];
+    }
+
+    /** What a learner can open in a section, its subsections included, and how much of the tracked work is done. */
+    private static function count(\section_info $section, array $evidence): array {
+        $counts = ['activities' => 0, 'tracked' => 0, 'done' => 0, 'cmids' => []];
+        foreach ($section->get_sequence_cm_infos() as $cm) {
+            if ($cm->deletioninprogress || !$cm->is_visible_on_course_page()) {
+                continue;
+            }
+            // A subsection is a folder of activities: what is inside it is counted in its place.
+            if ($inner = $cm->get_delegated_section_info()) {
+                if ($inner->uservisible) {
+                    $within = self::count($inner, $evidence);
+                    $counts = ['activities' => $counts['activities'] + $within['activities'],
+                        'tracked' => $counts['tracked'] + $within['tracked'], 'done' => $counts['done'] + $within['done'],
+                        'cmids' => array_merge($counts['cmids'], $within['cmids'])];
+                }
+                continue;
+            }
+            // Text on the course page, such as a label, is not something to open.
+            if (!$cm->url) {
+                continue;
+            }
+            $counts['activities']++;
+            $counts['cmids'][] = (int)$cm->id;
+            if ($cm->completion) {
+                $counts['tracked']++;
+                $counts['done'] += (int)milestone_eligibility::state_matches(
+                    (int)($evidence[$cm->id]->completionstate ?? 0), 'complete');
+            }
+        }
+        return $counts;
+    }
+
+    /** Course id => the activity the learner opened most recently in it, from Moodle's own Recently accessed items. */
+    private static function visited(): array {
+        if (!class_exists(\block_recentlyaccesseditems\helper::class)) {
+            return [];
+        }
+        $visited = [];
+        // The newest comes first.
+        foreach (\block_recentlyaccesseditems\helper::get_recent_items() as $item) {
+            $visited[(int)$item->courseid] ??= (int)$item->cmid;
+        }
+        return $visited;
+    }
+
+    /** The signed-in learner's courses as panels, the one opened most recently first. */
+    public static function current(): array {
+        global $OUTPUT;
+        access::learner('courseview');
+        $courses = array_filter(learner_read_model::courses(), [learner_read_model::class, 'course_available']);
+        $evidence = learner_read_model::evidence(array_keys($courses));
+        $cards = $courses ? course_catalog::cards() : [];
+        $visited = $courses ? self::visited() : [];
+        $panels = [];
+        foreach ($courses as $course) {
+            $modinfo = get_fast_modinfo($course);
+            $format = course_get_format((int)$course->id);
+            $sections = [];
+            foreach ($modinfo->get_listed_section_info_all() as $section) {
+                if (!$section->uservisible) {
+                    continue;
+                }
+                $counts = self::count($section, $evidence);
+                // A section with nothing in it and no name of its own is a blank the course has not used.
+                if (!$counts['activities'] && trim((string)$section->name) === '') {
+                    continue;
+                }
+                $sections[] = $counts + ['name' => content_to_text($format->get_section_name($section), false),
+                    'url' => $format->get_view_url($section)->out(false), 'locked' => !$section->available];
+            }
+            $last = $modinfo->cms[$visited[$course->id] ?? 0] ?? null;
+            $panels[] = self::panel(dashboard::course($course, $evidence),
+                $cards[$course->id] ?? [],
+                \core_course\external\course_summary_exporter::get_course_image($course)
+                    ?: $OUTPUT->get_generated_image_for_id($course->id),
+                $sections,
+                $last && $last->uservisible && $last->url ? ['cmid' => (int)$last->id,
+                    'name' => dashboard::plain($last->name), 'url' => $last->url->out(false)] : null);
+        }
+        return ['title' => get_string('yourcourses', 'local_ignite'),
+            'catalogurl' => (new \moodle_url('/course/index.php'))->out(false),
+            'cataloglabel' => get_string('explorecourses', 'local_ignite'), 'courses' => $panels];
+    }
+
+    /**
+     * Called by the Ignite block on Home. A learner with no courses keeps Moodle's Course overview and its
+     * first-course prompt; so does everyone if the panels cannot be put together, because Home must still open.
+     */
+    public static function hand(\moodle_page $page): void {
+        if (!access::enabled('courseview')) {
+            return;
+        }
+        try {
+            $data = self::current();
+        } catch (\Throwable $problem) {
+            debugging('Ignite course panels: ' . $problem->getMessage(), DEBUG_DEVELOPER);
+            return;
+        }
+        if (!$data['courses']) {
+            return;
+        }
+        $page->requires->css(new \moodle_url('/local/ignite/my-courses.css', ['v' => get_config('local_ignite', 'version')]));
+        $page->requires->js('/local/ignite/my-courses.js');
+        self::$handed = $data;
+    }
+
+    /** Show the panels at the end of Home: under Moodle's own blocks, above the month's badge. */
+    public static function footer(\core\hook\output\before_footer_html_generation $hook): void {
+        global $OUTPUT;
+        if (self::$handed) {
+            $hook->add_html($OUTPUT->render_from_template('local_ignite/my_courses', self::$handed));
+        }
+    }
+}

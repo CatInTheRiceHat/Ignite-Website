@@ -9,7 +9,7 @@ defined('MOODLE_INTERNAL') || die();
 final class client {
     /** The same limits the service enforces (server/sol/mentor.ts). */
     public const LIMITS = ['message' => 2000, 'selection' => 2000, 'draft' => 12000, 'content' => 12000,
-        'rubric' => 4000, 'label' => 200, 'history' => 8, 'historyunits' => 8000];
+        'rubric' => 4000, 'label' => 200, 'history' => 8, 'historyunits' => 8000, 'workcontent' => 24000];
 
     /** @var callable|null Stands in for the network in tests: fn(string $url, string $body, bool $post): array [status, body]. */
     public static $transport = null;
@@ -50,7 +50,9 @@ final class client {
     /** Read the service's answer field by field. Anything unexpected is a failure and is never shown to a student. */
     public static function reply(string $body): array {
         $data = json_decode($body, true);
+        $verdict = $data['verdict'] ?? '';
         if (!is_array($data) || !in_array($data['status'] ?? null, ['ok', 'refused'], true) ||
+                !in_array($verdict, ['', 'complete', 'revise', 'person', 'approve'], true) ||
                 !in_array($data['concern'] ?? null, ['none', 'support', 'urgent'], true) ||
                 !is_string($data['answer'] ?? null)) {
             throw new \RuntimeException('The Sol service sent an answer that could not be read');
@@ -58,13 +60,14 @@ final class client {
         $feedback = null;
         if (is_array($data['feedback'] ?? null)) {
             foreach (['strength', 'improve', 'question'] as $part) {
-                if (!is_string($data['feedback'][$part] ?? null) || trim($data['feedback'][$part]) === '') {
+                // Work that Sol hands to a person may come without feedback.
+                if (!is_string($data['feedback'][$part] ?? null) || (trim($data['feedback'][$part]) === '' && $verdict !== 'person')) {
                     throw new \RuntimeException('The Sol service sent feedback that could not be read');
                 }
                 $feedback[$part] = trim($data['feedback'][$part]);
             }
         }
-        if ($data['status'] === 'ok' && !$feedback && trim($data['answer']) === '') {
+        if ($data['status'] === 'ok' && $verdict === '' && !$feedback && trim($data['answer']) === '') {
             throw new \RuntimeException('The Sol service sent an empty answer');
         }
         $usage = is_array($data['usage'] ?? null) ? $data['usage'] : [];
@@ -73,6 +76,7 @@ final class client {
             'answer' => trim($data['answer']),
             'feedback' => $feedback,
             'concern' => $data['concern'],
+            'verdict' => $verdict,
             'model' => substr((string)($data['model'] ?? ''), 0, 60),
             'inputtokens' => max(0, (int)($usage['input'] ?? 0) + (int)($usage['cacheRead'] ?? 0) + (int)($usage['cacheWrite'] ?? 0)),
             'outputtokens' => max(0, (int)($usage['output'] ?? 0)),

@@ -142,6 +142,8 @@ class Renderer {
     if (!src) return '';
     const local = this.options.resolveAsset?.(src);
     if (local) return local;
+    // A picture that only exists in the editor's browser is left out. It is never sent as a broken link.
+    if (src.startsWith('upload:')) return '';
     if (!src.startsWith('/')) return src;
     const base = (this.options.assetBase ?? DEFAULT_ASSET_BASE).replace(/\/+$/, '');
     try { return base + encodeURI(decodeURI(src)); } catch { return base + src; }
@@ -224,11 +226,14 @@ class Renderer {
     const width = this.innerWidth(block) - 2;
     const picture = block.imageSrc ? `<tr><td style="font-size:0;line-height:0;">${this.image(block.imageSrc, block.imageAlt, width, { fluid: true, style: 'border-radius:21px 21px 0 0;', href: block.href })}</td></tr>` : '';
     const meta = block.meta.trim() ? `<p style="margin:0 0 10px 0;"><span${this.classes(this.darkClass(BRAND.orangeTint, 'bg'))} style="display:inline-block;background-color:${BRAND.orangeTint};border-radius:999px;padding:3px 12px;font-family:${this.font(theme.bodyFont)};font-size:13px;line-height:20px;font-weight:800;color:${theme.accent};">${this.text(block.meta)}</span></p>` : '';
-    const title = `<p style="margin:0 0 6px 0;${this.headingStyle(20)}"${this.classes(this.darkClass(theme.heading, 'text'))}>${this.text(block.title)}</p>`;
+    const title = `<p style="margin:0 0 6px 0;${this.headingStyle(block.layout === 'side' ? 18 : 20)}"${this.classes(this.darkClass(theme.heading, 'text'))}>${this.text(block.title)}</p>`;
     const description = block.description.trim() ? `<p style="margin:0;${this.bodyStyle(theme.baseSize - 1)}"${this.classes(this.darkClass(theme.text, 'text'))}>${this.text(block.description)}</p>` : '';
     const action = block.buttonLabel.trim() && block.href.trim()
       ? `<p style="margin:14px 0 0 0;font-family:${this.font(theme.bodyFont)};font-size:${theme.baseSize}px;line-height:${this.px(theme.baseSize, 1.4)};font-weight:800;"><a href="${this.link(block.href)}" target="_blank" style="color:${theme.accent};text-decoration:none;">${this.text(block.buttonLabel)}${this.arrow(theme.accent)}</a></p>` : '';
-    return `<table ${TABLE} width="100%"><tr><td bgcolor="${theme.cardBackground}"${this.classes(this.darkClass(theme.cardBackground, 'bg'), this.darkClass(theme.cardBorder, 'border'))} style="background-color:${theme.cardBackground};border:1px solid ${theme.cardBorder};border-radius:22px;"><table ${TABLE} width="100%">${picture}<tr><td style="padding:20px 22px 22px 22px;">${meta}${title}${description}${action}</td></tr></table></td></tr></table>`;
+    const side = block.layout === 'side' && block.imageSrc
+      ? `<tr><td class="em-thumb" width="150" valign="top" style="width:150px;padding:16px 0 16px 16px;font-size:0;line-height:0;">${this.image(block.imageSrc, block.imageAlt, 150, { fluid: true, style: 'border-radius:14px;', href: block.href })}</td><td valign="top" style="padding:14px 20px 16px 16px;">${meta}${title}${description}${action}</td></tr>`
+      : `${picture}<tr><td style="padding:20px 22px 22px 22px;">${meta}${title}${description}${action}</td></tr>`;
+    return `<table ${TABLE} width="100%"><tr><td bgcolor="${theme.cardBackground}"${this.classes(this.darkClass(theme.cardBackground, 'bg'), this.darkClass(theme.cardBorder, 'border'))} style="background-color:${theme.cardBackground};border:1px solid ${theme.cardBorder};border-radius:22px;"><table ${TABLE} width="100%">${side}</table></td></tr></table>`;
   }
 
   private social(block: SocialBlock) {
@@ -258,10 +263,11 @@ class Renderer {
     const linkStyle = `color:${linkColor};font-weight:800;text-decoration:underline;`;
     if (block.showUnsubscribe) links.push(`<a href="${this.link('{{unsubscribe_link}}')}" target="_blank" style="${linkStyle}">${this.text(block.unsubscribeLabel || 'Unsubscribe')}</a>`);
     if (block.contactEmail.trim()) links.push(`<a href="${this.link(`mailto:${block.contactEmail.trim()}`)}" style="${linkStyle}">${this.text(block.contactEmail.trim())}</a>`);
-    if (links.length) parts.push(`<p${this.classes(dark)} style="margin:14px 0 0 0;${small}">${links.join('<span style="padding:0 10px;">|</span>')}</p>`);
+    // Unsubscribe and a long address do not fit side by side on a phone, so there they stack and the divider is hidden.
+    if (links.length) parts.push(`<p${this.classes('em-links', dark)} style="margin:14px 0 0 0;${small}">${links.join(' <span class="em-sep" style="padding:0 6px;">|</span> ')}</p>`);
     if (block.copyright.trim()) parts.push(`<p${this.classes(dark)} style="margin:10px 0 0 0;${small}font-size:13px;line-height:20px;font-weight:${panel ? 700 : 400};">${this.text(block.copyright)}</p>`);
     const padding = panel ? 'padding:30px 28px;' : 'padding:0;';
-    return `<table ${TABLE} width="100%"><tr><td align="center"${panel ? ` bgcolor="${panel}"` : ''} style="${panel ? `background-color:${panel};border-radius:${theme.radius}px;` : ''}${padding}text-align:center;">${parts.join('')}</td></tr></table>`;
+    return `<table ${TABLE} width="100%"><tr><td align="center"${panel ? ` bgcolor="${panel}" class="em-px"` : ''} style="${panel ? `background-color:${panel};border-radius:${theme.radius}px;` : ''}${padding}text-align:center;">${parts.join('')}</td></tr></table>`;
   }
 
   private blockBody(block: EmailBlock, position: { first: boolean; last: boolean }): string {
@@ -369,8 +375,12 @@ class Renderer {
       'body{margin:0;padding:0;width:100% !important;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;}',
       'table{border-collapse:separate;border-spacing:0;mso-table-lspace:0pt;mso-table-rspace:0pt;}',
       'img{-ms-interpolation-mode:bicubic;}',
+      // A word or address longer than the screen breaks instead of pushing the email sideways.
+      'h1,h2,h3,p,li,td{word-break:break-word;overflow-wrap:anywhere;}',
       'a[x-apple-data-detectors]{color:inherit !important;text-decoration:none !important;}',
-      `@media only screen and (max-width:${this.theme.width + 20}px){.em-wrap{padding:14px 10px !important;}.em-px{padding-left:22px !important;padding-right:22px !important;}.em-display{font-size:28px !important;line-height:35px !important;}.em-fluid{width:100% !important;height:auto !important;}}`,
+      `@media only screen and (max-width:${this.theme.width + 20}px){.em-wrap{padding:14px 10px !important;}.em-px{padding-left:22px !important;padding-right:22px !important;}.em-display{font-size:28px !important;line-height:35px !important;}.em-fluid{width:100% !important;height:auto !important;}.em-thumb{width:104px !important;padding:14px 0 14px 14px !important;}.em-links a{display:block !important;padding:3px 0 !important;}.em-sep{display:none !important;}}`,
+      // Small phones: display titles and side padding step down once more so long words still fit on a line.
+      '@media only screen and (max-width:400px){.em-px{padding-left:18px !important;padding-right:18px !important;}.em-display{font-size:24px !important;line-height:31px !important;}}',
       dark,
     ].join('');
   }

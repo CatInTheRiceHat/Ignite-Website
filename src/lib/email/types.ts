@@ -48,6 +48,8 @@ export interface CalloutBlock extends BlockBase {
 export interface CourseBlock extends BlockBase {
   type: 'course'; title: string; description: string; meta: string; imageSrc: string; imageAlt: string;
   href: string; buttonLabel: string;
+  /** stacked: picture across the top. side: a small picture beside the words, for listing several courses. */
+  layout: 'stacked' | 'side';
 }
 export interface DividerBlock extends BlockBase { type: 'divider'; color: string; thickness: number; widthPercent: number; line: 'solid' | 'dashed' | 'dotted' }
 export interface SpacerBlock extends BlockBase { type: 'spacer'; height: number }

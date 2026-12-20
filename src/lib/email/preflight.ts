@@ -74,6 +74,7 @@ export function preflight(template: EmailTemplate, audience: Audience, htmlBytes
     if (!known) add('warning', `{{${key}}} is not a merge field Email Studio knows, so it would be sent exactly as written.`);
   }
   if (used.has('launch_date')) add('info', 'This email uses {{launch_date}}. Set the real date for the campaign, or it reads “to be announced”.');
+  if (used.has('account_setup_link')) add('info', 'This email uses {{account_setup_link}}. Set the real sign-up address for the campaign, or it opens the Learning Hub home page.');
   if (htmlBytes > GMAIL_CLIP_BYTES) add('warning', `The email is ${Math.round(htmlBytes / 1024)} KB. Gmail hides the end of emails over 102 KB.`);
 
   const order: Record<CheckLevel, number> = { error: 0, warning: 1, info: 2 };

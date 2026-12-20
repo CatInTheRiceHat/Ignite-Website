@@ -15,7 +15,7 @@ final class ask extends external_api {
     public static function execute_parameters(): external_function_parameters {
         return new external_function_parameters([
             'contextid' => new external_value(PARAM_INT, 'The course or activity the student has open'),
-            'mode' => new external_value(PARAM_ALPHA, 'ask, explain, simpler, example, translate, stuck or draft'),
+            'mode' => new external_value(PARAM_ALPHA, 'ask, explain, simpler, example, translate, summary, stuck or draft'),
             'message' => new external_value(PARAM_RAW, 'What the student typed, or empty'),
             'selection' => new external_value(PARAM_RAW, 'Words the student highlighted, or empty'),
             'draft' => new external_value(PARAM_RAW, 'A pasted draft; empty in draft mode means the saved submission'),
@@ -36,7 +36,7 @@ final class ask extends external_api {
 
     public static function execute_returns(): external_single_structure {
         return new external_single_structure([
-            'status' => new external_value(PARAM_ALPHA, 'ok, refused, needsack, needslanguage, nodraft, toolong, limited, paused or unavailable'),
+            'status' => new external_value(PARAM_ALPHA, 'ok, refused, needsack, needslanguage, nodraft, nopage, toolong, limited, paused or unavailable'),
             'answer' => new external_value(PARAM_RAW, 'Sol\'s answer as plain text'),
             'strength' => new external_value(PARAM_RAW, 'Draft feedback: one strength'),
             'improve' => new external_value(PARAM_RAW, 'Draft feedback: one thing to improve'),

@@ -10,8 +10,8 @@ final class access {
     /** Raise this when the first-use notice changes, so that every student reads the new one. */
     public const NOTICE_VERSION = 1;
 
-    /** @var array|null What is still missing, worked out once for each page. */
-    private static $missing = null;
+    /** @var array What is still missing, worked out once for each page. */
+    private static $missing = [];
 
     /** IDs of the courses Sol appears in. */
     public static function courses(): array {
@@ -31,11 +31,12 @@ final class access {
     /**
      * What must be in place before any student sees Sol: a reachable service, chosen courses, a pilot group,
      * a named safeguarding lead, and a help list that an adult has confirmed. Empty when Sol is ready.
+     * With $chat false: what Sol needs before it checks handed-in work and forum posts.
      */
-    public static function missing(): array {
+    public static function missing(bool $chat = true): array {
         global $DB;
-        if (self::$missing !== null) {
-            return self::$missing;
+        if (isset(self::$missing[(int)$chat])) {
+            return self::$missing[(int)$chat];
         }
         $missing = [];
         if (!preg_match('~^https://[^\s/]+/\S*$~D', (string)get_config('local_ignite_sol', 'backendurl')) ||
@@ -45,17 +46,19 @@ final class access {
         if (!self::courses()) {
             $missing[] = 'courses';
         }
+        // Checking work and forum posts covers every student in the course, so the pilot group and the help list
+        // gate the chat only.
         $cohort = (int)get_config('local_ignite_sol', 'pilotcohort');
-        if ($cohort < 1 || !$DB->record_exists('cohort', ['id' => $cohort])) {
+        if ($chat && ($cohort < 1 || !$DB->record_exists('cohort', ['id' => $cohort]))) {
             $missing[] = 'cohort';
         }
         if (!self::lead()) {
             $missing[] = 'lead';
         }
-        if (!get_config('local_ignite_sol', 'helpconfirmed') || help::parse(help::configured())['errors']) {
+        if ($chat && (!get_config('local_ignite_sol', 'helpconfirmed') || help::parse(help::configured())['errors'])) {
             $missing[] = 'help';
         }
-        return self::$missing = $missing;
+        return self::$missing[(int)$chat] = $missing;
     }
 
     /** Staff who may read the chat log can also try Sol without joining the pilot group. */

@@ -48,7 +48,8 @@ async function fetchPublic(url) {
 }
 const ssh = (command) => run('ssh', [...sshOptions, target, command]);
 const mode = restore || (args.includes('--apply') ? '--apply' : '--check');
-const seasonalAssets = dashboard || restore ? [] : ['Spring', 'Summer', 'Fall', 'Winter'].map((name) => {
+// The four page backgrounds, plus the artwork on the pre-launch login announcement.
+const seasonalAssets = dashboard || restore ? [] : ['Spring', 'Summer', 'Fall', 'Winter', 'Launch'].map((name) => {
   const source = resolve(project, 'public/backgrounds', `${name}.jpg`);
   const hash = createHash('sha256').update(readFileSync(source)).digest('hex');
   return { source, staged: `${name}.jpg`, hash, season: name.toLowerCase(),
@@ -93,7 +94,7 @@ try {
       const hash = createHash('sha256').update(Buffer.from(await response.arrayBuffer())).digest('hex');
       if (!response.ok || hash !== asset.hash) throw new Error(`Public ${asset.season} background verification failed.`);
     }));
-    console.log('All four seasonal backgrounds uploaded and verified.');
+    console.log('Seasonal backgrounds and the launch artwork uploaded and verified.');
   }
   const result = JSON.parse(php(mode));
   backup = result.backup;

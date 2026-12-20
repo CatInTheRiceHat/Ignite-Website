@@ -32,6 +32,7 @@ const photos = [
   ['backgrounds/Practical Learning.jpg', 'scenes/village.jpg'],
   ['backgrounds/Hiring.jpg', 'scenes/studio.jpg'],
   ['backgrounds/Story.png', 'scenes/summit.jpg'],
+  ['backgrounds/Launch.jpg', 'scenes/launch.jpg'],
   ['campfire/Candlelings.jpg', 'campfire/candlelings.jpg'],
   ['campfire/Forgelings.jpg', 'campfire/forgelings.jpg'],
   ['campfire/Lanternlings.jpg', 'campfire/lanternlings.jpg'],
@@ -61,6 +62,12 @@ const photos = [
   ['courses/Algebra.jpg', 'courses/algebra.jpg'],
 ];
 
+// Wide artwork cut down to the email banner size, 1120 x 320 (shown at 560 x 160).
+// [source in public/, output in public/email/, top edge of the band to keep, as a share of the picture's height]
+const banners = [
+  ['backgrounds/Launch.jpg', 'Launch.jpg', 0.18],
+];
+
 const cutouts = [
   ['mascots/Full Logo.png', 'logo-full.png', 640],
   ['mascots/Logo.png', 'logo-mark.png', 240],
@@ -84,6 +91,12 @@ let total = 0;
 for (const [from, to, width = 1200] of photos) {
   total += await write(sharp(source(from)).resize({ width, withoutEnlargement: true }).flatten({ background: '#FFF8F0' }).jpeg({ quality: 80, mozjpeg: true }), to);
 }
+for (const [from, to, top] of banners) {
+  const { width, height } = await sharp(source(from)).metadata();
+  const band = Math.round(width * 320 / 1120);
+  const image = sharp(source(from)).extract({ left: 0, top: Math.min(height - band, Math.round(height * top)), width, height: band }).resize(1120, 320);
+  total += await write(image.jpeg({ quality: 82, mozjpeg: true }), to);
+}
 for (const [from, to, width] of cutouts) {
   total += await write(sharp(source(from)).trim().resize({ width, withoutEnlargement: true }).png({ compressionLevel: 9, palette: true, quality: 90 }), to);
 }
@@ -103,4 +116,4 @@ for (const [style, color] of [['white', '#FFFFFF'], ['orange', ORANGE]]) {
   total += await write(sharp(Buffer.from(svg)).png({ compressionLevel: 9 }), `arrow-${style}.png`);
 }
 
-console.info(`Wrote ${photos.length + cutouts.length + Object.keys(socialIcons).length * 2 + 2} email images (${(total / 1024 / 1024).toFixed(1)} MB) to public/email.`);
+console.info(`Wrote ${photos.length + banners.length + cutouts.length + Object.keys(socialIcons).length * 2 + 2} email images (${(total / 1024 / 1024).toFixed(1)} MB) to public/email.`);

@@ -1,0 +1,17 @@
+{{!
+    @template local_ignite/nav_level
+
+    The signed-in learner's level in the top bar, with progress toward the next one.
+
+    Example context (json):
+    {
+        "label": "Level 3",
+        "detail": "60 of 100 Regular XP toward level 4",
+        "percent": 60,
+        "url": "https://example.com/user/profile.php"
+    }
+}}
+<a class="ignite-nav-level" href="{{url}}" title="{{detail}}" aria-label="{{label}}. {{detail}}">
+    <span class="ignite-nav-level__label">{{label}}</span>
+    <span class="ignite-nav-level__bar" aria-hidden="true"><span style="width: {{percent}}%"></span></span>
+</a>

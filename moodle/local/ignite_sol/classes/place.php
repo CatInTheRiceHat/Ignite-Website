@@ -10,9 +10,12 @@ final class place {
     /** Activity types whose work is marked. Sol coaches here and never supplies answers. */
     public const GRADED = ['quiz', 'assign', 'workshop'];
 
+    /** The parts of a place that go to the Sol service. The IDs stay in Moodle. */
+    public const SENT = ['course', 'section', 'activity', 'activityType', 'graded', 'content', 'rubric'];
+
     /** What the Sol service is told about the page, plus the IDs the chat log needs. */
-    public static function describe(\context $context): array {
-        global $CFG;
+    public static function describe(\context $context, int $limit = 0): array {
+        global $CFG, $DB;
         require_once($CFG->dirroot . '/course/lib.php');
         $coursecontext = $context->get_course_context();
         $course = get_course($coursecontext->instanceid);
@@ -31,12 +34,33 @@ final class place {
             $html = self::module_html($cm);
             if ($cm->modname === 'assign') {
                 $place['rubric'] = text::clip(self::rubric($context), client::LIMITS['rubric']);
+                $linked = self::task_sheet($modinfo, $cm, $coursecontext);
+            } else if ($cm->modname === 'url') {
+                // Ignite's lessons are Google files behind a link.
+                $linked = docs::lesson((string)$DB->get_field('url', 'externalurl', ['id' => $cm->instance]));
             }
         } else {
             $html = (string)$course->summary . "<br>" . s(self::outline($modinfo, $course, $coursecontext));
         }
-        $place['content'] = text::lesson(text::plain($html), client::LIMITS['content']);
+        $place['content'] = text::lesson(trim(text::plain($html) . "\n\n" . ($linked ?? '')), $limit ?: client::LIMITS['content']);
         return $place;
+    }
+
+    /** The sheet a student fills in for an assignment: the Google file linked just before it in the same week. */
+    private static function task_sheet(\course_modinfo $modinfo, \cm_info $cm, \context $coursecontext): string {
+        global $DB;
+        $before = null;
+        foreach ($modinfo->sections[$cm->sectionnum] ?? [] as $cmid) {
+            if ((int)$cmid === (int)$cm->id) {
+                break;
+            }
+            $before = $modinfo->get_cm($cmid);
+        }
+        if (!$before || $before->modname !== 'url' || !$before->visible) {
+            return '';
+        }
+        $sheet = docs::lesson((string)$DB->get_field('url', 'externalurl', ['id' => $before->instance]));
+        return $sheet === '' ? '' : 'Task sheet: ' . self::label($before->name, $coursecontext) . "\n" . $sheet;
     }
 
     /** The text the student has saved or submitted for an assignment, or '' when there is none. */

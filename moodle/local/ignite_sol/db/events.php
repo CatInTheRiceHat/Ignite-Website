@@ -5,4 +5,10 @@ defined('MOODLE_INTERNAL') || die();
 
 $observers = [
     ['eventname' => '\core\event\user_deleted', 'callback' => '\local_ignite_sol\privacy\provider::user_deleted'],
+    // Handed-in work goes to Sol for checking.
+    ['eventname' => '\mod_assign\event\assessable_submitted', 'callback' => '\local_ignite_sol\work::submitted'],
+    // A student's forum post is held back until Sol has checked it.
+    ['eventname' => '\mod_forum\event\discussion_created', 'callback' => '\local_ignite_sol\work::posted'],
+    ['eventname' => '\mod_forum\event\post_created', 'callback' => '\local_ignite_sol\work::posted'],
+    ['eventname' => '\mod_forum\event\post_updated', 'callback' => '\local_ignite_sol\work::posted'],
 ];

@@ -1,0 +1,175 @@
+<?php
+// This file is part of Moodle - https://moodle.org/
+// Licensed under the GNU GPL v3 or later.
+namespace local_ignite_sol;
+
+defined('MOODLE_INTERNAL') || die();
+
+/**
+ * The queue of things Sol checks without a student waiting: handed-in work and forum posts. Moodle's task runner does
+ * each check, so a slow or absent Sol service never holds up a student's page.
+ */
+final class work {
+    /** Tries at one check before a person is asked to look instead. */
+    public const TRIES = 4;
+    /** Seconds to wait before each further try. */
+    private const WAITS = [60, 300, 900];
+
+    /** Whether Sol does this job ('grading' or 'moderation') in a course. */
+    public static function enabled(string $job, int $courseid): bool {
+        return get_config('local_ignite_sol', 'enabled') && get_config('local_ignite_sol', $job)
+            && in_array($courseid, access::courses(), true) && !access::missing(false);
+    }
+
+    /** A student handed in work. */
+    public static function submitted(\mod_assign\event\assessable_submitted $event): void {
+        global $DB;
+        try {
+            if (!self::enabled('grading', (int)$event->courseid)) {
+                return;
+            }
+            $submission = $DB->get_record('assign_submission', ['id' => $event->objectid], 'id, userid, status');
+            if ($submission && $submission->userid && $submission->status === 'submitted') {
+                self::queue('assign', (int)$submission->id, (int)$submission->userid, (int)$event->courseid, (int)$event->contextinstanceid);
+            }
+        } catch (\Throwable $error) {
+            // Handing in must never fail because of Sol. The work still shows in Moodle's own marking list.
+            error_log('Ignite Sol: handed-in work could not be queued for checking.');
+        }
+    }
+
+    /** A student wrote or changed a forum post. */
+    public static function posted(\core\event\base $event): void {
+        try {
+            moderation::created($event);
+        } catch (\Throwable $error) {
+            error_log('Ignite Sol: a forum post could not be held for checking.');
+        }
+    }
+
+    /** Put an item in the queue, or back in it when the student has changed it. */
+    public static function queue(string $kind, int $itemid, int $userid, int $courseid, int $cmid): void {
+        global $DB;
+        $now = time();
+        $work = $DB->get_record('local_ignite_sol_work', ['kind' => $kind, 'itemid' => $itemid]);
+        if ($work) {
+            // A check that is still waiting reads the newest version. Work Sol has marked complete is not marked again.
+            if ($work->state === 'queued' || ($kind === 'assign' && $work->verdict === 'complete')) {
+                return;
+            }
+            $DB->update_record('local_ignite_sol_work', (object)['id' => $work->id, 'state' => 'queued', 'attempts' => 0,
+                'note' => '', 'decidedby' => 0, 'timemodified' => $now]);
+            $id = (int)$work->id;
+        } else {
+            $id = (int)$DB->insert_record('local_ignite_sol_work', (object)['kind' => $kind, 'itemid' => $itemid, 'userid' => $userid,
+                'courseid' => $courseid, 'cmid' => $cmid, 'state' => 'queued', 'verdict' => '', 'note' => '', 'feedback' => null,
+                'concern' => 'none', 'attempts' => 0, 'checks' => 0, 'decidedby' => 0, 'model' => null, 'inputtokens' => 0,
+                'outputtokens' => 0, 'costmicros' => 0, 'timecreated' => $now, 'timemodified' => $now]);
+        }
+        self::schedule($id, $kind, $cmid);
+    }
+
+    public static function schedule(int $id, string $kind, int $cmid, int $when = 0): void {
+        $task = new task\check_work();
+        $task->set_component('local_ignite_sol');
+        $task->set_custom_data(['workid' => $id]);
+        if ($when) {
+            $task->set_next_run_time($when);
+        }
+        // Marks are recorded under Sol's own account when it has one that may mark in this course.
+        if ($kind === 'assign' && ($account = grading::account($cmid))) {
+            $task->set_userid($account->id);
+        }
+        \core\task\manager::queue_adhoc_task($task);
+    }
+
+    /** Do one check. Called by the task runner; never throws, so that one bad item cannot block the rest. */
+    public static function run(int $id): void {
+        global $DB;
+        $work = $DB->get_record('local_ignite_sol_work', ['id' => $id]);
+        if (!$work || $work->state !== 'queued') {
+            return;
+        }
+        // Counted before the check runs, so that an item which stops the task half-way is not tried for ever.
+        $work->attempts++;
+        $DB->set_field('local_ignite_sol_work', 'attempts', $work->attempts, ['id' => $work->id]);
+        if ($work->attempts > self::TRIES) {
+            self::settle($work, self::person('service'));
+            return;
+        }
+        if (!self::enabled($work->kind === 'assign' ? 'grading' : 'moderation', (int)$work->courseid)) {
+            self::settle($work, self::person('off'));
+            return;
+        }
+        // The monthly budget is a hard stop. What is waiting goes to people until it is raised or the month ends.
+        if (limits::state(limits::spent(), limits::budget()) === 'over') {
+            self::settle($work, self::person('budget'));
+            return;
+        }
+        try {
+            $result = $work->kind === 'assign' ? grading::check($work) : moderation::check($work);
+        } catch (\Throwable $error) {
+            // The kind of failure only: a message could carry a student's words.
+            mtrace('Ignite Sol: check ' . $work->id . ' failed on try ' . $work->attempts . ' (' . get_class($error) . ').');
+            if ($work->attempts >= self::TRIES) {
+                self::settle($work, self::person('service'));
+            } else {
+                self::schedule((int)$work->id, $work->kind, (int)$work->cmid, time() + self::WAITS[$work->attempts - 1]);
+            }
+            return;
+        }
+        self::settle($work, $result);
+        alerts::budget(limits::spent(), limits::budget());
+    }
+
+    /** The result for an item that a person must look at, with the reason. */
+    public static function person(string $note, array $with = []): array {
+        return ['state' => 'review', 'note' => $note] + $with;
+    }
+
+    /** Record a check's result, and tell staff when a person is needed. */
+    public static function settle(\stdClass $work, array $result): void {
+        global $DB;
+        $result += ['state' => 'done'];
+        $row = ['id' => $work->id, 'timemodified' => time()] +
+            array_intersect_key($result, array_flip(['state', 'verdict', 'note', 'feedback', 'concern', 'checks', 'decidedby']));
+        if (!empty($result['reply'])) {
+            $row['model'] = $result['reply']['model'];
+            foreach (['inputtokens', 'outputtokens', 'costmicros'] as $field) {
+                $row[$field] = (int)$work->$field + (int)$result['reply'][$field];
+            }
+        }
+        if ($result['state'] === 'queued') {
+            // The student changed it while Sol was reading: check the new version.
+            $row['attempts'] = 0;
+        }
+        $DB->update_record('local_ignite_sol_work', (object)$row);
+        if ($result['state'] === 'queued') {
+            self::schedule((int)$work->id, $work->kind, (int)$work->cmid);
+        } else if ($result['state'] === 'review') {
+            alerts::review((int)$work->id, $work->kind, (int)$work->courseid, (string)($result['note'] ?? ''));
+        }
+    }
+
+    /** A staff member sends an item back to Sol. */
+    public static function again(\stdClass $work): void {
+        global $DB;
+        $DB->update_record('local_ignite_sol_work', (object)['id' => $work->id, 'state' => 'queued', 'attempts' => 0, 'note' => '',
+            'verdict' => $work->kind === 'assign' && $work->verdict === 'complete' ? 'complete' : '', 'decidedby' => 0, 'timemodified' => time()]);
+        self::schedule((int)$work->id, $work->kind, (int)$work->cmid);
+    }
+
+    /** A staff member settles an item themselves. For a forum post, $show lets classmates see it. */
+    public static function decide(\stdClass $work, bool $show): void {
+        global $DB, $USER;
+        $row = ['id' => $work->id, 'state' => 'done', 'decidedby' => (int)$USER->id, 'timemodified' => time()];
+        if ($work->kind === 'forum' && $show) {
+            $post = $DB->get_record('forum_posts', ['id' => $work->itemid]);
+            if ($post) {
+                moderation::release($post, $DB->get_record('forum_discussions', ['id' => $post->discussion], '*', MUST_EXIST));
+            }
+            $row['verdict'] = 'approve';
+        }
+        $DB->update_record('local_ignite_sol_work', (object)$row);
+    }
+}

@@ -19,6 +19,9 @@ final class cleanup extends \core\task\scheduled_task {
 
     public function execute(): void {
         global $DB;
-        $DB->delete_records_select('local_ignite_sol_msg', 'timecreated < ?', [time() - self::days() * DAYSECS]);
+        $before = time() - self::days() * DAYSECS;
+        $DB->delete_records_select('local_ignite_sol_msg', 'timecreated < ?', [$before]);
+        // Sol's settled results for work and forum posts go too. Anything still waiting for a person stays until it is dealt with.
+        $DB->delete_records_select('local_ignite_sol_work', "state = 'done' AND timemodified < ?", [$before]);
     }
 }

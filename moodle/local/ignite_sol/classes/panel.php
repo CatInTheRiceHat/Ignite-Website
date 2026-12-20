@@ -9,11 +9,11 @@ defined('MOODLE_INTERNAL') || die();
 final class panel {
     /** Words the panel shows, kept in the language file under these names with a ui_ prefix. */
     public const TEXT = ['launcher', 'title', 'subtitle', 'close', 'notice_title', 'notice_ai', 'notice_log', 'notice_private',
-        'notice_help', 'notice_agree', 'greeting', 'stuck', 'stuck_more', 'stuck_example', 'draft', 'draft_label', 'draft_send',
+        'notice_help', 'notice_agree', 'notice_error', 'greeting', 'summary', 'stuck', 'stuck_more', 'stuck_example', 'draft', 'draft_label', 'draft_send',
         'draft_saved', 'draft_cancel', 'language', 'language_auto', 'placeholder', 'send', 'you', 'sol', 'thinking', 'explain',
-        'simpler', 'example', 'translate', 'toolbar', 'asked', 'strength', 'improve', 'question', 'revise', 'person', 'helpnow',
+        'simpler', 'example', 'translate', 'toolbar', 'strength', 'improve', 'question', 'revise', 'person', 'helpnow',
         'help_title', 'help_fallback', 'help_directory', 'remaining', 'disclaimer', 'error_limited', 'error_paused',
-        'error_unavailable', 'error_refused', 'error_toolong', 'error_needslanguage', 'error_nodraft'];
+        'error_unavailable', 'error_refused', 'error_toolong', 'error_needslanguage', 'error_nodraft', 'error_nopage'];
 
     public static function footer(\core\hook\output\before_footer_html_generation $hook): void {
         global $OUTPUT, $PAGE, $USER;
@@ -31,9 +31,8 @@ final class panel {
         $assignment = $context instanceof \context_module && $PAGE->cm && $PAGE->cm->modname === 'assign';
         $text = [];
         foreach (self::TEXT as $key) {
-            $text[$key] = get_string('ui_' . $key, 'local_ignite_sol');
+            $text[$key] = get_string('ui_' . $key, 'local_ignite_sol', task\cleanup::days());
         }
-        $human = trim((string)get_config('local_ignite_sol', 'humanhelp'));
         $data = [
             'contextid' => (int)$context->id,
             'sesskey' => sesskey(),
@@ -46,7 +45,7 @@ final class panel {
             'remaining' => limits::remaining((int)$USER->id),
             'limits' => array_intersect_key(client::LIMITS, array_flip(['message', 'selection', 'draft'])),
             'mascot' => $OUTPUT->image_url('sol', 'local_ignite_sol')->out(false),
-            'human' => preg_match('~^(https://|mailto:)~', $human) ? $human : '',
+            'human' => help::human(),
             'help' => help::current(),
             'directory' => help::DIRECTORY,
             'text' => $text,

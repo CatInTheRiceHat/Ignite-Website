@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ask Sol preview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@600;700;800&family=Rammetto+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../local/ignite_sol/sol.css">
+    <style>
+        body { margin: 0; background: #fff; color: #1A1A2E; font: 400 17px/1.6 'Nunito', system-ui, sans-serif; }
+        .preview-nav { padding: 12px 16px; background: #1A1A2E; color: #fff; font-weight: 700; }
+        #region-main { max-width: 760px; margin: 0 auto; padding: 24px 16px 200px; }
+        #region-main h1 { font: 400 30px/1.2 'Rammetto One', 'Poppins', sans-serif; }
+        #region-main textarea { width: 100%; min-height: 80px; font: inherit; }
+        .btn-footer-popover { position: fixed; right: 2rem; bottom: 2rem; width: 3rem; height: 3rem; border: 0; border-radius: 50%; background: #1A1A2E; color: #fff; font-weight: 700; }
+        @media (max-width: 767px) { .btn-footer-popover { display: none; } }
+    </style>
+</head>
+<body>
+    <!-- A stand-in for a Moodle lesson page. The panel is the real sol.js and sol.css; preview.js answers in place of the Sol service.
+         Add ?seen=1 to skip the first-use notice, ?page=assign for an assignment page, ?dir=rtl for a right-to-left site. -->
+    <div class="preview-nav">Ignite · Relationships, Boundaries &amp; Social Skills</div>
+    <div id="region-main" role="main">
+        <h1>Case Study 1: The Borrowed Hoodie</h1>
+        <p id="lesson-one">A boundary is a limit you set to protect your time, your feelings and your things.</p>
+        <p id="lesson-two">Maya lent her favourite hoodie to Sam for one day. Two weeks later, Sam still has it. Maya feels upset, but she does not want to lose her friend.</p>
+        <p>What could Maya say to Sam? Write two or three sentences. Use an "I feel" sentence, and say clearly what you need.</p>
+        <p><label for="notes">Your notes</label></p>
+        <textarea id="notes"></textarea>
+    </div>
+    <button type="button" class="btn-footer-popover" aria-label="Show footer">?</button>
+    <script type="application/json" id="ignite-sol-data">{
+  "contextid": 7481,
+  "sesskey": "preview",
+  "service": "service.php",
+  "acknowledged": false,
+  "language": "",
+  "languages": {
+    "English": "English",
+    "Urdu": "اردو",
+    "Hindi": "हिन्दी",
+    "Bangla": "বাংলা",
+    "Arabic": "العربية",
+    "Amharic": "አማርኛ",
+    "Nepali": "नेपाली",
+    "French": "Français",
+    "Swahili": "Kiswahili",
+    "Hausa": "Hausa",
+    "Persian": "فارسی",
+    "Uzbek": "Oʻzbekcha",
+    "Telugu": "తెలుగు"
+  },
+  "assignment": false,
+  "hassubmission": false,
+  "remaining": 30,
+  "limits": {
+    "message": 2000,
+    "selection": 2000,
+    "draft": 12000
+  },
+  "mascot": "../../local/ignite_sol/pix/sol.png",
+  "human": "mailto:ignitefindyourfire@gmail.com",
+  "help": [
+    {
+      "name": "Ministry of Human Rights Helpline",
+      "contact": "Call 1099",
+      "note": ""
+    },
+    {
+      "name": "Child Protection and Welfare Bureau",
+      "contact": "Call 1121",
+      "note": "Punjab only"
+    }
+  ],
+  "directory": "https://childhelplineinternational.org/helplines/",
+  "text": {
+    "launcher": "Ask Sol",
+    "title": "Sol",
+    "subtitle": "AI learning helper",
+    "close": "Close",
+    "notice_title": "Before you start",
+    "notice_ai": "Sol is an AI, a computer program. Sol is not a person, and Sol can make mistakes.",
+    "notice_log": "Ignite staff can read what you and Sol write. This helps keep students safe. Chats are deleted after 90 days.",
+    "notice_private": "Do not share your full name, address, phone number, passwords or photos of yourself.",
+    "notice_help": "Sol is not a counselor. If you are in danger or need help, tell an adult you trust. You can tap \"Need help now?\" at any time.",
+    "notice_agree": "OK, I understand",
+    "notice_error": "That did not work. Please try again.",
+    "greeting": "Hi! I'm Sol, an AI helper for your Ignite courses. Ask me about this lesson, or highlight any words on the page and I will explain them. I can answer in your language.",
+    "summary": "Summarise this page",
+    "stuck": "I'm stuck",
+    "stuck_more": "Give me a bigger hint",
+    "stuck_example": "Show me a similar example",
+    "draft": "Check my draft",
+    "draft_label": "Paste your draft here",
+    "draft_send": "Get feedback",
+    "draft_saved": "Use my saved work",
+    "draft_cancel": "Cancel",
+    "language": "Language",
+    "language_auto": "Same as my message",
+    "placeholder": "Ask about this lesson",
+    "send": "Send",
+    "you": "You",
+    "sol": "Sol (AI)",
+    "thinking": "Sol is thinking…",
+    "explain": "Explain",
+    "simpler": "Simpler",
+    "example": "Example",
+    "translate": "Translate",
+    "toolbar": "Ask Sol about the highlighted words",
+    "strength": "One strength",
+    "improve": "One thing to improve",
+    "question": "A question to think about",
+    "revise": "Change your draft, then check it again.",
+    "person": "Talk to a person",
+    "helpnow": "Need help now?",
+    "help_title": "You are not alone. Help is here.",
+    "help_fallback": "Tell an adult you trust, like a parent, a teacher or a relative. If you are in danger right now, call your local emergency number.",
+    "help_directory": "Find a child helpline in your country",
+    "remaining": "{n} messages left today",
+    "disclaimer": "Sol is an AI and can be wrong.",
+    "error_limited": "You have used all your messages for today. Come back tomorrow!",
+    "error_paused": "Sol is resting until next month. Your teacher can still help you.",
+    "error_unavailable": "Sol cannot answer right now. Please try again in a minute.",
+    "error_refused": "Sol cannot help with that. Try asking in another way, or talk to a person.",
+    "error_toolong": "That is too long for Sol. Please send a shorter piece.",
+    "error_needslanguage": "Choose a language below, and Sol will translate.",
+    "error_nodraft": "Paste your draft first.",
+    "error_nopage": "Sol cannot read this page. Ask a question about it instead."
+  }
+}</script>
+    <script src="preview.js"></script>
+    <script src="../../local/ignite_sol/sol.js" defer></script>
+</body>
+</html>

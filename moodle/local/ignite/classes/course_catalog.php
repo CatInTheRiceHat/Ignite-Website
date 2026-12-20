@@ -130,6 +130,10 @@ final class course_catalog {
         if ((!$overview && !in_array($PAGE->pagetype, self::PAGES, true)) || !isloggedin() || isguestuser()) {
             return;
         }
+        // Home's own course panels stand in for the Course overview there, so it has no cards to dress.
+        if ($overview && my_courses::$handed && !$PAGE->user_is_editing()) {
+            return;
+        }
         $version = get_config('local_ignite', 'version');
         // On the Course overview each card shows what the catalog shows, in place of the category line.
         $json = $overview ? json_encode(['cards' => self::cards(), 'text' => [

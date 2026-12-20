@@ -142,7 +142,8 @@ try {
         $snippet = trim(file_get_contents(__DIR__ . '/authentication.html'));
         $assets = json_decode(file_get_contents(__DIR__ . '/seasonal-backgrounds.json'), true, 512, JSON_THROW_ON_ERROR);
         $backgrounds = [];
-        foreach (['spring', 'summer', 'fall', 'winter'] as $season) {
+        // The four page backgrounds, plus the artwork on the pre-launch login announcement.
+        foreach (['spring', 'summer', 'fall', 'winter', 'launch'] as $season) {
             $filename = $assets[$season] ?? '';
             if (!is_string($filename) || !preg_match('/^' . $season . '-[a-f0-9]{12}\.jpg$/', $filename)) {
                 throw new RuntimeException("Missing or invalid $season background.");

@@ -11,9 +11,19 @@ function local_ignite_extend_navigation(global_navigation $navigation): void {
     }
 }
 
+/** Native callback: the learner's level sits beside Moodle's notification and message controls. */
+function local_ignite_render_navbar_output(\renderer_base $renderer): string {
+    return \local_ignite\navigation::level($renderer);
+}
+
 /** Native callback runs after required password, profile, and site-policy checks. */
 function local_ignite_after_require_login($courseorid, $autologinguest, $cm, $setwantsurltome, $preventredirect): void {
-    global $SCRIPT;
+    global $SCRIPT, $USER;
+    // Home opens on Ignite's own panels, so Moodle's once-a-visit "Hi, name!" line above them is left out.
+    // Moodle's core_user::welcome_message() writes nothing once this is set.
+    if (\local_ignite\access::enabled('dashboard') && isloggedin() && !isguestuser()) {
+        $USER->core_welcome_message = true;
+    }
     if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET' && empty($_GET) &&
             \local_ignite\onboarding::should_enter($SCRIPT, $preventredirect, $cm)) {
         redirect(new moodle_url('/local/ignite/onboarding.php'));

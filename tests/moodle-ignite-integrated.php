@@ -390,6 +390,9 @@ $tree = \core_user\output\myprofile\manager::build_tree($USER, true);
 $profile = $PAGE->get_renderer('core_user', 'myprofile')->render($tree);
 check(str_contains($profile, get_string('xpprogress', 'local_ignite', xp::profile_current())),
     'Native learner profile renders the lifetime XP and level');
+$topbar = local_ignite\navigation::level($PAGE->get_renderer('core'));
+check(str_contains($topbar, get_string('navlevel', 'local_ignite', 2)) && str_contains($topbar, 'width: 0%'),
+    'Top bar shows level 2 with an empty bar at exactly 100 XP');
 // Replay a held native delivery across a month boundary, using a controlled fixture clock.
 $previous = new DateTimeImmutable('last day of last month 12:00', new DateTimeZone(local_ignite\campfire::TIMEZONE));
 $earned = $previous->getTimestamp();

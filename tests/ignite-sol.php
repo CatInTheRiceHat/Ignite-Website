@@ -1,0 +1,957 @@
+<?php
+// Checks Sol's Moodle plugin without a Moodle site: the plugin's own classes run against small stand-ins for the
+// Moodle functions they call, with a pretend course, students, assignment and forum. Run with: php tests/ignite-sol.php
+// With --preview it prints the data the Ask Sol panel receives, which moodle/preview/sol/index.html holds a copy of.
+namespace core\event {
+    class base {
+        public int $courseid = 11;
+        public int $objectid = 0;
+        public string $objecttable = '';
+        public int $userid = 0;
+        public int $contextinstanceid = 0;
+        public $context = null;
+        public function get_context() {
+            return $this->context;
+        }
+    }
+}
+
+namespace mod_assign\event {
+    final class assessable_submitted extends \core\event\base {
+    }
+}
+
+namespace core\task {
+    abstract class adhoc_task {
+        public ?string $data = null;
+        public string $component = '';
+        public int $nextrun = 0;
+        public int $userid = 0;
+        public function set_custom_data($data): void {
+            $this->data = json_encode($data);
+        }
+        public function get_custom_data() {
+            return json_decode((string)$this->data);
+        }
+        public function set_component(string $component): void {
+            $this->component = $component;
+        }
+        public function set_next_run_time(int $time): void {
+            $this->nextrun = $time;
+        }
+        public function set_userid(int $userid): void {
+            $this->userid = $userid;
+        }
+        abstract public function get_name();
+        abstract public function execute();
+    }
+    abstract class scheduled_task {
+    }
+    final class manager {
+        public static array $queued = [];
+        public static function queue_adhoc_task(adhoc_task $task, bool $checkforexisting = false): bool {
+            self::$queued[] = $task;
+            return true;
+        }
+    }
+}
+
+namespace core\session {
+    final class manager {
+        public static function write_close(): void {
+        }
+    }
+}
+
+namespace core {
+    final class notification {
+        public const INFO = 'info';
+        public static array $added = [];
+        public static function add(string $message, string $level = 'info'): void {
+            self::$added[] = $message;
+        }
+    }
+}
+
+namespace core\message {
+    #[\AllowDynamicProperties]
+    final class message {
+    }
+}
+
+namespace {
+    if (PHP_SAPI !== 'cli') {
+        exit(1);
+    }
+    define('MOODLE_INTERNAL', true);
+    define('DAYSECS', 86400);
+    define('HOURSECS', 3600);
+    define('MUST_EXIST', 2);
+    define('IGNORE_MISSING', 0);
+    define('FORMAT_HTML', 1);
+    define('FORMAT_PLAIN', 2);
+    define('SITEID', 1);
+    define('MEMORY_EXTRA', -3);
+    define('CONTEXT_COURSE', 50);
+    define('CONTEXT_MODULE', 70);
+
+    $plugin = __DIR__ . '/../moodle/local/ignite_sol';
+    $string = [];
+    require $plugin . '/lang/en/local_ignite_sol.php';
+    spl_autoload_register(static function (string $class) use ($plugin): void {
+        if (str_starts_with($class, 'local_ignite_sol\\')) {
+            require $plugin . '/classes/' . str_replace('\\', '/', substr($class, 17)) . '.php';
+        }
+    });
+
+    // Moodle files the plugin asks for by path: empty ones are enough here.
+    $CFG = new stdClass();
+    $CFG->dirroot = sys_get_temp_dir() . '/ignite-sol-test-' . getmypid();
+    $CFG->libdir = $CFG->dirroot . '/lib';
+    foreach (['course/lib.php', 'grade/grading/lib.php', 'mod/assign/locallib.php', 'cohort/lib.php', 'lib/filelib.php'] as $path) {
+        @mkdir(dirname($CFG->dirroot . '/' . $path), 0700, true);
+        file_put_contents($CFG->dirroot . '/' . $path, "<?php\n");
+    }
+    register_shutdown_function(static function () use ($CFG): void {
+        exec('rm -rf ' . escapeshellarg($CFG->dirroot));
+    });
+
+    /** A few tables held in memory, with the handful of calls the plugin makes. */
+    final class fake_db {
+        public array $tables = [];
+        private int $next = 1000;
+        public int $used = 0; // Messages the student has sent in the last day.
+
+        private function match(string $table, array $conditions): array {
+            return array_filter($this->tables[$table] ?? [], static function (stdClass $row) use ($conditions): bool {
+                foreach ($conditions as $field => $value) {
+                    if (!property_exists($row, $field) || (string)$row->$field !== (string)$value) {
+                        return false;
+                    }
+                }
+                return true;
+            });
+        }
+        public function put(string $table, array $row): stdClass {
+            $row += ['id' => $this->next++];
+            return $this->tables[$table][$row['id']] = (object)$row;
+        }
+        public function get_record(string $table, array $conditions, string $fields = '*', int $strictness = IGNORE_MISSING) {
+            $found = $this->match($table, $conditions);
+            if (!$found && $strictness === MUST_EXIST) {
+                throw new RuntimeException("No record in $table");
+            }
+            return $found ? clone reset($found) : false;
+        }
+        public function get_records(string $table, array $conditions = [], string $sort = '', string $fields = '*', int $from = 0, int $limit = 0): array {
+            $rows = [];
+            foreach ($this->match($table, $conditions) as $row) {
+                $rows[$row->id] = clone $row;
+            }
+            ksort($rows);
+            $rows = str_contains($sort, 'DESC') ? array_reverse($rows, true) : $rows;
+            return $limit ? array_slice($rows, $from, $limit, true) : $rows;
+        }
+        public function get_records_select(string $table, string $select, array $params = [], string $sort = '', string $fields = '*', int $from = 0, int $limit = 0): array {
+            return [];
+        }
+        public function get_field(string $table, string $field, array $conditions, int $strictness = IGNORE_MISSING) {
+            $row = $this->get_record($table, $conditions, '*', $strictness);
+            return $row ? $row->$field : false;
+        }
+        public function set_field(string $table, string $field, $value, array $conditions): bool {
+            foreach ($this->match($table, $conditions) as $row) {
+                $row->$field = $value;
+            }
+            return true;
+        }
+        public function insert_record(string $table, stdClass $row): int {
+            return (int)$this->put($table, array_diff_key((array)$row, ['id' => 0]))->id;
+        }
+        public function update_record(string $table, stdClass $row): bool {
+            foreach ((array)$row as $field => $value) {
+                $this->tables[$table][$row->id]->$field = $value;
+            }
+            return true;
+        }
+        public function record_exists(string $table, array $conditions): bool {
+            return (bool)$this->match($table, $conditions);
+        }
+        public function count_records(string $table, array $conditions = []): int {
+            return count($this->match($table, $conditions));
+        }
+        public function count_records_select(string $table, string $select, array $params = []): int {
+            return $this->used;
+        }
+        public function get_field_sql(string $sql, array $params = []) {
+            // The two sums the monthly budget is worked out from.
+            [$table, $time] = str_contains($sql, '{local_ignite_sol_msg}') ? ['local_ignite_sol_msg', 'timecreated'] : ['local_ignite_sol_work', 'timemodified'];
+            $sum = 0;
+            foreach ($this->tables[$table] ?? [] as $row) {
+                $sum += $row->$time >= $params[0] ? (int)$row->costmicros : 0;
+            }
+            return $sum;
+        }
+    }
+
+    abstract class context {
+        public function __construct(public int $id, public int $instanceid, public int $contextlevel, public ?context $course = null) {
+        }
+        public function get_course_context(bool $strict = true) {
+            return $this->contextlevel === CONTEXT_COURSE ? $this : $this->course;
+        }
+    }
+    final class context_course extends context {
+    }
+    final class context_system extends context {
+        public static function instance(): self {
+            return new self(1, 0, 10);
+        }
+    }
+    final class context_module extends context {
+        public static array $all = [];
+        public static function instance(int $cmid, int $strictness = MUST_EXIST) {
+            if (!isset(self::$all[$cmid]) && $strictness === MUST_EXIST) {
+                throw new RuntimeException("No activity $cmid");
+            }
+            return self::$all[$cmid] ?? false;
+        }
+    }
+    final class cm_info {
+        public bool $visible = true;
+        public bool $uservisible = true;
+        public function __construct(public int $id, public string $modname, public int $instance, public string $name, public int $sectionnum = 1) {
+        }
+    }
+    final class course_modinfo {
+        public array $sections = [];
+        public array $cms = [];
+        public function get_cm(int $id): cm_info {
+            return $this->cms[$id] ?? throw new RuntimeException("No activity $id");
+        }
+        public function get_section_info_all(): array {
+            return [(object)['section' => 1, 'uservisible' => true]];
+        }
+    }
+    final class moodle_url {
+        public function __construct(public string $path, public array $params = [], public ?string $anchor = null) {
+        }
+        public function out(bool $escaped = true): string {
+            return 'https://learn.example' . $this->path . ($this->params ? '?' . http_build_query($this->params) : '')
+                . ($this->anchor === null ? '' : '#' . $this->anchor);
+        }
+    }
+    final class core_user {
+        public static function get_user($id) {
+            global $DB;
+            return $DB->get_record('user', ['id' => $id]);
+        }
+        public static function get_user_by_username(string $name) {
+            global $DB;
+            return $DB->get_record('user', ['username' => $name]);
+        }
+        public static function get_user_by_email(string $email) {
+            global $DB;
+            return $DB->get_record('user', ['email' => $email]);
+        }
+        public static function get_noreply_user(): stdClass {
+            return (object)['id' => -10, 'username' => 'noreply'];
+        }
+    }
+    final class cache {
+        public static array $kept = [];
+        public static function make(string $component, string $area): self {
+            return new self();
+        }
+        public function get(string $key) {
+            return self::$kept[$key] ?? false;
+        }
+        public function set(string $key, $value): bool {
+            self::$kept[$key] = $value;
+            return true;
+        }
+    }
+    final class moodle_exception extends Exception {
+    }
+    final class invalid_parameter_exception extends Exception {
+    }
+    final class fake_file {
+        public function __construct(private string $name, private string $content) {
+        }
+        public function get_filename(): string {
+            return $this->name;
+        }
+        public function get_filesize(): int {
+            return strlen($this->content);
+        }
+        public function get_content(): string {
+            return $this->content;
+        }
+    }
+    final class fake_storage {
+        public static array $areas = [];
+        public function get_area_files(int $contextid, string $component, string $area, $itemid, string $sort = '', bool $dirs = true): array {
+            return self::$areas["$component/$area/$itemid"] ?? [];
+        }
+        public function is_area_empty(int $contextid, string $component, string $area, $itemid): bool {
+            return empty(self::$areas["$component/$area/$itemid"]);
+        }
+    }
+    /** Stand-in for the assignment's feedback comments: it keeps what a marker would see. */
+    final class fake_comments {
+        public function is_enabled(): bool {
+            return true;
+        }
+        public function save(stdClass $grade, stdClass $data): bool {
+            global $DB;
+            $DB->tables['assignfeedback_comments'][$grade->id] = (object)['id' => $grade->id, 'grade' => $grade->id,
+                'commenttext' => $data->assignfeedbackcomments_editor['text'], 'commentformat' => $data->assignfeedbackcomments_editor['format']];
+            return true;
+        }
+        public function text_for_gradebook(stdClass $grade): string {
+            global $DB;
+            return $DB->get_field('assignfeedback_comments', 'commenttext', ['grade' => $grade->id]);
+        }
+        public function format_for_gradebook(stdClass $grade): int {
+            return FORMAT_HTML;
+        }
+    }
+    /** Stand-in for Moodle's assignment: the calls Sol makes, with the rules Moodle applies to them. */
+    final class assign {
+        public static bool $locked = false;
+        public static array $notified = [];
+        public function __construct(private context_module $context, private cm_info $cm, private stdClass $course) {
+        }
+        public function get_context(): context_module {
+            return $this->context;
+        }
+        public function get_instance(): stdClass {
+            global $DB;
+            return $DB->get_record('assign', ['id' => $this->cm->instance], '*', MUST_EXIST);
+        }
+        public function get_user_grade(int $userid, bool $create, int $attempt = -1) {
+            global $DB;
+            $where = ['assignment' => $this->cm->instance, 'userid' => $userid, 'attemptnumber' => max(0, $attempt)];
+            $grade = $DB->get_record('assign_grades', $where);
+            if (!$grade && $create) {
+                // As Moodle does: a new row has no mark and no marker yet.
+                $grade = clone $DB->put('assign_grades', $where + ['grade' => -1, 'grader' => -1]);
+            }
+            return $grade;
+        }
+        public function grading_disabled(int $userid): bool {
+            return self::$locked;
+        }
+        public function get_feedback_plugin_by_type(string $type) {
+            return $type === 'comments' ? new fake_comments() : null;
+        }
+        public function update_grade(stdClass $grade, bool $reopen = false): bool {
+            global $DB;
+            if ($grade->grade != -1 && ($grade->grade < 0 || $grade->grade > $this->get_instance()->grade)) {
+                return false;
+            }
+            return $DB->update_record('assign_grades', $grade);
+        }
+        public function notify_grade_modified(stdClass $grade, bool $mailedoverride = false): void {
+            self::$notified[] = [$grade->id, $mailedoverride];
+        }
+    }
+
+    $DB = new fake_db();
+    $USER = (object)['id' => 2, 'country' => ''];
+    $config = [];
+    $preferences = [];
+    $sent = [];
+    $staff = [2 => true, 6 => true]; // The administrator and a teacher.
+    $traces = [];
+
+    function get_config(string $component, ?string $name = null) {
+        global $config;
+        return $config[$name] ?? false;
+    }
+    function set_config(string $name, $value, string $component): void {
+        global $config;
+        $config[$name] = $value;
+    }
+    /** As Moodle's: a missing string is an error, so a mistyped identifier fails the run. */
+    function get_string(string $id, string $component, $a = null): string {
+        global $string;
+        if (!isset($string[$id])) {
+            throw new RuntimeException("Missing language string: $id");
+        }
+        return preg_replace_callback('/\{\$a(?:->(\w+))?\}/', static fn($match) =>
+            (string)(isset($match[1]) ? $a->{$match[1]} : $a), $string[$id]);
+    }
+    function s($value): string {
+        return htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    }
+    function format_string($text, $striplinks = true, $options = null): string {
+        return strip_tags((string)$text);
+    }
+    function text_to_html(string $text, $smiley = null, bool $para = true, bool $newlines = true): string {
+        return nl2br(s($text));
+    }
+    function get_admins(): array {
+        global $DB;
+        return [2 => $DB->get_record('user', ['id' => 2])];
+    }
+    function get_users_by_capability(context $context, string $capability): array {
+        return [];
+    }
+    function message_send($message): int {
+        global $sent;
+        $sent[] = $message;
+        return count($sent);
+    }
+    function mtrace(string $line): void {
+        global $traces;
+        $traces[] = $line;
+    }
+    function has_capability(string $capability, $context, $user = null): bool {
+        global $USER, $staff;
+        $id = is_object($user) ? (int)$user->id : (int)($user ?? $USER->id);
+        return $capability === 'local/ignite_sol:use' || !empty($staff[$id]);
+    }
+    function require_capability(string $capability, $context): void {
+        if (!has_capability($capability, $context)) {
+            throw new RuntimeException("Not allowed: $capability");
+        }
+    }
+    function isloggedin(): bool {
+        return true;
+    }
+    function isguestuser(): bool {
+        return false;
+    }
+    function cohort_is_member(int $cohort, int $userid): bool {
+        return $cohort === 3 && $userid === 5;
+    }
+    function get_user_preferences(string $name, $default = null) {
+        global $preferences;
+        return $preferences[$name] ?? $default;
+    }
+    function set_user_preference(string $name, $value): void {
+        global $preferences;
+        $preferences[$name] = $value;
+    }
+    function raise_memory_limit($limit): void {
+    }
+    function get_course(int $id): stdClass {
+        global $DB;
+        return $DB->get_record('course', ['id' => $id], '*', MUST_EXIST);
+    }
+    function get_fast_modinfo($course): course_modinfo {
+        global $modinfo;
+        return $modinfo;
+    }
+    function get_section_name($course, $section): string {
+        return 'Week 1';
+    }
+    function get_course_and_cm_from_instance($instance, string $modname): array {
+        global $modinfo;
+        foreach ($modinfo->cms as $cm) {
+            if ($cm->modname === $modname && $cm->instance === (int)$instance) {
+                return [get_course(11), $cm];
+            }
+        }
+        throw new RuntimeException("No $modname $instance");
+    }
+    function get_coursemodule_from_instance(string $modname, $instance, $courseid = 0, $section = false, $strictness = IGNORE_MISSING) {
+        return (object)['id' => get_course_and_cm_from_instance($instance, $modname)[1]->id];
+    }
+    function get_file_storage(): fake_storage {
+        return new fake_storage();
+    }
+    function get_grading_manager($context, string $component, string $area) {
+        throw new RuntimeException('No rubric in this stand-in');
+    }
+
+    // The pretend site: one course, a task sheet with the assignment after it, a discussion forum and Announcements.
+    const TASK = 'https://docs.google.com/document/d/1TaskSheetTaskSheetTaskSheet0001/edit?usp=sharing';
+    const SHARED = 'https://docs.google.com/document/d/1SharedWorkSharedWorkSharedWork01/edit';
+    const CLOSED = 'https://docs.google.com/presentation/d/1ClosedWorkClosedWorkClosedWork1/edit#slide=id.p';
+    $DB->put('course', ['id' => 11, 'fullname' => 'Leadership, Teamwork & Conflict Resolution', 'summary' => '<p>Lead well.</p>']);
+    $DB->put('cohort', ['id' => 3]);
+    $DB->put('user', ['id' => 2, 'username' => 'admin', 'email' => 'admin@learn.example', 'deleted' => 0, 'suspended' => 0, 'country' => 'US']);
+    $DB->put('user', ['id' => 5, 'username' => 'ayesha', 'email' => 'ayesha@learn.example', 'deleted' => 0, 'suspended' => 0, 'country' => 'PK']);
+    $DB->put('user', ['id' => 6, 'username' => 'teacher', 'email' => 'teacher@learn.example', 'deleted' => 0, 'suspended' => 0, 'country' => 'US']);
+    $DB->put('user', ['id' => 9, 'username' => 'lead', 'email' => 'lead@learn.example', 'deleted' => 0, 'suspended' => 0, 'country' => 'US']);
+    $DB->put('url', ['id' => 1, 'intro' => '', 'externalurl' => TASK]);
+    $DB->put('assign', ['id' => 16, 'intro' => '<p>Paste the link to your completed copy, or upload it as a file.</p>', 'activity' => '',
+        'grade' => 100, 'teamsubmission' => 0, 'blindmarking' => 0, 'markingworkflow' => 0]);
+    $DB->put('forum', ['id' => 14, 'type' => 'qanda', 'intro' => '<p>Who is a leader you admire, and why?</p>']);
+    $DB->put('forum', ['id' => 13, 'type' => 'news', 'intro' => '']);
+    $modinfo = new course_modinfo();
+    $coursecontext = new context_course(50, 11, CONTEXT_COURSE);
+    foreach ([[481, 'url', 1, 'Case Study 1: The Borrowed Hoodie'], [482, 'assign', 16, 'Submit Case Study 1'],
+            [600, 'forum', 14, 'Week 1 discussion'], [601, 'forum', 13, 'Announcements']] as [$cmid, $modname, $instance, $name]) {
+        $modinfo->cms[$cmid] = new cm_info($cmid, $modname, $instance, $name);
+        $modinfo->sections[1][] = $cmid;
+        context_module::$all[$cmid] = new context_module(7000 + $cmid, $cmid, CONTEXT_MODULE, $coursecontext);
+    }
+    $config = ['enabled' => 1, 'grading' => 1, 'moderation' => 1, 'courses' => '11', 'backendurl' => 'https://example.test/api/mentor',
+        'secret' => 'test-only-mentor-secret-0123456789abcdef', 'safeguardinglead' => 'lead', 'pilotcohort' => 3, 'helpconfirmed' => 1,
+        'monthlybudget' => 50, 'humanhelp' => 'mailto:help@learn.example'];
+
+    use local_ignite_sol\{access, alerts, chat, client, docs, grading, help, limits, moderation, reader, text, work};
+
+    $failures = [];
+    $checks = 0;
+    function check(string $what, bool $passed): void {
+        global $failures, $checks;
+        $checks++;
+        if (!$passed) {
+            $failures[] = $what;
+        }
+    }
+    /** What the Sol service would answer, and a note of what it was sent. */
+    $asked = [];
+    function service(array $answer, ?callable $during = null): void {
+        client::$transport = static function (string $url, string $body, bool $post) use ($answer, $during): array {
+            global $asked;
+            $envelope = json_decode($body, true);
+            $asked[] = json_decode($envelope['payload'], true) + ['_signed' => client::sign('test-only-mentor-secret-0123456789abcdef',
+                $envelope['t'], $envelope['payload']) === $envelope['sig']];
+            if ($during) {
+                $during();
+            }
+            return [200, json_encode($answer + ['status' => 'ok', 'answer' => '', 'concern' => 'none', 'verdict' => '', 'model' => 'claude-opus-5-5',
+                'usage' => ['input' => 1000, 'output' => 200], 'costMicros' => 8000])];
+        };
+    }
+    /** Google, as far as Sol sees it: the task sheet and one student's file are shared, anything else is not. */
+    docs::$transport = static function (string $url): array {
+        if (str_contains($url, '1TaskSheet')) {
+            return [200, 'text/plain; charset=utf-8', "\xEF\xBB\xBFThe Borrowed Hoodie\r\n\r\nMaya lent her hoodie to Sam. What should she say?"];
+        }
+        if (str_contains($url, '1SharedWork')) {
+            return [200, 'text/plain', 'Maya should tell Sam how she feels and ask for the hoodie back by Friday, because a clear boundary is kind.'];
+        }
+        return [404, 'text/html', '<html>Sign in</html>'];
+    };
+    function office(array $parts): string {
+        $path = tempnam(sys_get_temp_dir(), 'sol');
+        $zip = new ZipArchive();
+        $zip->open($path, ZipArchive::OVERWRITE);
+        foreach ($parts as $name => $xml) {
+            $zip->addFromString($name, $xml);
+        }
+        $zip->close();
+        $bytes = file_get_contents($path);
+        unlink($path);
+        return $bytes;
+    }
+    function work_row(int $id): stdClass {
+        global $DB;
+        return $DB->get_record('local_ignite_sol_work', ['id' => $id], '*', MUST_EXIST);
+    }
+    function run_last(): stdClass {
+        $task = array_pop(\core\task\manager::$queued);
+        $task->execute();
+        return work_row((int)$task->get_custom_data()->workid);
+    }
+    function reset_world(): void {
+        global $sent, $asked, $DB, $USER, $config;
+        unset($config['reviewnotice']);
+        $sent = [];
+        $asked = [];
+        $USER = (object)['id' => 2, 'country' => ''];
+        \core\task\manager::$queued = [];
+        \core\notification::$added = [];
+        assign::$notified = [];
+        assign::$locked = false;
+        fake_storage::$areas = [];
+        foreach (['local_ignite_sol_work', 'local_ignite_sol_msg', 'assign_submission', 'assign_grades', 'assignfeedback_comments',
+                'assignsubmission_onlinetext', 'comments', 'forum_posts', 'forum_discussions'] as $table) {
+            $DB->tables[$table] = [];
+        }
+    }
+    function hand_in(array $files = [], string $typed = '', int $id = 900): \mod_assign\event\assessable_submitted {
+        global $DB;
+        $DB->tables['assign_submission'][$id] = (object)['id' => $id, 'assignment' => 16, 'userid' => 5, 'status' => 'submitted', 'latest' => 1,
+            'attemptnumber' => 0, 'timemodified' => time() + count($DB->tables['local_ignite_sol_work'] ?? []) + random_int(1, 999999)];
+        fake_storage::$areas["assignsubmission_file/submission_files/$id"] = $files;
+        $DB->tables['assignsubmission_onlinetext'] = $typed === '' ? [] : [1 => (object)['id' => 1, 'submission' => $id, 'onlinetext' => $typed]];
+        $event = new \mod_assign\event\assessable_submitted();
+        $event->objectid = $id;
+        $event->objecttable = 'assign_submission';
+        $event->userid = 5;
+        $event->contextinstanceid = 482;
+        $event->context = context_module::$all[482];
+        return $event;
+    }
+    function forum_event(string $table, int $id, int $by, int $cmid = 600): \core\event\base {
+        $event = new \core\event\base();
+        $event->objecttable = $table;
+        $event->objectid = $id;
+        $event->userid = $by;
+        $event->contextinstanceid = $cmid;
+        $event->context = context_module::$all[$cmid];
+        return $event;
+    }
+    $feedback = ['strength' => 'You named how Maya feels.', 'improve' => 'Say what she could do <b>next</b>.', 'question' => 'What if Sam says no?'];
+    $essay = office(['word/document.xml' => '<w:document><w:body><w:p><w:r><w:t>Maya should tell Sam how she feels.</w:t></w:r></w:p>'
+        . '<w:p><w:r><w:t>She can ask for the hoodie back by Friday &amp; say why it matters.</w:t></w:r></w:p></w:body></w:document>']);
+
+    if (in_array('--preview', $argv, true)) {
+        $words = [];
+        foreach (\local_ignite_sol\panel::TEXT as $key) {
+            $words[$key] = get_string('ui_' . $key, 'local_ignite_sol', \local_ignite_sol\task\cleanup::days());
+        }
+        echo json_encode(['languages' => chat::LANGUAGES, 'limits' => array_intersect_key(client::LIMITS, array_flip(['message', 'selection', 'draft'])),
+            'directory' => help::DIRECTORY, 'help' => help::for_country(help::DEFAULT, 'PK'), 'text' => $words],
+            JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT), "\n";
+        exit(0);
+    }
+
+    // 1. The signature both sides must agree on (the same vector is in tests/sol/mentor.test.ts).
+    check('signature matches the shared vector', client::sign('test-only-mentor-secret-0123456789abcdef', 1766260000,
+        '{"mode":"ask","message":"What is a boundary?"}') === '1f8d94f1cd284cca0d579b08ab46a76b637c1c8fa044a5084992fda5e348eec4');
+    $envelope = json_decode(client::envelope(['mode' => 'ask', 'message' => 'سلام / hi'], 'k', 5), true);
+    check('envelope carries the payload as text, unescaped', $envelope['payload'] === '{"mode":"ask","message":"سلام / hi"}' && $envelope['t'] === 5);
+
+    // 2. The service's answers are read strictly.
+    $good = ['status' => 'ok', 'answer' => ' Hi ', 'concern' => 'none', 'model' => 'm', 'usage' => ['input' => 3, 'cacheRead' => 4, 'output' => 2], 'costMicros' => 9];
+    $reply = client::reply(json_encode($good));
+    check('a good answer is read', $reply['answer'] === 'Hi' && $reply['inputtokens'] === 7 && $reply['costmicros'] === 9 && $reply['verdict'] === '');
+    $bad = static function (array $change) use ($good): bool {
+        try {
+            client::reply(json_encode($change + $good));
+            return false;
+        } catch (RuntimeException $error) {
+            return true;
+        }
+    };
+    check('an unknown concern is refused', $bad(['concern' => 'high']));
+    check('an unknown verdict is refused', $bad(['verdict' => 'pass']));
+    check('an empty answer is refused', $bad(['answer' => '  ']));
+    check('feedback with a part missing is refused', $bad(['feedback' => ['strength' => 'a', 'improve' => '', 'question' => 'c']]));
+    check('work handed to a person may come without feedback', client::reply(json_encode(['verdict' => 'person', 'answer' => '',
+        'feedback' => ['strength' => '', 'improve' => '', 'question' => '']] + $good))['verdict'] === 'person');
+    check('text that is not JSON is refused', (static function (): bool {
+        try {
+            client::reply('<html>');
+            return false;
+        } catch (RuntimeException $error) {
+            return true;
+        }
+    })());
+
+    // 3. Text helpers.
+    check('length is counted as JavaScript counts it', text::units('a😀') === 3);
+    check('a cut never splits a character', text::clip('ab😀cd', 3) === 'ab');
+    check('lesson HTML becomes readable text', text::plain('<h2>Hi</h2><p>One&nbsp;two</p><script>x()</script><ul><li>a</li><li>b</li></ul>') === "Hi\nOne two\na\nb");
+    check('a long lesson says that it goes on', str_ends_with(text::lesson(str_repeat('word ', 100), 120), '[The lesson continues beyond this point.]'));
+
+    // 4. Local help.
+    $parsed = help::parse(help::DEFAULT);
+    check('the starter help list has no mistakes', !$parsed['errors'] && isset($parsed['countries']['PK'], $parsed['countries']['IN'], $parsed['countries']['NG']));
+    check('no 988 outside the United States', !str_contains(json_encode(array_diff_key($parsed['countries'], ['US' => 1])), '988'));
+    check('a student elsewhere gets no numbers, only the general advice', help::for_country(help::DEFAULT, 'ZZ') === []);
+    check('the help text for a notice names the local service', str_contains(help::words('PK'), '1099') && str_contains(help::words('PK'), help::DIRECTORY));
+    $config['helpconfirmed'] = 0;
+    check('numbers are held back until an adult has checked the list', !str_contains(help::words('PK'), '1099') && str_contains(help::words('PK'), 'adult you trust'));
+    $config['helpconfirmed'] = 1;
+
+    // 5. Budget arithmetic.
+    check('budget states', limits::state(39, 50) === 'ok' && limits::state(40, 50) === 'warn' && limits::state(50, 50) === 'over' && limits::state(999, 0) === 'ok');
+    check('the month starts in UTC', limits::month_start(gmmktime(23, 59, 59, 12, 31, 2026)) === gmmktime(0, 0, 0, 12, 1, 2026));
+
+    // 6. Readiness: the chat needs the pilot group and the help list; checking work does not.
+    $config['pilotcohort'] = 0;
+    check('without a pilot group the chat is not ready', in_array('cohort', access::missing(), true));
+    check('checking work does not wait for a pilot group', access::missing(false) === []);
+    $config['pilotcohort'] = 3;
+    (new ReflectionProperty(access::class, 'missing'))->setValue(null, []);
+    check('everything in place', access::missing() === [] && work::enabled('grading', 11) && !work::enabled('grading', 12));
+
+    // 7. Google links.
+    $links = docs::links('See ' . TASK . ' and https://docs.google.com/presentation/d/1ClosedWorkClosedWorkClosedWork1/edit and again ' . TASK
+        . ' https://drive.google.com/file/d/1FileFileFileFileFileFileFile001/view https://drive.google.com/open?id=1OpenOpenOpenOpenOpenOpenOpen01'
+        . ' https://docs.google.com/document/u/0/d/1UserUserUserUserUserUserUser001/edit https://evil.example/document/d/1TaskSheetTaskSheetTaskSheet0001');
+    check('Google links are found once each, and only Google ones', array_column($links, 'kind') === ['document', 'presentation', 'file', 'document', 'file']
+        && $links[0]['id'] === '1TaskSheetTaskSheetTaskSheet0001');
+    check('only addresses built from the file ID are fetched', docs::address('document', 'abc') === 'https://docs.google.com/document/d/abc/export?format=txt'
+        && docs::address('file', 'abc') === 'https://drive.google.com/uc?export=download&id=abc');
+    check('a shared document is read without its byte-order mark', docs::open($links[0]) === ['state' => 'text', 'text' => "The Borrowed Hoodie\n\nMaya lent her hoodie to Sam. What should she say?"]);
+    check('a sign-in page is not mistaken for the work', docs::open($links[1]) === ['state' => 'closed']);
+    check('a lesson file is kept for later questions', str_starts_with(docs::lesson(TASK), 'The Borrowed Hoodie') && count(cache::$kept) === 1);
+
+    // 8. Reading what was handed in.
+    $slides = office(['ppt/slides/slide10.xml' => '<p:sld><a:p><a:r><a:t>Last</a:t></a:r></a:p></p:sld>',
+        'ppt/slides/slide2.xml' => '<p:sld><a:p><a:r><a:t>Second</a:t></a:r></a:p></p:sld>', 'ppt/slides/slide1.xml' => '<p:sld><a:p><a:r><a:t>First</a:t></a:r></a:p></p:sld>']);
+    check('Word text is read with its paragraphs', reader::office($essay, 'docx') === "Maya should tell Sam how she feels.\nShe can ask for the hoodie back by Friday & say why it matters.");
+    check('slides are read in order', preg_replace('/\s+/', ' ', reader::office($slides, 'pptx')) === 'Slide 1 First Slide 2 Second Slide 10 Last');
+    check('a file that is not a document is not read', reader::office('not a zip', 'docx') === null);
+    $canvas = imagecreatetruecolor(3000, 2000);
+    ob_start();
+    imagepng($canvas);
+    $photo = (string)ob_get_clean();
+    $small = getimagesizefromstring((string)reader::image($photo));
+    check('a photo is made small enough to send', $small[0] === 1568 && $small[1] === 1045 && $small[2] === IMAGETYPE_JPEG);
+    $file = static fn(string $name, string $bytes): array => ['name' => $name, 'size' => strlen($bytes), 'read' => static fn(): string => $bytes];
+    $gathered = reader::gather(['Here is my work'], [$file('Ayesha Khan essay.docx', $essay), $file('photo.png', $photo), $file('movie.mp4', 'x'), $file('notes.pdf', '%PDF-1.4 x')]);
+    check('files are named by number, never by their own name', str_contains($gathered['text'], '[File 1]') && !str_contains($gathered['text'], 'Ayesha'));
+    check('pictures and PDFs go as attachments, other files are counted', array_column($gathered['files'], 'mediaType') === ['image/jpeg', 'application/pdf']
+        && $gathered['unread'] === 1 && $gathered['substance']);
+    $linkonly = reader::gather([CLOSED], []);
+    check('a link that is not shared is not work', !$linkonly['substance'] && $linkonly['closed'] === 1);
+    $linked = reader::gather([SHARED], []);
+    check('a shared link is opened and read', $linked['substance'] && str_contains($linked['text'], '[Linked Google file]') && str_contains($linked['text'], 'clear boundary'));
+
+    // 9. What a student reads in the assignment.
+    $html = grading::html('revise', $feedback, 'mailto:help@learn.example', true);
+    check('feedback says it is from an AI and offers a person', str_contains($html, 'Ignite&#039;s AI helper') && str_contains($html, 'can make mistakes')
+        && str_contains($html, 'href="mailto:help@learn.example"'));
+    check('Sol\'s words are escaped', str_contains($html, '&lt;b&gt;next&lt;/b&gt;') && !str_contains($html, '<b>next</b>'));
+    check('a second try says that a person will look', str_contains($html, 'second try') && !str_contains(grading::html('complete', $feedback, 'x', false), 'second try'));
+
+    // 10. Handed-in work: complete.
+    reset_world();
+    work::submitted(hand_in([new fake_file('Ayesha Khan case study.docx', $essay)]));
+    check('handing in queues one check', count(\core\task\manager::$queued) === 1 && count($DB->tables['local_ignite_sol_work']) === 1);
+    service(['verdict' => 'complete', 'feedback' => $feedback]);
+    $row = run_last();
+    $grade = $DB->get_record('assign_grades', ['userid' => 5]);
+    check('complete work gets full marks', $grade && (float)$grade->grade === 100.0 && (int)$grade->grader === 2);
+    check('the feedback is saved where students read it', str_contains((string)$DB->get_field('assignfeedback_comments', 'commenttext', ['grade' => $grade->id]), 'Result: Complete'));
+    check('Moodle is asked to tell the student about the mark', assign::$notified === [[$grade->id, true]] && $sent === []);
+    check('the queue records the result and its cost', $row->state === 'done' && $row->verdict === 'complete' && (int)$row->checks === 1 && (int)$row->costmicros === 8000
+        && $row->model === 'claude-opus-5-5');
+    $payload = $asked[0];
+    check('the request is signed', $payload['_signed'] === true && $payload['mode'] === 'grade');
+    check('Sol gets the work, the task sheet and the instructions', str_contains($payload['work'], 'Maya should tell Sam') && str_contains($payload['place']['content'], 'Task sheet: Case Study 1')
+        && str_contains($payload['place']['content'], 'Paste the link') && $payload['place']['activity'] === 'Submit Case Study 1');
+    check('no name, account or file name leaves Moodle', !preg_match('/ayesha|Ayesha Khan|learn\.example|"userid"|courseid|cmid/', json_encode($payload)));
+    work::submitted(hand_in([new fake_file('again.docx', $essay)]));
+    check('work marked complete is not marked again', \core\task\manager::$queued === []);
+
+    // 11. Handed-in work: revise, then a second try.
+    reset_world();
+    work::submitted(hand_in([], '<p>' . SHARED . '</p>'));
+    service(['verdict' => 'revise', 'feedback' => $feedback]);
+    $row = run_last();
+    $grade = $DB->get_record('assign_grades', ['userid' => 5]);
+    check('work to revise gets feedback and no mark', (float)$grade->grade === -1.0 && str_contains($DB->get_field('assignfeedback_comments', 'commenttext', ['grade' => $grade->id]), 'Result: Revise'));
+    check('the student is told there is one more step, once', count($sent) === 1 && $sent[0]->name === 'feedback' && (int)$sent[0]->userto->id === 5
+        && str_contains($sent[0]->contexturl, '/mod/assign/view.php?id=482') && assign::$notified === []);
+    check('the first revise is settled without a person', $row->state === 'done' && $row->verdict === 'revise' && (int)$row->checks === 1);
+    work::submitted(hand_in([], '<p>' . SHARED . ' fixed</p>'));
+    check('handing in again sends it back to Sol', work_row((int)$row->id)->state === 'queued' && count(\core\task\manager::$queued) === 1);
+    $row = run_last();
+    check('a second revise goes to a person', $row->state === 'review' && $row->note === 'second' && (int)$row->checks === 2
+        && str_contains($DB->get_field('assignfeedback_comments', 'commenttext', ['grade' => $grade->id]), 'second try'));
+    check('staff are told', count(array_filter($sent, static fn($message) => $message->name === 'review' && str_contains($message->contexturl, 'queue.php')
+        && str_contains($message->fullmessage, 'Waiting for a person in the Sol work queue: 1.'))) === 1);
+    alerts::review((int)$row->id, 'assign', 11, 'second');
+    alerts::review((int)$row->id, 'assign', 11, 'second', time() + 1801);
+    check('staff get at most one such notice every half hour', count(array_filter($sent, static fn($message) => $message->name === 'review')) === 2);
+    work::again($row);
+    service(['verdict' => 'complete', 'feedback' => $feedback]);
+    $row = run_last();
+    check('a later complete gives the mark', $row->verdict === 'complete' && (float)$DB->get_field('assign_grades', 'grade', ['userid' => 5]) === 100.0);
+
+    // 12. Handed-in work: the cases where Sol must not decide.
+    reset_world();
+    $DB->put('assign_grades', ['assignment' => 16, 'userid' => 5, 'attemptnumber' => 0, 'grade' => 55, 'grader' => 6]);
+    work::submitted(hand_in([new fake_file('a.docx', $essay)]));
+    $row = run_last();
+    check('a mark that is already there stands', $row->state === 'done' && $row->note === 'marked' && $asked === [] && (float)$DB->get_field('assign_grades', 'grade', ['userid' => 5]) === 55.0);
+
+    reset_world();
+    work::submitted(hand_in([], '<p>My slides: ' . CLOSED . '</p>'));
+    $row = run_last();
+    check('a link that is not shared gets how-to-share feedback without the AI', $asked === [] && $row->verdict === 'revise' && $row->note === 'closed' && (int)$row->checks === 0
+        && str_contains((string)reset($DB->tables['assignfeedback_comments'])->commenttext, 'Anyone with the link') && $sent[0]->name === 'feedback');
+
+    reset_world();
+    work::submitted(hand_in([new fake_file('work.zip', 'PK')]));
+    $row = run_last();
+    check('work Sol cannot read goes to a person', $asked === [] && $row->state === 'review' && $row->note === 'unreadable' && $DB->tables['assign_grades'] === []);
+
+    reset_world();
+    work::submitted(hand_in([new fake_file('a.docx', $essay)]));
+    service(['verdict' => 'revise', 'feedback' => $feedback, 'concern' => 'urgent']);
+    $row = run_last();
+    check('worrying work goes to the safeguarding lead, and nothing is published', $row->state === 'review' && $row->note === 'concern' && $row->concern === 'urgent'
+        && $DB->tables['assign_grades'] === [] && (int)$sent[0]->userto->id === 9 && $sent[0]->name === 'safeguarding'
+        && !array_filter($sent, static fn($message) => (int)$message->userto->id === 5));
+    check('the alert carries a link and no words of the student', !str_contains($sent[0]->fullmessage, 'Maya') && str_contains($sent[0]->contexturl, 'queue.php?id=' . $row->id));
+
+    reset_world();
+    work::submitted(hand_in([new fake_file('a.docx', $essay)]));
+    service(['status' => 'refused']);
+    check('a refusal goes to a person', run_last()->note === 'refused');
+    work::submitted(hand_in([new fake_file('a.docx', $essay)], '', 901));
+    service(['verdict' => 'person', 'feedback' => ['strength' => '', 'improve' => '', 'question' => '']]);
+    check('work Sol is unsure about goes to a person', run_last()->note === 'unsure');
+
+    reset_world();
+    assign::$locked = true;
+    work::submitted(hand_in([new fake_file('a.docx', $essay)]));
+    check('a locked mark is left alone', run_last()->note === 'locked' && $asked === []);
+
+    reset_world();
+    work::submitted(hand_in([new fake_file('a.docx', $essay)]));
+    service(['verdict' => 'complete', 'feedback' => $feedback], static function () use ($DB): void {
+        $DB->tables['assign_submission'][900]->timemodified++;
+    });
+    $row = run_last();
+    check('work changed while Sol was reading is checked again', $row->state === 'queued' && (int)$row->attempts === 0 && (int)$row->costmicros === 8000
+        && $DB->tables['assign_grades'] === [] && count(\core\task\manager::$queued) === 1);
+
+    // 13. When the service is away, or the money is spent.
+    reset_world();
+    work::submitted(hand_in([new fake_file('a.docx', $essay)]));
+    client::$transport = static fn(): array => [503, ''];
+    $before = time();
+    $row = run_last();
+    $retry = end(\core\task\manager::$queued);
+    check('a failed check waits a minute and tries again', $row->state === 'queued' && (int)$row->attempts === 1 && $retry->nextrun >= $before + 60 && $retry->nextrun <= time() + 60);
+    run_last();
+    run_last();
+    check('the waits grow', end(\core\task\manager::$queued)->nextrun >= $before + 900);
+    $row = run_last();
+    check('after four tries a person is asked', $row->state === 'review' && $row->note === 'service' && \core\task\manager::$queued === []);
+    check('the log names the kind of failure only', count($traces) === 4 && !str_contains(implode($traces), 'Maya'));
+
+    reset_world();
+    $DB->put('local_ignite_sol_msg', ['costmicros' => 30000000, 'timecreated' => time()]);
+    $DB->put('local_ignite_sol_work', ['kind' => 'forum', 'itemid' => 1, 'state' => 'done', 'costmicros' => 20000000, 'timemodified' => time()]);
+    check('chat and checking count toward one budget', limits::spent() === 50000000);
+    work::submitted(hand_in([new fake_file('a.docx', $essay)]));
+    service(['verdict' => 'complete', 'feedback' => $feedback]);
+    check('over budget, work waits for a person', run_last()->note === 'budget' && $asked === []);
+
+    reset_world();
+    $config['grading'] = 0;
+    work::submitted(hand_in([new fake_file('a.docx', $essay)]));
+    check('with checking switched off nothing is queued', \core\task\manager::$queued === [] && $DB->tables['local_ignite_sol_work'] === []);
+    $config['grading'] = 1;
+
+    // 14. Forum posts are held, checked, then shown.
+    reset_world();
+    $USER = (object)['id' => 5, 'country' => 'PK'];
+    $DB->put('forum_discussions', ['id' => 70, 'forum' => 14, 'course' => 11, 'firstpost' => 699, 'timestart' => 0, 'userid' => 6]);
+    $DB->put('forum_posts', ['id' => 699, 'discussion' => 70, 'parent' => 0, 'userid' => 6, 'privatereplyto' => 0, 'deleted' => 0, 'modified' => 1,
+        'subject' => 'Week 1', 'message' => '<p>Who is a leader you admire?</p>']);
+    $DB->put('forum_posts', ['id' => 700, 'discussion' => 70, 'parent' => 699, 'userid' => 5, 'privatereplyto' => 0, 'deleted' => 0, 'modified' => 1,
+        'subject' => 'Re: Week 1', 'message' => '<p>My aunt, because she <em>listens</em>.</p>']);
+    work::posted(forum_event('forum_posts', 700, 5));
+    $post = $DB->get_record('forum_posts', ['id' => 700]);
+    $discussion = $DB->get_record('forum_discussions', ['id' => 70]);
+    check('a student\'s reply is hidden from classmates at once', (int)$post->privatereplyto === 5 && moderation::held($post, $discussion));
+    check('the student is told Sol is checking', count(\core\notification::$added) === 1 && str_contains(\core\notification::$added[0], 'checking your post'));
+    $USER = (object)['id' => 2, 'country' => ''];
+    service(['verdict' => 'approve']);
+    $row = run_last();
+    check('an approved reply is shown', (int)$DB->get_field('forum_posts', 'privatereplyto', ['id' => 700]) === 0 && $row->verdict === 'approve' && $row->state === 'done' && $sent === []);
+    check('Sol reads the post and what it answers', $asked[0]['mode'] === 'moderate' && $asked[0]['work'] === "Re: Week 1\n\nMy aunt, because she listens."
+        && $asked[0]['selection'] === 'Who is a leader you admire?' && str_contains($asked[0]['place']['content'], 'leader you admire'));
+
+    work::posted(forum_event('forum_posts', 700, 5));
+    check('an edited post is held and checked again', (int)$DB->get_field('forum_posts', 'privatereplyto', ['id' => 700]) === 5 && count(\core\task\manager::$queued) === 1);
+    service(['verdict' => 'revise', 'answer' => 'Please take out your phone number, then post again.']);
+    $row = run_last();
+    check('a post to change stays hidden and the student is told why', (int)$DB->get_field('forum_posts', 'privatereplyto', ['id' => 700]) === 5 && $row->verdict === 'revise'
+        && $row->state === 'done' && $sent[0]->name === 'moderation' && (int)$sent[0]->userto->id === 5 && str_contains($sent[0]->fullmessage, 'take out your phone number')
+        && str_contains($sent[0]->fullmessage, 'Sol is an AI') && !str_contains($sent[0]->fullmessage, '1099'));
+    $USER = (object)['id' => 6, 'country' => 'US'];
+    work::decide($row, true);
+    check('a teacher can overrule Sol and show the post', (int)$DB->get_field('forum_posts', 'privatereplyto', ['id' => 700]) === 0 && (int)work_row((int)$row->id)->decidedby === 6
+        && work_row((int)$row->id)->verdict === 'approve');
+    $USER = (object)['id' => 2, 'country' => ''];
+
+    reset_world();
+    $DB->put('forum_discussions', ['id' => 71, 'forum' => 14, 'course' => 11, 'firstpost' => 701, 'timestart' => 0, 'userid' => 5]);
+    $DB->put('forum_posts', ['id' => 701, 'discussion' => 71, 'parent' => 0, 'userid' => 5, 'privatereplyto' => 0, 'deleted' => 0, 'modified' => 1,
+        'subject' => 'My leader', 'message' => '<p>I do not feel safe at home.</p>']);
+    work::posted(forum_event('forum_discussions', 71, 5));
+    check('a student\'s new discussion is hidden with a far-off start date', (int)$DB->get_field('forum_discussions', 'timestart', ['id' => 71]) === moderation::HOLD);
+    service(['verdict' => 'revise', 'answer' => 'Thank you for telling us. An adult at Ignite will read this.', 'concern' => 'urgent']);
+    $row = run_last();
+    $tostudent = array_values(array_filter($sent, static fn($message) => (int)$message->userto->id === 5));
+    $tolead = array_values(array_filter($sent, static fn($message) => (int)$message->userto->id === 9));
+    check('a worrying post stays hidden and goes to the safeguarding lead', (int)$DB->get_field('forum_discussions', 'timestart', ['id' => 71]) === moderation::HOLD
+        && $row->state === 'review' && $row->note === 'concern' && count($tolead) === 1 && $tolead[0]->name === 'safeguarding');
+    check('the student gets kind words and local help', count($tostudent) === 1 && str_contains($tostudent[0]->fullmessage, 'You are not alone')
+        && str_contains($tostudent[0]->fullmessage, '1099') && !str_contains($tostudent[0]->fullmessage, '988'));
+    $USER = (object)['id' => 6, 'country' => 'US'];
+    work::decide(work_row((int)$row->id), false);
+    check('keeping a post hidden leaves it hidden', (int)$DB->get_field('forum_discussions', 'timestart', ['id' => 71]) === moderation::HOLD && work_row((int)$row->id)->state === 'done');
+    $USER = (object)['id' => 2, 'country' => ''];
+
+    reset_world();
+    $DB->put('forum_discussions', ['id' => 72, 'forum' => 14, 'course' => 11, 'firstpost' => 702, 'timestart' => 0, 'userid' => 6]);
+    $DB->put('forum_posts', ['id' => 702, 'discussion' => 72, 'parent' => 0, 'userid' => 6, 'privatereplyto' => 0, 'deleted' => 0, 'modified' => 1, 'subject' => 'T', 'message' => 'm']);
+    $DB->put('forum_posts', ['id' => 703, 'discussion' => 72, 'parent' => 702, 'userid' => 6, 'privatereplyto' => 5, 'deleted' => 0, 'modified' => 1, 'subject' => 'T', 'message' => 'm']);
+    $DB->put('forum_posts', ['id' => 704, 'discussion' => 72, 'parent' => 702, 'userid' => 5, 'privatereplyto' => 0, 'deleted' => 0, 'modified' => 1, 'subject' => 'T', 'message' => 'm']);
+    $DB->put('forum_discussions', ['id' => 73, 'forum' => 13, 'course' => 11, 'firstpost' => 705, 'timestart' => 0, 'userid' => 5]);
+    $DB->put('forum_posts', ['id' => 705, 'discussion' => 73, 'parent' => 0, 'userid' => 5, 'privatereplyto' => 0, 'deleted' => 0, 'modified' => 1, 'subject' => 'T', 'message' => 'm']);
+    work::posted(forum_event('forum_discussions', 72, 6));
+    work::posted(forum_event('forum_posts', 703, 6));
+    work::posted(forum_event('forum_posts', 704, 6));
+    work::posted(forum_event('forum_discussions', 73, 5, 601));
+    check('staff posts, a teacher\'s edit and Announcements are not held', \core\task\manager::$queued === [] && (int)$DB->get_field('forum_discussions', 'timestart', ['id' => 72]) === 0
+        && (int)$DB->get_field('forum_posts', 'privatereplyto', ['id' => 704]) === 0 && (int)$DB->get_field('forum_discussions', 'timestart', ['id' => 73]) === 0);
+    moderation::release($DB->get_record('forum_posts', ['id' => 703]), $DB->get_record('forum_discussions', ['id' => 72]));
+    check('a teacher\'s own private reply is never made public', (int)$DB->get_field('forum_posts', 'privatereplyto', ['id' => 703]) === 5);
+    work::posted(forum_event('forum_posts', 704, 5));
+    fake_storage::$areas['mod_forum/attachment/704'] = [new fake_file('me.jpg', 'x')];
+    service(['verdict' => 'approve']);
+    $row = run_last();
+    check('a post with a file waits for a person, still hidden', $row->state === 'review' && $row->note === 'files' && $asked === []
+        && (int)$DB->get_field('forum_posts', 'privatereplyto', ['id' => 704]) === 5);
+    $config['moderation'] = 0;
+    $DB->put('forum_posts', ['id' => 706, 'discussion' => 72, 'parent' => 702, 'userid' => 5, 'privatereplyto' => 0, 'deleted' => 0, 'modified' => 1, 'subject' => 'T', 'message' => 'm']);
+    work::posted(forum_event('forum_posts', 706, 5));
+    check('with forum checks switched off posts appear as usual', (int)$DB->get_field('forum_posts', 'privatereplyto', ['id' => 706]) === 0);
+    $config['moderation'] = 1;
+
+    // 15. Budget notices go out once for each step.
+    reset_world();
+    unset($config['budgetnotice']);
+    alerts::budget(41000000, 50000000);
+    alerts::budget(45000000, 50000000);
+    alerts::budget(50000000, 50000000);
+    alerts::budget(60000000, 50000000);
+    check('one notice at four fifths and one when the budget is spent', array_map(static fn($message) => $message->name, $sent) === ['budget', 'budget']);
+
+    // 16. The chat: "Summarise this page" replaces Moodle's own AI button.
+    reset_world();
+    $USER = (object)['id' => 5, 'country' => 'PK'];
+    $preferences = ['local_ignite_sol_notice' => access::NOTICE_VERSION];
+    $ask = ['mode' => 'summary', 'message' => '', 'selection' => '', 'draft' => '', 'hintlevel' => 1, 'language' => 'Urdu', 'thread' => 0];
+    service(['answer' => 'Maya lent a hoodie and wants it back.']);
+    $result = chat::ask(context_module::$all[481], $ask);
+    check('a lesson kept in Google Docs can be summarised', $result['status'] === 'ok' && $result['answer'] === 'Maya lent a hoodie and wants it back.'
+        && $asked[0]['mode'] === 'summary' && str_contains($asked[0]['place']['content'], 'Maya lent her hoodie') && $asked[0]['language'] === 'Urdu');
+    check('the exchange is logged for staff', count($DB->tables['local_ignite_sol_msg']) === 1 && reset($DB->tables['local_ignite_sol_msg'])->mode === 'summary'
+        && $result['thread'] > 0 && $preferences['local_ignite_sol_lang'] === 'Urdu');
+    $asked = [];
+    $DB->tables['forum'][13]->intro = '';
+    check('a page with nothing to read says so and costs nothing', chat::ask(context_module::$all[601], $ask)['status'] === 'nopage' && $asked === []);
+    service(['answer' => 'It is okay to ask for help.', 'concern' => 'support']);
+    $result = chat::ask(context_module::$all[481], ['mode' => 'ask', 'message' => 'I feel sad'] + $ask);
+    check('a worried student is shown help for their own country', $result['concern'] === 'support' && str_contains(json_encode($result['help']), '1099')
+        && !str_contains(json_encode($result['help']), '988'));
+    $preferences = [];
+    check('nothing is asked before the AI notice is agreed', chat::ask(context_module::$all[481], $ask)['status'] === 'needsack');
+
+    // 17. The copy of the panel's words in the preview page is current.
+    $preview = @file_get_contents(__DIR__ . '/../moodle/preview/sol/index.html');
+    if ($preview !== false && preg_match('~<script type="application/json" id="ignite-sol-data">(.*?)</script>~s', $preview, $match)) {
+        $shown = json_decode($match[1], true)['text'] ?? [];
+        $current = [];
+        foreach (\local_ignite_sol\panel::TEXT as $key) {
+            $current[$key] = get_string('ui_' . $key, 'local_ignite_sol', \local_ignite_sol\task\cleanup::days());
+        }
+        check('the preview page shows the current words', $shown === $current);
+    }
+
+    if ($failures) {
+        echo "FAILED " . count($failures) . " of $checks checks:\n - " . implode("\n - ", $failures) . "\n";
+        exit(1);
+    }
+    echo "ok: $checks checks\n";
+}

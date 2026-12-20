@@ -61,7 +61,7 @@ export function createBlock(type: BlockType): EmailBlock {
     case 'callout':
       return { ...base, id, type, paddingTop: 14, paddingBottom: 14, tone: 'announcement', label: '', title: 'Something worth knowing', html: paragraphs('Add the details here.'), fill: CALLOUT_TONES.announcement.fill, accent: CALLOUT_TONES.announcement.accent, imageSrc: '', imageAlt: '' };
     case 'course':
-      return { ...base, id, type, paddingTop: 14, paddingBottom: 14, title: '{{course_name}}', description: '', meta: '', imageSrc: '', imageAlt: '', href: '{{dashboard_link}}', buttonLabel: 'View course' };
+      return { ...base, id, type, paddingTop: 14, paddingBottom: 14, title: '{{course_name}}', description: '', meta: '', imageSrc: '', imageAlt: '', href: '{{dashboard_link}}', buttonLabel: 'View course', layout: 'stacked' };
     case 'divider':
       return { ...base, id, type, paddingTop: 18, paddingBottom: 18, color: BRAND.warmBorder, thickness: 2, widthPercent: 100, line: 'solid' };
     case 'spacer':

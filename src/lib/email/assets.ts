@@ -64,10 +64,12 @@ export const BRAND_ASSETS: BrandAsset[] = [
   { id: 'logo-full', group: 'Logos', label: 'Ignite logo', src: '/email/logo-full.png', alt: 'Ignite', width: 150 },
   { id: 'logo-mark', group: 'Logos', label: 'Sol logo mark', src: '/email/logo-mark.png', alt: 'Ignite', width: 64 },
 
+  { id: 'banner-launch', group: 'Email banners', label: 'Launch', src: '/email/Launch.jpg', alt: 'Sol bursting through confetti in a snowy holiday market as fireworks light the sky and a party hat flies off.' },
   { id: 'banner-continue', group: 'Email banners', label: 'Continue', src: '/email/Continue.jpg', alt: 'Sol holding a long checklist at a cozy desk on a snowy evening.' },
   { id: 'banner-last-reminder', group: 'Email banners', label: 'Last reminder', src: '/email/Last_Reminder.jpg', alt: 'Sol leaping through the snow after a checklist that is blowing toward a winter village.' },
   { id: 'banner-unsubscribe', group: 'Email banners', label: 'Unsubscribe', src: '/email/Unsubscribe.jpg', alt: 'Sol waving beside a snowy mailbox as a sealed letter flies off at sunset.' },
 
+  scene('launch', 'Launch party', 'Sol bursting through confetti in a snowy holiday market, with fireworks overhead and other flame mascots celebrating.'),
   scene('winter', 'Winter', 'Ignite’s flame mascots in winter hats, skating on a frozen pond in a snowy forest.'),
   scene('fall', 'Fall', 'Ignite’s flame mascots playing in a pile of autumn leaves.'),
   scene('spring', 'Spring', 'Ignite’s flame mascots in a spring meadow under cherry blossoms.'),

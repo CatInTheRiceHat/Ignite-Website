@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useState } from 'react';
+import { lazy, Suspense, useCallback, useState, type ReactNode } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { BrowserRouter as Router, Navigate, Routes, Route, useLocation } from 'react-router-dom';
 import LoadingScreen from './components/LoadingScreen';
@@ -19,18 +19,28 @@ import ThankYou from './pages/ThankYou';
 import { DEMO_PATH, LEGACY_DEMO_PATH } from './config/courseDemo';
 import { RECORDS_PAGE } from './config/records';
 import { PAGE_LOADER_ENABLED } from './config/intro';
+import { EMAIL_STUDIO_ENABLED, isAdminPath } from './config/emailStudio';
 
 const INTRO_SESSION_KEY = 'ignite:intro-seen';
 const CourseDemo = lazy(() => import('./pages/CourseDemo'));
 const Sponsors = lazy(() => import('./pages/Sponsors'));
+const EmailStudio = lazy(() => import('./pages/admin/EmailStudio'));
 
 function PageRedirect({ to }: { to: string }) {
   const { search, hash } = useLocation();
   return <Navigate to={{ pathname: to, search, hash }} replace />;
 }
 
+/** Email Studio is a staff tool with its own screen: no site navigation, footer or page loader. */
+function AdminArea({ children }: { children: ReactNode }) {
+  const { pathname } = useLocation();
+  if (!EMAIL_STUDIO_ENABLED || !isAdminPath(pathname)) return children;
+  return <Suspense fallback={<p role="status" className="p-12 text-center">Opening Email Studio…</p>}><EmailStudio /></Suspense>;
+}
+
 function App() {
   const [loading, setLoading] = useState(() => {
+    if (EMAIL_STUDIO_ENABLED && isAdminPath(window.location.pathname)) return false;
     if ([DEMO_PATH, LEGACY_DEMO_PATH, '/sponsors', '/confirmation', '/thank-you'].includes(window.location.pathname.replace(/\/+$/, ''))) return false;
     if (introBypassed) return false;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
@@ -59,6 +69,7 @@ function App() {
       </AnimatePresence>
       <div {...(loading ? { inert: '' } : {})} aria-hidden={loading || undefined}>
         <Router>
+          <AdminArea>
           <PageLoader enabled={PAGE_LOADER_ENABLED && !loading}>
           <Layout>
             <Routes>
@@ -82,6 +93,7 @@ function App() {
             </Routes>
           </Layout>
           </PageLoader>
+          </AdminArea>
         </Router>
       </div>
       {introDebugEnabled && <IntroDebug />}

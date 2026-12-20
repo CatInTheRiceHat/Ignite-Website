@@ -8,6 +8,9 @@ $callbacks = [
         'callback' => '\local_ignite\xp::activity_receipt'],
     ['hook' => \core\hook\output\before_footer_html_generation::class,
         'callback' => '\local_ignite\course_catalog::footer'],
+    // A higher priority runs first, which puts the course panels above the month's badge.
+    ['hook' => \core\hook\output\before_footer_html_generation::class,
+        'callback' => '\local_ignite\my_courses::footer', 'priority' => 200],
     ['hook' => \core\hook\output\before_footer_html_generation::class,
         'callback' => '\local_ignite\fuse::footer'],
     ['hook' => \core_completion\hook\after_cm_completion_updated::class,

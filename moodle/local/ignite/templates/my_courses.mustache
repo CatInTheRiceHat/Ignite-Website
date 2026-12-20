@@ -1,0 +1,60 @@
+{{!
+    @template local_ignite/my_courses
+    Home's "Your courses": a panel for each course, with a trail of its weeks along the bottom.
+    Shown at the end of Home in place of Moodle's Course overview. Example context (json):
+    {"title":"Your courses","catalogurl":"#","cataloglabel":"Explore courses","courses":[{"id":11,
+     "name":"Leadership, Teamwork & Conflict Resolution","url":"#","image":"cover.jpg",
+     "teachers":[{"name":"Nikhil Rao","url":"#"}],"hasteachers":true,
+     "chips":[{"text":"Grades 4–8","topic":false},{"text":"6 weeks","topic":false},{"text":"Life Skills","topic":true}],"haschips":true,
+     "progress":"12 of 51 activities done","complete":false,
+     "step":{"label":"Up next","name":"Week 2 Quiz: Communicating Like a Leader"},
+     "action":{"label":"Continue","url":"#","quiet":false},"trailname":"Your path through Leadership, Teamwork & Conflict Resolution",
+     "hasstops":true,"stops":[
+      {"label":"Start Here","title":"","hastitle":false,"url":"#","haslink":true,"state":"open","note":"1 activity","here":false,"heretext":"","litin":false,"litout":true},
+      {"label":"Week 1","title":"What Makes a Leader?","hastitle":true,"url":"#","haslink":true,"state":"done","note":"Done","here":false,"heretext":"","litin":true,"litout":true},
+      {"label":"Week 2","title":"Communicating Like a Leader","hastitle":true,"url":"#","haslink":true,"state":"partial","note":"3 of 9 done","here":true,"heretext":"You are here","litin":true,"litout":false},
+      {"label":"Week 3","title":"Building a Strong Team","hastitle":true,"url":"#","haslink":true,"state":"ahead","note":"9 to do","here":false,"heretext":"","litin":false,"litout":false}]}]}
+}}
+<section class="ignite-courses" aria-labelledby="ignite-courses-title">
+    <div class="ignite-courses__head">
+        <h2 id="ignite-courses-title">{{title}}</h2>
+        <a href="{{catalogurl}}">{{cataloglabel}}</a>
+    </div>
+    {{#courses}}
+    <article class="ignite-course" aria-labelledby="ignite-course-{{id}}">
+        <div class="ignite-course__top">
+            {{! The course name beside it is the link people and screen readers use. }}
+            <a class="ignite-course__cover" href="{{url}}" tabindex="-1" aria-hidden="true"><img src="{{image}}" alt="" loading="lazy"></a>
+            <div class="ignite-course__about">
+                <h3 id="ignite-course-{{id}}"><a href="{{url}}">{{name}}</a></h3>
+                {{#hasteachers}}<p class="ignite-course__teachers">{{#teachers}}<span><a href="{{url}}">{{name}}</a></span>{{/teachers}}</p>{{/hasteachers}}
+                {{#haschips}}<ul class="ignite-course__chips">{{#chips}}<li{{#topic}} class="is-topic"{{/topic}}>{{text}}</li>{{/chips}}</ul>{{/haschips}}
+            </div>
+            <div class="ignite-course__next">
+                {{#progress}}<p class="ignite-course__progress{{#complete}} is-complete{{/complete}}">{{progress}}</p>{{/progress}}
+                {{#step}}<p class="ignite-course__step"><span>{{label}}</span> {{name}}</p>{{/step}}
+                {{#action}}<a class="ignite-course__go{{#quiet}} is-quiet{{/quiet}}" href="{{url}}">{{label}}</a>{{/action}}
+            </div>
+        </div>
+        {{#hasstops}}
+        <div class="ignite-trail" data-region="ignite-trail">
+            <ol class="ignite-trail__stops" aria-label="{{trailname}}">
+                {{#stops}}
+                <li class="ignite-trail__stop{{#litin}} is-litin{{/litin}}{{#litout}} is-litout{{/litout}}{{#here}} is-here{{/here}}" data-state="{{state}}">
+                    {{#haslink}}<a class="ignite-trail__body" href="{{url}}"{{#here}} aria-current="step"{{/here}}>{{/haslink}}
+                    {{^haslink}}<span class="ignite-trail__body">{{/haslink}}
+                        {{#here}}<span class="ignite-trail__here">{{heretext}}</span>{{/here}}
+                        <span class="ignite-trail__knot" aria-hidden="true"></span>
+                        <span class="ignite-trail__label">{{label}}</span>
+                        {{#hastitle}}<span class="ignite-trail__title">{{title}}</span>{{/hastitle}}
+                        <span class="ignite-trail__note">{{note}}</span>
+                    {{#haslink}}</a>{{/haslink}}
+                    {{^haslink}}</span>{{/haslink}}
+                </li>
+                {{/stops}}
+            </ol>
+        </div>
+        {{/hasstops}}
+    </article>
+    {{/courses}}
+</section>

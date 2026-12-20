@@ -1,12 +1,13 @@
-import { brandAsset, COURSE_CATALOG } from './assets';
+import { brandAsset } from './assets';
 import { CALLOUT_TONES, createBlock, createTemplate, HEADING_PRESETS } from './blocks';
 import { ORGANIZATION } from './brand';
 import { paragraphs } from './richText';
 import type { Audience, BlockType, EmailBlock, EmailTemplate, TemplateAudience, TemplateCategory } from './types';
 
-// The emails Email Studio starts with. The wording comes from the website and the Learning Hub
-// (the confirmation page, the FAQ, the Campfire pages). Dates and results are merge fields, so
-// nothing here promises a date, a deadline or a number.
+// The emails Email Studio starts with. The two launch emails use the team's own copy, including
+// its December 25 opening date. The rest is worded from the website and the Learning Hub (the
+// confirmation page, the FAQ, the Campfire pages), with dates and results left as merge fields so
+// nothing there promises a date, a deadline or a number.
 
 type BlockOf<T extends BlockType> = Extract<EmailBlock, { type: T }>;
 const make = <T extends BlockType>(type: T, patch: Partial<BlockOf<T>> = {}) => ({ ...createBlock(type), ...patch }) as BlockOf<T>;
@@ -25,6 +26,11 @@ const text = (...lines: string[]) => make('text', { html: paragraphs(...lines) }
 const button = (label: string, href: string, patch: Partial<BlockOf<'button'>> = {}) => make('button', { label, href, ...patch });
 const steps = (marker: 'number' | 'check', ...items: [string, string][]) =>
   make('checklist', { marker, items: items.map(([itemTitle, itemText], index) => ({ id: `item-${index}`, title: itemTitle, text: itemText })) });
+/** A compact card with the course's own artwork at the side, for listing several courses. */
+const courseCard = (file: string, courseTitle: string, description: string) => {
+  const imageSrc = `/email/courses/${file}.jpg`;
+  return make('course', { title: courseTitle, description, imageSrc, imageAlt: brandAsset(imageSrc)?.alt ?? '', href: '', buttonLabel: '', layout: 'side', paddingTop: 6, paddingBottom: 6 });
+};
 const callout = (tone: BlockOf<'callout'>['tone'], patch: Partial<BlockOf<'callout'>>) =>
   make('callout', { tone, fill: CALLOUT_TONES[tone].fill, accent: CALLOUT_TONES[tone].accent, label: '', ...patch });
 const footer = (reason: string, patch: Partial<BlockOf<'footer'>> = {}) => make('footer', { html: paragraphs(reason), ...patch });
@@ -47,34 +53,40 @@ interface Starter {
   preheader: string;
   parentSubject?: string;
   parentPreheader?: string;
+  replyTo?: string;
   blocks: EmailBlock[];
 }
-
-const featuredCourse = COURSE_CATALOG.find((course) => course.title === 'Relationships, Boundaries & Social Skills') ?? COURSE_CATALOG[0];
 
 const starters: Starter[] = [
   {
     id: 'holiday-launch',
-    name: 'Holiday greeting and launch news',
-    description: 'A warm seasonal hello that tells families courses are on the way. Set the launch date before sending.',
+    name: 'Holiday launch announcement',
+    description: 'Tells pre-enrolled families that the first three courses open December 25. The first of the two launch emails.',
     category: 'Announcements',
     audience: 'both',
-    subject: 'Happy holidays from Ignite!',
-    preheader: 'A warm hello, and a peek at what’s coming.',
+    subject: 'Your Ignite courses open December 25!',
+    preheader: 'Three brand new courses go live, all completely free.',
+    replyTo: ORGANIZATION.contactEmail,
     blocks: [
       logo(),
-      banner('/email/scenes/winter.jpg'),
-      title('Happy holidays from Ignite!'),
-      only('student', text('Hi {{first_name}},', 'Thank you for pre-enrolling with Ignite. Wherever you’re spending the break, we hope it’s a cozy one.')),
-      only('parent', text('Hi {{first_name}},', 'Thank you for pre-enrolling {{student_name}} with Ignite. We hope your family has a warm and restful break.')),
+      banner('/email/Launch.jpg'),
+      title('Your Ignite courses open December 25!'),
+      text(
+        'Hi {{first_name}},',
+        'The wait is almost over! This holiday season, Ignite is opening its very first self-paced courses, and you’re among the first to get in.',
+        'On December 25, three brand new courses go live, all completely free:',
+      ),
+      courseCard('relationships', 'Relationships, Boundaries & Social Skills', 'Learn to speak up for yourself, make great friends, and handle peer pressure with confidence.'),
+      courseCard('financial-literacy', 'Intro to Economics & Financial Literacy', 'Discover how money really works, from your first budget to spotting a scam.'),
+      courseCard('leadership', 'Leadership, Teamwork & Conflict Resolution', 'Lead your own fictional club and learn how great teams work together.'),
+      text('Each course has six weeks of slideshows, games, real-life stories and a final project you’ll be proud of. Go at your own pace, about 4 hours a week, whenever it suits you.'),
       callout('announcement', {
-        label: 'Coming up',
-        title: 'Our courses are getting ready to open',
-        html: paragraphs('Our student team is building free courses in practical life skills, from managing your time to understanding money.', '<strong>Launch date:</strong> {{launch_date}}'),
+        title: 'Get ready now',
+        html: paragraphs('Create your account today so you can jump in the moment we open. It takes two minutes. Students under 13 should sign up with a parent’s email.'),
       }),
-      text('We’ll email you as soon as enrollment opens. Until then, take a look at the courses we’re building.'),
-      button('Explore the courses', `${ORGANIZATION.website}/program`),
-      text(`Warmly,<br>${SIGN_OFF}`),
+      button('Create my account', '{{account_setup_link}}'),
+      text('<strong>Bonus:</strong> hit reply and tell us one thing you hope to learn. We read every message!'),
+      text(`See you on the 25th,<br>${SIGN_OFF}`),
       end(),
       footer(REASON.preEnrolled),
     ],
@@ -243,21 +255,30 @@ const starters: Starter[] = [
   },
   {
     id: 'course-opening',
-    name: 'Course opening announcement',
-    description: 'Announces that a course is open. Choose the course in the Course card block before sending.',
+    name: 'Launch day: courses are open',
+    description: 'Tells families the first courses are open. The second of the two launch emails, written to send on December 25.',
     category: 'Courses',
     audience: 'both',
-    subject: 'A new Ignite course is open',
-    preheader: 'It’s free, and enrollment is open now.',
+    subject: 'Ignite is live! Your first course is waiting',
+    preheader: 'Ignite’s first courses are officially open.',
+    replyTo: ORGANIZATION.contactEmail,
     blocks: [
       logo(),
-      title('A new course is open!', { paddingTop: 34 }),
-      text('Hi {{first_name}},', 'Enrollment just opened for a new Ignite course. Like every Ignite course, it’s free.'),
-      make('course', { ...featuredCourse, href: '{{dashboard_link}}', buttonLabel: 'View course' }),
-      callout('highlight', { title: 'Start date', html: paragraphs('{{launch_date|To be announced}}') }),
-      button('Enroll now', '{{dashboard_link}}'),
+      sol('celebrate'),
+      title('Ignite is live!', { align: 'center', paddingTop: 18 }),
+      text('Hi {{first_name}},', 'Today’s the day! Ignite’s first courses are officially open, and we couldn’t be more excited to learn with you.'),
+      text(`<strong>Start now:</strong> log in at <a href="${ORGANIZATION.learningHub}">learn.ignitefindyourfire.org</a> and pick your course.`),
+      button('Log in and pick my course', '{{dashboard_link}}'),
+      text('<strong>New here?</strong> Create your free account in two minutes.'),
+      button('Create my free account', '{{account_setup_link}}', { variant: 'outline' }),
+      callout('highlight', {
+        title: 'Not sure where to begin?',
+        html: paragraphs('Open Week 1, flip through the slideshow, and play the Kahoot. It’s the fastest way to get hooked.'),
+      }),
+      text('This is just the beginning. More courses are coming in the new year, and your feedback will shape every one of them. Tell us what you love and what we can do better!'),
+      text(`Happy holidays, and welcome to Ignite!<br>${SIGN_OFF}`),
       end(),
-      footer(REASON.learning),
+      footer(REASON.preEnrolled),
     ],
   },
   {
@@ -381,7 +402,7 @@ function build(starter: Starter): EmailTemplate {
   return {
     ...createTemplate(starter.name, starter.category),
     id: starter.id, starterId: starter.id, description: starter.description, audience: starter.audience,
-    subject: starter.subject, preheader: starter.preheader,
+    subject: starter.subject, preheader: starter.preheader, replyTo: starter.replyTo ?? '',
     parentSubject: starter.parentSubject ?? '', parentPreheader: starter.parentPreheader ?? '',
     blocks, createdAt: STARTER_DATE, updatedAt: STARTER_DATE,
   };

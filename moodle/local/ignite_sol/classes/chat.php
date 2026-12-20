@@ -7,7 +7,7 @@ defined('MOODLE_INTERNAL') || die();
 
 /** One exchange with Sol: check the student may ask, gather the lesson, ask the service, keep the record. */
 final class chat {
-    public const MODES = ['ask', 'explain', 'simpler', 'example', 'translate', 'stuck', 'draft'];
+    public const MODES = ['ask', 'explain', 'simpler', 'example', 'translate', 'summary', 'stuck', 'draft'];
 
     /** Languages a student can ask Sol to use, as Sol is told them and as the student reads them. */
     public const LANGUAGES = ['English' => 'English', 'Urdu' => 'اردو', 'Hindi' => 'हिन्दी', 'Bangla' => 'বাংলা',
@@ -58,7 +58,15 @@ final class chat {
         if (limits::state(limits::spent(), limits::budget()) === 'over') {
             return self::result('paused', $state);
         }
+        if ($language !== (string)get_user_preferences('local_ignite_sol_lang', '')) {
+            set_user_preference('local_ignite_sol_lang', $language);
+        }
+        // Sol, and a lesson's Google file, can take a while. Let the student's other pages load meanwhile.
+        \core\session\manager::write_close();
         $place = place::describe($context);
+        if ($mode === 'summary' && $place['content'] === '') {
+            return self::result('nopage', $state);
+        }
         if ($mode === 'draft' && $draft === '') {
             $draft = $place['activityType'] === 'assign' ? place::submission($place['instance'], $userid) : '';
             if ($draft === '') {
@@ -68,13 +76,9 @@ final class chat {
                 return self::result('toolong', $state);
             }
         }
-        if ($language !== (string)get_user_preferences('local_ignite_sol_lang', '')) {
-            set_user_preference('local_ignite_sol_lang', $language);
-        }
-
         $payload = ['mode' => $mode, 'message' => $message, 'selection' => $selection, 'draft' => $draft,
             'hintLevel' => max(1, min(3, (int)$params['hintlevel'])), 'language' => $language,
-            'place' => array_intersect_key($place, array_flip(['course', 'section', 'activity', 'activityType', 'graded', 'content', 'rubric'])),
+            'place' => array_intersect_key($place, array_flip(place::SENT)),
             'history' => self::history($state['thread'], $userid)];
         $row = (object)['userid' => $userid, 'courseid' => $place['courseid'], 'cmid' => $place['cmid'],
             'thread' => $state['thread'], 'mode' => $mode, 'question' => $mode === 'draft' ? $draft : $message,
@@ -82,8 +86,6 @@ final class chat {
             'lang' => $language === '' ? null : $language, 'model' => null, 'inputtokens' => 0, 'outputtokens' => 0,
             'costmicros' => 0, 'timecreated' => time()];
 
-        // Sol can take a while. Let the student's other pages load meanwhile.
-        \core\session\manager::write_close();
         try {
             $reply = client::ask($payload);
         } catch (\Throwable $error) {
@@ -154,6 +156,9 @@ final class chat {
         $question = trim((string)$row->question);
         if ($row->mode === 'draft') {
             return 'I shared a draft of my work and asked for feedback.';
+        }
+        if ($row->mode === 'summary') {
+            return 'Summarise this page for me.';
         }
         if ($row->mode === 'stuck') {
             return trim("I'm stuck. " . text::clip($question, 1500));

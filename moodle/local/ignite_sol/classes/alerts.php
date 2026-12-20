@@ -5,21 +5,22 @@ namespace local_ignite_sol;
 
 defined('MOODLE_INTERNAL') || die();
 
-/** Notices to adults: the safeguarding lead about a worrying conversation, administrators about the budget. */
+/** Notices: to the safeguarding lead, to staff, to administrators about the budget, and to a student about their own work. */
 final class alerts {
     /**
-     * Tell the safeguarding lead that a conversation needs them. The notice carries a link only: the student's
-     * name and words stay in Moodle, behind sign-in.
+     * Tell the safeguarding lead that a conversation, a piece of work or a forum post needs them. The notice carries a
+     * link only: the student's name and words stay in Moodle, behind sign-in.
      */
-    public static function safeguarding(int $thread, string $coursename): void {
+    public static function safeguarding(int $id, string $coursename, bool $work = false): void {
         $lead = access::lead();
         if (!$lead) {
-            error_log('Ignite Sol: a conversation needs the safeguarding lead, but nobody is named in the settings.');
+            error_log('Ignite Sol: something needs the safeguarding lead, but nobody is named in the settings.');
             return;
         }
         self::send($lead, 'safeguarding', get_string('alert_subject', 'local_ignite_sol'),
-            get_string('alert_body', 'local_ignite_sol', $coursename),
-            new \moodle_url('/local/ignite_sol/logs.php', ['thread' => $thread]));
+            get_string($work ? 'alert_body_work' : 'alert_body', 'local_ignite_sol', $coursename),
+            $work ? new \moodle_url('/local/ignite_sol/queue.php', ['id' => $id])
+                : new \moodle_url('/local/ignite_sol/logs.php', ['thread' => $id]));
     }
 
     /** Tell administrators once when the month's spend passes four fifths of the budget, and once when it is spent. */
@@ -41,7 +42,42 @@ final class alerts {
         }
     }
 
-    private static function send(\stdClass $to, string $name, string $subject, string $body, \moodle_url $url): void {
+    /** Tell staff that a piece of work or a forum post is waiting for a person. */
+    public static function review(int $id, string $kind, int $courseid, string $note, ?int $now = null): void {
+        global $DB;
+        // At most one notice every half hour: when the service is away or the budget is spent, many items arrive together.
+        $now ??= time();
+        if ((int)get_config('local_ignite_sol', 'reviewnotice') > $now - 1800) {
+            return;
+        }
+        set_config('reviewnotice', $now, 'local_ignite_sol');
+        $detail = (object)['count' => $DB->count_records('local_ignite_sol_work', ['state' => 'review']),
+            'what' => get_string('kind_' . $kind, 'local_ignite_sol'),
+            'course' => format_string((string)$DB->get_field('course', 'fullname', ['id' => $courseid])),
+            'why' => get_string('note_' . $note, 'local_ignite_sol')];
+        $staff = get_admins();
+        foreach (get_users_by_capability(\context_system::instance(), 'local/ignite_sol:manage') as $user) {
+            $staff[$user->id] = $user;
+        }
+        $told = [];
+        foreach ($staff as $user) {
+            if (empty($told[$user->id])) {
+                $told[$user->id] = true;
+                self::send($user, 'review', get_string('review_subject', 'local_ignite_sol'),
+                    get_string('review_body', 'local_ignite_sol', $detail), new \moodle_url('/local/ignite_sol/queue.php', ['id' => $id]));
+            }
+        }
+    }
+
+    /** Tell a student something about their own work or post. */
+    public static function student(int $userid, string $name, string $subject, string $body, \moodle_url $url): void {
+        $user = \core_user::get_user($userid);
+        if ($user && !$user->deleted) {
+            self::send($user, $name, $subject, $body, $url, get_string('open', 'local_ignite_sol'));
+        }
+    }
+
+    private static function send(\stdClass $to, string $name, string $subject, string $body, \moodle_url $url, ?string $urlname = null): void {
         $message = new \core\message\message();
         $message->component = 'local_ignite_sol';
         $message->name = $name;
@@ -55,11 +91,11 @@ final class alerts {
         $message->fullmessageformat = FORMAT_PLAIN;
         $message->fullmessagehtml = text_to_html($body, false, false, true);
         $message->contexturl = $url->out(false);
-        $message->contexturlname = get_string('logs', 'local_ignite_sol');
+        $message->contexturlname = $urlname ?? get_string('logs', 'local_ignite_sol');
         try {
             message_send($message);
         } catch (\Throwable $error) {
-            // The student already has their answer and the help card. The flag stays in the chat log.
+            // What was decided is already saved, and shows on the staff pages.
             error_log('Ignite Sol: could not send a ' . $name . ' notice.');
         }
     }

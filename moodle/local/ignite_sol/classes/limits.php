@@ -30,8 +30,10 @@ final class limits {
     /** This month's estimated spend, in millionths of a dollar. */
     public static function spent(?int $now = null): int {
         global $DB;
-        return (int)$DB->get_field_sql('SELECT COALESCE(SUM(costmicros), 0) FROM {local_ignite_sol_msg} WHERE timecreated >= ?',
-            [self::month_start($now ?? time())]);
+        $since = self::month_start($now ?? time());
+        // Chats, and the work and forum posts Sol has checked.
+        return (int)$DB->get_field_sql('SELECT COALESCE(SUM(costmicros), 0) FROM {local_ignite_sol_msg} WHERE timecreated >= ?', [$since])
+            + (int)$DB->get_field_sql('SELECT COALESCE(SUM(costmicros), 0) FROM {local_ignite_sol_work} WHERE timemodified >= ?', [$since]);
     }
 
     /** The monthly budget in millionths of a dollar. Zero means no budget is set. */

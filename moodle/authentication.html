@@ -4,9 +4,9 @@
     const isSignup = document.body.id === 'page-login-signup';
     if (!isSignup && document.body.id !== 'page-login-index') return;
 
+    const backgrounds = __IGNITE_SEASONAL_BACKGROUNDS__;
     const page = document.getElementById('page');
     if (page && !page.dataset.igniteSeason) {
-        const backgrounds = __IGNITE_SEASONAL_BACKGROUNDS__;
         const monthInLondon = new Intl.DateTimeFormat('en-GB', {
             timeZone: 'Europe/London', month: 'numeric',
         });
@@ -30,6 +30,96 @@
         document.addEventListener('visibilitychange', () => {
             if (!document.hidden) updateSeason();
         });
+    }
+
+    // Pre-launch lock: until launch, students see the announcement and its countdown, while
+    // staff continue to the usual form. Launch is midnight Pacific on December 25, 2026.
+    const launch = new Date('2026-12-25T00:00:00-08:00');
+    const form = !isSignup && Date.now() < launch ? document.querySelector('.login-container .loginform') : null;
+    const staffKey = 'ignite-staff-login';
+    const isStaff = () => {
+        try { return sessionStorage.getItem(staffKey) === '1'; } catch { return false; }
+    };
+    // Returning staff, or a message such as a wrong password, go straight to the form.
+    if (form && !document.getElementById('ignite-launch-lock') && !isStaff() && !form.querySelector('.alert')) {
+        const element = (tag, className = '', text = '') => {
+            const node = document.createElement(tag);
+            node.className = className;
+            node.textContent = text;
+            return node;
+        };
+        const lock = element('section', 'ignite-launch-lock');
+        lock.id = 'ignite-launch-lock';
+        lock.setAttribute('aria-labelledby', 'ignite-launch-lock-title');
+
+        const art = element('img', 'ignite-launch-lock-art');
+        art.src = backgrounds.launch;
+        art.alt = 'Sol bursting through confetti at a snowy holiday market while other flame mascots celebrate under fireworks.';
+        art.width = 3168;
+        art.height = 1344;
+
+        const badge = element('span', 'ignite-launch-lock-badge');
+        badge.setAttribute('aria-hidden', 'true');
+        const day = new Intl.DateTimeFormat('en-US', {
+            timeZone: 'America/Los_Angeles', month: 'long', day: 'numeric',
+        }).format(launch);
+        const title = element('h1', 'h2', `Launching ${day}`);
+        title.id = 'ignite-launch-lock-title';
+
+        const countdown = element('div', 'ignite-launch-lock-countdown');
+        countdown.setAttribute('role', 'timer');
+        countdown.setAttribute('aria-label', 'Time until launch');
+        const units = [['day', 86400000], ['hour', 3600000], ['minute', 60000], ['second', 1000]].map(([name, size], index) => {
+            if (index) {
+                const colon = element('span', 'ignite-launch-lock-colon', ':');
+                colon.setAttribute('aria-hidden', 'true');
+                countdown.append(colon);
+            }
+            const unit = element('span', 'ignite-launch-lock-unit');
+            const value = element('strong');
+            const label = element('span');
+            unit.append(value, label);
+            countdown.append(unit);
+            return { name, size, value, label };
+        });
+
+        let timer;
+        const open = () => {
+            clearTimeout(timer);
+            document.body.classList.remove('ignite-launch-locked');
+            lock.remove();
+        };
+        const tick = () => {
+            let left = launch - Date.now();
+            // At launch the announcement gives way to the form, even on a page left open.
+            if (left <= 0) {
+                open();
+                return;
+            }
+            for (const unit of units) {
+                const count = Math.floor(left / unit.size);
+                left -= count * unit.size;
+                unit.value.textContent = unit.name === 'day' ? String(count) : String(count).padStart(2, '0');
+                unit.label.textContent = count === 1 ? unit.name : `${unit.name}s`;
+            }
+            timer = setTimeout(tick, 1000 - Date.now() % 1000);
+        };
+
+        const staff = element('button', 'btn ignite-launch-lock-staff', 'I am part of Ignite staff');
+        staff.type = 'button';
+        staff.addEventListener('click', () => {
+            try { sessionStorage.setItem(staffKey, '1'); } catch { /* The form still opens for this visit. */ }
+            open();
+            document.getElementById('username')?.focus();
+        });
+
+        const content = element('div', 'ignite-launch-lock-body');
+        content.append(badge, title, countdown,
+            element('p', 'text-muted mb-4', 'Student access is locked until launch. See you then!'), staff);
+        lock.append(art, content);
+        form.before(lock);
+        document.body.classList.add('ignite-launch-locked');
+        tick();
     }
 
     if (!isSignup) return;

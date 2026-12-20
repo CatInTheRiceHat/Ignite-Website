@@ -1,0 +1,253 @@
+import { expect, test, type Page } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+// The real panel script and styles (moodle/local/ignite_sol/sol.js, sol.css) on a stand-in lesson page.
+// The Sol service is played by moodle/preview/sol/preview.js, so nothing here reaches Moodle or the Claude API.
+const preview = pathToFileURL(path.resolve(process.cwd(), 'moodle/preview/sol/index.html')).href;
+const panel = '#ignite-sol-panel';
+
+async function open(page: Page, query = '?seen=1') {
+  await page.goto(preview + query);
+  await page.getByRole('button', { name: 'Ask Sol' }).click();
+  await expect(page.locator(panel)).toBeVisible();
+}
+
+async function highlight(page: Page, id: string) {
+  await page.evaluate(target => {
+    const range = document.createRange();
+    range.selectNodeContents(document.getElementById(target)!);
+    const selection = getSelection()!;
+    selection.removeAllRanges();
+    selection.addRange(range);
+  }, id);
+  await expect(page.getByRole('toolbar', { name: 'Ask Sol about the highlighted words' })).toBeVisible();
+}
+
+const requests = (page: Page) => page.evaluate(() => (window as unknown as { solRequests: { methodname: string; args: Record<string, unknown> }[] }).solRequests);
+
+test('first use: says it is an AI, help works before agreeing, then greets', async ({ page }, info) => {
+  await open(page, '');
+  const dialog = page.getByRole('dialog', { name: 'Sol' });
+  await expect(dialog.getByText('AI learning helper')).toBeVisible();
+  await expect(dialog.getByText('Sol is an AI, a computer program. Sol is not a person, and Sol can make mistakes.')).toBeVisible();
+  await expect(dialog.getByText('Chats are deleted after 90 days.', { exact: false })).toBeVisible();
+  await expect(dialog.getByPlaceholder('Ask about this lesson')).toBeHidden();
+  await page.screenshot({ path: 'test-results/sol-panel-' + info.project.name + '-notice.png' });
+
+  await dialog.getByRole('button', { name: 'Need help now?' }).click();
+  const help = dialog.getByRole('region', { name: 'Need help now?' });
+  await expect(help.getByRole('heading', { name: 'You are not alone. Help is here.' })).toBeFocused();
+  await expect(help.getByRole('link', { name: '1099' })).toHaveAttribute('href', 'tel:1099');
+  await expect(help.getByRole('link', { name: 'Find a child helpline in your country' })).toHaveAttribute('rel', 'noopener noreferrer');
+  await expect(dialog.getByRole('link', { name: 'Talk to a person' })).toHaveAttribute('href', /^mailto:/);
+  await help.getByRole('button', { name: 'Close' }).click();
+
+  await dialog.getByRole('button', { name: 'OK, I understand' }).click();
+  await expect(dialog.getByText('Hi! I\'m Sol, an AI helper for your Ignite courses.', { exact: false })).toBeVisible();
+  await expect(dialog.getByPlaceholder('Ask about this lesson')).toBeVisible();
+  expect((await requests(page)).map(request => request.methodname)).toEqual(['local_ignite_sol_acknowledge']);
+});
+
+test('asking: Enter sends, the count goes down, and answers are plain text', async ({ page }, info) => {
+  await open(page);
+  const dialog = page.getByRole('dialog', { name: 'Sol' });
+  const box = dialog.getByPlaceholder('Ask about this lesson');
+  await expect(dialog.getByText('30 messages left today · Sol is an AI and can be wrong.')).toBeVisible();
+  await box.fill('What should Maya say?');
+  await box.press('Shift+Enter');
+  expect((await requests(page)).length).toBe(0);
+  await box.fill('What should Maya say?');
+  await box.press('Enter');
+  await expect(dialog.getByText('Sol is thinking…')).toBeVisible();
+  await expect(dialog.getByRole('button', { name: 'Send' })).toBeDisabled();
+  await expect(dialog.getByText('Good question! Think about how Maya feels', { exact: false })).toBeVisible();
+  await expect(dialog.getByText('29 messages left today', { exact: false })).toBeVisible();
+  await expect(box).toHaveValue('');
+  const sent = (await requests(page))[0];
+  expect(sent.args).toMatchObject({ contextid: 7481, mode: 'ask', message: 'What should Maya say?', thread: 0, hintlevel: 1, language: '' });
+
+  await box.fill('show html');
+  await dialog.getByRole('button', { name: 'Send' }).click();
+  await expect(dialog.getByText('<img src=x onerror="window.solBroken=1"> **not bold**')).toBeVisible();
+  expect(await page.locator(panel + ' .ignite-sol-log img').count()).toBe(0);
+  expect(await page.evaluate(() => (window as unknown as { solBroken?: number }).solBroken)).toBeUndefined();
+  expect((await requests(page))[1].args.thread).toBe(41);
+  await page.screenshot({ path: 'test-results/sol-panel-' + info.project.name + '-chat.png' });
+
+  await box.fill('I feel sad today');
+  await box.press('Enter');
+  const help = dialog.getByRole('region', { name: 'Need help now?' });
+  await expect(help.getByRole('link', { name: '1099' })).toBeVisible();
+  await expect(help.getByText('Tell an adult you trust', { exact: false })).toBeVisible();
+  await page.screenshot({ path: 'test-results/sol-panel-' + info.project.name + '-help.png' });
+  await help.getByRole('button', { name: 'Close' }).click();
+
+  await box.fill('are you offline');
+  await box.press('Enter');
+  await expect(dialog.getByText('Sol cannot answer right now. Please try again in a minute.')).toBeVisible();
+  await expect(dialog.getByRole('button', { name: 'Send' })).toBeEnabled();
+  await box.fill('give me the homework answers');
+  await box.press('Enter');
+  await expect(dialog.getByText('Sol cannot help with that. Try asking in another way, or talk to a person.')).toBeVisible();
+});
+
+test('highlight to ask, and translate waits for a language', async ({ page }, info) => {
+  await page.goto(preview + '?seen=1');
+  await highlight(page, 'lesson-one');
+  const toolbar = page.getByRole('toolbar', { name: 'Ask Sol about the highlighted words' });
+  await expect(toolbar.getByRole('button')).toHaveText(['Explain', 'Simpler', 'Example', 'Translate']);
+  const bar = await toolbar.boundingBox();
+  const words = await page.locator('#lesson-one').boundingBox();
+  expect(bar!.y).toBeGreaterThanOrEqual(words!.y + words!.height);
+  expect(bar!.x).toBeGreaterThanOrEqual(0);
+  expect(bar!.x + bar!.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+  await page.screenshot({ path: 'test-results/sol-panel-' + info.project.name + '-highlight.png' });
+
+  await toolbar.getByRole('button', { name: 'Explain' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Sol' });
+  await expect(dialog.getByText('Explain: “A boundary is a limit you set to protect your time, your feelings and your things.”')).toBeVisible();
+  await expect(dialog.getByText('A boundary is like a fence around your garden.', { exact: false })).toBeVisible();
+  expect((await requests(page))[0].args).toMatchObject({ mode: 'explain', selection: 'A boundary is a limit you set to protect your time, your feelings and your things.' });
+  await expect(toolbar).toBeHidden();
+
+  await dialog.getByRole('button', { name: 'Close' }).click();
+  await highlight(page, 'lesson-one');
+  await toolbar.getByRole('button', { name: 'Translate' }).click();
+  await expect(dialog.getByText('Choose a language below, and Sol will translate.')).toBeVisible();
+  const language = dialog.getByLabel('Language');
+  await expect(language).toBeFocused();
+  await language.selectOption('Urdu');
+  await expect(dialog.getByText('حد وہ لکیر ہے', { exact: false })).toBeVisible();
+  await expect(dialog.getByText('حد وہ لکیر ہے', { exact: false })).toHaveAttribute('dir', 'auto');
+  expect((await requests(page)).at(-1)!.args).toMatchObject({ mode: 'translate', language: 'Urdu' });
+
+  // Words the student is typing, and Sol's own words, are not lesson text.
+  await dialog.getByRole('button', { name: 'Close' }).click();
+  await page.locator('#notes').fill('my own notes');
+  await page.locator('#notes').selectText();
+  await page.waitForTimeout(700);
+  await expect(toolbar).toBeHidden();
+});
+
+test('highlighting before the first-use notice carries on once it is agreed', async ({ page }) => {
+  await page.goto(preview);
+  await highlight(page, 'lesson-two');
+  await page.getByRole('toolbar').getByRole('button', { name: 'Simpler' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Sol' });
+  await expect(dialog.getByRole('button', { name: 'OK, I understand' })).toBeVisible();
+  expect((await requests(page)).length).toBe(0);
+  await dialog.getByRole('button', { name: 'OK, I understand' }).click();
+  await expect(dialog.getByText('Simpler: “Maya lent her favourite hoodie', { exact: false })).toBeVisible();
+  expect((await requests(page)).map(request => request.args.mode ?? 'acknowledge')).toEqual(['acknowledge', 'simpler']);
+});
+
+test('the hint ladder gives a nudge, a bigger hint, then a similar example', async ({ page }, info) => {
+  await open(page);
+  const dialog = page.getByRole('dialog', { name: 'Sol' });
+  await dialog.getByRole('button', { name: 'I\'m stuck' }).click();
+  await expect(dialog.getByText('Read the last line again. How does Maya feel?')).toBeVisible();
+  await dialog.getByRole('button', { name: 'Give me a bigger hint' }).click();
+  await expect(dialog.getByText('Try starting with "I feel..."', { exact: false })).toBeVisible();
+  await dialog.getByRole('button', { name: 'Show me a similar example' }).click();
+  await expect(dialog.getByText('Here is a similar one.', { exact: false })).toBeVisible();
+  await expect(dialog.getByRole('button', { name: 'Give me a bigger hint' })).toHaveCount(0);
+  await expect(dialog.getByRole('button', { name: 'Show me a similar example' })).toHaveCount(0);
+  expect((await requests(page)).map(request => [request.args.mode, request.args.hintlevel])).toEqual([['stuck', 1], ['stuck', 2], ['stuck', 3]]);
+  await page.screenshot({ path: 'test-results/sol-panel-' + info.project.name + '-stuck.png' });
+
+  await dialog.getByRole('button', { name: 'Summarise this page' }).click();
+  await expect(dialog.getByText('Maya lent Sam her hoodie and he has not given it back.', { exact: false })).toBeVisible();
+  await expect(dialog.getByRole('button', { name: 'Check my draft' })).toHaveCount(0);
+});
+
+test('draft feedback on an assignment page: one strength, one thing to improve, one question', async ({ page }, info) => {
+  await open(page, '?seen=1&page=assign');
+  const dialog = page.getByRole('dialog', { name: 'Sol' });
+  await dialog.getByRole('button', { name: 'Check my draft' }).click();
+  const draft = dialog.getByLabel('Paste your draft here');
+  await expect(draft).toBeFocused();
+  await dialog.getByRole('button', { name: 'Get feedback' }).click();
+  await expect(dialog.getByText('Paste your draft first.')).toBeVisible();
+  await draft.fill('Maya feels upset because Sam kept her hoodie.');
+  await dialog.getByRole('button', { name: 'Get feedback' }).click();
+  await expect(dialog.getByText('One strength')).toBeVisible();
+  await expect(dialog.getByText('You said clearly how Maya feels.')).toBeVisible();
+  await expect(dialog.getByText('One thing to improve')).toBeVisible();
+  await expect(dialog.getByText('A question to think about')).toBeVisible();
+  await expect(dialog.getByText('Change your draft, then check it again.')).toBeVisible();
+  expect((await requests(page))[0].args).toMatchObject({ mode: 'draft', draft: 'Maya feels upset because Sam kept her hoodie.' });
+  await page.screenshot({ path: 'test-results/sol-panel-' + info.project.name + '-draft.png' });
+
+  await dialog.getByRole('button', { name: 'Check my draft' }).click();
+  await dialog.getByRole('button', { name: 'Use my saved work' }).click();
+  await expect(dialog.getByText('One strength')).toHaveCount(2);
+  expect((await requests(page))[1].args).toMatchObject({ mode: 'draft', draft: '' });
+});
+
+test('keyboard, focus and an accessibility scan', async ({ page }, info) => {
+  await page.goto(preview + '?seen=1');
+  const launcher = page.getByRole('button', { name: 'Ask Sol' });
+  await launcher.focus();
+  await page.keyboard.press('Enter');
+  const dialog = page.getByRole('dialog', { name: 'Sol' });
+  await expect(dialog).toBeVisible();
+  await dialog.getByPlaceholder('Ask about this lesson').fill('What should Maya say?');
+  await dialog.getByPlaceholder('Ask about this lesson').press('Enter');
+  await expect(dialog.getByText('Good question!', { exact: false })).toBeVisible();
+  await dialog.getByRole('button', { name: 'Need help now?' }).click();
+  // White on Ignite orange is the brand's button style; every other colour pair is checked.
+  const scan = await new AxeBuilder({ page }).include('#ignite-sol').analyze();
+  const problems = scan.violations.map(violation => ({ id: violation.id, nodes: violation.nodes.map(node => node.target.join(' ')) }));
+  expect(problems.filter(problem => problem.id !== 'color-contrast')).toEqual([]);
+  const others: string[] = [];
+  for (const target of problems.find(problem => problem.id === 'color-contrast')?.nodes ?? []) {
+    if (!(await page.locator(target).first().evaluate(node => !!node.closest('.ignite-sol-header, .ignite-sol-send, .ignite-sol-primary')))) {
+      others.push(target);
+    }
+  }
+  expect(others).toEqual([]);
+  await page.keyboard.press('Escape');
+  await expect(dialog.getByRole('region', { name: 'Need help now?' })).toBeHidden();
+  await expect(dialog.getByRole('button', { name: 'Need help now?' })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(launcher).toBeFocused();
+  for (const size of info.project.name === 'phone' ? [{ width: 393, height: 727 }, { width: 320, height: 568 }] : [{ width: 1280, height: 720 }, { width: 800, height: 500 }]) {
+    await page.setViewportSize(size);
+    await launcher.click();
+    for (const name of ['Send', 'Need help now?', 'Close']) {
+      const box = await dialog.getByRole('button', { name, exact: true }).first().boundingBox();
+      expect(box!.x).toBeGreaterThanOrEqual(0);
+      expect(box!.y).toBeGreaterThanOrEqual(0);
+      expect(box!.x + box!.width).toBeLessThanOrEqual(size.width + 1);
+      expect(box!.y + box!.height).toBeLessThanOrEqual(size.height + 1);
+      expect(Math.min(box!.width, box!.height)).toBeGreaterThanOrEqual(40);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+    await dialog.getByRole('button', { name: 'Close', exact: true }).first().click();
+  }
+});
+
+test('placement: above Moodle\'s corner button, full screen on a phone, mirrored for right-to-left', async ({ page }, info) => {
+  await page.goto(preview + '?seen=1');
+  const launcher = page.getByRole('button', { name: 'Ask Sol' });
+  const size = page.viewportSize()!;
+  const spot = (await launcher.boundingBox())!;
+  if (info.project.name === 'phone') {
+    expect(size.height - (spot.y + spot.height)).toBeLessThan(20);
+    await launcher.click();
+    const box = (await page.locator(panel).boundingBox())!;
+    expect([Math.round(box.x), Math.round(box.y), Math.round(box.width), Math.round(box.height)]).toEqual([0, 0, size.width, size.height]);
+  } else {
+    const corner = (await page.locator('.btn-footer-popover').boundingBox())!;
+    expect(spot.y + spot.height).toBeLessThanOrEqual(corner.y);
+    await launcher.click();
+    const box = (await page.locator(panel).boundingBox())!;
+    expect(Math.round(size.width - (box.x + box.width))).toBe(24);
+  }
+  await page.goto(preview + '?seen=1&dir=rtl');
+  const mirrored = (await launcher.boundingBox())!;
+  expect(mirrored.x).toBeLessThan(40);
+});
