@@ -1,0 +1,61 @@
+<?php
+// This file is part of Moodle - https://moodle.org/
+// Licensed under the GNU GPL v3 or later.
+namespace local_ignite_sol;
+
+defined('MOODLE_INTERNAL') || die();
+
+/** Puts the Ask Sol button on course and activity pages for students who may use it. */
+final class panel {
+    /** Words the panel shows, kept in the language file under these names with a ui_ prefix. */
+    public const TEXT = ['launcher', 'title', 'subtitle', 'close', 'notice_title', 'notice_ai', 'notice_log', 'notice_private',
+        'notice_help', 'notice_agree', 'greeting', 'stuck', 'stuck_more', 'stuck_example', 'draft', 'draft_label', 'draft_send',
+        'draft_saved', 'draft_cancel', 'language', 'language_auto', 'placeholder', 'send', 'you', 'sol', 'thinking', 'explain',
+        'simpler', 'example', 'translate', 'toolbar', 'asked', 'strength', 'improve', 'question', 'revise', 'person', 'helpnow',
+        'help_title', 'help_fallback', 'help_directory', 'remaining', 'disclaimer', 'error_limited', 'error_paused',
+        'error_unavailable', 'error_refused', 'error_toolong', 'error_needslanguage', 'error_nodraft'];
+
+    public static function footer(\core\hook\output\before_footer_html_generation $hook): void {
+        global $OUTPUT, $PAGE, $USER;
+        try {
+            $context = $PAGE->context;
+        } catch (\Throwable $error) {
+            return;
+        }
+        if (!$context || !in_array($context->contextlevel, [CONTEXT_COURSE, CONTEXT_MODULE], true) ||
+                // Sol waits outside while a quiz is being taken.
+                preg_match('/^mod-quiz-(attempt|summary)/', (string)$PAGE->pagetype) ||
+                !access::can_use($context)) {
+            return;
+        }
+        $assignment = $context instanceof \context_module && $PAGE->cm && $PAGE->cm->modname === 'assign';
+        $text = [];
+        foreach (self::TEXT as $key) {
+            $text[$key] = get_string('ui_' . $key, 'local_ignite_sol');
+        }
+        $human = trim((string)get_config('local_ignite_sol', 'humanhelp'));
+        $data = [
+            'contextid' => (int)$context->id,
+            'sesskey' => sesskey(),
+            'service' => (new \moodle_url('/lib/ajax/service.php'))->out(false),
+            'acknowledged' => access::acknowledged(),
+            'language' => (string)get_user_preferences('local_ignite_sol_lang', ''),
+            'languages' => chat::LANGUAGES,
+            'assignment' => $assignment,
+            'hassubmission' => $assignment && place::submission((int)$PAGE->cm->instance, (int)$USER->id) !== '',
+            'remaining' => limits::remaining((int)$USER->id),
+            'limits' => array_intersect_key(client::LIMITS, array_flip(['message', 'selection', 'draft'])),
+            'mascot' => $OUTPUT->image_url('sol', 'local_ignite_sol')->out(false),
+            'human' => preg_match('~^(https://|mailto:)~', $human) ? $human : '',
+            'help' => help::current(),
+            'directory' => help::DIRECTORY,
+            'text' => $text,
+        ];
+        $version = get_config('local_ignite_sol', 'version');
+        $base = (new \moodle_url('/local/ignite_sol/'))->out(false);
+        $hook->add_html('<link rel="stylesheet" href="' . $base . 'sol.css?v=' . $version . '">' .
+            '<script type="application/json" id="ignite-sol-data">' .
+            json_encode($data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) . '</script>' .
+            '<script src="' . $base . 'sol.js?v=' . $version . '" defer></script>');
+    }
+}

@@ -197,8 +197,8 @@ const clip = (value: unknown) => {
 };
 
 export async function askMentor(config: MentorConfig, input: MentorInput, fetcher: typeof fetch = fetch): Promise<MentorReply> {
-  // The Moodle page waits on this call, so one retry at most and a limit well inside the function's 60 seconds.
-  const client = new Anthropic({ apiKey: config.apiKey, fetch: fetcher, timeout: 40000, maxRetries: 1 });
+  // The Moodle page waits on this call: two tries of 25 seconds at most stay inside the function's 60 seconds.
+  const client = new Anthropic({ apiKey: config.apiKey, fetch: fetcher, timeout: 25000, maxRetries: 1 });
   const messages: Anthropic.Beta.BetaMessageParam[] = [
     // The lesson comes first and is cached, so follow-up questions on the same page cost less.
     { role: 'user', content: [{ type: 'text', text: describePlace(input.place), cache_control: { type: 'ephemeral' } }] },

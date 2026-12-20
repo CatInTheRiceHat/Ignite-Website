@@ -1,0 +1,95 @@
+<?php
+// This file is part of Moodle - https://moodle.org/
+// Licensed under the GNU GPL v3 or later.
+namespace local_ignite_sol;
+
+defined('MOODLE_INTERNAL') || die();
+
+/** Who may talk to Sol, and whether Sol may be shown to anyone yet. */
+final class access {
+    /** Raise this when the first-use notice changes, so that every student reads the new one. */
+    public const NOTICE_VERSION = 1;
+
+    /** @var array|null What is still missing, worked out once for each page. */
+    private static $missing = null;
+
+    /** IDs of the courses Sol appears in. */
+    public static function courses(): array {
+        return array_values(array_filter(array_map('intval', explode(',', (string)get_config('local_ignite_sol', 'courses')))));
+    }
+
+    /** The adult who is told when a student's words suggest harm, or null while nobody is named. */
+    public static function lead(): ?\stdClass {
+        $value = trim((string)get_config('local_ignite_sol', 'safeguardinglead'));
+        if ($value === '') {
+            return null;
+        }
+        $user = \core_user::get_user_by_username($value) ?: \core_user::get_user_by_email($value);
+        return $user && !$user->deleted && !$user->suspended ? $user : null;
+    }
+
+    /**
+     * What must be in place before any student sees Sol: a reachable service, chosen courses, a pilot group,
+     * a named safeguarding lead, and a help list that an adult has confirmed. Empty when Sol is ready.
+     */
+    public static function missing(): array {
+        global $DB;
+        if (self::$missing !== null) {
+            return self::$missing;
+        }
+        $missing = [];
+        if (!preg_match('~^https://[^\s/]+/\S*$~D', (string)get_config('local_ignite_sol', 'backendurl')) ||
+                strlen((string)get_config('local_ignite_sol', 'secret')) < 32) {
+            $missing[] = 'backend';
+        }
+        if (!self::courses()) {
+            $missing[] = 'courses';
+        }
+        $cohort = (int)get_config('local_ignite_sol', 'pilotcohort');
+        if ($cohort < 1 || !$DB->record_exists('cohort', ['id' => $cohort])) {
+            $missing[] = 'cohort';
+        }
+        if (!self::lead()) {
+            $missing[] = 'lead';
+        }
+        if (!get_config('local_ignite_sol', 'helpconfirmed') || help::parse(help::configured())['errors']) {
+            $missing[] = 'help';
+        }
+        return self::$missing = $missing;
+    }
+
+    /** Staff who may read the chat log can also try Sol without joining the pilot group. */
+    public static function staff(): bool {
+        return has_capability('local/ignite_sol:viewlogs', \context_system::instance());
+    }
+
+    /** Whether the signed-in person may talk to Sol in this course or activity. */
+    public static function can_use(\context $context): bool {
+        global $CFG, $USER;
+        if (!get_config('local_ignite_sol', 'enabled') || !isloggedin() || isguestuser()) {
+            return false;
+        }
+        $course = $context->get_course_context(false);
+        if (!$course || !in_array((int)$course->instanceid, self::courses(), true) ||
+                !has_capability('local/ignite_sol:use', $context) || self::missing()) {
+            return false;
+        }
+        if (self::staff()) {
+            return true;
+        }
+        // Students are added to the pilot group by staff, once their parent or guardian has opted in.
+        require_once($CFG->dirroot . '/cohort/lib.php');
+        return cohort_is_member((int)get_config('local_ignite_sol', 'pilotcohort'), $USER->id);
+    }
+
+    public static function require_use(\context $context): void {
+        if (!self::can_use($context)) {
+            throw new \moodle_exception('notavailable', 'local_ignite_sol');
+        }
+    }
+
+    /** Whether the signed-in student has read that Sol is an AI and that chats are saved. */
+    public static function acknowledged(): bool {
+        return (int)get_user_preferences('local_ignite_sol_notice', 0) >= self::NOTICE_VERSION;
+    }
+}

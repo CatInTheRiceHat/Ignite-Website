@@ -14,6 +14,10 @@
       "handle": "filesystem"
     },
     {
+      "src": "/assets/(Continue|Last_Reminder|Unsubscribe)\\.jpg",
+      "dest": "/email/$1.jpg"
+    },
+    {
       "src": "/demo(/boundaries)?/?",
       "dest": "/demo/index.html"
     },

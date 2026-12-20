@@ -1,0 +1,79 @@
+import type { EmailTheme, FontKey, SocialPlatform } from './types';
+
+// The website palette from IGNITE_STYLE_GUIDE.md. Dark orange is for button depth only.
+export const BRAND = {
+  cream: '#FFF8F0',
+  orange: '#F07B2A',
+  orangeDark: '#D46A20',
+  charcoal: '#1A1A2E',
+  textLight: '#4A4A5E',
+  white: '#FFFFFF',
+  green: '#58CC02',
+  orangeTint: '#FFF1E4',
+  greenTint: '#EFFAE3',
+  warmBorder: '#F4E2D0',
+} as const;
+
+export const BRAND_SWATCHES: { name: string; value: string }[] = [
+  { name: 'Primary orange', value: BRAND.orange },
+  { name: 'Text charcoal', value: BRAND.charcoal },
+  { name: 'Text light', value: BRAND.textLight },
+  { name: 'Cream', value: BRAND.cream },
+  { name: 'Card white', value: BRAND.white },
+  { name: 'Orange tint', value: BRAND.orangeTint },
+  { name: 'Success green', value: BRAND.green },
+];
+
+// Web fonts load in Apple Mail and a few other apps. Gmail and Outlook use the fallbacks that follow.
+export const FONTS: Record<FontKey, { label: string; stack: string; google?: string; weight: number }> = {
+  rammetto: { label: 'Rammetto One (display)', stack: "'Rammetto One', 'Arial Black', 'Arial Bold', Arial, sans-serif", google: 'Rammetto+One', weight: 400 },
+  poppins: { label: 'Poppins (headings)', stack: "'Poppins', 'Trebuchet MS', 'Segoe UI', Helvetica, Arial, sans-serif", google: 'Poppins:wght@600;700', weight: 700 },
+  nunito: { label: 'Nunito (body)', stack: "'Nunito', 'Trebuchet MS', 'Segoe UI', Helvetica, Arial, sans-serif", google: 'Nunito:wght@400;700;800', weight: 700 },
+  arial: { label: 'Arial', stack: 'Arial, Helvetica, sans-serif', weight: 700 },
+  verdana: { label: 'Verdana', stack: 'Verdana, Geneva, sans-serif', weight: 700 },
+  georgia: { label: 'Georgia', stack: "Georgia, 'Times New Roman', serif", weight: 700 },
+};
+
+export const DEFAULT_THEME: EmailTheme = {
+  pageBackground: BRAND.cream,
+  cardBackground: BRAND.white,
+  cardBorder: BRAND.warmBorder,
+  text: BRAND.textLight,
+  heading: BRAND.charcoal,
+  accent: BRAND.orange,
+  link: BRAND.orange,
+  width: 600,
+  radius: 28,
+  displayFont: 'rammetto',
+  headingFont: 'poppins',
+  bodyFont: 'nunito',
+  baseSize: 17,
+};
+
+export const ORGANIZATION = {
+  name: 'Ignite Education',
+  shortName: 'Ignite',
+  website: 'https://ignitefindyourfire.org',
+  learningHub: 'https://learn.ignitefindyourfire.org',
+  preEnrollmentForm: 'https://forms.ignitefindyourfire.org/t/oqB8WMKbJ6us',
+  contactEmail: 'ignitefindyourfire@gmail.com',
+  tagline: 'Student-led. Mentor-powered. Free for every student.',
+} as const;
+
+// Proposed sender for Amazon SES. Nothing is sent from Email Studio yet.
+export const DEFAULT_SENDER = { name: 'Ignite Education', email: 'updates@ignitefindyourfire.org' } as const;
+
+/** Where exported emails load their images from. Site-relative paths such as /email/logo-full.png are joined to it. */
+export const DEFAULT_ASSET_BASE = ORGANIZATION.website;
+
+export const SOCIAL_PLATFORMS: Record<SocialPlatform, { label: string; placeholder: string }> = {
+  website: { label: 'Website', placeholder: 'https://ignitefindyourfire.org' },
+  email: { label: 'Email', placeholder: 'mailto:ignitefindyourfire@gmail.com' },
+  instagram: { label: 'Instagram', placeholder: 'https://instagram.com/…' },
+  tiktok: { label: 'TikTok', placeholder: 'https://tiktok.com/@…' },
+  youtube: { label: 'YouTube', placeholder: 'https://youtube.com/@…' },
+  linkedin: { label: 'LinkedIn', placeholder: 'https://linkedin.com/company/…' },
+  facebook: { label: 'Facebook', placeholder: 'https://facebook.com/…' },
+  x: { label: 'X', placeholder: 'https://x.com/…' },
+  discord: { label: 'Discord', placeholder: 'https://discord.gg/…' },
+};
