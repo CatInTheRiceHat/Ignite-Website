@@ -6,12 +6,15 @@ namespace local_ignite;
 defined('MOODLE_INTERNAL') || die();
 
 /**
- * Home's "Your courses": a panel for each of the learner's courses, with a trail of the course's weeks along
- * the bottom. The panels take the place of Moodle's Course overview on Home.
+ * Home's "Your courses": a card for each of the learner's courses, with the next few stops of the course's trail
+ * of weeks along the bottom. The cards take the place of Moodle's Course overview on Home.
  */
 final class my_courses {
     /** The panels the Ignite block has handed on, to be shown on Home under Moodle's own blocks. */
     public static array $handed = [];
+
+    /** How many stops of a course's trail a card shows. */
+    private const SHOWN = 3;
 
     /**
      * A section's name as a short label and the rest of it: "Week 1: What Makes a Leader?" gives "Week 1" and
@@ -75,6 +78,27 @@ final class my_courses {
     }
 
     /**
+     * The few stops a card shows, out of a whole trail: the one the learner is at and the ones after it. Near the
+     * end of a course, and in a finished one, they are its last few. Also says whether the trail goes on before
+     * and after them.
+     */
+    public static function shown(array $stops, bool $complete): array {
+        $from = $complete ? count($stops) : 0;
+        foreach ($complete ? [] : $stops as $index => $stop) {
+            if ($stop['here']) {
+                $from = $index;
+                break;
+            }
+            // With nowhere marked, the furthest stop the trail is lit to.
+            if ($stop['litin']) {
+                $from = $index;
+            }
+        }
+        $from = max(0, min($from, count($stops) - self::SHOWN));
+        return [array_slice($stops, $from, self::SHOWN), $from > 0, $from + self::SHOWN < count($stops)];
+    }
+
+    /**
      * One course's panel. $course is dashboard::course()'s reading of the course, $facts its catalog card, and
      * $sections its sections in order, each with its counts and the ids of the activities in it. $visited is the
      * activity the learner last opened in the course, where Moodle has a record of one: its cmid, name and url.
@@ -119,11 +143,11 @@ final class my_courses {
             }
         }
         $teachers = array_values($facts['teachers'] ?? []);
-        $stops = self::trail($sections, $here, $proof, $complete);
+        [$stops, $before, $after] = self::shown(self::trail($sections, $here, $proof, $complete), $complete);
         return ['id' => $course['id'], 'name' => $course['name'], 'url' => $course['url'], 'image' => $image,
             'teachers' => $teachers, 'hasteachers' => (bool)$teachers, 'chips' => $chips, 'haschips' => (bool)$chips,
             'progress' => $progress, 'complete' => $complete, 'step' => $step, 'action' => $action,
-            'stops' => $stops, 'hasstops' => (bool)$stops,
+            'stops' => $stops, 'hasstops' => (bool)$stops, 'marked' => $here !== null, 'before' => $before, 'after' => $after,
             'trailname' => get_string('courses_trail', 'local_ignite', $course['name'])];
     }
 
@@ -216,7 +240,8 @@ final class my_courses {
      * first-course prompt; so does everyone if the panels cannot be put together, because Home must still open.
      */
     public static function hand(\moodle_page $page): void {
-        if (!access::enabled('courseview')) {
+        // Only on the Dashboard itself: My courses has the same page type and keeps Moodle's Course overview.
+        if (!access::enabled('courseview') || $page->pagelayout !== 'mydashboard') {
             return;
         }
         try {
@@ -229,7 +254,6 @@ final class my_courses {
             return;
         }
         $page->requires->css(new \moodle_url('/local/ignite/my-courses.css', ['v' => get_config('local_ignite', 'version')]));
-        $page->requires->js('/local/ignite/my-courses.js');
         self::$handed = $data;
     }
 

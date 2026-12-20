@@ -108,6 +108,7 @@ namespace {
     $CFG = new stdClass();
     $CFG->dirroot = sys_get_temp_dir() . '/ignite-sol-test-' . getmypid();
     $CFG->libdir = $CFG->dirroot . '/lib';
+    $CFG->forum_enabletimedposts = 1;
     foreach (['course/lib.php', 'grade/grading/lib.php', 'mod/assign/locallib.php', 'cohort/lib.php', 'lib/filelib.php'] as $path) {
         @mkdir(dirname($CFG->dirroot . '/' . $path), 0700, true);
         file_put_contents($CFG->dirroot . '/' . $path, "<?php\n");
@@ -664,6 +665,11 @@ namespace {
     $config['pilotcohort'] = 3;
     (new ReflectionProperty(access::class, 'missing'))->setValue(null, []);
     check('everything in place', access::missing() === [] && work::enabled('grading', 11) && !work::enabled('grading', 12));
+    $CFG->forum_enabletimedposts = 0;
+    (new ReflectionProperty(access::class, 'missing'))->setValue(null, []);
+    check('forum checks need the forum\'s timed posts setting', in_array('timedposts', access::missing(false), true) && !work::enabled('moderation', 11));
+    $CFG->forum_enabletimedposts = 1;
+    (new ReflectionProperty(access::class, 'missing'))->setValue(null, []);
 
     // 7. Google links.
     $links = docs::links('See ' . TASK . ' and https://docs.google.com/presentation/d/1ClosedWorkClosedWorkClosedWork1/edit and again ' . TASK
@@ -763,6 +769,17 @@ namespace {
     $row = run_last();
     check('a link that is not shared gets how-to-share feedback without the AI', $asked === [] && $row->verdict === 'revise' && $row->note === 'closed' && (int)$row->checks === 0
         && str_contains((string)reset($DB->tables['assignfeedback_comments'])->commenttext, 'Anyone with the link') && $sent[0]->name === 'feedback');
+
+    reset_world();
+    work::submitted(hand_in([], '<p>sam should give it back</p>'));
+    service(['verdict' => 'revise', 'feedback' => $feedback]);
+    $row = run_last();
+    check('a one-line answer is checked by Sol, not sent to a person', count($asked) === 1 && $row->state === 'done' && $row->verdict === 'revise');
+
+    reset_world();
+    work::submitted(hand_in([], '<p>my work is here https://www.canva.com/design/abc</p>'));
+    $row = run_last();
+    check('a short note with a link Sol cannot open goes to a person', $asked === [] && $row->state === 'review' && $row->note === 'unreadable');
 
     reset_world();
     work::submitted(hand_in([new fake_file('work.zip', 'PK')]));
@@ -937,6 +954,17 @@ namespace {
         && !str_contains(json_encode($result['help']), '988'));
     $preferences = [];
     check('nothing is asked before the AI notice is agreed', chat::ask(context_module::$all[481], $ask)['status'] === 'needsack');
+
+    // Labels that pages build from a name: a missing one shows as a warning on a staff page.
+    $needed = array_merge(
+        array_map(static fn($key) => 'mode_' . $key, \local_ignite_sol\chat::MODES),
+        array_map(static fn($key) => 'ui_' . $key, \local_ignite_sol\panel::TEXT),
+        array_map(static fn($key) => 'missing_' . $key, ['backend', 'courses', 'cohort', 'lead', 'help', 'timedposts']),
+        array_map(static fn($key) => 'note_' . $key, ['service', 'budget', 'off', 'unreadable', 'refused', 'concern', 'unsure', 'second',
+            'setup', 'locked', 'files', 'closed', 'gone', 'marked']),
+        ['state_queued', 'state_review', 'state_done', 'verdict_complete', 'verdict_revise', 'verdict_approve', 'kind_assign', 'kind_forum']);
+    $absent = array_values(array_filter($needed, static fn($key) => !isset($string[$key])));
+    check('every label a page asks for by name exists' . ($absent ? ' (missing: ' . implode(', ', $absent) . ')' : ''), $absent === []);
 
     // 17. The copy of the panel's words in the preview page is current.
     $preview = @file_get_contents(__DIR__ . '/../moodle/preview/sol/index.html');

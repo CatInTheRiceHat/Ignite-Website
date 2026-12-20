@@ -13,7 +13,7 @@ import { ExportDialog, SampleDataDialog } from './dialogs';
 import { Dialog, Menu, Segmented } from './fields';
 import { BlockInspector, EmailSettings, ThemeSettings } from './Inspector';
 import { Preview } from './Preview';
-import { EMAIL_STUDIO_PATH, STATUS_LABEL, firstAudience, relativeTime, useStudio } from './studioContext';
+import { EMAIL_STUDIO_PATH, STATUS_LABEL, explain, firstAudience, relativeTime, useStudio } from './studioContext';
 
 const BLOCK_ICONS: Record<BlockType, LucideIcon> = {
   logo: Flame, banner: PanelTop, heading: Heading, text: Type, button: MousePointerClick, image: Image, checklist: ListChecks,
@@ -64,6 +64,9 @@ function Workspace({ initial }: { initial: EmailTemplate }) {
   const { template, change, undo, redo, canUndo, canRedo } = useHistory(initial);
   const [saved, setSaved] = useState({ snapshot: initial, at: initial.updatedAt });
   const dirty = template !== saved.snapshot;
+  // In shared storage, the saved version this work is based on. It moves on only when this editor saves,
+  // so a teammate's save in the meantime is noticed and never overwritten.
+  const revision = useRef(initial.revision);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [tab, setTab] = useState<'block' | 'email' | 'style'>('email');
   const [pane, setPane] = useState<'outline' | 'preview' | 'inspector'>('preview');
@@ -80,8 +83,8 @@ function Workspace({ initial }: { initial: EmailTemplate }) {
   const values = useMemo(() => ({ ...recipient.values, ...overrides }), [recipient, overrides]);
   const rendered = useMemo(() => renderEmail(template, {
     audience: view.audience, tokens: view.data === 'sample' ? 'merge' : 'chips', values, colorScheme: view.scheme, webFonts: view.fonts === 'brand',
-    annotate: true, assetBase: window.location.origin, resolveAsset: studio.resolveAsset,
-  }), [template, view, values, studio.resolveAsset]);
+    annotate: true, assetBase: studio.artworkBase, resolveAsset: studio.resolveAsset,
+  }), [template, view, values, studio.artworkBase, studio.resolveAsset]);
   const used = useMemo(() => fieldsUsed(template, view.audience), [template, view.audience]);
 
   // Keep "Saved 2 min ago" fresh.
@@ -92,12 +95,13 @@ function Workspace({ initial }: { initial: EmailTemplate }) {
 
   const save = useCallback(async () => {
     try {
-      const stored = await studio.save(template);
+      const stored = await studio.save({ ...template, revision: revision.current });
+      revision.current = stored.revision;
       setSaved({ snapshot: template, at: stored.updatedAt });
       studio.notify(template.status === 'review' ? 'Saved.' : 'Draft saved.');
       return true;
     } catch (error) {
-      studio.notify(error instanceof Error ? error.message : 'The template could not be saved.', 'error');
+      studio.notify(explain(error, 'The template could not be saved.'), 'error');
       return false;
     }
   }, [studio, template]);
@@ -108,7 +112,12 @@ function Workspace({ initial }: { initial: EmailTemplate }) {
   exit.current = { ...exit.current, studio, template, dirty };
   useEffect(() => () => {
     const { studio: latest, template: working, dirty: unsaved, discard } = exit.current;
-    if (unsaved && !discard) void latest.save(working).then(() => latest.notify(`Saved your changes to “${working.name}”.`)).catch(() => undefined);
+    if (unsaved && !discard) {
+      void latest.save({ ...working, revision: revision.current }).then(() => latest.notify(`Saved your changes to “${working.name}”.`))
+        // The original could not be saved (a teammate changed it, say). Keep the work as a copy instead of losing it.
+        .catch(() => latest.duplicate(working).then((copy) => latest.notify(`“${working.name}” could not be saved, so your changes are in a copy, “${copy.name}”.`, 'error')))
+        .catch((error: unknown) => latest.notify(`Your changes to “${working.name}” were not saved. ${explain(error, '')}`.trim(), 'error'));
+    }
   }, []);
   useEffect(() => {
     if (!dirty) return;
@@ -176,13 +185,22 @@ function Workspace({ initial }: { initial: EmailTemplate }) {
   };
 
   const duplicateTemplate = async () => {
-    if (dirty && !(await save())) return;
-    const copy = await studio.duplicate(template);
-    studio.notify(`Duplicated as “${copy.name}”. You’re now editing the copy.`);
-    navigate(`${EMAIL_STUDIO_PATH}/${copy.id}`);
+    // The copy is made from what is on screen. If the original could not be saved (someone else changed it,
+    // say), the copy still holds this work, so the original is left as it is stored.
+    const originalSaved = !dirty || (await save());
+    try {
+      const copy = await studio.duplicate(template);
+      exit.current.discard = true;
+      studio.notify(originalSaved ? `Duplicated as “${copy.name}”. You’re now editing the copy.` : `Your changes are in a copy, “${copy.name}”. You’re now editing the copy.`);
+      navigate(`${EMAIL_STUDIO_PATH}/${copy.id}`);
+    } catch (error) {
+      studio.notify(explain(error, 'The copy could not be made.'), 'error');
+    }
   };
-  const leave = (discard: boolean) => {
-    exit.current.discard = discard;
+  const leave = async (discard: boolean) => {
+    // "Save and leave" waits for the save, and stays put if it fails, so work is never lost on the way out.
+    if (!discard && dirty && !(await save())) { setDialog(null); return; }
+    exit.current.discard = true;
     navigate(EMAIL_STUDIO_PATH);
   };
 
@@ -352,7 +370,7 @@ function Workspace({ initial }: { initial: EmailTemplate }) {
             </div>
             <div className="es-device" style={{ width: deviceWidth, zoom: fit }}>
               <div className="es-inbox">
-                <img src="/email/logo-mark.png" alt="" width="36" height="36" />
+                <img src={studio.assetUrl('/email/logo-mark.png')} alt="" width="36" height="36" />
                 <div>
                   <p className="es-inbox__from"><strong>{template.senderName || 'No sender name'}</strong><span>{template.senderEmail}</span></p>
                   <p className="es-inbox__subject">{rendered.subject || 'No subject line yet'}</p>
@@ -371,7 +389,7 @@ function Workspace({ initial }: { initial: EmailTemplate }) {
           <div className="es-pane__scroll">
             {tab === 'block' && (selected
               ? <BlockInspector block={selected} onChange={(patch) => patchBlock(selected.id, patch)} />
-              : <div className="es-pane__empty"><img src="/email/sol/curious.png" alt="" width="96" /><p>Select a block in the preview or the list to edit it.</p></div>)}
+              : <div className="es-pane__empty"><img src={studio.assetUrl('/email/sol/curious.png')} alt="" width="96" /><p>Select a block in the preview or the list to edit it.</p></div>)}
             {tab === 'email' && <EmailSettings template={template} onChange={patchTemplate} />}
             {tab === 'style' && <ThemeSettings theme={template.theme} onChange={patchTheme} />}
           </div>
@@ -391,8 +409,8 @@ function Workspace({ initial }: { initial: EmailTemplate }) {
           <p>“{template.name}” has changes that haven’t been saved.</p>
           <div className="es-form__actions">
             <button type="button" className="es-btn es-btn--quiet" onClick={() => setDialog(null)}>Keep editing</button>
-            <button type="button" className="es-btn es-btn--ghost" onClick={() => leave(true)}>Discard changes</button>
-            <button type="button" className="es-btn es-btn--primary" onClick={() => leave(false)}>Save and leave</button>
+            <button type="button" className="es-btn es-btn--ghost" onClick={() => void leave(true)}>Discard changes</button>
+            <button type="button" className="es-btn es-btn--primary" onClick={() => void leave(false)}>Save and leave</button>
           </div>
         </div>
       </Dialog>
@@ -410,11 +428,14 @@ export function Editor() {
 
   if (!studio.ready) return <p className="es-empty" role="status">Opening the editor…</p>;
   if (!found && !opened) {
+    const shared = studio.environment.storage === 'moodle';
     return (
       <div className="es-empty">
-        <img src="/email/sol/puzzled.png" alt="" width="120" />
-        <h1>That template isn’t in this browser</h1>
-        <p>It may have been deleted, or made in a different browser. Templates are saved only where they were created.</p>
+        <img src={studio.assetUrl('/email/sol/puzzled.png')} alt="" width="120" />
+        <h1>{studio.problem ? 'The saved templates could not be opened' : shared ? 'That template isn’t here any more' : 'That template isn’t in this browser'}</h1>
+        <p>{studio.problem ?? (shared
+          ? 'Someone may have deleted it. Go back to the library to see what’s there now.'
+          : 'It may have been deleted, or made in a different browser. Templates are saved only where they were created.')}</p>
         <Link to={EMAIL_STUDIO_PATH} className="es-btn es-btn--primary">Back to templates</Link>
       </div>
     );

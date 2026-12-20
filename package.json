@@ -14,6 +14,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "build:sol": "vite build --config config/vite.sol.config.ts",
+    "build:moodle-emails": "vite build --config config/vite.emails.config.ts",
     "typecheck:sol": "tsc --project config/tsconfig.sol-server.json && tsc --project config/tsconfig.sol-tools.json",
     "test": "vitest run --config config/vitest.sol.config.ts",
     "test:browser": "playwright test --config config/playwright.sol.config.ts"

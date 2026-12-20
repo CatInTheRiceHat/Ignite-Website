@@ -20,6 +20,7 @@ $string['missing_backend'] = 'Enter the Sol service address and a shared secret 
 $string['missing_courses'] = 'Choose the courses Sol appears in.';
 $string['missing_cohort'] = 'Choose the pilot group.';
 $string['missing_lead'] = 'Name the safeguarding lead, using the username or email address of an active account.';
+$string['missing_timedposts'] = 'Switch on "Timed posts" in the Forum plugin settings, or untick "Sol checks forum posts before classmates see them". Without it, Moodle shows a new discussion to classmates before Sol has checked it.';
 $string['missing_help'] = 'Check the local help list, fix any line that cannot be read, and tick the box to confirm it.';
 $string['enabled'] = 'Switch Sol on';
 $string['enabled_desc'] = 'The main switch. With it on, the Ask Sol button shows to the pilot group in the chosen courses, and the two jobs below run if they are ticked. Nothing runs while anything listed above is missing.';
@@ -95,6 +96,7 @@ $string['mode_explain'] = 'Explain';
 $string['mode_simpler'] = 'Simpler';
 $string['mode_example'] = 'Example';
 $string['mode_translate'] = 'Translate';
+$string['mode_summary'] = 'Summary';
 $string['mode_stuck'] = 'Stuck';
 $string['mode_draft'] = 'Draft feedback';
 

@@ -10,8 +10,10 @@ async function openEditor(page: Page, path = REMINDER) {
 
 test('the library lists the starter templates and filters them', async ({ page }) => {
   await page.goto('/admin/emails');
-  await expect(page.locator('.es-card')).toHaveCount(12);
+  await expect(page.locator('.es-card')).toHaveCount(8);
   await expect(page.locator('sol-widget')).toBeHidden();
+  // A category with no templates in it has no chip.
+  await expect(page.getByRole('button', { name: /^Progress/ })).toHaveCount(0);
   await page.getByPlaceholder('Search templates').fill('reminder');
   await expect(page.locator('.es-card h3')).toHaveText(['Incomplete application: first reminder', 'Incomplete application: final reminder']);
   await page.getByPlaceholder('Search templates').fill('');
@@ -25,7 +27,7 @@ test('a card’s menu duplicates, renames, marks ready for review and deletes', 
   const menu = (name: string) => page.locator('.es-card', { hasText: name }).locator('.es-menu button').first();
   await menu('Holiday launch announcement').click();
   await page.getByRole('menuitem', { name: 'Duplicate' }).click();
-  await expect(page.locator('.es-card')).toHaveCount(13);
+  await expect(page.locator('.es-card')).toHaveCount(9);
   await menu('Holiday launch announcement copy').click();
   await page.getByRole('menuitem', { name: 'Rename' }).click();
   await page.locator('#es-rename').fill('New year note');
@@ -38,7 +40,7 @@ test('a card’s menu duplicates, renames, marks ready for review and deletes', 
   await menu('New year note').click();
   await page.getByRole('menuitem', { name: 'Delete' }).click();
   await page.getByRole('button', { name: 'Delete', exact: true }).click();
-  await expect(page.locator('.es-card')).toHaveCount(12);
+  await expect(page.locator('.es-card')).toHaveCount(8);
 });
 
 test('edits show in the preview as you type and survive a save and reload', async ({ page }) => {
@@ -63,14 +65,14 @@ test('edits show in the preview as you type and survive a save and reload', asyn
 });
 
 test('the preview switches audience, placeholders, phone width and dark mode', async ({ page }) => {
-  await openEditor(page, '/admin/emails/weekly-progress');
+  await openEditor(page, '/admin/emails/course-completion');
   const heading = email(page).locator('[data-type="heading"]').first();
-  await expect(heading).toHaveText('Nice work this week, Maya!');
+  await expect(heading).toHaveText('Congratulations, Maya!');
   await page.getByRole('button', { name: 'Parent', exact: true }).click();
-  await expect(heading).toHaveText('Maya’s week at Ignite');
-  await expect(page.locator('.es-inbox__subject')).toHaveText('Maya’s week at Ignite');
+  await expect(heading).toHaveText('Congratulations to Maya!');
+  await expect(page.locator('.es-inbox__subject')).toHaveText('Maya completed Productivity, Time Management & Organization!');
   await page.getByLabel('Sample recipient').selectOption('blank-parent');
-  await expect(heading).toHaveText('Your student’s week at Ignite');
+  await expect(heading).toHaveText('Congratulations to your student!');
   await page.getByRole('button', { name: 'Placeholders' }).click();
   await expect(heading).toContainText('{{student_name}}');
 

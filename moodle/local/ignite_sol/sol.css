@@ -69,6 +69,7 @@
 .ignite-sol .ignite-sol-help li a { display: inline-block; min-height: 32px; font-size: 18px; font-weight: 800; }
 .ignite-sol .ignite-sol-help p { margin-top: 8px; }
 .ignite-sol .ignite-sol-help a, .ignite-sol .ignite-sol-person { color: var(--ignite-sol-ink); text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
+.ignite-sol .ignite-sol-help p > a { display: inline-block; padding: 4px 0; }
 
 .ignite-sol .ignite-sol-controls { flex: none; padding: 8px 12px 0; border-top: 1px solid var(--ignite-sol-line); background: #fff; }
 .ignite-sol .ignite-sol-chips, .ignite-sol .ignite-sol-row { display: flex; flex-wrap: wrap; gap: 8px; }

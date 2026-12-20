@@ -1,5 +1,5 @@
 import { cloneBlock, newId, normalizeTemplate } from './blocks';
-import { STARTER_TEMPLATES } from './templates';
+import { RETIRED_STARTER_IDS, STARTER_TEMPLATES } from './templates';
 import type { EmailTemplate } from './types';
 
 /**
@@ -20,11 +20,11 @@ export const TEMPLATE_STORAGE_KEY = 'ignite:email-studio:templates:v1';
 interface Saved { version: 1; templates: EmailTemplate[] }
 type KeyValue = Pick<Storage, 'getItem' | 'setItem'>;
 
-export function createLocalTemplateStore(storage: KeyValue, starters: EmailTemplate[] = STARTER_TEMPLATES): TemplateStore {
+export function createLocalTemplateStore(storage: KeyValue, starters: EmailTemplate[] = STARTER_TEMPLATES, retired: readonly string[] = RETIRED_STARTER_IDS): TemplateStore {
   const read = (): EmailTemplate[] => {
     try {
       const saved = JSON.parse(storage.getItem(TEMPLATE_STORAGE_KEY) ?? 'null') as Saved | null;
-      if (saved && Array.isArray(saved.templates)) return saved.templates.map(normalizeTemplate);
+      if (saved && Array.isArray(saved.templates)) return saved.templates.filter((template) => !retired.includes(template?.id)).map(normalizeTemplate);
     } catch {
       // Unreadable data is treated as a first visit. Nothing is overwritten until something is saved.
     }
@@ -64,5 +64,6 @@ export function duplicateTemplate(template: EmailTemplate, existingNames: string
   const base = `${template.name.replace(/ copy( \d+)?$/, '')} copy`;
   let name = base;
   for (let count = 2; existingNames.includes(name); count++) name = `${base} ${count}`;
-  return { ...structuredClone(template), id: newId(), name, status: 'draft', blocks: template.blocks.map(cloneBlock), createdAt: now, updatedAt: now };
+  // A copy is a new template: it does not carry the saved version of the one it was made from.
+  return { ...structuredClone(template), id: newId(), name, status: 'draft', blocks: template.blocks.map(cloneBlock), createdAt: now, updatedAt: now, revision: undefined };
 }

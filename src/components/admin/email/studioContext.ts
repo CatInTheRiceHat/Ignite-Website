@@ -10,9 +10,26 @@ export const AUDIENCE_LABEL: Record<TemplateAudience, string> = { both: 'Student
 /** The audience a template is shown as wherever only one version fits, such as a thumbnail. */
 export const firstAudience = (template: EmailTemplate): Audience => (template.audience === 'parent' ? 'parent' : 'student');
 
+/** Where Email Studio is running. The website keeps work in the browser; Moodle keeps it for the whole team. */
+export interface StudioEnvironment {
+  /** Where templates and uploads are kept, for the wording on screen. */
+  storage: 'browser' | 'moodle';
+  /** The site Ignite's own artwork is loaded from. Empty means the site Email Studio is on. */
+  assetBase: string;
+  /** A way back to the page that opened Email Studio. */
+  exit?: { href: string; label: string };
+}
+
+export const BROWSER_ENVIRONMENT: StudioEnvironment = { storage: 'browser', assetBase: '' };
+
 export interface Studio {
-  /** False until templates and uploads have been read from this browser's storage. */
+  /** False until templates and uploads have been read from where they are kept. */
   ready: boolean;
+  /** Set when templates could not be read, with what to do about it. */
+  problem: string | null;
+  environment: StudioEnvironment;
+  /** The site to load Ignite's artwork from when drawing an email on screen. */
+  artworkBase: string;
   templates: EmailTemplate[];
   uploads: UploadedAsset[];
   save(template: EmailTemplate): Promise<EmailTemplate>;
@@ -36,6 +53,9 @@ export function useStudio(): Studio {
   if (!studio) throw new Error('useStudio must be used inside StudioProvider.');
   return studio;
 }
+
+/** The words to show for something that went wrong. Saving to a server can fail in ways saving to the browser cannot. */
+export const explain = (error: unknown, fallback = 'That didn’t work. Try again.') => (error instanceof Error && error.message ? error.message : fallback);
 
 export function relativeTime(iso: string, now = Date.now()): string {
   const then = new Date(iso).getTime();

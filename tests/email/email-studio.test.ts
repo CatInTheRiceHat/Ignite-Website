@@ -1,13 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { createBlock, createTemplate } from '../../src/lib/email/blocks';
 import { buildOutboundEmail, buildSesTemplate, formatSender, notConnectedProvider, SES_PLAN } from '../../src/lib/email/delivery';
+import { createMoodleAssetStore, createMoodleCall, createMoodleTemplateStore, MOODLE_FUNCTION } from '../../src/lib/email/moodle';
 import { fieldsUsed, preflight } from '../../src/lib/email/preflight';
 import { counterpart, SAMPLE_RECIPIENTS } from '../../src/lib/email/recipients';
 import { renderEmail } from '../../src/lib/email/render';
 import { sanitizeRichText } from '../../src/lib/email/richText';
 import { createLocalTemplateStore, duplicateTemplate, TEMPLATE_STORAGE_KEY } from '../../src/lib/email/store';
-import { STARTER_TEMPLATES } from '../../src/lib/email/templates';
+import { RETIRED_STARTER_IDS, STARTER_TEMPLATES } from '../../src/lib/email/templates';
 import type { Audience, EmailBlock, EmailTemplate } from '../../src/lib/email/types';
+import { uploadPreview, uploadSrc } from '../../src/lib/email/uploads';
 
 const AUDIENCES: Audience[] = ['student', 'parent'];
 const starter = (id: string) => STARTER_TEMPLATES.find((template) => template.id === id)!;
@@ -20,11 +22,13 @@ const memory = (initial: Record<string, string> = {}) => {
 };
 
 describe('starter templates', () => {
-  it('ships the twelve emails in the brief, each with a subject, preview text and footer', () => {
+  it('ships eight starter emails, each with a subject, preview text and footer', () => {
     expect(STARTER_TEMPLATES.map((template) => template.id)).toEqual([
-      'holiday-launch', 'student-onboarding', 'parent-onboarding', 'application-reminder-1', 'application-reminder-2', 'application-confirmation',
-      'course-enrollment', 'course-opening', 'weekly-progress', 'campfire-recap', 'course-completion', 'unsubscribe-confirmation',
+      'holiday-launch', 'student-onboarding', 'parent-onboarding', 'application-reminder-1', 'application-reminder-2',
+      'course-opening', 'course-completion', 'unsubscribe-confirmation',
     ]);
+    // The weekly progress update, the monthly Campfire recap, and the application and enrollment confirmations were taken out.
+    expect(RETIRED_STARTER_IDS).toEqual(['weekly-progress', 'campfire-recap', 'application-confirmation', 'course-enrollment']);
     for (const template of STARTER_TEMPLATES) {
       expect(template.subject.trim(), template.id).not.toBe('');
       expect(template.preheader.trim(), template.id).not.toBe('');
@@ -60,10 +64,10 @@ describe('starter templates', () => {
     for (const audience of AUDIENCES) expect(preflight(starter(id), audience).filter((check) => check.level === 'error')).toEqual([]);
   });
 
-  it('uses the team’s launch copy, with its date and three courses', () => {
+  it('uses the team’s launch copy, with its date and courses', () => {
     const first = renderEmail(starter('holiday-launch'), { audience: 'student', tokens: 'merge', values: maya.values });
     expect(first.subject).toBe('Your Ignite courses open December 25!');
-    for (const words of ['Hi Maya,', 'On December 25, three brand new courses go live, all completely free:', 'Relationships, Boundaries & Social Skills',
+    for (const words of ['Hi Maya,', 'On December 25, six brand new courses go live, all completely free:', 'Relationships, Boundaries & Social Skills',
       'Intro to Economics & Financial Literacy', 'Leadership, Teamwork & Conflict Resolution', 'Students under 13 should sign up with a parent’s email.', 'See you on the 25th,']) {
       expect(first.text).toContain(words);
     }
@@ -74,9 +78,8 @@ describe('starter templates', () => {
   });
 
   it('leaves dates and results that nobody has supplied as merge fields, never as made-up values', () => {
-    const emptyHanded = renderEmail(starter('weekly-progress'), { audience: 'student', tokens: 'merge', values: {} }).text;
-    expect(emptyHanded).toContain('Activities completed: –');
-    expect(emptyHanded).not.toMatch(/\d+ XP|\b\d+(st|nd|rd|th)\b/);
+    const emptyHanded = renderEmail(withBlocks(block('text', { html: '<p>Starts: {{launch_date}}</p>' })), { audience: 'student', tokens: 'merge', values: {} }).text;
+    expect(emptyHanded).toContain('Starts: to be announced');
     expect(SAMPLE_RECIPIENTS.every((recipient) => recipient.values.launch_date === undefined)).toBe(true);
   });
 });
@@ -210,24 +213,156 @@ describe('template storage', () => {
     expect(copy.blocks.map((entry) => entry.id)).not.toEqual(reloaded.blocks.map((entry) => entry.id));
     expect(duplicateTemplate(copy, [copy.name]).name).toBe('Holiday launch announcement copy 2');
     await store.save(copy);
-    expect(await store.list()).toHaveLength(13);
+    expect(await store.list()).toHaveLength(9);
 
     await store.remove('unsubscribe-confirmation');
     await store.remove(copy.id);
-    expect(await store.list()).toHaveLength(11);
+    expect(await store.list()).toHaveLength(7);
     const restored = await store.restoreStarters();
-    expect(restored).toHaveLength(12);
+    expect(restored).toHaveLength(8);
     // Restoring puts back what was deleted and leaves edited starters alone.
     expect(restored.find((template) => template.id === 'holiday-launch')!.subject).toBe('A new subject');
   });
 
+  it('stops showing a retired starter that a browser saved earlier, and never restores it', async () => {
+    const saved = [{ ...createTemplate('Weekly'), id: 'weekly-progress' }, { ...createTemplate('Recap'), id: 'campfire-recap' }, { ...createTemplate('Got it'), id: 'application-confirmation' }, { ...createTemplate('Mine'), id: 'mine' }];
+    const store = createLocalTemplateStore(memory({ [TEMPLATE_STORAGE_KEY]: JSON.stringify({ version: 1, templates: saved }) }));
+    expect((await store.list()).map((template) => template.id)).toEqual(['mine']);
+    expect((await store.restoreStarters()).map((template) => template.id)).not.toEqual(expect.arrayContaining(['weekly-progress']));
+  });
+
   it('opens unreadable or older saved data without losing it', async () => {
-    expect(await createLocalTemplateStore(memory({ [TEMPLATE_STORAGE_KEY]: '{not json' })).list()).toHaveLength(12);
+    expect(await createLocalTemplateStore(memory({ [TEMPLATE_STORAGE_KEY]: '{not json' })).list()).toHaveLength(8);
     const old = { ...createTemplate('Old'), blocks: [{ id: 'c1', type: 'course', title: 'Algebra' }, { id: 'x1', type: 'hologram' }] };
     const [opened] = await createLocalTemplateStore(memory({ [TEMPLATE_STORAGE_KEY]: JSON.stringify({ version: 1, templates: [old] }) })).list();
     expect(opened.blocks).toHaveLength(1);
     expect(opened.blocks[0]).toMatchObject({ type: 'course', title: 'Algebra', layout: 'stacked', surface: 'card' });
     expect(() => renderEmail(opened, { audience: 'student', tokens: 'raw' })).not.toThrow();
+  });
+});
+
+describe('Moodle storage', () => {
+  // A pretend Moodle: it answers the plugin's one web service function the way lib/ajax/service.php does,
+  // and keeps templates as the JSON text it was sent, as the plugin does.
+  const moodle = () => {
+    const site = {
+      sesskey: 'key-1',
+      signedIn: true,
+      rows: new Map<string, { revision: number; modified: number; template: string }>(),
+      removed: [] as string[],
+      requests: [] as { url: string; action: string; payload: Record<string, unknown> }[],
+      renewals: 0,
+    };
+    const fail = (errorcode: string, message: string) => [{ error: true, exception: { errorcode, message } }];
+    const fetcher = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      if (url === 'https://learn.test/renew') {
+        site.renewals += 1;
+        return new Response(JSON.stringify({ sesskey: site.sesskey }));
+      }
+      const [{ index, methodname, args }] = JSON.parse(String(init?.body)) as [{ index: number; methodname: string; args: { action: string; payload: string } }];
+      expect([init?.method, index, methodname, typeof args.payload]).toEqual(['POST', 0, MOODLE_FUNCTION, 'string']);
+      const payload = JSON.parse(args.payload) as Record<string, unknown>;
+      site.requests.push({ url, action: args.action, payload });
+      const answer = () => {
+        if (new URL(url).searchParams.get('sesskey') !== site.sesskey) return fail('invalidsesskey', 'Incorrect sesskey submitted');
+        if (!site.signedIn) return fail('servicerequireslogin', 'You are not logged in');
+        if (args.action === 'list') {
+          return { templates: [...site.rows].map(([id, row]) => ({ id, ...row })), removed: site.removed };
+        }
+        if (args.action === 'save') {
+          const id = String(payload.id);
+          const row = site.rows.get(id);
+          if (row && row.revision !== payload.base) return fail('conflict', 'Someone else has saved this template since you opened it.');
+          const next = { revision: (row?.revision ?? 0) + 1, modified: 1_800_000_000 + site.requests.length, template: String(payload.template) };
+          site.rows.set(id, next);
+          return { revision: next.revision, modified: next.modified };
+        }
+        if (args.action === 'addpicture') {
+          return { id: '123456789', name: 'sol.png', type: 'image/png', url: 'https://learn.test/pluginfile.php/1/local_ignite_emails/art/123456789/sol.png', width: 40, height: 30, bytes: 99, created: 1_800_000_000 };
+        }
+        return { ok: true };
+      };
+      const result = answer();
+      return new Response(JSON.stringify(Array.isArray(result) ? result : [{ error: false, data: JSON.stringify(result) }]));
+    }) as typeof fetch;
+    const call = createMoodleCall({ service: 'https://learn.test/lib/ajax/service.php', sesskey: 'key-1', renew: 'https://learn.test/renew' }, fetcher);
+    return { site, fetcher, call, store: createMoodleTemplateStore(call) };
+  };
+
+  it('shows the starters on a new site without saving anything, and hides deleted ones', async () => {
+    const { site, store } = moodle();
+    const listed = await store.list();
+    expect(listed.map((template) => template.id)).toEqual(STARTER_TEMPLATES.map((template) => template.id));
+    expect(listed.every((template) => template.revision === undefined)).toBe(true);
+    expect(site.requests.map((request) => request.action)).toEqual(['list']);
+    expect(site.requests[0].url).toBe(`https://learn.test/lib/ajax/service.php?sesskey=key-1&info=${MOODLE_FUNCTION}`);
+    site.removed.push('course-opening');
+    expect((await store.list()).map((template) => template.id)).not.toContain('course-opening');
+  });
+
+  it('saves a template as exact JSON text, and reads it back with the version it is at', async () => {
+    const { site, store } = moodle();
+    const saved = await store.save({ ...starter('holiday-launch'), subject: 'Courses open “soon” & more' });
+    expect(saved).toMatchObject({ id: 'holiday-launch', revision: 1, subject: 'Courses open “soon” & more' });
+    const sent = site.requests[0].payload;
+    expect(sent).toMatchObject({ id: 'holiday-launch', base: 0 });
+    expect(typeof sent.template).toBe('string');
+    expect(JSON.parse(String(sent.template))).not.toHaveProperty('revision');
+    const [first, ...rest] = await store.list();
+    expect(first).toMatchObject({ id: 'holiday-launch', revision: 1, subject: 'Courses open “soon” & more', updatedAt: saved.updatedAt });
+    expect(first.blocks).toEqual(saved.blocks);
+    expect(rest).toHaveLength(STARTER_TEMPLATES.length - 1);
+    expect((await store.save({ ...first, name: 'Renamed' })).revision).toBe(2);
+  });
+
+  it('never overwrites a teammate: an older copy is refused even after this page has re-read the library', async () => {
+    const { site, fetcher, store } = moodle();
+    const mine = await store.save(starter('course-completion'));
+    // A teammate, on their own computer, opens the saved version and saves a change.
+    const teammate = createMoodleTemplateStore(createMoodleCall({ service: 'https://learn.test/lib/ajax/service.php', sesskey: 'key-1' }, fetcher));
+    const theirs = (await teammate.list()).find((template) => template.id === 'course-completion')!;
+    await teammate.save({ ...theirs, subject: 'From the teammate' });
+    // This page re-reads the library in the background, as it does when the tab is looked at again.
+    expect((await store.list()).find((template) => template.id === 'course-completion')).toMatchObject({ revision: 2, subject: 'From the teammate' });
+    // The copy still open in the editor is based on version 1, so saving it is refused.
+    await expect(store.save({ ...mine, subject: 'From me' })).rejects.toThrow('Someone else has saved this template since you opened it.');
+    expect(JSON.parse(site.rows.get('course-completion')!.template)).toMatchObject({ subject: 'From the teammate' });
+    // A duplicate of that work is a new template, so it saves.
+    const copy = await store.save(duplicateTemplate({ ...mine, subject: 'From me' }));
+    expect(copy).toMatchObject({ revision: 1, subject: 'From me' });
+    expect(copy.id).not.toBe('course-completion');
+  });
+
+  it('picks up a new session key after signing in again, and says so plainly when signed out', async () => {
+    const { site, store } = moodle();
+    site.signedIn = false;
+    await expect(store.list()).rejects.toThrow('Your Moodle sign-in has ended. Sign in to Moodle again in another tab, then come back and try again.');
+    // Signing in again in another tab starts a new session with a new key.
+    site.signedIn = true;
+    site.sesskey = 'key-2';
+    expect(await store.list()).toHaveLength(STARTER_TEMPLATES.length);
+    expect(site.requests.at(-1)!.url).toContain('sesskey=key-2');
+    const before = site.renewals;
+    await store.list();
+    expect(site.renewals).toBe(before);
+  });
+
+  it('reports an unreachable site without a technical error', async () => {
+    const offline = createMoodleCall({ service: 'https://learn.test/lib/ajax/service.php', sesskey: 'k' }, (async () => { throw new TypeError('Failed to fetch'); }) as typeof fetch);
+    await expect(offline('list')).rejects.toThrow('Moodle could not be reached. Check your connection and try again.');
+    const broken = createMoodleCall({ service: 'https://learn.test/lib/ajax/service.php', sesskey: 'k' }, (async () => new Response('<html>502</html>')) as typeof fetch);
+    await expect(broken('list')).rejects.toThrow('Moodle could not do that. Reload the page and try again.');
+  });
+
+  it('uploads a picture to Moodle and uses its web address in the email', async () => {
+    const { site, call } = moodle();
+    const asset = await createMoodleAssetStore(call).add({ id: 'local', name: 'sol.png', type: 'image/png', dataUrl: 'data:image/png;base64,QUJD', width: 40, height: 30, bytes: 3, createdAt: '' });
+    expect(site.requests[0]).toMatchObject({ action: 'addpicture', payload: { name: 'sol.png', content: 'QUJD' } });
+    expect(uploadSrc(asset)).toBe('https://learn.test/pluginfile.php/1/local_ignite_emails/art/123456789/sol.png');
+    expect(uploadPreview(asset)).toBe(uploadSrc(asset));
+    const html = renderEmail(withBlocks(block('image', { src: uploadSrc(asset), alt: 'Sol' })), { audience: 'student', tokens: 'merge', values: maya.values }).html;
+    expect(html).toContain('src="https://learn.test/pluginfile.php/1/local_ignite_emails/art/123456789/sol.png"');
   });
 });
 
@@ -239,14 +374,14 @@ describe('delivery boundary', () => {
   });
 
   it('prepares a complete message and an Amazon SES template for later', () => {
-    const message = buildOutboundEmail(starter('weekly-progress'), maya);
-    expect(message).toMatchObject({ from: 'Ignite Education <updates@ignitefindyourfire.org>', to: 'maya@example.com', subject: 'Your week at Ignite' });
+    const message = buildOutboundEmail(starter('course-completion'), maya);
+    expect(message).toMatchObject({ from: 'Ignite Education <updates@ignitefindyourfire.org>', to: 'maya@example.com', subject: 'You completed Productivity, Time Management & Organization!' });
     expect(message.headers).toEqual({ 'List-Unsubscribe': '<https://example.com/unsubscribe/sample>', 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' });
     expect(buildOutboundEmail(starter('holiday-launch'), maya).replyTo).toBe('ignitefindyourfire@gmail.com');
     expect(formatSender('Ignite, Education', 'a@b.org')).toBe('"Ignite, Education" <a@b.org>');
-    const ses = buildSesTemplate(starter('weekly-progress'), 'parent');
-    expect(ses.TemplateName).toBe('ignite-weekly-student-progress-update-parent');
-    expect(ses.TemplateContent.Subject).toBe('{{#if student_name}}{{student_name}}{{else}}Your student{{/if}}’s week at Ignite');
+    const ses = buildSesTemplate(starter('course-completion'), 'parent');
+    expect(ses.TemplateName).toBe('ignite-course-completion-congratulations-parent');
+    expect(ses.TemplateContent.Subject).toBe('{{#if student_name}}{{student_name}}{{else}}Your student{{/if}} completed {{#if course_name}}{{course_name}}{{else}}your Ignite course{{/if}}!');
     expect(ses.TemplateContent.Html).toContain('{{unsubscribe_link}}');
   });
 });

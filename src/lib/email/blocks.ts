@@ -1,5 +1,5 @@
 import { BRAND, DEFAULT_SENDER, DEFAULT_THEME, ORGANIZATION } from './brand';
-import { decodeEntities, paragraphs } from './richText';
+import { decodeEntities, paragraphs, sanitizeRichText } from './richText';
 import type { BlockType, CalloutBlock, EmailBlock, EmailTemplate, HeadingBlock, TemplateCategory } from './types';
 
 export const newId = () => (globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`).replace(/-/g, '').slice(0, 12);
@@ -128,6 +128,10 @@ export function normalizeTemplate(input: EmailTemplate): EmailTemplate {
   const blank = createTemplate();
   const blocks = (Array.isArray(input.blocks) ? input.blocks : [])
     .filter((block) => block && BLOCK_INFO[block.type])
-    .map((block) => ({ ...createBlock(block.type), ...block }) as EmailBlock);
+    .map((block) => {
+      const full = { ...createBlock(block.type), ...block } as EmailBlock;
+      // Rich text is cleaned on the way in, so a template saved somewhere shared cannot carry a script.
+      return 'html' in full ? { ...full, html: sanitizeRichText(String(full.html ?? '')) } : full;
+    });
   return { ...blank, ...input, theme: { ...DEFAULT_THEME, ...input.theme }, blocks };
 }

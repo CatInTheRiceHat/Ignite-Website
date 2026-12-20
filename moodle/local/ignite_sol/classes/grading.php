@@ -51,7 +51,9 @@ final class grading {
         }
 
         $material = self::material($context, $submission);
-        if (!$material['substance']) {
+        // A few typed words with nothing else to open are still an answer: Sol tells the student what is missing.
+        $short = trim($material['text']) !== '' && !$material['unread'] && !preg_match('~https?://~i', $material['text']);
+        if (!$material['substance'] && !$short) {
             if (!$material['closed']) {
                 return work::person('unreadable');
             }

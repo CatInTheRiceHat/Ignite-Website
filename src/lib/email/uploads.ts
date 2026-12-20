@@ -1,8 +1,8 @@
 import { UPLOAD_PREFIX } from './assets';
 import { newId } from './blocks';
 
-// Artwork added in the editor. It is kept in this browser (IndexedDB) until Ignite has shared
-// image hosting for email, so an uploaded picture must be hosted before a real send.
+// Artwork added in the editor. On the website it is kept in this browser (IndexedDB), so it must be
+// hosted before a real send. Inside Moodle it is saved to Moodle, which gives it a web address.
 export interface UploadedAsset {
   id: string;
   name: string;
@@ -12,11 +12,14 @@ export interface UploadedAsset {
   height: number;
   bytes: number;
   createdAt: string;
+  /** Its web address, when the picture is hosted. Blocks then point straight at it. */
+  url?: string;
 }
 
 export interface AssetStore {
   list(): Promise<UploadedAsset[]>;
-  add(asset: UploadedAsset): Promise<void>;
+  /** Keep a picture and return it as stored. A hosted one comes back with its web address. */
+  add(asset: UploadedAsset): Promise<UploadedAsset>;
   remove(id: string): Promise<void>;
 }
 
@@ -57,12 +60,15 @@ export function createBrowserAssetStore(): AssetStore {
   };
   return {
     list: () => attempt(async () => (await run('readonly', (store) => store.getAll() as IDBRequest<UploadedAsset[]>)).sort((a, b) => b.createdAt.localeCompare(a.createdAt)), () => [...memory.values()]),
-    add: (asset) => attempt(async () => { await run('readwrite', (store) => store.put(asset)); }, () => { memory.set(asset.id, asset); }),
+    add: (asset) => attempt(async () => { await run('readwrite', (store) => store.put(asset)); return asset; }, () => { memory.set(asset.id, asset); return asset; }),
     remove: (id) => attempt(async () => { await run('readwrite', (store) => store.delete(id)); }, () => { memory.delete(id); }),
   };
 }
 
-export const uploadSrc = (asset: UploadedAsset) => `${UPLOAD_PREFIX}${asset.id}`;
+/** What a block stores for an uploaded picture: its web address, or upload:<id> while it only exists in this browser. */
+export const uploadSrc = (asset: UploadedAsset) => asset.url ?? `${UPLOAD_PREFIX}${asset.id}`;
+/** Something a browser can show for an uploaded picture. */
+export const uploadPreview = (asset: UploadedAsset) => asset.url ?? asset.dataUrl;
 
 const ACCEPTED = ['image/png', 'image/jpeg', 'image/gif', 'image/webp'];
 export const UPLOAD_ACCEPT = ACCEPTED.join(',');

@@ -34,7 +34,7 @@ final class access {
      * With $chat false: what Sol needs before it checks handed-in work and forum posts.
      */
     public static function missing(bool $chat = true): array {
-        global $DB;
+        global $CFG, $DB;
         if (isset(self::$missing[(int)$chat])) {
             return self::$missing[(int)$chat];
         }
@@ -57,6 +57,10 @@ final class access {
         }
         if ($chat && (!get_config('local_ignite_sol', 'helpconfirmed') || help::parse(help::configured())['errors'])) {
             $missing[] = 'help';
+        }
+        // A new discussion is held with a start date, which the forum only respects while its timed posts setting is on.
+        if (get_config('local_ignite_sol', 'moderation') && empty($CFG->forum_enabletimedposts)) {
+            $missing[] = 'timedposts';
         }
         return self::$missing[(int)$chat] = $missing;
     }

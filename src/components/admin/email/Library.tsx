@@ -1,13 +1,13 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Ellipsis, Pencil, Plus, RotateCcw, Search, Trash2 } from 'lucide-react';
+import { ArrowLeft, Ellipsis, Pencil, Plus, RotateCcw, Search, Trash2 } from 'lucide-react';
 import { SES_PLAN, formatSender } from '../../../lib/email/delivery';
 import { SAMPLE_RECIPIENTS } from '../../../lib/email/recipients';
 import { renderEmail } from '../../../lib/email/render';
 import { TEMPLATE_CATEGORIES, type Audience, type EmailTemplate, type TemplateCategory, type TemplateStatus } from '../../../lib/email/types';
 import { Dialog, Menu, MenuItem } from './fields';
 import { Thumbnail } from './Preview';
-import { AUDIENCE_LABEL, EMAIL_STUDIO_PATH, STATUS_LABEL, firstAudience, relativeTime, useStudio } from './studioContext';
+import { AUDIENCE_LABEL, EMAIL_STUDIO_PATH, STATUS_LABEL, explain, firstAudience, relativeTime, useStudio } from './studioContext';
 
 type Sort = 'recent' | 'name';
 
@@ -18,15 +18,19 @@ function TemplateCard({ template, onRename, onDelete }: { template: EmailTemplat
   const html = useMemo(() => {
     const audience = firstAudience(template);
     const person = SAMPLE_RECIPIENTS.find((recipient) => recipient.audience === audience)!;
-    return renderEmail(template, { audience, tokens: 'merge', values: person.values, colorScheme: 'light', assetBase: window.location.origin, resolveAsset: studio.resolveAsset }).html;
-  }, [template, studio.resolveAsset]);
+    return renderEmail(template, { audience, tokens: 'merge', values: person.values, colorScheme: 'light', assetBase: studio.artworkBase, resolveAsset: studio.resolveAsset }).html;
+  }, [template, studio.resolveAsset, studio.artworkBase]);
   const duplicate = async () => {
-    const copy = await studio.duplicate(template);
-    studio.notify(`Duplicated as “${copy.name}”.`);
+    try {
+      const copy = await studio.duplicate(template);
+      studio.notify(`Duplicated as “${copy.name}”.`);
+    } catch (error) { studio.notify(explain(error), 'error'); }
   };
   const setStatus = async (status: TemplateStatus) => {
-    await studio.save({ ...template, status });
-    studio.notify(status === 'review' ? 'Marked ready for review.' : 'Moved back to draft.');
+    try {
+      await studio.save({ ...template, status });
+      studio.notify(status === 'review' ? 'Marked ready for review.' : 'Moved back to draft.');
+    } catch (error) { studio.notify(explain(error), 'error'); }
   };
   return (
     <li className="es-card">
@@ -93,33 +97,42 @@ export function Library() {
 
   const filtered = query.trim() !== '' || category !== 'all' || status !== 'all' || audience !== 'all';
   const clear = () => { setQuery(''); setCategory('all'); setStatus('all'); setAudience('all'); };
-  const create = async () => {
+  const shared = studio.environment.storage === 'moodle';
+  const exit = studio.environment.exit;
+  // A save can fail when templates are kept on a server, so every action reports what went wrong.
+  const attempt = async (work: () => Promise<void>) => {
+    try { await work(); } catch (error) { studio.notify(explain(error), 'error'); }
+  };
+  const create = () => attempt(async () => {
     const template = await studio.createBlank();
     navigate(`${EMAIL_STUDIO_PATH}/${template.id}`);
-  };
-  const restore = async () => {
+  });
+  const restore = () => attempt(async () => {
     const added = await studio.restoreStarters();
-    studio.notify(added ? `Put back ${added} starter template${added === 1 ? '' : 's'}.` : 'All twelve starter templates are already here.');
-  };
-  const rename = async (event: FormEvent) => {
+    studio.notify(added ? `Put back ${added} starter template${added === 1 ? '' : 's'}.` : 'All the starter templates are already here.');
+  });
+  const rename = (event: FormEvent) => {
     event.preventDefault();
-    if (!renaming || !name.trim()) return;
-    await studio.save({ ...renaming, name: name.trim() });
-    setRenaming(null);
-    studio.notify('Renamed.');
+    if (!renaming || !name.trim()) return Promise.resolve();
+    return attempt(async () => {
+      await studio.save({ ...renaming, name: name.trim() });
+      setRenaming(null);
+      studio.notify('Renamed.');
+    });
   };
-  const remove = async () => {
+  const remove = () => attempt(async () => {
     if (!deleting) return;
     await studio.remove(deleting.id);
     studio.notify(`Deleted “${deleting.name}”.`);
     setDeleting(null);
-  };
+  });
 
   return (
     <div className="es-library">
       <header className="es-topbar">
+        {exit && <a className="es-btn es-btn--quiet es-back" href={exit.href} aria-label={exit.label}><ArrowLeft size={18} aria-hidden="true" /><span>{exit.label}</span></a>}
         <div className="es-brand">
-          <img src="/email/logo-mark.png" alt="" width="34" height="34" />
+          <img src={studio.assetUrl('/email/logo-mark.png')} alt="" width="34" height="34" />
           <div>
             <h1>Email Studio</h1>
             <p>Design and preview Ignite’s emails</p>
@@ -142,6 +155,12 @@ export function Library() {
       </header>
 
       <main className="es-library__main">
+        {studio.problem && (
+          <div className="es-problem" role="alert">
+            <p><strong>The saved templates could not be opened.</strong> {studio.problem}</p>
+            <button type="button" className="es-btn es-btn--ghost es-btn--sm" onClick={() => window.location.reload()}>Reload</button>
+          </div>
+        )}
         <div className="es-filters">
           <label className="es-search">
             <Search size={17} aria-hidden="true" />
@@ -166,7 +185,7 @@ export function Library() {
         </div>
         <div className="es-cats" role="group" aria-label="Category">
           <button type="button" className="es-cat" aria-pressed={category === 'all'} onClick={() => setCategory('all')}>All<span>{studio.templates.length}</span></button>
-          {TEMPLATE_CATEGORIES.map((entry) => (
+          {TEMPLATE_CATEGORIES.filter((entry) => counts.get(entry) || category === entry).map((entry) => (
             <button key={entry} type="button" className="es-cat" aria-pressed={category === entry} onClick={() => setCategory(entry)}>{entry}<span>{counts.get(entry) ?? 0}</span></button>
           ))}
         </div>
@@ -179,7 +198,7 @@ export function Library() {
           </ul>
         ) : (
           <div className="es-empty">
-            <img src="/email/sol/thinking.png" alt="" width="120" />
+            <img src={studio.assetUrl('/email/sol/puzzled.png')} alt="" width="120" />
             {filtered ? (
               <>
                 <h2>No templates match</h2>
@@ -189,7 +208,7 @@ export function Library() {
             ) : (
               <>
                 <h2>No templates yet</h2>
-                <p>Start a new email, or bring back the twelve starter templates.</p>
+                <p>Start a new email, or bring back the starter templates.</p>
                 <button type="button" className="es-btn es-btn--primary" onClick={() => void restore()}>Restore starter templates</button>
               </>
             )}
@@ -197,7 +216,9 @@ export function Library() {
         )}
 
         <footer className="es-library__foot">
-          <p>Templates and uploaded pictures are saved in this browser only. They aren’t shared with teammates or backed up yet.</p>
+          <p>{shared
+            ? 'Templates and uploaded pictures are saved in Moodle. Everyone who can open Email Studio sees the same library.'
+            : 'Templates and uploaded pictures are saved in this browser only. They aren’t shared with teammates or backed up yet.'}</p>
           <button type="button" className="es-btn es-btn--quiet es-btn--sm" onClick={() => void restore()}><RotateCcw size={14} aria-hidden="true" />Restore starter templates</button>
         </footer>
       </main>
@@ -215,7 +236,7 @@ export function Library() {
 
       <Dialog open={deleting !== null} onClose={() => setDeleting(null)} title="Delete this template?">
         <div className="es-form">
-          <p>“{deleting?.name}” will be removed from this browser. {deleting?.starterId && deleting.starterId === deleting.id ? 'It is a starter template, so you can bring back the original later with Restore starter templates.' : 'This can’t be undone.'}</p>
+          <p>“{deleting?.name}” will be removed {shared ? 'for everyone who uses Email Studio' : 'from this browser'}. {deleting?.starterId && deleting.starterId === deleting.id ? 'It is a starter template, so you can bring back the original later with Restore starter templates.' : 'This can’t be undone.'}</p>
           <div className="es-form__actions">
             <button type="button" className="es-btn es-btn--quiet" onClick={() => setDeleting(null)}>Cancel</button>
             <button type="button" className="es-btn es-btn--danger" onClick={() => void remove()}><Trash2 size={16} aria-hidden="true" />Delete</button>

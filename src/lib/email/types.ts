@@ -102,6 +102,11 @@ export interface EmailTemplate {
   starterId?: string;
   createdAt: string;
   updatedAt: string;
+  /**
+   * Shared storage only: the saved version this copy was read from. A save names it, and is refused if
+   * someone else has saved since, so two people cannot overwrite each other. Never stored in the template.
+   */
+  revision?: number;
 }
 
 /** Values for one recipient, keyed by merge field. A missing or empty value uses the field's fallback. */

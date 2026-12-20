@@ -18,11 +18,11 @@ export function RichTextField({ value, onChange, label, hint }: { value: string;
   useEffect(() => {
     const element = editor.current;
     if (element && value !== emitted.current) {
-      element.innerHTML = value;
+      element.innerHTML = sanitizeRichText(value);
       emitted.current = value;
     }
   }, [value]);
-  useEffect(() => { if (editor.current) editor.current.innerHTML = emitted.current; }, []);
+  useEffect(() => { if (editor.current) editor.current.innerHTML = sanitizeRichText(emitted.current); }, []);
 
   const emit = () => {
     const html = sanitizeRichText(editor.current?.innerHTML ?? '');

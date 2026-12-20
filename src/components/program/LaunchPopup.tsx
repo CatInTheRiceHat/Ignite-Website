@@ -124,7 +124,7 @@ export default function LaunchPopup() {
         </div>
       )}
       <p id="launch-popup-text" className="mx-auto mt-4 max-w-md text-balance text-base leading-relaxed text-[var(--text-light)] sm:text-lg">
-        Our first three courses {units ? 'open' : 'are live'} on the{' '}
+        Our first six courses {units ? 'open' : 'are live'} on the{' '}
         <a href={LEARNING_HUB_URL} target="_blank" rel="noopener noreferrer" className="rounded font-bold text-[var(--primary-orange)] underline underline-offset-4">Learning Hub</a>, free for every student.
       </p>
       {units
