@@ -32,8 +32,9 @@
         });
     }
 
-    // Pre-launch lock: until launch, students see the announcement and its countdown, while
-    // staff continue to the usual form. Launch is midnight Pacific on December 25, 2026.
+    // Pre-launch lock: until launch, students see the announcement and its countdown, and can
+    // create an account but not log in, while staff continue to the usual form. Launch is
+    // midnight Pacific on December 25, 2026.
     const launch = new Date('2026-12-25T00:00:00-08:00');
     const form = !isSignup && Date.now() < launch ? document.querySelector('.login-container .loginform') : null;
     const staffKey = 'ignite-staff-login';
@@ -113,9 +114,18 @@
             document.getElementById('username')?.focus();
         });
 
+        // Creating an account stays open before launch. The button borrows Moodle's own sign-up
+        // link from the hidden form, so it is only there while Moodle allows sign-ups.
+        const signup = form.querySelector('a[href*="/login/signup.php"]');
+        const create = signup ? element('a', 'btn ignite-launch-lock-signup', 'Create my account') : null;
+        if (create) create.href = signup.href;
+
         const content = element('div', 'ignite-launch-lock-body');
-        content.append(badge, title, countdown,
-            element('p', 'text-muted mb-4', 'Student access is locked until launch. See you then!'), staff);
+        content.append(badge, title, countdown, element('p', 'text-muted mb-4', create
+            ? 'Student access is locked until launch. Create your account now so you’re ready!'
+            : 'Student access is locked until launch. See you then!'));
+        if (create) content.append(create);
+        content.append(staff);
         lock.append(art, content);
         form.before(lock);
         document.body.classList.add('ignite-launch-locked');

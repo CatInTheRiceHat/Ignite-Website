@@ -11,7 +11,7 @@ const launch = new Date('2026-12-25T08:00:00Z'); // Midnight Pacific.
 
 type Node = Record<string, any>;
 
-function mount({ bodyId = 'page-login-index', staff = false, alert = false, storage = true } = {}) {
+function mount({ bodyId = 'page-login-index', staff = false, alert = false, storage = true, signup = true } = {}) {
   const store = new Map<string, string>(staff ? [['ignite-staff-login', '1']] : []);
   const bodyClasses = new Set<string>();
   const state: { lock: Node | null; focused: string | null } = { lock: null, focused: null };
@@ -24,7 +24,8 @@ function mount({ bodyId = 'page-login-index', staff = false, alert = false, stor
     return node;
   };
   const form = {
-    querySelector: (selector: string) => alert && selector === '.alert' ? {} : null,
+    querySelector: (selector: string) => alert && selector === '.alert' ? {}
+      : signup && selector === 'a[href*="/login/signup.php"]' ? { href: 'https://example.test/login/signup.php' } : null,
     before: (node: Node) => { state.lock = node; },
   };
   const context = {
@@ -68,6 +69,21 @@ it('replaces the login form with the launch announcement', () => {
   expect(find('button')?.textContent).toBe('I am part of Ignite staff');
   expect(countdown()).toEqual(['4 days', '10 hours', '00 minutes', '00 seconds']);
   expect(colons().map(colon => [colon.textContent, colon.attributes['aria-hidden']])).toEqual(Array(3).fill([':', 'true']));
+});
+
+it('lets students create an account, through Moodle’s own sign-up link', () => {
+  const { find } = mount();
+  expect(find('a')?.textContent).toBe('Create my account');
+  expect(find('a')?.href).toBe('https://example.test/login/signup.php');
+  expect(find('a')?.className).toBe('btn ignite-launch-lock-signup');
+  expect(find('p')?.textContent).toBe('Student access is locked until launch. Create your account now so you’re ready!');
+});
+
+it('offers no account button while Moodle has sign-ups switched off', () => {
+  const { find } = mount({ signup: false });
+  expect(find('a')).toBeUndefined();
+  expect(find('p')?.textContent).toBe('Student access is locked until launch. See you then!');
+  expect(find('button')?.textContent).toBe('I am part of Ignite staff');
 });
 
 it('counts down every second, with singular units', () => {

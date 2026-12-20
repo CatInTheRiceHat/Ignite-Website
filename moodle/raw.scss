@@ -516,6 +516,10 @@ $ignite-catalog-description-lines: 2;
     // Bootstrap's desktop display utility otherwise restores the split panel.
     .login-layout-left { display: none !important; }
 
+    // No Moodle footer on these two screens: "You are not logged in", the data retention and mobile app
+    // links, "Powered by Moodle", and the round ? button that opens the same list on a wide screen.
+    #page-footer { display: none; }
+
     #region-main.login-layout-right {
         flex: 0 1 32rem;
         width: 100%;
@@ -563,6 +567,35 @@ $ignite-catalog-description-lines: 2;
         color: #fff;
     }
 
+    // Moodle's "Sign up" link under it, drawn as the Log in button's outlined twin:
+    // the same size and lettering, white with an orange edge and orange words.
+    .loginform a[href*="/login/signup.php"] {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 3rem;
+        padding: .375rem .75rem;
+        border: 1px solid $ignite-catalog-orange;
+        border-radius: .75rem;
+        background: #fff;
+        color: $ignite-catalog-orange;
+        font-size: 1.25rem;
+        font-weight: 700;
+        line-height: 1.4;
+        text-decoration: none;
+
+        &:hover,
+        &:focus {
+            border-color: $ignite-catalog-orange-dark;
+            color: $ignite-catalog-orange-dark;
+        }
+
+        &:focus-visible {
+            outline: 0;
+            box-shadow: 0 0 0 .25rem rgba(240, 123, 42, .5);
+        }
+    }
+
     .login-form-recaptcha {
         display: flex;
         justify-content: center;
@@ -585,7 +618,7 @@ $ignite-catalog-description-lines: 2;
 }
 
 // Pre-launch lock: authentication.html swaps the login form for this announcement
-// until launch, or until a staff member chooses to continue.
+// until launch, or until a staff member chooses to continue. Students can create an account from it.
 #page-login-index {
     &.ignite-launch-locked {
         // As wide as the window's height allows with the whole artwork in view.
@@ -643,6 +676,29 @@ $ignite-catalog-description-lines: 2;
         font-weight: 700;
         font-variant-numeric: tabular-nums;
         line-height: 1.1;
+    }
+
+    // The one thing a student can do before launch: create an account. Filled, above the quieter staff button.
+    .ignite-launch-lock-signup {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        max-width: 24rem;
+        min-height: 3rem;
+        margin: 0 auto .75rem;
+        border-radius: .75rem;
+        font-weight: 700;
+        --bs-btn-color: #fff;
+        --bs-btn-bg: #{$ignite-catalog-orange};
+        --bs-btn-border-color: #{$ignite-catalog-orange};
+        --bs-btn-hover-color: #fff;
+        --bs-btn-hover-bg: #{$ignite-catalog-orange-dark};
+        --bs-btn-hover-border-color: #{$ignite-catalog-orange-dark};
+        --bs-btn-active-color: #fff;
+        --bs-btn-active-bg: #{$ignite-catalog-orange-dark};
+        --bs-btn-active-border-color: #{$ignite-catalog-orange-dark};
+        --bs-btn-focus-shadow-rgb: 240, 123, 42;
     }
 
     .ignite-launch-lock-staff {
