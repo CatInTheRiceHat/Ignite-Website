@@ -746,6 +746,34 @@ $ignite-catalog-description-lines: 2;
     .signupform .form-select { background-color: #f8f9fa; max-width: 100%; }
     .signupform .form-select { width: 100%; }
 
+    // One email box: authentication.html fills in "Email (again)" from it and marks the form.
+    .ignite-signup-ready #fitem_id_email2 { display: none; }
+
+    // The show and hide eye on the password boxes, which authentication.html adds. It sits
+    // beside the box and takes the look Boost gives the one on the login page.
+    .signupform .toggle-sensitive-wrapper {
+        flex-wrap: nowrap;
+
+        .form-control { width: 1%; }
+        .toggle-sensitive-btn {
+            --bs-btn-bg: #f8f9fa;
+            --bs-btn-border-color: var(--bs-border-color);
+            --bs-btn-hover-bg: #f8f9fa;
+            --bs-btn-hover-border-color: var(--bs-border-color);
+            --bs-btn-active-bg: #f8f9fa;
+            --bs-btn-active-border-color: var(--bs-border-color);
+            border-inline-start: none;
+            color: #495057;
+
+            &:focus,
+            &:focus-visible {
+                background-color: #f8f9fa;
+                border-color: #f8bd95;
+                box-shadow: 0 0 0 .25rem rgba(240, 123, 42, .25);
+            }
+        }
+    }
+
     #fgroup_id_buttonar .fitem { flex-basis: 100%; margin-inline: 0 !important; }
     #fgroup_id_buttonar .btn { width: 100%; min-height: 3rem; border-radius: .75rem; }
 
@@ -777,17 +805,21 @@ $ignite-catalog-description-lines: 2;
             gap: 1rem 2rem;
 
             > * { grid-column: 1 / -1; min-width: 0; }
-            > .fitem { margin: 0 !important; --bs-gutter-x: 0; }
+            // Start-aligned, so a message under one box of a pair does not push the other box down.
+            > .fitem { margin: 0 !important; --bs-gutter-x: 0; align-content: flex-start; }
         }
 
-        // Account details on the left, personal details on the right.
-        #fitem_id_username { grid-column: 1; grid-row: 1; }
-        #fitem_id_password { grid-column: 1; grid-row: 2; }
-        #fitem_id_email { grid-column: 1; grid-row: 3; }
-        #fitem_id_email2 { grid-column: 1; grid-row: 4; }
-        #fitem_id_firstname { grid-column: 2; grid-row: 1; }
-        #fitem_id_lastname { grid-column: 2; grid-row: 2; }
-        #fitem_id_city { grid-column: 2; grid-row: 3; }
+        // Each row is a pair: names, username and email, the two password boxes, then where they
+        // live. authentication.html puts the fields in the same order in the page and adds the
+        // "Confirm password" box; without it, "Email (again)" keeps that place.
+        #fitem_id_firstname { grid-column: 1; grid-row: 1; }
+        #fitem_id_lastname { grid-column: 2; grid-row: 1; }
+        #fitem_id_username { grid-column: 1; grid-row: 2; }
+        #fitem_id_email { grid-column: 2; grid-row: 2; }
+        #fitem_id_password { grid-column: 1; grid-row: 3; }
+        #fitem_id_email2,
+        #fitem_id_ignite_confirm { grid-column: 2; grid-row: 3; }
+        #fitem_id_city { grid-column: 1; grid-row: 4; }
         #fitem_id_country { grid-column: 2; grid-row: 4; }
         #fitem_id_passwordpolicyinfo { grid-row: 5; font-size: .875rem; }
         #fgroup_id_buttonar { grid-row: 6; }
