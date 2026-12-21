@@ -37,6 +37,8 @@ if ($hassiteconfig) {
         }
         $settings->add(new admin_setting_configmultiselect('local_ignite_sol/courses',
             $name('courses'), $name('courses_desc'), [], $courses));
+        $settings->add(new admin_setting_configcheckbox('local_ignite_sol/allcourses',
+            $name('allcourses'), $name('allcourses_desc'), 0));
         $cohorts = [0 => $name('pilotcohort_none')];
         foreach ($DB->get_records_menu('cohort', null, 'name', 'id, name') as $id => $cohort) {
             $cohorts[$id] = format_string($cohort, true, ['context' => context_system::instance()]);

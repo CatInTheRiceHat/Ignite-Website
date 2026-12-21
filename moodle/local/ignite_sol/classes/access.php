@@ -13,9 +13,14 @@ final class access {
     /** @var array What is still missing, worked out once for each page. */
     private static $missing = [];
 
-    /** IDs of the courses Sol appears in. */
+    /** IDs of the chosen courses: where Sol checks work and forum posts, and where Ask Sol shows unless it shows everywhere. */
     public static function courses(): array {
         return array_values(array_filter(array_map('intval', explode(',', (string)get_config('local_ignite_sol', 'courses')))));
+    }
+
+    /** Whether Ask Sol shows in every course, including ones added later. Checking work and posts keeps to the chosen courses. */
+    public static function everywhere(): bool {
+        return (bool)get_config('local_ignite_sol', 'allcourses');
     }
 
     /** The adult who is told when a student's words suggest harm, or null while nobody is named. */
@@ -43,7 +48,8 @@ final class access {
                 strlen((string)get_config('local_ignite_sol', 'secret')) < 32) {
             $missing[] = 'backend';
         }
-        if (!self::courses()) {
+        // Ask Sol can show in every course. Checking work and forum posts always needs chosen courses.
+        if (!self::courses() && !($chat && self::everywhere())) {
             $missing[] = 'courses';
         }
         // Checking work and forum posts covers every student in the course, so the pilot group and the help list
@@ -77,8 +83,10 @@ final class access {
             return false;
         }
         $course = $context->get_course_context(false);
-        if (!$course || !in_array((int)$course->instanceid, self::courses(), true) ||
-                !has_capability('local/ignite_sol:use', $context) || self::missing()) {
+        // The site's front page is a course to Moodle, but it is not one of Ignite's.
+        $here = $course && (in_array((int)$course->instanceid, self::courses(), true) ||
+            (self::everywhere() && (int)$course->instanceid !== SITEID));
+        if (!$here || !has_capability('local/ignite_sol:use', $context) || self::missing()) {
             return false;
         }
         if (self::staff()) {

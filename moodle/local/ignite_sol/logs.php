@@ -53,8 +53,10 @@ if ($thread) {
 } else {
     $courses = [0 => $name('logs_anycourse')];
     $ids = \local_ignite_sol\access::courses();
-    if ($ids) {
-        [$insql, $inparams] = $DB->get_in_or_equal($ids);
+    $everywhere = \local_ignite_sol\access::everywhere();
+    if ($ids || $everywhere) {
+        // With Ask Sol in every course, a chat can come from any of them.
+        [$insql, $inparams] = $everywhere ? ['<> ?', [SITEID]] : $DB->get_in_or_equal($ids);
         foreach ($DB->get_records_select('course', "id $insql", $inparams, 'fullname', 'id, fullname') as $course) {
             $courses[$course->id] = format_string($course->fullname, true, ['context' => $system]);
         }
