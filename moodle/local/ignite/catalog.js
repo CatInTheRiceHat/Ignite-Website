@@ -145,17 +145,21 @@
         none.hidden = shown > 0;
     }
 
-    // Moodle's search box moves into the filter bar. The row it leaves is hidden unless something else is still in it.
+    // Moodle's search box moves into the filter bar, and the staff three-dot menu moves to the end of the title's line.
+    // The row they leave is hidden unless something else is still in it, so it holds no empty space above the filters.
+    var actions = document.getElementById('action_bar');
     var search = document.querySelector('#action_bar .simplesearchform');
     if (search) {
         var slot = search.parentNode;
-        var actions = document.getElementById('action_bar');
         search.classList.add('ignite-cat__search');
         bar.classList.add('ignite-cat__filters--search');
         bar.appendChild(search);
         slot.hidden = !slot.children.length;
-        actions.hidden = !actions.querySelector('a, button, input, select');
     }
+    var menu = actions && actions.querySelector('.action-menu');
+    var titleside = document.querySelector('#page-header [data-region="header-actions-container"]');
+    if (menu && titleside) { titleside.appendChild(menu); }
+    if (actions && (search || menu)) { actions.hidden = !actions.querySelector('a, button, input, select'); }
     bar.appendChild(group(data.text.audience, 'audience', data.audiences));
     bar.appendChild(group(data.text.topic, 'topic', data.topics));
     bar.appendChild(count);

@@ -14,8 +14,9 @@ defined('MOODLE_INTERNAL') || die();
  * that a learner has no use for are left out. Someone else's profile keeps Moodle's sections, so staff lose no tools.
  */
 final class profile {
-    /** Moodle's sections that leave a learner's own profile: odds and ends, reports and login times. */
-    public const OWN = ['miscellaneous', 'reports', 'loginactivity'];
+    /** Moodle's sections that leave a learner's own profile: odds and ends, reports, login times, and the privacy
+        links, which the foot of every page also has. */
+    public const OWN = ['miscellaneous', 'reports', 'loginactivity', 'privacyandpolicies'];
     /** The section that leaves every profile: the mobile app's download link and sign-in code. */
     public const EVERY = ['mobile'];
 
@@ -47,6 +48,15 @@ final class profile {
             if ($shelf['native']) {
                 // The collection already holds the badges Moodle would list again under its own heading.
                 $drop[] = 'badges';
+            }
+        }
+        // The courses card gets a button to the course list, where a learner picks their courses. A learner in no
+        // course has no courses card, and the button alone does not make one.
+        foreach ($tree->nodes as $entry) {
+            if ($entry->parentcat === 'coursedetails') {
+                $tree->add_node(new node('coursedetails', 'igniteeditcourses', get_string('profile_editcourses', 'local_ignite'),
+                    null, '/course/index.php', null, null, 'ignite-profile-action'));
+                break;
             }
         }
         self::reshape($tree, $drop, $lead);
@@ -92,19 +102,54 @@ final class profile {
         if (!$fuse && !$native) {
             return null;
         }
-        $badges = [];
-        foreach ($fuse['collection'] ?? [] as $badge) {
-            $badges[] = ['name' => $badge['name'], 'note' => $badge['gradelabel'], 'grade' => $badge['grade'],
-                'photo' => $badge['photo'], 'url' => ''];
+        // Two shelves: the monthly badges on top, then the badges Moodle has awarded, which are the ones Campfire shows.
+        $groups = [];
+        if ($fuse) {
+            $monthly = [];
+            foreach ($fuse['collection'] ?? [] as $badge) {
+                $monthly[] = ['name' => $badge['name'], 'note' => $badge['gradelabel'], 'grade' => $badge['grade'],
+                    'photo' => $badge['photo'], 'url' => ''];
+            }
+            $groups[] = ['title' => get_string('profile_monthlybadges', 'local_ignite'), 'badges' => $monthly,
+                'hasbadges' => (bool)$monthly, 'empty' => ''];
         }
-        foreach ($native ? passport::collection_current()['earned'] : [] as $card) {
-            $badges[] = ['name' => $card['name'], 'note' => $card['dateissued'] ? userdate($card['dateissued'], '%B %Y') : '',
-                'grade' => 'earned', 'photo' => $card['imageurl'], 'url' => $card['detailurl']];
+        if ($native) {
+            // A Campfire Cup sits here like a monthly badge: round, under its month, and this month's Cup is on the
+            // shelf from its first day. The other badges Moodle has awarded follow in their own shape.
+            $owned = cup_badges::owned_current();
+            $cups = [];
+            $others = [];
+            foreach (passport::collection_current()['earned'] as $card) {
+                $cup = empty($card['iscup']) ? null : ($owned[$card['badgeid']] ?? null);
+                if ($cup) {
+                    $art = self::cupart((int)$cup->earnmonth);
+                    $cups[(int)$cup->earnmonth] = ['name' => campfire_cup::month_label((int)$cup->earnmonth), 'note' => '',
+                        'grade' => $art ? 'gold' : 'earned', 'photo' => $art ?: $card['imageurl'], 'url' => $card['detailurl']];
+                } else {
+                    $others[] = ['name' => $card['name'], 'note' => empty($card['iscup']) && $card['dateissued'] ?
+                        userdate($card['dateissued'], '%B %Y') : '', 'grade' => 'earned', 'photo' => $card['imageurl'],
+                        'url' => $card['detailurl']];
+                }
+            }
+            $month = (int)campfire::period(time())->format('Ym');
+            if (access::enabled('houses') && !isset($cups[$month])) {
+                $cups[$month] = ['name' => campfire_cup::month_label($month),
+                    'note' => get_string('fuse_grade_none', 'local_ignite'), 'grade' => 'none', 'photo' => self::cupart($month),
+                    'url' => ''];
+            }
+            krsort($cups);
+            $awarded = array_merge(array_values($cups), $others);
+            $groups[] = ['title' => get_string('profile_campfirebadges', 'local_ignite'), 'badges' => $awarded,
+                'hasbadges' => (bool)$awarded, 'empty' => get_string('profile_nocampfirebadges', 'local_ignite')];
         }
-        $count = count(array_filter($badges, static fn(array $badge): bool => $badge['grade'] !== 'none'));
-        return ['badges' => $badges, 'native' => $native,
-            'count' => get_string('profile_collected', 'local_ignite', $count),
-            'hint' => get_string($fuse ? 'profile_badgeshint' : 'passport_empty', 'local_ignite')];
+        return ['groups' => $groups, 'native' => $native];
+    }
+
+    /** The picture of a month's Campfire Cup, when the plugin has one: pix/badges/, the month, then "c". */
+    private static function cupart(int $month): string {
+        global $OUTPUT;
+        return is_file(__DIR__ . '/../pix/badges/' . $month . 'c.jpg')
+            ? $OUTPUT->image_url('badges/' . $month . 'c', 'local_ignite')->out(false) : '';
     }
 
     /**
@@ -120,6 +165,11 @@ final class profile {
             $kept = array_filter($nodes->getValue($tree),
                 static fn(node $node): bool => !in_array($node->parentcat, $drop, true));
             $all = $categories->getValue($tree);
+            // A plugin can hand Moodle a section with its entries already inside it, as the privacy plugin does. So a
+            // dropped section is swapped for an empty one of the same name, which a later plugin can still add to.
+            foreach (array_intersect_key($all, array_flip($drop)) as $name => $old) {
+                $all[$name] = new category($old->name, $old->title, $old->after, $old->classes);
+            }
             $first = array_intersect_key($all, array_flip($lead));
         } catch (\Throwable $e) {
             debugging('Ignite left the profile page as Moodle built it: ' . $e->getMessage(), DEBUG_DEVELOPER);

@@ -121,7 +121,8 @@
     --stage: clamp(96px, 23vw, 240px);
     position: relative;
     isolation: isolate;
-    margin-top: clamp(2rem, 4vw, 3.25rem);
+    /* The same gap as between the panels below, under the banner's hanging crest. */
+    margin-top: 1.25rem;
     padding: clamp(1.25rem, 3vw, 2.25rem) clamp(.75rem, 3vw, 2.5rem) 0;
     overflow: hidden;
     border-radius: clamp(1.25rem, 3vw, 2.25rem);

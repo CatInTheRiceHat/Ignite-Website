@@ -832,6 +832,14 @@ $ignite-catalog-description-lines: 2;
     }
 }
 
+// The Edit mode switch in the top bar shows only where staff build or mark
+// things: inside a course or activity, in grade reports, in Site administration,
+// on the site front page and on the default Home page editor. It also stays
+// while Edit mode is on, so it can always be switched off. Elsewhere it is hidden.
+body:not(.editing):not(.pagelayout-course):not(.pagelayout-incourse):not(.pagelayout-admin):not(.pagelayout-report):not(.pagelayout-frontpage):not(#page-my-indexsys) .navbar .editmode-switch-form {
+    display: none !important;
+}
+
 // Home, Courses, Campfire and Shop share one top bar: the tabs on the left and
 // the Ignite flame and name in the centre. local_ignite gives the Campfire and
 // Shop pages their body classes.

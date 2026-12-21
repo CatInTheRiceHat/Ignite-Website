@@ -5,7 +5,8 @@ namespace core_user\output\myprofile {
     /** Stand-ins for Moodle's profile tree, with the same private lists and the same rules for adding and sorting. */
     class node {
         public function __construct(public readonly string $parentcat, public readonly string $name, public readonly string $title,
-            public readonly ?string $after = null, public readonly ?string $url = null, public readonly ?string $content = null) {
+            public readonly ?string $after = null, public readonly ?string $url = null, public readonly ?string $content = null,
+            public readonly mixed $icon = null, public readonly ?string $classes = null) {
         }
     }
     class category {
@@ -31,6 +32,10 @@ namespace core_user\output\myprofile {
         }
         public function add_category(category $category): void {
             $this->categories[$category->name] = $category;
+        }
+        /** As Moodle's: the two lists can be read from outside, not written. */
+        public function __get($property) {
+            return $this->$property;
         }
         /** As Moodle's: an entry whose section is missing is an error, and sections keep the order they are held in. */
         public function sort_categories(): array {
@@ -77,6 +82,22 @@ namespace local_ignite {
         public const TEAMS = ['lanternlings' => 'Lanternlings', 'forgelings' => 'Forgelings', 'candlelings' => 'Candlelings'];
         public static function ids(): array {
             return ['lanternlings' => 10, 'forgelings' => 11, 'candlelings' => 12];
+        }
+        /** The month the checks run in. */
+        public static int $month = 202701;
+        public static function period(int $timestamp): \DateTimeImmutable {
+            return \DateTimeImmutable::createFromFormat('!Ym', (string)self::$month);
+        }
+    }
+    final class campfire_cup {
+        public static function month_label(int $month): string {
+            return \DateTimeImmutable::createFromFormat('!Ym', (string)$month)->format('F Y');
+        }
+    }
+    final class cup_badges {
+        public static array $owned = [];
+        public static function owned_current(): array {
+            return self::$owned;
         }
     }
     final class passport {
@@ -192,7 +213,11 @@ namespace {
                 'loginactivity', 'mobile'] as $name) {
             $tree->add_category(new category($name, ucfirst($name)));
         }
-        foreach (['contact' => ['editprofile', 'email'], 'badges' => ['localbadges'], 'privacyandpolicies' => ['retentionsummary'],
+        // The privacy plugin hands over its section with the entry already inside it, not through the tree's own list.
+        $privacy = new category('privacyandpolicies', 'Privacyandpolicies');
+        $privacy->add_node(new node('privacyandpolicies', 'retentionsummary', 'retentionsummary'));
+        $tree->add_category($privacy);
+        foreach (['contact' => ['editprofile', 'email'], 'badges' => ['localbadges'],
                 'coursedetails' => ['courseprofiles'], 'miscellaneous' => ['blogs', 'forumposts', 'learningplans'],
                 'reports' => ['usersessions', 'grades'], 'loginactivity' => ['firstaccess', 'lastaccess'],
                 'mobile' => ['mobileappqr', 'mobileappnode']] as $category => $names) {
@@ -208,14 +233,29 @@ namespace {
     fuse::$collection = [
         ['month' => 202701, 'grade' => 'none', 'name' => 'January 2027', 'gradelabel' => 'Not earned yet', 'photo' => 'jan.jpg'],
         ['month' => 202612, 'grade' => 'gold', 'name' => 'December 2026', 'gradelabel' => 'Gold', 'photo' => 'dec.jpg']];
-    passport::$earned = [['name' => 'Campfire Cup: December 2026', 'dateissued' => gmmktime(12, 0, 0, 1, 2, 2027),
-        'imageurl' => 'cup.png', 'detailurl' => '/local/ignite/badge.php?id=5']];
+    passport::$earned = [['badgeid' => 5, 'name' => 'Campfire Cup: December 2026', 'dateissued' => gmmktime(12, 0, 0, 1, 2, 2027),
+        'imageurl' => 'cup.png', 'detailurl' => '/local/ignite/badge.php?id=5', 'iscup' => true],
+        ['badgeid' => 6, 'name' => 'First steps', 'dateissued' => gmmktime(12, 0, 0, 1, 2, 2027), 'imageurl' => 'steps.png',
+            'detailurl' => '/local/ignite/badge.php?id=6', 'iscup' => false],
+        ['badgeid' => 7, 'name' => 'Campfire Cup: November 2026', 'dateissued' => gmmktime(12, 0, 0, 12, 2, 2026),
+            'imageurl' => 'cup11.png', 'detailurl' => '/local/ignite/badge.php?id=7', 'iscup' => true]];
+    local_ignite\cup_badges::$owned = [5 => (object)['badgeid' => 5, 'team' => 'forgelings', 'earnmonth' => 202612],
+        7 => (object)['badgeid' => 7, 'team' => 'forgelings', 'earnmonth' => 202611]];
     houses::$house = (object)['id' => 11, 'name' => 'Custom name'];
     $tree = moodle_tree();
     profile::extend($tree, true, null);
     check($tree->sort_categories() === ['ignitelevel' => ['ignitelevel'], 'ignitebadges' => ['ignitebadges'],
-        'contact' => ['editprofile', 'email'], 'privacyandpolicies' => ['retentionsummary'], 'coursedetails' => ['courseprofiles']],
-        'A learner’s own profile opens on their level and badges, then keeps only their details, privacy and courses');
+        'contact' => ['editprofile', 'email'], 'coursedetails' => ['courseprofiles', 'igniteeditcourses']],
+        'A learner’s own profile opens on their level and badges, then keeps only their details and courses');
+    $button = $tree->nodes['igniteeditcourses'];
+    check($button->title === 'Edit courses' && $button->url === '/course/index.php' && $button->classes === 'ignite-profile-action',
+        'The courses card has an Edit courses button to the course list');
+    $nocourses = new tree();
+    $nocourses->add_category(new category('contact', 'Contact'));
+    $nocourses->add_category(new category('coursedetails', 'Coursedetails'));
+    $nocourses->add_node(new node('contact', 'email', 'email'));
+    profile::extend($nocourses, true, null);
+    check(!isset($nocourses->sort_categories()['coursedetails']), 'A learner in no course gets no courses card, so no button either');
     $level = $OUTPUT->rendered['local_ignite/profile_level'];
     check($level['name'] === 'Level 3' && $level['percent'] === 40 && $level['progress'] === '40 / 100 XP' &&
         $level['left'] === '60 XP to Level 4' && $level['total'] === '240 XP all time', 'The level bar says how far into the level the learner is');
@@ -224,25 +264,45 @@ namespace {
         ['icon' => 'campfire/forgelings-medal.png', 'value' => 'Forgelings', 'label' => 'Your Campfire', 'url' => '/local/ignite/passport.php']],
         'Under the bar are the learner’s Embers and their team, each linking to its page');
     $shelf = $OUTPUT->rendered['local_ignite/profile_badges'];
-    check($shelf['count'] === '2 collected' && array_column($shelf['badges'], 'name') ===
-        ['January 2027', 'December 2026', 'Campfire Cup: December 2026'],
-        'The collection shows the monthly badges, then the badges Moodle awarded, and counts only the earned ones');
-    check($shelf['badges'][0]['grade'] === 'none' && $shelf['badges'][1] === ['name' => 'December 2026', 'note' => 'Gold',
-        'grade' => 'gold', 'photo' => 'dec.jpg', 'url' => ''] && $shelf['badges'][2] === ['name' => 'Campfire Cup: December 2026',
-        'note' => 'January 2027', 'grade' => 'earned', 'photo' => 'cup.png', 'url' => '/local/ignite/badge.php?id=5'],
-        'A monthly badge carries its grade, and an awarded badge the month it was earned and a link to its page');
+    [$monthly, $campfire] = $shelf['groups'];
+    check(array_keys($shelf) === ['groups', 'native'] && array_column($shelf['groups'], 'title') === ['Monthly badges', 'Campfire badges'] &&
+        array_column($monthly['badges'], 'name') === ['January 2027', 'December 2026'] &&
+        array_column($campfire['badges'], 'name') === ['January 2027', 'December 2026', 'November 2026', 'First steps'],
+        'The collection is two shelves and nothing else: monthly badges on top and Campfire badges under them');
+    check($monthly['badges'][0]['grade'] === 'none' && $monthly['badges'][1] === ['name' => 'December 2026', 'note' => 'Gold',
+        'grade' => 'gold', 'photo' => 'dec.jpg', 'url' => ''] && $campfire['badges'][3]['note'] === 'January 2027',
+        'A monthly badge carries its grade, and a Campfire badge that is not a Cup the month it was earned');
+    check($campfire['badges'][0] === ['name' => 'January 2027', 'note' => 'Not earned yet', 'grade' => 'none', 'photo' => '', 'url' => ''],
+        'This month’s Campfire Cup is on the shelf before it is won, like this month’s badge');
+    check($campfire['badges'][1] === ['name' => 'December 2026', 'note' => '', 'grade' => 'gold', 'photo' => 'badges/202612c.png',
+        'url' => '/local/ignite/badge.php?id=5'] && is_file($plugin . '/pix/badges/202612c.jpg'),
+        'A Cup the learner won is round like a monthly badge, under its month, with that month’s Cup picture and a link to its page');
+    check($campfire['badges'][2] === ['name' => 'November 2026', 'note' => '', 'grade' => 'earned', 'photo' => 'cup11.png',
+        'url' => '/local/ignite/badge.php?id=7'], 'A Cup from a month with no picture of its own keeps the picture Moodle holds for it');
+    check(array_keys($monthly) === ['title', 'badges', 'hasbadges', 'empty'] && $monthly['hasbadges'] && $campfire['hasbadges'],
+        'A shelf is its title and its badges, with no other words');
 
     // A new learner: nothing earned, no team.
     xp::$points = 0;
     houses::$house = null;
     fuse::$collection = [['month' => 202701, 'grade' => 'none', 'name' => 'January 2027', 'gradelabel' => 'Not earned yet', 'photo' => '']];
     passport::$earned = [];
+    local_ignite\cup_badges::$owned = [];
     profile::extend(moodle_tree(), true, null);
     $level = $OUTPUT->rendered['local_ignite/profile_level'];
     check($level['name'] === 'Level 1' && $level['percent'] === 0 && $level['left'] === '100 XP to Level 2' &&
         $level['chips'][1] === ['icon' => '', 'value' => 'No Campfire yet', 'label' => 'Choose a team to support',
             'url' => '/local/ignite/passport.php'], 'A new learner starts at Level 1 with an empty bar and is asked to choose a team');
-    check($OUTPUT->rendered['local_ignite/profile_badges']['count'] === '0 collected', 'A badge that is not earned yet is not counted');
+    $shelf = $OUTPUT->rendered['local_ignite/profile_badges'];
+    check($shelf['groups'][0]['hasbadges'] && $shelf['groups'][0]['badges'][0]['grade'] === 'none', 'A badge that is not earned yet is still on the monthly shelf');
+    check(array_column($shelf['groups'][1]['badges'], 'grade', 'name') === ['January 2027' => 'none'],
+        'A new learner’s Campfire shelf holds this month’s Cup, not earned yet');
+    access::$off = ['houses'];
+    profile::extend(moodle_tree(), true, null);
+    $shelf = $OUTPUT->rendered['local_ignite/profile_badges'];
+    check($shelf['groups'][1]['hasbadges'] === false && $shelf['groups'][1]['empty'] === 'No Campfire badges yet.',
+        'Without teams there is no Cup to show, and an empty Campfire shelf says so');
+    access::$off = [];
 
     // With parts of Ignite switched off.
     access::$off = ['passport'];
@@ -250,10 +310,12 @@ namespace {
     profile::extend($tree, true, null);
     check(isset($tree->sort_categories()['badges']) && $OUTPUT->rendered['local_ignite/profile_level']['chips'][1]['url'] ===
         '/local/ignite/choosehearth.php', 'Without Campfire, Moodle’s own badge list stays and the team link goes to the team chooser');
+    check(array_column($OUTPUT->rendered['local_ignite/profile_badges']['groups'], 'title') === ['Monthly badges'],
+        'Without Campfire the collection has the monthly shelf only');
     access::$off = ['passport', 'fuse', 'houses'];
     $tree = moodle_tree();
     profile::extend($tree, true, null);
-    check(array_keys($tree->sort_categories()) === ['ignitelevel', 'contact', 'badges', 'privacyandpolicies', 'coursedetails'] &&
+    check(array_keys($tree->sort_categories()) === ['ignitelevel', 'contact', 'badges', 'coursedetails'] &&
         $OUTPUT->rendered['local_ignite/profile_level']['haschips'] === false,
         'Without the fuse and Campfire there is no badge collection and nothing under the level bar');
     check(profile::shelf(null) === null, 'A site with no badges to collect has no collection');
