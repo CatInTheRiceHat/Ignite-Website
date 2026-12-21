@@ -13,6 +13,8 @@
     "../scripts/index-sol-site.ts",
     "../scripts/render-sol-page.ts",
     "../scripts/build-demo-entry.ts",
+    "../scripts/send-campaign.ts",
+    "../tests/email/campaign.test.ts",
     "../tests/sol",
     "*.ts"
   ]

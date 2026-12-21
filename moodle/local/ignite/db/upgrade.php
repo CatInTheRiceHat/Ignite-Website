@@ -157,5 +157,13 @@ function xmldb_local_ignite_upgrade(int $oldversion): bool {
         set_config('fusebadgesfrom', 202612, 'local_ignite');
         upgrade_plugin_savepoint(true, 2026122007, 'local', 'ignite');
     }
+    if ($oldversion < 2026122100) {
+        // The Shop has a switch of its own, and it starts off: learners keep earning and seeing their Embers while the
+        // prizes are still being decided. Staff switch it on in the plugin's settings.
+        if (get_config('local_ignite', 'shop') === false) {
+            set_config('shop', 0, 'local_ignite');
+        }
+        upgrade_plugin_savepoint(true, 2026122100, 'local', 'ignite');
+    }
     return true;
 }

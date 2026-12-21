@@ -69,8 +69,9 @@ namespace local_ignite {
     final class fuse {
         public static array $collection = [];
         public static array $cupbadges = [];
+        public static string $shopurl = '/local/ignite/shop.php';
         public static function current(): array {
-            return ['ember' => 'ember.png', 'embers' => '120 Embers', 'shopurl' => '/local/ignite/shop.php', 'collection' => self::$collection,
+            return ['ember' => 'ember.png', 'embers' => '120 Embers', 'shopurl' => self::$shopurl, 'collection' => self::$collection,
                 'cupbadges' => self::$cupbadges];
         }
         /** As the real one, where only December 2026 has a Campfire badge picture so far. */
@@ -296,6 +297,19 @@ namespace {
         'url' => '/local/ignite/badge.php?id=7'], 'A Cup from a month with no picture of its own keeps the picture Moodle holds for it');
     check(array_keys($monthly) === ['title', 'badges', 'hasbadges', 'empty'] && $monthly['hasbadges'] && $campfire['hasbadges'],
         'A shelf is its title and its badges, with no other words');
+
+    // The Shop switched off: the Embers are counted without a link, and the Shop tab is gone.
+    fuse::$shopurl = '';
+    profile::extend(moodle_tree(), true, null);
+    check($OUTPUT->rendered['local_ignite/profile_level']['chips'][0] === ['icon' => 'ember.png', 'value' => '120 Embers', 'label' => '', 'url' => ''],
+        'With the Shop switched off the profile still counts the learner’s Embers, without a link');
+    fuse::$shopurl = '/local/ignite/shop.php';
+    $CFG = (object)['enabledashboard' => 1];
+    check(isset(navigation::items()['local_ignite_shop']), 'The Shop tab is in the top bar while the Shop is on');
+    access::$off = ['shop'];
+    check(array_keys(navigation::items()) === ['local_ignite', 'local_ignite_explore', 'local_ignite_passport'],
+        'With the Shop switched off the top bar has Home, Courses and Campfire');
+    access::$off = [];
 
     fuse::$from = 202612;
     profile::extend(moodle_tree(), true, null);

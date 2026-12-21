@@ -4,6 +4,10 @@
 require_once(__DIR__ . '/../../config.php');
 require_login();
 \local_ignite\access::learner('fuse');
+if (!\local_ignite\access::enabled('shop')) {
+    // The Shop is switched off: its address leads Home.
+    redirect(new moodle_url('/my/'));
+}
 $PAGE->set_context(context_system::instance());
 $PAGE->set_url('/local/ignite/shop.php');
 $PAGE->set_pagelayout('standard');

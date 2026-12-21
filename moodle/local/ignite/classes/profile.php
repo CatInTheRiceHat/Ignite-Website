@@ -70,7 +70,7 @@ final class profile {
         $chips = [];
         if ($fuse) {
             $chips[] = ['icon' => $fuse['ember'], 'value' => $fuse['embers'],
-                'label' => get_string('fuse_spend', 'local_ignite'), 'url' => $fuse['shopurl']];
+                'label' => $fuse['shopurl'] ? get_string('fuse_spend', 'local_ignite') : '', 'url' => $fuse['shopurl']];
         }
         if (access::enabled('houses')) {
             $house = houses::get_current();

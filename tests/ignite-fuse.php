@@ -6,11 +6,16 @@ namespace local_ignite {
     /** Stand-in for the plugin's access checks: one signed-in learner, and a fuse switch the checks can flip. */
     final class access {
         public static bool $fuse = true;
+        public static bool $shop = true;
         public static function learner(?string $feature = null): int {
             return 7;
         }
         public static function enabled(?string $feature = null): bool {
-            return $feature !== 'fuse' || self::$fuse;
+            return match ($feature) {
+                'fuse' => self::$fuse,
+                'shop' => self::$shop,
+                default => true,
+            };
         }
     }
 }
@@ -390,6 +395,15 @@ namespace {
     $cups = [];
     $sides = [];
     $config['fusegoals'] = json_encode([$month => 100]);
+
+    // The Shop has a switch of its own: without it the Embers are still counted, with no link to spend them.
+    $open = \local_ignite\fuse::current();
+    \local_ignite\access::$shop = false;
+    $shut = \local_ignite\fuse::current();
+    \local_ignite\access::$shop = true;
+    check(str_ends_with($open['shopurl'], '/local/ignite/shop.php') && $shut['shopurl'] === '' &&
+        $shut['embers'] === $open['embers'] && $shut['balance'] === $open['balance'],
+        'With the Shop switched off the Ember count stays and its link to the Shop goes');
 
     // A member's Campfire page shows this month's Campfire badge beside the countdown: not earned until the Heat ends.
     $row = static fn(string $code, bool $mine): array => ['code' => $code, 'name' => \local_ignite\campfire::TEAMS[$code], 'halves' => 0,

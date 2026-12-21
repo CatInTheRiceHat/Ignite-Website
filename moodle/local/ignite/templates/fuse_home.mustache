@@ -25,6 +25,7 @@
                 <strong>{{streak}}</strong>
                 <span>{{streaknote}}</span>
             </li>
+            {{#shopurl}}
             <li>
                 <a class="fuse-chip" href="{{shopurl}}">
                     <svg viewBox="0 0 138 160" aria-hidden="true"><image href="{{ember}}" width="138" height="160"/></svg>
@@ -32,6 +33,14 @@
                     <span>{{#str}}fuse_spend, local_ignite{{/str}}</span>
                 </a>
             </li>
+            {{/shopurl}}
+            {{! While the Shop is switched off the Embers are counted without a link to it. }}
+            {{^shopurl}}
+            <li class="fuse-chip">
+                <svg viewBox="0 0 138 160" aria-hidden="true"><image href="{{ember}}" width="138" height="160"/></svg>
+                <strong>{{embers}}</strong>
+            </li>
+            {{/shopurl}}
         </ul>
     </div>
 

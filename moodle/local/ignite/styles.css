@@ -38,8 +38,19 @@
 #carousel-item-main > .dropdown-item:is([href*="/login/logout.php"], [href*="/course/loginas.php"]) { --picture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M15 16l4-4-4-4M19 12H9'/%3E%3C/svg%3E"); }
 #carousel-item-main > .dropdown-item.carousel-navigation-link { --picture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18'/%3E%3C/svg%3E"); }
 
+/* The agreement pages a new learner reads (signup and first login): their card stands in the middle of the screen. The card
+   and its background are styled in the site's "Additional HTML" setting; this stops Moodle stretching the content box to
+   the full height, which pinned the card to the top. */
+#page-admin-tool-policy-view #page-wrapper #page #page-content, #page-admin-tool-policy-index #page-wrapper #page #page-content { flex: 0 0 auto; }
+
 /* A profile page. Moodle's sections are white cards in its own two columns. On a learner's own profile their level and
    their badge collection come first, each across both columns, in the night colours of Home's Heat and badge panels. */
+/* The top of a profile: the picture is round, Moodle's "Reset page to default" button is left out, and a learner's own
+   profile has no Message button, which would only write to themselves. The name stands a card's gap above the cards. */
+#page-user-profile #page-header .singlebutton:has(input[name="reset"]) { display: none; }
+#page-user-profile .page-header-image :is(.userpicture, .userinitials) { border-radius: 50%; object-fit: cover; }
+#page-user-profile:has(.ignite-profile) .header-button-group { display: none !important; }
+#page-user-profile .page-context-header { margin-bottom: 1.25rem !important; padding: 0; }
 #page-user-profile .profile_tree { column-gap: 1.25rem; }
 #page-user-profile .profile_tree > .node_category { position: relative; margin-bottom: 1.25rem !important; overflow: hidden; break-inside: avoid; border: 1px solid #f2d5bb; border-radius: 1.25rem; background: #fff; color: #1a1a2e; font: 400 1rem/1.55 Nunito, system-ui, sans-serif; }
 #page-user-profile .node_category > .card-body { padding: 1.25rem 1.5rem; }
@@ -79,7 +90,7 @@
 .ignite-level__note { display: flex; flex-wrap: wrap; gap: .15rem .75rem; color: #cfc8d8; }
 .ignite-level__note strong { color: #fff8f0; }
 .ignite-level__chips { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .35rem; }
-#page-user-profile a.ignite-level__chip { display: flex; align-items: center; gap: .6rem; min-height: 3.5rem; padding: .55rem .9rem; border: 1px solid #ffffff2e; border-radius: 1rem; background: #ffffff14; color: #fff8f0; text-decoration: none; }
+#page-user-profile :is(a, span).ignite-level__chip { display: flex; align-items: center; gap: .6rem; min-height: 3.5rem; padding: .55rem .9rem; border: 1px solid #ffffff2e; border-radius: 1rem; background: #ffffff14; color: #fff8f0; text-decoration: none; }
 #page-user-profile a.ignite-level__chip:hover { background: #ffffff26; }
 #page-user-profile a.ignite-level__chip:focus-visible { outline: 3px solid #fff8f0; outline-offset: 3px; }
 .ignite-level__chip img { flex: none; width: 1.75rem; height: 1.75rem; object-fit: contain; }

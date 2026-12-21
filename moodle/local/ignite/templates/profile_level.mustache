@@ -22,10 +22,10 @@
     {{#haschips}}
     <span class="ignite-level__chips">
         {{#chips}}
-        <a class="ignite-level__chip" href="{{url}}">
+        {{#url}}<a class="ignite-level__chip" href="{{url}}">{{/url}}{{^url}}<span class="ignite-level__chip">{{/url}}
             {{#icon}}<img src="{{icon}}" alt="">{{/icon}}
             <span class="ignite-level__words"><strong>{{value}}</strong> <span class="visually-hidden">{{label}}</span></span>
-        </a>
+        {{#url}}</a>{{/url}}{{^url}}</span>{{/url}}
         {{/chips}}
     </span>
     {{/haschips}}

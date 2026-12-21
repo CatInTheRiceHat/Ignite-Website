@@ -308,7 +308,8 @@ final class fuse {
             'streak' => $streak ? get_string('fuse_streak', 'local_ignite', $streak) : get_string('fuse_nostreak', 'local_ignite'),
             'streaknote' => get_string($streak ? 'fuse_streakkeep' : 'fuse_streakstart', 'local_ignite'),
             'embers' => get_string($balance === 1 ? 'fuse_ember' : 'fuse_embers', 'local_ignite', $balance),
-            'shopurl' => (new \moodle_url('/local/ignite/shop.php'))->out(false),
+            // Empty while the Shop is switched off: the Ember count is then shown without a link.
+            'shopurl' => access::enabled('shop') ? (new \moodle_url('/local/ignite/shop.php'))->out(false) : '',
             'ember' => $OUTPUT->image_url('ember', 'local_ignite')->out(false),
             'badge' => ['grade' => $grade,
                 'title' => get_string('fuse_badge', 'local_ignite', userdate($now, '%B %Y', campfire::TIMEZONE)),
