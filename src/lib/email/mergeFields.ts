@@ -18,7 +18,7 @@ export const MERGE_FIELDS: MergeField[] = [
   { key: 'course_name', label: 'Course name', group: 'Course', description: 'The course the email is about.', fallback: 'your Ignite course', kind: 'text' },
   { key: 'launch_date', label: 'Launch date', group: 'Course', description: 'When a course or the program opens. Set it for the whole campaign.', fallback: 'to be announced', kind: 'text' },
   { key: 'application_link', label: 'Application link', group: 'Links', description: 'The recipient’s own link back to their pre-enrollment form.', fallback: ORGANIZATION.preEnrollmentForm, kind: 'url' },
-  { key: 'account_setup_link', label: 'Account setup link', group: 'Links', description: 'Where someone new creates their Learning Hub account.', fallback: ORGANIZATION.learningHub, kind: 'url' },
+  { key: 'account_setup_link', label: 'Account setup link', group: 'Links', description: 'Where someone new creates their Learning Hub account.', fallback: ORGANIZATION.learningHubSignUp, kind: 'url' },
   { key: 'dashboard_link', label: 'Dashboard link', group: 'Links', description: 'The Learning Hub dashboard.', fallback: ORGANIZATION.learningHub, kind: 'url' },
   { key: 'unsubscribe_link', label: 'Unsubscribe link', group: 'Links', description: 'The recipient’s own unsubscribe link. Every email you send in bulk needs one.', fallback: '', kind: 'url' },
   { key: 'team_name', label: 'Campfire team', group: 'Campfire and progress', description: 'Candlelings, Forgelings or Lanternlings.', fallback: 'your Campfire team', kind: 'text' },

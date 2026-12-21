@@ -57,6 +57,8 @@ export const ORGANIZATION = {
   shortName: 'Ignite',
   website: 'https://ignitefindyourfire.org',
   learningHub: 'https://learn.ignitefindyourfire.org',
+  // Where someone new makes their Learning Hub account. The Hub's own log-in page links here.
+  learningHubSignUp: 'https://learn.ignitefindyourfire.org/login/signup.php',
   preEnrollmentForm: 'https://forms.ignitefindyourfire.org/t/oqB8WMKbJ6us',
   // The one address for help and replies: the footer, the reply-to and the links in the starter emails' own text all use it.
   contactEmail: 'contact@ignitefindyourfire.org',
