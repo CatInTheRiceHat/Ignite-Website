@@ -796,14 +796,16 @@ $ignite-catalog-description-lines: 2;
     }
 }
 
-// Learner dashboard. Native Moodle blocks still own courses, completion,
-// filters, deadlines, empty states, and permissions. No values are generated.
-// The navigation/welcome layout activates only after installing the Text blocks.
-// Core 5.2 uses .course-card/.card-img-top; older blocks use .dashboard-card.
-// Visual authority: Ignite Program Style Guide.md. Rammetto One display titles,
-// Poppins UI headings, Nunito body, orange CTAs, and existing Ignite artwork.
+// Home, Courses, Campfire and Shop share one top bar: the tabs on the left and
+// the Ignite flame and name in the centre. local_ignite gives the Campfire and
+// Shop pages their body classes.
 #page-my-index,
-#page-my-indexsys {
+#page-my-indexsys,
+#page-course-index,
+#page-course-index-category,
+#page-course-search,
+body.ignite-campfire-page,
+body.ignite-shop-page {
     // Center the native home link in the upper white Moodle navigation bar.
     .navbar > .container-fluid {
         display: grid;
@@ -871,7 +873,16 @@ $ignite-catalog-description-lines: 2;
         #page.drawers { height: calc(100vh - 108px); }
         .drawer { top: 108px; height: calc(100vh - 108px); }
     }
+}
 
+// Learner dashboard. Native Moodle blocks still own courses, completion,
+// filters, deadlines, empty states, and permissions. No values are generated.
+// The navigation/welcome layout activates only after installing the Text blocks.
+// Core 5.2 uses .course-card/.card-img-top; older blocks use .dashboard-card.
+// Visual authority: Ignite Program Style Guide.md. Rammetto One display titles,
+// Poppins UI headings, Nunito body, orange CTAs, and existing Ignite artwork.
+#page-my-index,
+#page-my-indexsys {
     #page.drawers { padding-inline: clamp(.75rem, 2vw, 2rem); }
 
     #page.drawers .main-inner {
