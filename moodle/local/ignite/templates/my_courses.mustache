@@ -23,8 +23,8 @@
     </div>
     <div class="ignite-courses__list">
         {{#courses}}
-        <article class="ignite-course" aria-labelledby="ignite-course-{{id}}">
-            {{! The course's picture sits behind this part of the card, dimmed by the stylesheet so the white text can be read. }}
+        <article class="ignite-course{{#complete}} is-complete{{/complete}}" aria-labelledby="ignite-course-{{id}}">
+            {{! The course's picture sits behind this part of the card, under a see-through layer of colour from the stylesheet so the white text can be read. }}
             <div class="ignite-course__scene">
             <img class="ignite-course__art" src="{{image}}" alt="" loading="lazy" decoding="async">
             <div class="ignite-course__top">

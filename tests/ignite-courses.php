@@ -125,7 +125,8 @@ namespace {
         section('Week 2: Supply, Demand, and Prices', 9, 9, 3), section('Week 3: Earning Money', 9, 9, 0),
         section('Week 4: Budgeting and Saving', 9, 9, 0), section('Week 5: Banking, Credit, and Smart Shopping', 9, 9, 0),
         section('Week 6: Putting It All Together', 9, 9, 0)];
-    $facts = ['audience' => 'Grades 4–8', 'weeks' => '6', 'topic' => 'Money & Business', 'summary' => '', 'teachers' => []];
+    $facts = ['audience' => 'Grades 4–8', 'weeks' => '6', 'topic' => 'Money & Business', 'summary' => '',
+        'teachers' => [['name' => 'Nikhil Tadepalli', 'url' => '#teacher-39']]];
     $midway = $panel(course(16, 'Intro to Economics & Financial Literacy', ['known' => true, 'done' => 12, 'total' => 54,
         'next' => ['url' => '#submit-money-lab-2', 'name' => 'Submit Money Lab 2', 'cmid' => $economics[2]['cmids'][3]]]),
         $facts, $art('Financial Literacy & Economics.webp'), $economics, null);
@@ -149,8 +150,7 @@ namespace {
         'The button carries on at the next activity');
     check($midway['progress'] === '12 of 54 activities done' && !$midway['complete'], 'The panel gives Moodle’s own count for the whole course');
     check($midway['chips'] === [['text' => 'Grades 4–8', 'topic' => false], ['text' => '6 weeks', 'topic' => false],
-        ['text' => 'Money & Business', 'topic' => true]] && !$midway['hasteachers'],
-        'The catalog’s facts are shown as chips, and a course with no listed teacher shows none');
+        ['text' => 'Money & Business', 'topic' => true]], 'The catalog’s facts are shown as chips');
     check($whole[1]['label'] === 'Week 1' && $whole[1]['title'] === 'Wants vs Needs, Scarcity and Opportunity Cost' &&
         $whole[0]['hastitle'] === false, 'A stop shows the week, with the rest of the section’s name under it');
     check($midway['trailname'] === 'Your path through Intro to Economics & Financial Literacy', 'The trail is named for screen readers');
@@ -211,7 +211,8 @@ namespace {
         section('Module 4: Experimental Design 🌱', 12), section('Module 5: Neuroscience Research Techniques🌱', 9),
         section('Module 6: Data Collection 🌱', 6), section('Module 7: Data Management🌱', 1),
         section('Module 8: Descriptive Statistics', 0), section('Module 9: Inferential Stastics', 0)];
-    $long = $panel(course(32, 'Scientific Research & Data Analysis'), ['audience' => 'Grades 9–12', 'weeks' => '', 'topic' => 'Science', 'teachers' => []],
+    $long = $panel(course(32, 'Scientific Research & Data Analysis'), ['audience' => 'Grades 9–12', 'weeks' => '', 'topic' => 'Science',
+        'teachers' => [['name' => 'Daniya Shivapur', 'url' => '#teacher-5']]],
         $art('Science Research.webp'), $research, ['cmid' => $research[7]['cmids'][0], 'name' => 'Data Management Plan', 'url' => '#data-management-plan']);
     check(array_column($long['stops'], 'label') === ['Module 7', 'Module 8', 'Module 9'] && $long['stops'][0]['here'] && $long['before'] && !$long['after'],
         'Near the end of a course the three stops are its last three');
@@ -234,8 +235,8 @@ namespace {
     check($blocked['action']['label'] === 'Open course' && $blocked['step'] === false,
         'When Moodle will not name a next activity in a tracked course, the button opens the course');
     $bare = $panel(course(12, 'Onshape 3D CAD Foundations'), [], '', [], null);
-    check($bare['hasstops'] === false && $bare['haschips'] === false && $bare['action']['label'] === 'Open course',
-        'A course with no sections to show and no catalog facts still gets a panel');
+    check($bare['hasstops'] === false && $bare['haschips'] === false && $bare['hasteachers'] === false && $bare['action']['label'] === 'Open course',
+        'A course with no sections to show, no catalog facts and no listed teacher still gets a panel');
 
     // The plugin's own template, filled in.
     $template = file_get_contents($plugin . '/templates/my_courses.mustache');
@@ -269,8 +270,8 @@ namespace {
         libxml_clear_errors();
         check(!$problems, 'The filled-in template is well-formed HTML' . ($problems ? ': ' . trim(reset($problems)->message) : ''));
     }
-    check(!str_contains($page([$bare]), 'ignite-trail') && !str_contains($page([$bare]), 'ignite-course__chips'),
-        'A course with no sections or facts leaves those parts out');
+    check(!str_contains($page([$bare]), 'ignite-trail') && !str_contains($page([$bare]), 'ignite-course__chips') &&
+        !str_contains($page([$bare]), 'ignite-course__teachers'), 'A course with no sections, facts or teachers leaves those parts out');
 
     // The preview pages: the plugin's own template, styles and script, with these sample learners.
     $pages = [

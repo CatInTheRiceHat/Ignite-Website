@@ -1,6 +1,6 @@
-/* Home's "Your courses": a card for each course, two to a row. The course's picture fills the top of the card,
-   behind its name and next step, and the next few stops of its trail run along the bottom on cream. The cards take
-   the place of Moodle's Course overview, which comes back while Home is being edited. */
+/* Home's "Your courses": a card for each course, two to a row. The course's whole picture stands in the top of the
+   card, behind its name and next step, and the next few stops of its trail run along the bottom on cream. The cards
+   take the place of Moodle's Course overview, which comes back while Home is being edited. */
 #page-my-index:not(.editing):has(.ignite-courses) .block_myoverview { display: none !important; }
 
 .ignite-courses, .ignite-courses *, .ignite-courses *::before, .ignite-courses *::after { box-sizing: border-box; }
@@ -11,7 +11,7 @@
     --cream: #fff8f0;
     --edge: #f2d5bb;
     --rope: #e3cdb4;
-    --hush: rgba(255, 255, 255, .88);
+    --hush: #fff;
     container: ignite-courses / inline-size;
     margin: 0 0 1.25rem;
     color: var(--ink);
@@ -26,9 +26,8 @@
 .ignite-courses__head h2 { margin: 0; color: var(--ink); font: 700 1.5rem/1.3 Poppins, system-ui, sans-serif; }
 .ignite-courses__head a { font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
 
-/* Two courses to a row. A learner's only course takes the whole row. */
+/* Two courses to a row. */
 .ignite-courses__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
-.ignite-course:only-child { grid-column: 1 / -1; }
 
 .ignite-course {
     container: ignite-course / inline-size;
@@ -36,54 +35,57 @@
     border: 1px solid var(--edge); border-radius: 1.25rem; background: var(--cream); box-shadow: 0 4px 18px rgba(78, 42, 18, .08);
 }
 
+/* A course still under way wears Ignite's dark navy over its picture, and a finished one the orange. --ground is what
+   shows where there is no picture. */
+.ignite-course { --veil: var(--ink); --veilmix: normal; --veilstrength: .5; --ground: var(--ink); }
+.ignite-course.is-complete { --veil: var(--orange); --veilmix: multiply; --veilstrength: .6; --ground: #ffd9b8; }
+
 /* The top of the card. The course's whole picture lies behind it, in the shape Ignite's course pictures are drawn in
-   (1920 × 1072) so that none of it is cut off, under a see-through black layer that lets the white text be read. Where
-   the words need more room than the picture has, as on a narrow card, the dark background carries on below it. */
+   (1920 × 1072) so that none of it is cut off, under one see-through layer of colour that lets the white text be read.
+   Where the words need more room than the picture has, as on a narrow card, the colour carries on below it. */
 .ignite-course__scene {
-    position: relative; isolation: isolate; display: grid; grid-template: auto 1fr / minmax(0, 1fr); flex: 1;
-    background: var(--ink); color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .45);
+    position: relative; isolation: isolate; display: grid; grid-template: auto 1fr / minmax(0, 1fr);
+    background: var(--ground); color: #fff;
 }
 .ignite-course__art { grid-area: 1 / 1 / 3 / 2; z-index: -2; align-self: start; width: 100%; height: auto; max-width: none; aspect-ratio: 1920 / 1072; object-fit: cover; }
-.ignite-course__scene::before {
-    content: ""; position: absolute; inset: 0; z-index: -1;
-    background: linear-gradient(rgba(0, 0, 0, .56), rgba(0, 0, 0, .6) 45%, rgba(0, 0, 0, .72));
-}
+.ignite-course__scene::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--veil); mix-blend-mode: var(--veilmix); opacity: var(--veilstrength); }
 .ignite-courses .ignite-course__scene a { color: #fff; }
 .ignite-courses .ignite-course__scene a:focus-visible { outline-color: #fff; }
 
 .ignite-course__top { grid-area: 1 / 1; display: grid; gap: .55rem; padding: 1.25rem 1.25rem 0; }
-.ignite-courses .ignite-course h3 { margin: 0; color: #fff; font: 700 1.375rem/1.3 Poppins, system-ui, sans-serif; text-wrap: balance; }
+.ignite-courses .ignite-course h3 { margin: 0; color: #fff; font: 700 2.125rem/1.2 Poppins, system-ui, sans-serif; text-wrap: balance; }
 .ignite-course h3 a { text-decoration: none; }
 .ignite-course h3 a:hover { text-decoration: underline; text-underline-offset: .15em; }
-.ignite-course__teachers { color: var(--hush); font-size: .9375rem; }
+.ignite-course__teachers { color: var(--hush); font-size: 1.0625rem; }
 .ignite-course__teachers span + span::before { content: ", "; }
 .ignite-courses .ignite-course__teachers a { color: var(--hush); text-decoration: underline; text-underline-offset: .15em; }
 .ignite-course__chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; }
-.ignite-course__chips li { padding: .1rem .7rem; border: 1px solid rgba(255, 255, 255, .5); border-radius: 1rem; background: rgba(0, 0, 0, .32); color: #fff; font-size: .85rem; font-weight: 700; line-height: 1.5; text-shadow: none; }
+.ignite-course__chips li { padding: .2rem .9rem; border: 1px solid rgba(255, 255, 255, .5); border-radius: 1.5rem; background: rgba(26, 26, 46, .6); color: #fff; font-size: 1.125rem; font-weight: 700; line-height: 1.5; }
 
 /* How far along the learner is and what comes next, with the button beside it. It keeps to the foot of the picture. */
 .ignite-course__next { grid-area: 2 / 1; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .75rem 1.25rem; margin-top: auto; padding: 1.5rem 1.25rem 1.25rem; }
 .ignite-course__status { display: grid; flex: 1 1 11rem; gap: .3rem; min-width: 0; }
-.ignite-course__progress { color: var(--hush); font-size: .9375rem; font-weight: 700; }
+.ignite-course__progress { color: var(--hush); font-size: 1.0625rem; font-weight: 700; }
 .ignite-course__progress.is-complete { display: inline-flex; align-items: center; gap: .4rem; color: #fff; }
 .ignite-course__progress.is-complete::before {
     content: ""; flex: none; width: 1.25rem; height: 1.25rem; border-radius: 50%;
-    background: var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.5 12.5 4.5 4.5 8.5-9.5'/%3E%3C/svg%3E") center / .8rem no-repeat;
+    background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.5 12.5 4.5 4.5 8.5-9.5'/%3E%3C/svg%3E") center / .8rem no-repeat;
 }
-.ignite-course__step { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-weight: 700; line-height: 1.4; }
-.ignite-course__step span { display: block; color: var(--hush); font-size: .875rem; font-weight: 400; }
+.ignite-course__step { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 1.125rem; font-weight: 700; line-height: 1.4; }
+.ignite-course__step span { display: block; color: var(--hush); font-size: 1rem; font-weight: 400; }
 .ignite-courses a.ignite-course__go {
     display: inline-flex; flex: none; align-items: center; justify-content: center; min-height: 3.25rem; padding: .5rem 1.5rem;
-    border-radius: 2rem; background: var(--orange); color: #fff; font-size: 1.25rem; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; text-shadow: none;
+    border-radius: 2rem; background: var(--orange); color: #fff; font-size: 1.25rem; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none;
 }
 .ignite-courses a.ignite-course__go:hover { background: #d46a20; }
-.ignite-courses a.ignite-course__go.is-quiet { border: 2px solid rgba(255, 255, 255, .8); background: rgba(255, 255, 255, .14); }
-.ignite-courses a.ignite-course__go.is-quiet:hover { background: rgba(255, 255, 255, .28); }
+.ignite-courses a.ignite-course__go.is-quiet { border: 2px solid rgba(255, 255, 255, .8); background: rgba(26, 26, 46, .6); }
+.ignite-courses a.ignite-course__go.is-quiet:hover { background: rgba(26, 26, 46, .8); }
 
 /* The trail, on cream under the picture: the stop the learner is at and the ones after it, left to right, lit as
    far as the learner has got. --lead is the room above the knots: more when a tag has to sit there, saying where
    the learner is. */
-.ignite-trail { --lead: .35rem; background: var(--cream); }
+/* Where a card is stretched to the height of the one beside it, the spare room goes here, not under the picture. */
+.ignite-trail { --lead: .35rem; flex: 1; background: var(--cream); }
 .ignite-trail.is-marked { --lead: 1.75rem; }
 .ignite-trail__stops { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 0; padding: .9rem .5rem .9rem; list-style: none; }
 .ignite-trail__stop { position: relative; min-width: 0; }
@@ -119,22 +121,32 @@ a.ignite-trail__body:hover .ignite-trail__label { text-decoration: underline; te
 @container ignite-courses (max-width: 44rem) {
     .ignite-courses__list { grid-template-columns: minmax(0, 1fr); }
 }
-/* A card whose words need more room than its picture has: the foot of the picture fades into the dark below it. */
+/* A card too small for the largest lettering: its name, tags and other words step down a size, so that they still fit
+   on the picture. */
+@container ignite-course (max-width: 35rem) {
+    .ignite-courses .ignite-course h3 { font-size: 1.75rem; line-height: 1.25; }
+    .ignite-course__teachers, .ignite-course__progress { font-size: .9375rem; }
+    .ignite-course__chips li { padding: .15rem .8rem; font-size: 1rem; }
+    .ignite-course__step { font-size: 1rem; }
+    .ignite-course__step span { font-size: .875rem; }
+}
+/* A card whose words need more room than its picture has: the foot of the picture fades into the colour below it. */
 @container ignite-course (max-width: 31rem) {
     .ignite-course__art { -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
 }
 /* A narrow card: tighter edges, and a button the width of the card. */
 @container ignite-course (max-width: 25rem) {
     .ignite-course__top { padding: 1rem 1rem 0; }
-    .ignite-courses .ignite-course h3 { font-size: 1.1875rem; }
+    .ignite-courses .ignite-course h3 { font-size: 1.375rem; }
+    .ignite-course__chips li { padding: .1rem .7rem; font-size: .85rem; }
     .ignite-course__next { padding: 1.25rem 1rem 1rem; }
     .ignite-courses a.ignite-course__go { flex: 1 1 100%; }
     .ignite-trail__stops { padding-inline: .25rem; }
 }
-/* A learner's only course, on a wide page: a larger name, with more room around it. */
+/* A very wide card: a larger name, with more room around it. */
 @container ignite-course (min-width: 52rem) {
     .ignite-course__top { padding: 1.75rem 1.75rem 0; }
-    .ignite-courses .ignite-course h3 { font-size: 1.75rem; }
+    .ignite-courses .ignite-course h3 { font-size: 2.5rem; }
     .ignite-course__next { padding: 1.5rem 1.75rem 1.5rem; }
     .ignite-trail__stops { padding-inline: 1rem; }
 }
