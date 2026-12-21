@@ -65,8 +65,12 @@ export const BRAND_ASSETS: BrandAsset[] = [
   { id: 'logo-mark', group: 'Logos', label: 'Sol logo mark', src: '/email/logo-mark.png', alt: 'Ignite', width: 64 },
 
   { id: 'banner-launch', group: 'Email banners', label: 'Launch', src: '/email/Launch.jpg', alt: 'Sol bursting through confetti in a snowy holiday market as fireworks light the sky and a party hat flies off.' },
+  { id: 'banner-release', group: 'Email banners', label: 'Release', src: '/email/Release.jpg', alt: 'Ignite’s flame mascots leaning in to look down at you in a sunny forest campsite hung with bunting.' },
+  { id: 'banner-student-welcome', group: 'Email banners', label: 'Student welcome', src: '/email/Student Welcome.jpg', alt: 'Ignite’s flame mascots roasting marshmallows around a campfire beside a tent at dusk.' },
+  { id: 'banner-parent-welcome', group: 'Email banners', label: 'Parent welcome', src: '/email/Parent Welcome.jpg', alt: 'Looking out of a tent at night: a flame mascot reading a big open book while friends roast marshmallows around a campfire.' },
   { id: 'banner-continue', group: 'Email banners', label: 'Continue', src: '/email/Continue.jpg', alt: 'Sol holding a long checklist at a cozy desk on a snowy evening.' },
   { id: 'banner-last-reminder', group: 'Email banners', label: 'Last reminder', src: '/email/Last_Reminder.jpg', alt: 'Sol leaping through the snow after a checklist that is blowing toward a winter village.' },
+  { id: 'banner-course-completion', group: 'Email banners', label: 'Course completion', src: '/email/Course Completion.jpg', alt: 'Ignite’s flame mascots gathered in a wide circle on a curved landscape under a blue sky full of clouds.' },
   { id: 'banner-unsubscribe', group: 'Email banners', label: 'Unsubscribe', src: '/email/Unsubscribe.jpg', alt: 'Sol waving beside a snowy mailbox as a sealed letter flies off at sunset.' },
 
   scene('launch', 'Launch party', 'Sol bursting through confetti in a snowy holiday market, with fireworks overhead and other flame mascots celebrating.'),

@@ -64,7 +64,7 @@ Set up in this order:
 The checks need no Moodle: `php tests/ignite-sol.php` runs the plugin against stand-ins for Moodle, `npx playwright test --config config/playwright.sol-moodle.config.ts` drives the real panel on the stand-in page `moodle/preview/sol/index.html`, and `tests/sol/mentor.test.ts` covers the service. Before it went on the live site the plugin was also run in a private copy of Moodle 5.2.5 on the server; do the same for any change that touches marks, forum visibility or notices.
 ## Email Studio
 
-The `local_ignite_emails` plugin, sourced from `moodle/local/ignite_emails`, puts Email Studio in **Site administration → Server → Email → Email Studio**: the editor that designs, previews and exports Ignite's emails. It sends nothing and has no connection to Amazon SES or any other mail service. As of 20 December 2026 it has not been installed on the live site.
+The `local_ignite_emails` plugin, sourced from `moodle/local/ignite_emails`, puts Email Studio in **Site administration → Server → Email → Email Studio**: the editor that designs, previews and exports Ignite's emails. It sends nothing and has no connection to Amazon SES or any other mail service. It has been on the live site since 20 December 2026 (version 0.1.0); the database backup taken just before is in `/var/backups/ignite-moodle/ignite_emails-20261221T002342Z/`.
 
 Only people with the `local/ignite_emails:manage` permission see the link or can open the page; managers and site administrators have it by default. Templates are shared by everyone who can open it and are kept in one table, `local_ignite_emails_tpl`. The eight starter templates come from the code and are stored only once someone saves them. Each save names the version it was based on, so when two people edit the same template the second save is refused and nothing is overwritten.
 
@@ -77,7 +77,7 @@ The editor is the same code as `/admin/emails` on the website (`src/components/a
 
 The checks need no Moodle: `php tests/ignite-emails.php` runs the plugin's code against stand-ins for Moodle, `npx playwright test --config config/playwright.moodle-emails.config.ts` drives the real editor against the real plugin code on a stand-in site, and `node scripts/preview-moodle-emails.mjs` runs that stand-in site to look at. On 20 December 2026 the plugin was also installed, used and uninstalled in a private copy of Moodle 5.2.5 on the server (a fresh, empty install with its own database, reachable only from the server itself, removed afterwards): the upgrade step, the link in the Email panel for an administrator and for a manager, saving, two people editing at once, uploads and their public addresses, signing in again mid-edit, refusal of an ordinary account, Moodle's own database schema check, and a clean uninstall. Do the same for any change to its PHP.
 
-When packing the plugin on a Mac for the server, use `COPYFILE_DISABLE=1 tar --no-xattrs …` so no `._` files or extended attributes travel with it.
+When packing the plugin on a Mac for the server, use `COPYFILE_DISABLE=1 tar --no-xattrs …` so no `._` files or extended attributes travel with it, and pack from an exact list of its 13 files: iCloud leaves duplicates such as `studio 3.js` beside the built files, and they must not be installed. Before adding files to the live site, `admin/cli/upgrade.php --is-pending` must exit 0, or the upgrade would also carry out someone else's half-installed change.
 
 ## Markdown in TinyMCE
 

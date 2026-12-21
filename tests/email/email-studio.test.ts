@@ -51,7 +51,7 @@ describe('starter templates', () => {
     expect(html.replace(/<style[\s\S]*?<\/style>/, '')).not.toMatch(/display:\s*(flex|grid)|position:\s*(absolute|fixed)/);
     for (const image of html.match(/<img\b[^>]*>/g) ?? []) {
       expect(image).toMatch(/\salt="[^"]*"/);
-      expect(image).toMatch(/\ssrc="https:\/\/ignitefindyourfire\.org\/email\/[^"]+\.(png|jpg|gif)"/);
+      expect(image).toMatch(/\ssrc="https:\/\/ignitefindyourfire\.org\/email\/[^"\s]+\.(png|jpg|gif)"/);
       expect(image).toMatch(/\swidth="\d+"/);
     }
     for (const link of html.match(/<a\b[^>]*>/g) ?? []) expect(link).toMatch(/\shref="(https:\/\/|mailto:)[^"]+"/);
@@ -75,6 +75,13 @@ describe('starter templates', () => {
     const second = renderEmail(starter('course-opening'), { audience: 'student', tokens: 'merge', values: maya.values });
     expect(second.subject).toBe('Ignite is live! Your first course is waiting');
     expect(second.text).toContain('Open Week 1, flip through the slideshow, and play the Kahoot.');
+    expect(second.html).toContain('https://ignitefindyourfire.org/email/Release.jpg');
+    const welcome = renderEmail(starter('student-onboarding'), { audience: 'student', tokens: 'merge', values: maya.values });
+    expect(welcome.html).toContain('https://ignitefindyourfire.org/email/Student%20Welcome.jpg');
+    const parents = renderEmail(starter('parent-onboarding'), { audience: 'parent', tokens: 'merge', values: SAMPLE_RECIPIENTS.find((recipient) => recipient.audience === 'parent')!.values });
+    expect(parents.html).toContain('https://ignitefindyourfire.org/email/Parent%20Welcome.jpg');
+    const finished = renderEmail(starter('course-completion'), { audience: 'student', tokens: 'merge', values: maya.values });
+    expect(finished.html).toContain('https://ignitefindyourfire.org/email/Course%20Completion.jpg');
   });
 
   it('leaves dates and results that nobody has supplied as merge fields, never as made-up values', () => {

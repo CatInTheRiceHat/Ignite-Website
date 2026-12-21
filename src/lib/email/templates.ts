@@ -16,10 +16,6 @@ const only = <B extends EmailBlock>(audience: Audience, block: B): B => ({ ...bl
 const logo = () => make('logo');
 const end = () => make('spacer', { height: 26 });
 const banner = (src: string) => make('banner', { src, alt: brandAsset(src)?.alt ?? '' });
-const sol = (file: string, width = 170) => {
-  const src = `/email/sol/${file}.png`;
-  return make('image', { src, alt: brandAsset(src)?.alt ?? '', width, paddingTop: 30, paddingBottom: 0 });
-};
 const title = (text: string, patch: Partial<BlockOf<'heading'>> = {}) => make('heading', { text, ...HEADING_PRESETS.display, ...patch });
 const heading = (text: string) => make('heading', { text, ...HEADING_PRESETS.heading, paddingTop: 20, paddingBottom: 4 });
 const text = (...lines: string[]) => make('text', { html: paragraphs(...lines) });
@@ -101,7 +97,7 @@ const starters: Starter[] = [
     preheader: 'Here’s how to get started on the Learning Hub.',
     blocks: [
       logo(),
-      sol('celebrate'),
+      banner('/email/Student Welcome.jpg'),
       title('Welcome to Ignite, {{first_name|friend}}!', { align: 'center', paddingTop: 18 }),
       make('text', { align: 'center', html: paragraphs('We’re so glad you’re here. Ignite is a student-led team building free courses in practical life skills. Here’s how to get started.') }),
       heading('Your first steps'),
@@ -132,7 +128,7 @@ const starters: Starter[] = [
     preheader: 'How Ignite works, and how to follow along.',
     blocks: [
       logo(),
-      banner('/email/scenes/classroom.jpg'),
+      banner('/email/Parent Welcome.jpg'),
       title('Welcome to Ignite, {{first_name|friend}}!'),
       text('Thank you for enrolling {{student_name}} with Ignite Education. We’re a student-led team building free courses in practical life skills. Here’s what to know as {{student_name}} gets started.'),
       heading('What to expect'),
@@ -212,7 +208,7 @@ const starters: Starter[] = [
     replyTo: ORGANIZATION.contactEmail,
     blocks: [
       logo(),
-      sol('celebrate'),
+      banner('/email/Release.jpg'),
       title('Ignite is live!', { align: 'center', paddingTop: 18 }),
       text('Hi {{first_name}},', 'Today’s the day! Ignite’s first courses are officially open, and we couldn’t be more excited to learn with you.'),
       text(`<strong>Start now:</strong> log in at <a href="${ORGANIZATION.learningHub}">learn.ignitefindyourfire.org</a> and pick your course.`),
@@ -240,7 +236,7 @@ const starters: Starter[] = [
     parentSubject: '{{student_name|Your student}} completed {{course_name}}!',
     blocks: [
       logo(),
-      sol('graduation', 180),
+      banner('/email/Course Completion.jpg'),
       only('student', title('Congratulations, {{first_name|graduate}}!', { align: 'center', paddingTop: 18 })),
       only('parent', title('Congratulations to {{student_name}}!', { align: 'center', paddingTop: 18 })),
       only('student', text('You completed <strong>{{course_name}}</strong>. That took real work, and we’re proud of you.')),
@@ -265,7 +261,7 @@ const starters: Starter[] = [
     blocks: [
       logo(),
       banner('/email/Unsubscribe.jpg'),
-      title('You’re unsubscribed'),
+      title('You’re Unsubscribed...'),
       text('Hi {{first_name}},', 'We’ve taken this address off our email list, so you won’t get more updates from Ignite Education.'),
       text(`Unsubscribed by mistake? Email us at ${CONTACT} and we’ll add you back.`),
       text(`Thank you for spending time with us. You’re always welcome back.<br>${SIGN_OFF}`),
