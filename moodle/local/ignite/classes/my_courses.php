@@ -7,7 +7,8 @@ defined('MOODLE_INTERNAL') || die();
 
 /**
  * Home's "Your courses": a card for each of the learner's courses, with the next few stops of the course's trail
- * of weeks along the bottom. The cards take the place of Moodle's Course overview on Home.
+ * of weeks along the bottom. A learner with no courses gets one card that points to the course list. The cards take
+ * the place of Moodle's Course overview on Home.
  */
 final class my_courses {
     /** The panels the Ignite block has handed on, to be shown on Home under Moodle's own blocks. */
@@ -230,14 +231,55 @@ final class my_courses {
                 $last && $last->uservisible && $last->url ? ['cmid' => (int)$last->id,
                     'name' => dashboard::plain($last->name), 'url' => $last->url->out(false)] : null);
         }
-        return ['title' => get_string('yourcourses', 'local_ignite'),
-            'catalogurl' => (new \moodle_url('/course/index.php'))->out(false),
-            'cataloglabel' => get_string('explorecourses', 'local_ignite'), 'courses' => $panels];
+        $catalog = (new \moodle_url('/course/index.php'))->out(false);
+        return ['title' => get_string('yourcourses', 'local_ignite'), 'catalogurl' => $catalog,
+            'cataloglabel' => get_string('explorecourses', 'local_ignite'), 'courses' => $panels,
+            'first' => $panels ? false
+                : self::first($OUTPUT->image_url('first-course', 'local_ignite')->out(false), $catalog, self::staff())];
     }
 
     /**
-     * Called by the Ignite block on Home. A learner with no courses keeps Moodle's Course overview and its
-     * first-course prompt; so does everyone if the panels cannot be put together, because Home must still open.
+     * The card a learner with no courses gets where the course panels would be. It points to the course list. $staff
+     * is the course buttons Moodle's own Course overview would give this account, each a label and a url.
+     */
+    public static function first(string $image, string $catalogurl, array $staff = []): array {
+        return ['eyebrow' => get_string('courses_first_eyebrow', 'local_ignite'),
+            'name' => get_string('courses_first_title', 'local_ignite'),
+            'text' => get_string('courses_first_text', 'local_ignite'), 'image' => $image,
+            'action' => ['label' => get_string('explorecourses', 'local_ignite'), 'url' => $catalogurl],
+            'staff' => array_values($staff)];
+    }
+
+    /**
+     * The course buttons Moodle's Course overview gives an account with no courses, by the same permissions: Request a
+     * course, or else Manage courses and Create course. A learner has none of them.
+     */
+    private static function staff(): array {
+        global $DB;
+        $top = \core_course_category::user_top();
+        if (!$top) {
+            return [];
+        }
+        $request = \core_course_category::get_nearest_editable_subcategory($top, ['moodle/course:request']);
+        if ($request && $request->can_request_course()) {
+            return [['label' => get_string('requestcourse'),
+                'url' => (new \moodle_url('/course/request.php', ['category' => $request->id]))->out(false)]];
+        }
+        $buttons = [];
+        if ($manage = \core_course_category::get_nearest_editable_subcategory($top, ['manage'])) {
+            $buttons[] = ['label' => get_string($DB->record_exists_select('course', 'category > 0') ? 'managecourses' : 'managecategories'),
+                'url' => (new \moodle_url('/course/management.php', ['category' => $manage->id]))->out(false)];
+        }
+        if ($create = \core_course_category::get_nearest_editable_subcategory($top, ['create'])) {
+            $buttons[] = ['label' => get_string('createcourse', 'block_myoverview'),
+                'url' => (new \moodle_url('/course/edit.php', ['category' => $create->id]))->out(false)];
+        }
+        return $buttons;
+    }
+
+    /**
+     * Called by the Ignite block on Home. If the panels cannot be put together Home keeps Moodle's Course overview,
+     * because Home must still open.
      */
     public static function hand(\moodle_page $page): void {
         // Only on the Dashboard itself: My courses has the same page type and keeps Moodle's Course overview.
@@ -248,9 +290,6 @@ final class my_courses {
             $data = self::current();
         } catch (\Throwable $problem) {
             debugging('Ignite course panels: ' . $problem->getMessage(), DEBUG_DEVELOPER);
-            return;
-        }
-        if (!$data['courses']) {
             return;
         }
         $page->requires->css(new \moodle_url('/local/ignite/my-courses.css', ['v' => get_config('local_ignite', 'version')]));

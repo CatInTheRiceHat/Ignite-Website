@@ -92,6 +92,11 @@
             var button = el('button', 'ignite-cat__action', data.text.enrol);
             button.type = 'submit';
             action.appendChild(button);
+        } else if (facts.action === 'closed') {
+            // Not taking new people: the enrol button is there, greyed out, and cannot be pressed.
+            action = el('button', 'ignite-cat__action', data.text.enrol);
+            action.type = 'button';
+            action.disabled = true;
         } else {
             action = el('a', 'ignite-cat__action' + (facts.action === 'view' ? ' ignite-cat__action--quiet' : ''),
                 data.text[facts.action]);

@@ -40,6 +40,7 @@
 .ignite-cat__action:focus-visible { outline: 3px solid #214f9b; outline-offset: 3px; }
 .ignite-cat__action--quiet { background: #ffe9d6; color: #6b2d08 !important; }
 .ignite-cat__action--quiet:hover { background: #ffd9b8; }
+.ignite-cat__action:disabled, .ignite-cat__action:disabled:hover { background: #e6e6eb; color: #5c5c6b !important; cursor: not-allowed; }
 
 /* Course overview (Dashboard and My courses): each card shows what the catalog shows, in place of its category line. */
 .block_myoverview .categoryname { display: none !important; }

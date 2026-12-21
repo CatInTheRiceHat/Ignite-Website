@@ -241,7 +241,9 @@ namespace {
     // The plugin's own template, filled in.
     $template = file_get_contents($plugin . '/templates/my_courses.mustache');
     $page = static fn(array $panels): string => mustache($template, [['title' => get_string('yourcourses', 'local_ignite'),
-        'catalogurl' => '#catalog', 'cataloglabel' => get_string('explorecourses', 'local_ignite'), 'courses' => $panels]]);
+        'catalogurl' => '#catalog', 'cataloglabel' => get_string('explorecourses', 'local_ignite'), 'courses' => $panels,
+        // With no courses the plugin hands over its first-course card instead, here as a learner gets it.
+        'first' => $panels ? false : \local_ignite\my_courses::first('../../local/ignite/pix/first-course.jpg', '#catalog')]]);
     $html = $page([$midway, $visited]);
     check(substr_count($html, '<article class="ignite-course"') === 2 && substr_count($html, '<li class="ignite-trail__stop') === 6 &&
         substr_count($html, '<img class="ignite-course__art"') === 2,
@@ -273,12 +275,29 @@ namespace {
     check(!str_contains($page([$bare]), 'ignite-trail') && !str_contains($page([$bare]), 'ignite-course__chips') &&
         !str_contains($page([$bare]), 'ignite-course__teachers'), 'A course with no sections, facts or teachers leaves those parts out');
 
+    // A learner with no courses: one card that points to the course list, and for staff the course buttons Moodle would give.
+    $none = $page([]);
+    check(substr_count($none, '<article class="ignite-course ignite-course--first"') === 1 && !str_contains($none, '<article class="ignite-course"') &&
+        str_contains($none, '<h3 id="ignite-course-first">Add your first course</h3>') &&
+        str_contains($none, '<img class="ignite-course__art" src="../../local/ignite/pix/first-course.jpg"') &&
+        str_contains($none, '<a class="ignite-course__go" href="#catalog">Explore courses</a>') && !str_contains($none, 'is-quiet') &&
+        !str_contains($none, 'ignite-trail'),
+        'A learner with no courses gets the first-course card, with its picture and a button to the course list');
+    check(is_file($plugin . '/pix/first-course.jpg'), 'The first-course card has its picture in the plugin');
+    $staffed = mustache($template, [['title' => 'Your courses', 'catalogurl' => '#catalog', 'cataloglabel' => 'Explore courses', 'courses' => [],
+        'first' => \local_ignite\my_courses::first('cover.jpg', '#catalog', [['label' => 'Manage courses', 'url' => '#manage'], ['label' => 'Create course', 'url' => '#create']])]]);
+    check(str_contains($staffed, '<a class="ignite-course__go is-quiet" href="#manage">Manage courses</a>') &&
+        str_contains($staffed, '<a class="ignite-course__go is-quiet" href="#create">Create course</a>'),
+        'Staff also get the course buttons Moodle would give them');
+    check(!str_contains($html, 'ignite-course--first'), 'A learner with courses gets no first-course card');
+
     // The preview pages: the plugin's own template, styles and script, with these sample learners.
     $pages = [
         'index' => ['Two courses', [$midway, $visited]],
         'first-day' => ['First day', [$firstday]],
         'finished' => ['Finished', [$finished]],
         'three' => ['Three courses', [$midway, $visited, $long]],
+        'none' => ['No courses', []],
     ];
     $stale = [];
     foreach ($pages as $file => [$label, $panels]) {

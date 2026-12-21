@@ -62,14 +62,14 @@ body.pagelayout-incourse {
 .bg-primary,
 .text-bg-primary { color: #fff !important; }
 
-// Course headings use Poppins; navigation labels use Nunito.
+// Course headings and navigation labels use bold Poppins.
 .dashboard-card .coursename {
     font-family: "Poppins", "Segoe UI", Arial, sans-serif;
     font-weight: 700;
 }
 
 .navbar .nav-link {
-    font-family: "Nunito", "Segoe UI", Arial, sans-serif;
+    font-family: "Poppins", "Segoe UI", Arial, sans-serif;
     font-weight: 700;
 }
 

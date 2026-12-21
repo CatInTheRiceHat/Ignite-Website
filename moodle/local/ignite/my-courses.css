@@ -122,6 +122,15 @@
 .ignite-trail__stop:is([data-state="empty"], [data-state="locked"]) .ignite-trail__label { color: var(--soft); font-weight: 600; }
 a.ignite-trail__body:hover .ignite-trail__label { text-decoration: underline; text-underline-offset: .15em; }
 
+/* A learner with no courses gets one card across the row, which points to the course list. Its picture is a wide banner
+   (1120 × 320), shown whole. The card takes the room of two, so its unit is 1rem at twice a course card's width and a
+   gap. Its buttons sit together at the foot of the picture. */
+.ignite-course--first { grid-column: 1 / -1; --u: clamp(1rem, calc(100cqi / 87.25), 2.5rem); }
+.ignite-course--first .ignite-course__art { aspect-ratio: 1120 / 320; }
+.ignite-course--first .ignite-course__next { justify-content: flex-start; }
+.ignite-course__eyebrow { font-size: calc(.8125 * var(--u)); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.ignite-course__blurb { max-width: calc(38 * var(--u)); color: var(--hush); font-size: calc(1.0625 * var(--u)); }
+
 /* No room for two: one course to a row. */
 @container ignite-courses (max-width: 44rem) {
     .ignite-courses__list { grid-template-columns: minmax(0, 1fr); }
@@ -138,6 +147,10 @@ a.ignite-trail__body:hover .ignite-trail__label { text-decoration: underline; te
 /* A card whose words need more room than its picture has: the foot of the picture fades into the colour below it. */
 @container ignite-course (max-width: 31rem) {
     .ignite-course__art { -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+}
+/* The banner is shorter than a course picture, so the words outgrow it sooner. */
+@container ignite-course (max-width: 50rem) {
+    .ignite-course--first .ignite-course__art { -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
 }
 /* A narrow card: tighter edges, and a button the width of the card. */
 @container ignite-course (max-width: 25rem) {

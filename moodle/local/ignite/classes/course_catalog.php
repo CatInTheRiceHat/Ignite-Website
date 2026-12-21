@@ -72,6 +72,9 @@ final class course_catalog {
                 $row['action'] = 'continue';
             } else if (self::self_instance($course->id)) {
                 $row['action'] = 'enrol';
+            } else if (!self::takes_new($course->id)) {
+                // Not taking new people: the card shows its enrol button greyed out.
+                $row['action'] = 'closed';
             }
             $facts[$course->id] = $row;
         }
@@ -122,6 +125,17 @@ final class course_catalog {
             }
         }
         return null;
+    }
+
+    /** Whether a self-enrolment of the course is taking new people at all, with or without an enrolment key. */
+    private static function takes_new(int $courseid): bool {
+        $plugin = enrol_get_plugin('self');
+        foreach (enrol_get_instances($courseid, true) as $instance) {
+            if ($instance->enrol === 'self' && $plugin->can_self_enrol($instance) === true) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public static function footer(\core\hook\output\before_footer_html_generation $hook): void {

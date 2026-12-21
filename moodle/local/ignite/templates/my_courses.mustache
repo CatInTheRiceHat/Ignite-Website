@@ -2,8 +2,10 @@
     @template local_ignite/my_courses
     Home's "Your courses": a card for each course, two to a row. The course's picture fills the top of the card,
     behind its name and next step, and the next few stops of its trail run along the bottom.
+    A learner with no courses gets "first" in place of courses: one card across the row that points to the course list,
+    with "staff" holding any course buttons Moodle would give the account, such as Create course.
     Shown at the end of Home in place of Moodle's Course overview. Example context (json):
-    {"title":"Your courses","catalogurl":"#","cataloglabel":"Explore courses","courses":[{"id":11,
+    {"title":"Your courses","catalogurl":"#","cataloglabel":"Explore courses","first":false,"courses":[{"id":11,
      "name":"Leadership, Teamwork &amp; Conflict Resolution","url":"#","image":"cover.jpg",
      "teachers":[{"name":"Nikhil Rao","url":"#"}],"hasteachers":true,
      "chips":[{"text":"Grades 4–8","topic":false},{"text":"6 weeks","topic":false},{"text":"Life Skills","topic":true}],"haschips":true,
@@ -61,5 +63,21 @@
             {{/hasstops}}
         </article>
         {{/courses}}
+        {{#first}}
+        <article class="ignite-course ignite-course--first" aria-labelledby="ignite-course-first">
+            <div class="ignite-course__scene">
+            <img class="ignite-course__art" src="{{image}}" alt="" decoding="async">
+            <div class="ignite-course__top">
+                <p class="ignite-course__eyebrow">{{eyebrow}}</p>
+                <h3 id="ignite-course-first">{{name}}</h3>
+                <p class="ignite-course__blurb">{{text}}</p>
+            </div>
+            <div class="ignite-course__next">
+                {{#action}}<a class="ignite-course__go" href="{{url}}">{{label}}</a>{{/action}}
+                {{#staff}}<a class="ignite-course__go is-quiet" href="{{url}}">{{label}}</a>{{/staff}}
+            </div>
+            </div>
+        </article>
+        {{/first}}
     </div>
 </section>
