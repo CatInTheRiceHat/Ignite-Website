@@ -109,9 +109,9 @@ final class course_catalog {
                 ['context' => \context_course::instance($course->id)]);
             $summary = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags(str_replace('<', ' <', $summary)), ENT_QUOTES)));
             $teachers = [];
-            foreach ((new \core_course_list_element($course))->get_course_contacts() as $userid => $contact) {
-                $teachers[] = ['name' => $contact['username'],
-                    'url' => (new \moodle_url('/user/view.php', ['id' => $userid, 'course' => SITEID]))->out(false)];
+            // Names only: a card does not lead to anyone's profile.
+            foreach ((new \core_course_list_element($course))->get_course_contacts() as $contact) {
+                $teachers[] = ['name' => $contact['username']];
             }
             $cards[$course->id] = self::fields($data[$course->id] ?? []) +
                 ['summary' => \core_text::substr($summary, 0, 300), 'teachers' => $teachers];

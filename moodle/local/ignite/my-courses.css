@@ -63,7 +63,6 @@
 .ignite-course h3 a:hover { text-decoration: underline; text-underline-offset: .15em; }
 .ignite-course__teachers { color: var(--hush); font-size: calc(1.0625 * var(--u)); }
 .ignite-course__teachers span + span::before { content: ", "; }
-.ignite-courses .ignite-course__teachers a { color: var(--hush); text-decoration: underline; text-underline-offset: .15em; }
 .ignite-course__chips { display: flex; flex-wrap: wrap; gap: calc(.4 * var(--u)); margin: 0; padding: 0; list-style: none; }
 .ignite-course__chips li { padding: calc(.2 * var(--u)) calc(.9 * var(--u)); border: 1px solid rgba(255, 255, 255, .5); border-radius: calc(1.5 * var(--u)); background: rgba(26, 26, 46, .6); color: #fff; font-size: calc(1.125 * var(--u)); font-weight: 700; line-height: 1.5; }
 
@@ -88,10 +87,10 @@
 
 /* The trail, on cream under the picture: the stop the learner is at and the ones after it, left to right, lit as
    far as the learner has got. --lead is the room above the knots: more when a tag has to sit there, saying where
-   the learner is. */
+   the learner is. When any card has a tag, every card keeps that room, so that the stops line up from card to card. */
 /* Where a card is stretched to the height of the one beside it, the spare room goes here, not under the picture. */
 .ignite-trail { --lead: calc(.35 * var(--u)); flex: 1; background: var(--cream); }
-.ignite-trail.is-marked { --lead: calc(1.75 * var(--u)); }
+.ignite-trail.is-marked, .ignite-courses__list:has(.ignite-trail.is-marked) .ignite-trail { --lead: calc(1.75 * var(--u)); }
 .ignite-trail__stops { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 0; padding: calc(.9 * var(--u)) calc(.5 * var(--u)) calc(.9 * var(--u)); list-style: none; }
 .ignite-trail__stop { position: relative; min-width: 0; }
 /* Each stop draws the line into it and the line out of it, level with the middle of its knot. */

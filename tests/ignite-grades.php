@@ -79,7 +79,7 @@ namespace {
     require $plugin . '/classes/grades.php';
     $card = [\local_ignite\grades::class, 'card'];
     $facts = ['audience' => 'Grades 9–12', 'weeks' => '6', 'topic' => 'Civics & Careers', 'summary' => '',
-        'teachers' => [['name' => 'Anisa Chandra', 'url' => '#teacher-3']]];
+        'teachers' => [['name' => 'Anisa Chandra']]];
     $impact = ['id' => 34, 'name' => 'Social Impact and Project Development', 'url' => '#grades-34'];
 
     // A course with a grade.
@@ -87,7 +87,7 @@ namespace {
     check($graded['graded'] && $graded['grade'] === 'A-' && !$graded['ungraded'], 'A course with a grade shows its letter');
     check($graded['chips'] === [['text' => 'Grades 9–12', 'topic' => false], ['text' => '6 weeks', 'topic' => false],
         ['text' => 'Civics & Careers', 'topic' => true]] && $graded['haschips'], 'The catalog’s facts are shown as chips, as on Home');
-    check($graded['teachers'] === [['name' => 'Anisa Chandra', 'url' => '#teacher-3']] && $graded['hasteachers'], 'A card lists the course’s teachers');
+    check($graded['teachers'] === [['name' => 'Anisa Chandra']] && $graded['hasteachers'], 'A card lists the course’s teachers');
     check($graded['haslink'] && $graded['url'] === '#grades-34', 'The course’s name opens the person’s grades in it');
 
     // Moodle has no letter to give: nothing marked yet, or a grade the viewer may not see.
@@ -120,6 +120,8 @@ namespace {
         str_contains($html, '<a href="#gradebook-34">'), 'A name is a link where there is somewhere to go, and plain text where there is not');
     check(str_contains($html, 'id="ignite-grade-taking-34"') && str_contains($html, 'id="ignite-grade-teaching-34"'),
         'A course in both lists has a different id on each card');
+    check(substr_count($html, '<p class="ignite-course__teachers"><span>Anisa Chandra</span></p>') === 3,
+        'A course developer’s name is plain text, not a link to their profile');
 
     // The plugin's own files agree with the class.
     $hooks = file_get_contents($plugin . '/db/hooks.php');

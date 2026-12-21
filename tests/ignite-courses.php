@@ -126,7 +126,7 @@ namespace {
         section('Week 4: Budgeting and Saving', 9, 9, 0), section('Week 5: Banking, Credit, and Smart Shopping', 9, 9, 0),
         section('Week 6: Putting It All Together', 9, 9, 0)];
     $facts = ['audience' => 'Grades 4–8', 'weeks' => '6', 'topic' => 'Money & Business', 'summary' => '',
-        'teachers' => [['name' => 'Nikhil Tadepalli', 'url' => '#teacher-39']]];
+        'teachers' => [['name' => 'Nikhil Tadepalli']]];
     $midway = $panel(course(16, 'Intro to Economics & Financial Literacy', ['known' => true, 'done' => 12, 'total' => 54,
         'next' => ['url' => '#submit-money-lab-2', 'name' => 'Submit Money Lab 2', 'cmid' => $economics[2]['cmids'][3]]]),
         $facts, $art('Financial Literacy & Economics.webp'), $economics, null);
@@ -184,7 +184,7 @@ namespace {
         section('Week #3: Planning An Event', 3), section('Week #4: Post-Event Expansion', 2), section('Week #5: Fundraising', 2),
         section('Week #6: Expanding Community Presence', 3)];
     $impactfacts = ['audience' => 'Grades 9–12', 'weeks' => '6', 'topic' => 'Civics & Careers', 'summary' => '',
-        'teachers' => [['name' => 'Anisa Chandra', 'url' => '#teacher-3']]];
+        'teachers' => [['name' => 'Anisa Chandra']]];
     $last = ['cmid' => $impact[2]['cmids'][2], 'name' => 'Week #2 Reader · Web Page Outline', 'url' => '#web-page-outline'];
     $visited = $panel(course(34, 'Social Impact and Project Development', ['next' => ['url' => '#first', 'name' => 'Week #0 Reader', 'cmid' => $impact[0]['cmids'][0]]]),
         $impactfacts, $art('Project and Nonprofit Building.webp'), $impact, $last);
@@ -197,13 +197,13 @@ namespace {
         'Without tracking the stops start where the learner last was and nothing is lit, because nothing is proved');
     check($visited['progress'] === '' && array_unique(array_column($visited['stops'], 'state')) === ['open'] &&
         $visited['stops'][0]['note'] === '4 activities', 'Without tracking each stop just says how much is in it');
-    check($visited['teachers'] === [['name' => 'Anisa Chandra', 'url' => '#teacher-3']] && $visited['hasteachers'], 'A course lists its teachers');
+    check($visited['teachers'] === [['name' => 'Anisa Chandra']] && $visited['hasteachers'], 'A course lists its teachers');
     $unvisited = $panel(course(34, 'Social Impact and Project Development', ['next' => ['url' => '#first', 'name' => 'Week #0 Reader', 'cmid' => $impact[0]['cmids'][0]]]),
         $impactfacts, $art('Project and Nonprofit Building.webp'), $impact, null);
-    check($unvisited['step'] === false && $unvisited['action'] === ['label' => 'Open course', 'url' => '#course-34', 'quiet' => false] &&
+    check($unvisited['step'] === false && $unvisited['action'] === ['label' => 'Start', 'url' => '#course-34', 'quiet' => false] &&
         !in_array(true, array_column($unvisited['stops'], 'here'), true) && $unvisited['marked'] === false &&
         array_column($unvisited['stops'], 'label') === ['Introduction', 'Week #1', 'Week #2'] && !$unvisited['before'] && $unvisited['after'],
-        'With no tracking and nothing on record, the button opens the course and the stops are its first three, none marked');
+        'With no tracking and nothing on record, the button says Start and opens the course, and the stops are its first three, none marked');
 
     // A long course, part of it not written yet.
     $research = [section('Getting Started ▶️', 2), section('Module 1:  Introduction to Scientific Research 🌱', 6),
@@ -212,7 +212,7 @@ namespace {
         section('Module 6: Data Collection 🌱', 6), section('Module 7: Data Management🌱', 1),
         section('Module 8: Descriptive Statistics', 0), section('Module 9: Inferential Stastics', 0)];
     $long = $panel(course(32, 'Scientific Research & Data Analysis'), ['audience' => 'Grades 9–12', 'weeks' => '', 'topic' => 'Science',
-        'teachers' => [['name' => 'Daniya Shivapur', 'url' => '#teacher-5']]],
+        'teachers' => [['name' => 'Daniya Shivapur']]],
         $art('Science Research.webp'), $research, ['cmid' => $research[7]['cmids'][0], 'name' => 'Data Management Plan', 'url' => '#data-management-plan']);
     check(array_column($long['stops'], 'label') === ['Module 7', 'Module 8', 'Module 9'] && $long['stops'][0]['here'] && $long['before'] && !$long['after'],
         'Near the end of a course the three stops are its last three');
@@ -232,10 +232,13 @@ namespace {
         'A section Moodle has not opened yet says so and is not a link');
     check($locked[0]['litout'] === false && $locked[1]['litin'] === false, 'With no next activity the trail is lit only up to the last week with work done');
     $blocked = $panel(course(16, 'Intro to Economics & Financial Literacy', ['known' => true, 'done' => 9, 'total' => 54]), $facts, '', $economics, $last);
-    check($blocked['action']['label'] === 'Open course' && $blocked['step'] === false,
-        'When Moodle will not name a next activity in a tracked course, the button opens the course');
+    check($blocked['action'] === ['label' => 'Open course', 'url' => '#course-16', 'quiet' => false] && $blocked['step'] === false,
+        'When Moodle will not name a next activity in a tracked course with work already done, the button opens the course');
+    $unstarted = $panel(course(16, 'Intro to Economics & Financial Literacy', ['known' => true, 'done' => 0, 'total' => 54]), $facts, '', $economics, null);
+    check($unstarted['action'] === ['label' => 'Start', 'url' => '#course-16', 'quiet' => false] && $unstarted['step'] === false,
+        'With nothing done yet, that button says Start');
     $bare = $panel(course(12, 'Onshape 3D CAD Foundations'), [], '', [], null);
-    check($bare['hasstops'] === false && $bare['haschips'] === false && $bare['hasteachers'] === false && $bare['action']['label'] === 'Open course',
+    check($bare['hasstops'] === false && $bare['haschips'] === false && $bare['hasteachers'] === false && $bare['action']['label'] === 'Start',
         'A course with no sections to show, no catalog facts and no listed teacher still gets a panel');
 
     // The plugin's own template, filled in.
@@ -256,6 +259,14 @@ namespace {
         'The stop the learner is at is marked for people and for screen readers');
     check(str_contains($html, 'Intro to Economics &amp; Financial Literacy') && !str_contains($html, 'Economics & Financial'),
         'Names are escaped on their way into the page');
+    check(str_contains($html, '<p class="ignite-course__teachers"><span>Nikhil Tadepalli</span></p>') &&
+        str_contains($html, '<p class="ignite-course__teachers"><span>Anisa Chandra</span></p>') &&
+        !str_contains(file_get_contents($plugin . '/classes/course_catalog.php'), '/user/view.php') &&
+        !str_contains(file_get_contents($plugin . '/catalog.js'), 'teacher.url'),
+        'A course developer’s name is plain text: no card leads to their profile');
+    check(str_contains(file_get_contents($plugin . '/my-courses.css'),
+        '.ignite-trail.is-marked, .ignite-courses__list:has(.ignite-trail.is-marked) .ignite-trail { --lead: calc(1.75 * var(--u)); }'),
+        'Where one card has a “you are here”, every card keeps the room for it, so the stops line up from card to card');
     check(str_contains($html, '<a class="ignite-course__go" href="#submit-money-lab-2">Continue</a>') &&
         str_contains($page([$finished]), '<a class="ignite-course__go is-quiet" href="#course-16">Review course</a>') &&
         str_contains($page([$finished]), 'class="ignite-course__progress is-complete">Course complete</p>'),

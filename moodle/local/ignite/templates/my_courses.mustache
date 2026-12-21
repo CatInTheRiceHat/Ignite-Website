@@ -7,7 +7,7 @@
     Shown at the end of Home in place of Moodle's Course overview. Example context (json):
     {"title":"Your courses","catalogurl":"#","cataloglabel":"Explore courses","first":false,"courses":[{"id":11,
      "name":"Leadership, Teamwork &amp; Conflict Resolution","url":"#","image":"cover.jpg",
-     "teachers":[{"name":"Nikhil Rao","url":"#"}],"hasteachers":true,
+     "teachers":[{"name":"Nikhil Rao"}],"hasteachers":true,
      "chips":[{"text":"Grades 4–8","topic":false},{"text":"6 weeks","topic":false},{"text":"Life Skills","topic":true}],"haschips":true,
      "progress":"12 of 51 activities done","complete":false,
      "step":{"label":"Up next","name":"Week 2 Quiz: Communicating Like a Leader"},
@@ -31,7 +31,7 @@
             <img class="ignite-course__art" src="{{image}}" alt="" loading="lazy" decoding="async">
             <div class="ignite-course__top">
                 <h3 id="ignite-course-{{id}}"><a href="{{url}}">{{name}}</a></h3>
-                {{#hasteachers}}<p class="ignite-course__teachers">{{#teachers}}<span><a href="{{url}}">{{name}}</a></span>{{/teachers}}</p>{{/hasteachers}}
+                {{#hasteachers}}<p class="ignite-course__teachers">{{#teachers}}<span>{{name}}</span>{{/teachers}}</p>{{/hasteachers}}
                 {{#haschips}}<ul class="ignite-course__chips">{{#chips}}<li>{{text}}</li>{{/chips}}</ul>{{/haschips}}
             </div>
             <div class="ignite-course__next">

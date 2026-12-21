@@ -127,7 +127,10 @@ final class my_courses {
             $step = ['label' => get_string('courses_lastopened', 'local_ignite'), 'name' => $visited['name']];
             $action = ['label' => get_string('courses_jump', 'local_ignite'), 'url' => $visited['url'], 'quiet' => false];
         } else {
-            $action = ['label' => get_string('courses_open', 'local_ignite'), 'url' => $course['url'], 'quiet' => false];
+            // There is nowhere to send the learner but the course itself. With nothing done on record the button says
+            // Start, as on the other cards.
+            $action = ['label' => get_string(empty($course['done']) ? 'courses_start' : 'courses_open', 'local_ignite'),
+                'url' => $course['url'], 'quiet' => false];
         }
         $progress = '';
         if ($complete) {

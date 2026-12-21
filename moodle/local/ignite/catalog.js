@@ -39,10 +39,8 @@
                 if (facts.teachers.length) {
                     var teachers = el('p', 'ignite-cat__teachers');
                     facts.teachers.forEach(function (teacher, index) {
-                        if (index) { teachers.appendChild(document.createTextNode(', ')); }
-                        var name = el('a', '', teacher.name);
-                        name.href = teacher.url;
-                        teachers.appendChild(name);
+                        // A name is plain text: it does not open the person's profile.
+                        teachers.appendChild(document.createTextNode((index ? ', ' : '') + teacher.name));
                     });
                     more.appendChild(teachers);
                 }
@@ -72,6 +70,10 @@
     var state = {audience: '', topic: ''};
 
     boxes.forEach(function (box) {
+        // Moodle links each course developer's name to their profile. Here the name is plain text.
+        Array.prototype.forEach.call(box.querySelectorAll('.teachers a'), function (link) {
+            link.parentNode.replaceChild(document.createTextNode(link.textContent), link);
+        });
         var facts = data.facts[box.getAttribute('data-courseid')];
         if (!facts || box.querySelector('.ignite-cat__foot')) { return; }
         var foot = el('div', 'ignite-cat__foot');

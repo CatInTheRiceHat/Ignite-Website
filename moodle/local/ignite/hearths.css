@@ -226,8 +226,11 @@
 .hearth-slide form { display: flex; justify-content: center; margin: 24px 0 0; }
 .hearth-carousel button { min-height: 44px; color: #352b29; box-shadow: none; font: 700 1rem/1.4 Nunito, sans-serif; cursor: pointer; }
 .hearth-carousel .hearth-slide__join {
+    /* As big as the site's other main buttons (Continue learning, Jump back in, Enroll now). */
+    min-height: 3.25rem;
+    font-size: 1.25rem;
     /* No outline: the padding takes up the width the border used to. */
-    padding: calc(.6rem + 2px) calc(1.5rem + 2px);
+    padding: calc(.6rem + 2px) calc(1.75rem + 2px);
     border: 0;
     border-radius: .7rem;
     background: var(--button);

@@ -38,13 +38,13 @@
             <h2 id="camp-fires-title">{{firesheading}}</h2>
             {{! The countdown, with this month's Campfire badge beside it: dark, like the month's badge on Home, until the Heat ends. }}
             <div class="camp-fires__aside">
-                {{#cupbadge}}
-                <span class="camp-cup" role="img" aria-label="{{title}}: {{state}}" title="{{title}}: {{state}}">{{#photo}}<img src="{{photo}}" alt="">{{/photo}}</span>
-                {{/cupbadge}}
                 <p class="camp-heat">{{heatends}} <strong
                     data-day="{{#str}}home_day, local_ignite{{/str}}" data-days="{{#str}}home_days, local_ignite{{/str}}"
                     data-hour="{{#str}}home_hour, local_ignite{{/str}}" data-hours="{{#str}}home_hours, local_ignite{{/str}}"
                     data-minute="{{#str}}home_minute, local_ignite{{/str}}" data-minutes="{{#str}}home_minutes, local_ignite{{/str}}">{{timeleft}}</strong></p>
+                {{#cupbadge}}
+                <span class="camp-cup" role="img" aria-label="{{title}}: {{state}}" title="{{title}}: {{state}}">{{#photo}}<img src="{{photo}}" alt="">{{/photo}}</span>
+                {{/cupbadge}}
             </div>
         </div>
         {{#prizes}}<p class="camp-prizes">{{prizes}}</p>{{/prizes}}

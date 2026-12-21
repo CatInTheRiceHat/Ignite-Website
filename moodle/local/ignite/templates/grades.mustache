@@ -5,7 +5,7 @@
     no grade. The cards take the place of Moodle's two tables on that page. Example context (json):
     {"groups":[{"key":"taking","title":"Courses I am taking","courses":[{"id":34,
      "name":"Social Impact and Project Development","url":"#","haslink":true,"image":"cover.jpg",
-     "teachers":[{"name":"Anisa Chandra","url":"#"}],"hasteachers":true,
+     "teachers":[{"name":"Anisa Chandra"}],"hasteachers":true,
      "chips":[{"text":"Grades 9–12","topic":false},{"text":"6 weeks","topic":false},{"text":"Civics & Careers","topic":true}],"haschips":true,
      "graded":true,"grade":"A-","gradelabel":"Grade:","ungraded":false,"nograde":"No grade yet"}]}]}
 }}
@@ -23,7 +23,7 @@
                 <img class="ignite-course__art" src="{{image}}" alt="" loading="lazy" decoding="async">
                 <div class="ignite-course__top">
                     <h3 id="ignite-grade-{{key}}-{{id}}">{{#haslink}}<a href="{{url}}">{{name}}</a>{{/haslink}}{{^haslink}}{{name}}{{/haslink}}</h3>
-                    {{#hasteachers}}<p class="ignite-course__teachers">{{#teachers}}<span><a href="{{url}}">{{name}}</a></span>{{/teachers}}</p>{{/hasteachers}}
+                    {{#hasteachers}}<p class="ignite-course__teachers">{{#teachers}}<span>{{name}}</span>{{/teachers}}</p>{{/hasteachers}}
                     {{#haschips}}<ul class="ignite-course__chips">{{#chips}}<li>{{text}}</li>{{/chips}}</ul>{{/haschips}}
                 </div>
                 <div class="ignite-course__next">

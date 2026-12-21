@@ -140,8 +140,10 @@
    the difference, so the heading keeps its height. */
 .camp-cup { flex: none; box-sizing: border-box; width: 4rem; height: 4rem; margin-block: -.625rem; overflow: hidden; border: 3px dashed #ffffff4d; border-radius: 50%; }
 .camp-cup img { display: block; width: 100%; height: 100%; object-fit: cover; filter: brightness(.16) saturate(0); }
-/* On a wide screen the badge stands clear of the line about prizes, so it is larger. */
+/* On a wide screen the badge stands clear of the line about prizes, so it is larger. It and the countdown also sit lower there,
+   so the badge's top is level with the heading's: half of what the badge is taller than the heading's line (2.1rem at 1.2). */
 @media (min-width: 1200px) {
+    .camp-fires__aside { margin-block: 1.49rem -1.49rem; }
     .camp-cup { width: 5.5rem; height: 5.5rem; margin-block: -1.375rem; }
 }
 /* What each place is worth when the Heat ends. */

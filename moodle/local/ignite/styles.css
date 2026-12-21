@@ -142,9 +142,14 @@
 #page-grade-report-overview-index.course-1 .page-header-image :is(.userpicture, .userinitials) { border-radius: 50%; object-fit: cover; }
 #page-grade-report-overview-index.course-1 .header-button-group { display: none !important; }
 /* Each course there is a card like Home's (local_ignite\grades, with the card styles of my-courses.css). While the
-   cards are on the page Moodle's two tables and their headings are left out, and the page is as wide as Home, so the
-   cards stand two to a row as they do there. */
+   cards are on the page Moodle's two tables and their headings are left out, and the page keeps to one centred column
+   as wide as the Courses page's (76rem, plus Boost's own 15px gutter on each side of the content), so the cards stand
+   two to a row as they do on Home. */
 #page-grade-report-overview-index:has(.ignite-grades) [role="main"] > :is(.table-responsive, h2) { display: none; }
 #page-grade-report-overview-index:has(.ignite-grades) #page.drawers { padding-inline: clamp(.75rem, 2vw, 2rem); }
-#page-grade-report-overview-index:has(.ignite-grades) #page.drawers .main-inner { width: 100%; max-width: none; margin: 0; padding: clamp(1rem, 2vw, 2rem) 0; }
+#page-grade-report-overview-index:has(.ignite-grades) #page.drawers .main-inner { width: 100%; max-width: calc(76rem + 30px); margin: 0 auto; padding: clamp(1rem, 2vw, 2rem) 0; }
 #page-grade-report-overview-index:has(.ignite-grades) .header-maxwidth { max-width: none; }
+/* Home keeps to the same centred column on a wide window, so the fuse and the course cards do not run from edge to
+   edge. The rule is here and not in dashboard.css because this file goes out inside the theme's stylesheet, whose
+   address changes when it is rebuilt, so no browser is left holding an old copy. */
+#page-my-index:not(.editing):has(.block_ignite .ignite-dashboard) #page.drawers .main-inner { max-width: calc(76rem + 30px); margin-inline: auto; }
