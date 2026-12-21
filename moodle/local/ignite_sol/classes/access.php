@@ -83,9 +83,9 @@ final class access {
             return false;
         }
         $course = $context->get_course_context(false);
-        // The site's front page is a course to Moodle, but it is not one of Ignite's.
+        // The site's front page is a course to Moodle, but it is not one of Ignite's. Moodle holds its ID as text.
         $here = $course && (in_array((int)$course->instanceid, self::courses(), true) ||
-            (self::everywhere() && (int)$course->instanceid !== SITEID));
+            (self::everywhere() && (int)$course->instanceid !== (int)SITEID));
         if (!$here || !has_capability('local/ignite_sol:use', $context) || self::missing()) {
             return false;
         }

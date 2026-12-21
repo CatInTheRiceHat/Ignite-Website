@@ -90,7 +90,8 @@ namespace {
     define('IGNORE_MISSING', 0);
     define('FORMAT_HTML', 1);
     define('FORMAT_PLAIN', 2);
-    define('SITEID', 1);
+    // Text, as in Moodle, where it comes straight from the database.
+    define('SITEID', '1');
     define('MEMORY_EXTRA', -3);
     define('CONTEXT_COURSE', 50);
     define('CONTEXT_MODULE', 70);
@@ -1006,7 +1007,7 @@ namespace {
     check('Ask Sol keeps to the chosen courses', access::can_use(context_module::$all[481]) && !access::can_use($elsewhere));
     $config['allcourses'] = 1;
     check('with every course ticked, Ask Sol is offered in the other courses too', access::can_use($elsewhere) && access::can_use(context_module::$all[481]));
-    check('but not on the front page of the site', !access::can_use(new context_course(901, SITEID, CONTEXT_COURSE)));
+    check('but not on the front page of the site', !access::can_use(new context_course(901, (int)SITEID, CONTEXT_COURSE)));
     check('and Sol still checks work only in the chosen courses', work::enabled('grading', 11) && !work::enabled('grading', 12) && !work::enabled('moderation', 12));
     $config['courses'] = '';
     (new ReflectionProperty(access::class, 'missing'))->setValue(null, []);

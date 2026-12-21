@@ -140,6 +140,17 @@
         none.hidden = shown > 0;
     }
 
+    // Moodle's search box moves into the filter bar. The row it leaves is hidden unless something else is still in it.
+    var search = document.querySelector('#action_bar .simplesearchform');
+    if (search) {
+        var slot = search.parentNode;
+        var actions = document.getElementById('action_bar');
+        search.classList.add('ignite-cat__search');
+        bar.classList.add('ignite-cat__filters--search');
+        bar.appendChild(search);
+        slot.hidden = !slot.children.length;
+        actions.hidden = !actions.querySelector('a, button, input, select');
+    }
     bar.appendChild(group(data.text.audience, 'audience', data.audiences));
     bar.appendChild(group(data.text.topic, 'topic', data.topics));
     bar.appendChild(count);

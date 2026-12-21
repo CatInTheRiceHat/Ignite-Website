@@ -101,8 +101,8 @@ const starters: Starter[] = [
     blocks: [
       logo(),
       banner('/email/Student Welcome.jpg'),
-      title('Welcome to Ignite, {{first_name|friend}}!', { align: 'center', paddingTop: 18 }),
-      make('text', { align: 'center', html: paragraphs('We’re so glad you’re here. Ignite is a student-led team building free courses in practical life skills. Here’s how to get started.') }),
+      title('Welcome to Ignite, {{first_name|friend}}!'),
+      text('We’re so glad you’re here. Ignite is a student-led team building free courses in practical life skills. Here’s how to get started.'),
       heading('Your first steps'),
       steps('number',
         ['Sign in to the Learning Hub', 'Your dashboard is where your courses live.'],
@@ -212,7 +212,7 @@ const starters: Starter[] = [
     blocks: [
       logo(),
       banner('/email/Release.jpg'),
-      title('Ignite is live!', { align: 'center', paddingTop: 18 }),
+      title('Ignite is live!'),
       text('Hi {{first_name}},', 'Today’s the day! Ignite’s first courses are officially open, and we couldn’t be more excited to learn with you.'),
       text(`<strong>Start now:</strong> log in at <a href="${ORGANIZATION.learningHub}">learn.ignitefindyourfire.org</a> and pick your course.`),
       button('Log in and pick my course', '{{dashboard_link}}'),
@@ -240,8 +240,8 @@ const starters: Starter[] = [
     blocks: [
       logo(),
       banner('/email/Course Completion.jpg'),
-      only('student', title('Congratulations, {{first_name|graduate}}!', { align: 'center', paddingTop: 18 })),
-      only('parent', title('Congratulations to {{student_name}}!', { align: 'center', paddingTop: 18 })),
+      only('student', title('Congratulations, {{first_name|graduate}}!')),
+      only('parent', title('Congratulations to {{student_name}}!')),
       only('student', text('You completed <strong>{{course_name}}</strong>. That took real work, and we’re proud of you.')),
       only('parent', text('Hi {{first_name}},', '{{student_name|Your student}} completed <strong>{{course_name}}</strong>. That took real work, and we’re proud of them.')),
       callout('success', {

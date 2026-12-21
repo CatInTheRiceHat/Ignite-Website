@@ -35,6 +35,11 @@
     border: 1px solid var(--edge); border-radius: 1.25rem; background: var(--cream); box-shadow: 0 4px 18px rgba(78, 42, 18, .08);
 }
 
+/* What is inside a card is sized in the card's own unit, --u, so that a card looks the same at any size: the unit is
+   1rem on a card up to 43rem wide, which is what a laptop shows, and grows in step with the card from there, as on a
+   wide monitor. 1cqi is a hundredth of the card's width. */
+.ignite-course { --u: clamp(1rem, calc(100cqi / 43), 2.5rem); }
+
 /* A course still under way wears Ignite's dark navy over its picture, and a finished one the orange. --ground is what
    shows where there is no picture. */
 .ignite-course { --veil: var(--ink); --veilmix: normal; --veilstrength: .5; --ground: var(--ink); }
@@ -52,30 +57,30 @@
 .ignite-courses .ignite-course__scene a { color: #fff; }
 .ignite-courses .ignite-course__scene a:focus-visible { outline-color: #fff; }
 
-.ignite-course__top { grid-area: 1 / 1; display: grid; gap: .55rem; padding: 1.25rem 1.25rem 0; }
-.ignite-courses .ignite-course h3 { margin: 0; color: #fff; font: 700 2.125rem/1.2 Poppins, system-ui, sans-serif; text-wrap: balance; }
+.ignite-course__top { grid-area: 1 / 1; display: grid; gap: calc(.55 * var(--u)); padding: calc(1.25 * var(--u)) calc(1.25 * var(--u)) 0; }
+.ignite-courses .ignite-course h3 { margin: 0; color: #fff; font: 700 calc(2.125 * var(--u))/1.2 Poppins, system-ui, sans-serif; text-wrap: balance; }
 .ignite-course h3 a { text-decoration: none; }
 .ignite-course h3 a:hover { text-decoration: underline; text-underline-offset: .15em; }
-.ignite-course__teachers { color: var(--hush); font-size: 1.0625rem; }
+.ignite-course__teachers { color: var(--hush); font-size: calc(1.0625 * var(--u)); }
 .ignite-course__teachers span + span::before { content: ", "; }
 .ignite-courses .ignite-course__teachers a { color: var(--hush); text-decoration: underline; text-underline-offset: .15em; }
-.ignite-course__chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; }
-.ignite-course__chips li { padding: .2rem .9rem; border: 1px solid rgba(255, 255, 255, .5); border-radius: 1.5rem; background: rgba(26, 26, 46, .6); color: #fff; font-size: 1.125rem; font-weight: 700; line-height: 1.5; }
+.ignite-course__chips { display: flex; flex-wrap: wrap; gap: calc(.4 * var(--u)); margin: 0; padding: 0; list-style: none; }
+.ignite-course__chips li { padding: calc(.2 * var(--u)) calc(.9 * var(--u)); border: 1px solid rgba(255, 255, 255, .5); border-radius: calc(1.5 * var(--u)); background: rgba(26, 26, 46, .6); color: #fff; font-size: calc(1.125 * var(--u)); font-weight: 700; line-height: 1.5; }
 
 /* How far along the learner is and what comes next, with the button beside it. It keeps to the foot of the picture. */
-.ignite-course__next { grid-area: 2 / 1; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .75rem 1.25rem; margin-top: auto; padding: 1.5rem 1.25rem 1.25rem; }
-.ignite-course__status { display: grid; flex: 1 1 11rem; gap: .3rem; min-width: 0; }
-.ignite-course__progress { color: var(--hush); font-size: 1.0625rem; font-weight: 700; }
-.ignite-course__progress.is-complete { display: inline-flex; align-items: center; gap: .4rem; color: #fff; }
+.ignite-course__next { grid-area: 2 / 1; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: calc(.75 * var(--u)) calc(1.25 * var(--u)); margin-top: auto; padding: calc(1.5 * var(--u)) calc(1.25 * var(--u)) calc(1.25 * var(--u)); }
+.ignite-course__status { display: grid; flex: 1 1 calc(11 * var(--u)); gap: calc(.3 * var(--u)); min-width: 0; }
+.ignite-course__progress { color: var(--hush); font-size: calc(1.0625 * var(--u)); font-weight: 700; }
+.ignite-course__progress.is-complete { display: inline-flex; align-items: center; gap: calc(.4 * var(--u)); color: #fff; }
 .ignite-course__progress.is-complete::before {
-    content: ""; flex: none; width: 1.25rem; height: 1.25rem; border-radius: 50%;
-    background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.5 12.5 4.5 4.5 8.5-9.5'/%3E%3C/svg%3E") center / .8rem no-repeat;
+    content: ""; flex: none; width: calc(1.25 * var(--u)); height: calc(1.25 * var(--u)); border-radius: 50%;
+    background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.5 12.5 4.5 4.5 8.5-9.5'/%3E%3C/svg%3E") center / calc(.8 * var(--u)) no-repeat;
 }
-.ignite-course__step { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 1.125rem; font-weight: 700; line-height: 1.4; }
-.ignite-course__step span { display: block; color: var(--hush); font-size: 1rem; font-weight: 400; }
+.ignite-course__step { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: calc(1.125 * var(--u)); font-weight: 700; line-height: 1.4; }
+.ignite-course__step span { display: block; color: var(--hush); font-size: calc(1 * var(--u)); font-weight: 400; }
 .ignite-courses a.ignite-course__go {
-    display: inline-flex; flex: none; align-items: center; justify-content: center; min-height: 3.25rem; padding: .5rem 1.5rem;
-    border-radius: 2rem; background: var(--orange); color: #fff; font-size: 1.25rem; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none;
+    display: inline-flex; flex: none; align-items: center; justify-content: center; min-height: calc(3.25 * var(--u)); padding: calc(.5 * var(--u)) calc(1.5 * var(--u));
+    border-radius: calc(2 * var(--u)); background: var(--orange); color: #fff; font-size: calc(1.25 * var(--u)); font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none;
 }
 .ignite-courses a.ignite-course__go:hover { background: #d46a20; }
 .ignite-courses a.ignite-course__go.is-quiet { border: 2px solid rgba(255, 255, 255, .8); background: rgba(26, 26, 46, .6); }
@@ -85,12 +90,12 @@
    far as the learner has got. --lead is the room above the knots: more when a tag has to sit there, saying where
    the learner is. */
 /* Where a card is stretched to the height of the one beside it, the spare room goes here, not under the picture. */
-.ignite-trail { --lead: .35rem; flex: 1; background: var(--cream); }
-.ignite-trail.is-marked { --lead: 1.75rem; }
-.ignite-trail__stops { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 0; padding: .9rem .5rem .9rem; list-style: none; }
+.ignite-trail { --lead: calc(.35 * var(--u)); flex: 1; background: var(--cream); }
+.ignite-trail.is-marked { --lead: calc(1.75 * var(--u)); }
+.ignite-trail__stops { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 0; padding: calc(.9 * var(--u)) calc(.5 * var(--u)) calc(.9 * var(--u)); list-style: none; }
 .ignite-trail__stop { position: relative; min-width: 0; }
 /* Each stop draws the line into it and the line out of it, level with the middle of its knot. */
-.ignite-trail__stop::before, .ignite-trail__stop::after { content: ""; position: absolute; top: calc(var(--lead) + .75rem); width: 50%; height: .25rem; margin-top: -.125rem; background: var(--rope); }
+.ignite-trail__stop::before, .ignite-trail__stop::after { content: ""; position: absolute; top: calc(var(--lead) + calc(.75 * var(--u))); width: 50%; height: calc(.25 * var(--u)); margin-top: calc(-.125 * var(--u)); background: var(--rope); }
 .ignite-trail__stop::before { inset-inline-start: 0; }
 .ignite-trail__stop::after { inset-inline-end: 0; }
 .ignite-trail__stop:first-child::before, .ignite-trail__stop:last-child::after { content: none; }
@@ -100,19 +105,19 @@
 [dir="rtl"] .ignite-trail.has-before .ignite-trail__stop:first-child::before { -webkit-mask-image: linear-gradient(to left, transparent, #000); mask-image: linear-gradient(to left, transparent, #000); }
 [dir="rtl"] .ignite-trail.has-after .ignite-trail__stop:last-child::after { -webkit-mask-image: linear-gradient(to right, transparent, #000); mask-image: linear-gradient(to right, transparent, #000); }
 .ignite-trail__stop.is-litin::before, .ignite-trail__stop.is-litout::after { background: var(--orange); }
-.ignite-trail__body { position: relative; display: grid; justify-items: center; align-content: start; height: 100%; padding: var(--lead) .35rem .35rem; border-radius: .75rem; color: var(--ink); text-align: center; text-decoration: none; }
-.ignite-courses a.ignite-trail__body:focus-visible { outline-offset: -3px; border-radius: .75rem; }
-.ignite-trail__knot { position: relative; z-index: 1; width: 1.5rem; height: 1.5rem; margin-bottom: .4rem; border: .1875rem solid var(--rope); border-radius: 50%; background: #fff; }
-.ignite-trail__stop[data-state="done"] .ignite-trail__knot { border-color: var(--orange); background: var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.5 12.5 4.5 4.5 8.5-9.5'/%3E%3C/svg%3E") center / .85rem no-repeat; }
+.ignite-trail__body { position: relative; display: grid; justify-items: center; align-content: start; height: 100%; padding: var(--lead) calc(.35 * var(--u)) calc(.35 * var(--u)); border-radius: calc(.75 * var(--u)); color: var(--ink); text-align: center; text-decoration: none; }
+.ignite-courses a.ignite-trail__body:focus-visible { outline-offset: -3px; border-radius: calc(.75 * var(--u)); }
+.ignite-trail__knot { position: relative; z-index: 1; width: calc(1.5 * var(--u)); height: calc(1.5 * var(--u)); margin-bottom: calc(.4 * var(--u)); border: calc(.1875 * var(--u)) solid var(--rope); border-radius: 50%; background: #fff; }
+.ignite-trail__stop[data-state="done"] .ignite-trail__knot { border-color: var(--orange); background: var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.5 12.5 4.5 4.5 8.5-9.5'/%3E%3C/svg%3E") center / calc(.85 * var(--u)) no-repeat; }
 .ignite-trail__stop[data-state="partial"] .ignite-trail__knot, .ignite-trail__stop.is-litout:not([data-state="done"]) .ignite-trail__knot { border-color: var(--orange); }
 /* A stop already passed that had nothing to tick off. */
 .ignite-trail__stop.is-litout[data-state="open"] .ignite-trail__knot { background: var(--orange); }
 .ignite-trail__stop:is([data-state="empty"], [data-state="locked"]) .ignite-trail__knot { border-style: dashed; background: var(--cream); }
-.ignite-trail__stop.is-here .ignite-trail__knot { border-color: var(--orange); background: var(--orange); box-shadow: inset 0 0 0 .22rem #fff, 0 0 0 .3rem rgba(240, 123, 42, .22); }
-.ignite-trail__here { position: absolute; top: 0; inset-inline: 0; width: max-content; max-width: 100%; margin-inline: auto; padding: .05rem .6rem; border-radius: 1rem; background: var(--ink); color: #fff; font-size: .75rem; font-weight: 700; line-height: 1.5; white-space: nowrap; }
-.ignite-trail__label { font: 700 .9375rem/1.3 Poppins, system-ui, sans-serif; }
-.ignite-trail__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: .1rem; color: var(--soft); font-size: .8125rem; line-height: 1.35; }
-.ignite-trail__note { margin-top: .25rem; color: var(--soft); font-size: .8125rem; font-weight: 700; line-height: 1.35; }
+.ignite-trail__stop.is-here .ignite-trail__knot { border-color: var(--orange); background: var(--orange); box-shadow: inset 0 0 0 calc(.22 * var(--u)) #fff, 0 0 0 calc(.3 * var(--u)) rgba(240, 123, 42, .22); }
+.ignite-trail__here { position: absolute; top: 0; inset-inline: 0; width: max-content; max-width: 100%; margin-inline: auto; padding: calc(.05 * var(--u)) calc(.6 * var(--u)); border-radius: calc(1 * var(--u)); background: var(--ink); color: #fff; font-size: calc(.75 * var(--u)); font-weight: 700; line-height: 1.5; white-space: nowrap; }
+.ignite-trail__label { font: 700 calc(.9375 * var(--u))/1.3 Poppins, system-ui, sans-serif; }
+.ignite-trail__title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: calc(.1 * var(--u)); color: var(--soft); font-size: calc(.8125 * var(--u)); line-height: 1.35; }
+.ignite-trail__note { margin-top: calc(.25 * var(--u)); color: var(--soft); font-size: calc(.8125 * var(--u)); font-weight: 700; line-height: 1.35; }
 .ignite-trail__stop.is-here .ignite-trail__note { color: var(--ink); }
 .ignite-trail__stop:is([data-state="empty"], [data-state="locked"]) .ignite-trail__label { color: var(--soft); font-weight: 600; }
 a.ignite-trail__body:hover .ignite-trail__label { text-decoration: underline; text-underline-offset: .15em; }
@@ -142,11 +147,4 @@ a.ignite-trail__body:hover .ignite-trail__label { text-decoration: underline; te
     .ignite-course__next { padding: 1.25rem 1rem 1rem; }
     .ignite-courses a.ignite-course__go { flex: 1 1 100%; }
     .ignite-trail__stops { padding-inline: .25rem; }
-}
-/* A very wide card: a larger name, with more room around it. */
-@container ignite-course (min-width: 52rem) {
-    .ignite-course__top { padding: 1.75rem 1.75rem 0; }
-    .ignite-courses .ignite-course h3 { font-size: 2.5rem; }
-    .ignite-course__next { padding: 1.5rem 1.75rem 1.5rem; }
-    .ignite-trail__stops { padding-inline: 1rem; }
 }

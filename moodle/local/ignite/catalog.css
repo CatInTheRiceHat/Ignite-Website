@@ -83,6 +83,19 @@
 :is(#page-course-index, #page-course-index-category, #page-course-search) :is(#region-main, .secondary-navigation .navigation, .secondary-navigation .nav-tabs) { background: transparent; }
 .ignite-cat__foot > form { justify-self: center; }
 
+/* Moodle's search box sits inside the filter bar: top right on a wide window, on its own line above the filters otherwise. */
+.ignite-cat__filters--search > * { grid-column: 1 / -1; }
+:is(#page-course-index, #page-course-index-category, #page-course-search) #region-main .ignite-cat__filters > .simplesearchform.ignite-cat__search { width: 18rem; max-width: 100%; margin: 0; }
+.ignite-cat__search form.simplesearchform { padding: 0; }
+@media (min-width: 75rem) {
+    .ignite-cat__filters--search { grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.5rem; }
+    .ignite-cat__filters--search > .ignite-cat__search { grid-column: 2; grid-row: 1; align-self: center; }
+    .ignite-cat__filters--search > .ignite-cat__search + .ignite-cat__group { grid-column: 1; grid-row: 1; }
+}
+@media (max-width: 575.98px) {
+    :is(#page-course-index, #page-course-index-category, #page-course-search) #region-main .ignite-cat__filters > .simplesearchform.ignite-cat__search { width: 100%; }
+}
+
 /* Teachers read as one line of names ("Kireeti Kotha, Alice Meina Xi"), so a card body never needs a scroll bar. */
 :is(#page-course-index, #page-course-index-category, #page-course-search) #region-main .coursebox .content .teachers { display: block !important; }
 :is(#page-course-index, #page-course-index-category, #page-course-search) #region-main .coursebox .content .teachers li { display: inline !important; margin: 0 !important; padding: 0 !important; }

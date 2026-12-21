@@ -31,7 +31,6 @@
 .ignite-dashboard__badges li img { object-fit: contain; margin-bottom: .5rem; }
 .ignite-dashboard__badges li span { color: #4a4a5e; font-size: .875rem; }
 .ignite-dashboard__recommendations li + li { border-top: 1px solid #d8cbc0; padding-top: 1rem; margin-top: 1rem; }
-.ignite-dashboard__help { display: flex; flex-wrap: wrap; gap: 1.5rem; padding-top: 1.5rem; }
 .ignite-dashboard summary { cursor: pointer; padding: .5rem 0; }
 /* Use native page width and a simple document flow, with no nested dashboard tile shell. */
 .ignite-learner-home #page.drawers .main-inner,

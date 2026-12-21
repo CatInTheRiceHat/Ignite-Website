@@ -13,11 +13,11 @@
 .ignite-home__arrow { width: 20px; height: 20px; flex-shrink: 0; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14m-6-6 6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat; }
 @media (max-width: 480px) { .ignite-home__welcome { align-items: flex-start; } .ignite-home__welcome img { width: 64px; height: 64px; } }
 @media (prefers-reduced-motion: reduce) { .ignite-home *, .ignite-home *::before, .ignite-home *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
-/* Top bar: the learner's level, and a round profile picture ringed in Ignite orange. */
+/* Top bar: the learner's level, and a round profile picture. */
 .ignite-nav-level { display: inline-flex; flex-direction: column; justify-content: center; align-self: center; gap: .15rem; margin: 0 .5rem; padding: 0.33rem .9rem 0.37rem; border-radius: 999px; background: #f07b2a; box-shadow: 0 2px 8px rgba(240, 123, 42, .35); color: #fff; font-family: Poppins, sans-serif; font-size: .875rem; font-weight: 700; line-height: 1; text-align: center; white-space: nowrap; text-decoration: none; transition: transform .15s ease, background-color .15s ease; }
 .ignite-nav-level:hover, .ignite-nav-level:focus { background: #d46a20; color: #fff; text-decoration: none; transform: translateY(-1px); }
 .ignite-nav-level:focus-visible { outline: 3px solid #1a1a2e; outline-offset: 2px; }
 .ignite-nav-level__bar { height: .2rem; overflow: hidden; border-radius: 999px; background: rgba(255, 255, 255, .4); }
 .ignite-nav-level__bar span { display: block; height: 100%; border-radius: inherit; background: #fff; }
-#usernavigation .usermenu .avatar.current img.userpicture, #usernavigation .usermenu .avatar.current .userinitials { margin: 0 4px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px #fff, 0 0 0 4px #f07b2a; }
+#usernavigation .usermenu .avatar.current img.userpicture, #usernavigation .usermenu .avatar.current .userinitials { margin: 0 4px; border-radius: 50%; object-fit: cover; }
 @media (prefers-reduced-motion: reduce) { .ignite-nav-level { transition: none; } .ignite-nav-level:hover, .ignite-nav-level:focus { transform: none; } }
