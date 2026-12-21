@@ -201,13 +201,20 @@ final class fuse {
             $xp[$month] = $pretend;
         }
 
-        // Every month since the fuse began has banked the Embers of the bombs set off in it.
+        // Every month since the fuse began has banked the Embers of the bombs set off in it, and left that month's
+        // badge at the grade of the last of them. This month's badge is in the collection from its first day.
         $balance = 0;
+        $grades = [$month => 'none'];
         foreach ($xp as $key => $earned) {
             if ($key >= $first && $key <= $month) {
-                $balance += self::embers(self::bombs($earned, self::marks(self::kept_for($goals, $key), $award)));
+                $set = self::bombs($earned, self::marks(self::kept_for($goals, $key), $award));
+                $balance += self::embers($set);
+                if ($set) {
+                    $grades[$key] = self::GRADES[$set - 1];
+                }
             }
         }
+        krsort($grades);
 
         // Each published Cup since the fuse began pays the team's place to every member who added Team XP that month.
         // Someone who earned XP with two teams in a month is counted with the team of their latest award.
@@ -278,6 +285,12 @@ final class fuse {
                 'title' => get_string('fuse_badge', 'local_ignite', userdate($now, '%B %Y', campfire::TIMEZONE)),
                 'gradelabel' => get_string('fuse_grade_' . $grade, 'local_ignite'), 'steps' => $steps,
                 'photo' => self::art($month)],
+            // Every badge the learner has, newest first, for the collection on their profile.
+            'collection' => array_map(static fn(int $key, string $earned): array => ['month' => $key, 'grade' => $earned,
+                'name' => userdate(\DateTimeImmutable::createFromFormat('!Ym', (string)$key, new \DateTimeZone(campfire::TIMEZONE))
+                    ->getTimestamp(), '%B %Y', campfire::TIMEZONE),
+                'gradelabel' => get_string('fuse_grade_' . $earned, 'local_ignite'), 'photo' => self::art($key)],
+                array_keys($grades), $grades),
         ];
         // What each bomb says when it goes off.
         foreach (self::GRADES as $index => $grade) {

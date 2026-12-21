@@ -388,8 +388,9 @@ check(xp::profile_current()->xp === 100 && xp::profile_current()->level === 2 &&
     'An 80 XP award advances the existing 20 XP profile to level 2 at exactly 100 XP');
 $tree = \core_user\output\myprofile\manager::build_tree($USER, true);
 $profile = $PAGE->get_renderer('core_user', 'myprofile')->render($tree);
-check(str_contains($profile, get_string('xpprogress', 'local_ignite', xp::profile_current())),
-    'Native learner profile renders the lifetime XP and level');
+check(str_contains($profile, 'ignite-level') && str_contains($profile, get_string('navlevel', 'local_ignite', 2)) &&
+        str_contains($profile, get_string('profile_totalxp', 'local_ignite', 100)),
+    'The learner’s own profile opens on their level and lifetime XP');
 $topbar = local_ignite\navigation::level($PAGE->get_renderer('core'));
 check(str_contains($topbar, get_string('navlevel', 'local_ignite', 2)) && str_contains($topbar, 'width: 0%'),
     'Top bar shows level 2 with an empty bar at exactly 100 XP');

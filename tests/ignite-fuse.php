@@ -198,6 +198,8 @@ namespace {
         array_column($home['badge']['steps'], 'drop') === [20, 30, 50],
         'After the 20 bomb, this month’s badge is Bronze, with Silver at 30 and Gold at 50 still to earn');
     check(str_contains($home['boom3'], 'Gold') && str_contains($home['boom1'], '+20 Embers'), 'Each bomb has its message');
+    check($home['collection'] === [['month' => $month, 'grade' => 'bronze', 'name' => $period->format('F Y'),
+        'gradelabel' => 'Bronze', 'photo' => fuse::art($month)]], 'The badge collection holds this month’s badge at the grade reached so far');
 
     // Staff lengthen the fuse mid-month: this month is unchanged.
     $config['fusegoal'] = 200;
@@ -219,6 +221,9 @@ namespace {
         'Two bombs this month make the badge Silver, whatever earlier months reached');
     check($later['balance'] === 150 && $later['xp'] === 60, 'Embers add up across months: 100 from the gold month and 50 from this one');
     check($later['goal'] === 100, 'A month with no goal of its own carries the earlier one forward');
+    check(array_column($later['collection'], 'grade', 'month') === [$month => 'silver', (int)$two->format('Ym') => 'gold'] &&
+        array_column($later['collection'], 'name') === [$period->format('F Y'), $two->format('F Y')],
+        'The badge collection lists each month a bomb went off, newest first, and leaves out the missed month');
 
     // A finished fuse, and nothing yet.
     $awards = [award($month, 140, $now)];
@@ -243,6 +248,8 @@ namespace {
         $unlit['embers'] === '0 Embers' && $unlit['streak'] === 'No streak yet', 'A learner with no XP sees an unlit fuse');
     check($unlit['badge']['grade'] === 'none' && $unlit['badge']['gradelabel'] === 'Not earned yet' &&
         array_column($unlit['badge']['steps'], 'grade') === ['', '', ''], 'Before the first bomb the badge is not earned yet');
+    check(array_column($unlit['collection'], 'grade', 'month') === [$month => 'none'] &&
+        $unlit['collection'][0]['gradelabel'] === 'Not earned yet', 'This month’s badge is in the collection before it is earned');
 
     // Staff trying the fuse out from the view-as page, on the same 100 XP fuse with no real XP.
     $SESSION = (object)['local_ignite_pretendxp' => 50];

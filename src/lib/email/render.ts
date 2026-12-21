@@ -120,6 +120,8 @@ class Renderer {
   private attribute(value: string) { return escapeHtml(fillText(value, this.context)); }
   private link(value: string) { return escapeHtml(safeHref(fillText(value, this.context)) || '#'); }
   private font(key: FontKey) { return FONTS[key].stack; }
+  /** The font's weight. Where a one-weight web font loads, font-synthesis stops the app from thickening it. */
+  private weight(key: FontKey) { return `font-weight:${FONTS[key].weight};${FONTS[key].oneWeight ? 'font-synthesis:none;' : ''}`; }
   private px(size: number, ratio: number) { return `${Math.round(size * ratio)}px`; }
 
   private darkClass(color: string, role: 'bg' | 'text' | 'border'): string {
@@ -253,12 +255,12 @@ class Renderer {
     const small = `font-family:${this.font(theme.bodyFont)};font-size:14px;line-height:22px;color:${color};`;
     const parts: string[] = [];
     if (block.showLogo) {
-      const wordmark = `<td style="padding:0 0 0 10px;font-family:${this.font(theme.displayFont)};font-size:24px;line-height:30px;font-weight:${FONTS[theme.displayFont].weight};color:${panel ? '#FFFFFF' : theme.accent};">Ignite</td>`;
+      const wordmark = `<td style="padding:0 0 0 10px;font-family:${this.font(theme.displayFont)};font-size:24px;line-height:30px;${this.weight(theme.displayFont)}color:${panel ? '#FFFFFF' : theme.accent};">Ignite</td>`;
       parts.push(`<table ${TABLE} align="center" style="margin:0 auto;"><tr><td>${this.image('/email/logo-mark.png', '', 38)}</td>${wordmark}</tr></table>`);
     }
     // The tagline is always bold Poppins, whatever fonts the email's theme uses.
     if (block.tagline.trim()) parts.push(`<p${this.classes(dark)} style="margin:${parts.length ? 12 : 0}px 0 0 0;font-family:${this.font('poppins')};font-size:15px;line-height:22px;font-weight:${FONTS.poppins.weight};color:${color};">${this.text(block.tagline)}</p>`);
-    if (block.html.trim()) parts.push(`<div${this.classes(dark)} style="margin:${parts.length ? 12 : 0}px 0 0 0;${small}font-weight:${panel ? 700 : 400};">${richTextToEmail(block.html, { linkColor, linkClass: panel ? '' : this.darkClass(linkColor, 'text'), gap: 8 }, this.context)}</div>`);
+    if (block.html.trim()) parts.push(`<div${this.classes(dark)} style="margin:${parts.length ? 12 : 0}px 0 0 0;${small}font-weight:400;">${richTextToEmail(block.html, { linkColor, linkClass: panel ? '' : this.darkClass(linkColor, 'text'), gap: 8 }, this.context)}</div>`);
     if (block.address.trim()) parts.push(`<p${this.classes(dark)} style="margin:8px 0 0 0;${small}font-weight:${panel ? 700 : 400};">${this.text(block.address)}</p>`);
     const links: string[] = [];
     const linkStyle = `color:${linkColor};font-weight:800;text-decoration:underline;`;
@@ -288,7 +290,7 @@ class Renderer {
       case 'heading': {
         const key = block.font === 'display' ? theme.displayFont : block.font === 'heading' ? theme.headingFont : theme.bodyFont;
         const tag = `h${block.level}`;
-        return `<${tag}${this.classes(block.size >= 30 && 'em-display', this.darkClass(block.color, 'text'))} style="margin:0;font-family:${this.font(key)};font-size:${block.size}px;line-height:${this.px(block.size, 1.25)};font-weight:${FONTS[key].weight};color:${block.color};text-align:${block.align};">${this.text(block.text)}</${tag}>`;
+        return `<${tag}${this.classes(block.size >= 30 && 'em-display', this.darkClass(block.color, 'text'))} style="margin:0;font-family:${this.font(key)};font-size:${block.size}px;line-height:${this.px(block.size, 1.25)};${this.weight(key)}color:${block.color};text-align:${block.align};">${this.text(block.text)}</${tag}>`;
       }
       case 'text':
         return `<div${this.classes(this.darkClass(block.color, 'text'))} style="${this.bodyStyle(block.size, block.color)}text-align:${block.align};">${this.rich(block.html)}</div>`;

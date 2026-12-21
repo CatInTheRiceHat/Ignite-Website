@@ -24,11 +24,13 @@ export const BRAND_SWATCHES: { name: string; value: string }[] = [
   { name: 'Success green', value: BRAND.green },
 ];
 
-// Web fonts load in Apple Mail and a few other apps. Gmail and Outlook use the fallbacks that follow.
-export const FONTS: Record<FontKey, { label: string; stack: string; google?: string; weight: number }> = {
-  rammetto: { label: 'Rammetto One (display)', stack: "'Rammetto One', 'Arial Black', 'Arial Bold', Arial, sans-serif", google: 'Rammetto+One', weight: 400 },
-  poppins: { label: 'Poppins (headings)', stack: "'Poppins', 'Trebuchet MS', 'Segoe UI', Helvetica, Arial, sans-serif", google: 'Poppins:wght@600;700', weight: 700 },
-  nunito: { label: 'Nunito (body)', stack: "'Nunito', 'Trebuchet MS', 'Segoe UI', Helvetica, Arial, sans-serif", google: 'Nunito:wght@400;700;800', weight: 700 },
+// Web fonts load in Apple Mail and a few other apps. Gmail never loads them and shows the first installed
+// fallback: Avenir Next on Apple devices, Segoe UI on Windows, Roboto on Android. Outlook on Windows uses Arial.
+// oneWeight: the web font has a single weight, so the heavy weight asked for is only for its fallbacks.
+export const FONTS: Record<FontKey, { label: string; stack: string; google?: string; weight: number; oneWeight?: boolean }> = {
+  rammetto: { label: 'Rammetto One (display)', stack: "'Rammetto One', 'Avenir Next', 'Segoe UI', Roboto, 'Arial Black', Arial, sans-serif", google: 'Rammetto+One', weight: 900, oneWeight: true },
+  poppins: { label: 'Poppins (headings)', stack: "'Poppins', 'Avenir Next', 'Segoe UI', Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif", google: 'Poppins:wght@600;700', weight: 700 },
+  nunito: { label: 'Nunito (body)', stack: "'Nunito', 'Avenir Next', 'Segoe UI', Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif", google: 'Nunito:wght@400;700;800', weight: 700 },
   arial: { label: 'Arial', stack: 'Arial, Helvetica, sans-serif', weight: 700 },
   verdana: { label: 'Verdana', stack: 'Verdana, Geneva, sans-serif', weight: 700 },
   georgia: { label: 'Georgia', stack: "Georgia, 'Times New Roman', serif", weight: 700 },
@@ -62,7 +64,7 @@ export const ORGANIZATION = {
 } as const;
 
 // Proposed sender for Amazon SES. Nothing is sent from Email Studio yet.
-export const DEFAULT_SENDER = { name: 'Ignite Education', email: 'updates@ignitefindyourfire.org' } as const;
+export const DEFAULT_SENDER = { name: 'Ignite Education', email: 'mail@ignitefindyourfire.org' } as const;
 
 /** Where exported emails load their images from. Site-relative paths such as /email/logo-full.png are joined to it. */
 export const DEFAULT_ASSET_BASE = ORGANIZATION.website;

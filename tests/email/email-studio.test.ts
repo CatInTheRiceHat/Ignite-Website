@@ -429,14 +429,14 @@ describe('Moodle storage', () => {
 
 describe('delivery boundary', () => {
   it('cannot send: the only provider reports that sending is not connected', async () => {
-    expect(SES_PLAN).toMatchObject({ provider: 'Amazon SES', region: 'us-east-2', connected: false, sender: { name: 'Ignite Education', email: 'updates@ignitefindyourfire.org' } });
+    expect(SES_PLAN).toMatchObject({ provider: 'Amazon SES', region: 'us-east-2', connected: false, sender: { name: 'Ignite Education', email: 'mail@ignitefindyourfire.org' } });
     expect(notConnectedProvider.connected).toBe(false);
     expect((await notConnectedProvider.send(buildOutboundEmail(starter('holiday-launch'), maya))).status).toBe('not-connected');
   });
 
   it('prepares a complete message and an Amazon SES template for later', () => {
     const message = buildOutboundEmail(starter('course-completion'), maya);
-    expect(message).toMatchObject({ from: 'Ignite Education <updates@ignitefindyourfire.org>', to: 'maya@example.com', subject: 'You completed Productivity, Time Management & Organization!' });
+    expect(message).toMatchObject({ from: 'Ignite Education <mail@ignitefindyourfire.org>', to: 'maya@example.com', subject: 'You completed Productivity, Time Management & Organization!' });
     expect(message.headers).toEqual({ 'List-Unsubscribe': '<https://example.com/unsubscribe/sample>', 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' });
     expect(buildOutboundEmail(starter('holiday-launch'), maya).replyTo).toBe('contact@ignitefindyourfire.org');
     expect(formatSender('Ignite, Education', 'a@b.org')).toBe('"Ignite, Education" <a@b.org>');

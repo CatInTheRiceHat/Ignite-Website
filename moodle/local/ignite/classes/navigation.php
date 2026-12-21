@@ -39,13 +39,20 @@ final class navigation {
             'url' => (new \moodle_url('/user/profile.php'))->out(false),
         ]);
     }
-    /** Keep native course and authorized administration destinations in Moodle's account menu. */
+    /** The lines of Moodle's "User menu items" setting that Ignite's account menu leaves out. Profile and Grades stay. */
+    public const HIDDEN_MENU = ['calendar,core_calendar|/calendar/view.php?view=month', 'privatefiles,moodle|/user/files.php',
+        'reports,core_reportbuilder|/reportbuilder/index.php'];
+
+    /** That setting without those lines. A line staff have added or reworded is not one of them, so it is kept. */
+    public static function menu_setting(string $setting): string {
+        return implode("\n", array_filter(preg_split('/\R/', $setting),
+            static fn(string $line): bool => !in_array(trim($line), self::HIDDEN_MENU, true)));
+    }
+
+    /** Site administration stays in Moodle's account menu for the people allowed to open it. Home lists the courses. */
     public static function user_menu(\core_user\hook\extend_user_menu $hook): void {
-        global $CFG, $PAGE;
+        global $PAGE;
         if (!self::items()) { return; }
-        if (!empty($CFG->enablemycourses)) {
-            $hook->add_navitem((object)['itemtype' => 'link', 'title' => get_string('mycourses'), 'url' => new \moodle_url('/my/courses.php')]);
-        }
         $node = $PAGE->settingsnav->find('siteadministration', \navigation_node::TYPE_SITE_ADMIN);
         if (!$node) { $node = $PAGE->settingsnav->find('root', \navigation_node::TYPE_SITE_ADMIN); }
         if ($node) {

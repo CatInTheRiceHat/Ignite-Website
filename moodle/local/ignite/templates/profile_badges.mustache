@@ -1,0 +1,24 @@
+{{!
+    @template local_ignite/profile_badges
+    The learner's badge collection on their own profile page. A monthly badge is ringed in the grade it reached and
+    blacked out until its first bomb; a badge Moodle awarded links to its own page. Like the level, it sits inside an
+    entry of Moodle's profile list, so it is built from inline elements only. Example context (json):
+    {"count":"2 collected","hint":"Every month has a new badge.","native":true,
+     "badges":[{"name":"January 2027","note":"Not earned yet","grade":"none","photo":"","url":""},
+               {"name":"December 2026","note":"Gold","grade":"gold","photo":"#","url":""},
+               {"name":"Campfire Cup: December 2026","note":"January 2027","grade":"earned","photo":"#","url":"#"}]}
+}}
+<span class="ignite-shelf">
+    <span class="ignite-shelf__lead"><strong>{{count}}</strong><span>{{hint}}</span></span>
+    <span class="ignite-shelf__list" role="list">
+        {{#badges}}
+        <span class="ignite-shelf__item" role="listitem">
+            {{#url}}<a class="ignite-badge" data-grade="{{grade}}" href="{{url}}">{{/url}}{{^url}}<span class="ignite-badge" data-grade="{{grade}}">{{/url}}
+                <span class="ignite-badge__art{{^photo}} is-drawn{{/photo}}">{{#photo}}<img src="{{photo}}" alt="">{{/photo}}{{^photo}}<svg viewBox="-64 -64 128 128" aria-hidden="true"><polygon class="ignite-badge__burst" points="0.0,-60.0 11.6,-43.3 30.0,-52.0 31.7,-31.7 52.0,-30.0 43.3,-11.6 60.0,0.0 43.3,11.6 52.0,30.0 31.7,31.7 30.0,52.0 11.6,43.3 0.0,60.0 -11.6,43.3 -30.0,52.0 -31.7,31.7 -52.0,30.0 -43.3,11.6 -60.0,0.0 -43.3,-11.6 -52.0,-30.0 -31.7,-31.7 -30.0,-52.0 -11.6,-43.3"/><circle r="36.8"/><polygon class="ignite-badge__star" points="0.0,-33.6 10.3,-14.2 32.0,-10.4 16.7,5.4 19.7,27.2 0.0,17.6 -19.7,27.2 -16.7,5.4 -32.0,-10.4 -10.3,-14.2"/></svg>{{/photo}}</span>
+                <strong class="ignite-badge__name">{{name}}</strong>
+                <span class="ignite-badge__note">{{note}}</span>
+            {{#url}}</a>{{/url}}{{^url}}</span>{{/url}}
+        </span>
+        {{/badges}}
+    </span>
+</span>

@@ -21,3 +21,94 @@
 .ignite-nav-level__bar span { display: block; height: 100%; border-radius: inherit; background: #fff; }
 #usernavigation .usermenu .avatar.current img.userpicture, #usernavigation .usermenu .avatar.current .userinitials { margin: 0 4px; border-radius: 50%; object-fit: cover; }
 @media (prefers-reduced-motion: reduce) { .ignite-nav-level { transition: none; } .ignite-nav-level:hover, .ignite-nav-level:focus { transform: none; } }
+/* The account menu under the profile picture: a rounded card in Ignite's type, with a small orange picture beside
+   each place it leads to. A link Ignite does not know gets an arrow. */
+#user-action-menu { min-width: 15.5rem; padding: .5rem; border: 1px solid #f2d5bb; border-radius: 1.25rem; background: #fff; }
+#user-action-menu .dropdown-item { display: flex; align-items: center; gap: .7rem; padding: .55rem .8rem; border-radius: .8rem; color: #1a1a2e; font: 700 1rem/1.4 Nunito, system-ui, sans-serif; }
+#user-action-menu .dropdown-item:is(:hover, :focus, :active, .active) { background: #fff8f0; color: #1a1a2e; }
+#user-action-menu .dropdown-item:focus-visible { outline: 3px solid #1a1a2e; outline-offset: -3px; }
+#user-action-menu .dropdown-divider { margin: .4rem .8rem; border-top-color: #f2d5bb; }
+#carousel-item-main > .dropdown-item { --picture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E"); }
+#carousel-item-main > .dropdown-item::before { content: ""; flex: none; width: 1.25rem; height: 1.25rem; background: #f07b2a; -webkit-mask: var(--picture) center / contain no-repeat; mask: var(--picture) center / contain no-repeat; }
+#carousel-item-main > .dropdown-item[href*="/user/profile.php"] { --picture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7'/%3E%3C/svg%3E"); }
+#carousel-item-main > .dropdown-item[href*="/grade/"] { --picture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 20v-9M12 20V4M19 20v-6'/%3E%3C/svg%3E"); }
+#carousel-item-main > .dropdown-item[href*="/admin/"] { --picture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='3.5' width='7' height='7' rx='1.5'/%3E%3Crect x='13.5' y='3.5' width='7' height='7' rx='1.5'/%3E%3Crect x='3.5' y='13.5' width='7' height='7' rx='1.5'/%3E%3Crect x='13.5' y='13.5' width='7' height='7' rx='1.5'/%3E%3C/svg%3E"); }
+#carousel-item-main > .dropdown-item[href*="/user/preferences.php"] { --picture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0'/%3E%3Ccircle cx='15' cy='6' r='2.5'/%3E%3Ccircle cx='9' cy='12' r='2.5'/%3E%3Ccircle cx='17' cy='18' r='2.5'/%3E%3C/svg%3E"); }
+#carousel-item-main > .dropdown-item[href*="/course/switchrole.php"] { --picture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4 3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7'/%3E%3C/svg%3E"); }
+#carousel-item-main > .dropdown-item:is([href*="/login/logout.php"], [href*="/course/loginas.php"]) { --picture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M15 16l4-4-4-4M19 12H9'/%3E%3C/svg%3E"); }
+#carousel-item-main > .dropdown-item.carousel-navigation-link { --picture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18'/%3E%3C/svg%3E"); }
+
+/* A profile page. Moodle's sections are white cards in its own two columns. On a learner's own profile their level and
+   their badge collection come first, each across both columns, in the night colours of Home's Heat and badge panels. */
+#page-user-profile .profile_tree { column-gap: 1.25rem; }
+#page-user-profile .profile_tree > .node_category { position: relative; margin-bottom: 1.25rem !important; overflow: hidden; break-inside: avoid; border: 1px solid #f2d5bb; border-radius: 1.25rem; background: #fff; color: #1a1a2e; font: 400 1rem/1.55 Nunito, system-ui, sans-serif; }
+#page-user-profile .node_category > .card-body { padding: 1.25rem 1.5rem; }
+#page-user-profile .node_category h3.lead { margin: 0 0 .6rem; color: #1a1a2e; font: 700 1.25rem/1.3 Poppins, system-ui, sans-serif; }
+#page-user-profile .node_category dl { margin: 0; }
+#page-user-profile .node_category dt { color: #4a4a5e; font-size: .875rem; font-weight: 700; }
+#page-user-profile .node_category dd { margin: 0 0 .4rem; overflow-wrap: anywhere; }
+#page-user-profile .node_category li.editprofile { position: absolute; top: 1.05rem; inset-inline-end: 1.5rem; margin: 0; }
+#page-user-profile .node_category .editprofile a { display: inline-flex; padding: .3rem 1rem; border-radius: 2rem; background: #f07b2a; color: #fff; font-weight: 700; text-decoration: none; }
+#page-user-profile .node_category .editprofile a:hover { background: #d46a20; }
+#page-user-profile .node_category .editprofile a:focus-visible { outline: 3px solid #1a1a2e; outline-offset: 2px; }
+@media (max-width: 767.98px) { #page-user-profile .profile_tree { column-count: 1; } }
+
+#page-user-profile .profile_tree > .ignite-profile { display: block !important; column-span: all; border: 0; background: #1a1a2e; color: #fff8f0; }
+#page-user-profile .profile_tree > .ignite-profile--level { background: #0c1225 url([[pix:local_ignite|campfire/hero-3]]) right bottom / cover no-repeat; }
+#page-user-profile .ignite-profile > .card-body { padding: clamp(1.25rem, 3vw, 2rem); }
+#page-user-profile .ignite-profile h3.lead { margin: 0 0 .35rem; color: #f7c9a1; font: 700 .8125rem/1.4 Nunito, system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+#page-user-profile .ignite-profile li { margin: 0; }
+#page-user-profile .ignite-profile li > span { display: block; }
+
+.ignite-level { display: grid; gap: .9rem; }
+.ignite-level__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1.5rem; }
+.ignite-level__name { color: #fff8f0; font: 400 clamp(2rem, 6vw, 2.75rem)/1.15 "Rammetto One", Poppins, system-ui, sans-serif; }
+.ignite-level__total { color: #cfc8d8; font-weight: 700; }
+.ignite-level__track { display: flex; align-items: center; gap: .75rem; }
+.ignite-level__cap { display: grid; flex: none; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: #f07b2a; color: #fff; font: 700 1.125rem/1 Poppins, system-ui, sans-serif; }
+.ignite-level__cap.is-next { border: 2px solid #ffffff59; background: #ffffff1f; color: #fff8f0; }
+.ignite-level__bar { flex: 1; height: 1rem; overflow: hidden; border-radius: 999px; background: #ffffff2e; }
+.ignite-level__bar span { display: block; height: 100%; border-radius: inherit; background: #f07b2a; }
+.ignite-level__note { display: flex; flex-wrap: wrap; gap: .15rem .75rem; color: #cfc8d8; }
+.ignite-level__note strong { color: #fff8f0; }
+.ignite-level__chips { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .35rem; }
+#page-user-profile a.ignite-level__chip { display: flex; align-items: center; gap: .6rem; min-height: 3.5rem; padding: .55rem .9rem; border: 1px solid #ffffff2e; border-radius: 1rem; background: #ffffff14; color: #fff8f0; text-decoration: none; }
+#page-user-profile a.ignite-level__chip:hover { background: #ffffff26; }
+#page-user-profile a.ignite-level__chip:focus-visible { outline: 3px solid #fff8f0; outline-offset: 3px; }
+.ignite-level__chip img { flex: none; width: 1.75rem; height: 1.75rem; object-fit: contain; }
+.ignite-level__words { display: grid; }
+.ignite-level__words strong { font: 700 1.125rem/1.2 Poppins, system-ui, sans-serif; }
+.ignite-level__words span { color: #cfc8d8; font-size: .8125rem; line-height: 1.3; text-decoration: underline; text-underline-offset: .2em; }
+
+/* The badge collection. A monthly badge is the month's own picture: blacked out inside a dashed ring until its first
+   bomb, then ringed in the grade it reached. A month with no picture yet gets the drawn star badge. */
+.ignite-shelf { display: grid; gap: 1.1rem; }
+.ignite-shelf__lead { display: grid; gap: .2rem; }
+.ignite-shelf__lead strong { color: #fff8f0; font: 700 1.5rem/1.25 Poppins, system-ui, sans-serif; }
+.ignite-shelf__lead span { max-width: 40rem; color: #cfc8d8; }
+.ignite-shelf__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: 1.25rem 1rem; }
+.ignite-shelf__item { display: block; min-width: 0; }
+#page-user-profile .ignite-badge { display: grid; justify-items: center; gap: .1rem; color: #fff8f0; text-align: center; text-decoration: none; }
+.ignite-badge__art { display: block; width: 6.5rem; height: 6.5rem; margin-bottom: .45rem; overflow: hidden; border: 3px dashed #ffffff4d; border-radius: 50%; }
+.ignite-badge__art :is(img, svg) { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ignite-badge[data-grade="none"] .ignite-badge__art img { filter: brightness(.16) saturate(0); }
+.ignite-badge:not([data-grade="none"]) .ignite-badge__art { border-style: solid; border-width: 5px; }
+.ignite-badge[data-grade="bronze"] .ignite-badge__art { border-color: #b9773f; box-shadow: 0 0 0 2px #e6ad7c; }
+.ignite-badge[data-grade="silver"] .ignite-badge__art { border-color: #9aa5b5; box-shadow: 0 0 0 2px #e3e9f1; }
+.ignite-badge[data-grade="gold"] .ignite-badge__art { border-color: #e0a526; box-shadow: 0 0 0 2px #ffe08a; }
+/* A badge Moodle awarded keeps the shape of its own picture. */
+.ignite-badge[data-grade="earned"] .ignite-badge__art { overflow: visible; border: 0; border-radius: 0; }
+.ignite-badge[data-grade="earned"] .ignite-badge__art img { object-fit: contain; }
+/* The drawn badge carries its grade in its own colours, so it needs no ring. Until it is earned, the dashed ring stands alone. */
+.ignite-badge:not([data-grade="none"]) .ignite-badge__art.is-drawn { overflow: visible; border: 0; box-shadow: none; }
+.ignite-badge[data-grade="none"] .ignite-badge__art svg { display: none; }
+.ignite-badge__art circle { fill: #f07b2a; stroke: #ffd9b8; stroke-width: 2.5; }
+.ignite-badge__burst { fill: #f07b2a; opacity: .45; }
+.ignite-badge__star { fill: #fff8f0; }
+.ignite-badge[data-grade="bronze"] circle { fill: #b9773f; stroke: #e6ad7c; }
+.ignite-badge[data-grade="silver"] circle { fill: #9aa5b5; stroke: #e3e9f1; }
+.ignite-badge[data-grade="gold"] circle { fill: #e0a526; stroke: #ffe08a; }
+.ignite-badge__name { font: 700 .9375rem/1.3 Poppins, system-ui, sans-serif; overflow-wrap: anywhere; }
+.ignite-badge__note { color: #cfc8d8; font-size: .875rem; line-height: 1.3; }
+#page-user-profile a.ignite-badge:hover .ignite-badge__name { text-decoration: underline; text-underline-offset: .15em; }
+#page-user-profile a.ignite-badge:focus-visible { outline: 3px solid #fff8f0; outline-offset: 4px; border-radius: .5rem; }

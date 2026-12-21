@@ -55,21 +55,9 @@ function local_ignite_pluginfile($course, $cm, $context, $filearea, $args, $forc
     send_stored_file($file, 3600, 0, $forcedownload, $options);
 }
 
-/** Profile action is optional navigation; the direct routes work without any sibling feature. */
+/** A learner's own profile opens on their level and badges; Moodle's sections a learner has no use for are left out. */
 function local_ignite_myprofile_navigation(\core_user\output\myprofile\tree $tree, $user, $iscurrentuser, $course): void {
-    if ($iscurrentuser && \local_ignite\access::enabled() && isloggedin() && !isguestuser() &&
-            has_capability('local/ignite:use', context_system::instance())) {
-        $progress = \local_ignite\xp::profile_current();
-        $tree->add_node(new \core_user\output\myprofile\node('miscellaneous', 'ignitexp',
-            get_string('lifetimexp', 'local_ignite'), null, null,
-            get_string('xpprogress', 'local_ignite', $progress) . html_writer::tag('p',
-                get_string('xpnextlevel', 'local_ignite', $progress))));
-    }
-    if ($iscurrentuser && \local_ignite\access::enabled('houses') &&
-            has_capability('local/ignite:use', context_system::instance())) {
-        $tree->add_node(new \core_user\output\myprofile\node('miscellaneous', 'ignitehearth',
-            get_string('managehearth', 'local_ignite'), null, new moodle_url('/local/ignite/choosehearth.php')));
-    }
+    \local_ignite\profile::extend($tree, (bool)$iscurrentuser, $course ?: null);
 }
 
 /** Course-scoped mission editing; native course navigation remains intact. */

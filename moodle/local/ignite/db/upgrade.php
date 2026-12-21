@@ -143,5 +143,14 @@ function xmldb_local_ignite_upgrade(int $oldversion): bool {
         \local_ignite\course_catalog::ensure_fields();
         upgrade_plugin_savepoint(true, 2026112600, 'local', 'ignite');
     }
+    if ($oldversion < 2026122006) {
+        // The account menu keeps Profile and Grades: Calendar, Private files and Reports leave Moodle's
+        // "User menu items" setting. Staff can put a line back under Appearance > Navigation.
+        $menu = (string)get_config('core', 'customusermenuitems');
+        if (($trimmed = \local_ignite\navigation::menu_setting($menu)) !== $menu) {
+            set_config('customusermenuitems', $trimmed);
+        }
+        upgrade_plugin_savepoint(true, 2026122006, 'local', 'ignite');
+    }
     return true;
 }

@@ -1,0 +1,31 @@
+{{!
+    @template local_ignite/profile_level
+    The learner's level at the top of their own profile page. It sits inside an entry of Moodle's profile list, so it
+    is built from inline elements only. Example context (json):
+    {"name":"Level 3","level":3,"nextlevel":4,"withinlevel":40,"levelstep":100,"percent":40,"progress":"40 / 100 XP",
+     "left":"60 XP to Level 4","total":"240 XP all time","haschips":true,
+     "chips":[{"icon":"#","value":"120 Embers","label":"Spend them in the Shop","url":"#"},
+              {"icon":"#","value":"Forgelings","label":"Your Campfire","url":"#"}]}
+}}
+<span class="ignite-level">
+    <span class="ignite-level__head">
+        <strong class="ignite-level__name">{{name}}</strong>
+        <span class="ignite-level__total">{{total}}</span>
+    </span>
+    <span class="ignite-level__track">
+        <span class="ignite-level__cap" aria-hidden="true">{{level}}</span>
+        <span class="ignite-level__bar" role="progressbar" aria-label="{{progress}}" aria-valuemin="0" aria-valuemax="{{levelstep}}" aria-valuenow="{{withinlevel}}"><span style="width: {{percent}}%"></span></span>
+        <span class="ignite-level__cap is-next" aria-hidden="true">{{nextlevel}}</span>
+    </span>
+    <span class="ignite-level__note"><strong>{{progress}}</strong><span>{{left}}</span></span>
+    {{#haschips}}
+    <span class="ignite-level__chips">
+        {{#chips}}
+        <a class="ignite-level__chip" href="{{url}}">
+            {{#icon}}<img src="{{icon}}" alt="">{{/icon}}
+            <span class="ignite-level__words"><strong>{{value}}</strong><span>{{label}}</span></span>
+        </a>
+        {{/chips}}
+    </span>
+    {{/haschips}}
+</span>
