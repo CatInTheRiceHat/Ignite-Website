@@ -98,14 +98,17 @@ final class gate {
         self::enforce();
     }
 
-    /** Hook: on the login page a refused student lands on, put the reason where Moodle shows sign-in problems. */
+    /**
+     * Hook: on the login page a refused student lands on, say when access opens. The account is fine, so this
+     * goes in Moodle's information box (green in the Ignite theme), not the red one for sign-in problems.
+     */
     public static function login_notice(\core\hook\after_config $hook): void {
         global $SCRIPT, $SESSION;
         if (($SCRIPT ?? '') !== '/login/index.php' || !isset($SESSION) || (isloggedin() && !isguestuser()) ||
                 !optional_param(self::NOTICE, 0, PARAM_BOOL) || !self::applies()) {
             return;
         }
-        $SESSION->loginerrormsg = get_string('studentslocked', 'local_ignite_launchgate', self::day());
+        $SESSION->logininfomsg = get_string('studentslocked', 'local_ignite_launchgate', self::day());
     }
 
     /** Web service and app calls: a student's account gets the same answer before launch. */

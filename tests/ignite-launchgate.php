@@ -254,8 +254,9 @@ namespace {
     world::$query = [gate::NOTICE => 1];
     gate::login_notice(new core\hook\after_config());
     $day = gate::launch()->format('F j');
-    check(($SESSION->loginerrormsg ?? '') === "Student access opens on $day. Your account is ready, so come back then! "
-        . 'Ignite staff: ask an Ignite administrator to add your staff role.', 'the login page tells a refused student when access opens');
+    check(($SESSION->logininfomsg ?? '') === "Student access opens on $day. Your account is ready, so come back then! "
+        . 'Ignite staff: ask an Ignite administrator to add your staff role.' && !isset($SESSION->loginerrormsg),
+        'the login page tells a refused student when access opens, as information and not as a sign-in problem');
     $silent = static function (string $script, array $query, int $user, int $launchin, string $message): void {
         global $SESSION, $SCRIPT, $USER;
         world::reset();
@@ -264,7 +265,7 @@ namespace {
         world::$query = $query;
         $USER = (object)['id' => $user];
         gate::login_notice(new core\hook\after_config());
-        check(!isset($SESSION->loginerrormsg), $message);
+        check(!isset($SESSION->logininfomsg) && !isset($SESSION->loginerrormsg), $message);
     };
     $silent('/login/index.php', [], 0, 5 * DAY, 'an ordinary visit to the login page gets no message');
     $silent('/my/index.php', [gate::NOTICE => 1], 0, 5 * DAY, 'nor does any other page');

@@ -163,9 +163,10 @@ a.ignite-trail__body:hover .ignite-trail__label { text-decoration: underline; te
 }
 
 /* On the Grades page (local_ignite\grades) a card has no trail and no button. The course's letter grade stands where
-   the button would be, or a line saying there is no grade yet. With no trail under it, the picture's part of the card
-   takes any spare height. */
+   the button would be, a white letter in an orange box, or a line saying
+   there is no grade yet. With no trail under it, the picture's part of the card takes any spare height. */
 .ignite-grades .ignite-courses + .ignite-courses { margin-top: 2rem; }
 .ignite-grades .ignite-course__scene { flex: 1; }
-.ignite-course__grade { margin-inline-start: auto; color: var(--orange); font: 400 calc(3.75 * var(--u))/1 "Rammetto One", Poppins, system-ui, sans-serif; }
-.ignite-course__nograde { margin-inline-start: auto; color: var(--hush); font-size: calc(1.0625 * var(--u)); font-weight: 700; }
+.ignite-grades .ignite-course__next { justify-content: flex-end; }
+.ignite-course__grade { min-width: calc(6.5 * var(--u)); padding: calc(.5 * var(--u)) calc(.9 * var(--u)); border-radius: calc(1 * var(--u)); background: var(--orange); color: #fff; font: 400 calc(3 * var(--u))/1 "Rammetto One", Poppins, system-ui, sans-serif; text-align: center; }
+.ignite-course__nograde { color: var(--hush); font-size: calc(1.0625 * var(--u)); font-weight: 700; }

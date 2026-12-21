@@ -136,6 +136,13 @@ it('lays the rows out as names, username and email, the two password boxes, then
   ]) expect(styles).toContain(placement);
 });
 
+it('ends the password checklist on the bottom edge of the Country box beside it', () => {
+  for (const rule of [
+    '#fitem_id_password { display: grid; grid-template: auto 1fr / minmax(0, 1fr); }',
+    '#fitem_id_password .ignite-password-rules { align-self: flex-end; margin-bottom: -.25em; }',
+  ]) expect(styles).toContain(rule);
+});
+
 it('hides City/town at every width and gives it no place in the rows', () => {
   expect(styles).toContain('\n    #fitem_id_city { display: none; }');
   expect(styles.match(/#fitem_id_city/g)).toHaveLength(1);

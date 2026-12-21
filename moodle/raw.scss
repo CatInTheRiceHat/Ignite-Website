@@ -605,6 +605,19 @@ $ignite-catalog-description-lines: 2;
         justify-content: center;
     }
 
+    // Good news on the login card is green: Moodle's information box, which holds the launch gate's
+    // "your account is ready" notice. A real problem such as a wrong password keeps the red box.
+    #logininfomessage {
+        --bs-alert-color: var(--bs-success-text-emphasis);
+        --bs-alert-bg: var(--bs-success-bg-subtle);
+        --bs-alert-border-color: var(--bs-success-border-subtle);
+        --bs-alert-link-color: var(--bs-success-text-emphasis);
+    }
+
+    // A long email address in "An email should have been sent to your address at ..." breaks onto
+    // the next line, so it stays inside the card on a phone.
+    .login-container .generalbox { overflow-wrap: anywhere; }
+
     @media (max-width: 575.98px) {
         #page-content { padding: 1rem; }
         .login-container { padding: 1.5rem 1rem; }
@@ -841,6 +854,11 @@ $ignite-catalog-description-lines: 2;
         #fitem_id_email2,
         #fitem_id_ignite_confirm { grid-column: 2; grid-row: 3; }
         #fitem_id_country { grid-column: 2; grid-row: 4; }
+        // The password checklist, which the live site adds under the Password box, ends on the
+        // bottom edge of the Country box: the password field fills both rows and the list sits at
+        // the foot of it, lowered by the spare room under its last line of letters.
+        #fitem_id_password { display: grid; grid-template: auto 1fr / minmax(0, 1fr); }
+        #fitem_id_password .ignite-password-rules { align-self: flex-end; margin-bottom: -.25em; }
         #fitem_id_passwordpolicyinfo { grid-row: 5; font-size: .875rem; }
         #fgroup_id_buttonar { grid-row: 6; }
 

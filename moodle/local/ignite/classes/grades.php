@@ -102,15 +102,14 @@ final class grades {
         try {
             $userid = (int)$PAGE->url->param('userid');
             $data = $userid ? self::current($userid) : [];
+            $cards = empty($data['groups']) ? '' : $OUTPUT->render_from_template('local_ignite/grades', $data);
         } catch (\Throwable $problem) {
             debugging('Ignite grade cards: ' . $problem->getMessage(), DEBUG_DEVELOPER);
             return;
         }
-        if (empty($data['groups'])) {
-            return;
+        if ($cards !== '') {
+            $styles = new \moodle_url('/local/ignite/my-courses.css', ['v' => get_config('local_ignite', 'version')]);
+            $hook->add_html('<link rel="stylesheet" href="' . $styles->out() . '">' . $cards);
         }
-        $styles = new \moodle_url('/local/ignite/my-courses.css', ['v' => get_config('local_ignite', 'version')]);
-        $hook->add_html('<link rel="stylesheet" href="' . $styles->out() . '">' .
-            $OUTPUT->render_from_template('local_ignite/grades', $data));
     }
 }
