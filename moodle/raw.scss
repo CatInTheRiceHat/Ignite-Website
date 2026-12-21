@@ -923,6 +923,16 @@ body.uses-drawers.course-1 {
     }
 }
 
+// A profile page has no white sheet behind it: Moodle's cards and Ignite's
+// panels (local_ignite's styles.css) sit straight on the cream page. The
+// "Dashboard / Profile" trail above the name is left out.
+#page-user-profile {
+    #page.drawers .main-inner,
+    #region-main { background: transparent; }
+
+    #page-navbar { display: none; }
+}
+
 // Learner dashboard. Native Moodle blocks still own courses, completion,
 // filters, deadlines, empty states, and permissions. No values are generated.
 // The navigation/welcome layout activates only after installing the Text blocks.

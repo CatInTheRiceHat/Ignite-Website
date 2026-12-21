@@ -37,7 +37,7 @@ export default function Unsubscribe() {
   const contact = <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>;
 
   return <div className="thank-you-page">
-    <img className="thank-you-background" src="/backgrounds/Thank%20You.webp" alt="" fetchPriority="high" />
+    <img className="thank-you-background" src="/backgrounds/Unsubscribe.webp" alt="" fetchPriority="high" />
 
     <header className="thank-you-header">
       <Link className="thank-you-brand" to="/" aria-label="Ignite home">
