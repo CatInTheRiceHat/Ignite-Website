@@ -60,6 +60,7 @@ const photos = [
   ['courses/Introductory Physics and Astronomy.jpg', 'courses/physics-astronomy.jpg'],
   ['courses/Intro to Computer Science (Python).jpg', 'courses/computer-science.jpg'],
   ['courses/Algebra.jpg', 'courses/algebra.jpg'],
+  ['courses/Stock Market.jpg', 'courses/stock-market.jpg'],
 ];
 
 // Wide artwork cut down to the email banner size, 1120 x 320 (shown at 560 x 160).

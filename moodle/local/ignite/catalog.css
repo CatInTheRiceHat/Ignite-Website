@@ -75,6 +75,12 @@
 :is(#page-course-index, #page-course-index-category, #page-course-search) #page.drawers .main-inner { box-sizing: border-box; max-width: none; margin-inline: 0; padding-inline: clamp(1rem, 3vw, 2rem); }
 :is(#page-course-index, #page-course-index-category, #page-course-search) #page-header { max-width: 76rem; margin-inline: auto; padding-inline: 0; }
 .ignite-cat__filters { box-sizing: border-box; max-width: 76rem; }
+/* The staff tab bar and Moodle's content area (search row, filter bar, cards) join that column, so on a wide window nothing
+   runs out to the edges while the title sits in the middle. Their white fills go too: the cream page is the only backdrop. */
+:is(#page-course-index, #page-course-index-category, #page-course-search) :is(.secondary-navigation, #page-content) { max-width: 76rem; margin-inline: auto; }
+:is(#page-course-index, #page-course-index-category, #page-course-search) .secondary-navigation .navigation { margin-inline: 0; padding-inline: 0; }
+:is(#page-course-index, #page-course-index-category, #page-course-search) #page.drawers div[role="main"], :is(#page-course-index, #page-course-index-category, #page-course-search) #action_bar { padding-inline: 0; }
+:is(#page-course-index, #page-course-index-category, #page-course-search) :is(#region-main, .secondary-navigation .navigation, .secondary-navigation .nav-tabs) { background: transparent; }
 .ignite-cat__foot > form { justify-self: center; }
 
 /* Teachers read as one line of names ("Kireeti Kotha, Alice Meina Xi"), so a card body never needs a scroll bar. */

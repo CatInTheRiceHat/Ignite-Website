@@ -72,9 +72,12 @@ const starters: Starter[] = [
         'The wait is almost over! This holiday season, Ignite is opening its very first self-paced courses, and you’re among the first to get in.',
         'On December 25, six brand new courses go live, all completely free:',
       ),
-      courseCard('relationships', 'Relationships, Boundaries & Social Skills', 'Learn to speak up for yourself, make great friends, and handle peer pressure with confidence.'),
+      courseCard('relationships', 'Relationships, Boundaries & Social Skills', 'Learn to speak up for yourself, make great friends, and handle peer pressure.'),
       courseCard('financial-literacy', 'Intro to Economics & Financial Literacy', 'Discover how money really works, from your first budget to spotting a scam.'),
       courseCard('leadership', 'Leadership, Teamwork & Conflict Resolution', 'Lead your own fictional club and learn how great teams work together.'),
+      courseCard('digital-design', 'Marketing, Branding & Design', 'Learn to build a brand and create marketing strategies that work.'),
+      courseCard('productivity', 'Productivity, Time Management & Organization', 'Plan your week, stay focused, and stop leaving everything until later.'),
+      courseCard('stock-market', 'Introduction to the Stock Market and Investing', 'Learn the basics of the stock market and how investing works.'),
       text('Each course has six weeks of slideshows, games, real-life stories and a final project you’ll be proud of. Go at your own pace, about 4 hours a week, whenever it suits you.'),
       callout('announcement', {
         title: 'Get ready now',

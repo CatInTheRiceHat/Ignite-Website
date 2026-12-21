@@ -68,7 +68,8 @@ describe('starter templates', () => {
     const first = renderEmail(starter('holiday-launch'), { audience: 'student', tokens: 'merge', values: maya.values });
     expect(first.subject).toBe('Your Ignite courses open December 25!');
     for (const words of ['Hi Maya,', 'On December 25, six brand new courses go live, all completely free:', 'Relationships, Boundaries & Social Skills',
-      'Intro to Economics & Financial Literacy', 'Leadership, Teamwork & Conflict Resolution', 'Students under 13 should sign up with a parent’s email.', 'See you on the 25th,']) {
+      'Intro to Economics & Financial Literacy', 'Leadership, Teamwork & Conflict Resolution', 'Marketing, Branding & Design', 'Productivity, Time Management & Organization',
+      'Introduction to the Stock Market and Investing', 'Students under 13 should sign up with a parent’s email.', 'See you on the 25th,']) {
       expect(first.text).toContain(words);
     }
     expect(first.html).toContain('https://ignitefindyourfire.org/email/Launch.jpg');

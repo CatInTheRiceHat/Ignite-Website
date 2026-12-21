@@ -116,6 +116,8 @@ export const BRAND_ASSETS: BrandAsset[] = [
   ...COURSE_CATALOG.filter((course) => course.imageSrc).map((course): BrandAsset => ({
     id: `course-${course.imageSrc}`, group: 'Courses', label: course.title, src: course.imageSrc, alt: course.imageAlt,
   })),
+  // On the Learning Hub, not in the website's catalog yet.
+  { id: 'course-stock-market', group: 'Courses', label: 'Introduction to the Stock Market and Investing', src: '/email/courses/stock-market.jpg', alt: 'Course artwork for Introduction to the Stock Market and Investing.' },
 
   { id: 'campfire-candlelings', group: 'Campfire', label: 'Candlelings', src: '/email/campfire/candlelings.jpg', alt: 'The Candlelings reading by candlelight on a rainy night.' },
   { id: 'campfire-forgelings', group: 'Campfire', label: 'Forgelings', src: '/email/campfire/forgelings.jpg', alt: 'The Forgelings building a mechanical dragon in their workshop.' },
