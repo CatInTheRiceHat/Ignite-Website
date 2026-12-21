@@ -146,7 +146,7 @@
     usernameRow?.before(...['firstname', 'lastname'].map(field).filter(Boolean));
     usernameRow?.after(...['email', 'email2'].map(field).filter(Boolean));
 
-    // One email box, a "Confirm password" box and an eye on both password boxes. They are set up
+    // One email box, a "Confirm password" box and an eye on the password box. They are set up
     // once per page: the class the styles use to hide "Email (again)" also marks the form as done.
     const email = document.getElementById('id_email');
     const again = document.getElementById('id_email2');
@@ -201,31 +201,29 @@
             confirm.focus();
         }, true);
 
-        // The show and hide eye on both password boxes, with Moodle's own icons and the markup
-        // Boost styles on the login page. Moodle loads its modules after this script, so wait for
-        // the page to finish.
+        // The show and hide eye on the password box, with Moodle's own icons and the markup Boost
+        // styles on the login page; "Confirm password" has none. Moodle loads its modules after
+        // this script, so wait for the page to finish.
         document.addEventListener('DOMContentLoaded', () => {
             if (typeof window.require !== 'function') return;
             window.require(['core/templates'], (templates) => {
                 Promise.all(['t/hide', 't/show'].map((icon) => templates.renderPix(icon, 'core'))).then(([eye, crossed]) => {
-                    for (const box of [password, confirm]) {
-                        const wrapper = document.createElement('div');
-                        const button = document.createElement('button');
-                        const show = (visible) => {
-                            box.type = visible ? 'text' : 'password';
-                            button.innerHTML = visible ? crossed : eye;
-                            button.setAttribute('aria-label', visible ? 'Hide password' : 'Show password');
-                        };
-                        wrapper.className = 'toggle-sensitive-wrapper input-group';
-                        button.type = 'button';
-                        button.className = 'toggle-sensitive-btn btn btn-secondary';
-                        button.addEventListener('click', () => show(box.type === 'password'));
-                        const typing = document.activeElement === box;
-                        box.before(wrapper);
-                        wrapper.append(box, button);
-                        if (typing) box.focus();
-                        show(false);
-                    }
+                    const wrapper = document.createElement('div');
+                    const button = document.createElement('button');
+                    const show = (visible) => {
+                        password.type = visible ? 'text' : 'password';
+                        button.innerHTML = visible ? crossed : eye;
+                        button.setAttribute('aria-label', visible ? 'Hide password' : 'Show password');
+                    };
+                    wrapper.className = 'toggle-sensitive-wrapper input-group';
+                    button.type = 'button';
+                    button.className = 'toggle-sensitive-btn btn btn-secondary';
+                    button.addEventListener('click', () => show(password.type === 'password'));
+                    const typing = document.activeElement === password;
+                    password.before(wrapper);
+                    wrapper.append(password, button);
+                    if (typing) password.focus();
+                    show(false);
                 }).catch(() => { /* A form with no eye is better than an error on the page. */ });
             });
         });

@@ -216,25 +216,25 @@ it('starts the Confirm box clean and already matching when Moodle hands back a r
   expect(page.byId('id_error_password')!.textContent).toBe('Passwords must be at least 8 characters long.');
 });
 
-it('puts a show and hide eye on both password boxes once the page has loaded, each working on its own box', async () => {
+it('puts a show and hide eye on the password box once the page has loaded, and none on Confirm password', async () => {
   const page = mount();
   expect(page.asked).toEqual([]);
   await page.pageLoaded();
   expect(page.asked).toEqual(['core/templates']);
-  const [first, second] = ['id_password', 'id_ignite_confirm'].map((id) => {
-    const box = page.byId(id)!;
-    expect(box.parent!.className).toBe('toggle-sensitive-wrapper input-group');
-    expect(box.parent!.children.map(child => child.tag)).toEqual(['input', 'button']);
-    return { box, eye: box.parent!.children[1] };
-  });
-  expect(first.eye).toMatchObject({ type: 'button', className: 'toggle-sensitive-btn btn btn-secondary', innerHTML: '<i class="t/hide"></i>' });
-  expect(first.eye.attributes['aria-label']).toBe('Show password');
-  first.eye.fire('click');
-  expect([first.box.type, second.box.type]).toEqual(['text', 'password']);
-  expect(first.eye).toMatchObject({ innerHTML: '<i class="t/show"></i>', attributes: { 'aria-label': 'Hide password' } });
-  second.eye.fire('click');
-  first.eye.fire('click');
-  expect([first.box.type, second.box.type]).toEqual(['password', 'text']);
+  const box = page.byId('id_password')!;
+  const confirm = page.byId('id_ignite_confirm')!;
+  expect(box.parent!.className).toBe('toggle-sensitive-wrapper input-group');
+  expect(box.parent!.children.map(child => child.tag)).toEqual(['input', 'button']);
+  const eye = box.parent!.children[1];
+  expect(eye).toMatchObject({ type: 'button', className: 'toggle-sensitive-btn btn btn-secondary', innerHTML: '<i class="t/hide"></i>' });
+  expect(eye.attributes['aria-label']).toBe('Show password');
+  eye.fire('click');
+  expect([box.type, confirm.type]).toEqual(['text', 'password']);
+  expect(eye).toMatchObject({ innerHTML: '<i class="t/show"></i>', attributes: { 'aria-label': 'Hide password' } });
+  eye.fire('click');
+  expect([box.type, confirm.type]).toEqual(['password', 'password']);
+  expect(confirm.parent!.id).toBe('fitem_id_ignite_confirm');
+  expect(page.form.all().filter(node => node.tag === 'button')).toHaveLength(1);
 });
 
 it('keeps the cursor in a password box that gets its eye while someone is typing in it', async () => {
