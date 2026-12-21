@@ -78,7 +78,7 @@ export function createBlock(type: BlockType): EmailBlock {
       return {
         ...base, id, type, surface: 'page', paddingTop: 22, paddingBottom: 8, paddingX: 0, variant: 'orange', showLogo: true, tagline: ORGANIZATION.tagline,
         html: paragraphs('You’re receiving this email because you pre-enrolled with Ignite Education.'), address: '',
-        showUnsubscribe: true, unsubscribeLabel: 'Unsubscribe', contactEmail: ORGANIZATION.contactEmail, copyright: '© {{current_year}} Ignite. All rights reserved.',
+        showUnsubscribe: true, unsubscribeLabel: 'Unsubscribe', contactEmail: ORGANIZATION.footerEmail, copyright: '© {{current_year}} Ignite. All rights reserved.',
       };
   }
 }
@@ -124,12 +124,19 @@ export function createTemplate(name = 'Untitled email', category: TemplateCatego
 }
 
 /** Fill in anything a stored template is missing, so older saves keep opening as the model grows. */
+/** What every footer said until 21 December 2026. A saved footer that still says either takes today's words instead. */
+const FORMER_FOOTER = { tagline: 'Student-led. Mentor-powered. Free for every student.', contactEmail: 'ignitefindyourfire@gmail.com' } as const;
+
 export function normalizeTemplate(input: EmailTemplate): EmailTemplate {
   const blank = createTemplate();
   const blocks = (Array.isArray(input.blocks) ? input.blocks : [])
     .filter((block) => block && BLOCK_INFO[block.type])
     .map((block) => {
       const full = { ...createBlock(block.type), ...block } as EmailBlock;
+      if (full.type === 'footer') {
+        if (full.tagline === FORMER_FOOTER.tagline) full.tagline = ORGANIZATION.tagline;
+        if (full.contactEmail === FORMER_FOOTER.contactEmail) full.contactEmail = ORGANIZATION.footerEmail;
+      }
       // Rich text is cleaned on the way in, so a template saved somewhere shared cannot carry a script.
       return 'html' in full ? { ...full, html: sanitizeRichText(String(full.html ?? '')) } : full;
     });

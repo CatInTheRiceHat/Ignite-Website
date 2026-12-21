@@ -57,7 +57,9 @@ export const ORGANIZATION = {
   learningHub: 'https://learn.ignitefindyourfire.org',
   preEnrollmentForm: 'https://forms.ignitefindyourfire.org/t/oqB8WMKbJ6us',
   contactEmail: 'ignitefindyourfire@gmail.com',
-  tagline: 'Student-led. Mentor-powered. Free for every student.',
+  // The address in the footer of every email. The reply-to and the links in the starter emails' own text use contactEmail.
+  footerEmail: 'contact@ignitefindyourfire.org',
+  tagline: 'Find your fire.',
 } as const;
 
 // Proposed sender for Amazon SES. Nothing is sent from Email Studio yet.

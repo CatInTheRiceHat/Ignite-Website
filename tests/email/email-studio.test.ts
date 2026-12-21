@@ -158,6 +158,36 @@ describe('rendering', () => {
     expect(light).toContain("'Arial Black'");
   });
 
+  it('ends with "Find your fire." in bold Poppins and Ignite’s contact@ address', () => {
+    const footer = block('footer', {});
+    expect(footer.tagline).toBe('Find your fire.');
+    expect(footer.contactEmail).toBe('contact@ignitefindyourfire.org');
+    const template = { ...withBlocks(footer), theme: { ...createTemplate('Test').theme, headingFont: 'georgia' as const, bodyFont: 'arial' as const } };
+    const { html, text } = renderEmail(template, { audience: 'student', tokens: 'raw' });
+    expect(html).toMatch(/<p[^>]*font-family:'Poppins',[^>]*font-weight:700;[^>]*>Find your fire\.<\/p>/);
+    expect(html).toContain('family=Poppins:wght@600;700');
+    expect(html).toContain('href="mailto:contact@ignitefindyourfire.org"');
+    expect(html).not.toContain('gmail.com');
+    expect(text).toContain('Contact: contact@ignitefindyourfire.org');
+    for (const starter of STARTER_TEMPLATES) {
+      for (const entry of starter.blocks) {
+        if (entry.type === 'footer') expect(entry.contactEmail, starter.id).toBe('contact@ignitefindyourfire.org');
+        if (entry.type === 'footer' && entry.tagline) expect(entry.tagline, starter.id).toBe('Find your fire.');
+      }
+    }
+  });
+
+  it('brings a footer saved with the earlier tagline and address up to date, and leaves other wording alone', async () => {
+    const saved = withBlocks(
+      block('footer', { tagline: 'Student-led. Mentor-powered. Free for every student.', contactEmail: 'ignitefindyourfire@gmail.com' }),
+      block('footer', { tagline: 'Our own words', contactEmail: 'someone@example.org' }),
+    );
+    const storage = memory({ [TEMPLATE_STORAGE_KEY]: JSON.stringify({ version: 1, templates: [saved] }) });
+    const [first, second] = (await createLocalTemplateStore(storage).list())[0].blocks;
+    expect(first).toMatchObject({ tagline: 'Find your fire.', contactEmail: 'contact@ignitefindyourfire.org' });
+    expect(second).toMatchObject({ tagline: 'Our own words', contactEmail: 'someone@example.org' });
+  });
+
   it('lets the footer links and over-long words wrap on a phone instead of widening the email', () => {
     const { html } = renderEmail(withBlocks(block('footer', {})), { audience: 'student', tokens: 'raw' });
     // A real space on each side of the divider is what allows the line to break.

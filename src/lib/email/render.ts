@@ -256,7 +256,8 @@ class Renderer {
       const wordmark = `<td style="padding:0 0 0 10px;font-family:${this.font(theme.displayFont)};font-size:24px;line-height:30px;font-weight:${FONTS[theme.displayFont].weight};color:${panel ? '#FFFFFF' : theme.accent};">Ignite</td>`;
       parts.push(`<table ${TABLE} align="center" style="margin:0 auto;"><tr><td>${this.image('/email/logo-mark.png', '', 38)}</td>${wordmark}</tr></table>`);
     }
-    if (block.tagline.trim()) parts.push(`<p${this.classes(dark)} style="margin:${parts.length ? 12 : 0}px 0 0 0;${small}font-size:15px;font-weight:800;">${this.text(block.tagline)}</p>`);
+    // The tagline is always bold Poppins, whatever fonts the email's theme uses.
+    if (block.tagline.trim()) parts.push(`<p${this.classes(dark)} style="margin:${parts.length ? 12 : 0}px 0 0 0;font-family:${this.font('poppins')};font-size:15px;line-height:22px;font-weight:${FONTS.poppins.weight};color:${color};">${this.text(block.tagline)}</p>`);
     if (block.html.trim()) parts.push(`<div${this.classes(dark)} style="margin:${parts.length ? 12 : 0}px 0 0 0;${small}font-weight:${panel ? 700 : 400};">${richTextToEmail(block.html, { linkColor, linkClass: panel ? '' : this.darkClass(linkColor, 'text'), gap: 8 }, this.context)}</div>`);
     if (block.address.trim()) parts.push(`<p${this.classes(dark)} style="margin:8px 0 0 0;${small}font-weight:${panel ? 700 : 400};">${this.text(block.address)}</p>`);
     const links: string[] = [];
@@ -359,6 +360,7 @@ class Renderer {
     const { theme } = this;
     const used = new Set<FontKey>([theme.bodyFont, theme.headingFont]);
     if (this.blocks.some((block) => (block.type === 'heading' && block.font === 'display') || (block.type === 'footer' && block.showLogo))) used.add(theme.displayFont);
+    if (this.blocks.some((block) => block.type === 'footer' && block.tagline.trim())) used.add('poppins');
     const families = [...used].map((key) => FONTS[key].google).filter(Boolean);
     if (!families.length) return '';
     return `<!--[if !mso]><!--><link href="https://fonts.googleapis.com/css2?${families.map((family) => `family=${family}`).join('&amp;')}&amp;display=swap" rel="stylesheet"><!--<![endif]-->`;
