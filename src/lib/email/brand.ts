@@ -56,9 +56,8 @@ export const ORGANIZATION = {
   website: 'https://ignitefindyourfire.org',
   learningHub: 'https://learn.ignitefindyourfire.org',
   preEnrollmentForm: 'https://forms.ignitefindyourfire.org/t/oqB8WMKbJ6us',
-  contactEmail: 'ignitefindyourfire@gmail.com',
-  // The address in the footer of every email. The reply-to and the links in the starter emails' own text use contactEmail.
-  footerEmail: 'contact@ignitefindyourfire.org',
+  // The one address for help and replies: the footer, the reply-to and the links in the starter emails' own text all use it.
+  contactEmail: 'contact@ignitefindyourfire.org',
   tagline: 'Find your fire.',
 } as const;
 
@@ -70,7 +69,7 @@ export const DEFAULT_ASSET_BASE = ORGANIZATION.website;
 
 export const SOCIAL_PLATFORMS: Record<SocialPlatform, { label: string; placeholder: string }> = {
   website: { label: 'Website', placeholder: 'https://ignitefindyourfire.org' },
-  email: { label: 'Email', placeholder: 'mailto:ignitefindyourfire@gmail.com' },
+  email: { label: 'Email', placeholder: `mailto:${ORGANIZATION.contactEmail}` },
   instagram: { label: 'Instagram', placeholder: 'https://instagram.com/…' },
   tiktok: { label: 'TikTok', placeholder: 'https://tiktok.com/@…' },
   youtube: { label: 'YouTube', placeholder: 'https://youtube.com/@…' },

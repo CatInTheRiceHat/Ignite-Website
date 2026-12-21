@@ -78,7 +78,7 @@ export function createBlock(type: BlockType): EmailBlock {
       return {
         ...base, id, type, surface: 'page', paddingTop: 22, paddingBottom: 8, paddingX: 0, variant: 'orange', showLogo: true, tagline: ORGANIZATION.tagline,
         html: paragraphs('You’re receiving this email because you pre-enrolled with Ignite Education.'), address: '',
-        showUnsubscribe: true, unsubscribeLabel: 'Unsubscribe', contactEmail: ORGANIZATION.footerEmail, copyright: '© {{current_year}} Ignite. All rights reserved.',
+        showUnsubscribe: true, unsubscribeLabel: 'Unsubscribe', contactEmail: ORGANIZATION.contactEmail, copyright: '© {{current_year}} Ignite. All rights reserved.',
       };
   }
 }
@@ -123,10 +123,14 @@ export function createTemplate(name = 'Untitled email', category: TemplateCatego
   };
 }
 
-/** Fill in anything a stored template is missing, so older saves keep opening as the model grows. */
-/** What every footer said until 21 December 2026. A saved footer that still says either takes today's words instead. */
-const FORMER_FOOTER = { tagline: 'Student-led. Mentor-powered. Free for every student.', contactEmail: 'ignitefindyourfire@gmail.com' } as const;
+/**
+ * The footer tagline and the contact address every email had until 21 December 2026. A saved template
+ * that still has either takes today's instead: the address in its footer, its reply-to and its own text.
+ */
+const FORMER = { tagline: 'Student-led. Mentor-powered. Free for every student.', contactEmail: 'ignitefindyourfire@gmail.com' } as const;
+const currentAddress = <T,>(value: T): T => (typeof value === 'string' ? (value.split(FORMER.contactEmail).join(ORGANIZATION.contactEmail) as T) : value);
 
+/** Fill in anything a stored template is missing, so older saves keep opening as the model grows. */
 export function normalizeTemplate(input: EmailTemplate): EmailTemplate {
   const blank = createTemplate();
   const blocks = (Array.isArray(input.blocks) ? input.blocks : [])
@@ -134,11 +138,12 @@ export function normalizeTemplate(input: EmailTemplate): EmailTemplate {
     .map((block) => {
       const full = { ...createBlock(block.type), ...block } as EmailBlock;
       if (full.type === 'footer') {
-        if (full.tagline === FORMER_FOOTER.tagline) full.tagline = ORGANIZATION.tagline;
-        if (full.contactEmail === FORMER_FOOTER.contactEmail) full.contactEmail = ORGANIZATION.footerEmail;
+        if (full.tagline === FORMER.tagline) full.tagline = ORGANIZATION.tagline;
+        full.contactEmail = currentAddress(full.contactEmail);
       }
       // Rich text is cleaned on the way in, so a template saved somewhere shared cannot carry a script.
-      return 'html' in full ? { ...full, html: sanitizeRichText(String(full.html ?? '')) } : full;
+      return 'html' in full ? { ...full, html: sanitizeRichText(currentAddress(String(full.html ?? ''))) } : full;
     });
-  return { ...blank, ...input, theme: { ...DEFAULT_THEME, ...input.theme }, blocks };
+  const template = { ...blank, ...input, theme: { ...DEFAULT_THEME, ...input.theme }, blocks };
+  return { ...template, replyTo: currentAddress(template.replyTo) };
 }

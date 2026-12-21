@@ -58,6 +58,8 @@ describe('starter templates', () => {
     expect(bytes).toBeLessThan(102 * 1024);
     expect(text.trim()).not.toBe('');
     expect(text).not.toMatch(/<[a-z/][^>]*>|\{\{|&nbsp;|&amp;/i);
+    // Help and replies go to contact@, never the earlier Gmail address.
+    expect(html + text).not.toContain('gmail.com');
   });
 
   it.each(STARTER_TEMPLATES.map((template) => [template.id]))('%s has nothing to fix before sending', (id) => {
@@ -83,6 +85,19 @@ describe('starter templates', () => {
     expect(parents.html).toContain('https://ignitefindyourfire.org/email/Parent%20Welcome.jpg');
     const finished = renderEmail(starter('course-completion'), { audience: 'student', tokens: 'merge', values: maya.values });
     expect(finished.html).toContain('https://ignitefindyourfire.org/email/Course%20Completion.jpg');
+  });
+
+  it('names Sol in the launch and onboarding emails, and tells parents about self-paced courses only', () => {
+    for (const [id, audience] of [['holiday-launch', 'student'], ['student-onboarding', 'student'], ['parent-onboarding', 'parent'], ['course-opening', 'student']] as const) {
+      const { text } = renderEmail(starter(id), { audience, tokens: 'raw' });
+      expect(text, id).toMatch(/\bSol\b/);
+      expect(text, id).toMatch(/AI (learning )?helper/);
+      // Ask Sol, the chat, needs a parent's opt-in, so no email offers it.
+      expect(text, id).not.toMatch(/ask sol|chat/i);
+    }
+    const parents = renderEmail(starter('parent-onboarding'), { audience: 'parent', tokens: 'raw' }).text;
+    expect(parents).toContain('Every course is self-paced');
+    expect(parents).not.toMatch(/live (course|class)|meet together|staying safe online/i);
   });
 
   it('leaves dates and results that nobody has supplied as merge fields, never as made-up values', () => {
@@ -177,15 +192,23 @@ describe('rendering', () => {
     }
   });
 
-  it('brings a footer saved with the earlier tagline and address up to date, and leaves other wording alone', async () => {
-    const saved = withBlocks(
-      block('footer', { tagline: 'Student-led. Mentor-powered. Free for every student.', contactEmail: 'ignitefindyourfire@gmail.com' }),
-      block('footer', { tagline: 'Our own words', contactEmail: 'someone@example.org' }),
-    );
-    const storage = memory({ [TEMPLATE_STORAGE_KEY]: JSON.stringify({ version: 1, templates: [saved] }) });
-    const [first, second] = (await createLocalTemplateStore(storage).list())[0].blocks;
+  it('brings a template saved with the earlier tagline and address up to date, and leaves other wording alone', async () => {
+    const saved = {
+      ...withBlocks(
+        block('footer', { tagline: 'Student-led. Mentor-powered. Free for every student.', contactEmail: 'ignitefindyourfire@gmail.com' }),
+        block('footer', { tagline: 'Our own words', contactEmail: 'someone@example.org' }),
+        block('text', { html: '<p>Email <a href="mailto:ignitefindyourfire@gmail.com">ignitefindyourfire@gmail.com</a> or <a href="mailto:someone@example.org">someone@example.org</a>.</p>' }),
+      ),
+      replyTo: 'ignitefindyourfire@gmail.com',
+    };
+    const storage = memory({ [TEMPLATE_STORAGE_KEY]: JSON.stringify({ version: 1, templates: [saved, { ...saved, id: 'other', replyTo: 'someone@example.org' }] }) });
+    const [template, other] = await createLocalTemplateStore(storage).list();
+    const [first, second, third] = template.blocks;
     expect(first).toMatchObject({ tagline: 'Find your fire.', contactEmail: 'contact@ignitefindyourfire.org' });
     expect(second).toMatchObject({ tagline: 'Our own words', contactEmail: 'someone@example.org' });
+    expect(third).toMatchObject({ html: '<p>Email <a href="mailto:contact@ignitefindyourfire.org">contact@ignitefindyourfire.org</a> or <a href="mailto:someone@example.org">someone@example.org</a>.</p>' });
+    expect(template.replyTo).toBe('contact@ignitefindyourfire.org');
+    expect(other.replyTo).toBe('someone@example.org');
   });
 
   it('lets the footer links and over-long words wrap on a phone instead of widening the email', () => {
@@ -415,7 +438,7 @@ describe('delivery boundary', () => {
     const message = buildOutboundEmail(starter('course-completion'), maya);
     expect(message).toMatchObject({ from: 'Ignite Education <updates@ignitefindyourfire.org>', to: 'maya@example.com', subject: 'You completed Productivity, Time Management & Organization!' });
     expect(message.headers).toEqual({ 'List-Unsubscribe': '<https://example.com/unsubscribe/sample>', 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' });
-    expect(buildOutboundEmail(starter('holiday-launch'), maya).replyTo).toBe('ignitefindyourfire@gmail.com');
+    expect(buildOutboundEmail(starter('holiday-launch'), maya).replyTo).toBe('contact@ignitefindyourfire.org');
     expect(formatSender('Ignite, Education', 'a@b.org')).toBe('"Ignite, Education" <a@b.org>');
     const ses = buildSesTemplate(starter('course-completion'), 'parent');
     expect(ses.TemplateName).toBe('ignite-course-completion-congratulations-parent');

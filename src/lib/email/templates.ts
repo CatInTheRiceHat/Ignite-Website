@@ -5,9 +5,12 @@ import { paragraphs } from './richText';
 import type { Audience, BlockType, EmailBlock, EmailTemplate, TemplateAudience, TemplateCategory } from './types';
 
 // The emails Email Studio starts with. The two launch emails use the team's own copy, including
-// its December 25 opening date. The rest is worded from the website and the Learning Hub (the
-// confirmation page, the FAQ, the Campfire pages), with dates and results left as merge fields so
-// nothing there promises a date, a deadline or a number.
+// its December 25 opening date, plus a line introducing Sol. The rest is worded from the website
+// and the Learning Hub (the confirmation page, the FAQ, the Campfire pages), with dates and results
+// left as merge fields so nothing there promises a date, a deadline or a number.
+//
+// The emails say only what Sol does for every student: feedback on handed-in work. Ask Sol, the
+// chat, is switched on for a student only after a parent opts in, so no email promises it.
 
 type BlockOf<T extends BlockType> = Extract<EmailBlock, { type: T }>;
 const make = <T extends BlockType>(type: T, patch: Partial<BlockOf<T>> = {}) => ({ ...createBlock(type), ...patch }) as BlockOf<T>;
@@ -78,7 +81,10 @@ const starters: Starter[] = [
       courseCard('digital-design', 'Marketing, Branding & Design', 'Learn to build a brand and create marketing strategies that work.'),
       courseCard('productivity', 'Productivity, Time Management & Organization', 'Plan your week, stay focused, and stop leaving everything until later.'),
       courseCard('stock-market', 'Introduction to the Stock Market and Investing', 'Learn the basics of the stock market and how investing works.'),
-      text('Each course has six weeks of slideshows, games, real-life stories and a final project you’ll be proud of. Go at your own pace, about 4 hours a week, whenever it suits you.'),
+      text(
+        'Each course has six weeks of slideshows, games, real-life stories and a final project you’ll be proud of. Go at your own pace, about 4 hours a week, whenever it suits you.',
+        'You won’t be learning alone: Sol, Ignite’s flame mascot and AI learning helper, gives you feedback on the work you hand in.',
+      ),
       callout('announcement', {
         title: 'Get ready now',
         html: paragraphs('Create your account today so you can jump in the moment we open. It takes two minutes. Students under 13 should sign up with a parent’s email.'),
@@ -109,6 +115,7 @@ const starters: Starter[] = [
         ['Tell us what you want to try', 'Choose up to three interests. Picking them doesn’t enroll you in anything.'],
         ['Choose a Campfire', 'Join the Candlelings, Forgelings or Lanternlings. When you finish an activity, your team earns Team XP toward the month’s Campfire Cup.'],
         ['Find your first course', 'Start learning whenever you’re ready.'],
+        ['Meet Sol', 'Sol is Ignite’s flame mascot and your AI learning helper. Hand in your work and Sol gives you feedback on it.'],
       ),
       button('Open my dashboard', '{{dashboard_link}}'),
       callout('highlight', {
@@ -136,8 +143,9 @@ const starters: Starter[] = [
       text('Thank you for enrolling {{student_name}} with Ignite Education. We’re a student-led team building free courses in practical life skills. Here’s what to know as {{student_name}} gets started.'),
       heading('What to expect'),
       steps('check',
-        ['Skills for everyday life', 'Managing time, communicating clearly, staying safe online, understanding money, and turning ideas into projects.'],
-        ['Two ways to learn', 'Live courses meet together online. Independent courses let students work through weekly lessons at their own pace.'],
+        ['Skills for everyday life', 'The first six courses cover managing time, understanding money and investing, leading a team, building healthy relationships, and marketing and design.'],
+        ['Learning at their own pace', 'Every course is self-paced: six weeks of slideshows, games, real-life stories and a final project, at about 4 hours a week.'],
+        ['Sol, an AI learning helper', 'Sol is Ignite’s flame mascot and the AI helper inside our courses. Sol gives students feedback on the work they hand in, and our team steps in when a person is needed.'],
         ['Always free', 'Ignite’s mission is to keep practical life skills learning free.'],
         ['Updates by email', 'We’ll email you about course availability, enrollment, and next steps.'],
       ),
@@ -222,6 +230,7 @@ const starters: Starter[] = [
         title: 'Not sure where to begin?',
         html: paragraphs('Open Week 1, flip through the slideshow, and play the Kahoot. It’s the fastest way to get hooked.'),
       }),
+      text('<strong>Meet Sol:</strong> Ignite’s flame mascot is also your AI learning helper. Hand in your work and Sol gives you feedback on it.'),
       text('This is just the beginning. More courses are coming in the new year, and your feedback will shape every one of them. Tell us what you love and what we can do better!'),
       text(`Happy holidays, and welcome to Ignite!<br>${SIGN_OFF}`),
       end(),
