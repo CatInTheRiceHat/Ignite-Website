@@ -132,3 +132,19 @@
 .ignite-badge__note { color: #cfc8d8; font-size: .875rem; line-height: 1.3; }
 #page-user-profile a.ignite-badge:hover .ignite-badge__name { text-decoration: underline; text-underline-offset: .15em; }
 #page-user-profile a.ignite-badge:focus-visible { outline: 3px solid #fff8f0; outline-offset: 4px; border-radius: .5rem; }
+
+/* The Grades page in the account menu (a person's courses and grades, outside any course). Like a profile page it has
+   no white sheet and no "Dashboard / Grades" trail, and the picture beside the name is round. The Message button beside
+   the name is left out. */
+#page-grade-report-overview-index.course-1 :is(#page.drawers .main-inner, #region-main) { background: transparent; }
+#page-grade-report-overview-index.course-1 #page-navbar { display: none; }
+#page-grade-report-overview-index.course-1 .page-context-header { margin-bottom: 1.25rem !important; padding: 0; }
+#page-grade-report-overview-index.course-1 .page-header-image :is(.userpicture, .userinitials) { border-radius: 50%; object-fit: cover; }
+#page-grade-report-overview-index.course-1 .header-button-group { display: none !important; }
+/* Each course there is a card like Home's (local_ignite\grades, with the card styles of my-courses.css). While the
+   cards are on the page Moodle's two tables and their headings are left out, and the page is as wide as Home, so the
+   cards stand two to a row as they do there. */
+#page-grade-report-overview-index:has(.ignite-grades) [role="main"] > :is(.table-responsive, h2) { display: none; }
+#page-grade-report-overview-index:has(.ignite-grades) #page.drawers { padding-inline: clamp(.75rem, 2vw, 2rem); }
+#page-grade-report-overview-index:has(.ignite-grades) #page.drawers .main-inner { width: 100%; max-width: none; margin: 0; padding: clamp(1rem, 2vw, 2rem) 0; }
+#page-grade-report-overview-index:has(.ignite-grades) .header-maxwidth { max-width: none; }

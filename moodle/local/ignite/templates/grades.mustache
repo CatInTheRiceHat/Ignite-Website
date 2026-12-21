@@ -1,0 +1,39 @@
+{{!
+    @template local_ignite/grades
+    The Grades page in the account menu: a card for each course, as on Home, two to a row. The course's picture fills
+    the card behind its name, and the course's letter grade stands at the foot of it. A course the person teaches has
+    no grade. The cards take the place of Moodle's two tables on that page. Example context (json):
+    {"groups":[{"key":"taking","title":"Courses I am taking","courses":[{"id":34,
+     "name":"Social Impact and Project Development","url":"#","haslink":true,"image":"cover.jpg",
+     "teachers":[{"name":"Anisa Chandra","url":"#"}],"hasteachers":true,
+     "chips":[{"text":"Grades 9–12","topic":false},{"text":"6 weeks","topic":false},{"text":"Civics & Careers","topic":true}],"haschips":true,
+     "graded":true,"grade":"A-","gradelabel":"Grade:","ungraded":false,"nograde":"No grade yet"}]}]}
+}}
+<div class="ignite-grades">
+    {{#groups}}
+    <section class="ignite-courses" aria-labelledby="ignite-grades-{{key}}">
+        <div class="ignite-courses__head">
+            <h2 id="ignite-grades-{{key}}">{{title}}</h2>
+        </div>
+        <div class="ignite-courses__list">
+            {{#courses}}
+            <article class="ignite-course" aria-labelledby="ignite-grade-{{key}}-{{id}}">
+                {{! The course's picture sits behind the card, under a see-through layer of colour from the stylesheet so the white text can be read. }}
+                <div class="ignite-course__scene">
+                <img class="ignite-course__art" src="{{image}}" alt="" loading="lazy" decoding="async">
+                <div class="ignite-course__top">
+                    <h3 id="ignite-grade-{{key}}-{{id}}">{{#haslink}}<a href="{{url}}">{{name}}</a>{{/haslink}}{{^haslink}}{{name}}{{/haslink}}</h3>
+                    {{#hasteachers}}<p class="ignite-course__teachers">{{#teachers}}<span><a href="{{url}}">{{name}}</a></span>{{/teachers}}</p>{{/hasteachers}}
+                    {{#haschips}}<ul class="ignite-course__chips">{{#chips}}<li>{{text}}</li>{{/chips}}</ul>{{/haschips}}
+                </div>
+                <div class="ignite-course__next">
+                    {{#graded}}<p class="ignite-course__grade"><span class="visually-hidden">{{gradelabel}} </span>{{grade}}</p>{{/graded}}
+                    {{#ungraded}}<p class="ignite-course__nograde">{{nograde}}</p>{{/ungraded}}
+                </div>
+                </div>
+            </article>
+            {{/courses}}
+        </div>
+    </section>
+    {{/groups}}
+</div>

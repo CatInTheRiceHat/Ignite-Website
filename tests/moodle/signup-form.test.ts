@@ -126,14 +126,24 @@ it('puts the fields in the page in the order of the rows, so the Tab key and pho
     'password', 'ignite_confirm', 'city', 'country']);
 });
 
-it('lays the rows out as names, username and email, the two password boxes, then city and country', () => {
+it('lays the rows out as names, username and email, the two password boxes, then country beside the password checklist', () => {
   for (const placement of [
     '#fitem_id_firstname { grid-column: 1; grid-row: 1; }', '#fitem_id_lastname { grid-column: 2; grid-row: 1; }',
     '#fitem_id_username { grid-column: 1; grid-row: 2; }', '#fitem_id_email { grid-column: 2; grid-row: 2; }',
-    '#fitem_id_password { grid-column: 1; grid-row: 3; }',
+    '#fitem_id_password { grid-column: 1; grid-row: 3 / span 2; }',
     '#fitem_id_email2,\n        #fitem_id_ignite_confirm { grid-column: 2; grid-row: 3; }',
-    '#fitem_id_city { grid-column: 1; grid-row: 4; }', '#fitem_id_country { grid-column: 2; grid-row: 4; }',
+    '#fitem_id_country { grid-column: 2; grid-row: 4; }',
   ]) expect(styles).toContain(placement);
+});
+
+it('hides City/town at every width and gives it no place in the rows', () => {
+  expect(styles).toContain('\n    #fitem_id_city { display: none; }');
+  expect(styles.match(/#fitem_id_city/g)).toHaveLength(1);
+});
+
+it('centres the CAPTCHA and its label in the card', () => {
+  const captcha = styles.match(/#fitem_id_recaptcha_element \{[\s\S]*?\n    \}/)?.[0] ?? '';
+  expect(captcha).toContain('> * { justify-content: center; }');
 });
 
 it('hides Email (again) only on a form the script has marked, so the box is still there if the script fails', () => {

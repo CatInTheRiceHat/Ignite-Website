@@ -96,12 +96,17 @@ final class course_catalog {
 
     /** Course id => audience, weeks, topic, summary and teachers, for each course the learner is enrolled in. */
     public static function cards(): array {
-        $courses = enrol_get_my_courses(['summary', 'summaryformat']);
+        return self::describe(enrol_get_my_courses(['summary', 'summaryformat']));
+    }
+
+    /** The same for the courses given, by id, whoever is enrolled in them. A course given without its summary has none. */
+    public static function describe(array $courses): array {
         $data = \core_course\customfield\course_handler::create()->get_instances_data(array_keys($courses), true);
         $cards = [];
         foreach ($courses as $course) {
             // The card prints plain text, so the summary's markup goes and its entities are decoded.
-            $summary = format_text($course->summary, $course->summaryformat, ['context' => \context_course::instance($course->id)]);
+            $summary = !isset($course->summary) ? '' : format_text($course->summary, $course->summaryformat,
+                ['context' => \context_course::instance($course->id)]);
             $summary = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags(str_replace('<', ' <', $summary)), ENT_QUOTES)));
             $teachers = [];
             foreach ((new \core_course_list_element($course))->get_course_contacts() as $userid => $contact) {

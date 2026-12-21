@@ -628,3 +628,5 @@ $string['profile_monthlybadges'] = 'Monthly badges';
 $string['profile_campfirebadges'] = 'Campfire badges';
 $string['profile_nocampfirebadges'] = 'No Campfire badges yet.';
 $string['profile_editcourses'] = 'Edit courses';
+$string['grades_label'] = 'Grade:';
+$string['grades_nograde'] = 'No grade yet';

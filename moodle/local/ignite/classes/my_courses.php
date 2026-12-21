@@ -136,13 +136,7 @@ final class my_courses {
             $progress = get_string('courses_progress', 'local_ignite',
                 (object)['done' => $course['done'], 'total' => $course['total']]);
         }
-        $chips = [];
-        foreach (['audience' => false, 'weeks' => false, 'topic' => true] as $fact => $topic) {
-            if (($facts[$fact] ?? '') !== '') {
-                $chips[] = ['text' => $fact === 'weeks' ? get_string('catalog_weeks', 'local_ignite', $facts[$fact]) : $facts[$fact],
-                    'topic' => $topic];
-            }
-        }
+        $chips = self::chips($facts);
         $teachers = array_values($facts['teachers'] ?? []);
         [$stops, $before, $after] = self::shown(self::trail($sections, $here, $proof, $complete), $complete);
         return ['id' => $course['id'], 'name' => $course['name'], 'url' => $course['url'], 'image' => $image,
@@ -150,6 +144,18 @@ final class my_courses {
             'progress' => $progress, 'complete' => $complete, 'step' => $step, 'action' => $action,
             'stops' => $stops, 'hasstops' => (bool)$stops, 'marked' => $here !== null, 'before' => $before, 'after' => $after,
             'trailname' => get_string('courses_trail', 'local_ignite', $course['name'])];
+    }
+
+    /** A course's catalog facts as the chips on its card: who it is for, how long it runs and its topic. */
+    public static function chips(array $facts): array {
+        $chips = [];
+        foreach (['audience' => false, 'weeks' => false, 'topic' => true] as $fact => $topic) {
+            if (($facts[$fact] ?? '') !== '') {
+                $chips[] = ['text' => $fact === 'weeks' ? get_string('catalog_weeks', 'local_ignite', $facts[$fact]) : $facts[$fact],
+                    'topic' => $topic];
+            }
+        }
+        return $chips;
     }
 
     /** What a learner can open in a section, its subsections included, and how much of the tracked work is done. */

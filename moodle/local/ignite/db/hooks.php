@@ -13,6 +13,8 @@ $callbacks = [
         'callback' => '\local_ignite\my_courses::footer', 'priority' => 200],
     ['hook' => \core\hook\output\before_footer_html_generation::class,
         'callback' => '\local_ignite\fuse::footer'],
+    ['hook' => \core\hook\output\before_footer_html_generation::class,
+        'callback' => '\local_ignite\grades::footer'],
     ['hook' => \core_completion\hook\after_cm_completion_updated::class,
         'callback' => '\local_ignite\xp::completion_updated'],
     ['hook' => \core_user\hook\extend_user_menu::class,

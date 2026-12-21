@@ -48,6 +48,8 @@
 }
 .fuse-chip svg { grid-row: span 2; width: 1.75rem; height: 1.75rem; }
 .fuse-chip strong { font: 700 1.125rem/1.2 Poppins, system-ui, sans-serif; }
+/* A chip with no note under its number: the number is centred beside the icon. */
+.fuse-chip strong:last-child { grid-row: span 2; }
 .fuse-chip span { color: var(--haze); font-size: .8125rem; line-height: 1.3; }
 /* Home's own link colour and underline do not apply to the chip. */
 .fuse-home a.fuse-chip { color: var(--cream); text-decoration: none; }
