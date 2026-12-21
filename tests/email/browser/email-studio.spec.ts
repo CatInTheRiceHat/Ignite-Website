@@ -64,6 +64,28 @@ test('edits show in the preview as you type and survive a save and reload', asyn
   await expect(page.locator('.es-row')).toHaveCount(10);
 });
 
+test('the preview can be used while its pictures are still on their way', async ({ page }) => {
+  // Hold back every picture, as a slow connection would. The preview must not wait for them.
+  const held: (() => Promise<void>)[] = [];
+  await page.route(/\/email\/.*\.(png|jpe?g|gif)$/, (route) => { held.push(() => route.continue()); });
+  await page.goto(REMINDER, { waitUntil: 'domcontentloaded' });
+  await expect(email(page).locator('[data-type="heading"]').first()).toBeVisible();
+  await expect.poll(() => held.length).toBeGreaterThan(0);
+  const frame = page.locator('.es-preview iframe');
+  expect(await frame.evaluate((node: HTMLIFrameElement) => node.contentDocument!.readyState)).toBe('interactive');
+  // A click chooses the block, and typing shows in the preview.
+  await email(page).locator('[data-type="heading"]').first().click();
+  await expect(page.locator('.es-preview__selected')).toBeVisible();
+  await page.locator('.es-inspector textarea').first().fill('Typed before the pictures arrived');
+  await expect(email(page).locator('[data-type="heading"]').first()).toHaveText('Typed before the pictures arrived');
+  // A link in the email does not take the preview anywhere.
+  await email(page).locator('[data-type="button"] a').first().click();
+  await expect(email(page).locator('[data-type="heading"]').first()).toHaveText('Typed before the pictures arrived');
+  await Promise.all(held.map((release) => release()));
+  await expect.poll(() => frame.evaluate((node: HTMLIFrameElement) => node.contentDocument!.readyState)).toBe('complete');
+  await expect(email(page).locator('[data-type="heading"]').first()).toHaveText('Typed before the pictures arrived');
+});
+
 test('the preview switches audience, placeholders, phone width and dark mode', async ({ page }) => {
   await openEditor(page, '/admin/emails/course-completion');
   const heading = email(page).locator('[data-type="heading"]').first();

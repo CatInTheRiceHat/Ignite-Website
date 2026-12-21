@@ -83,9 +83,16 @@ export function Preview({ html, selectedId, onSelect, onKeyDown, blockActions, t
     setBoxes({ selected: box(selected), hover: hover && hover !== selected ? box(hover) : undefined, width: body.ownerDocument.documentElement.clientWidth });
   }, []);
 
-  const handleLoad = () => {
+  // Make the email's document respond to the pointer and keyboard. Returns whether it is wired.
+  const wired = useRef<Document | null>(null);
+  const wire = useCallback(() => {
     const document = frame.current?.contentDocument;
-    if (!document) return;
+    if (!document) return false;
+    if (wired.current === document) return true;
+    // Wait for the email itself (not the frame's first blank page) to be read in. Its pictures may still
+    // be on their way: the preview must be usable, and its links held back, before they arrive.
+    if (document.URL !== 'about:srcdoc' || document.readyState === 'loading') return false;
+    wired.current = document;
     // Clicks choose a block. Links never open from the preview.
     document.addEventListener('click', (event) => { event.preventDefault(); latest.current.onSelect(blockId(event.target)); });
     document.addEventListener('mousemove', (event) => setHoverId(blockId(event.target)));
@@ -94,7 +101,16 @@ export function Preview({ html, selectedId, onSelect, onKeyDown, blockActions, t
     document.addEventListener('load', measure, true);
     new ResizeObserver(measure).observe(document.documentElement);
     setReady(true);
-  };
+    return true;
+  }, [measure]);
+  // Check each frame until the email has been read in. The frame's own load event, which waits for
+  // every picture, is the fallback (a tab in the background draws no frames).
+  useEffect(() => {
+    let next = 0;
+    const attempt = () => { if (!wire()) next = requestAnimationFrame(attempt); };
+    attempt();
+    return () => cancelAnimationFrame(next);
+  }, [wire]);
 
   useEffect(() => {
     const document = frame.current?.contentDocument;
@@ -113,7 +129,7 @@ export function Preview({ html, selectedId, onSelect, onKeyDown, blockActions, t
   const outline = (box: Box) => ({ top: box.top, left: box.left, width: box.width, height: box.height });
   return (
     <div className="es-preview" style={{ height }}>
-      <iframe ref={frame} title={title} srcDoc={initial} onLoad={handleLoad} style={{ height }} />
+      <iframe ref={frame} title={title} srcDoc={initial} onLoad={wire} style={{ height }} />
       <div className="es-preview__layer" aria-hidden={!boxes.selected}>
         {boxes.hover && <div className="es-preview__hover" style={outline(boxes.hover)} />}
         {boxes.selected && (

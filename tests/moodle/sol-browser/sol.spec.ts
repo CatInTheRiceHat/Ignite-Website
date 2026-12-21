@@ -230,6 +230,23 @@ test('keyboard, focus and an accessibility scan', async ({ page }, info) => {
   }
 });
 
+test('the button matches the website\'s: Sol moves, and keeps still when the device asks for less motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto(preview + '?seen=1');
+  const launcher = page.getByRole('button', { name: 'Ask Sol' });
+  await expect(launcher.locator('img')).toHaveAttribute('src', /pix\/idle\.gif$/);
+  await expect.poll(() => launcher.locator('img').evaluate((img: HTMLImageElement) => img.complete ? img.naturalWidth : 0)).toBe(104);
+  await expect(launcher.locator('svg')).toHaveAttribute('aria-hidden', 'true');
+  const look = await launcher.evaluate(node => {
+    const style = getComputedStyle(node);
+    return [style.borderTopWidth, style.backgroundColor, style.borderTopLeftRadius];
+  });
+  expect(look).toEqual(['0px', 'rgb(255, 248, 240)', '50px']);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(preview + '?seen=1');
+  await expect(launcher.locator('img')).toHaveAttribute('src', /pix\/sol\.png$/);
+});
+
 test('placement: above Moodle\'s corner button, full screen on a phone, mirrored for right-to-left', async ({ page }, info) => {
   await page.goto(preview + '?seen=1');
   const launcher = page.getByRole('button', { name: 'Ask Sol' });

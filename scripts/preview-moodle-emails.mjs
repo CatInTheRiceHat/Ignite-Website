@@ -24,19 +24,20 @@ cpSync(plugin, path.join(site, 'local/ignite_emails'), { recursive: true });
 mkdirSync(path.join(site, '_data'));
 
 const url = `http://127.0.0.1:${port}`;
+// One PHP process, and no workers: workers outlive the process that started them and keep the port.
+const { PHP_CLI_SERVER_WORKERS: _workers, ...environment } = process.env;
 const server = spawn('php', ['-S', `127.0.0.1:${port}`, '-t', site, path.join(site, 'router.php')], {
   stdio: ['ignore', 'ignore', 'inherit'],
   env: {
-    ...process.env,
+    ...environment,
     IGNITE_EMAILS_STANDIN_DATA: path.join(site, '_data'),
     IGNITE_EMAILS_STANDIN_PUBLIC: path.join(root, 'public'),
     IGNITE_EMAILS_STANDIN_URL: url,
     IGNITE_EMAILS_STANDIN_ARTWORK: url,
-    PHP_CLI_SERVER_WORKERS: '4',
   },
 });
 console.log(`Stand-in Moodle with Email Studio: ${url}/admin/search.php`);
 
 const tidy = () => rmSync(site, { recursive: true, force: true });
-for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => { server.kill(); tidy(); process.exit(0); });
-server.on('exit', (code) => { tidy(); process.exit(code ?? 0); });
+for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(signal, () => { server.kill(); tidy(); process.exit(0); });
+server.on('exit', (code) => { tidy(); process.exit(code ?? 1); });

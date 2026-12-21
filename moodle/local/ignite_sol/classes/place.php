@@ -38,6 +38,9 @@ final class place {
             } else if ($cm->modname === 'url') {
                 // Ignite's lessons are Google files behind a link.
                 $linked = docs::lesson((string)$DB->get_field('url', 'externalurl', ['id' => $cm->instance]));
+            } else if ($cm->modname === 'lesson') {
+                // A Lesson with questions is marked as the student goes, so Sol coaches there as it does in a quiz.
+                $place['graded'] = self::lesson_pages((int)$cm->instance)['questions'];
             }
         } else {
             $html = (string)$course->summary . "<br>" . s(self::outline($modinfo, $course, $coursecontext));
@@ -101,8 +104,43 @@ final class place {
             foreach ($DB->get_records('book_chapters', ['bookid' => $record->id, 'hidden' => 0], 'pagenum', 'id, title, content') as $chapter) {
                 $parts[] = '<h3>' . s($chapter->title) . '</h3>' . $chapter->content;
             }
+        } else if ($cm->modname === 'lesson') {
+            $parts[] = self::lesson_pages((int)$record->id)['html'];
         }
         return implode("<br>", $parts);
+    }
+
+    /**
+     * The reading pages of a Lesson activity, in the order students meet them, and whether it also asks questions.
+     * Question pages are left out, like a quiz's questions.
+     */
+    private static function lesson_pages(int $lessonid): array {
+        global $DB;
+        $pages = $DB->get_records('lesson_pages', ['lessonid' => $lessonid], 'id', 'id, prevpageid, nextpageid, qtype, title, contents');
+        // The pages are a chain: each one names the page that follows it.
+        $ordered = [];
+        $next = 0;
+        foreach ($pages as $page) {
+            if (!(int)$page->prevpageid) {
+                $next = (int)$page->id;
+                break;
+            }
+        }
+        while ($next && isset($pages[$next]) && !isset($ordered[$next])) {
+            $ordered[$next] = $pages[$next];
+            $next = (int)$pages[$next]->nextpageid;
+        }
+        $html = '';
+        $questions = false;
+        foreach ($ordered + $pages as $page) {
+            if ((int)$page->qtype === 20) {
+                // A content page.
+                $html .= '<h3>' . s($page->title) . '</h3>' . $page->contents;
+            } else if (in_array((int)$page->qtype, [1, 2, 3, 5, 8, 10], true)) {
+                $questions = true;
+            }
+        }
+        return ['html' => $html, 'questions' => $questions];
     }
 
     /** On the course page there is no single lesson, so Sol gets the list of weeks and activities the student can see. */
@@ -126,17 +164,23 @@ final class place {
         return implode("\n", $lines);
     }
 
-    /** The marking rubric of an assignment, when its teacher has built one. */
+    /** The marking rubric or marking guide of an assignment, when its teacher has built one. */
     private static function rubric(\context $context): string {
         global $CFG;
         try {
             require_once($CFG->dirroot . '/grade/grading/lib.php');
             $manager = get_grading_manager($context, 'mod_assign', 'submissions');
-            if ($manager->get_active_method() !== 'rubric') {
+            $method = (string)$manager->get_active_method();
+            if (!in_array($method, ['rubric', 'guide'], true)) {
                 return '';
             }
-            $definition = $manager->get_controller('rubric')->get_definition();
+            $definition = $manager->get_controller($method)->get_definition();
             $lines = [];
+            // A marking guide: each criterion has a name, what the marker looks for and the points it carries.
+            foreach ($definition->guide_criteria ?? [] as $criterion) {
+                $words = text::plain((string)($criterion['descriptionmarkers'] ?? '')) ?: text::plain((string)($criterion['description'] ?? ''));
+                $lines[] = text::plain((string)$criterion['shortname']) . ' (' . (float)$criterion['maxscore'] . ' points): ' . $words;
+            }
             foreach ($definition->rubric_criteria ?? [] as $criterion) {
                 $levels = [];
                 foreach ($criterion['levels'] ?? [] as $level) {

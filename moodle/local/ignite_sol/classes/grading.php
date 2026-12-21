@@ -164,6 +164,11 @@ final class grading {
         if (!$assign->update_grade($grade)) {
             throw new \RuntimeException('The mark could not be saved.');
         }
+        // Where students press "Submit" to hand in, Moodle then locks their work. Work to revise is opened again so that
+        // it can be fixed. After a second try it stays locked for the person who looks at it.
+        if ($verdict === 'revise' && !$second && !empty($assign->get_instance()->submissiondrafts)) {
+            $assign->revert_to_draft((int)$submission->userid);
+        }
         // Moodle then sends its own "feedback is ready" notice. Work to revise gets Sol's notice instead, which says what to do next.
         if ($verdict === 'complete') {
             $assign->notify_grade_modified($grade, true);

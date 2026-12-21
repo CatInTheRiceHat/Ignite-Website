@@ -103,8 +103,10 @@ final class moderation {
         }
         // Kept from classmates. The student is told why, kindly, and where to find help if they may need it.
         $reason = $reply['answer'] !== '' ? $reply['answer'] : get_string('forum_revise_plain', 'local_ignite_sol');
-        $body = get_string('forum_revise_body', 'local_ignite_sol', (object)['forum' => $place['activity'], 'reason' => $reason,
-            'human' => preg_replace('~^mailto:~', '', help::human())]);
+        // Where each person may start one discussion, the student cannot write a new one while the hidden one is there.
+        $onepost = !$post->parent && $DB->get_field('forum', 'type', ['id' => $discussion->forum]) === 'eachuser';
+        $body = get_string($onepost ? 'forum_revise_onepost' : 'forum_revise_body', 'local_ignite_sol', (object)['forum' => $place['activity'],
+            'reason' => $reason, 'human' => preg_replace('~^mailto:~', '', help::human())]);
         if ($reply['concern'] !== 'none') {
             $body .= "\n\n" . help::words((string)$DB->get_field('user', 'country', ['id' => $post->userid]));
         }
@@ -114,6 +116,9 @@ final class moderation {
         if ($reply['concern'] === 'urgent') {
             alerts::safeguarding((int)$work->id, $place['course'], true);
             return work::person('concern', $result + ['verdict' => 'revise', 'feedback' => $reason]);
+        }
+        if ($onepost) {
+            return work::person('onepost', $result + ['verdict' => 'revise', 'feedback' => $reason]);
         }
         return $result + ['verdict' => 'revise', 'note' => '', 'feedback' => $reason];
     }

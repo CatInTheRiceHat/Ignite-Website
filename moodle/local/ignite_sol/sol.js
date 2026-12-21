@@ -245,10 +245,23 @@
         ]),
         notice, log, controls, foot
     ]);
+    // The button matches Ask Sol on Ignite's website: Sol moves, unless the device asks for less motion.
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var art = el('img', {src: !still && data.idle ? data.idle : data.mascot, alt: '', width: '52', height: '52', on: {error: function () {
+        if (art.getAttribute('src') !== data.mascot) {
+            art.setAttribute('src', data.mascot);
+        }
+    }}});
+    var bubble = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    [['viewBox', '0 0 24 24'], ['width', '17'], ['height', '17'], ['fill', 'none'], ['stroke', 'currentColor'], ['stroke-width', '2'],
+        ['stroke-linecap', 'round'], ['stroke-linejoin', 'round'], ['aria-hidden', 'true'], ['focusable', 'false']].forEach(function (pair) {
+        bubble.setAttribute(pair[0], pair[1]);
+    });
+    bubble.appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'path')).setAttribute('d', 'M7.9 20A9 9 0 1 0 4 16.1L2 22Z');
     var launcher = el('button', {type: 'button', 'class': 'ignite-sol-launcher', 'aria-haspopup': 'dialog', 'aria-controls': 'ignite-sol-panel',
         'aria-expanded': 'false', on: {click: function () {
             open();
-        }}}, [el('img', {src: data.mascot, alt: '', width: '40', height: '44'}), el('span', {text: T.launcher})]);
+        }}}, [el('span', {'class': 'ignite-sol-launcher-art'}, [art]), el('span', {text: T.launcher}), bubble]);
 
     // The bar that appears beside highlighted words.
     var toolbar = el('div', {'class': 'ignite-sol-toolbar', role: 'toolbar', 'aria-label': T.toolbar, hidden: true},

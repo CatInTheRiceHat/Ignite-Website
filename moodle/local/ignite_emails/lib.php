@@ -17,6 +17,10 @@ function local_ignite_emails_pluginfile($course, $cm, $context, $filearea, $args
     if (!$file || $file->is_directory()) {
         return false;
     }
+    // These are open to anyone, so a browser is told to treat the file as the picture it is and nothing else.
+    if (!headers_sent()) {
+        header('X-Content-Type-Options: nosniff');
+    }
     // A month in caches: a picture's address changes whenever its file does.
     send_stored_file($file, 2592000, 0, false, $options);
 }

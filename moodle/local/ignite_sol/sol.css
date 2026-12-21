@@ -12,12 +12,19 @@
 .ignite-sol .ignite-sol-log:focus-visible { outline: 3px solid var(--ignite-sol-ink); outline-offset: 2px; }
 .ignite-sol h2:focus, .ignite-sol h3:focus { outline: 0; }
 
-.ignite-sol .ignite-sol-launcher { position: fixed; z-index: 1040; right: 24px; bottom: 92px; display: flex; align-items: center; gap: 8px; min-height: 56px;
-    padding: 6px 20px 6px 8px; border: 2px solid var(--ignite-sol-orange); border-radius: 50px; background: var(--ignite-sol-cream); color: var(--ignite-sol-ink);
-    font-weight: 800; font-size: 17px; box-shadow: 0 8px 26px rgba(26, 26, 46, .18); }
+/* The same button as Ask Sol on Ignite's website. */
+.ignite-sol .ignite-sol-launcher { position: fixed; z-index: 1040; right: 24px; bottom: 92px; display: flex; align-items: center; gap: 10px;
+    padding: 7px 20px 7px 7px; border: 0; border-radius: 50px; background: var(--ignite-sol-cream); color: var(--ignite-sol-ink);
+    font-weight: 700; font-size: 20px; line-height: 1.4; box-shadow: 0 8px 30px rgba(26, 26, 46, .13); transition: transform .16s ease, box-shadow .16s ease; }
 .ignite-sol.ignite-sol-low .ignite-sol-launcher { bottom: 24px; }
-.ignite-sol .ignite-sol-launcher:hover { background: #FFEFDF; }
-.ignite-sol .ignite-sol-launcher img { width: 40px; height: 44px; object-fit: contain; }
+.ignite-sol .ignite-sol-launcher:hover { transform: translateY(-2px); box-shadow: 0 10px 34px rgba(26, 26, 46, .19); }
+.ignite-sol .ignite-sol-launcher-art { display: grid; place-items: center; flex: none; width: 56px; height: 56px; }
+.ignite-sol .ignite-sol-launcher img { width: 52px; height: 52px; object-fit: contain; }
+.ignite-sol .ignite-sol-launcher svg { flex: none; }
+@media (prefers-reduced-motion: reduce) {
+    .ignite-sol .ignite-sol-launcher { transition: none; }
+    .ignite-sol .ignite-sol-launcher:hover { transform: none; }
+}
 
 .ignite-sol .ignite-sol-panel { position: fixed; z-index: 1050; right: 24px; bottom: 24px; width: 400px; max-width: calc(100% - 48px); height: 660px;
     max-height: calc(100% - 48px); display: flex; flex-direction: column; overflow: hidden; border-radius: 24px; background: var(--ignite-sol-cream);
@@ -104,7 +111,7 @@
 .ignite-sol .ignite-sol-toolbar :focus-visible { outline-color: #fff; }
 
 [dir="rtl"] .ignite-sol .ignite-sol-launcher, [dir="rtl"] .ignite-sol .ignite-sol-panel { right: auto; left: 24px; }
-[dir="rtl"] .ignite-sol .ignite-sol-launcher { padding: 6px 8px 6px 20px; }
+[dir="rtl"] .ignite-sol .ignite-sol-launcher { padding: 7px 7px 7px 20px; }
 [dir="rtl"] .ignite-sol .ignite-sol-panel { text-align: right; }
 [dir="rtl"] .ignite-sol .ignite-sol-header { padding: 12px 16px 12px 12px; }
 [dir="rtl"] .ignite-sol .ignite-sol-help h3 { padding-right: 0; padding-left: 40px; }
@@ -114,7 +121,7 @@
 @media (max-width: 600px) {
     .ignite-sol .ignite-sol-panel, [dir="rtl"] .ignite-sol .ignite-sol-panel { left: 0; right: 0; bottom: auto; top: var(--ignite-sol-top, 0px); width: auto; max-width: none;
         height: var(--ignite-sol-height, 100%); max-height: none; border-radius: 0; }
-    .ignite-sol .ignite-sol-launcher { right: 12px; bottom: 76px; min-height: 52px; font-size: 16px; }
+    .ignite-sol .ignite-sol-launcher { right: 12px; bottom: 76px; }
     .ignite-sol.ignite-sol-low .ignite-sol-launcher { bottom: 12px; }
     [dir="rtl"] .ignite-sol .ignite-sol-launcher { right: auto; left: 12px; }
     .ignite-sol .ignite-sol-tool { padding: 6px 10px; }

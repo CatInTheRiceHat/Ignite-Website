@@ -421,6 +421,18 @@ button.es-check:hover { box-shadow: inset 0 0 0 1.5px var(--es-orange); }
   .es-filter { flex: 1 1 130px; }
   .es-filter .es-input { min-width: 0; }
 }
+@media (max-width: 900px) {
+  /* The way back out of the library is an arrow alone once the bar gets tight. */
+  .es-library .es-back { flex: none; width: 40px; padding: 0; }
+  .es-library .es-back span { display: none; }
+}
+@media (max-width: 640px) {
+  /* Phone library: the name gets the first row; "Sending is off" and "New email" share the second. */
+  .es-library .es-topbar { position: static; flex-wrap: wrap; gap: 8px 10px; }
+  .es-library .es-brand { flex: 1 1 0; }
+  .es-root .es-library .es-brand h1 { white-space: nowrap; }
+  .es-library .es-topbar__actions { flex: 1 1 100%; justify-content: space-between; }
+}
 @media (prefers-reduced-motion: reduce) {
   .es-root *, .es-dialog *, .es-toast { transition: none !important; animation: none !important; }
 }

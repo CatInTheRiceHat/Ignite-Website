@@ -199,6 +199,11 @@ $string['forum_revise_body'] = 'Sol, Ignite\'s AI helper, read your post in "{$a
 {$a->reason}
 
 Only you and Ignite staff can see the post for now. Please write a new post. Sol is an AI and can make mistakes: if you think it got this wrong, tell us and a person will look. {$a->human}';
+$string['forum_revise_onepost'] = 'Sol, Ignite\'s AI helper, read your post in "{$a->forum}".
+
+{$a->reason}
+
+Only you and Ignite staff can see the post for now. In this discussion each person can start one post, so a person at Ignite will read yours and help you post again. Sol is an AI and can make mistakes: if you think it got this wrong, tell us. {$a->human}';
 $string['forum_revise_plain'] = 'Your post has something in it that is not safe to share with the class. An adult at Ignite will read it.';
 $string['note_service'] = 'Sol could not be reached after several tries';
 $string['note_budget'] = 'this month\'s budget is spent';
@@ -210,6 +215,7 @@ $string['note_unsure'] = 'Sol was not sure';
 $string['note_second'] = 'it was still not complete on the second try';
 $string['note_setup'] = 'the assignment uses groups, blind marking or a marking workflow';
 $string['note_locked'] = 'marks are locked for this student';
+$string['note_onepost'] = 'each student can start one discussion in this forum: show the post, or delete it in the forum so the student can write a new one';
 $string['note_files'] = 'the post has a picture, a recording or a file';
 $string['note_closed'] = 'The student\'s link was not shared';
 $string['note_gone'] = 'Removed before it was checked';

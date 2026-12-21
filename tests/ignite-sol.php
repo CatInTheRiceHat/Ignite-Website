@@ -356,6 +356,16 @@ namespace {
         public function notify_grade_modified(stdClass $grade, bool $mailedoverride = false): void {
             self::$notified[] = [$grade->id, $mailedoverride];
         }
+        public function revert_to_draft(int $userid): bool {
+            global $DB;
+            // As Moodle does: the student's latest work becomes a draft they can change.
+            foreach ($DB->tables['assign_submission'] as $row) {
+                if ((int)$row->assignment === $this->cm->instance && (int)$row->userid === $userid && $row->latest) {
+                    $row->status = 'draft';
+                }
+            }
+            return true;
+        }
     }
 
     $DB = new fake_db();
@@ -365,6 +375,7 @@ namespace {
     $sent = [];
     $staff = [2 => true, 6 => true]; // The administrator and a teacher.
     $traces = [];
+    $marking = null; // A rubric or marking guide for the assignment, when a check sets one.
 
     function get_config(string $component, ?string $name = null) {
         global $config;
@@ -464,7 +475,26 @@ namespace {
         return new fake_storage();
     }
     function get_grading_manager($context, string $component, string $area) {
-        throw new RuntimeException('No rubric in this stand-in');
+        global $marking;
+        if (!$marking) {
+            throw new RuntimeException('No rubric in this stand-in');
+        }
+        return new class($marking) {
+            public function __construct(private array $marking) {
+            }
+            public function get_active_method(): string {
+                return $this->marking['method'];
+            }
+            public function get_controller(string $method) {
+                return new class($this->marking['definition']) {
+                    public function __construct(private stdClass $definition) {
+                    }
+                    public function get_definition(): stdClass {
+                        return $this->definition;
+                    }
+                };
+            }
+        };
     }
 
     // The pretend site: one course, a task sheet with the assignment after it, a discussion forum and Announcements.
@@ -955,13 +985,92 @@ namespace {
     $preferences = [];
     check('nothing is asked before the AI notice is agreed', chat::ask(context_module::$all[481], $ask)['status'] === 'needsack');
 
+    // The six launch courses are not all built alike: some assignments are handed in with a Submit button and have a
+    // marking guide, some lessons are Lesson activities, and some forums let each student start one discussion.
+    reset_world();
+    $DB->tables['assign'][16]->submissiondrafts = 1;
+    work::submitted(hand_in([], '<p>' . SHARED . '</p>'));
+    service(['verdict' => 'revise', 'feedback' => $feedback]);
+    $row = run_last();
+    check('work to revise is opened again where students press Submit', $DB->tables['assign_submission'][900]->status === 'draft'
+        && $row->verdict === 'revise' && $row->state === 'done');
+    work::submitted(hand_in([], '<p>' . SHARED . ' fixed</p>'));
+    $row = run_last();
+    check('after a second try it stays handed in for a person', $DB->tables['assign_submission'][900]->status === 'submitted' && $row->note === 'second');
+    reset_world();
+    work::submitted(hand_in([new fake_file('report.docx', $essay)]));
+    service(['verdict' => 'complete', 'feedback' => $feedback]);
+    run_last();
+    check('complete work stays handed in', $DB->tables['assign_submission'][900]->status === 'submitted');
+    $DB->tables['assign'][16]->submissiondrafts = 0;
+    reset_world();
+    work::submitted(hand_in([], '<p>' . SHARED . '</p>'));
+    service(['verdict' => 'revise', 'feedback' => $feedback]);
+    run_last();
+    check('where saving hands work in, nothing needs opening', $DB->tables['assign_submission'][900]->status === 'submitted');
+
+    reset_world();
+    $marking = ['method' => 'guide', 'definition' => (object)['guide_criteria' => [
+        1 => ['shortname' => 'Evidence and analysis', 'description' => '<p>Traceable findings.</p>',
+            'descriptionmarkers' => '<p>Traceable findings. Proficient 70 to 89%.</p>', 'maxscore' => 25.0],
+        2 => ['shortname' => 'Communication', 'description' => '<p>Readable report.</p>', 'descriptionmarkers' => '', 'maxscore' => 10.0]]]];
+    work::submitted(hand_in([new fake_file('report.docx', $essay)]));
+    service(['verdict' => 'complete', 'feedback' => $feedback]);
+    run_last();
+    check('a marking guide\'s criteria go to Sol with the work', ($asked[0]['place']['rubric'] ?? '')
+        === "Evidence and analysis (25 points): Traceable findings. Proficient 70 to 89%.\nCommunication (10 points): Readable report.");
+    $marking = ['method' => 'rubric', 'definition' => (object)['rubric_criteria' => [1 => ['description' => 'Names the boundary',
+        'levels' => [['definition' => 'Not yet', 'score' => 0], ['definition' => 'Clearly', 'score' => 2]]]]]];
+    check('a rubric still goes to Sol', \local_ignite_sol\place::describe(context_module::$all[482])['rubric'] === 'Names the boundary: Not yet (0) | Clearly (2)');
+    $marking = null;
+
+    $DB->put('lesson', ['id' => 30, 'intro' => '<p>Plan your week.</p>']);
+    $DB->put('lesson_pages', ['id' => 301, 'lessonid' => 30, 'prevpageid' => 302, 'nextpageid' => 0, 'qtype' => 3, 'title' => 'Check',
+        'contents' => '<p>Which task comes first?</p>']);
+    $DB->put('lesson_pages', ['id' => 302, 'lessonid' => 30, 'prevpageid' => 303, 'nextpageid' => 301, 'qtype' => 20, 'title' => 'Then the small ones',
+        'contents' => '<p>Fit small tasks around it.</p>']);
+    $DB->put('lesson_pages', ['id' => 303, 'lessonid' => 30, 'prevpageid' => 0, 'nextpageid' => 302, 'qtype' => 20, 'title' => 'Big rocks first',
+        'contents' => '<p>Put the most important task first.</p>']);
+    $DB->put('forum', ['id' => 40, 'type' => 'eachuser', 'intro' => '<p>Which company would you own, and why?</p>']);
+    foreach ([[620, 'lesson', 30, 'Lesson 3: Plan your week'], [640, 'forum', 40, 'Discussion: Which company would you own?']] as [$cmid, $modname, $instance, $name]) {
+        $modinfo->cms[$cmid] = new cm_info($cmid, $modname, $instance, $name);
+        $modinfo->sections[1][] = $cmid;
+        context_module::$all[$cmid] = new context_module(7000 + $cmid, $cmid, CONTEXT_MODULE, $coursecontext);
+    }
+    $where = \local_ignite_sol\place::describe(context_module::$all[620]);
+    check('a Lesson\'s reading pages are read in order, without its questions', str_contains($where['content'], 'Plan your week')
+        && str_contains($where['content'], 'Put the most important task first')
+        && strpos($where['content'], 'Big rocks first') < strpos($where['content'], 'Then the small ones')
+        && !str_contains($where['content'], 'Which task comes first'));
+    check('a Lesson with questions is treated as marked work', $where['graded'] === true);
+    $DB->tables['lesson_pages'][301]->qtype = 20;
+    check('a Lesson with reading pages only is not', \local_ignite_sol\place::describe(context_module::$all[620])['graded'] === false);
+
+    reset_world();
+    $DB->put('forum_discussions', ['id' => 81, 'forum' => 40, 'course' => 11, 'firstpost' => 801, 'timestart' => 0, 'userid' => 5]);
+    $DB->put('forum_posts', ['id' => 801, 'discussion' => 81, 'parent' => 0, 'userid' => 5, 'privatereplyto' => 0, 'deleted' => 0, 'modified' => 1,
+        'subject' => 'My company', 'message' => '<p>Anyone who buys that one is stupid.</p>']);
+    work::posted(forum_event('forum_discussions', 81, 5, 640));
+    service(['verdict' => 'revise', 'answer' => 'Please talk about the company, not about people.']);
+    $row = run_last();
+    $tostudent = array_values(array_filter($sent, static fn($message) => (int)$message->userto->id === 5));
+    check('where each student starts one discussion, a post to change goes to a person', $row->state === 'review' && $row->note === 'onepost'
+        && $row->verdict === 'revise' && (int)$DB->get_field('forum_discussions', 'timestart', ['id' => 81]) === moderation::HOLD);
+    check('and the student is not told to write a new post', count($tostudent) === 1 && str_contains($tostudent[0]->fullmessage, 'help you post again')
+        && str_contains($tostudent[0]->fullmessage, 'talk about the company') && !str_contains($tostudent[0]->fullmessage, 'Please write a new post'));
+    $DB->put('forum_posts', ['id' => 802, 'discussion' => 81, 'parent' => 801, 'userid' => 5, 'privatereplyto' => 0, 'deleted' => 0, 'modified' => 1,
+        'subject' => 'Re: My company', 'message' => '<p>You are stupid too.</p>']);
+    work::posted(forum_event('forum_posts', 802, 5, 640));
+    $row = run_last();
+    check('a reply there is settled as in any forum', $row->state === 'done' && $row->verdict === 'revise' && $row->note === '');
+
     // Labels that pages build from a name: a missing one shows as a warning on a staff page.
     $needed = array_merge(
         array_map(static fn($key) => 'mode_' . $key, \local_ignite_sol\chat::MODES),
         array_map(static fn($key) => 'ui_' . $key, \local_ignite_sol\panel::TEXT),
         array_map(static fn($key) => 'missing_' . $key, ['backend', 'courses', 'cohort', 'lead', 'help', 'timedposts']),
         array_map(static fn($key) => 'note_' . $key, ['service', 'budget', 'off', 'unreadable', 'refused', 'concern', 'unsure', 'second',
-            'setup', 'locked', 'files', 'closed', 'gone', 'marked']),
+            'setup', 'locked', 'files', 'onepost', 'closed', 'gone', 'marked']),
         ['state_queued', 'state_review', 'state_done', 'verdict_complete', 'verdict_revise', 'verdict_approve', 'kind_assign', 'kind_forum']);
     $absent = array_values(array_filter($needed, static fn($key) => !isset($string[$key])));
     check('every label a page asks for by name exists' . ($absent ? ' (missing: ' . implode(', ', $absent) . ')' : ''), $absent === []);
