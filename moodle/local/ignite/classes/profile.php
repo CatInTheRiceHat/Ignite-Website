@@ -114,15 +114,21 @@ final class profile {
                 'hasbadges' => (bool)$monthly, 'empty' => ''];
         }
         if ($native) {
-            // A Campfire Cup sits here like a monthly badge: round, under its month, and this month's Cup is on the
-            // shelf from its first day. The other badges Moodle has awarded follow in their own shape.
+            // A Campfire badge sits here like a monthly badge: round, under its month, ringed in the grade its team's place
+            // in that month's Cup gave, and this month's is on the shelf from its first day. The other badges Moodle has
+            // awarded follow in their own shape.
             $owned = cup_badges::owned_current();
             $cups = [];
             $others = [];
             foreach (passport::collection_current()['earned'] as $card) {
                 $cup = empty($card['iscup']) ? null : ($owned[$card['badgeid']] ?? null);
+                if ($cup && (int)$cup->earnmonth < fuse::badges_from()) {
+                    // A Cup from before the badges began is not part of the collection.
+                    continue;
+                }
                 if ($cup) {
-                    $art = self::cupart((int)$cup->earnmonth);
+                    // The Cup badge Moodle gives the winning team: Gold, and it opens that badge's page.
+                    $art = fuse::art((int)$cup->earnmonth, true);
                     $cups[(int)$cup->earnmonth] = ['name' => campfire_cup::month_label((int)$cup->earnmonth), 'note' => '',
                         'grade' => $art ? 'gold' : 'earned', 'photo' => $art ?: $card['imageurl'], 'url' => $card['detailurl']];
                 } else {
@@ -131,10 +137,15 @@ final class profile {
                         'url' => $card['detailurl']];
                 }
             }
+            // Every team's place gives a badge: Gold for 1st, Silver for 2nd, Bronze for 3rd.
+            foreach ($fuse['cupbadges'] ?? [] as $badge) {
+                $cups[$badge['month']] = ['name' => $badge['name'], 'note' => '', 'grade' => $badge['grade'],
+                    'photo' => $badge['photo'], 'url' => $cups[$badge['month']]['url'] ?? ''];
+            }
             $month = (int)campfire::period(time())->format('Ym');
             if (access::enabled('houses') && !isset($cups[$month])) {
                 $cups[$month] = ['name' => campfire_cup::month_label($month),
-                    'note' => get_string('fuse_grade_none', 'local_ignite'), 'grade' => 'none', 'photo' => self::cupart($month),
+                    'note' => get_string('fuse_grade_none', 'local_ignite'), 'grade' => 'none', 'photo' => fuse::art($month, true),
                     'url' => ''];
             }
             krsort($cups);
@@ -143,13 +154,6 @@ final class profile {
                 'hasbadges' => (bool)$awarded, 'empty' => get_string('profile_nocampfirebadges', 'local_ignite')];
         }
         return ['groups' => $groups, 'native' => $native];
-    }
-
-    /** The picture of a month's Campfire Cup, when the plugin has one: pix/badges/, the month, then "c". */
-    private static function cupart(int $month): string {
-        global $OUTPUT;
-        return is_file(__DIR__ . '/../pix/badges/' . $month . 'c.jpg')
-            ? $OUTPUT->image_url('badges/' . $month . 'c', 'local_ignite')->out(false) : '';
     }
 
     /**

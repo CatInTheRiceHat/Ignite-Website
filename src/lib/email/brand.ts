@@ -38,7 +38,7 @@ export const FONTS: Record<FontKey, { label: string; stack: string; google?: str
 
 export const DEFAULT_THEME: EmailTheme = {
   pageBackground: BRAND.cream,
-  cardBackground: BRAND.white,
+  cardBackground: BRAND.cream,
   cardBorder: BRAND.warmBorder,
   text: BRAND.textLight,
   heading: BRAND.charcoal,

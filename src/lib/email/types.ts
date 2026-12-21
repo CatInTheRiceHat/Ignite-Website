@@ -21,7 +21,7 @@ interface BlockBase {
   id: string;
   /** Only this audience sees the block. Left out: everyone does. */
   audience?: Audience;
-  /** 'card' sits inside the rounded white card; 'page' sits directly on the page background. */
+  /** 'card' sits inside the rounded, outlined card; 'page' sits directly on the page background. */
   surface: Surface;
   paddingTop: number;
   paddingBottom: number;

@@ -165,11 +165,35 @@ final class fuse {
         }
     }
 
-    /** The address of a month's own badge picture (pix/badges/YYYYMM.jpg), or nothing for a month that has none yet. */
-    public static function art(int $month): string {
+    /**
+     * The address of a month's own badge picture (pix/badges/YYYYMM.jpg), or nothing for a month that has none yet.
+     * The month's Campfire badge has a picture of its own, named with a "c" after the month (pix/badges/YYYYMMc.jpg).
+     */
+    public static function art(int $month, bool $campfire = false): string {
         global $OUTPUT;
-        return is_file(__DIR__ . '/../pix/badges/' . $month . '.jpg')
-            ? $OUTPUT->image_url('badges/' . $month, 'local_ignite')->out(false) : '';
+        $name = $month . ($campfire ? 'c' : '');
+        return is_file(__DIR__ . '/../pix/badges/' . $name . '.jpg')
+            ? $OUTPUT->image_url('badges/' . $name, 'local_ignite')->out(false) : '';
+    }
+
+    /**
+     * The first month with a badge to collect, as YYYYMM. A site that ran the fuse before its badges began keeps those
+     * months' Embers and leaves them out of the collection.
+     */
+    public static function badges_from(): int {
+        return (int)get_config('local_ignite', 'fusebadgesfrom');
+    }
+
+    /** Badges for the collection on a learner's profile, newest first: each month's name, grade and picture. */
+    private static function shelf(array $grades, bool $campfire): array {
+        $from = self::badges_from();
+        $grades = array_filter($grades, static fn(int $key): bool => $key >= $from, ARRAY_FILTER_USE_KEY);
+        krsort($grades);
+        return array_map(static fn(int $key, string $earned): array => ['month' => $key, 'grade' => $earned,
+            'name' => userdate(\DateTimeImmutable::createFromFormat('!Ym', (string)$key, new \DateTimeZone(campfire::TIMEZONE))
+                ->getTimestamp(), '%B %Y', campfire::TIMEZONE),
+            'gradelabel' => get_string('fuse_grade_' . $earned, 'local_ignite'), 'photo' => self::art($key, $campfire)],
+            array_keys($grades), $grades);
     }
 
     /** The signed-in learner's fuse this month, with their streak, Embers and this month's badge. */
@@ -232,11 +256,16 @@ final class fuse {
         $codes = array_flip(campfire::ids());
         $last = $period->modify('-1 month');
         $cup = '';
+        $places = [];
         foreach ($cups as $key => $totals) {
             $code = $codes[$sides[$key] ?? 0] ?? '';
             $totals = json_decode($totals, true);
             $prize = self::prize($totals, $code);
             $balance += $prize;
+            // The same place gives the month's Campfire badge its grade: Gold for 1st, Silver for 2nd, Bronze for 3rd.
+            if ($prize) {
+                $places[$key] = self::GRADES[3 - campfire::ranks($totals)[$code]];
+            }
             // Last month's Cup is news on Home for as long as this month lasts.
             if ($prize && $key === (int)$last->format('Ym')) {
                 $cup = get_string('fuse_cup', 'local_ignite', (object)['team' => campfire::TEAMS[$code], 'embers' => $prize,
@@ -286,11 +315,9 @@ final class fuse {
                 'gradelabel' => get_string('fuse_grade_' . $grade, 'local_ignite'), 'steps' => $steps,
                 'photo' => self::art($month)],
             // Every badge the learner has, newest first, for the collection on their profile.
-            'collection' => array_map(static fn(int $key, string $earned): array => ['month' => $key, 'grade' => $earned,
-                'name' => userdate(\DateTimeImmutable::createFromFormat('!Ym', (string)$key, new \DateTimeZone(campfire::TIMEZONE))
-                    ->getTimestamp(), '%B %Y', campfire::TIMEZONE),
-                'gradelabel' => get_string('fuse_grade_' . $earned, 'local_ignite'), 'photo' => self::art($key)],
-                array_keys($grades), $grades),
+            'collection' => self::shelf($grades, false),
+            // The Campfire badges: one for each published Cup the learner added Team XP in, at the grade of their team's place.
+            'cupbadges' => self::shelf($places, true),
         ];
         // What each bomb says when it goes off.
         foreach (self::GRADES as $index => $grade) {

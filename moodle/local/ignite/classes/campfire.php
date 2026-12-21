@@ -166,6 +166,10 @@ final class campfire {
             'prizes' => access::enabled('fuse') ? get_string('home_prizes', 'local_ignite', (object)[
                 'first' => fuse::PLACES[1], 'second' => fuse::PLACES[2], 'third' => fuse::PLACES[3]]) : '',
             'heatends' => get_string('home_heatends', 'local_ignite', $month),
+            // This month's Campfire badge, beside the countdown. It is earned when the Heat ends, at the grade of the team's place.
+            'cupbadge' => access::enabled('fuse') ? ['title' => get_string('home_cupbadge', 'local_ignite',
+                userdate(time(), '%B %Y', self::TIMEZONE)), 'state' => get_string('fuse_grade_none', 'local_ignite'),
+                'photo' => fuse::art((int)self::period(time())->format('Ym'), true)] : null,
             'timeleft' => self::timeleft($standings['rolloverseconds']), 'rolloverseconds' => $standings['rolloverseconds'],
             'fires' => $fires, 'contribution' => $contribution, 'learnurl' => $standings['learnurl'],
             'feed' => $standings['feed'], 'hasfeed' => (bool)$standings['feed']];

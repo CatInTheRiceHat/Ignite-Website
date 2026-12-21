@@ -471,6 +471,7 @@ $string['home_rank3'] = '3rd';
 $string['home_tied'] = 'Tied {$a}';
 $string['home_fires'] = '{$a}’s fires';
 $string['home_heatends'] = 'The {$a} Heat ends in';
+$string['home_cupbadge'] = '{$a} Campfire Badge';
 $string['home_day'] = 'day';
 $string['home_days'] = 'days';
 $string['home_hour'] = 'hour';

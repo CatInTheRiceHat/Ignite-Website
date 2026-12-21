@@ -19,13 +19,13 @@ for (const [path, metadata] of Object.entries(pageMetadata)) {
     html = html.replace(new RegExp(`<meta\\s+${attribute}="${key}"[^>]*>`), `<meta ${attribute}="${key}" content="${escape(value)}" />`);
   }
   html = html.replace(/<link\s+rel="canonical"[^>]*>/, `<link rel="canonical" href="https://ignitefindyourfire.org${path}" />`);
-  if (path === '/confirmation') html = html.replace('</head>', '<meta name="robots" content="noindex" />\n  </head>');
+  if (path === '/confirmation' || path === '/unsubscribe') html = html.replace('</head>', '<meta name="robots" content="noindex" />\n  </head>');
   const directory = new URL(`../dist${path}/`, import.meta.url);
   await mkdir(directory, { recursive: true });
   await writeFile(new URL('index.html', directory), html);
 }
 
-const publicPaths = Object.keys(pageMetadata).filter(path => !['/confirmation', '/thank-you'].includes(path));
+const publicPaths = Object.keys(pageMetadata).filter(path => !['/confirmation', '/thank-you', '/unsubscribe'].includes(path));
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${publicPaths.map(path => `  <url><loc>https://ignitefindyourfire.org${escape(path)}</loc></url>`).join('\n')}

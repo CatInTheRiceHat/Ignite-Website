@@ -3,6 +3,7 @@
     A member's own Campfire page for the current month's Heat. Example context (json):
     {"code":"forgelings","name":"Forgelings","letters":10,"line":"The builders of Ignite.","teamxp":"412",
      "lit":true,"place":"1st","firesheading":"November’s fires","heatends":"The November Heat ends in",
+     "cupbadge":{"title":"November 2026 Campfire Badge","state":"Not earned yet","photo":""},
      "prizes":"When the Heat ends, your team’s place drops Embers for everyone who added Team XP: 100 for 1st, 50 for 2nd, 30 for 3rd.",
      "hasfeed":true,"feed":["A teammate set off their big bomb: +50 Team XP · 2 hours ago"],
      "timeleft":"5 days 2 hours","rolloverseconds":439200,"learnurl":"#","contribution":"You’ve added <b>36 Team XP</b>.",
@@ -35,10 +36,16 @@
     <section class="camp-fires" aria-labelledby="camp-fires-title">
         <div class="camp-fires__heading">
             <h2 id="camp-fires-title">{{firesheading}}</h2>
-            <p class="camp-heat">{{heatends}} <strong
-                data-day="{{#str}}home_day, local_ignite{{/str}}" data-days="{{#str}}home_days, local_ignite{{/str}}"
-                data-hour="{{#str}}home_hour, local_ignite{{/str}}" data-hours="{{#str}}home_hours, local_ignite{{/str}}"
-                data-minute="{{#str}}home_minute, local_ignite{{/str}}" data-minutes="{{#str}}home_minutes, local_ignite{{/str}}">{{timeleft}}</strong></p>
+            {{! The countdown, with this month's Campfire badge beside it: dark, like the month's badge on Home, until the Heat ends. }}
+            <div class="camp-fires__aside">
+                {{#cupbadge}}
+                <span class="camp-cup" role="img" aria-label="{{title}}: {{state}}" title="{{title}}: {{state}}">{{#photo}}<img src="{{photo}}" alt="">{{/photo}}</span>
+                {{/cupbadge}}
+                <p class="camp-heat">{{heatends}} <strong
+                    data-day="{{#str}}home_day, local_ignite{{/str}}" data-days="{{#str}}home_days, local_ignite{{/str}}"
+                    data-hour="{{#str}}home_hour, local_ignite{{/str}}" data-hours="{{#str}}home_hours, local_ignite{{/str}}"
+                    data-minute="{{#str}}home_minute, local_ignite{{/str}}" data-minutes="{{#str}}home_minutes, local_ignite{{/str}}">{{timeleft}}</strong></p>
+            </div>
         </div>
         {{#prizes}}<p class="camp-prizes">{{prizes}}</p>{{/prizes}}
         <ul class="camp-fires__list">

@@ -68,8 +68,19 @@ namespace local_ignite {
     }
     final class fuse {
         public static array $collection = [];
+        public static array $cupbadges = [];
         public static function current(): array {
-            return ['ember' => 'ember.png', 'embers' => '120 Embers', 'shopurl' => '/local/ignite/shop.php', 'collection' => self::$collection];
+            return ['ember' => 'ember.png', 'embers' => '120 Embers', 'shopurl' => '/local/ignite/shop.php', 'collection' => self::$collection,
+                'cupbadges' => self::$cupbadges];
+        }
+        /** As the real one, where only December 2026 has a Campfire badge picture so far. */
+        public static function art(int $month, bool $campfire = false): string {
+            return $campfire && $month === 202612 ? 'cup202612.jpg' : '';
+        }
+        /** The first month with a badge, which the checks can move. */
+        public static int $from = 0;
+        public static function badges_from(): int {
+            return self::$from;
         }
     }
     final class houses {
@@ -241,6 +252,8 @@ namespace {
             'imageurl' => 'cup11.png', 'detailurl' => '/local/ignite/badge.php?id=7', 'iscup' => true]];
     local_ignite\cup_badges::$owned = [5 => (object)['badgeid' => 5, 'team' => 'forgelings', 'earnmonth' => 202612],
         7 => (object)['badgeid' => 7, 'team' => 'forgelings', 'earnmonth' => 202611]];
+    fuse::$cupbadges = [['month' => 202612, 'grade' => 'gold', 'name' => 'December 2026', 'gradelabel' => 'Gold', 'photo' => 'cup202612.jpg'],
+        ['month' => 202610, 'grade' => 'bronze', 'name' => 'October 2026', 'gradelabel' => 'Bronze', 'photo' => '']];
     houses::$house = (object)['id' => 11, 'name' => 'Custom name'];
     $tree = moodle_tree();
     profile::extend($tree, true, null);
@@ -267,20 +280,28 @@ namespace {
     [$monthly, $campfire] = $shelf['groups'];
     check(array_keys($shelf) === ['groups', 'native'] && array_column($shelf['groups'], 'title') === ['Monthly badges', 'Campfire badges'] &&
         array_column($monthly['badges'], 'name') === ['January 2027', 'December 2026'] &&
-        array_column($campfire['badges'], 'name') === ['January 2027', 'December 2026', 'November 2026', 'First steps'],
+        array_column($campfire['badges'], 'name') === ['January 2027', 'December 2026', 'November 2026', 'October 2026', 'First steps'],
         'The collection is two shelves and nothing else: monthly badges on top and Campfire badges under them');
     check($monthly['badges'][0]['grade'] === 'none' && $monthly['badges'][1] === ['name' => 'December 2026', 'note' => 'Gold',
-        'grade' => 'gold', 'photo' => 'dec.jpg', 'url' => ''] && $campfire['badges'][3]['note'] === 'January 2027',
+        'grade' => 'gold', 'photo' => 'dec.jpg', 'url' => ''] && $campfire['badges'][4]['note'] === 'January 2027',
         'A monthly badge carries its grade, and a Campfire badge that is not a Cup the month it was earned');
     check($campfire['badges'][0] === ['name' => 'January 2027', 'note' => 'Not earned yet', 'grade' => 'none', 'photo' => '', 'url' => ''],
         'This month’s Campfire Cup is on the shelf before it is won, like this month’s badge');
-    check($campfire['badges'][1] === ['name' => 'December 2026', 'note' => '', 'grade' => 'gold', 'photo' => 'badges/202612c.png',
-        'url' => '/local/ignite/badge.php?id=5'] && is_file($plugin . '/pix/badges/202612c.jpg'),
-        'A Cup the learner won is round like a monthly badge, under its month, with that month’s Cup picture and a link to its page');
+    check($campfire['badges'][1] === ['name' => 'December 2026', 'note' => '', 'grade' => 'gold', 'photo' => 'cup202612.jpg',
+        'url' => '/local/ignite/badge.php?id=5'],
+        'A Cup the learner’s team won is round like a monthly badge, under its month, in Gold, with that month’s picture and a link to its page');
+    check($campfire['badges'][3] === ['name' => 'October 2026', 'note' => '', 'grade' => 'bronze', 'photo' => '', 'url' => ''],
+        'A team that did not win still gives its members that month’s Campfire badge, at the grade of its place');
     check($campfire['badges'][2] === ['name' => 'November 2026', 'note' => '', 'grade' => 'earned', 'photo' => 'cup11.png',
         'url' => '/local/ignite/badge.php?id=7'], 'A Cup from a month with no picture of its own keeps the picture Moodle holds for it');
     check(array_keys($monthly) === ['title', 'badges', 'hasbadges', 'empty'] && $monthly['hasbadges'] && $campfire['hasbadges'],
         'A shelf is its title and its badges, with no other words');
+
+    fuse::$from = 202612;
+    profile::extend(moodle_tree(), true, null);
+    check(!in_array('November 2026', array_column($OUTPUT->rendered['local_ignite/profile_badges']['groups'][1]['badges'], 'name'), true),
+        'A Cup from before the badges began is left off the Campfire shelf');
+    fuse::$from = 0;
 
     // A new learner: nothing earned, no team.
     xp::$points = 0;
@@ -288,6 +309,7 @@ namespace {
     fuse::$collection = [['month' => 202701, 'grade' => 'none', 'name' => 'January 2027', 'gradelabel' => 'Not earned yet', 'photo' => '']];
     passport::$earned = [];
     local_ignite\cup_badges::$owned = [];
+    fuse::$cupbadges = [];
     profile::extend(moodle_tree(), true, null);
     $level = $OUTPUT->rendered['local_ignite/profile_level'];
     check($level['name'] === 'Level 1' && $level['percent'] === 0 && $level['left'] === '100 XP to Level 2' &&

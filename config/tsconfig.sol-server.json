@@ -16,8 +16,11 @@
     "../api/chat.ts",
     "../api/status.ts",
     "../api/mentor.ts",
+    "../api/unsubscribe.ts",
     "../server/sol",
+    "../server/unsubscribe",
     "../src/sol/shared",
+    "../src/lib/unsubscribeLink.ts",
     "../src/data/program.ts"
   ]
 }

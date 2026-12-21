@@ -26,6 +26,7 @@
 .thank-you-content p { max-width: 68ch; margin: 0; color: #FFFFFF; font-size: clamp(20px, 1.55vw, 22px); line-height: 1.7; }
 .thank-you-next { display: grid; justify-items: center; gap: 14px; }
 .thank-you-next p a { text-decoration: underline; text-underline-offset: 4px; }
+.thank-you-content p b { overflow-wrap: anywhere; }
 .thank-you-home { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; margin-top: 4px; padding: 12px 28px; border: 2px solid #FFFFFF; border-radius: 999px; font-size: var(--button-font-size); font-weight: 800; line-height: 1.4; transition: background 0.2s; }
 .thank-you-home:hover { background: #ffffff1a; }
 .thank-you-refer { display: grid; justify-items: center; gap: 14px; scroll-margin-top: 24px; }
@@ -35,7 +36,7 @@
 .thank-you-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; }
 .thank-you-refer-link { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; margin-top: 4px; padding: 12px 28px; border-radius: 999px; background: var(--primary-orange); font-size: var(--button-font-size); font-weight: 800; line-height: 1.4; transition: background 0.2s; box-shadow: 0 4px 0 var(--primary-orange-dark); }
 .thank-you-refer-link:hover { background: var(--primary-orange-dark); }
-.thank-you-page a:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 5px; box-shadow: none; }
+.thank-you-page :is(a, button):focus-visible { outline: 2px solid #FFFFFF; outline-offset: 5px; box-shadow: none; }
 
 @media (max-width: 639px) {
   .thank-you-background { object-position: right bottom; }
@@ -43,6 +44,8 @@
   .thank-you-brand { gap: 6px; font-size: 23px; }
   .thank-you-brand img { width: 30px; height: 30px; }
   .thank-you-content { justify-content: flex-start; padding: 32px 24px 64px; }
+  /* A title that is one long word, such as “unsubscribed”, shrinks to stay inside the page padding. */
+  .thank-you-content h1.thank-you-long-word { font-size: min(2.75rem, calc((100vw - 48px) / 8.6)); }
   .thank-you-tiers { gap: 8px; }
   .thank-you-tiers li { padding: 6px 12px; font-size: 15px; }
   .thank-you-tiers b { font-size: 17px; }

@@ -152,5 +152,10 @@ function xmldb_local_ignite_upgrade(int $oldversion): bool {
         }
         upgrade_plugin_savepoint(true, 2026122006, 'local', 'ignite');
     }
+    if ($oldversion < 2026122007) {
+        // Badges began in December 2026. The fuse ran in November 2026 too: that month keeps its Embers and has no badge.
+        set_config('fusebadgesfrom', 202612, 'local_ignite');
+        upgrade_plugin_savepoint(true, 2026122007, 'local', 'ignite');
+    }
     return true;
 }

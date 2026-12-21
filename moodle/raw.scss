@@ -842,14 +842,18 @@ body:not(.editing):not(.pagelayout-course):not(.pagelayout-incourse):not(.pagela
 
 // Home, Courses, Campfire and Shop share one top bar: the tabs on the left and
 // the Ignite flame and name in the centre. local_ignite gives the Campfire and
-// Shop pages their body classes.
+// Shop pages their body classes. Every other page outside a course (Profile,
+// Preferences, Grades, Calendar, Messages, Site administration) has the same
+// bar: Moodle gives those pages the site's own course number, course-1, and
+// Boost gives uses-drawers to a page that has the top bar.
 #page-my-index,
 #page-my-indexsys,
 #page-course-index,
 #page-course-index-category,
 #page-course-search,
 body.ignite-campfire-page,
-body.ignite-shop-page {
+body.ignite-shop-page,
+body.uses-drawers.course-1 {
     // Center the native home link in the upper white Moodle navigation bar.
     .navbar > .container-fluid {
         display: grid;

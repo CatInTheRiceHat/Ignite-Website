@@ -78,6 +78,11 @@ namespace {
             return $this->path;
         }
     }
+    final class core_text {
+        public static function strlen(string $text): int {
+            return mb_strlen($text);
+        }
+    }
     /** Hands back sample awards, after checking each query asks only for standing proof XP. */
     final class fixture_db {
         public function get_records_sql(string $sql, array $params): array {
@@ -224,6 +229,11 @@ namespace {
     check(array_column($later['collection'], 'grade', 'month') === [$month => 'silver', (int)$two->format('Ym') => 'gold'] &&
         array_column($later['collection'], 'name') === [$period->format('F Y'), $two->format('F Y')],
         'The badge collection lists each month a bomb went off, newest first, and leaves out the missed month');
+    $config['fusebadgesfrom'] = $month;
+    $floored = \local_ignite\fuse::current();
+    check(array_column($floored['collection'], 'month') === [$month] && $floored['balance'] === $later['balance'],
+        'A month from before the badges began keeps its Embers and is left out of the collection');
+    unset($config['fusebadgesfrom']);
 
     // A finished fuse, and nothing yet.
     $awards = [award($month, 140, $now)];
@@ -349,6 +359,20 @@ namespace {
     check($cupped['balance'] === 50, 'A member who added Team XP banks their team’s place: 50 Embers for 2nd, and nothing for a Cup from before the fuse');
     check($cupped['cup'] === 'The Forgelings finished 2nd in ' . $one->format('F') . '’s Campfire Cup: +50 Embers for you.',
         'Home says what last month’s Cup gave');
+    check($cupped['cupbadges'] === [['month' => $lastmonth, 'grade' => 'silver', 'name' => $one->format('F Y'), 'gradelabel' => 'Silver',
+        'photo' => \local_ignite\fuse::art($lastmonth, true)]],
+        'The same place gives that month’s Campfire badge its grade, Silver for 2nd, and a Cup from before the fuse gives none');
+    $sides = [side($lastmonth, 10)];
+    check(array_column(\local_ignite\fuse::current()['cupbadges'], 'grade') === ['gold'], 'First place gives the Campfire badge in Gold');
+    $sides = [side($lastmonth, 12)];
+    check(array_column(\local_ignite\fuse::current()['cupbadges'], 'grade') === ['bronze'], 'Third place still gives the Campfire badge, in Bronze');
+    $config['fusebadgesfrom'] = $month;
+    $floored = \local_ignite\fuse::current();
+    check($floored['cupbadges'] === [] && $floored['balance'] === 30,
+        'A Cup from before the badges began still pays its Embers and gives no Campfire badge');
+    unset($config['fusebadgesfrom']);
+    check(str_ends_with(\local_ignite\fuse::art(202612, true), 'badges/202612c.jpg') && str_ends_with(\local_ignite\fuse::art(202612), 'badges/202612.jpg') &&
+        \local_ignite\fuse::art(202501, true) === '', 'A month’s Campfire badge has a picture of its own, named with a c after the month');
     $sides = [side($lastmonth, 11), side($lastmonth, 12)];
     check(fuse::current()['balance'] === 30, 'XP with two teams in a month counts with the team of the latest award');
     $awards = [award($month, 20, $now)];
@@ -357,6 +381,7 @@ namespace {
     $sides = [side($before, 11)];
     $quiet = fuse::current();
     check($quiet['balance'] === 0 && $quiet['cup'] === '', 'A member who added no Team XP that month gets no Cup Embers');
+    check($quiet['cupbadges'] === [], 'and no Campfire badge for it');
     // Two months in: the first month's Cup still counts, and is no longer news.
     $config['fusegoals'] = json_encode([$before => 100]);
     $cups = [$before => json_encode(['lanternlings' => 0, 'forgelings' => 80, 'candlelings' => 0])];
@@ -365,6 +390,21 @@ namespace {
     $cups = [];
     $sides = [];
     $config['fusegoals'] = json_encode([$month => 100]);
+
+    // A member's Campfire page shows this month's Campfire badge beside the countdown: not earned until the Heat ends.
+    $row = static fn(string $code, bool $mine): array => ['code' => $code, 'name' => \local_ignite\campfire::TEAMS[$code], 'halves' => 0,
+        'rank' => 1, 'ownhalves' => 0, 'representing' => $mine, 'total' => '0', 'own' => '0'];
+    $standings = ['rows' => [$row('lanternlings', false), $row('forgelings', true), $row('candlelings', false)],
+        'rolloverseconds' => 90000, 'learnurl' => '/courses', 'feed' => []];
+    $today = (new DateTimeImmutable('@' . time()))->setTimezone(new DateTimeZone(\local_ignite\campfire::TIMEZONE));
+    $was = \local_ignite\access::$fuse;
+    \local_ignite\access::$fuse = true;
+    check(\local_ignite\campfire::home($standings)['cupbadge'] === ['title' => $today->format('F Y') . ' Campfire Badge',
+        'state' => 'Not earned yet', 'photo' => \local_ignite\fuse::art((int)$today->format('Ym'), true)],
+        'The Campfire page has this month’s Campfire badge, not earned yet, with the month’s picture where there is one');
+    \local_ignite\access::$fuse = false;
+    check(\local_ignite\campfire::home($standings)['cupbadge'] === null, 'With the fuse switched off the Campfire page has no badge');
+    \local_ignite\access::$fuse = $was;
 
     if (in_array('--json', $argv, true)) {
         echo json_encode(['home' => $later, 'teamed' => $home, 'cupped' => $cupped, 'done' => $done, 'unlit' => $unlit, 'shop' => $shop, 'strings' => $string]);

@@ -29,5 +29,6 @@ export const pageMetadata: Record<string, { title: string; description: string }
   '/sponsors': { title: 'Sponsors | Ignite Education', description: 'Explore Ignite Education’s five sponsorship tiers, from Ember to Nova. Support our student team as we build free courses in practical life skills.' },
   '/confirmation': confirmationMetadata,
   '/thank-you': confirmationMetadata,
+  '/unsubscribe': { title: 'Unsubscribe | Ignite Education', description: 'Stop getting emails from Ignite Education.' },
   [RECORDS_PAGE.path]: { title: RECORDS_PAGE.metaTitle, description: RECORDS_PAGE.metaDescription },
 };
