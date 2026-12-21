@@ -109,7 +109,9 @@ namespace {
     }
     final class fixture_output {
         public function image_url(string $name, string $component): moodle_url {
-            return new moodle_url('http://127.0.0.1:8765/local/ignite/pix/' . $name . '.jpg');
+            // Like Moodle, a picture is asked for without its type: the photos are .jpg and the Ember icon is .png.
+            $type = is_file(__DIR__ . '/../moodle/local/ignite/pix/' . $name . '.png') ? '.png' : '.jpg';
+            return new moodle_url('http://127.0.0.1:8765/local/ignite/pix/' . $name . $type);
         }
         public function render_from_template(string $template, array $data): string {
             return $template . ' ' . $data['grade'];
@@ -276,6 +278,8 @@ namespace {
             check(is_file($file) && $prize['description'] !== '', 'Photo and words exist for ' . $prize['name']);
         }
     }
+    check($shop['ember'] === 'http://127.0.0.1:8765/local/ignite/pix/ember.png' && $home['ember'] === $shop['ember'] &&
+        is_file($plugin . '/pix/ember.png'), 'Home and the Shop show the same Ember picture, and it exists');
 
     // The big bomb's blast for a team.
     $blasts = fuse::share([share(1, 11, 60, 500), share(1, 12, 40, 900), share(2, 11, 100, 300), share(3, 12, 80, 100),

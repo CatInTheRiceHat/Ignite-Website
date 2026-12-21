@@ -37,7 +37,7 @@ final class shop {
             }
             $tiers[] = $tier;
         }
-        return ['balance' => $balance, 'tiers' => $tiers,
+        return ['balance' => $balance, 'tiers' => $tiers, 'ember' => $OUTPUT->image_url('ember', 'local_ignite')->out(false),
             'saved' => get_string($balance === 1 ? 'shop_saved1' : 'shop_saved', 'local_ignite')];
     }
 }
