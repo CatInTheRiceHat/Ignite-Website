@@ -55,7 +55,7 @@ namespace {
         private string $words = '';
         public function header(): string { world::$steps[] = 'header'; return ''; }
         public function heading(string $text, int $level, string $classes): string {
-            world::$steps[] = "h$level";
+            world::$steps[] = "h$level $text";
             $this->words = $text;
             return '';
         }
@@ -66,6 +66,14 @@ namespace {
         /** The last thing on a page: the plugin ends the request right after it. */
         public function footer(): string { throw new page_ended($this->words); }
     }
+    final class html_writer {
+        public static function tag(string $tag, string $text, array $attributes = []): string {
+            world::$steps[] = "$tag $text";
+            return '';
+        }
+    }
+    function fullname(stdClass $user): string { return trim($user->firstname . ' ' . $user->lastname); }
+    function s($text): string { return htmlspecialchars((string)$text, ENT_QUOTES); }
     function get_config(string $component, string $name) {
         if ($component !== 'local_ignite_signup') {
             throw new RuntimeException('Unexpected settings owner: ' . $component);
@@ -90,6 +98,11 @@ namespace {
     function email_to_user(...$any): bool { world::$steps[] = 'email'; return false; }
     function get_string(string $id, string $component = '', $a = null): string {
         static $words = null;
+        if ($component === '') {
+            // Moodle's own words, as its English language pack has them.
+            return ['thanks' => 'Thanks', 'confirmed' => 'Your registration has been confirmed'][$id]
+                ?? throw new RuntimeException("No Moodle words for $id");
+        }
         if ($words === null) {
             $string = [];
             require PLUGIN . '/lang/en/local_ignite_signup.php';
@@ -181,10 +194,17 @@ namespace {
         'everything else from the form reaches the account unchanged');
     check(!in_array('email', world::$steps, true), 'no email is sent');
     check(world::$steps === ['account', 'history 41 Plain!word9', 'profile 41', 'event 41', 'layout login',
-        'title Account creation confirmed', 'heading Ignite Learning', 'header', 'h1', 'continue /login/index.php'],
+        'title Your registration has been confirmed', 'heading Ignite Learning', 'header', 'h1 Thanks, New Student',
+        'p Your registration has been confirmed', 'continue /login/index.php'],
         'the account, its password history, its profile fields and the "account made" event come before the page, '
-        . 'which uses the login layout and has a Continue button to the login page');
-    check($page->words === 'Account creation confirmed', 'the page says "Account creation confirmed"');
+        . 'which uses the login layout, says "Thanks, New Student" and "Your registration has been confirmed" in '
+        . 'Moodle\'s own words, and has a Continue button to the login page');
+
+    world::reset();
+    $data = form();
+    $data->firstname = 'A<b>nn';
+    signup($data);
+    check(in_array('h1 Thanks, A&lt;b&gt;nn Student', world::$steps, true), 'a name is shown as text, never as markup');
 
     world::reset();
     $data = form();
@@ -224,7 +244,7 @@ namespace {
     world::reset();
     world::$merges = false;
     $page = signup();
-    check(world::$steps[0] === 'merge asked' && count(world::$accounts) === 1 && $page?->words === 'Account creation confirmed',
+    check(world::$steps[0] === 'merge asked' && count(world::$accounts) === 1 && $page?->words === 'Thanks, New Student',
         'a sign-up the staff imports plugin does not connect becomes a new account');
     world::reset();
     world::$merges = true;

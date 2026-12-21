@@ -10,7 +10,8 @@ defined('MOODLE_INTERNAL') || die();
  *
  * Moodle's email sign-up makes the account, then emails a link the person must click before they can
  * log in, and shows an error when that email cannot be sent. This makes the same account already
- * confirmed, sends nothing, and says the account was created. Nobody checks the email address.
+ * confirmed, sends nothing, and shows the words Moodle uses once a link has been clicked. Nobody
+ * checks the email address.
  *
  * It only decides whether an account is confirmed. Who may log in, and from when, is still up to the
  * launch gate and the login page.
@@ -34,14 +35,16 @@ final class instant {
         if (class_exists('\local_ignite_staffimports\signup_merge')) {
             \local_ignite_staffimports\signup_merge::handle($data);
         }
-        self::create($data);
+        $user = self::create($data);
 
         $PAGE->set_pagelayout('login');
-        $PAGE->set_title(get_string('created', 'local_ignite_signup'));
+        $PAGE->set_title(get_string('confirmed'));
         $PAGE->set_heading($PAGE->course->fullname);
         echo $OUTPUT->header();
-        // Worded and centred like "Welcome back" on the login page, which is where Continue goes.
-        echo $OUTPUT->heading(get_string('created', 'local_ignite_signup'), 1, 'h2 text-center mb-4');
+        // Moodle's own words for a confirmed account, "Thanks, name" and "Your registration has been
+        // confirmed", centred like "Welcome back" on the login page, which is where Continue goes.
+        echo $OUTPUT->heading(get_string('thanks') . ', ' . s(fullname($user)), 1, 'h2 text-center');
+        echo \html_writer::tag('p', get_string('confirmed'), ['class' => 'text-center mb-4']);
         echo $OUTPUT->continue_button(new \moodle_url('/login/index.php'));
         echo $OUTPUT->footer();
         // The request ends here, so the native sign-up never runs and never tries to send its email.

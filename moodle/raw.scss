@@ -749,12 +749,26 @@ $ignite-catalog-description-lines: 2;
     // One email box: authentication.html fills in "Email (again)" from it and marks the form.
     .ignite-signup-ready #fitem_id_email2 { display: none; }
 
-    // The show and hide eye on the password box, which authentication.html adds. It sits
-    // beside the box and takes the look Boost gives the one on the login page.
+    // The show and hide eye on the password box, which authentication.html adds. The box and
+    // the eye are one field: a single border with no line or corner between them, which turns
+    // red or glows as a whole.
     .signupform .toggle-sensitive-wrapper {
         flex-wrap: nowrap;
+        border-radius: .75rem;
 
-        .form-control { width: 1%; }
+        .form-control {
+            width: 1%;
+            border-inline-end: 0;
+            border-start-end-radius: 0;
+            border-end-end-radius: 0;
+
+            &:focus { box-shadow: none; }
+            &:focus + .toggle-sensitive-btn { border-color: #f8bd95; }
+            &.is-invalid + .toggle-sensitive-btn { border-color: var(--bs-form-invalid-border-color); }
+        }
+        &:has(.form-control:focus) { box-shadow: 0 0 0 .25rem rgba(240, 123, 42, .25); }
+        &:has(.form-control.is-invalid:focus) { box-shadow: 0 0 0 .25rem rgba(var(--bs-danger-rgb), .25); }
+
         .toggle-sensitive-btn {
             --bs-btn-bg: #f8f9fa;
             --bs-btn-border-color: var(--bs-border-color);
@@ -763,6 +777,8 @@ $ignite-catalog-description-lines: 2;
             --bs-btn-active-bg: #f8f9fa;
             --bs-btn-active-border-color: var(--bs-border-color);
             border-inline-start: none;
+            border-start-end-radius: .75rem;
+            border-end-end-radius: .75rem;
             color: #495057;
 
             &:focus,
