@@ -11,6 +11,10 @@
     if (params.get('dir') === 'rtl') {
         document.documentElement.dir = 'rtl';
     }
+    if (params.get('limit')) {
+        // What students see when staff have set a number of messages a day.
+        data.remaining = parseInt(params.get('limit'), 10);
+    }
     node.textContent = JSON.stringify(data);
 
     var remaining = data.remaining;
@@ -29,7 +33,9 @@
             reply.status = 'refused';
             return reply;
         }
-        remaining = Math.max(0, remaining - 1);
+        if (remaining > 0) {
+            remaining -= 1;
+        }
         reply.remaining = remaining;
         if (args.mode === 'draft') {
             reply.strength = 'You said clearly how Maya feels.';

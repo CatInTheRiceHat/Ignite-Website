@@ -964,14 +964,14 @@ namespace {
     alerts::budget(60000000, 50000000);
     check('one notice at four fifths and one when the budget is spent', array_map(static fn($message) => $message->name, $sent) === ['budget', 'budget']);
 
-    // 16. The chat: "Summarise this page" replaces Moodle's own AI button.
+    // 16. The chat: "Summarize this page" replaces Moodle's own AI button.
     reset_world();
     $USER = (object)['id' => 5, 'country' => 'PK'];
     $preferences = ['local_ignite_sol_notice' => access::NOTICE_VERSION];
     $ask = ['mode' => 'summary', 'message' => '', 'selection' => '', 'draft' => '', 'hintlevel' => 1, 'language' => 'Urdu', 'thread' => 0];
     service(['answer' => 'Maya lent a hoodie and wants it back.']);
     $result = chat::ask(context_module::$all[481], $ask);
-    check('a lesson kept in Google Docs can be summarised', $result['status'] === 'ok' && $result['answer'] === 'Maya lent a hoodie and wants it back.'
+    check('a lesson kept in Google Docs can be summarized', $result['status'] === 'ok' && $result['answer'] === 'Maya lent a hoodie and wants it back.'
         && $asked[0]['mode'] === 'summary' && str_contains($asked[0]['place']['content'], 'Maya lent her hoodie') && $asked[0]['language'] === 'Urdu');
     check('the exchange is logged for staff', count($DB->tables['local_ignite_sol_msg']) === 1 && reset($DB->tables['local_ignite_sol_msg'])->mode === 'summary'
         && $result['thread'] > 0 && $preferences['local_ignite_sol_lang'] === 'Urdu');
@@ -984,6 +984,22 @@ namespace {
         && !str_contains(json_encode($result['help']), '988'));
     $preferences = [];
     check('nothing is asked before the AI notice is agreed', chat::ask(context_module::$all[481], $ask)['status'] === 'needsack');
+
+    // Students are not held to a number of messages a day unless staff enter one.
+    $preferences = ['local_ignite_sol_notice' => access::NOTICE_VERSION];
+    $DB->used = 500;
+    service(['answer' => 'Sure.']);
+    $result = chat::ask(context_module::$all[481], ['mode' => 'ask', 'message' => 'One more question'] + $ask);
+    check('students are not limited to a number of messages a day', limits::remaining(5) === -1 && $result['status'] === 'ok' && $result['remaining'] === -1);
+    $config['dailylimit'] = 2;
+    $DB->used = 1;
+    $result = chat::ask(context_module::$all[481], ['mode' => 'ask', 'message' => 'And another'] + $ask);
+    check('a number that staff set still counts down', $result['status'] === 'ok' && $result['remaining'] === 0);
+    $DB->used = 2;
+    check('and pauses that student for the day when it is used up', chat::ask(context_module::$all[481], ['mode' => 'ask', 'message' => 'Again'] + $ask)['status'] === 'limited');
+    unset($config['dailylimit']);
+    $DB->used = 0;
+    $preferences = [];
 
     // The six launch courses are not all built alike: some assignments are handed in with a Submit button and have a
     // marking guide, some lessons are Lesson activities, and some forums let each student start one discussion.

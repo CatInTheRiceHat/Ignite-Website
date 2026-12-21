@@ -5,18 +5,26 @@ namespace local_ignite_sol;
 
 defined('MOODLE_INTERNAL') || die();
 
-/** Cost caps: a number of messages for each student in any 24 hours, and a monthly budget for everyone together. */
+/** Cost caps: a monthly budget for everyone together and, only when staff set one, a number of messages for each student in any 24 hours. */
 final class limits {
-    public const DEFAULT_DAILY = 30;
+    /** Zero means students are not limited to a number of messages. */
+    public const DEFAULT_DAILY = 0;
     public const DEFAULT_BUDGET = 50;
 
     public static function daily(): int {
-        return max(1, (int)(get_config('local_ignite_sol', 'dailylimit') ?: self::DEFAULT_DAILY));
+        $set = get_config('local_ignite_sol', 'dailylimit');
+        return max(0, (int)($set === false ? self::DEFAULT_DAILY : $set));
     }
 
-    /** Messages the student may still send. Only answered ones count, so a failed try costs them nothing. */
+    /**
+     * Messages the student may still send, or -1 when there is no limit. Only answered ones count, so a failed try
+     * costs them nothing.
+     */
     public static function remaining(int $userid, ?int $now = null): int {
         global $DB;
+        if (!self::daily()) {
+            return -1;
+        }
         $used = $DB->count_records_select('local_ignite_sol_msg',
             "userid = ? AND timecreated > ? AND status IN ('ok', 'refused')", [$userid, ($now ?? time()) - DAYSECS]);
         return max(0, self::daily() - $used);

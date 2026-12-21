@@ -54,7 +54,7 @@ if ($hassiteconfig) {
             $name('humanhelp'), $name('humanhelp_desc'), 'mailto:ignitefindyourfire@gmail.com', PARAM_RAW_TRIMMED, 60));
 
         $settings->add(new admin_setting_configtext('local_ignite_sol/dailylimit', $name('dailylimit'),
-            $name('dailylimit_desc'), \local_ignite_sol\limits::DEFAULT_DAILY, '/^[1-9][0-9]{0,3}$/', 5));
+            $name('dailylimit_desc'), \local_ignite_sol\limits::DEFAULT_DAILY, '/^[0-9]{1,4}$/', 5));
         $settings->add(new admin_setting_configtext('local_ignite_sol/monthlybudget', $name('monthlybudget'),
             $name('monthlybudget_desc'), \local_ignite_sol\limits::DEFAULT_BUDGET, '/^[0-9]{1,6}$/', 7));
         $settings->add(new admin_setting_configtext('local_ignite_sol/retentiondays', $name('retentiondays'),

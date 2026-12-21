@@ -43,7 +43,7 @@ final class ask extends external_api {
             'question' => new external_value(PARAM_RAW, 'Draft feedback: one question'),
             'concern' => new external_value(PARAM_ALPHA, 'none, support or urgent'),
             'thread' => new external_value(PARAM_INT, 'The conversation this exchange belongs to'),
-            'remaining' => new external_value(PARAM_INT, 'Messages the student may still send today'),
+            'remaining' => new external_value(PARAM_INT, 'Messages the student may still send today, or -1 when there is no limit'),
             'help' => new external_multiple_structure(new external_single_structure([
                 'name' => new external_value(PARAM_TEXT, 'Service name'),
                 'contact' => new external_value(PARAM_TEXT, 'How to reach it'),

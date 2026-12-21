@@ -226,7 +226,8 @@
     });
     var meta = el('p', {'class': 'ignite-sol-meta'});
     function showMeta() {
-        meta.textContent = T.remaining.replace('{n}', String(state.remaining)) + ' · ' + T.disclaimer;
+        // A count shows only when staff have set a number of messages a day.
+        meta.textContent = (state.remaining >= 0 ? T.remaining.replace('{n}', String(state.remaining)) + ' · ' : '') + T.disclaimer;
     }
     var controls = el('div', {'class': 'ignite-sol-controls', hidden: !state.acknowledged}, [draftForm, chips, composer,
         el('div', {'class': 'ignite-sol-language'}, [el('label', {'for': 'ignite-sol-language', text: T.language}), language]), meta]);

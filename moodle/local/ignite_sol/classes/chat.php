@@ -20,7 +20,7 @@ final class chat {
     /** The shape every answer to the browser has. */
     public static function result(string $status, array $with = []): array {
         return $with + ['status' => $status, 'answer' => '', 'strength' => '', 'improve' => '', 'question' => '',
-            'concern' => 'none', 'thread' => 0, 'remaining' => 0, 'help' => []];
+            'concern' => 'none', 'thread' => 0, 'remaining' => -1, 'help' => []];
     }
 
     public static function ask(\context $context, array $params): array {
@@ -52,7 +52,7 @@ final class chat {
         if ($mode === 'translate' && $language === '') {
             return self::result('needslanguage', $state);
         }
-        if ($remaining <= 0) {
+        if ($remaining === 0) {
             return self::result('limited', $state);
         }
         if (limits::state(limits::spent(), limits::budget()) === 'over') {
@@ -103,7 +103,7 @@ final class chat {
         $feedback = $reply['feedback'] ?: ['strength' => '', 'improve' => '', 'question' => ''];
         $row->answer = $reply['feedback'] ? implode("\n\n", $feedback) : $reply['answer'];
         $state['thread'] = self::keep($row);
-        $state['remaining'] = max(0, $remaining - 1);
+        $state['remaining'] = $remaining < 0 ? -1 : max(0, $remaining - 1);
 
         if ($reply['concern'] === 'urgent') {
             alerts::safeguarding($state['thread'], $place['course']);
@@ -158,7 +158,7 @@ final class chat {
             return 'I shared a draft of my work and asked for feedback.';
         }
         if ($row->mode === 'summary') {
-            return 'Summarise this page for me.';
+            return 'Summarize this page for me.';
         }
         if ($row->mode === 'stuck') {
             return trim("I'm stuck. " . text::clip($question, 1500));

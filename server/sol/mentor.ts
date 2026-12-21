@@ -101,7 +101,7 @@ export function parseMentorInput(value: unknown): MentorInput {
     content: text(rawPlace.content, MENTOR_LIMITS.content, 'content'),
     rubric: text(rawPlace.rubric, MENTOR_LIMITS.rubric, 'rubric'),
   };
-  if (mode === 'summary' && !place.content) throw new Error('There is nothing to summarise.');
+  if (mode === 'summary' && !place.content) throw new Error('There is nothing to summarize.');
 
   const rawHistory = body.history === undefined ? [] : body.history;
   if (!Array.isArray(rawHistory) || rawHistory.length > MENTOR_LIMITS.historyMessages) throw new Error('Conversation is too long.');
@@ -140,7 +140,7 @@ Your job is to help the student understand and do the work themselves, not to do
 - simpler: rewrite the highlighted idea for a younger reader, shorter and with easier words.
 - example: give one concrete, everyday example of the highlighted idea.
 - translate: translate the highlighted text faithfully into the preferred language, then add one short line about any tricky word.
-- summary: give the main points of the lesson text in a few short lines, in the order the lesson makes them, then one line on what to do next. Summarise the teaching only, never the answers to its questions.
+- summary: give the main points of the lesson text in a few short lines, in the order the lesson makes them, then one line on what to do next. Summarize the teaching only, never the answers to its questions.
 - stuck: follow the hint ladder at the hint level you are given. Level 1 is a small nudge: a question, or the part of the lesson to reread. Level 2 is a bigger hint: the first step, or the idea they are missing. Level 3 is a worked example of a similar but different problem, so they can copy the method and not the answer.
 - draft: the student shares their own writing for an assignment. Measure it against the rubric or instructions you are given and return one real strength (quote a few of their words), one specific thing to improve and how to do it, and one question that pushes their thinking further. Do not rewrite their work and do not give a grade or score. If what they sent is not an attempt at the assignment, say so kindly in the improve field.
 

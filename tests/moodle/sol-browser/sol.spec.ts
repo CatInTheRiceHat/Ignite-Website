@@ -50,11 +50,21 @@ test('first use: says it is an AI, help works before agreeing, then greets', asy
   expect((await requests(page)).map(request => request.methodname)).toEqual(['local_ignite_sol_acknowledge']);
 });
 
-test('asking: Enter sends, the count goes down, and answers are plain text', async ({ page }, info) => {
+test('when staff set a number of messages a day, the count shows and goes down', async ({ page }) => {
+  await open(page, '?seen=1&limit=3');
+  const dialog = page.getByRole('dialog', { name: 'Sol' });
+  await expect(dialog.getByText('3 messages left today · Sol is an AI and can be wrong.')).toBeVisible();
+  const box = dialog.getByPlaceholder('Ask about this lesson');
+  await box.fill('What should Maya say?');
+  await box.press('Enter');
+  await expect(dialog.getByText('2 messages left today', { exact: false })).toBeVisible();
+});
+
+test('asking: Enter sends, no message count is shown, and answers are plain text', async ({ page }, info) => {
   await open(page);
   const dialog = page.getByRole('dialog', { name: 'Sol' });
   const box = dialog.getByPlaceholder('Ask about this lesson');
-  await expect(dialog.getByText('30 messages left today · Sol is an AI and can be wrong.')).toBeVisible();
+  await expect(dialog.locator('.ignite-sol-meta')).toHaveText('Sol is an AI and can be wrong.');
   await box.fill('What should Maya say?');
   await box.press('Shift+Enter');
   expect((await requests(page)).length).toBe(0);
@@ -63,7 +73,7 @@ test('asking: Enter sends, the count goes down, and answers are plain text', asy
   await expect(dialog.getByText('Sol is thinking…')).toBeVisible();
   await expect(dialog.getByRole('button', { name: 'Send' })).toBeDisabled();
   await expect(dialog.getByText('Good question! Think about how Maya feels', { exact: false })).toBeVisible();
-  await expect(dialog.getByText('29 messages left today', { exact: false })).toBeVisible();
+  await expect(dialog.locator('.ignite-sol-meta')).toHaveText('Sol is an AI and can be wrong.');
   await expect(box).toHaveValue('');
   const sent = (await requests(page))[0];
   expect(sent.args).toMatchObject({ contextid: 7481, mode: 'ask', message: 'What should Maya say?', thread: 0, hintlevel: 1, language: '' });
@@ -139,7 +149,7 @@ test('highlighting before the first-use notice carries on once it is agreed', as
   await expect(dialog.getByRole('button', { name: 'OK, I understand' })).toBeVisible();
   expect((await requests(page)).length).toBe(0);
   await dialog.getByRole('button', { name: 'OK, I understand' }).click();
-  await expect(dialog.getByText('Simpler: “Maya lent her favourite hoodie', { exact: false })).toBeVisible();
+  await expect(dialog.getByText('Simpler: “Maya lent her favorite hoodie', { exact: false })).toBeVisible();
   expect((await requests(page)).map(request => request.args.mode ?? 'acknowledge')).toEqual(['acknowledge', 'simpler']);
 });
 
@@ -157,7 +167,7 @@ test('the hint ladder gives a nudge, a bigger hint, then a similar example', asy
   expect((await requests(page)).map(request => [request.args.mode, request.args.hintlevel])).toEqual([['stuck', 1], ['stuck', 2], ['stuck', 3]]);
   await page.screenshot({ path: 'test-results/sol-panel-' + info.project.name + '-stuck.png' });
 
-  await dialog.getByRole('button', { name: 'Summarise this page' }).click();
+  await dialog.getByRole('button', { name: 'Summarize this page' }).click();
   await expect(dialog.getByText('Maya lent Sam her hoodie and he has not given it back.', { exact: false })).toBeVisible();
   await expect(dialog.getByRole('button', { name: 'Check my draft' })).toHaveCount(0);
 });

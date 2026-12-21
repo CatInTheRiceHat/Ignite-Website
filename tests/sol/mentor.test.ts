@@ -216,7 +216,7 @@ describe('summaries, handed-in work and forum posts', () => {
     ]) expect(() => parseMentorInput(bad)).toThrow();
   });
 
-  it('summarises the page the student has open', async () => {
+  it('summarizes the page the student has open', async () => {
     const upstream = mockFetch(provider({ answer: 'Boundaries are limits. Next: try the case study.', concern: 'none' }));
     const reply = await (await post(await start(upstream), envelope({ mode: 'summary', place }))).json();
     expect(reply.answer).toContain('Boundaries'); expect(reply.verdict).toBe('');
