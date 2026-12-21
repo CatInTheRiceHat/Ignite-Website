@@ -85,6 +85,10 @@ $ignite-catalog-description-lines: 2;
         margin-inline: auto;
     }
 
+    // No tab row (Category, More) under the title. Its links are staff tools,
+    // which stay reachable from Site administration > Courses.
+    .secondary-navigation { display: none; }
+
     .page-header-headings h1 {
         color: $ignite-catalog-ink;
         font-family: "Rammetto One", $ignite-catalog-heading;

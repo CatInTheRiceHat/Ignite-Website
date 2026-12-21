@@ -286,7 +286,6 @@ $string['dash_yourlearning'] = 'Your learning';
 $string['dash_upnext'] = 'Up next';
 $string['dash_noprimary'] = 'No next activity is available right now. You can review your course or explore what comes next.';
 $string['dash_selectionunavailable'] = 'Your selected course is not currently available. Showing another accessible enrollment when possible.';
-$string['dash_resume'] = 'Resume getting started';
 $string['dash_viewcourse'] = 'Open course and requirements';
 $string['dash_start'] = 'Find your first course';
 $string['dash_noenrolment'] = 'You have no accessible active enrollments yet. Recommended courses open their normal enrollment options. You can also explore the course catalog.';

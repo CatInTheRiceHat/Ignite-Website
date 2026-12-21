@@ -140,6 +140,14 @@ it('leaves the form alone from launch onward', () => {
   expect(bodyClasses.size).toBe(0);
 });
 
+it('keeps the launch time where the launch gate plugin reads it', () => {
+  // moodle/local/ignite_launchgate refuses student logins until the time on this line of the deployed script.
+  const gate = readFileSync(new URL('../../moodle/local/ignite_launchgate/classes/gate.php', import.meta.url), 'utf8');
+  expect(gate).toContain(String.raw`LAUNCH_PATTERN = '/const launch = new Date\(\'([^\']+)\'\);/'`);
+  const found = source.match(/const launch = new Date\('([^']+)'\);/);
+  expect(new Date(found![1]).getTime()).toBe(launch.getTime());
+});
+
 it('does not add a second announcement if the enhancement runs again', () => {
   const { state, context } = mount();
   const first = state.lock;
