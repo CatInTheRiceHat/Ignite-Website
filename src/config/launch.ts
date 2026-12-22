@@ -6,6 +6,8 @@ export const COURSE_LAUNCH_DAY = new Intl.DateTimeFormat('en-US', {
   timeZone: 'America/Los_Angeles', month: 'long', day: 'numeric',
 }).format(COURSE_LAUNCH);
 
+export const coursesAreOpen = (now = Date.now()) => now >= COURSE_LAUNCH.getTime();
+
 // After launch the home page popup announces the open courses for a week, then stops appearing.
 export const COURSE_LAUNCH_NEWS_ENDS = new Date(COURSE_LAUNCH.getTime() + 7 * 86_400_000);
 

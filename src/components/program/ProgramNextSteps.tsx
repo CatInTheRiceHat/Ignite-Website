@@ -1,7 +1,7 @@
 import { RedirectArrow } from '../ui/redirect-arrow';
 import { Link } from 'react-router-dom';
 import { programCopy } from '../../data/program';
-import { LEARNING_HUB_URL, STUDENT_PREENROLLMENT_URL } from '../../lib/links';
+import { ENROLL_PATH, LEARNING_HUB_URL } from '../../lib/links';
 
 const ProgramNextSteps = () => (
   <section className="py-24 bg-white rounded-t-[4rem]" aria-labelledby="program-next-steps-heading">
@@ -9,13 +9,13 @@ const ProgramNextSteps = () => (
       <h2 id="program-next-steps-heading" className="text-4xl font-rammetto text-[var(--primary-orange)] mb-6">Ready to Find Your Fire?</h2>
       <p className="text-lg text-[var(--text-light)] max-w-2xl mx-auto leading-relaxed mb-4">{programCopy.availability}</p>
       <p className="text-lg text-[var(--text-light)] max-w-2xl mx-auto leading-relaxed mb-8">
-        Fill out the student pre-enrollment form to get started.
+        Creating an account is free. We never ask for a card.
       </p>
       <div className="flex flex-wrap justify-center gap-4">
-        <a href={STUDENT_PREENROLLMENT_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 bg-[var(--primary-orange)] text-white px-8 py-4 rounded-full hover:scale-105 active:scale-95 transition-all shadow-button-depth font-sans font-bold text-button">
+        <Link to={ENROLL_PATH} className="inline-flex items-center justify-center gap-2 bg-[var(--primary-orange)] text-white px-8 py-4 rounded-full hover:scale-105 active:scale-95 transition-all shadow-button-depth font-sans font-bold text-button">
           Enroll Now
           <RedirectArrow />
-        </a>
+        </Link>
         <a href={LEARNING_HUB_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 bg-orange-50 text-[var(--text-charcoal)] px-8 py-4 rounded-full hover:bg-orange-100 transition-colors font-sans font-bold text-button">
           Learning Hub
           <RedirectArrow />

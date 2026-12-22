@@ -2,8 +2,9 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { featuredCourse } from '../config/courseDemo';
 import { courseCounts, courseFields, courseFormats, developmentCourses, programCopy, type CourseField, type CourseFormat, type DevelopmentCourse } from '../data/program';
+import { COURSE_LAUNCH_DAY, coursesAreOpen } from '../config/launch';
 import ProgramNextSteps from '../components/program/ProgramNextSteps';
-import { STUDENT_PREENROLLMENT_URL } from '../lib/links';
+import { ENROLL_PATH } from '../lib/links';
 import { RedirectArrow } from '../components/ui/redirect-arrow';
 
 const CourseCard = ({ course }: { course: DevelopmentCourse }) => {
@@ -24,7 +25,7 @@ const CourseCard = ({ course }: { course: DevelopmentCourse }) => {
       <div className="grid min-h-[22rem] min-w-0 flex-1 grid-cols-[minmax(0,1fr)] grid-rows-[1.5rem_3.5rem_minmax(4.5rem,1fr)_auto] gap-4 p-6 sm:p-8">
         <div className="flex gap-2 whitespace-nowrap text-xs font-bold text-[var(--text-charcoal)]">
           <span className="rounded-full bg-orange-100 px-3 py-1">{courseFormats[course.format].label}</span>
-          <span className="rounded-full bg-[var(--bg-cream)] px-3 py-1">In development</span>
+          <span className="rounded-full bg-[var(--bg-cream)] px-3 py-1">{!course.launch ? 'In development' : coursesAreOpen() ? 'Open now' : `Opens ${COURSE_LAUNCH_DAY}`}</span>
         </div>
         <h4 className="line-clamp-2 text-xl font-bold text-[var(--text-charcoal)] leading-snug" title={course.title}>{course.title}</h4>
         <div className="min-h-0 overflow-hidden">
@@ -79,12 +80,12 @@ const Program = () => {
         <div className="container mx-auto px-4 relative z-10">
           <h1 className="text-5xl md:text-7xl font-rammetto text-white">The Program</h1>
           <p className="text-xl md:text-2xl opacity-90 mt-4">Practical life skills. Two ways to learn.</p>
-          <p className="max-w-2xl mx-auto mt-6 text-lg leading-relaxed">Live and independent courses are being developed. Explore what’s planned below.</p>
-          <p className="mt-6 text-lg font-bold">Student pre-enrollment is now open.</p>
-          <a href={STUDENT_PREENROLLMENT_URL} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-4 text-[var(--primary-orange)] shadow-lg transition-transform hover:scale-105 active:scale-95 font-sans font-bold text-button">
+          <p className="max-w-2xl mx-auto mt-6 text-lg leading-relaxed">{coursesAreOpen() ? 'Our first six courses are open now.' : `Our first six courses open ${COURSE_LAUNCH_DAY}.`} Learn at your own pace, with Sol, our AI mentor, there when you get stuck.</p>
+          <p className="mt-6 text-lg font-bold">Create your free account now.</p>
+          <Link to={ENROLL_PATH} className="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-4 text-[var(--primary-orange)] shadow-lg transition-transform hover:scale-105 active:scale-95 font-sans font-bold text-button">
             Enroll Now
             <RedirectArrow />
-          </a>
+          </Link>
         </div>
       </section>
 
@@ -101,14 +102,14 @@ const Program = () => {
         <section className="px-4 pt-20 pb-8 md:pt-24 md:pb-12 relative z-10" aria-labelledby="formats-heading">
           <div className="max-w-7xl mx-auto">
             <div className="mx-auto mb-12 max-w-4xl rounded-3xl bg-white/90 p-6 text-center shadow-xl backdrop-blur-sm md:p-8">
-              <h2 id="formats-heading" className="text-balance text-3xl/[1.4] md:text-5xl/[1.4] font-rammetto text-[var(--primary-orange)]">Two Planned Formats</h2>
+              <h2 id="formats-heading" className="text-balance text-3xl/[1.4] md:text-5xl/[1.4] font-rammetto text-[var(--primary-orange)]">Two Ways to Learn</h2>
               <p className="text-[var(--text-light)] text-lg mt-6 max-w-3xl mx-auto leading-relaxed">{programCopy.direction}</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {Object.entries(courseFormats).map(([key, item]) => (
                 <article key={key} className="bg-white rounded-[2rem] overflow-hidden shadow-md">
                   <div className="bg-[var(--primary-orange)] px-8 py-5">
-                    <p className="text-sm font-bold text-white">Planned · {item.technicalLabel}</p>
+                    <p className="text-sm font-bold text-white">{key === 'live' && 'Planned · '}{item.technicalLabel}</p>
                     <h3 className="text-2xl font-bold text-white mt-1">{item.label} · {item.duration}</h3>
                   </div>
                   <div className="p-8">
@@ -129,8 +130,8 @@ const Program = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {[
                 { icon: '/mascots/Research.webp', title: 'Learn & Practice', desc: 'The independent plans pair weekly lessons with practice and quizzes. Live plans include guided activities and discussion.' },
-                { icon: '/mascots/Mentors.webp', title: 'Feedback & Revision', desc: 'The draft formats include feedback so students can improve their applied work. Support details will vary by course.' },
-                { icon: '/mascots/Project.webp', title: 'A Final Project', desc: 'Both planned formats build toward a final project that shows how students can use what they learn.' },
+                { icon: '/mascots/Mentors.webp', title: 'Feedback & Revision', desc: 'Both formats include feedback so students can improve their applied work. Support details will vary by course.' },
+                { icon: '/mascots/Project.webp', title: 'A Final Project', desc: 'Both formats build toward a final project that shows how students can use what they learn.' },
               ].map((item) => (
                 <div key={item.title} className="bg-[rgba(26,26,46,0.82)] backdrop-blur-md rounded-[2rem] p-8 text-center shadow-lg border border-white/30">
                   <img src={item.icon} alt="" className="h-14 w-14 mx-auto object-contain mb-5" loading="lazy" />
@@ -146,8 +147,8 @@ const Program = () => {
       <section id="course-catalog" className="px-4 py-20 md:py-24 scroll-mt-48" aria-labelledby="catalog-heading">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-10">
-            <h2 id="catalog-heading" className="text-3xl md:text-5xl font-rammetto text-[var(--primary-orange)]">Courses in Development</h2>
-            <p className="text-[var(--text-light)] text-lg mt-6 max-w-2xl mx-auto">{courseCounts.all} course plans: {courseCounts.live} live and {courseCounts.independent} independent. Every course below is in development.</p>
+            <h2 id="catalog-heading" className="text-3xl md:text-5xl font-rammetto text-[var(--primary-orange)]">Our Courses</h2>
+            <p className="text-[var(--text-light)] text-lg mt-6 max-w-2xl mx-auto">Six courses {coursesAreOpen() ? 'are open now' : `open ${COURSE_LAUNCH_DAY}`}. The other {courseCounts.all - courseCounts.launch} are in development.</p>
           </div>
           <div role="group" aria-label="Filter courses by field" className="flex flex-wrap justify-center gap-3 mb-4">
             {[{ id: 'all', label: 'All fields' }, ...courseFields].map((group) => (
@@ -156,7 +157,7 @@ const Program = () => {
               </button>
             ))}
           </div>
-          <div role="group" aria-label="Filter courses by planned format" className="flex flex-wrap justify-center gap-3 mb-6">
+          <div role="group" aria-label="Filter courses by format" className="flex flex-wrap justify-center gap-3 mb-6">
             {filters.map((filter) => (
               <button key={filter.value} type="button" aria-pressed={format === filter.value} aria-controls="development-courses" onClick={() => setFormat(filter.value)} className={`min-h-12 px-6 py-3 rounded-full font-bold border-2 transition-colors ${format === filter.value ? 'bg-[var(--text-charcoal)] border-[var(--text-charcoal)] text-white' : 'bg-white border-orange-200 text-[var(--text-charcoal)] hover:bg-orange-50'}`}>
                 {filter.label} ({formatCounts[filter.value]})
@@ -164,7 +165,7 @@ const Program = () => {
             ))}
           </div>
           <p role="status" aria-live="polite" aria-atomic="true" className="text-center text-[var(--text-light)] mb-8">
-            Showing {visibleCourses.length} {format === 'all' ? '' : `${courseFormats[format].label.toLowerCase()} `}{visibleCourses.length === 1 ? 'course' : 'courses'} in development.
+            Showing {visibleCourses.length} {format === 'all' ? '' : `${courseFormats[format].label.toLowerCase()} `}{visibleCourses.length === 1 ? 'course' : 'courses'}.
           </p>
           <div id="development-courses" className="space-y-12">
             {visibleGroups.map((group) => (

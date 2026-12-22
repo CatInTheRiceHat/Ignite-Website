@@ -1,6 +1,6 @@
 import { RedirectArrow } from '../ui/redirect-arrow';
 import { Link } from 'react-router-dom';
-import { LEARNING_HUB_URL, INTERN_FORM_URL, REFERRAL_PAGE_PATH, REFERRAL_PORTAL_URL, STUDENT_PREENROLLMENT_URL } from '../../lib/links';
+import { ENROLL_PATH, LEARNING_HUB_URL, INTERN_FORM_URL, REFERRAL_PAGE_PATH, REFERRAL_PORTAL_URL } from '../../lib/links';
 import { RECORDS_PAGE } from '../../config/records';
 
 const Footer = () => {
@@ -40,10 +40,10 @@ const Footer = () => {
             </p>
 
             <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-4">
-              <a href={STUDENT_PREENROLLMENT_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 bg-white text-[var(--primary-orange)] px-8 py-4 rounded-full hover:scale-105 active:scale-95 transition-all shadow-lg font-sans font-bold text-button">
+              <Link to={ENROLL_PATH} className="inline-flex items-center justify-center gap-2 bg-white text-[var(--primary-orange)] px-8 py-4 rounded-full hover:scale-105 active:scale-95 transition-all shadow-lg font-sans font-bold text-button">
                 Enroll Now
                 <RedirectArrow />
-              </a>
+              </Link>
               <a
                 href={LEARNING_HUB_URL}
                 target="_blank"
@@ -85,7 +85,7 @@ const Footer = () => {
               <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-white/70">Program</h2>
               <div className="mt-5 grid gap-3 text-lg font-semibold text-white/90">
                 <p>Live &amp; independent plans</p>
-                <p>Courses in development</p>
+                <p>Six self-paced courses</p>
                 <p>Free learning mission</p>
                 <Link to="/program" className="underline underline-offset-4">For all students</Link>
               </div>

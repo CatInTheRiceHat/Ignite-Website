@@ -18,7 +18,7 @@ it('indexes every public page in a fresh production process without router or de
   });
   expect(result.error).toBeUndefined();
   expect(result.status, result.stderr).toBe(0);
-  expect(result.stdout).toContain('Indexed 9 public website pages for Sol.');
+  expect(result.stdout).toContain('Indexed 10 public website pages for Sol.');
   expect(result.stderr).not.toMatch(/vite:dep-scan|Cannot destructure|Request is outdated/);
 }, 35000);
 

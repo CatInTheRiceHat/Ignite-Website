@@ -1,9 +1,10 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Lock, LockOpen, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { COURSE_LAUNCH, COURSE_LAUNCH_DAY, COURSE_LAUNCH_NEWS_ENDS, LAUNCH_POPUP_ENABLED } from '../../config/launch';
 import { timeUntil } from '../../lib/countdown';
-import { LEARNING_HUB_SIGNUP_URL, STUDENT_PREENROLLMENT_URL } from '../../lib/links';
+import { ENROLL_PATH, LEARNING_HUB_SIGNUP_URL } from '../../lib/links';
 import { RedirectArrow } from '../ui/redirect-arrow';
 
 const launch = COURSE_LAUNCH.getTime();
@@ -128,7 +129,7 @@ export default function LaunchPopup() {
         <a href={LEARNING_HUB_SIGNUP_URL} target="_blank" rel="noopener noreferrer" className="rounded font-bold text-[var(--primary-orange)] underline underline-offset-4">Learning Hub</a>, free for every student.
       </p>
       {units
-        ? <a href={STUDENT_PREENROLLMENT_URL} target="_blank" rel="noopener noreferrer" onClick={close} className={buttonStyles}>Enroll Now<RedirectArrow /></a>
+        ? <Link to={ENROLL_PATH} onClick={close} className={buttonStyles}>Enroll Now<RedirectArrow /></Link>
         : <a href={LEARNING_HUB_SIGNUP_URL} target="_blank" rel="noopener noreferrer" onClick={close} className={buttonStyles}>Go to the Learning Hub<RedirectArrow /></a>}
     </div>
     <button type="button" onClick={close} aria-label="Close" className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-[var(--text-charcoal)] shadow-md transition-colors hover:bg-white">

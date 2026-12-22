@@ -1,5 +1,5 @@
 import { destinations, type DestinationId } from '../../src/sol/shared/destinations.js';
-import { courseCounts, courseFormats, developmentCourses, programCopy } from '../../src/data/program.js';
+import { courseCounts, launchCourses, courseFormats, developmentCourses, programCopy } from '../../src/data/program.js';
 import { teamMembers } from '../../src/data/mentors.js';
 import { internRoles } from '../../src/data/internRoles.js';
 import { siteContent } from './site-content.js';
@@ -38,17 +38,17 @@ export const knowledge: KnowledgeEntry[] = [
   {
     id: 'format', destinationIds: ['program', 'faq'], source: 'src/pages/FAQ.tsx; src/data/program.ts',
     keywords: ['program', 'online', 'zoom', 'where', 'location', 'weeks', 'duration', 'schedule', 'summer', 'live', 'independent', 'asynchronous', 'synchronous', 'format', 'formats', 'time', 'commitment'],
-    facts: `Both developing formats are planned online. Live: ${courseFormats.live.duration}; ${courseFormats.live.commitment} Independent: ${courseFormats.independent.duration}; ${courseFormats.independent.commitment} Both draft formats build toward a final project, with practice, feedback and revision. ${programCopy.availability} The three-week Summer 2026 program is historical, not an upcoming schedule.`,
+    facts: `Both formats are online. The first courses to open are independent; live courses are planned. Live: ${courseFormats.live.duration}; ${courseFormats.live.commitment} Independent: ${courseFormats.independent.duration}; ${courseFormats.independent.commitment} Both draft formats build toward a final project, with practice, feedback and revision. ${programCopy.availability} The three-week Summer 2026 program is historical, not an upcoming schedule.`,
   },
   {
     id: 'courses', destinationIds: ['program'], source: 'src/pages/Program.tsx; src/data/program.ts',
     keywords: ['course', 'courses', 'classes', 'learn', 'ai', 'research', 'design', 'communication', 'productivity', 'project', 'financial', 'money', 'physics', 'astronomy', 'python', 'scratch', 'game', 'leadership', 'cybersecurity', 'safety', 'career', 'stress', 'resilience', 'storytelling', 'marketing', 'civic', 'relationships', 'emergency', 'entrepreneurship'],
-    facts: `The catalog has ${courseCounts.all} courses in development: ${courseCounts.live} live and ${courseCounts.independent} independent. Plans: ${developmentCourses.map(course => `${course.title} (${course.format})${course.instructors?.length ? `; course team: ${course.instructors.map(instructor => `${instructor.name}${instructor.grades ? ` (Grades ${instructor.grades})` : ''}`).join(', ')}` : ''}`).join('; ')}. ${programCopy.availability}`,
+    facts: `The catalog has ${courseCounts.all} courses: ${courseCounts.live} live and ${courseCounts.independent} independent. The first ${courseCounts.launch} to open are ${launchCourses.map(course => `${course.title} (${course.launch!.grades})`).join('; ')}. Every other course is still in development with no confirmed date. Full catalog: ${developmentCourses.map(course => `${course.title} (${course.format})${course.instructors?.length ? `; course team: ${course.instructors.map(instructor => `${instructor.name}${instructor.grades ? ` (Grades ${instructor.grades})` : ''}`).join(', ')}` : ''}`).join('; ')}. ${programCopy.availability}`,
   },
   {
-    id: 'student-faq', destinationIds: ['apply', 'faq', 'program', 'contact'], source: 'src/pages/FAQ.tsx; src/data/program.ts; src/lib/links.ts',
+    id: 'student-faq', destinationIds: ['apply', 'faq', 'program', 'contact'], source: 'src/pages/FAQ.tsx; src/data/program.ts; src/pages/Enroll.tsx',
     keywords: ['apply', 'application', 'student', 'grade', 'eligible', 'eligibility', 'experience', 'grades', 'fee', 'tuition', 'certificate', 'enroll', 'enrollment', 'pre-enrollment', 'preenrollment', 'sign up'],
-    facts: `Summer 2026 was free; the developing courses are planned as free learning opportunities. ${programCopy.eligibility} Course-specific grade ranges and prerequisites are listed in the Program course descriptions. Physics & Astronomy needs no previous experience or advanced math. Completion requirements and certificates still need confirmation. Student pre-enrollment is now open through the Fillout form at ${destinations.apply.url}. Offer the apply destination for student pre-enrollment and refer to the website's Enroll Now buttons. Courses are still in development; launch dates and class schedules are being planned. The learning hub is a Moodle sign-in page, not an enrollment form. Intern applications are separate.`,
+    facts: `Every Ignite course is free, with no card needed. ${programCopy.eligibility} Course-specific grade ranges and prerequisites are listed in the Program course descriptions. Physics & Astronomy needs no previous experience or advanced math. Certificates still need confirmation. ${programCopy.availability} To enroll, read the enrollment page at ${destinations.apply.path} and press Create free account; offer the apply destination and refer to the website's Enroll Now buttons. The old pre-enrollment form did not create an account, so students who filled it out still need one. The learning hub is where students with an account log in. Intern applications are separate.`,
   },
   {
     id: 'founders', destinationIds: ['team', 'about'], source: 'src/data/mentors.ts; src/pages/Mentors.tsx',

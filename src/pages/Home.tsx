@@ -15,7 +15,7 @@ import {
 import BlurFade from '../components/ui/blur-fade';
 import FadingCarousel from '../components/ui/fading-carousel';
 import { programCopy } from '../data/program';
-import { STUDENT_PREENROLLMENT_URL } from '../lib/links';
+import { ENROLL_PATH } from '../lib/links';
 import FeaturedCourse from '../components/program/FeaturedCourse';
 import LaunchPopup from '../components/program/LaunchPopup';
 
@@ -154,12 +154,12 @@ const Home = () => {
           </BlurFade>
           <BlurFade delay={0.25}>
             <div className="flex flex-wrap gap-4 justify-center">
-              <a href={STUDENT_PREENROLLMENT_URL} target="_blank" rel="noopener noreferrer" className="inline-flex w-full max-w-xs items-center justify-center gap-2 bg-[var(--primary-orange)] shadow-button-depth text-white hover:bg-[var(--primary-orange-dark)] px-8 py-5 rounded-full hover:scale-105 active:scale-95 transition-transform sm:w-auto sm:px-10 font-sans font-bold text-button">
+              <Link to={ENROLL_PATH} className="inline-flex w-full max-w-xs items-center justify-center gap-2 bg-[var(--primary-orange)] shadow-button-depth text-white hover:bg-[var(--primary-orange-dark)] px-8 py-5 rounded-full hover:scale-105 active:scale-95 transition-transform sm:w-auto sm:px-10 font-sans font-bold text-button">
                 Enroll Now
                 <RedirectArrow />
-              </a>
+              </Link>
               <Link to="/program" className="w-full max-w-xs bg-white text-[var(--primary-orange-dark)] px-8 py-5 rounded-full hover:scale-105 active:scale-95 transition-transform sm:w-auto sm:px-10 font-sans font-bold text-button">
-                Explore Course Plans
+                Explore Courses
               </Link>
             </div>
           </BlurFade>
@@ -260,7 +260,7 @@ const Home = () => {
             autoPlay={false}
             items={[
               { image: '/mascots/Grades.webp',  title: 'All Students', desc: programCopy.eligibility },
-              { image: '/mascots/Zoom.webp',    title: 'Online Learning Plans', desc: 'We are developing live and independent online courses. Student pre-enrollment is open; launch dates and class schedules are still being planned.' },
+              { image: '/mascots/Zoom.webp',    title: 'Learn Online', desc: programCopy.availability },
               { image: '/mascots/Curious.webp', title: 'Curious Students', desc: "You do not need to know what you want to do yet." },
             ]}
           />

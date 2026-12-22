@@ -4,7 +4,7 @@ import { courseCounts, programCopy } from '../data/program';
 
 export const defaultMetadata = {
   title: 'Ignite Education',
-  description: 'Ignite Education is a student-led team building free courses in practical life skills. Explore our course plans and pre-enroll.',
+  description: 'Free online courses in practical life skills, built by students. Learn about money, leadership, friendships and more at your own pace.',
 };
 
 export const notFoundMetadata = {
@@ -13,17 +13,18 @@ export const notFoundMetadata = {
 };
 
 const confirmationMetadata = {
-  title: 'Confirmation | Ignite Education',
-  description: 'Thank you for pre-enrolling with Ignite. Find out what happens next and explore our free courses in practical life skills.',
+  title: 'Your Account Is Ready | Ignite Education',
+  description: 'Welcome to Ignite. Choose your first free course and start with Week 1.',
 };
 
 export const pageMetadata: Record<string, { title: string; description: string }> = {
   '/': defaultMetadata,
   '/about': { title: 'About | Ignite Education', description: `Meet the student-led initiative building free practical life skills learning. ${programCopy.expansion}` },
   '/team': { title: 'Team | Ignite Education', description: 'Meet the students, co-founders, directors, and interns building Ignite Education’s free practical life skills courses.' },
-  '/program': { title: 'Program | Ignite Education', description: `Explore ${courseCounts.all} courses in development: ${courseCounts.live} live and ${courseCounts.independent} independent. Student pre-enrollment is open; launch dates and class schedules are being planned.` },
+  '/enroll': { title: 'Enroll Free | Ignite Education', description: 'Create a free account and learn money, friendships, leadership and more at your own pace. Six free online courses, with Sol, our AI mentor, there when you get stuck.' },
+  '/program': { title: 'Program | Ignite Education', description: `Explore Ignite’s ${courseCounts.all} free courses in practical life skills. The first ${courseCounts.launch} open December 25, 2026, and you can create a free account now.` },
   [DEMO_PATH]: { title: 'Course Demo | Ignite Education', description: 'Explore a complete week from Ignite Education’s Relationships, Boundaries & Social Skills course through lessons, a fictional case study and practice with feedback. Allow about 4½ hours, with no account needed.' },
-  '/faq': { title: 'FAQ | Ignite Education', description: 'Learn about Ignite Education’s planned live and independent formats, estimated time commitments, development status, and learning opportunities for all students.' },
+  '/faq': { title: 'FAQ | Ignite Education', description: 'Answers about Ignite Education’s free courses: how to start, which courses open first, how long they take, who they are for and how we keep students safe.' },
   '/hiring': { title: 'Hiring | Ignite Education', description: 'Explore Ignite Education’s student internship roles and apply to help build free practical life skills courses.' },
   '/partnerships': { title: 'Partnerships | Ignite Education', description: 'Bring practical learning to your community. Explore ways to partner with Ignite Education on free practical life skills learning and start a partnership conversation.' },
   '/sponsors': { title: 'Sponsors | Ignite Education', description: 'Explore Ignite Education’s five sponsorship tiers, from Ember to Nova. Support our student team as we build free courses in practical life skills.' },

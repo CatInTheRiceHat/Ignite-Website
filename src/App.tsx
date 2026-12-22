@@ -10,6 +10,7 @@ import Home from './pages/Home';
 import About from './pages/About';
 import Mentors from './pages/Mentors';
 import Program from './pages/Program';
+import Enroll from './pages/Enroll';
 import FAQ from './pages/FAQ';
 import Hiring from './pages/Hiring';
 import Partnerships from './pages/Partnerships';
@@ -18,6 +19,7 @@ import NotFound from './pages/NotFound';
 import ThankYou from './pages/ThankYou';
 import Unsubscribe from './pages/Unsubscribe';
 import { DEMO_PATH, LEGACY_DEMO_PATH } from './config/courseDemo';
+import { ENROLL_PATH } from './lib/links';
 import { RECORDS_PAGE } from './config/records';
 import { PAGE_LOADER_ENABLED } from './config/intro';
 import { EMAIL_STUDIO_ENABLED, isAdminPath } from './config/emailStudio';
@@ -42,7 +44,7 @@ function AdminArea({ children }: { children: ReactNode }) {
 function App() {
   const [loading, setLoading] = useState(() => {
     if (EMAIL_STUDIO_ENABLED && isAdminPath(window.location.pathname)) return false;
-    if ([DEMO_PATH, LEGACY_DEMO_PATH, '/sponsors', '/confirmation', '/thank-you', '/unsubscribe'].includes(window.location.pathname.replace(/\/+$/, ''))) return false;
+    if ([DEMO_PATH, LEGACY_DEMO_PATH, '/sponsors', ENROLL_PATH, '/confirmation', '/thank-you', '/unsubscribe'].includes(window.location.pathname.replace(/\/+$/, ''))) return false;
     if (introBypassed) return false;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
     if (introDebugEnabled) return true;
@@ -82,7 +84,8 @@ function App() {
               <Route path={DEMO_PATH} element={<Suspense fallback={<p data-page-loading role="status" className="p-12 text-center">Opening your sample week…</p>}><CourseDemo /></Suspense>} />
               <Route path={LEGACY_DEMO_PATH} element={<PageRedirect to={DEMO_PATH} />} />
               <Route path="/faq" element={<FAQ />} />
-              <Route path="/apply" element={<Navigate to="/program" replace />} />
+              <Route path="/enroll" element={<Enroll />} />
+              <Route path="/apply" element={<Navigate to={ENROLL_PATH} replace />} />
               <Route path="/statistics" element={<Navigate to={RECORDS_PAGE.path} replace />} />
               <Route path="/hiring" element={<Hiring />} />
               <Route path="/partnerships" element={<Partnerships />} />

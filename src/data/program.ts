@@ -51,6 +51,8 @@ export interface DevelopmentCourse {
   description?: string;
   prerequisites?: string;
   note?: string;
+  /** Set on the courses that open with the December 25 launch; shown on the enrollment page. */
+  launch?: { grades: string; summary: string };
 }
 
 export const developmentCourses: DevelopmentCourse[] = [
@@ -89,6 +91,7 @@ export const developmentCourses: DevelopmentCourse[] = [
     icon: '/mascots/Productivity.webp',
     headerImage: '/courses/Productivity,%20Time%20Management%20&%20Organization.webp?v=f3b4083f',
     description: 'Make time for schoolwork and the things you enjoy. Try ways to plan your week, stay focused, and stop leaving everything until later.',
+    launch: { grades: 'All ages', summary: 'Set goals, plan your week and beat distractions with a system that works for you.' },
   },
   {
     title: 'Marketing, Branding & Digital Design',
@@ -98,6 +101,7 @@ export const developmentCourses: DevelopmentCourse[] = [
     icon: '/mascots/Artist.webp',
     headerImage: '/courses/Digital%20Design.webp?v=fce78e31',
     description: 'Give an idea a look and a voice. Put words, colors, and layouts together to make designs people can understand and remember.',
+    launch: { grades: 'Grades 9 to 12 and adults', summary: 'Research an audience, design a brand and plan its launch.' },
   },
   {
     title: 'Scientific Research & Data Analysis',
@@ -186,6 +190,7 @@ export const developmentCourses: DevelopmentCourse[] = [
     icon: '/mascots/Finance.webp',
     headerImage: '/courses/Financial%20Literacy%20&%20Economics.webp?v=045e492c',
     description: 'Money decisions show up every day. Learn how spending, saving, and trade work, and how they connect to the wider economy.',
+    launch: { grades: 'Grades 4 to 8', summary: 'Earning, budgeting, saving and smart shopping. Finish with your own money plan.' },
   },
   {
     title: 'Entrepreneurship Essentials: Planning, Record-Keeping & Financial Tracking',
@@ -198,6 +203,16 @@ export const developmentCourses: DevelopmentCourse[] = [
     description: 'Work through the everyday side of running a small business: planning tasks, keeping records, and knowing what’s coming in and going out.',
   },
   {
+    title: 'Introduction to the Stock Market and Investing',
+    field: 'career',
+    format: 'independent',
+    duration: 'Six weeks',
+    icon: '/mascots/Finance.webp',
+    headerImage: '/courses/Stock%20Market.webp',
+    description: 'Learn how markets work, what risk means, and how people invest over time. Practice with pretend money only.',
+    launch: { grades: 'All ages', summary: 'Learn how markets work and what risk means, using pretend money only.' },
+  },
+  {
     title: 'Leadership, Teamwork & Conflict Resolution',
     field: 'leadership',
     instructors: [{ name: 'Nikhil Tadepalli' }],
@@ -206,6 +221,7 @@ export const developmentCourses: DevelopmentCourse[] = [
     headerImage: '/courses/Leadership,%20Teamwork%20&%20Conflict%20Resolution.webp',
     commitment: 'Work individually and at your own pace.',
     description: 'Help a group work well together, even when people disagree. Practice sharing responsibilities, listening to others, and finding a fair way forward.',
+    launch: { grades: 'All ages', summary: 'Help a group work well together, even when people disagree. Finish by planning your own club.' },
   },
   {
     title: 'Civic Literacy & Community Action',
@@ -227,6 +243,7 @@ export const developmentCourses: DevelopmentCourse[] = [
     icon: '/mascots/Mentors.webp',
     headerImage: '/courses/Relationships,%20Boundaries%20&%20Social%20Skills.webp',
     description: 'Learn to say what you’re comfortable with and respect other people’s limits. Practice making friends, reading social cues, and handling peer pressure.',
+    launch: { grades: 'Grades 4 to 8', summary: 'Set limits, read social cues and handle peer pressure. Finish with your own friendship playbook.' },
   },
   {
     title: 'Emergency Preparedness & Safety',
@@ -274,27 +291,29 @@ export const courseCounts = {
   all: developmentCourses.length,
   live: developmentCourses.filter((course) => course.format === 'live').length,
   independent: developmentCourses.filter((course) => course.format === 'independent').length,
+  launch: developmentCourses.filter((course) => course.launch).length,
 };
+
+export const launchCourses = developmentCourses.filter((course) => course.launch);
 
 export const programCopy = {
   direction: 'Practical skills for everyday life: managing your time, communicating clearly, staying safe online, understanding money, and turning ideas into projects.',
-  availability: 'Student pre-enrollment is now open. These courses are in development; launch dates and class schedules are still being planned.',
+  availability: 'Our first six courses open on December 25, 2026. Students can create a free account now and use it to start any of them.',
   eligibility: 'Ignite welcomes all students. Bring your curiosity and a willingness to learn.',
   expansion: 'After Summer 2026, Ignite is working toward free online learning that combines live classes with independent courses. The goal is to help more students build useful skills, wherever they learn.',
-  proposals: 'AI learning support, professional curriculum review, new partnerships, and broader reach are proposals. Their launch, approval, and growth targets have not been confirmed.',
+  proposals: 'Professional curriculum review, new partnerships, and broader reach are proposals. Their launch, approval, and growth targets have not been confirmed.',
 };
 
 export const programFaqs = [
-  { question: 'Is it free?', answer: 'Ignite’s mission is to keep practical life skills learning free. The Summer 2026 program was free, and the developing courses are planned as free learning opportunities.' },
-  { question: 'How long is the program?', answer: `The planned live (${courseFormats.live.technicalLabel.toLowerCase()}) format is ${courseFormats.live.duration.toLowerCase()}. Independent (${courseFormats.independent.technicalLabel.toLowerCase()}) course lengths vary: Resilience & Stress-Management is five weeks, several courses are six weeks, and Physics & Astronomy is eight weeks. Economics & Financial Literacy has 40 hours of work. Check each course description for its planned length. These are course plans, not an announced schedule. The three-week Summer 2026 cycle is a past program.` },
-  { question: 'What’s the time commitment?', answer: `Live: ${courseFormats.live.commitment} Independent: ${courseFormats.independent.commitment}` },
-  { question: 'Which courses are available?', answer: `The catalog contains ${courseCounts.all} courses in development: ${courseCounts.live} live and ${courseCounts.independent} independent. ${programCopy.availability}` },
-  { question: 'Who are the courses for?', answer: programCopy.eligibility },
-  { question: 'Is experience required?', answer: 'Requirements vary by course. Introduction to Physics & Astronomy needs no previous experience or advanced math.' },
-  { question: 'Who are the mentors?', answer: 'Ignite is student-led. High school mentors helped students practice skills during Summer 2026. Teaching and feedback arrangements for developing courses are still being planned.' },
-  { question: 'Where will learning happen?', answer: 'Both formats are planned for online learning. Independent course plans include weekly lessons, practice, quizzes, applied work, feedback, revision, and a final project.' },
-  { question: 'Can I enroll now?', answer: 'Yes! Student pre-enrollment is open. Use any Enroll Now button to fill out the student pre-enrollment form. Courses are still in development, and launch dates and class schedules are being planned. Intern applications are separate and linked on the Hiring page.' },
-  { question: 'What will I work toward?', answer: 'Both draft formats build toward a final project. Course-specific completion requirements and any certificates will need to be confirmed before launch.' },
+  { question: 'Is it free?', answer: 'Yes. Every Ignite course is free, and we never ask for a card.' },
+  { question: 'How do I start?', answer: 'Press any Enroll Now button, create a free account, choose a course and begin with Week 1. Our first six courses open on December 25, 2026, and you can create your account now.' },
+  { question: 'Which courses open first?', answer: `${launchCourses.map((course) => course.title).join('; ')}. More courses are in development.` },
+  { question: 'How long does a course take?', answer: 'Each of the first six courses is six weeks, at about 4 to 5 hours a week. You can go faster or slower.' },
+  { question: 'Who are the courses for?', answer: 'Ignite welcomes all students. Relationships and Economics are made for grades 4 to 8. Marketing is for grades 9 to 12 and adults. The other three work for all ages.' },
+  { question: 'Who helps me when I am stuck?', answer: 'Sol, our AI mentor, is inside every course. Sol gives hints, explains things more simply and checks your drafts. Sol is in beta and can make mistakes, so you can also write to our team.' },
+  { question: 'Where will learning happen?', answer: 'Online, on the Ignite Learning Hub. Courses include weekly lessons, practice, quizzes, feedback and a final project.' },
+  { question: 'I filled out the pre-enrollment form. Do I need to do anything?', answer: 'Yes. Please create your free account to start. The form saved your interest but did not make an account.' },
+  { question: 'How do you keep students safe?', answer: 'Every student agrees to our safety rules before joining. Forum posts may be checked before other students see them, and students are told never to share private details.' },
   { question: 'How is Ignite expanding?', answer: `${programCopy.expansion} ${programCopy.proposals}` },
-  { question: 'How do I contact you?', answer: 'Email ignitefindyourfire@gmail.com with questions about the program or eligibility.' },
+  { question: 'How do I contact you?', answer: 'Email contact@ignitefindyourfire.org with questions about the program.' },
 ];
