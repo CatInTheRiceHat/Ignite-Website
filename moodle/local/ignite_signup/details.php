@@ -4,7 +4,8 @@
 
 /**
  * "Finish Your Account": an account made on the sign-up page before it asked for Grade, School and the
- * rest answers those questions here, once, and then goes on to the page it was heading for.
+ * rest answers those questions here, once, and then goes on to the page it was heading for. So does an
+ * account made by signing in with Google, which never saw the sign-up page.
  */
 define('LOCAL_IGNITE_SIGNUP_DETAILS', true); // Tells the plugin's own check not to send this page to itself.
 
@@ -31,7 +32,8 @@ $PAGE->set_heading($SITE->fullname);
 $PAGE->requires->css(new moodle_url('/local/ignite_signup/details.css', ['v' => filemtime(__DIR__ . '/details.css')]));
 
 $fields = details::fields((int)$USER->id);
-$form = new \local_ignite_signup\form\details_form($url, ['fields' => $fields, 'userid' => (int)$USER->id]);
+$form = new \local_ignite_signup\form\details_form($url, ['fields' => $fields, 'userid' => (int)$USER->id,
+    'country' => details::needs_country($USER)]);
 if ($data = $form->get_data()) {
     details::save($USER, $fields, $data);
     redirect(core_login_get_return_url());
@@ -45,7 +47,8 @@ $form->set_data($answers);
 echo $OUTPUT->header();
 echo html_writer::start_div('ignite-details');
 echo $OUTPUT->heading($title, 1, 'ignite-details-title');
-echo html_writer::tag('p', get_string('details_intro', 'local_ignite_signup'), ['class' => 'ignite-details-intro']);
+echo html_writer::tag('p', get_string($USER->auth === details::PROVIDER_AUTH ? 'details_intro_new' : 'details_intro',
+    'local_ignite_signup'), ['class' => 'ignite-details-intro']);
 $form->display();
 echo html_writer::div(html_writer::link(new moodle_url('/login/logout.php', ['sesskey' => sesskey()]), get_string('logout')),
     'ignite-details-logout');

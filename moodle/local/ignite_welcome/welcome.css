@@ -1,0 +1,69 @@
+/* The welcome screen on a person's first visit to Home, and the tour after it. The tour looks like Sol's. */
+.iw-hello, .iw-dim { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1100; }
+.iw-hello { display: flex; overflow-y: auto; padding: 24px; background: rgba(12, 18, 37, .84); color: #fff; text-align: center; }
+.iw-hello:focus { outline: none; }
+.iw-hello canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* The text sits in the exact middle of the window, and the buttons hang below it. */
+.iw-hello__in { position: relative; display: grid; grid-template-rows: 1fr auto 1fr; margin: 0 auto; max-width: 72rem; }
+.iw-hello__text { grid-row: 2; }
+.iw-hello h2 { margin: 0 0 16px; color: #fff; font: 400 clamp(2rem, 4.6vw, 3.9rem)/1.15 "Rammetto One", Poppins, sans-serif;
+    overflow-wrap: anywhere; text-wrap: balance; }
+.iw-hello__number { margin: 0; font: 700 clamp(1.35rem, 3vw, 2.1rem)/1.3 Poppins, sans-serif; }
+.iw-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.iw-hello .iw-buttons { grid-row: 3; align-self: start; justify-content: center; padding-top: 32px; }
+
+.iw-go { min-height: 46px; padding: 6px 22px; border: 0; border-radius: 99px; background: #f07b2a; color: #fff; font-weight: 800; }
+.iw-go:hover { background: #d46a20; }
+.iw-hello .iw-go { min-height: 54px; padding: 8px 30px; font-size: 1.2rem; }
+.iw-quiet { min-height: 46px; padding: 0 12px; border: 0; background: none; color: inherit; font-weight: 700; text-decoration: underline; }
+.iw-go:focus-visible, .iw-quiet:focus-visible { outline: 3px solid #1a1a2e; outline-offset: 2px; }
+.iw-hello .iw-go:focus-visible, .iw-hello .iw-quiet:focus-visible { outline-color: #fff; }
+
+.iw-card { position: fixed; top: 0; left: 0; z-index: 1101; width: min(480px, calc(100vw - 32px)); border-radius: 20px; background: #fff;
+    color: #1a1a2e; box-shadow: 0 12px 44px rgba(26, 26, 46, .35); }
+.iw-card__in { position: relative; max-height: calc(100vh - 32px); overflow-y: auto; padding: 14px 18px; border-radius: inherit; background: #fff; }
+/* Under a tab, the card points at it. */
+.iw-card__tip { position: absolute; top: -8px; width: 22px; height: 22px; margin-left: -11px; border-radius: 5px 0 0; background: #fff;
+    transform: rotate(45deg); opacity: 0; }
+.iw-card--points .iw-card__tip { opacity: 1; }
+.iw-card h2 { margin: 2px 0 6px; color: inherit; font: 700 17px/1.3 Poppins, sans-serif; }
+.iw-card h2:focus { outline: none; }
+.iw-card p { margin: 0 0 12px; line-height: 1.45; }
+
+/* The look inside a tab: a small picture of its page. The script sets its letter size, and every measure here follows from that. */
+.iw-peek { position: relative; height: 0; margin: 0 -4px; overflow: hidden; }
+.iw-look { position: relative; overflow: hidden; border-radius: 12px; background: #fff8f0; color: #1a1a2e; }
+.iw-look--campfire { background: #0c1225; color: #fff; }
+.iw-look--shop { background: #fdf0d5; }
+.iw-page { position: absolute; inset: 0; isolation: isolate; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: .6em; transform-origin: 0 0; }
+.iw-page img { max-width: none; }
+.iw-back { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.iw-page__title { width: 17.2em; font: 400 1.5em/1.1 "Rammetto One", Poppins, sans-serif; }
+.iw-row { display: flex; gap: .8em; }
+.iw-item { display: flex; flex-direction: column; width: 8.1em; overflow: hidden; border: 1px solid #f2d5bb; border-radius: .7em; background: #fff; }
+.iw-item__photo { display: block; width: 100%; height: 4.6em; object-fit: cover; }
+.iw-look--shop .iw-item__photo { height: 6.5em; }
+.iw-item strong { margin: .5em .7em 0; font: 700 .7em/1.25 Poppins, sans-serif; }
+.iw-look--courses .iw-item strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; height: 3.75em; }
+.iw-item span { display: flex; align-items: center; gap: .3em; margin: .3em .8em .7em; font: 700 .64em/1.3 Nunito, sans-serif; }
+.iw-item__icon { width: 1.1em; height: 1.3em; object-fit: contain; }
+/* Each flame grows out of its logs to the size the script gives it. */
+.iw-look--campfire .iw-item { overflow: visible; border: 0; background: none; text-align: center; }
+.iw-look--campfire .iw-item strong { margin: .5em 0 .4em; font-size: .82em; }
+.iw-fire { --size: 0; position: relative; height: 7.4em; }
+.iw-fire::before { content: ""; position: absolute; bottom: -3.4em; left: 50%; z-index: -1; width: 9em; height: 9em; margin-left: -4.5em;
+    border-radius: 50%; background: radial-gradient(circle, #f5a49b85, transparent 62%); opacity: var(--size); transition: opacity .9s; }
+.iw-fire__flame { position: absolute; bottom: 1em; left: 50%; height: 6.2em; width: auto; transform: translateX(-50%) scale(var(--size));
+    transform-origin: 50% 100%; transition: transform .9s cubic-bezier(.34, 1.3, .64, 1); }
+.iw-fire__logs { position: absolute; bottom: 0; left: 50%; width: 5.4em; transform: translateX(-50%); }
+
+@media (prefers-reduced-motion: no-preference) {
+    .iw-hello, .iw-dim, .iw-card { animation: iw-in .25s ease-out; }
+    .iw-look { animation: iw-in .3s ease-out; }
+    .iw-fire__flame { animation: iw-flicker 1.6s ease-in-out infinite alternate; }
+    .iw-item:nth-child(2) .iw-fire__flame { animation-duration: 1.9s; }
+    .iw-item:nth-child(3) .iw-fire__flame { animation-duration: 1.4s; }
+    @keyframes iw-in { from { opacity: 0; } }
+    @keyframes iw-flicker { from { rotate: -1.2deg; scale: .99 1.02; } to { rotate: 1.2deg; scale: 1.01 .97; } }
+}

@@ -12,7 +12,8 @@ defined('MOODLE_INTERNAL') || die();
  * some people had already made their accounts. The required ones are locked profile fields, and Moodle
  * never sends anyone to fill in a locked field. This does: an account that was made on the sign-up page
  * and still owes a required answer is sent to one short page after signing in, and reaches the rest of
- * the site once it has answered.
+ * the site once it has answered. An account made by signing in with Google never saw the sign-up page at
+ * all, so it is asked the same questions, and its country, the same way.
  *
  * Staff-made accounts and site administrators are never asked. It fails open: switched off, or with
  * nothing owed, it sends nobody anywhere.
@@ -21,8 +22,11 @@ final class details {
     /** The page with the questions. */
     public const PAGE = '/local/ignite_signup/details.php';
 
-    /** The sign-in method of an account made on the sign-up page. */
-    public const SIGNUP_AUTH = 'email';
+    /** The sign-in method of an account made by an outside provider such as Google. */
+    public const PROVIDER_AUTH = 'oauth2';
+
+    /** The sign-in methods of accounts people make themselves: on the sign-up page, or through a provider. */
+    public const SIGNUP_AUTHS = ['email', self::PROVIDER_AUTH];
 
     /**
      * The parent or guardian answers, by profile field short name, that the sign-up page insists on
@@ -43,15 +47,23 @@ final class details {
         return preg_match('/^(college|adult)/i', trim($grade)) === 1;
     }
 
-    /** Whether an account was made on the sign-up page and has left a required sign-up question empty. */
+    /** Whether an account made by a provider still has no country, which the sign-up page insists on. */
+    public static function needs_country(\stdClass $user): bool {
+        return ($user->auth ?? '') === self::PROVIDER_AUTH && trim((string)($user->country ?? '')) === '';
+    }
+
+    /** Whether someone made their own account and has left a required sign-up question empty. */
     public static function owes(\stdClass $user): bool {
         global $DB;
         $id = (int)($user->id ?? 0);
         if (!get_config('local_ignite_signup', 'askdetails') || $id <= 0 || isguestuser($user) || is_siteadmin($user)) {
             return false;
         }
-        if (($user->auth ?? '') !== self::SIGNUP_AUTH) {
+        if (!in_array($user->auth ?? '', self::SIGNUP_AUTHS, true)) {
             return false; // A staff-made account never saw the sign-up page.
+        }
+        if (self::needs_country($user)) {
+            return true;
         }
         $empty = $DB->sql_isempty('user_info_data', 'd.data', true, true);
         return $DB->record_exists_sql(
@@ -159,7 +171,12 @@ final class details {
      * @param \stdClass $data the valid form
      */
     public static function save(\stdClass $user, array $fields, \stdClass $data): void {
+        global $DB;
         $data->id = (int)$user->id;
+        if (self::needs_country($user) && !empty($data->country)) {
+            $DB->set_field('user', 'country', $data->country, ['id' => $data->id]);
+            $user->country = $data->country;
+        }
         foreach ($fields as $field) {
             if (isset($data->{$field->inputname}) && is_string($data->{$field->inputname})) {
                 $data->{$field->inputname} = trim($data->{$field->inputname});

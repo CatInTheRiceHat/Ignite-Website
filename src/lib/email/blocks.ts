@@ -29,9 +29,9 @@ export const HEADING_PRESETS: Record<'display' | 'heading' | 'subheading', Pick<
 };
 
 export const CALLOUT_TONES: Record<CalloutBlock['tone'], { label: string; fill: string; accent: string }> = {
-  announcement: { label: 'Announcement', fill: BRAND.orangeTint, accent: BRAND.orange },
-  highlight: { label: 'Highlight', fill: BRAND.cream, accent: BRAND.charcoal },
-  success: { label: 'Good news', fill: BRAND.greenTint, accent: BRAND.green },
+  announcement: { label: 'Announcement', fill: BRAND.white, accent: BRAND.orange },
+  highlight: { label: 'Highlight', fill: BRAND.white, accent: BRAND.charcoal },
+  success: { label: 'Good news', fill: BRAND.white, accent: BRAND.green },
 };
 
 /** A new block with Ignite's default look. */

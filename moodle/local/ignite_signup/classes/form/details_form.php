@@ -11,7 +11,7 @@ global $CFG;
 require_once($CFG->libdir . '/formslib.php');
 
 /**
- * The sign-up page's profile questions, for an account that was made before they were asked.
+ * The sign-up page's profile questions, for an account that was made before they were asked or without that page.
  *
  * Each question is drawn and saved by its own profile field, so the list follows whatever the site asks
  * on sign-up. The fields are added without Moodle's lock, which would grey them out here.
@@ -22,6 +22,12 @@ final class details_form extends \moodleform {
 
     protected function definition() {
         $mform = $this->_form;
+        if (!empty($this->_customdata['country'])) {
+            // The sign-up page's own Country box.
+            $mform->addElement('select', 'country', get_string('country'),
+                ['' => get_string('selectacountry')] + get_string_manager()->get_list_of_countries());
+            $mform->addRule('country', get_string('selectacountry'), 'required', null, 'client');
+        }
         $parentshown = false;
         foreach ($this->_customdata['fields'] as $shortname => $field) {
             if (!$parentshown && in_array($shortname, details::PARENT_ALL, true)) {

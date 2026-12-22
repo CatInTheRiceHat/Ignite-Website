@@ -1,0 +1,18 @@
+<?php
+// This file is part of Moodle - https://moodle.org/
+// Licensed under the GNU GPL v3 or later.
+defined('MOODLE_INTERNAL') || die();
+
+$callbacks = [
+    // Right after a sign-in with an outside account such as Google. Ahead of the launch gate (100), which signs
+    // students out before launch: a wrong join must be undone first.
+    ['hook' => \core_user\hook\after_login_completed::class,
+        'callback' => '\local_ignite_signup\provider_login::after_login',
+        'priority' => 200],
+    // The login page someone was turned back to says why.
+    ['hook' => \core\hook\after_config::class,
+        'callback' => '\local_ignite_signup\provider_login::login_notice'],
+    // The login page's button goes above its form.
+    ['hook' => \core\hook\output\before_footer_html_generation::class,
+        'callback' => '\local_ignite_signup\provider_login::login_page'],
+];

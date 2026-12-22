@@ -88,6 +88,23 @@ The switch is **Ask Earlier Sign-Ups for Missing Details** in **Site administrat
 
 It has been on the live site since 22 December 2026, 02:36 UTC (version 1.1.0, 53 seconds of maintenance mode). The database and plugin backup from just before, the old files and the script that puts them back are in `/var/backups/ignite-moodle/askdetails-20261222T023537Z/` on the server.
 
+## Signing in and signing up with Google
+
+Moodle's own OAuth 2 sign-in does the work; `local_ignite_signup` 1.2.0 fits it to this site, and `moodle/google-signin.php` prepares the Google service without its two keys. Until the client ID and secret are typed into **Site administration → Server → OAuth 2 services → Google**, no button shows anywhere. The keys are never in this repository. That page also needs its box “I understand that disabling email verification can be a security issue” ticked when it is saved: Google has already checked the address, so the Hub sends no confirmation email of its own. The return address Google needs is `https://learn.ignitefindyourfire.org/admin/oauth2callback.php`.
+
+What the plugin adds, all in `classes/provider_login.php` unless said otherwise:
+
+- “Sign Up with Google” above the Create Account form, and the login page's own “Log in with Google” moved above its form. The look is in `styles.css`.
+- A new account made with Google is sent to **Finish Your Account** for Country, Grade, School and the rest (`classes/details.php`), after the policies.
+- Moodle joins a Google account to the first Hub account with the same email. When several accounts share that address, a first Google sign-in is turned back, the join is undone, and the login page says to use a username and password. A join made while the address had one account keeps working.
+- An account that never answered its confirmation email is confirmed by a Google sign-in, so Moodle does not delete it a week later.
+
+A Google photo is not copied to the profile. Someone who starts from Create Account agrees to the policies there and is asked again after Google, because Moodle does not carry that agreement over. A Google account with no last name lands on Moodle's profile form first.
+
+To hide the buttons at once, disable Google on the OAuth 2 services page; accounts and joins stay. An account made with Google has no Hub password, so its owner cannot sign in while Google is off.
+
+It has been on the live site since 22 December 2026, 23:12 UTC (39 seconds of maintenance mode). The database and plugin backup, the old files, `run.sh` and `undo.php` are in `/var/backups/ignite-moodle/google-signin-20261222T231120Z/` on the server. `php tests/ignite-signup.php` covers the rules.
+
 ## Sol virtual mentor
 
 The `local_ignite_sol` plugin, sourced from `moodle/local/ignite_sol`, puts Sol, an AI learning helper, in the courses chosen in its settings. Moodle never holds the Claude API key: the plugin signs each request with a shared secret and sends it to `https://ignitefindyourfire.org/api/mentor` on the website's Vercel project (`api/mentor.ts`, `server/sol/mentor.ts`), which calls the Claude API. No name, email address, account ID or file name is sent. The student's own words and work are.

@@ -1,0 +1,186 @@
+<?php
+// This file is part of Moodle - https://moodle.org/
+// Licensed under the GNU GPL v3 or later.
+namespace local_ignite_welcome;
+
+defined('MOODLE_INTERNAL') || die();
+
+/** Greets a person on their first visit to Home, then shows them around it. */
+final class welcome {
+    /** Set once the person has finished or skipped the welcome. */
+    public const DONE = 'local_ignite_welcome_done';
+    /** The person's member number, kept from the first time it is shown so it never changes. */
+    public const NUMBER = 'local_ignite_welcome_number';
+    /** The prizes the Shop's step shows, by the names of their pictures. */
+    private const PRIZES = ['notebook', 'sol-mate', 'tote'];
+
+    public static function footer(\core\hook\output\before_footer_html_generation $hook): void {
+        global $USER;
+        try {
+            if (!self::due()) {
+                return;
+            }
+            $steps = self::steps();
+            $words = [];
+            foreach (['start', 'skip', 'next', 'finish', 'tour', 'inmenu'] as $key) {
+                $words[$key] = get_string($key, 'local_ignite_welcome');
+            }
+            // The page script fills these in: it leaves out a step whose part of the page is not there, and plays the previews.
+            $words['count'] = get_string('count', 'local_ignite_welcome', (object)['step' => '{step}', 'steps' => '{steps}']);
+            $words['preview'] = get_string('preview', 'local_ignite_welcome', '{title}');
+            $words['wholemonth'] = get_string('preview', 'local_ignite_welcome', get_string('wholemonth', 'local_ignite_welcome'));
+            $words['boom'] = get_string('boom', 'local_ignite_welcome', '{n}');
+            $words['embers'] = get_string('embers', 'local_ignite_welcome', '{n}');
+            $data = [
+                'hello' => get_string('hello', 'local_ignite_welcome', trim((string)$USER->firstname)),
+                'number' => get_string('number', 'local_ignite_welcome', self::number()),
+                'words' => $words,
+                'steps' => $steps,
+                'done' => self::DONE,
+                'sesskey' => sesskey(),
+                'service' => (new \moodle_url('/lib/ajax/service.php'))->out(false),
+            ];
+            // The files' own time goes in their address, so a changed script or stylesheet reaches browsers at once.
+            $rev = max((int)@filemtime(dirname(__DIR__) . '/welcome.js'), (int)@filemtime(dirname(__DIR__) . '/welcome.css'));
+            $base = (new \moodle_url('/local/ignite_welcome/'))->out(false);
+            $hook->add_html('<link rel="stylesheet" href="' . $base . 'welcome.css?v=' . $rev . '">' .
+                '<script type="application/json" id="ignite-welcome-data">' .
+                json_encode($data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE) . '</script>' .
+                '<script src="' . $base . 'welcome.js?v=' . $rev . '" defer></script>');
+        } catch (\Throwable $error) {
+            // Home must open even when the welcome cannot.
+            error_log('Ignite welcome: the welcome could not be drawn (' . get_class($error) . ').');
+        }
+    }
+
+    /** Whether this page is the person's own Home and they still have the welcome to see, or asked to see it again. */
+    private static function due(): bool {
+        global $PAGE;
+        if (!get_config('local_ignite_welcome', 'enabled') || !isloggedin() || isguestuser()
+                || !$PAGE->has_set_url() || !$PAGE->url->compare(new \moodle_url('/my/index.php'), URL_MATCH_BASE)
+                || $PAGE->user_is_editing()) {
+            return false;
+        }
+        // Staff looking at the site as someone else must not use up that person's welcome.
+        if (\core\session\manager::is_loggedinas()) {
+            return false;
+        }
+        return optional_param('welcome', false, PARAM_BOOL) || !get_user_preferences(self::DONE);
+    }
+
+    /** The person's place in the order accounts were made. */
+    public static function number(): int {
+        global $CFG, $DB, $USER;
+        $kept = (int)get_user_preferences(self::NUMBER, 0);
+        if ($kept > 0) {
+            return $kept;
+        }
+        $lock = \core\lock\lock_config::get_lock_factory('local_ignite_welcome')->get_lock('number', 5);
+        if (!$lock) {
+            throw new \RuntimeException('No lock');
+        }
+        try {
+            // Accounts that were removed, such as spam sign-ups, and ones nobody has confirmed are not members.
+            $number = max(1, $DB->count_records_select('user', 'deleted = 0 AND confirmed = 1 AND id <> :guest
+                    AND (timecreated < :before OR (timecreated = :same AND id <= :me))', ['guest' => (int)$CFG->siteguest,
+                'before' => (int)$USER->timecreated, 'same' => (int)$USER->timecreated, 'me' => (int)$USER->id]));
+            // An earlier account confirmed or removed since then can shift the count, and no two people share a number.
+            while ($DB->record_exists('user_preferences', ['name' => self::NUMBER, 'value' => (string)$number])) {
+                $number++;
+            }
+            set_user_preference(self::NUMBER, $number);
+            return $number;
+        } finally {
+            $lock->release();
+        }
+    }
+
+    /** What the tour says about each part of Ignite that is switched on, in order. The script finds each part by its key. */
+    private static function steps(): array {
+        $config = get_config('local_ignite');
+        $on = static fn(string $feature): bool => !empty($config->enabled) && !empty($config->$feature);
+        $steps = [];
+        $add = static function(string $key, string $text, $a = null) use (&$steps): void {
+            $step = ['key' => $key, 'title' => get_string('step_' . $key, 'local_ignite_welcome'),
+                'text' => get_string($text, 'local_ignite_welcome', $a)];
+            try {
+                $look = self::look($key);
+            } catch (\Throwable $error) {
+                // The step still makes sense without its pictures.
+                error_log('Ignite welcome: the look inside ' . $key . ' could not be made (' . get_class($error) . ').');
+                $look = [];
+            }
+            $steps[] = $step + (empty($look['items']) ? [] : ['look' => $look]);
+        };
+        if ($on('fuse')) {
+            // A month keeps the fuse length it opened with, so the latest one kept is this month's.
+            $kept = json_decode((string)($config->fusegoals ?? ''), true) ?: [];
+            ksort($kept);
+            $add('fuse', 'step_fuse_text', (int)(end($kept) ?: ($config->fusegoal ?? 0) ?: 300));
+            $add('badge', 'step_badge_text');
+        }
+        $add('courses', 'step_courses_text');
+        if ($on('passport')) {
+            $add('campfire', 'step_campfire_text');
+        }
+        if ($on('fuse') && $on('shop')) {
+            $minimum = (int)($config->shopminimum ?? 0);
+            $add('shop', $minimum ? 'step_shop_text_minimum' : 'step_shop_text', $minimum);
+        }
+        return $steps;
+    }
+
+    /** What the card of a tab's step shows of the page behind the tab: three examples, each a picture with a name. */
+    private static function look(string $key): array {
+        global $OUTPUT;
+        $image = static fn(string $name): string => $OUTPUT->image_url($name, 'local_ignite')->out(false);
+        if ($key === 'courses') {
+            return ['items' => self::courses()];
+        }
+        if ($key === 'campfire') {
+            $items = [];
+            foreach (\local_ignite\campfire::TEAMS as $code => $name) {
+                $items[] = ['name' => $name, 'image' => $image('campfire/' . $code . '-flame')];
+            }
+            return ['items' => $items, 'back' => $image('campfire/fires'), 'logs' => $image('campfire/logs')];
+        }
+        if ($key === 'shop') {
+            $prices = \local_ignite\shop::prices();
+            $items = [];
+            foreach (self::PRIZES as $code) {
+                if (isset($prices[$code])) {
+                    $items[] = ['name' => get_string('shop_prize_' . str_replace('-', '', $code), 'local_ignite'),
+                        'note' => get_string('embers', 'local_ignite_welcome', $prices[$code]), 'image' => $image('shop/' . $code)];
+                }
+            }
+            return ['items' => $items, 'icon' => $image('ember')];
+        }
+        return [];
+    }
+
+    /** Three courses with a picture, in the catalog's order, those that take new people first. */
+    private static function courses(): array {
+        global $DB;
+        $open = array_flip($DB->get_fieldset_select('enrol', 'courseid', "enrol = 'self' AND status = 0 AND customint6 = 1"));
+        $courses = array_filter(get_courses('all', 'c.sortorder', 'c.id, c.category, c.fullname, c.visible'),
+            static fn($course): bool => $course->visible && $course->id != SITEID);
+        uasort($courses, static fn($a, $b): int => isset($open[$b->id]) <=> isset($open[$a->id]));
+        $items = [];
+        foreach ($courses as $course) {
+            $image = \core_course\external\course_summary_exporter::get_course_image($course);
+            if (!$image) {
+                continue;
+            }
+            $facts = \local_ignite\course_catalog::describe([$course->id => $course])[$course->id];
+            // The page prints plain text, so Moodle's HTML entities are decoded.
+            $name = html_entity_decode(format_string($course->fullname, true,
+                ['context' => \context_course::instance($course->id)]), ENT_QUOTES);
+            $items[] = ['name' => $name, 'image' => (string)$image,
+                'note' => $facts['weeks'] === '' ? $facts['topic'] : get_string('weeks', 'local_ignite_welcome', $facts['weeks'])];
+            if (count($items) === 3) {
+                break;
+            }
+        }
+        return $items;
+    }
+}

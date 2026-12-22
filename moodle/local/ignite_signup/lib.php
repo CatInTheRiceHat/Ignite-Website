@@ -20,7 +20,9 @@ function local_ignite_signup_post_signup_requests($data): void {
  * list. The box then opens on the first answer and "required" never complains. This puts the
  * choice back.
  *
- * Neither follows the plugin's switch, which is only about the confirmation email.
+ * The buttons for signing up with an outside account such as Google go on it too, once one is set up.
+ *
+ * None of this follows the plugin's switch, which is only about the confirmation email.
  *
  * @param MoodleQuickForm $mform the sign-up form
  */
@@ -41,6 +43,10 @@ function local_ignite_signup_extend_signup_form($mform): void {
             }
         }
         array_unshift($element->_options, ['text' => get_string('choose') . '...', 'attr' => ['value' => '']]);
+    }
+    $buttons = class_exists(\local_ignite_signup\provider_login::class) ? \local_ignite_signup\provider_login::buttons() : '';
+    if ($buttons !== '') {
+        $mform->addElement('html', $buttons);
     }
 }
 

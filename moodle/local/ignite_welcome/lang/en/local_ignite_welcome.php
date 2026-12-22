@@ -1,0 +1,42 @@
+<?php
+// This file is part of Moodle - https://moodle.org/
+// Licensed under the GNU GPL v3 or later.
+defined('MOODLE_INTERNAL') || die();
+
+$string['pluginname'] = 'Ignite Welcome';
+$string['enabled'] = 'Welcome Screen and Tour';
+$string['enabled_desc'] = 'The first time someone opens Home, a welcome screen greets them by name with their member number, '
+    . 'then a short tour explains the fuse, badges, Courses, Campfire and the Shop. It stops showing once they finish or skip it. '
+    . 'To see it again, open /my/?welcome=1.';
+$string['hello'] = 'Welcome to Ignite, {$a}!';
+$string['number'] = 'You’re Ignite’s #{$a} Member';
+$string['start'] = 'Show Me Around';
+$string['skip'] = 'Skip Tour';
+$string['next'] = 'Next';
+$string['finish'] = 'Start Learning';
+$string['tour'] = 'Ignite Tour';
+$string['count'] = '{$a->step} of {$a->steps}';
+$string['inmenu'] = 'You’ll find it in this menu.';
+// What the previews in the tour say.
+$string['preview'] = 'Preview: {$a}';
+$string['wholemonth'] = 'A Whole Month';
+$string['boom'] = 'Boom! +{$a} Embers';
+$string['embers'] = '{$a} Embers';
+$string['weeks'] = '{$a} Weeks';
+$string['step_fuse'] = 'Your Fuse';
+$string['step_fuse_text'] = 'You get a new fuse every month. Passing quizzes and getting work graded earns XP, and XP burns the rope. '
+    . 'It has three bombs, and the last one goes off at {$a} XP. Each bomb drops Embers, which you can spend on prizes.';
+$string['step_badge'] = 'Your Monthly Badge';
+$string['step_badge_text'] = 'Every month has its own badge. The first bomb gets you Bronze, the second Silver and the third Gold. '
+    . 'The badges you earn stay on your profile.';
+$string['step_courses'] = 'Courses';
+$string['step_courses_text'] = 'Pick something you want to learn and enroll. Your courses then show up on Home, so you can carry on where you left off.';
+$string['step_campfire'] = 'Campfire';
+$string['step_campfire_text'] = 'A Campfire is your team. Choose one, and the XP you earn counts for the team too. '
+    . 'Teams compete for the Campfire Cup every month, and their place earns members Embers.';
+$string['step_shop'] = 'Shop';
+$string['step_shop_text'] = 'Trade your Embers for real prizes, like a notebook, a Sol plush keychain and a tote bag.';
+$string['step_shop_text_minimum'] = 'Trade your Embers for real prizes, like a notebook, a Sol plush keychain and a tote bag. '
+    . 'Save up first: a package needs at least {$a} Embers of prizes in it.';
+$string['privacy:done'] = 'Whether the person has finished or skipped the welcome screen and tour.';
+$string['privacy:number'] = 'The person’s member number, which is their place in the order accounts were made.';

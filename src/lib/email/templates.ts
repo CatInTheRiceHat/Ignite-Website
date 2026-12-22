@@ -221,7 +221,7 @@ const starters: Starter[] = [
       logo(),
       banner('/email/Release.jpg'),
       title('Ignite is live!'),
-      text('Hi {{first_name}},', 'Today’s the day! Ignite’s first courses are officially open, and we couldn’t be more excited to learn with you.'),
+      text('Hi {{first_name}},', 'Ignite’s first courses are officially open, and we couldn’t be more excited to learn with you.'),
       text(`<strong>Start now:</strong> log in at <a href="${ORGANIZATION.learningHub}">learn.ignitefindyourfire.org</a> and pick your course.`),
       button('Log in and pick my course', '{{dashboard_link}}'),
       text('<strong>New here?</strong> Create your free account in two minutes.'),

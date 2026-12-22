@@ -1,0 +1,254 @@
+<?php
+// Checks the welcome plugin without a Moodle site: its own classes run against the small stand-ins below, and its SQL
+// runs on an in-memory SQLite database. Run with: php tests/ignite-welcome.php
+namespace core\hook\output {
+    final class before_footer_html_generation {
+        public string $html = '';
+        public function add_html(string $html): void { $this->html .= $html; }
+    }
+}
+namespace core\session {
+    final class manager {
+        public static bool $loginas = false;
+        public static function is_loggedinas(): bool { return self::$loginas; }
+    }
+}
+namespace core\lock {
+    final class lock_config {
+        public static bool $free = true;
+        public static int $held = 0;
+        public static function get_lock_factory(string $type): self { return new self(); }
+        public function get_lock(string $name, int $wait) {
+            if (!self::$free) { return false; }
+            self::$held++;
+            return new class { public function release(): void { lock_config::$held--; } };
+        }
+    }
+}
+
+namespace core_course\external {
+    final class course_summary_exporter {
+        public static function get_course_image($course) { return $course->picture ? 'https://learn.example/' . $course->id . '.jpg' : false; }
+    }
+}
+namespace local_ignite {
+    /** Stands in for the catalog, whose facts come from Moodle's course fields. */
+    final class course_catalog {
+        public static function describe(array $courses): array {
+            return array_map(static fn($course) => ['weeks' => $course->weeks, 'topic' => 'Life Skills'], $courses);
+        }
+    }
+}
+
+namespace {
+    define('SITEID', 1);
+    define('MOODLE_INTERNAL', true);
+    define('PARAM_BOOL', 'bool');
+    define('NULL_NOT_ALLOWED', false);
+    define('URL_MATCH_BASE', 0);
+    const PLUGIN = __DIR__ . '/../moodle/local/ignite_welcome';
+    ini_set('error_log', '/dev/null');
+
+    final class core_user { public static function is_current_user($user): bool { global $USER; return $user->id == $USER->id; } }
+    final class moodle_url {
+        public function __construct(public string $path) {}
+        public function out(bool $escaped = true): string { return $this->path; }
+        public function compare(moodle_url $url, int $match): bool { return $this->path === $url->path; }
+    }
+    final class context_course { public static function instance(int $id): self { return new self(); } }
+    final class output {
+        public function image_url(string $name, string $component): moodle_url { return new moodle_url("/$component/$name"); }
+    }
+    function get_courses(string $category, string $sort, string $fields): array { global $courses; return $courses; }
+    /** As Moodle's: names come back ready for a page, with their special characters escaped. */
+    function format_string(string $text, bool $links, array $options): string { return htmlspecialchars($text, ENT_QUOTES); }
+    final class page {
+        public bool $editing = false;
+        public ?moodle_url $url;
+        public function has_set_url(): bool { return (bool)$this->url; }
+        public function user_is_editing(): bool { return $this->editing; }
+    }
+    final class db {
+        public PDO $pdo;
+        public function __construct() {
+            $this->pdo = new PDO('sqlite::memory:');
+            $this->pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+            $this->pdo->exec('CREATE TABLE user (id INTEGER, confirmed INTEGER, deleted INTEGER, timecreated INTEGER)');
+            $this->pdo->exec('CREATE TABLE user_preferences (userid INTEGER, name TEXT, value TEXT)');
+            $this->pdo->exec('CREATE TABLE enrol (courseid INTEGER, enrol TEXT, status INTEGER, customint6 INTEGER)');
+        }
+        public function run(string $sql, array $params = []): PDOStatement {
+            $query = $this->pdo->prepare($sql);
+            $query->execute($params);
+            return $query;
+        }
+        public function count_records_select(string $table, string $select, array $params): int {
+            return (int)$this->run("SELECT COUNT(1) FROM $table WHERE $select", $params)->fetchColumn();
+        }
+        public function get_fieldset_select(string $table, string $field, string $select): array {
+            return $this->run("SELECT $field FROM $table WHERE $select")->fetchAll(PDO::FETCH_COLUMN);
+        }
+        public function record_exists(string $table, array $match): bool {
+            return $this->count_records_select($table, implode(' AND ', array_map(static fn($k) => "$k = :$k", array_keys($match))), $match) > 0;
+        }
+    }
+    function get_config(string $component, ?string $name = null) {
+        global $config;
+        return $name === null ? (object)$config[$component] : ($config[$component][$name] ?? false);
+    }
+    function isloggedin(): bool { global $USER; return $USER->id > 0; }
+    function isguestuser(): bool { global $USER, $CFG; return $USER->id == $CFG->siteguest; }
+    function sesskey(): string { return 'key'; }
+    function optional_param(string $name, $default, string $type) { global $query; return $query[$name] ?? $default; }
+    function get_user_preferences(string $name, $default = null, $user = null) {
+        global $DB, $USER;
+        $value = $DB->run('SELECT value FROM user_preferences WHERE userid = ? AND name = ?', [$user ?? $USER->id, $name])->fetchColumn();
+        return $value === false ? $default : $value;
+    }
+    function set_user_preference(string $name, $value): void {
+        global $DB, $USER;
+        $DB->run('DELETE FROM user_preferences WHERE userid = ? AND name = ?', [$USER->id, $name]);
+        $DB->run('INSERT INTO user_preferences VALUES (?, ?, ?)', [$USER->id, $name, (string)$value]);
+    }
+    function get_string(string $id, string $component, $a = null): string {
+        $string = [];
+        require PLUGIN . ($component === 'local_ignite' ? '/../ignite/lang/en/local_ignite.php' : '/lang/en/local_ignite_welcome.php');
+        if (!in_array($component, ['local_ignite', 'local_ignite_welcome'], true) || !isset($string[$id])) { throw new RuntimeException("No words for $id in $component"); }
+        foreach (is_object($a) ? (array)$a : [] as $key => $value) { $string[$id] = str_replace('{$a->' . $key . '}', (string)$value, $string[$id]); }
+        return is_object($a) ? $string[$id] : str_replace('{$a}', (string)$a, $string[$id]);
+    }
+    spl_autoload_register(static function (string $class): void {
+        if (str_starts_with($class, 'local_ignite_welcome\\')) {
+            require PLUGIN . '/classes/' . str_replace('\\', '/', substr($class, strlen('local_ignite_welcome\\'))) . '.php';
+        } else if (str_starts_with($class, 'local_ignite\\')) {
+            require PLUGIN . '/../ignite/classes/' . substr($class, strlen('local_ignite\\')) . '.php';
+        }
+    });
+    require PLUGIN . '/lib.php';
+
+    use local_ignite_welcome\welcome;
+
+    $checks = 0;
+    function check(bool $ok, string $message): void {
+        global $checks;
+        if (!$ok) { throw new RuntimeException('FAILED: ' . $message); }
+        $checks++;
+        echo "PASS $message\n";
+    }
+    /** A fresh site with this person on their own Home for the first time. */
+    function visit(int $id, string $firstname = 'Maya'): void {
+        global $CFG, $DB, $USER, $PAGE, $OUTPUT, $config, $query, $courses;
+        $CFG = (object)['siteguest' => 1];
+        $config = ['local_ignite_welcome' => ['enabled' => 1], 'local_ignite' => ['enabled' => 1, 'fuse' => 1, 'passport' => 1, 'shop' => 1,
+            'shopminimum' => 500, 'fusegoal' => 250, 'fusegoals' => '{"202612":300,"202611":200}']];
+        $query = [];
+        \core\session\manager::$loginas = false;
+        \core\lock\lock_config::$free = true;
+        $DB = new db();
+        // Guest, administrator, removed spam account, unconfirmed account, then members. 8 has the same second as 7.
+        foreach ([[1, 1, 0, 0], [2, 1, 0, 0], [3, 1, 1, 10], [4, 0, 0, 20], [5, 1, 0, 30], [7, 1, 0, 50], [8, 1, 0, 50], [6, 1, 0, 90]] as $row) {
+            $DB->run('INSERT INTO user VALUES (?, ?, ?, ?)', $row);
+        }
+        // The site itself, a hidden course, one that is closed, one with no picture, and four that are open.
+        $courses = [];
+        foreach ([[1, 'Site', 1, 0], [10, 'Hidden', 0, 1], [11, 'Closed', 1, 1], [12, 'Plain', 1, 0], [13, 'Brands & Design', 1, 1],
+                [14, 'Money', 1, 1], [15, 'Teams', 1, 1], [16, 'Stocks', 1, 1]] as [$course, $name, $visible, $picture]) {
+            $courses[$course] = (object)['id' => $course, 'fullname' => $name, 'visible' => $visible, 'picture' => $picture,
+                'weeks' => $course === 14 ? '' : '6'];
+            $DB->run('INSERT INTO enrol VALUES (?, ?, 0, ?)', [$course, 'self', $course >= 12 ? 1 : 0]);
+        }
+        $OUTPUT = new output();
+        be($id, $firstname);
+        $PAGE = new page();
+        $PAGE->url = new moodle_url('/my/index.php');
+    }
+    function be(int $id, string $firstname = 'Maya'): void {
+        global $DB, $USER;
+        $USER = (object)['id' => $id, 'firstname' => $firstname,
+            'timecreated' => (int)$DB->run('SELECT timecreated FROM user WHERE id = ?', [$id])->fetchColumn()];
+    }
+    function html(): string {
+        $hook = new \core\hook\output\before_footer_html_generation();
+        welcome::footer($hook);
+        return $hook->html;
+    }
+    function data(): array {
+        preg_match('~<script type="application/json" id="ignite-welcome-data">(.*?)</script>~s', html(), $found);
+        return json_decode($found[1] ?? 'null', true) ?? [];
+    }
+
+    visit(5);
+    $data = data();
+    check($data['hello'] === 'Welcome to Ignite, Maya!', 'a new person is greeted by name');
+    check($data['number'] === 'You’re Ignite’s #2 Member', 'the number leaves out the guest, removed and unconfirmed accounts');
+    check(array_column($data['steps'], 'key') === ['fuse', 'badge', 'courses', 'campfire', 'shop'], 'the tour covers the five parts in order');
+    check(str_contains($data['steps'][0]['text'], ' 300 XP'), 'the fuse step names this month’s fuse length');
+    check(str_contains($data['steps'][4]['text'], 'at least 500 Embers'), 'the shop step names the smallest package');
+    check($data['words']['count'] === '{step} of {steps}', 'the page script is left to fill in the step count');
+    check(!preg_match('/\{\$a/', json_encode($data)), 'no placeholder is left in the words');
+    check(\core\lock\lock_config::$held === 0, 'the lock is let go');
+    $looks = array_column($data['steps'], 'look', 'key');
+    check(array_keys($looks) === ['courses', 'campfire', 'shop'], 'each tab’s step has a look inside it');
+    check(array_column($looks['courses']['items'], 'name') === ['Brands & Design', 'Money', 'Teams'],
+        'the courses shown are visible, open and have a picture, with plain names');
+    check(array_column($looks['courses']['items'], 'note') === ['6 Weeks', 'Life Skills', '6 Weeks'], 'a course with no length shows its topic');
+    check(array_column($looks['campfire']['items'], 'name') === ['Lanternlings', 'Forgelings', 'Candlelings'], 'all three Campfires are shown');
+    check(array_column($looks['shop']['items'], 'name') === ['Burning Questions Notebook', 'Sol Mate', 'Carry the Torch Tote']
+        && array_column($looks['shop']['items'], 'note') === ['250 Embers', '250 Embers', '500 Embers'], 'the notebook, plush and tote are shown at the Shop’s prices');
+    $pictures = array_merge([$looks['campfire']['back'], $looks['campfire']['logs'], $looks['shop']['icon']],
+        array_column($looks['campfire']['items'], 'image'), array_column($looks['shop']['items'], 'image'));
+    check(!array_filter($pictures, static fn($src) => !glob(PLUGIN . '/../ignite/pix/' . substr($src, strlen('/local_ignite/')) . '.*')),
+        'every picture from the plugin is there');
+
+    visit(5);
+    foreach ([14, 15, 16] as $course) { $DB->run('UPDATE enrol SET customint6 = 0 WHERE courseid = ?', [$course]); }
+    check(array_column(data()['steps'][2]['look']['items'], 'name') === ['Brands & Design', 'Closed', 'Money'], 'closed courses fill in when few are open');
+    $courses = [];
+    check(!isset(data()['steps'][2]['look']) && count(data()['steps']) === 5, 'with no course to show, the step has only its words');
+    $DB->pdo->exec('DROP TABLE enrol');
+    check(count(data()['steps']) === 5 && isset(data()['steps'][4]['look']), 'a look that cannot be made leaves the tour whole');
+
+    visit(7);
+    check(welcome::number() === 3, 'accounts are numbered in the order they were made');
+    be(8);
+    check(welcome::number() === 4, 'two accounts made in the same second get two numbers');
+    be(6);
+    check(welcome::number() === 5, 'the latest account is last');
+    $DB->run('UPDATE user SET confirmed = 1 WHERE id = 4');
+    be(7);
+    check(welcome::number() === 3, 'a number never changes once shown');
+    be(5);
+    check(welcome::number() === 6, 'a number someone else already has is passed over');
+
+    visit(5, '</script><b>&');
+    check(substr_count(html(), '</script>') === 2 && data()['hello'] === 'Welcome to Ignite, </script><b>&!', 'a name cannot break out of the page data');
+
+    $hidden = static function (string $what, callable $change): void { visit(5); $change(); check(html() === '', $what); };
+    $hidden('nothing is shown once it is finished or skipped', static fn() => set_user_preference(welcome::DONE, 1));
+    $hidden('nothing is shown while the plugin is switched off', static function () { global $config; $config['local_ignite_welcome']['enabled'] = 0; });
+    $hidden('nothing is shown on another page', static function () { global $PAGE; $PAGE->url = new moodle_url('/my/courses.php'); });
+    $hidden('nothing is shown on a page without an address', static function () { global $PAGE; $PAGE->url = null; });
+    $hidden('nothing is shown while Home is being edited', static function () { global $PAGE; $PAGE->editing = true; });
+    $hidden('nothing is shown to staff signed in as someone else', static function () { \core\session\manager::$loginas = true; });
+    $hidden('nothing is shown to a guest', static fn() => be(1));
+    $hidden('Home still opens when the number cannot be worked out', static function () { \core\lock\lock_config::$free = false; });
+
+    visit(5);
+    set_user_preference(welcome::DONE, 1);
+    $query = ['welcome' => true];
+    check(data()['number'] === 'You’re Ignite’s #2 Member', 'the welcome can be asked for again');
+
+    visit(5);
+    $config['local_ignite'] = ['enabled' => 1, 'fuse' => 0, 'passport' => 0, 'shop' => 1];
+    check(array_column(data()['steps'], 'key') === ['courses'], 'parts that are switched off are left out');
+    visit(5);
+    $config['local_ignite']['shopminimum'] = 0;
+    check(!str_contains(data()['steps'][4]['text'], 'at least'), 'a shop with no smallest package does not name one');
+
+    $listed = local_ignite_welcome_user_preferences();
+    check(array_keys($listed) === [welcome::DONE], 'a browser may set only the finished mark, never the number');
+    check(($listed[welcome::DONE]['permissioncallback'])((object)['id' => 5]) && !($listed[welcome::DONE]['permissioncallback'])((object)['id' => 7]),
+        'the mark can be set only for oneself');
+    check(is_file(PLUGIN . '/welcome.js') && is_file(PLUGIN . '/welcome.css'), 'the page’s script and stylesheet are there');
+    echo "\n$checks checks passed\n";
+}
