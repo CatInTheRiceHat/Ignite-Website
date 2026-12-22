@@ -7,7 +7,7 @@ defined('MOODLE_INTERNAL') || die();
 
 /** Who may talk to Sol, and whether Sol may be shown to anyone yet. */
 final class access {
-    /** Raise this when the first-use notice changes, so that every student reads the new one. */
+    /** Raise this by 2 when the first-use notice changes, so that every student reads the new one. */
     public const NOTICE_VERSION = 1;
 
     /** @var array What is still missing, worked out once for each page. */
@@ -109,8 +109,13 @@ final class access {
         }
     }
 
+    /** The notice a student must have read: the one that says Sol sees their progress counts as newer. */
+    public static function notice(): int {
+        return self::NOTICE_VERSION + (progress::enabled() ? 1 : 0);
+    }
+
     /** Whether the signed-in student has read that Sol is an AI and that chats are saved. */
     public static function acknowledged(): bool {
-        return (int)get_user_preferences('local_ignite_sol_notice', 0) >= self::NOTICE_VERSION;
+        return (int)get_user_preferences('local_ignite_sol_notice', 0) >= self::notice();
     }
 }

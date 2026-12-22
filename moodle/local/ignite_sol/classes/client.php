@@ -9,7 +9,7 @@ defined('MOODLE_INTERNAL') || die();
 final class client {
     /** The same limits the service enforces (server/sol/mentor.ts). */
     public const LIMITS = ['message' => 2000, 'selection' => 2000, 'draft' => 12000, 'content' => 12000,
-        'rubric' => 4000, 'label' => 200, 'history' => 8, 'historyunits' => 8000, 'workcontent' => 24000];
+        'rubric' => 4000, 'label' => 200, 'history' => 8, 'historyunits' => 8000, 'workcontent' => 24000, 'progress' => progress::MAX];
 
     /** @var callable|null Stands in for the network in tests: fn(string $url, string $body, bool $post): array [status, body]. */
     public static $transport = null;

@@ -8,6 +8,10 @@
         data.hassubmission = true;
     }
     data.acknowledged = params.get('seen') === '1';
+    // The two switches staff have for Sol's memory.
+    data.pastchats = params.get('past') !== null;
+    data.progress = params.get('progress') === '1';
+    data.notice = data.progress ? 2 : 1;
     if (params.get('dir') === 'rtl') {
         document.documentElement.dir = 'rtl';
     }
@@ -21,9 +25,16 @@
     var hints = ['Read the last line again. How does Maya feel?', 'Try starting with "I feel..." and then say what you need.',
         'Here is a similar one. Ali borrowed a book. You could say: "I feel worried when my book is away. Please bring it on Monday."'];
     window.solRequests = [];
+    var chats = params.get('past') === 'none' ? [] : [
+        {thread: 77, mode: 'ask', text: 'How do I say no to a friend?', where: 'Case Study 1: The Borrowed Hoodie', time: '20/12/26, 18:05'},
+        {thread: 60, mode: 'explain', text: 'A boundary is a limit', where: '', time: '18/12/26, 09:30'}
+    ];
+    var words = [{mode: 'ask', text: 'How do I say no to a friend?', answer: 'Start with how you feel.'},
+        {mode: 'draft', text: '', answer: 'You said clearly how Maya feels.\n\nAdd what Maya needs.\n\nWhat if Sam says no?'},
+        {mode: 'ask', text: '<img src=x onerror="window.solBroken=1">', answer: 'That is <b>code</b>.'}];
 
     function answer(args) {
-        var reply = {status: 'ok', answer: '', strength: '', improve: '', question: '', concern: 'none', thread: 41, remaining: remaining, help: []};
+        var reply = {status: 'ok', answer: '', strength: '', improve: '', question: '', concern: 'none', thread: args.thread || 41, remaining: remaining, help: []};
         var words = args.message.toLowerCase();
         if (args.mode === 'translate' && !args.language) {
             reply.status = 'needslanguage';
@@ -70,7 +81,8 @@
                     reject(new TypeError('offline'));
                     return;
                 }
-                var result = request.methodname === 'local_ignite_sol_acknowledge' ? true : answer(request.args);
+                var result = {local_ignite_sol_acknowledge: true, local_ignite_sol_chats: chats,
+                    local_ignite_sol_open_chat: request.args.thread === 77 ? words : []}[request.methodname] || answer(request.args);
                 resolve({ok: true, json: function () {
                     return Promise.resolve([{error: false, data: result}]);
                 }});

@@ -43,7 +43,8 @@ final class chat {
             throw new \invalid_parameter_exception('Nothing to ask about');
         }
         $remaining = limits::remaining($userid);
-        $state = ['remaining' => $remaining, 'thread' => self::own_thread((int)$params['thread'], $userid)];
+        $state = ['remaining' => $remaining, 'thread' => self::own_thread((int)$params['thread'], $userid,
+            (int)$context->get_course_context()->instanceid)];
         foreach (['message' => $message, 'selection' => $selection, 'draft' => $draft] as $key => $value) {
             if (text::units($value) > client::LIMITS[$key]) {
                 return self::result('toolong', $state);
@@ -80,6 +81,9 @@ final class chat {
             'hintLevel' => max(1, min(3, (int)$params['hintlevel'])), 'language' => $language,
             'place' => array_intersect_key($place, array_flip(place::SENT)),
             'history' => self::history($state['thread'], $userid)];
+        if (in_array($mode, progress::MODES, true)) {
+            $payload['progress'] = progress::describe($place['courseid'], $userid, $place['cmid']);
+        }
         $row = (object)['userid' => $userid, 'courseid' => $place['courseid'], 'cmid' => $place['cmid'],
             'thread' => $state['thread'], 'mode' => $mode, 'question' => $mode === 'draft' ? $draft : $message,
             'selection' => $selection === '' ? null : $selection, 'answer' => null, 'concern' => 'none', 'status' => 'error',
@@ -125,10 +129,10 @@ final class chat {
         return (int)$row->thread;
     }
 
-    /** A conversation continues only for the student who began it. */
-    private static function own_thread(int $thread, int $userid): int {
+    /** A conversation continues only for the student who began it, in the course it began in, for as long as any of it is kept. */
+    private static function own_thread(int $thread, int $userid, int $courseid): int {
         global $DB;
-        return $thread > 0 && $DB->record_exists('local_ignite_sol_msg', ['id' => $thread, 'thread' => $thread, 'userid' => $userid])
+        return $thread > 0 && $DB->record_exists('local_ignite_sol_msg', ['thread' => $thread, 'userid' => $userid, 'courseid' => $courseid])
             ? $thread : 0;
     }
 

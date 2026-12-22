@@ -83,7 +83,7 @@ final class place {
         }
     }
 
-    private static function label(string $name, \context $context): string {
+    public static function label(string $name, \context $context): string {
         $plain = html_entity_decode(strip_tags(format_string($name, true, ['context' => $context])), ENT_QUOTES | ENT_HTML5, 'UTF-8');
         return text::clip($plain, client::LIMITS['label']);
     }

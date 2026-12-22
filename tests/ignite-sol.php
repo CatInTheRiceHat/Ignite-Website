@@ -1241,6 +1241,35 @@ namespace {
     check('with checks switched off meanwhile, a waiting comment goes to a person and not to the class', $row->state === 'review' && $row->note === 'off'
         && $DB->get_field('local_ignite_comments', 'state', ['id' => 905]) === 'held');
 
+    // Sol's memory. The real tables are checked in a copy of Moodle (tests/moodle/sol-memory.php); here, the switches.
+    reset_world();
+    $preferences['local_ignite_sol_notice'] = 1;
+    $before = $USER;
+    $USER = (object)['id' => 5, 'country' => 'PK'];
+    $memory = ['mode' => 'ask', 'message' => 'How am I doing?', 'selection' => '', 'draft' => '', 'hintlevel' => 1, 'language' => '', 'thread' => 0];
+    service(['answer' => 'Hello.']);
+    $config['dailylimit'] = 0;
+    chat::ask(context_module::$all[481], $memory);
+    check('with the switch off, nothing about progress is sent', ($asked[0]['progress'] ?? '') === '');
+    check('with the switch off, past chats stay closed', \local_ignite_sol\past::chats(11, 5) === [] && \local_ignite_sol\past::open(1000, 11, 5) === []);
+    $config['progress'] = 1;
+    check('switching progress on asks for the new notice', !access::acknowledged() && access::notice() === access::NOTICE_VERSION + 1
+        && chat::ask(context_module::$all[481], $memory)['status'] === 'needsack');
+    $config['progress'] = 0;
+    check('switching it off again does not', access::acknowledged());
+    $config['pastchats'] = 1;
+    $DB->put('local_ignite_sol_msg', ['id' => 70, 'thread' => 70, 'courseid' => 11, 'userid' => 5, 'mode' => 'draft', 'question' => 'My long draft',
+        'selection' => null, 'answer' => 'Good.', 'concern' => 'none', 'status' => 'ok']);
+    $opened = \local_ignite_sol\past::open(70, 11, 5);
+    check('a student opens their own chat, and a draft is not repeated', $opened === [['mode' => 'draft', 'text' => '', 'answer' => 'Good.']]);
+    check('nobody opens it as another student or from another course', \local_ignite_sol\past::open(70, 11, 6) === []
+        && \local_ignite_sol\past::open(70, 12, 5) === []);
+    $DB->put('local_ignite_sol_msg', ['id' => 71, 'thread' => 70, 'courseid' => 11, 'userid' => 5, 'mode' => 'ask', 'question' => 'I feel sad',
+        'selection' => null, 'answer' => 'I am sorry.', 'concern' => 'support', 'status' => 'ok']);
+    check('a chat with a worry in it stays closed on a phone others may use', \local_ignite_sol\past::open(70, 11, 5) === []);
+    unset($config['pastchats'], $config['progress']);
+    $USER = $before;
+
     // Labels that pages build from a name: a missing one shows as a warning on a staff page.
     $needed = array_merge(
         array_map(static fn($key) => 'mode_' . $key, \local_ignite_sol\chat::MODES),

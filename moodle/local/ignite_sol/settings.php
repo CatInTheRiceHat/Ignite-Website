@@ -25,6 +25,10 @@ if ($hassiteconfig) {
             $name('grading'), $name('grading_desc'), 0));
         $settings->add(new admin_setting_configcheckbox('local_ignite_sol/moderation',
             $name('moderation'), $name('moderation_desc'), 0));
+        $settings->add(new admin_setting_configcheckbox('local_ignite_sol/pastchats',
+            $name('pastchats'), $name('pastchats_desc'), 0));
+        $settings->add(new admin_setting_configcheckbox('local_ignite_sol/progress',
+            $name('progress'), $name('progress_desc'), 0));
         $settings->add(new admin_setting_configtext('local_ignite_sol/graderaccount',
             $name('graderaccount'), $name('graderaccount_desc'), '', PARAM_RAW_TRIMMED, 40));
         $settings->add(new admin_setting_configtext('local_ignite_sol/backendurl',
@@ -56,7 +60,7 @@ if ($hassiteconfig) {
         $settings->add(new admin_setting_configcheckbox('local_ignite_sol/helpconfirmed',
             $name('helpconfirmed'), $name('helpconfirmed_desc'), 0));
         $settings->add(new admin_setting_configtext('local_ignite_sol/humanhelp',
-            $name('humanhelp'), $name('humanhelp_desc'), 'mailto:ignitefindyourfire@gmail.com', PARAM_RAW_TRIMMED, 60));
+            $name('humanhelp'), $name('humanhelp_desc'), 'mailto:contact@ignitefindyourfire.org', PARAM_RAW_TRIMMED, 60));
 
         $settings->add(new admin_setting_configtext('local_ignite_sol/dailylimit', $name('dailylimit'),
             $name('dailylimit_desc'), \local_ignite_sol\limits::DEFAULT_DAILY, '/^[0-9]{1,4}$/', 5));

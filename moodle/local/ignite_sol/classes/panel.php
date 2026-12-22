@@ -8,12 +8,13 @@ defined('MOODLE_INTERNAL') || die();
 /** Puts the Ask Sol button on course and activity pages for students who may use it. */
 final class panel {
     /** Words the panel shows, kept in the language file under these names with a ui_ prefix. */
-    public const TEXT = ['launcher', 'title', 'subtitle', 'close', 'notice_title', 'notice_ai', 'notice_log', 'notice_private',
+    public const TEXT = ['launcher', 'title', 'subtitle', 'close', 'notice_title', 'notice_ai', 'notice_log', 'notice_progress', 'notice_private',
         'notice_help', 'notice_agree', 'notice_error', 'greeting', 'summary', 'stuck', 'stuck_more', 'stuck_example', 'draft', 'draft_label', 'draft_send',
         'draft_saved', 'draft_cancel', 'language', 'language_auto', 'placeholder', 'send', 'you', 'sol', 'thinking', 'explain',
         'simpler', 'example', 'translate', 'toolbar', 'strength', 'improve', 'question', 'revise', 'person', 'helpnow',
         'help_title', 'help_fallback', 'help_directory', 'remaining', 'disclaimer', 'error_limited', 'error_paused',
-        'error_unavailable', 'error_refused', 'error_toolong', 'error_needslanguage', 'error_nodraft', 'error_nopage'];
+        'error_unavailable', 'error_refused', 'error_toolong', 'error_needslanguage', 'error_nodraft', 'error_nopage',
+        'past', 'past_title', 'past_note', 'past_none', 'past_error', 'past_back', 'past_new', 'past_again'];
 
     public static function footer(\core\hook\output\before_footer_html_generation $hook): void {
         global $OUTPUT, $PAGE, $USER;
@@ -38,6 +39,9 @@ final class panel {
             'sesskey' => sesskey(),
             'service' => (new \moodle_url('/lib/ajax/service.php'))->out(false),
             'acknowledged' => access::acknowledged(),
+            'notice' => access::notice(),
+            'progress' => progress::enabled(),
+            'pastchats' => past::enabled(),
             'language' => (string)get_user_preferences('local_ignite_sol_lang', ''),
             'languages' => chat::LANGUAGES,
             'assignment' => $assignment,

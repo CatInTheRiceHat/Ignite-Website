@@ -20,4 +20,20 @@ $functions = [
         'ajax' => true,
         'capabilities' => 'local/ignite_sol:use',
     ],
+    'local_ignite_sol_chats' => [
+        'classname' => 'local_ignite_sol\external\chats',
+        'methodname' => 'execute',
+        'description' => 'List the signed-in student\'s own past chats with Sol in a course.',
+        'type' => 'read',
+        'ajax' => true,
+        'capabilities' => 'local/ignite_sol:use',
+    ],
+    'local_ignite_sol_open_chat' => [
+        'classname' => 'local_ignite_sol\external\open_chat',
+        'methodname' => 'execute',
+        'description' => 'Read one of the signed-in student\'s own past chats with Sol.',
+        'type' => 'read',
+        'ajax' => true,
+        'capabilities' => 'local/ignite_sol:use',
+    ],
 ];
