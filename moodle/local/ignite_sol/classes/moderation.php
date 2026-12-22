@@ -114,7 +114,8 @@ final class moderation {
             $post->parent ? new \moodle_url('/mod/forum/discuss.php', ['d' => $discussion->id], 'p' . $post->id)
                 : new \moodle_url('/mod/forum/view.php', ['id' => $cm->id]));
         if ($reply['concern'] === 'urgent') {
-            alerts::safeguarding((int)$work->id, $place['course'], true);
+            alerts::safeguarding((int)$work->id, $place['course'], true, (int)$post->userid,
+                trim($post->subject . "\n\n" . text::plain((string)$post->message)));
             return work::person('concern', $result + ['verdict' => 'revise', 'feedback' => $reason]);
         }
         if ($onepost) {
@@ -171,7 +172,7 @@ final class moderation {
         alerts::student((int)$comment->userid, 'moderation', get_string('comment_revise_subject', 'local_ignite_sol'), $body,
             new \moodle_url('/mod/' . $cm->modname . '/view.php', ['id' => $cm->id], 'ignite-comments'));
         if ($reply['concern'] === 'urgent') {
-            alerts::safeguarding((int)$work->id, $place['course'], true);
+            alerts::safeguarding((int)$work->id, $place['course'], true, (int)$comment->userid, (string)$comment->content);
             return work::person('concern', $result + ['verdict' => 'revise', 'feedback' => $reason]);
         }
         return $result + ['verdict' => 'revise', 'note' => '', 'feedback' => $reason];

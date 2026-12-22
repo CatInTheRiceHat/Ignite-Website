@@ -56,7 +56,15 @@ $string['retentiondays_desc'] = 'Chats older than this are deleted every night. 
 
 // Notices to adults.
 $string['alert_subject'] = 'Sol: a student may need help';
-$string['alert_body'] = 'A student wrote something to Sol in "{$a}" that suggests they may be in danger or distress. Sol showed them local help and told them to talk to a trusted adult. Please read the conversation now and follow Ignite\'s safeguarding steps.';
+$string['alert_body'] = '{$a->student} wrote this to Sol in "{$a->course}":
+
+"{$a->message}"
+
+Read the whole chat: {$a->url}
+
+This suggests they may be in danger or distress. Sol showed them local help and told them to talk to a trusted adult. Please follow Ignite\'s safeguarding steps.';
+$string['alert_student'] = 'A student';
+$string['alert_nowords'] = '[No typed words. Open the link to see what they sent.]';
 $string['budget_subject_warn'] = 'Sol has used most of this month\'s budget';
 $string['budget_body_warn'] = 'Sol\'s estimated cost this month is ${$a->spent} of the ${$a->budget} budget. At 100% Sol pauses for every student until next month. You can change the budget in the plugin settings.';
 $string['budget_subject_over'] = 'Sol is paused: this month\'s budget is spent';
@@ -185,7 +193,13 @@ $string['moderation'] = 'Sol Checks Forum Posts Before Classmates See Them';
 $string['moderation_desc'] = 'For every forum in the chosen courses except Announcements. A student\'s new or edited post is hidden from classmates until Sol has read it, usually within a minute or two. Posts with personal details, unkind words or unsafe content stay hidden: the student is told why and asked to post again, and staff can show or keep the post from the Sol Work Queue. Posts by teachers and other staff are not checked. A post with a picture or a file waits for a person. Where the Ignite comments plugin is on, students\' comments under activities in the chosen courses are checked the same way.';
 $string['graderaccount'] = 'Sol\'s Account for Marking';
 $string['graderaccount_desc'] = 'Optional. The username of an account, named for example "Sol", that may mark assignments in the chosen courses. Students then see that account as the marker. When this is empty or the account may not mark, marks are recorded under the main administrator; the feedback itself always says it comes from Sol, an AI.';
-$string['alert_body_work'] = 'Something a student handed in or posted in "{$a}" suggests they may be in danger or distress. Classmates cannot see it. Please read it now and follow Ignite\'s safeguarding steps.';
+$string['alert_body_work'] = '{$a->student} handed in or posted this in "{$a->course}":
+
+"{$a->message}"
+
+Read all of it: {$a->url}
+
+This suggests they may be in danger or distress. Classmates cannot see it. Please follow Ignite\'s safeguarding steps.';
 $string['review_subject'] = 'Sol: something needs a person';
 $string['review_body'] = 'Waiting for a person in the Sol Work Queue: {$a->count}. The latest is {$a->what} in "{$a->course}", because {$a->why}. You get at most one of these notices every half hour, so please open the queue to see everything.';
 $string['grade_by'] = 'Sol, Ignite\'s AI helper, checked your work.';

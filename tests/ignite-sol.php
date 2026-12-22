@@ -398,6 +398,9 @@ namespace {
     function s($value): string {
         return htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     }
+    function fullname($user): string {
+        return trim(($user->firstname ?? '') . ' ' . ($user->lastname ?? ''));
+    }
     function format_string($text, $striplinks = true, $options = null): string {
         return strip_tags((string)$text);
     }
@@ -510,7 +513,7 @@ namespace {
     $DB->put('course', ['id' => 11, 'fullname' => 'Leadership, Teamwork & Conflict Resolution', 'summary' => '<p>Lead well.</p>']);
     $DB->put('cohort', ['id' => 3]);
     $DB->put('user', ['id' => 2, 'username' => 'admin', 'email' => 'admin@learn.example', 'deleted' => 0, 'suspended' => 0, 'country' => 'US']);
-    $DB->put('user', ['id' => 5, 'username' => 'ayesha', 'email' => 'ayesha@learn.example', 'deleted' => 0, 'suspended' => 0, 'country' => 'PK']);
+    $DB->put('user', ['id' => 5, 'username' => 'ayesha', 'firstname' => 'Ayesha', 'lastname' => 'Khan', 'email' => 'ayesha@learn.example', 'deleted' => 0, 'suspended' => 0, 'country' => 'PK']);
     $DB->put('user', ['id' => 6, 'username' => 'teacher', 'email' => 'teacher@learn.example', 'deleted' => 0, 'suspended' => 0, 'country' => 'US']);
     $DB->put('user', ['id' => 9, 'username' => 'lead', 'email' => 'lead@learn.example', 'deleted' => 0, 'suspended' => 0, 'country' => 'US']);
     $DB->put('url', ['id' => 1, 'intro' => '', 'externalurl' => TASK]);
@@ -829,7 +832,9 @@ namespace {
     check('worrying work goes to the safeguarding lead, and nothing is published', $row->state === 'review' && $row->note === 'concern' && $row->concern === 'urgent'
         && $DB->tables['assign_grades'] === [] && (int)$sent[0]->userto->id === 9 && $sent[0]->name === 'safeguarding'
         && !array_filter($sent, static fn($message) => (int)$message->userto->id === 5));
-    check('the alert carries a link and no words of the student', !str_contains($sent[0]->fullmessage, 'Maya') && str_contains($sent[0]->contexturl, 'queue.php?id=' . $row->id));
+    check('the alert names the student, quotes the work and links to it', str_contains($sent[0]->fullmessage, 'Ayesha Khan handed in or posted this in "')
+        && str_contains($sent[0]->fullmessage, 'Maya should tell Sam how she feels.') && str_contains($sent[0]->fullmessage, 'queue.php?id=' . $row->id)
+        && str_contains($sent[0]->contexturl, 'queue.php?id=' . $row->id));
 
     reset_world();
     work::submitted(hand_in([new fake_file('a.docx', $essay)]));
@@ -927,6 +932,8 @@ namespace {
     $tolead = array_values(array_filter($sent, static fn($message) => (int)$message->userto->id === 9));
     check('a worrying post stays hidden and goes to the safeguarding lead', (int)$DB->get_field('forum_discussions', 'timestart', ['id' => 71]) === moderation::HOLD
         && $row->state === 'review' && $row->note === 'concern' && count($tolead) === 1 && $tolead[0]->name === 'safeguarding');
+    check('the lead reads who wrote the post and what it says', str_contains($tolead[0]->fullmessage, 'Ayesha Khan handed in or posted this in "')
+        && str_contains($tolead[0]->fullmessage, "\"My leader\n\nI do not feel safe at home.\"") && str_contains($tolead[0]->fullmessage, 'queue.php?id=' . $row->id));
     check('the student gets kind words and local help', count($tostudent) === 1 && str_contains($tostudent[0]->fullmessage, 'You are not alone')
         && str_contains($tostudent[0]->fullmessage, '1099') && !str_contains($tostudent[0]->fullmessage, '988'));
     $USER = (object)['id' => 6, 'country' => 'US'];
@@ -988,6 +995,34 @@ namespace {
     $result = chat::ask(context_module::$all[481], ['mode' => 'ask', 'message' => 'I feel sad'] + $ask);
     check('a worried student is shown help for their own country', $result['concern'] === 'support' && str_contains(json_encode($result['help']), '1099')
         && !str_contains(json_encode($result['help']), '988'));
+    $sent = [];
+    service(['answer' => 'Thank you for telling me. Please talk to an adult you trust.', 'concern' => 'urgent']);
+    $result = chat::ask(context_module::$all[481], ['mode' => 'ask', 'message' => 'I do not feel <b>safe</b> at "home" & school'] + $ask);
+    $tolead = array_values(array_filter($sent, static fn($message) => (int)$message->userto->id === 9));
+    check('an urgent chat goes to the safeguarding lead with the student\'s name, their exact words and a link to the chat',
+        count($tolead) === 1 && $tolead[0]->name === 'safeguarding' && str_contains($tolead[0]->fullmessage, 'Ayesha Khan wrote this to Sol in "')
+        && str_contains($tolead[0]->fullmessage, '"I do not feel <b>safe</b> at "home" & school"')
+        && str_contains($tolead[0]->fullmessage, 'Read the whole chat: https://learn.example/local/ignite_sol/logs.php?thread=' . $result['thread'])
+        && str_ends_with($tolead[0]->contexturl, '/local/ignite_sol/logs.php?thread=' . $result['thread']));
+    check('the HTML copy escapes the student\'s words and makes the link one to press',
+        str_contains($tolead[0]->fullmessagehtml, 'I do not feel &lt;b&gt;safe&lt;/b&gt; at &quot;home&quot; &amp; school') && !str_contains($tolead[0]->fullmessagehtml, '<b>')
+        && str_contains($tolead[0]->fullmessagehtml, '<a href="https://learn.example/local/ignite_sol/logs.php?thread=' . $result['thread'] . '">')
+        && str_contains($tolead[0]->fullmessagehtml, "<br />\n"));
+    $sent = [];
+    service(['answer' => 'That word means a plan for your money.', 'concern' => 'urgent']);
+    chat::ask(context_module::$all[481], ['mode' => 'explain', 'selection' => 'nobody would miss me'] + $ask);
+    check('with nothing typed, the lead reads the words the student highlighted',
+        count($sent) === 1 && str_contains($sent[0]->fullmessage, '"nobody would miss me"'));
+    $sent = [];
+    alerts::safeguarding(7, 'Money Skills', true, 5, str_repeat('word ', 600));
+    check('long work is cut in the notice, and the notice says so', text::units($sent[0]->fullmessage) < alerts::WORDS + 400
+        && str_contains($sent[0]->fullmessage, 'word […]"') && str_contains($sent[0]->fullmessage, 'queue.php?id=7'));
+    $sent = [];
+    alerts::safeguarding(8, 'Money Skills', true);
+    alerts::safeguarding(9, 'Money Skills', false, 5, '   ');
+    check('a notice still goes out when the student or the words are not known', count($sent) === 2
+        && str_contains($sent[0]->fullmessage, 'A student handed in or posted this in "Money Skills"') && str_contains($sent[0]->fullmessage, '"[No typed words.')
+        && str_contains($sent[1]->fullmessage, 'Ayesha Khan wrote this to Sol in "Money Skills"') && str_contains($sent[1]->fullmessage, '"[No typed words.'));
     $preferences = [];
     check('nothing is asked before the AI notice is agreed', chat::ask(context_module::$all[481], $ask)['status'] === 'needsack');
 
@@ -1168,7 +1203,8 @@ namespace {
     $tolead = array_values(array_filter($sent, static fn($message) => (int)$message->userto->id === 9));
     check('a worrying comment stays out of sight and goes to the safeguarding lead, whatever the verdict',
         $DB->get_field('local_ignite_comments', 'state', ['id' => 902]) === 'hidden' && $row->state === 'review' && $row->note === 'concern'
-        && count($tolead) === 1 && $tolead[0]->name === 'safeguarding' && !str_contains($tolead[0]->fullmessage, 'safe at home'));
+        && count($tolead) === 1 && $tolead[0]->name === 'safeguarding' && str_contains($tolead[0]->fullmessage, '"I do not feel safe at home."')
+        && str_contains($tolead[0]->fullmessage, 'Ayesha Khan handed in or posted this in "'));
     check('and the student gets local help', count($tostudent) === 1 && str_contains($tostudent[0]->fullmessage, '1099') && !str_contains($tostudent[0]->fullmessage, '988'));
     $USER = (object)['id' => 6, 'country' => 'US'];
     work::decide(work_row((int)$row->id), false);

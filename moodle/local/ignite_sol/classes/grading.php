@@ -80,7 +80,7 @@ final class grading {
         }
         if ($reply['concern'] === 'urgent') {
             // The safeguarding lead reads it before the student hears anything from Sol.
-            alerts::safeguarding((int)$work->id, $place['course'], true);
+            alerts::safeguarding((int)$work->id, $place['course'], true, (int)$submission->userid, $text);
             return work::person('concern', ['reply' => $reply, 'concern' => 'urgent']);
         }
         if (!in_array($reply['verdict'], ['complete', 'revise'], true) || !$reply['feedback']) {

@@ -7,20 +7,40 @@ defined('MOODLE_INTERNAL') || die();
 
 /** Notices: to the safeguarding lead, to staff, to administrators about the budget, and to a student about their own work. */
 final class alerts {
+    /** How much of a student's words a notice to the safeguarding lead quotes. A chat message is never longer than this. */
+    public const WORDS = 2000;
+
     /**
-     * Tell the safeguarding lead that a conversation, a piece of work or a forum post needs them. The notice carries a
-     * link only: the student's name and words stay in Moodle, behind sign-in.
+     * Tell the safeguarding lead that a conversation, a piece of work, a forum post or a comment needs them. The notice
+     * names the student and quotes what they wrote, so the lead can judge it from the email, and links to the rest.
+     * The student and words come last and may be left out, so a caller that does not have them still raises the alarm.
      */
-    public static function safeguarding(int $id, string $coursename, bool $work = false): void {
+    public static function safeguarding(int $id, string $coursename, bool $work = false, int $userid = 0, string $words = ''): void {
         $lead = access::lead();
         if (!$lead) {
             error_log('Ignite Sol: something needs the safeguarding lead, but nobody is named in the settings.');
             return;
         }
+        $url = $work ? new \moodle_url('/local/ignite_sol/queue.php', ['id' => $id])
+            : new \moodle_url('/local/ignite_sol/logs.php', ['thread' => $id]);
+        $student = $userid ? \core_user::get_user($userid) : null;
+        $words = trim($words);
+        if ($words === '') {
+            $words = get_string('alert_nowords', 'local_ignite_sol');
+        } else if (text::units($words) > self::WORDS) {
+            $words = text::clip($words, self::WORDS) . ' […]';
+        }
+        // The words go last: Moodle fills the places in this order, so a place name a student typed stays as typed.
+        $detail = ['course' => $coursename,
+            'student' => $student ? fullname($student) : get_string('alert_student', 'local_ignite_sol'),
+            'url' => $url->out(false), 'message' => $words];
+        // In the HTML copy every value is escaped: the student chose the words, and their own name.
+        $escaped = array_map('s', $detail);
+        $escaped['url'] = '<a href="' . $escaped['url'] . '">' . $escaped['url'] . '</a>';
+        $key = $work ? 'alert_body_work' : 'alert_body';
         self::send($lead, 'safeguarding', get_string('alert_subject', 'local_ignite_sol'),
-            get_string($work ? 'alert_body_work' : 'alert_body', 'local_ignite_sol', $coursename),
-            $work ? new \moodle_url('/local/ignite_sol/queue.php', ['id' => $id])
-                : new \moodle_url('/local/ignite_sol/logs.php', ['thread' => $id]));
+            get_string($key, 'local_ignite_sol', (object)$detail), $url, null,
+            nl2br(get_string($key, 'local_ignite_sol', (object)$escaped)));
     }
 
     /** Tell administrators once when the month's spend passes four fifths of the budget, and once when it is spent. */
@@ -77,7 +97,8 @@ final class alerts {
         }
     }
 
-    private static function send(\stdClass $to, string $name, string $subject, string $body, \moodle_url $url, ?string $urlname = null): void {
+    private static function send(\stdClass $to, string $name, string $subject, string $body, \moodle_url $url, ?string $urlname = null,
+            ?string $html = null): void {
         $message = new \core\message\message();
         $message->component = 'local_ignite_sol';
         $message->name = $name;
@@ -89,7 +110,7 @@ final class alerts {
         $message->smallmessage = $subject;
         $message->fullmessage = $body;
         $message->fullmessageformat = FORMAT_PLAIN;
-        $message->fullmessagehtml = text_to_html($body, false, false, true);
+        $message->fullmessagehtml = $html ?? text_to_html($body, false, false, true);
         $message->contexturl = $url->out(false);
         $message->contexturlname = $urlname ?? get_string('logs', 'local_ignite_sol');
         try {

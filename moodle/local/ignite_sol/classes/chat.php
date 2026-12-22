@@ -106,7 +106,8 @@ final class chat {
         $state['remaining'] = $remaining < 0 ? -1 : max(0, $remaining - 1);
 
         if ($reply['concern'] === 'urgent') {
-            alerts::safeguarding($state['thread'], $place['course']);
+            // What they typed, or the words they highlighted when they typed nothing.
+            alerts::safeguarding($state['thread'], $place['course'], false, $userid, $row->question !== '' ? $row->question : $selection);
         }
         alerts::budget(limits::spent(), limits::budget());
         return self::result($reply['status'], $state + $feedback + ['answer' => $reply['feedback'] ? '' : $reply['answer'],
