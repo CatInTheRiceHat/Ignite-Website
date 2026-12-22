@@ -1,7 +1,7 @@
 /* "Finish Your Account": the page an earlier sign-up answers the newer sign-up questions on.
    It is drawn like the Create Account card. The page links this file itself. */
-/* The login pages' seasonal picture. Their script (moodle/authentication.html) changes it with the season. */
-#page-local-ignite_signup-details #page { background: #FFF8F0 url("https://learn.ignitefindyourfire.org/ignite-assets/winter-d45accb0f905.jpg") center / cover no-repeat fixed; }
+/* The picture is the current season's, set by the login pages' script (moodle/authentication.html). */
+#page-local-ignite_signup-details #page { background: #FFF8F0 center / cover no-repeat fixed; }
 #page-local-ignite_signup-details #page-content { justify-content: center; align-items: center; padding: clamp(1rem, 3vw, 2.5rem); }
 #page-local-ignite_signup-details .login-layout-left { display: none !important; }
 #page-local-ignite_signup-details #page-footer { display: none; }
