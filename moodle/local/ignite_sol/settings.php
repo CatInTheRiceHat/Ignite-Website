@@ -29,6 +29,8 @@ if ($hassiteconfig) {
             $name('pastchats'), $name('pastchats_desc'), 0));
         $settings->add(new admin_setting_configcheckbox('local_ignite_sol/progress',
             $name('progress'), $name('progress_desc'), 0));
+        $settings->add(new admin_setting_configcheckbox('local_ignite_sol/weekly',
+            $name('weekly'), $name('weekly_desc'), 0));
         $settings->add(new admin_setting_configtext('local_ignite_sol/graderaccount',
             $name('graderaccount'), $name('graderaccount_desc'), '', PARAM_RAW_TRIMMED, 40));
         $settings->add(new admin_setting_configtext('local_ignite_sol/backendurl',

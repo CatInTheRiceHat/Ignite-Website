@@ -89,6 +89,15 @@ final class alerts {
         }
     }
 
+    /** Send the week's summary to the person who handles safety notices. */
+    public static function weekly(\stdClass $lead, string $body): void {
+        $url = new \moodle_url('/local/ignite_sol/logs.php');
+        // Escaped, because the topics come from students' words. Only the link to the chats is made to work.
+        $link = s($url->out(false));
+        self::send($lead, 'weekly', get_string('weekly_subject', 'local_ignite_sol'), $body, $url, null,
+            str_replace($link, '<a href="' . $link . '">' . $link . '</a>', nl2br(s($body))));
+    }
+
     /** Tell a student something about their own work or post. */
     public static function student(int $userid, string $name, string $subject, string $body, \moodle_url $url): void {
         $user = \core_user::get_user($userid);

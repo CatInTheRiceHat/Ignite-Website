@@ -125,7 +125,7 @@ $string['privacy:concern'] = 'Whether the student\'s words suggested they need s
 $string['privacy:lang'] = 'The language the student asked Sol to use.';
 $string['privacy:timecreated'] = 'When the exchange happened.';
 $string['privacy:notice'] = 'Whether the student has read what Sol is and that chats are saved.';
-$string['privacy:service'] = 'The student\'s question, highlighted words, draft, handed-in work, forum post or comment is sent with the lesson text to the Sol service on the Ignite website, which passes it to Anthropic\'s Claude API. When staff switch it on, the student\'s progress in the course is sent too. No name, email address, account ID or file name is sent, but a student\'s own work may contain whatever they put in it.';
+$string['privacy:service'] = 'The student\'s question, highlighted words, draft, handed-in work, forum post or comment is sent with the lesson text to the Sol service on the Ignite website, which passes it to Anthropic\'s Claude API. When staff switch it on, the student\'s progress in the course is sent too. For the weekly staff summary, a week of questions is sent together, without saying who asked them. No name, email address, account ID or file name is sent, but a student\'s own work may contain whatever they put in it.';
 
 // What students see in the panel. Short, plain words: many students are young and read English as a second language.
 $string['ui_launcher'] = 'Ask Sol';
@@ -294,3 +294,18 @@ $string['ui_past_error'] = 'Your past chats could not be opened. Please try agai
 $string['ui_past_back'] = 'Back';
 $string['ui_past_new'] = 'Start a New Chat';
 $string['ui_past_again'] = 'You are back in this chat. Keep asking!';
+
+// The weekly summary.
+$string['weekly'] = 'Weekly Summary Email';
+$string['weekly_desc'] = 'Every Monday, sends the safeguarding lead one short email: how many students used Sol, what they asked most, where they got stuck and one thing to fix. It names no student. Chats flagged as a worry are only counted. No email goes out for a week when nobody used Sol.';
+$string['task_weekly'] = 'Send the weekly Sol summary';
+$string['messageprovider:weekly'] = 'Weekly summary of how students used Sol';
+$string['weekly_subject'] = 'Sol this week';
+$string['weekly_count'] = 'Students who used Sol: {$a->students}
+Questions they asked: {$a->questions}';
+$string['weekly_asked'] = 'Asked most:';
+$string['weekly_stuck'] = 'Where students got stuck:';
+$string['weekly_stuck_line'] = '{$a->where} (students: {$a->students})';
+$string['weekly_fix'] = 'One thing to fix:';
+$string['weekly_notopics'] = 'Sol could not sort the questions into topics this week.';
+$string['weekly_worries'] = 'Chats where a student seemed upset or in danger: {$a->count}. They are not part of this summary. Please read them here: {$a->url}';

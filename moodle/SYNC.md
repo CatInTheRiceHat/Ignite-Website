@@ -100,6 +100,8 @@ Sol has three jobs. **Switch Sol On** is the main switch, and the last two have 
 
 Staff pages are under **Site administration → Reports**: **Sol Chats** lists every exchange and flags the worrying ones, and **Sol Work Queue** lists what Sol checked and what needs a person, with buttons to show or keep hidden a forum post and to ask Sol again. The safeguarding lead is notified at once when a chat, a piece of work or a post suggests a student is in danger. The notice names the student, quotes what they wrote (the first 2,000 characters) and links to the rest, so only people who handle safety should be able to read that person's inbox.
 
+With **Weekly Summary Email** ticked (off by default), the safeguarding lead also gets one short email every Monday at 14:00 server time: how many students used Sol, what they asked most, where they got stuck and one thing to fix. It names no student, only counts chats flagged as a worry, and is not sent for a week when nobody used Sol.
+
 Set up in this order:
 
 1. In the Ignite website's Vercel project, set `SOL_MENTOR_SECRET` to a random value of at least 32 characters and make sure `ANTHROPIC_API_KEY` comes from a Claude Console (API) account. `SOL_MENTOR_MODEL` is optional and defaults to `claude-opus-5-5`. Redeploy, then check that `https://ignitefindyourfire.org/api/mentor` answers `{"available":true}`.
