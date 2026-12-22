@@ -62,6 +62,8 @@ export const ORGANIZATION = {
   preEnrollmentForm: 'https://forms.ignitefindyourfire.org/t/oqB8WMKbJ6us',
   // The one address for help and replies: the footer, the reply-to and the links in the starter emails' own text all use it.
   contactEmail: 'contact@ignitefindyourfire.org',
+  // The postal address every email's footer shows. Anti-spam law asks for one on bulk email.
+  mailingAddress: '1401 21st St, Ste R, Sacramento, CA 95811',
   tagline: 'Find your fire.',
 } as const;
 

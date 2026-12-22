@@ -122,4 +122,75 @@ final class moderation {
         }
         return $result + ['verdict' => 'revise', 'note' => '', 'feedback' => $reason];
     }
+
+    /** How much of the lesson goes to Sol with a comment: enough to tell whether the comment belongs under it. */
+    public const LESSON = 4000;
+
+    /**
+     * Check one comment written under an activity (the Ignite comments plugin) and return the fields of its queue row.
+     * A student's comment is saved in the state 'held', which only its writer and staff can see, and Sol's approval makes
+     * it 'visible'. One Sol does not approve becomes 'hidden' and keeps the reason the writer is shown beside it.
+     */
+    public static function comment(\stdClass $work): array {
+        global $DB;
+        $comment = $DB->get_record('local_ignite_comments', ['id' => $work->itemid]);
+        $cm = $comment ? get_coursemodule_from_id('', $comment->cmid) : null;
+        // 'hidden' is here for a comment that a staff member sends back to Sol.
+        if (!$comment || !$cm || !in_array($comment->state, ['held', 'hidden'], true)) {
+            return ['state' => 'done', 'note' => 'gone'];
+        }
+        $context = \context_module::instance($cm->id);
+        $place = place::describe($context, self::LESSON);
+        $parent = $comment->parent ? $DB->get_record('local_ignite_comments', ['id' => $comment->parent], 'id, content') : null;
+        $reply = client::ask(['mode' => 'moderate',
+            'work' => text::clip((string)$comment->content, reader::TEXT),
+            'selection' => $parent ? text::clip((string)$parent->content, client::LIMITS['selection']) : '',
+            'place' => array_intersect_key($place, array_flip(place::SENT))]);
+        // Deleted, or settled by a person, while Sol was reading.
+        if ($DB->get_field('local_ignite_comments', 'state', ['id' => $comment->id]) !== $comment->state) {
+            return ['state' => 'done', 'note' => 'gone', 'reply' => $reply];
+        }
+        if ($reply['status'] !== 'ok' || !in_array($reply['verdict'], ['approve', 'revise'], true)) {
+            return work::person('refused', ['reply' => $reply]);
+        }
+        $result = ['concern' => $reply['concern'], 'checks' => $work->checks + 1, 'reply' => $reply];
+        if ($reply['verdict'] === 'approve' && $reply['concern'] !== 'urgent') {
+            $DB->update_record('local_ignite_comments', (object)['id' => $comment->id, 'state' => 'visible', 'reason' => null,
+                'timemodified' => time()]);
+            return $result + ['verdict' => 'approve', 'note' => '', 'feedback' => ''];
+        }
+        // Kept from classmates. The student reads why beside the comment and in a notice, and where to find help if they may need it.
+        $reason = $reply['answer'] !== '' ? $reply['answer'] : get_string('comment_revise_plain', 'local_ignite_sol');
+        $DB->update_record('local_ignite_comments', (object)['id' => $comment->id, 'state' => 'hidden', 'reason' => $reason,
+            'timemodified' => time()]);
+        $body = get_string('comment_revise_body', 'local_ignite_sol', (object)['activity' => $place['activity'],
+            'reason' => $reason, 'human' => preg_replace('~^mailto:~', '', help::human())]);
+        if ($reply['concern'] !== 'none') {
+            $body .= "\n\n" . help::words((string)$DB->get_field('user', 'country', ['id' => $comment->userid]));
+        }
+        alerts::student((int)$comment->userid, 'moderation', get_string('comment_revise_subject', 'local_ignite_sol'), $body,
+            new \moodle_url('/mod/' . $cm->modname . '/view.php', ['id' => $cm->id], 'ignite-comments'));
+        if ($reply['concern'] === 'urgent') {
+            alerts::safeguarding((int)$work->id, $place['course'], true);
+            return work::person('concern', $result + ['verdict' => 'revise', 'feedback' => $reason]);
+        }
+        return $result + ['verdict' => 'revise', 'note' => '', 'feedback' => $reason];
+    }
+
+    /** A staff member shows a comment to the class, or keeps it from them. */
+    public static function decide_comment(int $id, bool $show): void {
+        global $DB;
+        $state = $DB->get_field('local_ignite_comments', 'state', ['id' => $id]);
+        if (!in_array($state, ['held', 'hidden'], true)) {
+            return;
+        }
+        if ($show) {
+            $DB->update_record('local_ignite_comments', (object)['id' => $id, 'state' => 'visible', 'reason' => null,
+                'timemodified' => time()]);
+        } else if ($state === 'held') {
+            // Sol could not check it and a person kept it back, so its writer is no longer told that Sol is reading it.
+            $DB->update_record('local_ignite_comments', (object)['id' => $id, 'state' => 'hidden',
+                'reason' => get_string('comment_kept', 'local_ignite_sol'), 'timemodified' => time()]);
+        }
+    }
 }

@@ -100,7 +100,7 @@ namespace {
         static $words = null;
         if ($component === '') {
             // Moodle's own words, as its English language pack has them.
-            return ['thanks' => 'Thanks', 'confirmed' => 'Your registration has been confirmed'][$id]
+            return ['thanks' => 'Thanks', 'confirmed' => 'Your registration has been confirmed', 'choose' => 'Choose'][$id]
                 ?? throw new RuntimeException("No Moodle words for $id");
         }
         if ($words === null) {
@@ -120,6 +120,26 @@ namespace {
     }
     final class admin_setting_configcheckbox {
         public function __construct(public string $name, public string $visiblename, public string $description, public $default) {}
+    }
+    /** A box on the sign-up form, as far as the plugin looks at one. A drop-down keeps its answers the way Moodle's does. */
+    final class standin_box {
+        public array $_options = [];
+        public function __construct(private string $type, private ?string $name, array $answers = []) {
+            foreach ($answers as $value => $text) {
+                $this->_options[] = ['text' => $text, 'attr' => ['value' => (string)$value]];
+            }
+        }
+        public function getType(): string { return $this->type; }
+        public function getName(): ?string { return $this->name; }
+        /** The answers in order, as "value=text". */
+        public function answers(): array {
+            return array_map(static fn(array $option): string => $option['attr']['value'] . '=' . $option['text'], $this->_options);
+        }
+    }
+    final class standin_form {
+        /** @param standin_box[] $_elements @param string[] $required names of the boxes that must be filled in */
+        public function __construct(public array $_elements, private array $required) {}
+        public function isElementRequired(string $name): bool { return in_array($name, $this->required, true); }
     }
     final class standin_admin {
         public array $added = [];
@@ -255,6 +275,34 @@ namespace {
     world::$merges = true;
     world::$config['enabled'] = 0;
     check(signup() === null && world::$steps === [], 'switched off, it leaves the repeat sign-up check to its own plugin');
+
+    // A required drop-down profile field starts on "Choose..." on the sign-up form, where Moodle drops that choice.
+    $grades = ['Kindergarten' => 'Kindergarten', '1st grade' => '1st grade', 'Other' => 'Other'];
+    $boxes = static fn(): array => [
+        'heading' => new standin_box('header', 'category_1'),
+        'words' => new standin_box('html', null),
+        'country' => new standin_box('select', 'country', ['US' => 'United States', 'GB' => 'United Kingdom']),
+        'grade' => new standin_box('select', 'profile_field_grade', $grades),
+        'school' => new standin_box('text', 'profile_field_school'),
+        'kept' => new standin_box('select', 'profile_field_kept', ['' => 'Choose...', 'a' => 'A']),
+        'optional' => new standin_box('select', 'profile_field_optional', ['a' => 'A', 'b' => 'B']),
+    ];
+    world::reset();
+    $made = $boxes();
+    local_ignite_signup_extend_signup_form(new standin_form($made,
+        ['country', 'profile_field_grade', 'profile_field_school', 'profile_field_kept']));
+    check($made['grade']->answers() === ['=Choose...', 'Kindergarten=Kindergarten', '1st grade=1st grade', 'Other=Other'],
+        'a required drop-down profile field gets "Choose..." back as its first answer, with an empty value');
+    check($made['kept']->answers() === ['=Choose...', 'a=A'], 'a drop-down that still has its empty answer is left alone');
+    check($made['optional']->answers() === ['a=A', 'b=B'], 'a drop-down that may be left alone is not given one');
+    check($made['country']->answers() === ['US=United States', 'GB=United Kingdom'] && $made['school']->_options === [],
+        'Moodle\'s own boxes and boxes that are not drop-downs are untouched');
+    world::reset();
+    world::$config['enabled'] = 0;
+    $made = $boxes();
+    local_ignite_signup_extend_signup_form(new standin_form($made, ['profile_field_grade']));
+    check($made['grade']->answers()[0] === '=Choose...' && world::$steps === [],
+        'it does this with the confirmation email switch off too');
 
     // The settings page and the plugin's description of itself.
     $hassiteconfig = true;

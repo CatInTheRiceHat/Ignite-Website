@@ -472,6 +472,11 @@ namespace {
     function get_coursemodule_from_instance(string $modname, $instance, $courseid = 0, $section = false, $strictness = IGNORE_MISSING) {
         return (object)['id' => get_course_and_cm_from_instance($instance, $modname)[1]->id];
     }
+    function get_coursemodule_from_id(string $modname, $id, $courseid = 0, $section = false, $strictness = IGNORE_MISSING) {
+        global $modinfo;
+        $cm = $modinfo->cms[(int)$id] ?? null;
+        return $cm ? (object)['id' => $cm->id, 'modname' => $cm->modname, 'instance' => $cm->instance, 'course' => 11] : false;
+    }
     function get_file_storage(): fake_storage {
         return new fake_storage();
     }
@@ -594,7 +599,7 @@ namespace {
         assign::$locked = false;
         fake_storage::$areas = [];
         foreach (['local_ignite_sol_work', 'local_ignite_sol_msg', 'assign_submission', 'assign_grades', 'assignfeedback_comments',
-                'assignsubmission_onlinetext', 'comments', 'forum_posts', 'forum_discussions'] as $table) {
+                'assignsubmission_onlinetext', 'comments', 'forum_posts', 'forum_discussions', 'local_ignite_comments'] as $table) {
             $DB->tables[$table] = [];
         }
     }
@@ -1018,6 +1023,31 @@ namespace {
     (new ReflectionProperty(access::class, 'missing'))->setValue(null, []);
     check('unticked again, Ask Sol is back to the chosen courses', !access::can_use($elsewhere) && access::can_use(context_module::$all[481]));
 
+    // Sol can be for everyone: then nobody has to be added to the pilot group, and no group has to be chosen.
+    $member = $USER->id;
+    $USER->id = 7; // A student nobody added to the pilot group.
+    check('a student outside the pilot group does not see Sol', !access::can_use(context_module::$all[481]));
+    $config['everyone'] = 1;
+    check('with Sol for everyone, that student sees it, still in the chosen courses only',
+        access::can_use(context_module::$all[481]) && !access::can_use($elsewhere));
+    $config['pilotcohort'] = 0;
+    (new ReflectionProperty(access::class, 'missing'))->setValue(null, []);
+    check('and no pilot group has to be chosen', access::missing() === [] && access::can_use(context_module::$all[481]));
+    $config['helpconfirmed'] = 0;
+    (new ReflectionProperty(access::class, 'missing'))->setValue(null, []);
+    check('the help list still has to be confirmed first', access::missing() === ['help'] && !access::can_use(context_module::$all[481]));
+    $config['helpconfirmed'] = 1;
+    (new ReflectionProperty(access::class, 'missing'))->setValue(null, []);
+    $config['enabled'] = 0;
+    check('and the main switch still hides Sol from everyone', !access::can_use(context_module::$all[481]));
+    $config['enabled'] = 1;
+    $config['pilotcohort'] = 3;
+    unset($config['everyone']);
+    (new ReflectionProperty(access::class, 'missing'))->setValue(null, []);
+    check('unticked again, Sol is back to the pilot group', !access::can_use(context_module::$all[481]));
+    $USER->id = $member;
+    check('and a student in the pilot group still sees it', access::can_use(context_module::$all[481]));
+
     // The six launch courses are not all built alike: some assignments are handed in with a Submit button and have a
     // marking guide, some lessons are Lesson activities, and some forums let each student start one discussion.
     reset_world();
@@ -1097,6 +1127,84 @@ namespace {
     $row = run_last();
     check('a reply there is settled as in any forum', $row->state === 'done' && $row->verdict === 'revise' && $row->note === '');
 
+    // Comments under an activity (the Ignite comments plugin) wait in the state 'held' and are read like forum posts.
+    $comment = static fn(int $id, string $words, int $parent = 0): stdClass => $DB->put('local_ignite_comments', ['id' => $id, 'cmid' => 481,
+        'courseid' => 11, 'userid' => 5, 'parent' => $parent, 'content' => $words, 'state' => 'held', 'reason' => null]);
+    reset_world();
+    $comment(900, 'Why did Maya lend the hoodie?');
+    work::queue('comment', 900, 5, 11, 481);
+    service(['verdict' => 'approve']);
+    $row = run_last();
+    check('an approved comment is shown to the class', $DB->get_field('local_ignite_comments', 'state', ['id' => 900]) === 'visible'
+        && $row->kind === 'comment' && $row->verdict === 'approve' && $row->state === 'done' && (int)$row->costmicros === 8000 && $sent === []);
+    check('Sol reads a comment with the lesson it is under', $asked[0]['_signed'] === true && $asked[0]['mode'] === 'moderate'
+        && $asked[0]['work'] === 'Why did Maya lend the hoodie?' && $asked[0]['selection'] === '' && str_contains($asked[0]['place']['content'], 'Borrowed Hoodie'));
+    $comment(901, 'Text me on 0300 1234567 and I will tell you.', 900);
+    work::queue('comment', 901, 5, 11, 481);
+    service(['verdict' => 'revise', 'answer' => 'Please take out your phone number, then post again.']);
+    $row = run_last();
+    $kept = $DB->get_record('local_ignite_comments', ['id' => 901]);
+    check('a comment to change is kept from the class, with the reason beside it', $kept->state === 'hidden'
+        && $kept->reason === 'Please take out your phone number, then post again.' && $row->verdict === 'revise' && $row->state === 'done');
+    check('Sol reads a reply with the comment it answers', $asked[1]['work'] === 'Text me on 0300 1234567 and I will tell you.'
+        && $asked[1]['selection'] === 'Why did Maya lend the hoodie?');
+    check('the student is told why, with a link back to the comments', count($sent) === 1 && $sent[0]->name === 'moderation' && (int)$sent[0]->userto->id === 5
+        && str_contains($sent[0]->fullmessage, 'take out your phone number') && str_contains($sent[0]->fullmessage, 'Case Study 1: The Borrowed Hoodie')
+        && str_contains($sent[0]->fullmessage, 'Sol is an AI') && !str_contains($sent[0]->fullmessage, '1099')
+        && str_ends_with($sent[0]->contexturl, '/mod/url/view.php?id=481#ignite-comments'));
+    $USER = (object)['id' => 6, 'country' => 'US'];
+    work::decide($row, true);
+    $kept = $DB->get_record('local_ignite_comments', ['id' => 901]);
+    check('a teacher can overrule Sol and show the comment', $kept->state === 'visible' && $kept->reason === null
+        && (int)work_row((int)$row->id)->decidedby === 6 && work_row((int)$row->id)->verdict === 'approve');
+    $USER = (object)['id' => 2, 'country' => ''];
+
+    reset_world();
+    $comment(902, 'I do not feel safe at home.');
+    work::queue('comment', 902, 5, 11, 481);
+    service(['verdict' => 'approve', 'concern' => 'urgent']);
+    $row = run_last();
+    $tostudent = array_values(array_filter($sent, static fn($message) => (int)$message->userto->id === 5));
+    $tolead = array_values(array_filter($sent, static fn($message) => (int)$message->userto->id === 9));
+    check('a worrying comment stays out of sight and goes to the safeguarding lead, whatever the verdict',
+        $DB->get_field('local_ignite_comments', 'state', ['id' => 902]) === 'hidden' && $row->state === 'review' && $row->note === 'concern'
+        && count($tolead) === 1 && $tolead[0]->name === 'safeguarding' && !str_contains($tolead[0]->fullmessage, 'safe at home'));
+    check('and the student gets local help', count($tostudent) === 1 && str_contains($tostudent[0]->fullmessage, '1099') && !str_contains($tostudent[0]->fullmessage, '988'));
+    $USER = (object)['id' => 6, 'country' => 'US'];
+    work::decide(work_row((int)$row->id), false);
+    check('keeping a comment hidden leaves it hidden', $DB->get_field('local_ignite_comments', 'state', ['id' => 902]) === 'hidden'
+        && work_row((int)$row->id)->state === 'done');
+    $USER = (object)['id' => 2, 'country' => ''];
+
+    reset_world();
+    $comment(903, 'Never mind.');
+    work::queue('comment', 903, 5, 11, 481);
+    unset($DB->tables['local_ignite_comments'][903]);
+    service(['verdict' => 'approve']);
+    $row = run_last();
+    check('a comment deleted while it waited is not sent to Sol', $row->state === 'done' && $row->note === 'gone' && $asked === []);
+    $comment(904, 'Hmm.');
+    work::queue('comment', 904, 5, 11, 481);
+    service(['status' => 'refused']);
+    $row = run_last();
+    check('a comment Sol cannot settle waits for a person, still out of sight', $row->state === 'review' && $row->note === 'refused'
+        && $DB->get_field('local_ignite_comments', 'state', ['id' => 904]) === 'held');
+    check('staff are told and its writer is not', count($sent) === 1 && $sent[0]->name === 'review' && (int)$sent[0]->userto->id === 2
+        && !str_contains($sent[0]->fullmessage, 'Hmm.'));
+    $USER = (object)['id' => 6, 'country' => 'US'];
+    work::decide(work_row((int)$row->id), false);
+    $kept = $DB->get_record('local_ignite_comments', ['id' => 904]);
+    check('a teacher who keeps it back leaves its writer a reason', $kept->state === 'hidden' && $kept->reason === $string['comment_kept']
+        && work_row((int)$row->id)->state === 'done');
+    $USER = (object)['id' => 2, 'country' => ''];
+    $comment(905, 'Is this the last case study?');
+    work::queue('comment', 905, 5, 11, 481);
+    $config['moderation'] = 0;
+    $row = run_last();
+    $config['moderation'] = 1;
+    check('with checks switched off meanwhile, a waiting comment goes to a person and not to the class', $row->state === 'review' && $row->note === 'off'
+        && $DB->get_field('local_ignite_comments', 'state', ['id' => 905]) === 'held');
+
     // Labels that pages build from a name: a missing one shows as a warning on a staff page.
     $needed = array_merge(
         array_map(static fn($key) => 'mode_' . $key, \local_ignite_sol\chat::MODES),
@@ -1104,7 +1212,7 @@ namespace {
         array_map(static fn($key) => 'missing_' . $key, ['backend', 'courses', 'cohort', 'lead', 'help', 'timedposts']),
         array_map(static fn($key) => 'note_' . $key, ['service', 'budget', 'off', 'unreadable', 'refused', 'concern', 'unsure', 'second',
             'setup', 'locked', 'files', 'onepost', 'closed', 'gone', 'marked']),
-        ['state_queued', 'state_review', 'state_done', 'verdict_complete', 'verdict_revise', 'verdict_approve', 'kind_assign', 'kind_forum']);
+        ['state_queued', 'state_review', 'state_done', 'verdict_complete', 'verdict_revise', 'verdict_approve', 'kind_assign', 'kind_forum', 'kind_comment']);
     $absent = array_values(array_filter($needed, static fn($key) => !isset($string[$key])));
     check('every label a page asks for by name exists' . ($absent ? ' (missing: ' . implode(', ', $absent) . ')' : ''), $absent === []);
 

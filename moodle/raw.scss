@@ -854,6 +854,11 @@ $ignite-catalog-description-lines: 2;
         #fitem_id_email2,
         #fitem_id_ignite_confirm { grid-column: 2; grid-row: 3; }
         #fitem_id_country { grid-column: 2; grid-row: 4; }
+        // Grade and School, the profile fields the site asks for on sign-up, are the next pair.
+        // authentication.html lifts them out of the section Moodle prints them in, which is when
+        // they become rows of the form.
+        #fitem_id_profile_field_grade { grid-column: 1; grid-row: 5; }
+        #fitem_id_profile_field_school { grid-column: 2; grid-row: 5; }
         // The password checklist, which the live site adds under the Password box, ends on the
         // bottom edge of the Country box: the password field fills both rows and the list sits at
         // the foot of it, lowered by the spare room under its last line of letters.
@@ -861,6 +866,12 @@ $ignite-catalog-description-lines: 2;
         #fitem_id_password .ignite-password-rules { align-self: flex-end; margin-bottom: -.25em; }
         #fitem_id_passwordpolicyinfo { grid-row: 5; font-size: .875rem; }
         #fgroup_id_buttonar { grid-row: 6; }
+        // On a form with profile fields the rows below are not tied to row numbers: they come after
+        // the Grade and School row, and after any section Moodle still shows, in the order of the page.
+        .mform:has(> #fitem_id_profile_field_grade, > #fitem_id_profile_field_school, > fieldset) {
+            #fitem_id_passwordpolicyinfo,
+            #fgroup_id_buttonar { grid-row: auto; }
+        }
 
         #fgroup_id_buttonar .felement > .w-100 > .d-flex { gap: 1rem; }
         #fgroup_id_buttonar .fitem {
@@ -886,12 +897,11 @@ body:not(.editing):not(.pagelayout-course):not(.pagelayout-incourse):not(.pagela
     display: none !important;
 }
 
-// Home, Courses, Campfire and Shop share one top bar: the tabs on the left and
-// the Ignite flame and name in the centre. local_ignite gives the Campfire and
-// Shop pages their body classes. Every other page outside a course (Profile,
-// Preferences, Grades, Calendar, Messages, Site administration) has the same
-// bar: Moodle gives those pages the site's own course number, course-1, and
-// Boost gives uses-drawers to a page that has the top bar.
+// Every page with Moodle's top bar has the same bar: the tabs on the left and
+// the Ignite flame and name in the centre, inside a course as well as outside
+// one. Boost gives uses-drawers to a page that has the top bar. The pages named
+// first are kept as they were: Home, the course lists, and the Campfire and
+// Shop pages, whose body classes local_ignite gives.
 #page-my-index,
 #page-my-indexsys,
 #page-course-index,
@@ -899,7 +909,7 @@ body:not(.editing):not(.pagelayout-course):not(.pagelayout-incourse):not(.pagela
 #page-course-search,
 body.ignite-campfire-page,
 body.ignite-shop-page,
-body.uses-drawers.course-1 {
+body.uses-drawers {
     // Center the native home link in the upper white Moodle navigation bar.
     .navbar > .container-fluid {
         display: grid;

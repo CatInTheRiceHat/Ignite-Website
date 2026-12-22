@@ -14,16 +14,17 @@ $string['notavailable'] = 'Sol is not available here.';
 // Settings.
 $string['status_title'] = 'Can students see Sol?';
 $string['status_ready'] = 'Yes. Sol is on for the pilot group in the chosen courses.';
+$string['status_ready_everyone'] = 'Yes. Sol is on for everyone in the chosen courses.';
 $string['status_off'] = 'No. Everything is in place, and Sol is switched off.';
 $string['status_blocked'] = 'No. Sol stays hidden from every student until these are done:';
 $string['missing_backend'] = 'Enter the Sol service address and a shared secret of at least 32 characters.';
 $string['missing_courses'] = 'Choose the courses Sol appears in, or tick "Ask Sol in every course".';
-$string['missing_cohort'] = 'Choose the pilot group.';
+$string['missing_cohort'] = 'Choose the pilot group, or tick "Sol for everyone".';
 $string['missing_lead'] = 'Name the safeguarding lead, using the username or email address of an active account.';
 $string['missing_timedposts'] = 'Switch on "Timed posts" in the Forum plugin settings, or untick "Sol checks forum posts before classmates see them". Without it, Moodle shows a new discussion to classmates before Sol has checked it.';
 $string['missing_help'] = 'Check the local help list, fix any line that cannot be read, and tick the box to confirm it.';
 $string['enabled'] = 'Switch Sol on';
-$string['enabled_desc'] = 'The main switch. With it on, the Ask Sol button shows to the pilot group in the chosen courses (or in every course, if that box is ticked), and the two jobs below run if they are ticked. Nothing runs while anything listed above is missing.';
+$string['enabled_desc'] = 'The main switch. With it on, the Ask Sol button shows to the pilot group (or to everyone, if that box is ticked) in the chosen courses (or in every course, if that box is ticked), and the two jobs below run if they are ticked. Nothing runs while anything listed above is missing.';
 $string['backendurl'] = 'Sol service address';
 $string['backendurl_desc'] = 'The mentor endpoint on the Ignite website. It holds the Claude API key, so no key is stored in Moodle.';
 $string['secret'] = 'Shared secret';
@@ -32,8 +33,10 @@ $string['courses'] = 'Courses with Sol';
 $string['courses_desc'] = 'Sol checks handed-in work and forum posts in these courses only. The Ask Sol button shows in them too.';
 $string['allcourses'] = 'Ask Sol in every course';
 $string['allcourses_desc'] = 'Tick this to show the Ask Sol button in every course, including courses added later. Sol still checks handed-in work and forum posts only in the courses chosen above.';
+$string['everyone'] = 'Sol for everyone';
+$string['everyone_desc'] = 'Tick this to show Sol to every student, with no pilot group to keep. Students who join later see Sol too. Untick it to go back to the pilot group below.';
 $string['pilotcohort'] = 'Pilot group';
-$string['pilotcohort_desc'] = 'Only students in this cohort see Sol. Add a student after their parent or guardian has opted in, and remove them to switch Sol off for them. Staff who can read the chat log can try Sol without joining.';
+$string['pilotcohort_desc'] = 'Used while "Sol for everyone" is not ticked. Only students in this cohort see Sol. Add a student after their parent or guardian has opted in, and remove them to switch Sol off for them. Staff who can read the chat log can try Sol without joining.';
 $string['pilotcohort_none'] = 'Choose a cohort';
 $string['safeguardinglead'] = 'Safeguarding lead';
 $string['safeguardinglead_desc'] = 'The username or email address of the adult who is told at once when a student\'s words suggest harm, abuse or a crisis. This person needs permission to read the chat log.';
@@ -114,7 +117,7 @@ $string['privacy:concern'] = 'Whether the student\'s words suggested they need s
 $string['privacy:lang'] = 'The language the student asked Sol to use.';
 $string['privacy:timecreated'] = 'When the exchange happened.';
 $string['privacy:notice'] = 'Whether the student has read what Sol is and that chats are saved.';
-$string['privacy:service'] = 'The student\'s question, highlighted words, draft, handed-in work or forum post is sent with the lesson text to the Sol service on the Ignite website, which passes it to Anthropic\'s Claude API. No name, email address, account ID or file name is sent, but a student\'s own work may contain whatever they put in it.';
+$string['privacy:service'] = 'The student\'s question, highlighted words, draft, handed-in work, forum post or comment is sent with the lesson text to the Sol service on the Ignite website, which passes it to Anthropic\'s Claude API. No name, email address, account ID or file name is sent, but a student\'s own work may contain whatever they put in it.';
 
 // What students see in the panel. Short, plain words: many students are young and read English as a second language.
 $string['ui_launcher'] = 'Ask Sol';
@@ -170,16 +173,16 @@ $string['ui_error_nodraft'] = 'Paste your draft first.';
 
 // Sol's other jobs: checking handed-in work and forum posts.
 $string['ignite_sol:manage'] = 'Settle the work and forum posts that Sol could not';
-$string['messageprovider:review'] = 'A piece of work or a forum post needs a person';
+$string['messageprovider:review'] = 'A piece of work, a forum post or a comment needs a person';
 $string['messageprovider:feedback'] = 'Sol checked your work and it needs one more step';
-$string['messageprovider:moderation'] = 'Your forum post needs a change before classmates can see it';
+$string['messageprovider:moderation'] = 'Your forum post or comment needs a change before classmates can see it';
 $string['task_check'] = 'Sol checks a piece of work or a forum post';
 $string['cachedef_docs'] = 'The text of lessons kept in Google Docs, so that Sol does not fetch it for every question';
 $string['open'] = 'Open it';
 $string['grading'] = 'Sol checks handed-in work';
 $string['grading_desc'] = 'For every assignment in the chosen courses, and every student in them. Sol reads what was handed in (typed text, Word, PowerPoint and PDF files, photos, and Google files shared by link) and answers within a few minutes. Complete work gets the assignment\'s full marks and feedback. Work to revise gets feedback and no mark, and the student is told. After a second try that is still not complete, and whenever Sol cannot read or judge the work, it goes to the Sol work queue for a person. A mark that is already there is never changed.';
 $string['moderation'] = 'Sol checks forum posts before classmates see them';
-$string['moderation_desc'] = 'For every forum in the chosen courses except Announcements. A student\'s new or edited post is hidden from classmates until Sol has read it, usually within a minute or two. Posts with personal details, unkind words or unsafe content stay hidden: the student is told why and asked to post again, and staff can show or keep the post from the Sol work queue. Posts by teachers and other staff are not checked. A post with a picture or a file waits for a person.';
+$string['moderation_desc'] = 'For every forum in the chosen courses except Announcements. A student\'s new or edited post is hidden from classmates until Sol has read it, usually within a minute or two. Posts with personal details, unkind words or unsafe content stay hidden: the student is told why and asked to post again, and staff can show or keep the post from the Sol work queue. Posts by teachers and other staff are not checked. A post with a picture or a file waits for a person. Where the Ignite comments plugin is on, students\' comments under activities in the chosen courses are checked the same way.';
 $string['graderaccount'] = 'Sol\'s account for marking';
 $string['graderaccount_desc'] = 'Optional. The username of an account, named for example "Sol", that may mark assignments in the chosen courses. Students then see that account as the marker. When this is empty or the account may not mark, marks are recorded under the main administrator; the feedback itself always says it comes from Sol, an AI.';
 $string['alert_body_work'] = 'Something a student handed in or posted in "{$a}" suggests they may be in danger or distress. Classmates cannot see it. Please read it now and follow Ignite\'s safeguarding steps.';
@@ -207,6 +210,14 @@ $string['forum_revise_onepost'] = 'Sol, Ignite\'s AI helper, read your post in "
 
 Only you and Ignite staff can see the post for now. In this discussion each person can start one post, so a person at Ignite will read yours and help you post again. Sol is an AI and can make mistakes: if you think it got this wrong, tell us. {$a->human}';
 $string['forum_revise_plain'] = 'Your post has something in it that is not safe to share with the class. An adult at Ignite will read it.';
+$string['comment_revise_subject'] = 'Your comment needs a small change';
+$string['comment_revise_body'] = 'Sol, Ignite\'s AI helper, read your comment on "{$a->activity}".
+
+{$a->reason}
+
+Only you and Ignite staff can see the comment for now. You can delete it and write a new one. Sol is an AI and can make mistakes: if you think it got this wrong, tell us and a person will look. {$a->human}';
+$string['comment_revise_plain'] = 'Your comment has something in it that is not safe to share with the class. An adult at Ignite will read it.';
+$string['comment_kept'] = 'A person at Ignite read this comment and kept it from the class.';
 $string['note_service'] = 'Sol could not be reached after several tries';
 $string['note_budget'] = 'this month\'s budget is spent';
 $string['note_off'] = 'Sol was switched off before it was checked';
@@ -223,7 +234,7 @@ $string['note_closed'] = 'The student\'s link was not shared';
 $string['note_gone'] = 'Removed before it was checked';
 $string['note_marked'] = 'Already marked';
 $string['queue'] = 'Sol work queue';
-$string['queue_intro'] = 'Handed-in work and forum posts that Sol has checked. "Needs a person" lists what Sol could not settle, anything it flagged as a worry, and the forum posts it kept hidden so that you can overrule it.';
+$string['queue_intro'] = 'Handed-in work, forum posts and comments that Sol has checked. "Needs a person" lists what Sol could not settle, anything it flagged as a worry, and the forum posts and comments it kept hidden so that you can overrule it.';
 $string['queue_attention'] = 'Needs a person';
 $string['queue_all'] = 'Everything';
 $string['queue_none'] = 'Nothing here.';
@@ -235,6 +246,7 @@ $string['queue_person'] = 'Settled by a person';
 $string['queue_saved'] = 'Saved.';
 $string['kind_assign'] = 'Handed-in work';
 $string['kind_forum'] = 'Forum post';
+$string['kind_comment'] = 'Comment';
 $string['state_queued'] = 'Waiting for Sol';
 $string['state_review'] = 'Needs a person';
 $string['state_done'] = 'Done';
@@ -247,9 +259,10 @@ $string['act_done'] = 'Dealt with';
 $string['act_again'] = 'Ask Sol again';
 $string['act_open_work'] = 'Open in marking';
 $string['act_open_post'] = 'Open the post';
+$string['act_open_comment'] = 'Open the page';
 $string['privacy:work'] = 'Sol\'s results for the work a student handed in and the forum posts they wrote. The work and the posts themselves stay in the assignment and the forum.';
 $string['privacy:verdict'] = 'What Sol decided: complete, revise, or shown to the class.';
 $string['privacy:feedback'] = 'What Sol told the student.';
-$string['privacy:sentwork'] = 'Handed-in work and forum posts, when Sol checks them.';
+$string['privacy:sentwork'] = 'Handed-in work, forum posts and comments under activities, when Sol checks them.';
 $string['ui_summary'] = 'Summarize this page';
 $string['ui_error_nopage'] = 'Sol cannot read this page. Ask a question about it instead.';

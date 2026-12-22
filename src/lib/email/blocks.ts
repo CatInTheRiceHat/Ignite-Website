@@ -77,7 +77,7 @@ export function createBlock(type: BlockType): EmailBlock {
     case 'footer':
       return {
         ...base, id, type, surface: 'page', paddingTop: 22, paddingBottom: 8, paddingX: 0, variant: 'orange', showLogo: true, tagline: ORGANIZATION.tagline,
-        html: paragraphs('You’re receiving this email because you pre-enrolled with Ignite Education.'), address: '',
+        html: paragraphs('You’re receiving this email because you pre-enrolled with Ignite Education.'), address: ORGANIZATION.mailingAddress,
         showUnsubscribe: true, unsubscribeLabel: 'Unsubscribe', contactEmail: ORGANIZATION.contactEmail, copyright: '© {{current_year}} Ignite. All rights reserved.',
       };
   }

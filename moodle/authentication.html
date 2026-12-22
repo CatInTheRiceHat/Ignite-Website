@@ -146,6 +146,19 @@
     usernameRow?.before(...['firstname', 'lastname'].map(field).filter(Boolean));
     usernameRow?.after(...['email', 'email2'].map(field).filter(Boolean));
 
+    // Grade and School are profile fields the site asks for on sign-up (moodle/signup-fields.php
+    // makes them). Moodle prints them after Country, in a titled section of their own; they move
+    // up to be the row under Country, and a section left empty is hidden. A section that still
+    // holds another field stays as Moodle drew it.
+    const school = ['grade', 'school'].map((name) => field(`profile_field_${name}`)).filter(Boolean);
+    const sections = new Set(school.map((row) => row.closest('fieldset')).filter(Boolean));
+    field('country')?.after(...school);
+    for (const section of sections) {
+        if (section.querySelector('.fitem')) continue;
+        section.hidden = true;
+        section.classList.add('d-none');
+    }
+
     // One email box, a "Confirm password" box and an eye on the password box. They are set up
     // once per page: the class the styles use to hide "Email (again)" also marks the form as done.
     const email = document.getElementById('id_email');

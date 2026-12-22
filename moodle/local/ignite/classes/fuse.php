@@ -274,6 +274,9 @@ final class fuse {
             }
         }
 
+        // Embers cashed in at the Shop are gone from the count; a cancelled package gives its own back.
+        $balance = max(0, $balance - shop::spent(shop::orders($userid)));
+
         $marks = self::marks($goals[$month], $award);
         $goal = $marks[2];
         $burned = min($xp[$month] ?? 0, $goal);

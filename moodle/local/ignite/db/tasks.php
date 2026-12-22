@@ -11,4 +11,7 @@ $tasks = [[
 ],[
     'classname' => '\local_ignite\task\campfire_cups', 'blocking' => 0,
     'minute' => '5', 'hour' => '*', 'day' => '*', 'month' => '*', 'dayofweek' => '*',
+],[
+    'classname' => '\local_ignite\task\shop_orders', 'blocking' => 0,
+    'minute' => '20', 'hour' => '3', 'day' => '*', 'month' => '*', 'dayofweek' => '*',
 ]];

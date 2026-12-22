@@ -62,6 +62,20 @@ The switch is **Site administration → Plugins → Local plugins → Ignite sig
 
 **The plugin has been switched off on the live site since 21 December 2026 at 18:01 UTC**, so a sign-up gets Moodle's confirmation email again and stays unconfirmed until its link is opened. The plugin is still installed. That became possible the same day at 17:58 UTC, when the Hub's outgoing mail moved from SendGrid to Amazon SES: `email-smtp.us-west-1.amazonaws.com:2587` with STARTTLS, signed in as the IAM user `ignite-hub-smtp`, which may only send from `@ignitefindyourfire.org` addresses. The SendGrid settings from before are in `/var/backups/ignite-moodle/hubmail-20261221T175836Z/before.json` on the server. Moodle's scheduled task that emails a new password to each staff-made account (`send_new_user_passwords_task`) was paused at the same moment, so the four emails that had been waiting since November were not sent. One of them was sent on request at 18:07 UTC; switching the task back on in **Site administration → Server → Tasks → Scheduled tasks** sends the other three. A scripted sign-up cannot pass the reCAPTCHA, so the check was Moodle's own email sign-up run on the server with the confirmation email addressed to Amazon's test mailbox (`success+NAME@simulator.amazonses.com`), then the emailed link and a login on the real site, and the test account removed.
 
+## Grade and School on sign-up
+
+The sign-up form asks for **Grade**, a drop-down from Kindergarten to 12th Grade plus Other, and **School**, a text box. They sit as a pair under Country. Both are Moodle custom profile fields, with the short names `grade` and `school`, so Moodle saves them with the new account and shows them on the person's profile, to that person and to staff who may see every profile detail. `moodle/signup-fields.php` makes them: run it on the server as the web user with the Moodle root and `--check`, then `--apply`. It leaves a field that is already there exactly as it is, so the list of grades can be edited in **Site administration → Users → User profile fields**, which is also where a field is removed.
+
+Both fields must be filled in to sign up, and both are locked. Moodle sends an account with an empty required field to its profile form at every login unless the field is locked, so locking is what keeps accounts made before these fields from being stopped. It also means the values can be changed afterwards only by staff who may edit users.
+
+Three parts work together, installed in this order:
+
+1. The theme (`npm run moodle:deploy`). The sign-up script lifts the two rows out of the “Other fields” section Moodle prints them in and hides the emptied section; the styles make them the row under Country. On a form without the fields nothing changes.
+2. `lib.php` of `local_ignite_signup`. Its `extend_signup_form` callback gives a required drop-down profile field its “Choose...” first answer back. Moodle 5.2 drops that answer on the sign-up form, and without it Grade opens on Kindergarten and is never refused. After copying the file, wait a few seconds for PHP to pick it up, then clear the `core/plugin_functions` cache so that Moodle finds the new callback. It works whatever the plugin's switch says.
+3. The fields themselves, last, so the form never shows them without the other two parts.
+
+As of 21 December 2026 none of the three is on the live site yet.
+
 ## Sol virtual mentor
 
 The `local_ignite_sol` plugin, sourced from `moodle/local/ignite_sol`, puts Sol, an AI learning helper, in the courses chosen in its settings. Moodle never holds the Claude API key: the plugin signs each request with a shared secret and sends it to `https://ignitefindyourfire.org/api/mentor` on the website's Vercel project (`api/mentor.ts`, `server/sol/mentor.ts`), which calls the Claude API. No name, email address, account ID or file name is sent. The student's own words and work are.

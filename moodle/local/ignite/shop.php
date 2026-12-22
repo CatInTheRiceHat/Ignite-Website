@@ -15,7 +15,8 @@ $PAGE->add_body_class('ignite-shop-page');
 $PAGE->set_title(get_string('shop', 'local_ignite'));
 $PAGE->set_heading(get_string('shop', 'local_ignite'));
 $PAGE->requires->css(new moodle_url('/local/ignite/shop.css', ['rev' => filemtime(__DIR__ . '/shop.css')]));
-$data = \local_ignite\shop::data();
+// The address page sends a learner back here with the reason when their package cannot go through.
+$data = \local_ignite\shop::data(optional_param('why', '', PARAM_ALPHA));
 echo $OUTPUT->header();
 echo $OUTPUT->render_from_template('local_ignite/shop', $data);
 echo $OUTPUT->footer();

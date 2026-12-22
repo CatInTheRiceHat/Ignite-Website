@@ -107,7 +107,11 @@ final class work {
             return;
         }
         try {
-            $result = $work->kind === 'assign' ? grading::check($work) : moderation::check($work);
+            $result = match ($work->kind) {
+                'assign' => grading::check($work),
+                'comment' => moderation::comment($work),
+                default => moderation::check($work),
+            };
         } catch (\Throwable $error) {
             // The kind of failure only: a message could carry a student's words.
             mtrace('Ignite Sol: check ' . $work->id . ' failed on try ' . $work->attempts . ' (' . get_class($error) . ').');
@@ -159,7 +163,7 @@ final class work {
         self::schedule((int)$work->id, $work->kind, (int)$work->cmid);
     }
 
-    /** A staff member settles an item themselves. For a forum post, $show lets classmates see it. */
+    /** A staff member settles an item themselves. For a forum post or a comment, $show lets classmates see it. */
     public static function decide(\stdClass $work, bool $show): void {
         global $DB, $USER;
         $row = ['id' => $work->id, 'state' => 'done', 'decidedby' => (int)$USER->id, 'timemodified' => time()];
@@ -169,6 +173,11 @@ final class work {
                 moderation::release($post, $DB->get_record('forum_discussions', ['id' => $post->discussion], '*', MUST_EXIST));
             }
             $row['verdict'] = 'approve';
+        } else if ($work->kind === 'comment') {
+            moderation::decide_comment((int)$work->itemid, $show);
+            if ($show) {
+                $row['verdict'] = 'approve';
+            }
         }
         $DB->update_record('local_ignite_sol_work', (object)$row);
     }

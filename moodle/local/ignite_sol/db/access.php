@@ -4,7 +4,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $capabilities = [
-    // Talk to Sol in a course. Students also need to be in the pilot group.
+    // Talk to Sol in a course. Students also need to be in the pilot group, unless Sol is for everyone.
     'local/ignite_sol:use' => [
         'captype' => 'read',
         'contextlevel' => CONTEXT_COURSE,

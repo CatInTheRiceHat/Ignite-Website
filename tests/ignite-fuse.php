@@ -7,13 +7,21 @@ namespace local_ignite {
     final class access {
         public static bool $fuse = true;
         public static bool $shop = true;
+        public static bool $cashin = true;
         public static function learner(?string $feature = null): int {
             return 7;
+        }
+        public static function administrator(): void {
+        }
+        /** Stand-in for the learner's own lock: the work simply runs. */
+        public static function locked(string $resource, callable $operation) {
+            return $operation();
         }
         public static function enabled(?string $feature = null): bool {
             return match ($feature) {
                 'fuse' => self::$fuse,
                 'shop' => self::$shop,
+                'shopcashin' => self::$cashin,
                 default => true,
             };
         }
@@ -62,14 +70,31 @@ namespace {
         return preg_replace_callback('/\{\$a(?:->(\w+))?\}/', static fn($match) =>
             (string)(isset($match[1]) ? $a->{$match[1]} : $a), $string[$id]);
     }
-    function userdate(int $time, string $format, string $zone): string {
+    function userdate(int $time, string $format, string $zone = 'America/Los_Angeles'): string {
         return (new DateTimeImmutable('@' . $time))->setTimezone(new DateTimeZone($zone))
-            ->format(['%b' => 'M', '%B' => 'F', '%B %Y' => 'F Y'][$format]);
+            ->format(['%b' => 'M', '%B' => 'F', '%B %Y' => 'F Y', '%B %d, %Y' => 'F j, Y'][$format]);
+    }
+    define('MUST_EXIST', 2);
+    function sesskey(): string {
+        return 'sesskey';
+    }
+    function require_sesskey(): void {
+    }
+    function fullname(stdClass $user): string {
+        return $user->firstname . ' ' . $user->lastname;
+    }
+    /** Stand-in for Moodle's list of countries. */
+    function get_string_manager(): object {
+        return new class {
+            public function get_list_of_countries(bool $all): array {
+                return ['CA' => 'Canada', 'SG' => 'Singapore', 'US' => 'United States'];
+            }
+        };
     }
     $staff = true; // Whether the signed-in account may configure the site.
     function has_capability(string $capability, $context): bool {
         global $staff;
-        return $capability === 'moodle/site:config' && $staff;
+        return in_array($capability, ['moodle/site:config', 'local/ignite:configure'], true) && $staff;
     }
     final class context_system {
         public static function instance(): self {
@@ -77,19 +102,23 @@ namespace {
         }
     }
     final class moodle_url {
-        public function __construct(private string $path) {
+        public function __construct(private string $path, private array $params = []) {
         }
         public function out(bool $escaped = true): string {
-            return $this->path;
+            return $this->path . ($this->params ? '?' . http_build_query($this->params) : '');
         }
     }
     final class core_text {
         public static function strlen(string $text): int {
             return mb_strlen($text);
         }
+        public static function substr(string $text, int $start, int $length): string {
+            return mb_substr($text, $start, $length);
+        }
     }
     /** Hands back sample awards, after checking each query asks only for standing proof XP. */
     final class fixture_db {
+        use fixture_orders;
         public function get_records_sql(string $sql, array $params): array {
             global $awards, $shares, $sides;
             if (str_contains($sql, 'x.houseid <> 0')) {
@@ -111,10 +140,83 @@ namespace {
             check($table === 'local_ignite_cup' && $conditions === [] && $fields === 'earnmonth, totals', 'The published Cups are read');
             return $cups;
         }
-        public function get_field(string $table, string $field, array $conditions) {
-            global $team;
+        public function get_field(string $table, string $field, array $conditions, int $strictness = 0) {
+            global $team, $orders;
+            if ($table === 'local_ignite_order') {
+                return $orders[$conditions['id']]->$field;
+            }
             check($table === 'local_ignite_member' && $field === 'houseid' && $conditions === ['userid' => 7], 'The learner’s own team is looked up');
             return $team ?: false;
+        }
+    }
+    $orders = []; // The Shop's packages, as rows of its table.
+    /** The Shop's packages are kept in $orders. Any other table here means the Shop strayed. */
+    trait fixture_orders {
+        private static function mine(string $table): void {
+            if ($table !== 'local_ignite_order') {
+                throw new RuntimeException("Unexpected table: $table");
+            }
+        }
+        private static function matching(array $conditions): array {
+            global $orders;
+            return array_filter($orders, static fn(stdClass $row): bool => array_intersect_assoc((array)$row, $conditions) == $conditions);
+        }
+        public function get_records(string $table, array $conditions, string $sort): array {
+            self::mine($table);
+            $rows = array_map(static fn(stdClass $row): stdClass => clone $row, self::matching($conditions));
+            uasort($rows, $sort === 'id DESC' ? static fn($a, $b): int => $b->id <=> $a->id
+                : static fn($a, $b): int => [$a->timecreated, $a->id] <=> [$b->timecreated, $b->id]);
+            return $rows;
+        }
+        public function get_records_select(string $table, string $select, array $params, string $sort, string $fields = '*',
+                int $from = 0, int $limit = 0): array {
+            global $orders;
+            self::mine($table);
+            $rows = match ($select) {
+                'status = ? AND timecreated < ?' => array_filter($orders, static fn(stdClass $row): bool =>
+                    $row->status === $params[0] && $row->timecreated < $params[1]),
+                'status <> ?' => array_filter($orders, static fn(stdClass $row): bool => $row->status !== $params[0]),
+            };
+            uasort($rows, static fn($a, $b): int => [$b->timemodified, $b->id] <=> [$a->timemodified, $a->id]);
+            return array_map(static fn(stdClass $row): stdClass => clone $row, $limit ? array_slice($rows, $from, $limit, true) : $rows);
+        }
+        public function set_field_select(string $table, string $field, $value, string $select, array $params): void {
+            global $orders;
+            self::mine($table);
+            if ($select !== 'status <> ? AND address IS NOT NULL') {
+                throw new RuntimeException("Unexpected update: $select");
+            }
+            foreach ($orders as $row) {
+                if ($row->status !== $params[0] && $row->address !== null) {
+                    $row->$field = $value;
+                }
+            }
+        }
+        public function insert_record(string $table, stdClass $row): int {
+            global $orders;
+            self::mine($table);
+            $row->id = count($orders) + 1;
+            $orders[$row->id] = $row;
+            return $row->id;
+        }
+        public function update_record(string $table, stdClass $row): void {
+            global $orders;
+            self::mine($table);
+            foreach ((array)$row as $field => $value) {
+                $orders[$row->id]->$field = $value;
+            }
+        }
+        public function record_exists(string $table, array $conditions): bool {
+            self::mine($table);
+            return (bool)self::matching($conditions);
+        }
+        public function count_records(string $table, array $conditions): int {
+            self::mine($table);
+            return count(self::matching($conditions));
+        }
+        public function get_records_list(string $table, string $field, array $values): array {
+            return $table === 'user' && $field === 'id' && $values === [7]
+                ? [7 => (object)['id' => 7, 'username' => 'sam', 'firstname' => 'Sam', 'lastname' => 'Rivera']] : [];
         }
     }
     final class fixture_output {
@@ -227,6 +329,7 @@ namespace {
         $awards[] = award($month, 20, $now);
     }
     $later = fuse::current();
+    $later0 = $later;
     check($later['badge']['grade'] === 'silver' && array_column($later['badge']['steps'], 'grade') === ['bronze', 'silver', ''],
         'Two bombs this month make the badge Silver, whatever earlier months reached');
     check($later['balance'] === 150 && $later['xp'] === 60, 'Embers add up across months: 100 from the gold month and 50 from this one');
@@ -420,8 +523,234 @@ namespace {
     check(\local_ignite\campfire::home($standings)['cupbadge'] === null, 'With the fuse switched off the Campfire page has no badge');
     \local_ignite\access::$fuse = $was;
 
+    // Cashing in at the Shop. Three finished fuses in three months have banked 300 Embers.
+    $SESSION = null;
+    $staff = false;
+    $cups = [];
+    $sides = [];
+    $one = $period->modify('-1 month');
+    $config['fusegoals'] = json_encode([(int)$two->format('Ym') => 100]);
+    $rich = [award((int)$two->format('Ym'), 100, $two->getTimestamp()), award((int)$one->format('Ym'), 100, $one->getTimestamp()),
+        award($month, 100, $now)];
+    $awards = $rich;
+    check(fuse::current()['balance'] === 300, 'Three finished fuses bank 300 Embers');
+
+    // Until the upgrade has added the orders table nothing touches it, and the Shop only shows the prizes.
+    $shut = shop::data();
+    check(!shop::installed() && !shop::open() && $shut['basket'] === null && $shut['rules'] === '' && $shut['notice'] === null &&
+        $shut['desk'] === null && $shut['tiers'][0]['prizes'][0]['pick'] === null && shop::orders(7) === [] && shop::tidy($now) === 0,
+        'Before the orders table is installed the Shop only shows the prizes and nothing reads the table');
+    $config['shoporders'] = 1;
+    \local_ignite\access::$cashin = false;
+    check(!shop::open() && shop::data()['basket'] === null && shop::problem(['sticker' => 2]) === 'closed',
+        'With cashing in switched off the Shop only shows the prizes');
+    \local_ignite\access::$cashin = true;
+    \local_ignite\access::$shop = false;
+    check(!shop::open(), 'Cashing in needs the Shop switched on too');
+    \local_ignite\access::$shop = true;
+
+    // The limits: out of the box a package holds at least 500 Embers of prizes, and a learner gets one every 30 days.
+    check(shop::rules() === ['minimum' => 500, 'wait' => 30], 'Out of the box a package needs 500 Embers of prizes and packages are 30 days apart');
+    $under = shop::data();
+    check($under['rules'] === 'One package every 30 days, with at least 500 Embers of prizes in it.' && $under['basket'] === null &&
+        $under['tiers'][0]['prizes'][0]['pick'] === null && $under['short'] === 'Save up 200 more Embers and you can fill a package.' &&
+        shop::problem(['sol-mate' => 1]) === 'toolittle' && shop::place(['sol-mate' => 1], []) === 'toolittle',
+        'Out of the box 300 Embers are not enough for a package, and the learner is told how many more to save');
+    // Five finished fuses bank 500 Embers: enough for one package out of the box.
+    $keepgoals = $config['fusegoals'];
+    $four = $period->modify('-4 months');
+    $three = $period->modify('-3 months');
+    $config['fusegoals'] = json_encode([(int)$four->format('Ym') => 100]);
+    $awards = array_merge([award((int)$four->format('Ym'), 100, $four->getTimestamp()),
+        award((int)$three->format('Ym'), 100, $three->getTimestamp())], $rich);
+    $full = shop::data();
+    check($full['balance'] === 500 && $full['basket']['minimum'] === 500 && $full['short'] === '' &&
+        array_map(static fn(array $tier): ?int => $tier['prizes'][0]['pick']['most'] ?? null, $full['tiers']) === [5, 5, 2, 1] &&
+        shop::problem(['pen' => 4]) === 'toolittle' && shop::problem(['pen' => 5]) === '' && shop::problem(['tote' => 1]) === '' &&
+        shop::problem(['sol-mate' => 2, 'sticker' => 1]) === 'toomuch',
+        'Out of the box a learner with 500 Embers can fill a package of 500, and nothing smaller');
+    $awards = $rich;
+    $config['fusegoals'] = $keepgoals;
+    check(fuse::current()['balance'] === 300 && $orders === [], 'Those checks ordered nothing and the learner is back at 300 Embers');
+    [$config['shopminimum'], $config['shopwait']] = ['250', '0'];
+    check(shop::rules() === ['minimum' => 250, 'wait' => 0] && shop::data()['rules'] === 'A package needs at least 250 Embers of prizes in it.',
+        'Staff can change the smallest package and switch the wait off');
+    [$config['shopminimum'], $config['shopwait']] = ['0', '90'];
+    check(shop::data()['rules'] === 'One package every 90 days.' && shop::problem(['sticker' => 1]) === '',
+        'With no minimum a single prize can be cashed in');
+    [$config['shopminimum'], $config['shopwait']] = ['0', '0'];
+    check(shop::data()['rules'] === '', 'With both limits switched off the Shop states no rule');
+    unset($config['shopminimum'], $config['shopwait']);
+
+    // When packages go out is said whenever cashing in is open, whatever the limits are, and on the staff page.
+    $ships = 'Packages are shipped on the first day of every month.';
+    [$config['shopminimum'], $config['shopwait']] = ['0', '0'];
+    check($shut['ships'] === '' && shop::data()['rules'] === '' && shop::data()['ships'] === $ships,
+        'The Shop says when packages are shipped even with both limits off, and not while cashing in is closed');
+    unset($config['shopminimum'], $config['shopwait']);
+    \local_ignite\access::$cashin = false;
+    check(shop::data()['ships'] === '', 'With cashing in switched off the Shop says nothing about shipping');
+    \local_ignite\access::$cashin = true;
+    $staff = true;
+    check(str_contains(shop::desk()['intro'], lcfirst($ships)), 'The staff page states the shipping day learners are told');
+    $staff = false;
+
+    // Filling a package. From here on staff have set the smallest package to 100 Embers, so 300 Embers fill more than one.
+    $config['shopminimum'] = '100';
+    $picking = shop::data();
+    check($picking['rules'] === 'One package every 30 days, with at least 100 Embers of prizes in it.' && $picking['short'] === '' &&
+        $picking['notice'] === null && $picking['basket']['balance'] === 300 && $picking['basket']['minimum'] === 100 &&
+        str_ends_with($picking['basket']['url'], '/local/ignite/checkout.php') &&
+        $picking['basket']['toolittle'] === 'Add {n} more Embers of prizes to fill a package.',
+        'With 300 Embers the learner can fill a package, and is told the limits');
+    check(array_map(static fn(array $tier): ?int => $tier['prizes'][0]['pick']['most'] ?? null, $picking['tiers']) === [5, 3, 1, null] &&
+        $picking['tiers'][0]['prizes'][2]['pick']['code'] === 'sticker' && $picking['tiers'][0]['prizes'][2]['pick']['price'] === 50,
+        'Each prize can be picked as often as the Embers allow, five at most, and a prize out of reach cannot be picked');
+    check(shop::basket(['sticker' => '2', 'pen' => 9, 'tote' => 0, 'hoodie' => 3, 'keychain' => -1]) === ['sticker' => 2, 'pen' => 5],
+        'A package keeps real prizes only, five of one at most');
+    check(shop::total(['sticker' => 2, 'pen' => 1, 'sol-mate' => 1]) === 450, 'A package costs the Embers of everything in it');
+    check(shop::problem([]) === 'empty' && shop::problem(['sticker' => 1]) === 'toolittle' && shop::problem(['tote' => 1]) === 'toomuch' &&
+        shop::problem(['sticker' => 1, 'pen' => 1]) === '',
+        'An empty package, one under 100 Embers and one the learner cannot afford are refused');
+
+    // The mailing address a parent or guardian gives.
+    [$address, $missing] = shop::address(['name' => '  Sam   Rivera ', 'line1' => '<b>12 Oak Street</b>', 'line2' => '', 'city' => 'Portland',
+        'region' => 'OR', 'postcode' => '97201', 'country' => 'US', 'extra' => 'x'], true);
+    check($address === ['name' => 'Sam Rivera', 'line1' => '12 Oak Street', 'line2' => '', 'city' => 'Portland', 'region' => 'OR',
+        'postcode' => '97201', 'country' => 'US'] && $missing === [], 'An address is kept as plain text, tidied, with only its own lines');
+    check(shop::address(['country' => 'US'], false)[1] === ['name', 'line1', 'city', 'region', 'postcode', 'guardian'],
+        'Every line but the second is needed in the United States, and so is the parent or guardian’s tick');
+    check(shop::address(['name' => 'A', 'line1' => 'B', 'city' => 'C', 'country' => 'SG'], true)[1] === [] &&
+        shop::address(['name' => 'A', 'line1' => 'B', 'city' => 'C', 'country' => 'XX'], true)[1] === ['country'],
+        'Elsewhere a state and postal code can be left out, and the country must be a real one');
+    check(mb_strlen(shop::address(['name' => str_repeat('é', 300)], true)[0]['name']) === 100, 'A line is cut to its longest length');
+
+    // The address page.
+    $USER = (object)['country' => 'CA'];
+    $page = shop::checkout(['sticker' => 1, 'pen' => 1], [], []);
+    check(array_column($page['items'], 'line') === ['1 × Stick Around Sol Sticker', '1 × Ink-ferno Pen'] &&
+        array_column($page['items'], 'embers') === ['50 Embers', '100 Embers'] && $page['total'] === '150 Embers in all. You’ll have 150 left.' &&
+        $page['button'] === 'Cash in 150 Embers' && $page['counts'] === [['code' => 'sticker', 'count' => 1], ['code' => 'pen', 'count' => 1]],
+        'The address page lists the package and what it costs');
+    check(array_column($page['lines'], 'line') === array_keys(shop::LINES) && array_filter(array_column($page['lines'], 'error')) === [] &&
+        $page['guardianerror'] === '' && array_column($page['countries'], 'chosen', 'code') === ['CA' => true, 'SG' => false, 'US' => false],
+        'The address form starts empty, on the country in the learner’s profile');
+    $again = shop::checkout(['pen' => 1], ['name' => 'Sam', 'country' => 'US'], ['line1', 'guardian']);
+    check(array_column($again['lines'], 'value', 'line')['name'] === 'Sam' && array_column($again['lines'], 'error', 'line')['line1'] === 'Please fill this in.' &&
+        $again['guardianerror'] === 'A parent or guardian needs to tick this box.' && array_column($again['countries'], 'chosen', 'code')['US'],
+        'A form with something missing comes back with what was typed and says what is missing');
+
+    // Cashing in.
+    check(shop::place(['sticker' => 1], $address) === 'toolittle' && $orders === [], 'A refused package is not saved');
+    check(shop::place(['sticker' => 1, 'pen' => 1], $address) === '' && count($orders) === 1, 'A package within the limits is ordered');
+    check($orders[1]->userid === 7 && json_decode($orders[1]->items, true) === ['sticker' => 1, 'pen' => 1] && $orders[1]->embers === 150 &&
+        $orders[1]->status === 'placed' && json_decode($orders[1]->address, true) === $address,
+        'The package keeps its prizes, its Embers and its address');
+    check(fuse::current()['balance'] === 150 && fuse::current()['embers'] === '150 Embers' && shop::data()['balance'] === 150,
+        'Embers cashed in come off the count on Home and in the Shop');
+    check(shop::place(['pen' => 1], $address) === 'waiting' && count($orders) === 1, 'A second click cannot order twice');
+    $ordered = shop::data();
+    check($ordered['basket'] === null && $ordered['tiers'][0]['prizes'][0]['pick'] === null &&
+        $ordered['notice']['title'] === 'Your package is ordered!' &&
+        str_contains($ordered['notice']['text'], '1 × Stick Around Sol Sticker, 1 × Ink-ferno Pen') &&
+        $ordered['notice']['next'] === 'You can fill your next package from ' . userdate($orders[1]->timecreated + 30 * 86400, '%B %d, %Y') . '.',
+        'While a package waits the learner sees what is in it and when the next can be filled, and cannot fill another');
+    check(shop::data('waiting')['problem'] === 'You already have a package waiting to be mailed.' && shop::data('nonsense')['problem'] === '',
+        'A learner sent back from the address page is told why, and only for a known reason');
+
+    // Staff pack it and mail it.
+    $staff = true;
+    check(shop::data()['desk']['label'] === 'Staff: 1 package is waiting to be mailed' && str_ends_with(shop::data()['desk']['url'], '/local/ignite/orders.php'),
+        'Staff see on the Shop how many packages are waiting');
+    $desk = shop::desk();
+    check($desk['haswaiting'] && !$desk['hasclosed'] && $desk['waiting'][0]['learner'] === 'Sam Rivera' && $desk['waiting'][0]['username'] === 'sam' &&
+        $desk['waiting'][0]['items'] === ['1 × Stick Around Sol Sticker', '1 × Ink-ferno Pen'] && $desk['waiting'][0]['embers'] === '150 Embers' &&
+        $desk['waiting'][0]['address'] === ['Sam Rivera', '12 Oak Street', 'Portland, OR 97201', 'United States'] &&
+        str_ends_with($desk['waiting'][0]['profile'], '/user/profile.php?id=7'),
+        'The staff page lists the package with who it is for, what to pack and where to mail it');
+    shop::send(1);
+    check($orders[1]->status === 'sent' && $orders[1]->address === null, 'Marking a package as sent deletes its address');
+    shop::cancel(1);
+    check($orders[1]->status === 'sent', 'A package that is no longer waiting cannot be cancelled');
+    $closed = shop::desk();
+    check(!$closed['haswaiting'] && $closed['closed'][0]['status'] === 'Sent' && $closed['closed'][0]['address'] === [],
+        'A sent package moves to the finished list without an address');
+    $staff = false;
+    check(shop::data()['desk'] === null, 'Learners are not shown the staff line');
+    $sent = shop::data();
+    check(fuse::current()['balance'] === 150 && $sent['notice']['title'] === 'Your package is on its way!' && $sent['basket'] === null &&
+        shop::problem(['pen' => 1]) === 'wait', 'After a package is mailed its Embers stay spent and the learner waits out the 30 days');
+    $orders[1]->timecreated -= 31 * 86400;
+    $later = shop::data();
+    check($later['notice'] === null && $later['basket']['balance'] === 150 && shop::problem(['pen' => 1]) === '',
+        'Thirty days after cashing in the learner can fill a package again');
+
+    // A package staff cannot mail.
+    check(shop::place(['pen' => 1], $address) === '' && fuse::current()['balance'] === 50, 'A second package uses more Embers');
+    $staff = true;
+    shop::cancel(2);
+    $staff = false;
+    $back = shop::data();
+    check($orders[2]->status === 'cancelled' && $orders[2]->address === null && $back['balance'] === 150 &&
+        $back['notice']['title'] === 'Your package was not mailed' && str_contains($back['notice']['text'], '100 Embers') &&
+        $back['notice']['next'] === '' && $back['basket'] !== null,
+        'A cancelled package gives its Embers back, loses its address, and the learner can fill a new one at once');
+
+    // A package nobody mailed for 60 days is cancelled, so its address is not kept.
+    check(shop::place(['pen' => 1], $address) === '', 'A third package is ordered');
+    $orders[3]->timecreated -= 59 * 86400;
+    check(shop::tidy(time()) === 0 && $orders[3]->status === 'placed', 'A package is left waiting for 60 days');
+    $orders[3]->timecreated -= 2 * 86400;
+    $orders[1]->address = '{"name":"left behind"}';
+    check(shop::tidy(time()) === 1 && $orders[3]->status === 'cancelled' && $orders[3]->address === null && $orders[1]->address === null &&
+        fuse::current()['balance'] === 150, 'After 60 days a waiting package is cancelled, its Embers return, and no finished package keeps an address');
+
+    // With no wait, the one package still waiting is the limit.
+    $config['shopwait'] = '0';
+    check(shop::place(['pen' => 1], $address) === '' && shop::problem(['sticker' => 1]) === 'waiting' &&
+        shop::data()['notice']['next'] === 'You can fill your next package once this one has been mailed.',
+        'A learner never has two packages waiting, even with no wait between them');
+    unset($config['shopwait']);
+    $orders = [];
+
+    // Too few Embers for a package, and Embers that were taken back after being spent.
+    $awards = [award($month, 50, $now)];
+    $short = shop::data();
+    check($short['balance'] === 50 && $short['basket'] === null && $short['tiers'][0]['prizes'][0]['pick'] === null &&
+        $short['short'] === 'Save up 50 more Embers and you can fill a package.',
+        'A learner with fewer Embers than a package needs is told how many more to save');
+    $orders = [1 => (object)['id' => 1, 'userid' => 7, 'items' => '{"pen":1}', 'embers' => 100, 'status' => 'sent', 'address' => null,
+        'timecreated' => $now, 'timemodified' => $now]];
+    check(fuse::current()['balance'] === 0 && fuse::current()['embers'] === '0 Embers', 'The count never goes below zero');
+    $orders = [];
+
+    // With cashing in switched off and nothing left to mail, staff see the Shop as learners do.
+    $staff = true;
+    \local_ignite\access::$cashin = false;
+    check(shop::data()['desk'] === null, 'With cashing in off and no package waiting, staff get no line about packages');
+    $orders = [1 => (object)['id' => 1, 'userid' => 7, 'items' => '{"pen":1}', 'embers' => 100, 'status' => 'placed', 'address' => '{}',
+        'timecreated' => $now, 'timemodified' => $now]];
+    check(shop::data()['desk']['label'] === 'Staff: 1 package is waiting to be mailed', 'A package ordered before cashing in was switched off still shows for staff');
+    $orders = [];
+    \local_ignite\access::$cashin = true;
+    $staff = false;
+
+    // Staff pretending to have XP see the Embers it would bank, and cannot cash them in.
+    $awards = [];
+    $staff = true;
+    $SESSION = (object)['local_ignite_pretendxp' => 100];
+    $tried = shop::data();
+    check($tried['balance'] === 100 && $tried['basket'] === null && $tried['pretending'] !== '' && shop::problem(['pen' => 1]) === 'pretend' &&
+        shop::place(['pen' => 1], $address) === 'pretend' && $orders === [], 'Pretend XP buys nothing');
+    $SESSION = null;
+    $staff = false;
+    $awards = [];
+    $USER = null;
+    unset($config['shopminimum']);
+
     if (in_array('--json', $argv, true)) {
-        echo json_encode(['home' => $later, 'teamed' => $home, 'cupped' => $cupped, 'done' => $done, 'unlit' => $unlit, 'shop' => $shop, 'strings' => $string]);
+        echo json_encode(['home' => $later0, 'teamed' => $home, 'cupped' => $cupped, 'done' => $done, 'unlit' => $unlit, 'shop' => $shop,
+            'picking' => $picking, 'ordered' => $ordered, 'checkout' => $page, 'desk' => $desk, 'strings' => $string]);
     }
     fwrite(STDERR, "All fuse and Shop checks passed\n");
 }

@@ -54,7 +54,8 @@ describe('starter templates', () => {
       expect(image).toMatch(/\ssrc="https:\/\/ignitefindyourfire\.org\/email\/[^"\s]+\.(png|jpg|gif)"/);
       expect(image).toMatch(/\swidth="\d+"/);
     }
-    for (const link of html.match(/<a\b[^>]*>/g) ?? []) expect(link).toMatch(/\shref="(https:\/\/|mailto:)[^"]+"/);
+    // Every link goes to a full https or mailto address. The one exception is the mailing address: it sits in a link with no target, so mail apps do not make a map link of it.
+    for (const link of html.match(/<a\b[^>]*>/g) ?? []) if (link !== '<a style="color:inherit;text-decoration:none;">') expect(link).toMatch(/\shref="(https:\/\/|mailto:)[^"]+"/);
     expect(bytes).toBeLessThan(102 * 1024);
     expect(text.trim()).not.toBe('');
     expect(text).not.toMatch(/<[a-z/][^>]*>|\{\{|&nbsp;|&amp;/i);
@@ -190,6 +191,30 @@ describe('rendering', () => {
         if (entry.type === 'footer' && entry.tagline) expect(entry.tagline, starter.id).toBe('Find your fire.');
       }
     }
+  });
+
+  it('shows Ignite’s mailing address in every starter’s footer, so the pre-send check has no address to ask for', () => {
+    const address = '1401 21st St, Ste R, Sacramento, CA 95811';
+    expect(block('footer', {}).address).toBe(address);
+    for (const template of STARTER_TEMPLATES) {
+      for (const audience of AUDIENCES) {
+        const { html, text } = renderEmail(template, { audience, tokens: 'raw' });
+        expect(html, template.id).toContain(address);
+        expect(text, template.id).toContain(address);
+        expect(preflight(template, audience).some((check) => check.message.includes('mailing address')), template.id).toBe(false);
+      }
+    }
+    // A footer with the address taken out is still flagged.
+    const bare = withBlocks(block('text', { html: '<p>Hi</p>' }), block('footer', { address: '' }));
+    expect(preflight(bare, 'student').some((check) => check.message.includes('mailing address'))).toBe(true);
+  });
+
+  it('keeps the mailing address from turning into a blue map link in Gmail and Apple Mail', () => {
+    const { html, text } = renderEmail(withBlocks(block('footer', {})), { audience: 'student', tokens: 'raw' });
+    // The address is already inside a link that goes nowhere, and takes the footer's own colour with no underline.
+    expect(html).toMatch(/<p class="em-address[^"]*"[^>]*><a style="color:inherit;text-decoration:none;">1401 21st St, Ste R, Sacramento, CA 95811<\/a><\/p>/);
+    expect(html).toContain('.em-address a{color:inherit !important;text-decoration:none !important;}');
+    expect(text).toContain('1401 21st St, Ste R, Sacramento, CA 95811');
   });
 
   it('brings a template saved with the earlier tagline and address up to date, and leaves other wording alone', async () => {

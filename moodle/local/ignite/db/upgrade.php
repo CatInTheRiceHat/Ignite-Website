@@ -165,5 +165,20 @@ function xmldb_local_ignite_upgrade(int $oldversion): bool {
         }
         upgrade_plugin_savepoint(true, 2026122100, 'local', 'ignite');
     }
+    if ($oldversion < 2026122103) {
+        // Cashing in at the Shop: one row for each package a learner orders. It starts switched off, and the code
+        // leaves the table alone until this step has said it is there.
+        $file = new xmldb_file(__DIR__ . '/install.xml');
+        $file->loadXMLStructure();
+        $table = $file->getStructure()->getTable('local_ignite_order');
+        if (!$DB->get_manager()->table_exists($table)) {
+            $DB->get_manager()->create_table($table);
+        }
+        if (get_config('local_ignite', 'shopcashin') === false) {
+            set_config('shopcashin', 0, 'local_ignite');
+        }
+        set_config('shoporders', 1, 'local_ignite');
+        upgrade_plugin_savepoint(true, 2026122103, 'local', 'ignite');
+    }
     return true;
 }

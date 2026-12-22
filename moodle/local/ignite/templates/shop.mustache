@@ -1,9 +1,18 @@
 {{!
     @template local_ignite/shop
-    The Shop: a learner's saved Embers and the prizes they can be cashed in for. Example context (json):
-    {"balance":12,"saved":"Embers saved","ember":"#","tiers":[{"name":"Kindling","price":5,"saved":5,"pricelabel":"5 Embers each",
+    The Shop: a learner's saved Embers and the prizes they can be cashed in for. While cashing in is open, each prize the
+    learner can afford has a "how many" box, and the package they fill is sent to the address page. Example context (json):
+    {"balance":650,"saved":"Embers saved","ember":"#","desk":null,"pretending":"","problem":"","notice":null,
+     "rules":"One package every 30 days, with at least 500 Embers of prizes in it.",
+     "ships":"Packages are shipped on the first day of every month.","short":"",
+     "tiers":[{"name":"Kindling","price":50,"saved":50,"pricelabel":"50 Embers each",
      "progresslabel":"Embers saved towards Kindling","status":"You have enough for one of these!",
-     "prizes":[{"name":"Fired Up Button Pin","description":"A glossy cream button of Sol.","photo":"#"}]}]}
+     "prizes":[{"name":"Fired Up Button Pin","description":"A glossy cream button of Sol.","photo":"#",
+      "pick":{"code":"button-pin","price":50,"most":5,"label":"How many?","which":"How many: Fired Up Button Pin",
+       "fewer":"One fewer: Fired Up Button Pin","more":"One more: Fired Up Button Pin"} }]}],
+     "basket":{"url":"#","sesskey":"x","balance":650,"minimum":500,"of":"of your 650 Embers",
+      "empty":"Pick your prizes, then cash in for all of them at once.","toolittle":"Add {n} more Embers of prizes to fill a package.",
+      "toomuch":"That is more Embers than you have saved. Take something out.","ready":"Ready to cash in. You’ll have {n} Embers left."} }
 }}
 <svg width="0" height="0" style="position: absolute" aria-hidden="true">
     <symbol id="ignite-ember" viewBox="0 0 138 160">
@@ -22,6 +31,28 @@
                 {{saved}}
             </p>
         </header>
+        {{#desk}}
+        <p class="ignite-shop__desk"><a href="{{url}}">{{label}}</a></p>
+        {{/desk}}
+        {{#pretending}}
+        <p class="ignite-shop__desk">{{pretending}}</p>
+        {{/pretending}}
+        {{#problem}}
+        <p class="ignite-shop__notice ignite-shop__notice--problem" role="alert">{{problem}}</p>
+        {{/problem}}
+        {{#notice}}
+        <section class="ignite-shop__notice">
+            <h2>{{title}}</h2>
+            <p>{{text}}</p>
+            {{#next}}<p>{{next}}</p>{{/next}}
+        </section>
+        {{/notice}}
+        {{#ships}}
+        <p class="ignite-shop__rules">{{#rules}}{{rules}} {{/rules}}{{ships}}</p>
+        {{/ships}}
+        {{#short}}
+        <p class="ignite-shop__rules">{{short}}</p>
+        {{/short}}
         {{#tiers}}
         <section class="ignite-shop__tier">
             <header class="ignite-shop__tier-head">
@@ -33,11 +64,70 @@
                 {{#prizes}}
                 <li class="ignite-shop__prize">
                     <img class="ignite-shop__photo" src="{{photo}}" alt="" width="800" height="800" loading="lazy">
-                    <div class="ignite-shop__body"><h3>{{name}}</h3><p>{{description}}</p></div>
+                    <div class="ignite-shop__body">
+                        <h3>{{name}}</h3>
+                        <p>{{description}}</p>
+                        {{#pick}}
+                        <div class="ignite-shop__pick">
+                            <label for="ignite-shop-q-{{code}}">{{label}}</label>
+                            <span class="ignite-shop__stepper">
+                                <button type="button" data-step="-1" aria-label="{{fewer}}" hidden>&minus;</button>
+                                <input id="ignite-shop-q-{{code}}" form="ignite-shop-basket" type="number" name="q[{{code}}]" value="0" min="0" max="{{most}}" step="1" inputmode="numeric" data-price="{{price}}" aria-label="{{which}}">
+                                <button type="button" data-step="1" aria-label="{{more}}" hidden>+</button>
+                            </span>
+                        </div>
+                        {{/pick}}
+                    </div>
                 </li>
                 {{/prizes}}
             </ul>
         </section>
         {{/tiers}}
+        {{#basket}}
+        <form id="ignite-shop-basket" class="ignite-shop__basket" method="post" action="{{url}}" data-balance="{{balance}}" data-minimum="{{minimum}}" data-empty="{{empty}}" data-toolittle="{{toolittle}}" data-toomuch="{{toomuch}}" data-ready="{{ready}}">
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            <div>
+                <h2>{{#str}}shop_basket, local_ignite{{/str}}</h2>
+                <p class="ignite-shop__basket-total"><svg class="ignite-shop__ember" aria-hidden="true"><use href="#ignite-ember"/></svg><output>0</output> {{of}}</p>
+                <p class="ignite-shop__basket-hint" aria-live="polite">{{empty}}</p>
+            </div>
+            <button type="submit" class="ignite-shop__button">{{#str}}shop_cashin, local_ignite{{/str}}</button>
+        </form>
+        {{/basket}}
     </div>
 </div>
+{{#js}}
+// The package adds itself up as the learner picks, and the button wakes once it can be cashed in. Moodle checks it all again.
+const basket = document.getElementById('ignite-shop-basket');
+if (basket) {
+    const boxes = Array.from(document.querySelectorAll('input[form="ignite-shop-basket"]'));
+    const balance = Number(basket.dataset.balance);
+    const minimum = Number(basket.dataset.minimum);
+    const count = box => Math.max(0, Math.floor(Number(box.value) || 0));
+    const show = () => {
+        const total = boxes.reduce((sum, box) => sum + count(box) * Number(box.dataset.price), 0);
+        const state = total === 0 ? 'empty' : total > balance ? 'toomuch' : total < minimum ? 'toolittle' : 'ready';
+        basket.querySelector('output').textContent = total;
+        basket.querySelector('.ignite-shop__basket-hint').textContent =
+            basket.dataset[state].replace('{n}', state === 'ready' ? balance - total : minimum - total);
+        basket.querySelector('button').disabled = state !== 'ready';
+        boxes.forEach(box => {
+            const [fewer, more] = box.parentElement.querySelectorAll('button');
+            fewer.disabled = count(box) === 0;
+            // No "one more" once a prize is at its most, or the Embers left would not cover another.
+            more.disabled = count(box) >= Number(box.max) || total + Number(box.dataset.price) > balance;
+        });
+    };
+    boxes.forEach(box => {
+        box.parentElement.querySelectorAll('button').forEach(button => {
+            button.hidden = false;
+            button.addEventListener('click', () => {
+                box.value = Math.min(Number(box.max), Math.max(0, count(box) + Number(button.dataset.step)));
+                show();
+            });
+        });
+        box.addEventListener('input', show);
+    });
+    show();
+}
+{{/js}}

@@ -1,0 +1,355 @@
+<?php
+// This file is part of Moodle - https://moodle.org/
+// Licensed under the GNU GPL v3 or later.
+namespace local_ignite_comments;
+
+defined('MOODLE_INTERNAL') || die();
+
+/** The comments under one activity: who sees which, and what posting, upvoting and deleting do. */
+final class thread {
+    /** Characters in one comment, at most. */
+    public const MAX = 2000;
+    /** Top-level comments loaded at a time. Each comes with all of its replies. */
+    public const PAGE = 20;
+    /** Comments one student may post in an hour. Each one can be a check by Sol. */
+    public const HOURLY = 15;
+    /** Activity types with no comments until the setting says otherwise: a quiz's answers stay out of sight, and a forum is already a discussion. */
+    public const SKIPPED = ['quiz', 'forum'];
+    /** The orders a list can come in. */
+    public const SORTS = ['top' => 'c.votes DESC, c.timecreated DESC, c.id DESC', 'new' => 'c.timecreated DESC, c.id DESC'];
+
+    public static function enabled(): bool {
+        return (bool)get_config('local_ignite_comments', 'enabled');
+    }
+
+    /** Activity types that get no comments. */
+    public static function skipped(): array {
+        $set = get_config('local_ignite_comments', 'skipped');
+        return $set === false ? self::SKIPPED : array_values(array_filter(explode(',', (string)$set)));
+    }
+
+    /** Whether activities of this type have comments at all. */
+    public static function offered(string $modname): bool {
+        return self::enabled() && !in_array($modname, self::skipped(), true);
+    }
+
+    public static function can_view(\context $context): bool {
+        return isloggedin() && !isguestuser() && has_capability('local/ignite_comments:view', $context);
+    }
+
+    public static function can_post(\context $context): bool {
+        return self::can_view($context) && has_capability('local/ignite_comments:post', $context);
+    }
+
+    /** Staff: they see comments that are waiting or hidden, may delete any, and are not checked themselves. */
+    public static function can_manage(\context $context): bool {
+        return self::can_view($context) && has_capability('local/ignite_comments:manage', $context);
+    }
+
+    public static function require_view(\context $context): void {
+        if (!$context instanceof \context_module || !self::can_view($context)
+                || !self::offered((string)get_coursemodule_from_id('', $context->instanceid, 0, false, MUST_EXIST)->modname)) {
+            throw new \moodle_exception('notavailable', 'local_ignite_comments');
+        }
+    }
+
+    /**
+     * The activity whose comments belong on the page being drawn, or null. Comments sit under an activity's own main
+     * page only: not in a pop-up, not on a marking or editing screen, and not on any other kind of page.
+     */
+    public static function on_page(\moodle_page $page): ?\context_module {
+        try {
+            $context = $page->context;
+            $cm = $page->cm;
+        } catch (\Throwable $error) {
+            return null;
+        }
+        if (!$context instanceof \context_module || !$cm || !self::offered((string)$cm->modname)
+                || $page->pagetype !== 'mod-' . $cm->modname . '-view' || $page->pagelayout !== 'incourse'
+                // An assignment uses one address for reading the task, writing the work and marking it.
+                || !in_array(optional_param('action', '', PARAM_ALPHA), ['', 'view'], true)
+                || !self::can_view($context)) {
+            return null;
+        }
+        return $context;
+    }
+
+    /** Whether Sol reads a student's comment before classmates see it, as it reads a forum post in the same course. */
+    public static function checked(int $courseid): bool {
+        return class_exists(\local_ignite_sol\work::class) && \local_ignite_sol\work::enabled('moderation', $courseid);
+    }
+
+    /**
+     * The condition for "this person may see the comment". Classmates see what is visible. The writer also sees their
+     * own while it waits or after it was kept back. Staff see everything.
+     */
+    private static function seen(string $alias, bool $manage, array &$params): string {
+        global $USER;
+        if ($manage) {
+            return '1 = 1';
+        }
+        $name = 'me' . count($params);
+        $params[$name] = (int)$USER->id;
+        return "($alias.state IN ('visible', 'deleted') OR $alias.userid = :$name)";
+    }
+
+    /** One page of top-level comments with their replies, as the page script wants them. */
+    public static function load(\context_module $context, string $sort = 'top', int $offset = 0): array {
+        global $DB;
+        $manage = self::can_manage($context);
+        $params = ['cmid' => (int)$context->instanceid];
+        $seen = self::seen('c', $manage, $params);
+        $replyseen = self::seen('r', $manage, $params);
+        // A deleted comment keeps its place only while it has a reply this person can see.
+        $rows = $DB->get_records_sql("SELECT c.*
+                  FROM {local_ignite_comments} c
+                 WHERE c.cmid = :cmid AND c.parent = 0 AND $seen
+                       AND (c.state <> 'deleted' OR EXISTS (SELECT 1 FROM {local_ignite_comments} r WHERE r.parent = c.id AND $replyseen))
+              ORDER BY " . (self::SORTS[$sort] ?? self::SORTS['top']), $params, max(0, $offset), self::PAGE + 1);
+        $more = count($rows) > self::PAGE;
+        $rows = array_slice($rows, 0, self::PAGE, true);
+        $replies = [];
+        if ($rows) {
+            [$in, $inparams] = $DB->get_in_or_equal(array_keys($rows), SQL_PARAMS_NAMED, 'p');
+            $seen = self::seen('c', $manage, $inparams);
+            $replies = $DB->get_records_sql("SELECT c.* FROM {local_ignite_comments} c WHERE c.parent $in AND $seen
+                ORDER BY c.timecreated, c.id", $inparams);
+        }
+        $dressed = self::dress($rows + $replies, $context);
+        $threads = [];
+        foreach ($rows as $id => $row) {
+            $threads[$id] = $dressed[$id] + ['replies' => []];
+        }
+        foreach ($replies as $id => $row) {
+            $threads[$row->parent]['replies'][] = $dressed[$id];
+        }
+        return ['threads' => array_values($threads), 'more' => $more];
+    }
+
+    /** Comments as the page script shows them: with the writer's name and picture, and what this person may do. */
+    private static function dress(array $rows, \context_module $context): array {
+        global $DB, $USER;
+        if (!$rows) {
+            return [];
+        }
+        $manage = self::can_manage($context);
+        $canpost = self::can_post($context);
+        $userids = array_unique(array_filter(array_map(static fn(\stdClass $row): int => (int)$row->userid, $rows)));
+        $authors = $userids ? $DB->get_records_list('user', 'id', $userids, '', implode(', ', \core_user\fields::get_picture_fields())) : [];
+        [$in, $params] = $DB->get_in_or_equal(array_keys($rows), SQL_PARAMS_NAMED, 'c');
+        $voted = $DB->get_records_select_menu('local_ignite_comments_vote', "userid = :me AND commentid $in",
+            $params + ['me' => (int)$USER->id], '', 'commentid, id');
+        $dressed = [];
+        foreach ($rows as $id => $row) {
+            $gone = $row->state === 'deleted';
+            $author = $authors[$row->userid] ?? null;
+            $mine = !$gone && (int)$row->userid === (int)$USER->id;
+            $dressed[$id] = [
+                'id' => (int)$row->id,
+                'parent' => (int)$row->parent,
+                'state' => (string)$row->state,
+                'content' => $gone ? '' : (string)$row->content,
+                // Only the writer and staff are ever given a hidden comment, so only they read why.
+                'reason' => $row->state === 'hidden' ? (string)$row->reason : '',
+                'author' => $gone ? '' : ($author ? fullname($author) : get_string('someone', 'local_ignite_comments')),
+                // Someone with no picture of their own gets their initials, as in the rest of the site.
+                'picture' => !$gone && $author && (int)$author->picture > 0 ? self::picture($author) : '',
+                'initials' => !$gone && $author ? \core_user::get_initials($author) : '',
+                'staff' => !$gone && (bool)$row->staff,
+                'mine' => $mine,
+                'time' => (int)$row->timecreated,
+                'date' => userdate($row->timecreated, get_string('strftimedatetimeshort', 'langconfig')),
+                'votes' => (int)$row->votes,
+                'voted' => isset($voted[$row->id]),
+                'canvote' => $canpost && !$mine && $row->state === 'visible',
+                'canreply' => $canpost && !$row->parent && $row->state === 'visible',
+                'candelete' => !$gone && ($mine || $manage),
+            ];
+        }
+        return $dressed;
+    }
+
+    public static function picture(\stdClass $user): string {
+        global $PAGE;
+        $picture = new \user_picture($user);
+        $picture->size = 100;
+        return $picture->get_url($PAGE)->out(false);
+    }
+
+    /** A comment as plain text: Unix line ends, no control characters, no run of empty lines. */
+    public static function clean(string $text): string {
+        $text = str_replace(["\r\n", "\r"], "\n", $text);
+        $text = preg_replace('/[^\P{Cc}\n\t]+/u', '', $text) ?? '';
+        $text = preg_replace('/\n{3,}/', "\n\n", $text) ?? $text;
+        return trim($text);
+    }
+
+    public static function find(int $id): \stdClass {
+        global $DB;
+        $comment = $DB->get_record('local_ignite_comments', ['id' => $id]);
+        if (!$comment) {
+            throw new \moodle_exception('gone', 'local_ignite_comments');
+        }
+        return $comment;
+    }
+
+    /**
+     * Write a comment, or a reply when $parentid names a comment. The answer carries a status the page has words for:
+     * ok (with the new comment), empty, toolong, limited, or gone when the comment being answered is no longer there.
+     */
+    public static function post(\context_module $context, int $parentid, string $content): array {
+        global $DB, $USER;
+        $cm = get_coursemodule_from_id('', $context->instanceid, 0, false, MUST_EXIST);
+        if (!self::offered((string)$cm->modname) || !self::can_post($context)) {
+            throw new \moodle_exception('notavailable', 'local_ignite_comments');
+        }
+        $content = self::clean($content);
+        if ($content === '') {
+            return ['status' => 'empty'];
+        }
+        if (mb_strlen($content, 'UTF-8') > self::MAX) {
+            return ['status' => 'toolong'];
+        }
+        if ($parentid) {
+            // Replies go one level deep, under a comment classmates can see.
+            $parent = $DB->get_record('local_ignite_comments', ['id' => $parentid, 'cmid' => $cm->id, 'parent' => 0, 'state' => 'visible']);
+            if (!$parent) {
+                return ['status' => 'gone'];
+            }
+        }
+        $now = time();
+        $staff = self::can_manage($context);
+        if (!$staff && $DB->count_records_select('local_ignite_comments', 'userid = :userid AND timecreated > :since',
+                ['userid' => (int)$USER->id, 'since' => $now - HOURSECS]) >= self::HOURLY) {
+            return ['status' => 'limited'];
+        }
+        $checked = !$staff && self::checked((int)$cm->course);
+        // An older Sol would read the comment as a forum post. Better to take no comment than to show one unread.
+        if ($checked && !method_exists(\local_ignite_sol\moderation::class, 'comment')) {
+            throw new \moodle_exception('notavailable', 'local_ignite_comments');
+        }
+        // Saved and queued together, so a comment never waits for a check that nobody asked for.
+        $transaction = $DB->start_delegated_transaction();
+        $id = (int)$DB->insert_record('local_ignite_comments', (object)['cmid' => (int)$cm->id, 'courseid' => (int)$cm->course,
+            'userid' => (int)$USER->id, 'parent' => $parentid, 'content' => $content, 'state' => $checked ? 'held' : 'visible',
+            'reason' => null, 'staff' => (int)$staff, 'votes' => 0, 'timecreated' => $now, 'timemodified' => $now]);
+        if ($checked) {
+            \local_ignite_sol\work::queue('comment', $id, (int)$USER->id, (int)$cm->course, (int)$cm->id);
+        }
+        $transaction->allow_commit();
+        return ['status' => 'ok', 'comment' => self::dress([$id => self::find($id)], $context)[$id]];
+    }
+
+    /** Upvote someone else's comment, or take the upvote back. */
+    public static function vote(\stdClass $comment, \context_module $context, bool $on): array {
+        global $DB, $USER;
+        if (!self::can_post($context) || $comment->state !== 'visible' || (int)$comment->userid === (int)$USER->id) {
+            throw new \moodle_exception('notavailable', 'local_ignite_comments');
+        }
+        $mine = ['commentid' => (int)$comment->id, 'userid' => (int)$USER->id];
+        if (!$on) {
+            $DB->delete_records('local_ignite_comments_vote', $mine);
+        } else if (!$DB->record_exists('local_ignite_comments_vote', $mine)) {
+            try {
+                $DB->insert_record('local_ignite_comments_vote', (object)($mine + ['timecreated' => time()]));
+            } catch (\dml_exception $error) {
+                // Pressed twice at once: the first press already counted.
+                $on = true;
+            }
+        }
+        return ['votes' => self::recount((int)$comment->id), 'voted' => $on];
+    }
+
+    private static function recount(int $id): int {
+        global $DB;
+        $votes = $DB->count_records('local_ignite_comments_vote', ['commentid' => $id]);
+        $DB->set_field('local_ignite_comments', 'votes', $votes, ['id' => $id]);
+        return $votes;
+    }
+
+    /** Delete your own comment, or anyone's for staff. 'kept' says an empty place stays because others replied. */
+    public static function remove(\stdClass $comment, \context_module $context): array {
+        global $USER;
+        $mine = (int)$comment->userid === (int)$USER->id && self::can_view($context);
+        if ($comment->state === 'deleted' || !($mine || self::can_manage($context))) {
+            throw new \moodle_exception('notavailable', 'local_ignite_comments');
+        }
+        return ['kept' => self::erase($comment)];
+    }
+
+    /**
+     * Take a comment away for good. One that has replies leaves an empty place with no name and no words, so that the
+     * replies keep their thread. Returns whether such a place was left.
+     */
+    public static function erase(\stdClass $comment): bool {
+        global $DB;
+        $DB->delete_records('local_ignite_comments_vote', ['commentid' => $comment->id]);
+        if (!(int)$comment->parent && $DB->record_exists('local_ignite_comments', ['parent' => $comment->id])) {
+            $DB->update_record('local_ignite_comments', (object)['id' => $comment->id, 'userid' => 0, 'content' => null,
+                'reason' => null, 'state' => 'deleted', 'staff' => 0, 'votes' => 0, 'timemodified' => time()]);
+            return true;
+        }
+        $DB->delete_records('local_ignite_comments', ['id' => $comment->id]);
+        // The last reply under an empty place takes the place with it.
+        if ((int)$comment->parent && !$DB->record_exists('local_ignite_comments', ['parent' => $comment->parent])) {
+            $DB->delete_records('local_ignite_comments', ['id' => $comment->parent, 'state' => 'deleted']);
+        }
+        return false;
+    }
+
+    /** Where the signed-in person's own comments stand, for the page that is waiting to hear about a check. */
+    public static function states(array $ids): array {
+        global $DB, $USER;
+        $ids = array_slice(array_unique(array_filter(array_map('intval', $ids))), 0, 50);
+        if (!$ids) {
+            return [];
+        }
+        [$in, $params] = $DB->get_in_or_equal($ids, SQL_PARAMS_NAMED, 'c');
+        $states = [];
+        foreach ($DB->get_records_select('local_ignite_comments', "id $in AND userid = :me", $params + ['me' => (int)$USER->id],
+                'id', 'id, state, reason') as $row) {
+            $states[] = ['id' => (int)$row->id, 'state' => (string)$row->state,
+                'reason' => $row->state === 'hidden' ? (string)$row->reason : ''];
+        }
+        return $states;
+    }
+
+    /** Everything one person wrote and upvoted, everywhere or under one activity. */
+    public static function erase_user(int $userid, ?int $cmid = null): void {
+        global $DB;
+        $params = ['userid' => $userid] + ($cmid ? ['cmid' => $cmid] : []);
+        $where = 'userid = :userid' . ($cmid ? ' AND commentid IN (SELECT id FROM {local_ignite_comments} WHERE cmid = :cmid)' : '');
+        $upvoted = $DB->get_fieldset_select('local_ignite_comments_vote', 'commentid', $where, $params);
+        $DB->delete_records_select('local_ignite_comments_vote', $where, $params);
+        foreach ($upvoted as $id) {
+            self::recount((int)$id);
+        }
+        // Replies first, so that a comment answered only by its own writer goes entirely.
+        foreach ($DB->get_records('local_ignite_comments', $params, 'parent DESC, id DESC') as $comment) {
+            self::erase($comment);
+        }
+    }
+
+    /** Every comment under one activity ('cmid') or in one course ('courseid'), with its upvotes. */
+    public static function purge(string $field, int $id): void {
+        global $DB;
+        if (!in_array($field, ['cmid', 'courseid'], true)) {
+            throw new \coding_exception('Comments are purged by cmid or courseid.');
+        }
+        $DB->delete_records_select('local_ignite_comments_vote',
+            "commentid IN (SELECT id FROM {local_ignite_comments} WHERE $field = :id)", ['id' => $id]);
+        $DB->delete_records('local_ignite_comments', [$field => $id]);
+    }
+
+    public static function user_deleted(\core\event\user_deleted $event): void {
+        self::erase_user((int)$event->objectid);
+    }
+
+    public static function module_deleted(\core\event\course_module_deleted $event): void {
+        self::purge('cmid', (int)$event->objectid);
+    }
+
+    public static function course_deleted(\core\event\course_deleted $event): void {
+        self::purge('courseid', (int)$event->objectid);
+    }
+}

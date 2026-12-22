@@ -23,6 +23,11 @@ final class access {
         return (bool)get_config('local_ignite_sol', 'allcourses');
     }
 
+    /** Whether Sol is for everyone who may use it in a course, with no pilot group to join. */
+    public static function everyone(): bool {
+        return (bool)get_config('local_ignite_sol', 'everyone');
+    }
+
     /** The adult who is told when a student's words suggest harm, or null while nobody is named. */
     public static function lead(): ?\stdClass {
         $value = trim((string)get_config('local_ignite_sol', 'safeguardinglead'));
@@ -34,8 +39,9 @@ final class access {
     }
 
     /**
-     * What must be in place before any student sees Sol: a reachable service, chosen courses, a pilot group,
-     * a named safeguarding lead, and a help list that an adult has confirmed. Empty when Sol is ready.
+     * What must be in place before any student sees Sol: a reachable service, chosen courses, a pilot group
+     * (unless Sol is for everyone), a named safeguarding lead, and a help list that an adult has confirmed.
+     * Empty when Sol is ready.
      * With $chat false: what Sol needs before it checks handed-in work and forum posts.
      */
     public static function missing(bool $chat = true): array {
@@ -55,7 +61,7 @@ final class access {
         // Checking work and forum posts covers every student in the course, so the pilot group and the help list
         // gate the chat only.
         $cohort = (int)get_config('local_ignite_sol', 'pilotcohort');
-        if ($chat && ($cohort < 1 || !$DB->record_exists('cohort', ['id' => $cohort]))) {
+        if ($chat && !self::everyone() && ($cohort < 1 || !$DB->record_exists('cohort', ['id' => $cohort]))) {
             $missing[] = 'cohort';
         }
         if (!self::lead()) {
@@ -89,7 +95,7 @@ final class access {
         if (!$here || !has_capability('local/ignite_sol:use', $context) || self::missing()) {
             return false;
         }
-        if (self::staff()) {
+        if (self::staff() || self::everyone()) {
             return true;
         }
         // Students are added to the pilot group by staff, once their parent or guardian has opted in.

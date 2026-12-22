@@ -12,7 +12,7 @@ type Listener = (event: { preventDefault: () => void }) => void;
 
 // Just enough of a page element for the script: a tree, attributes, classes, listeners and copying.
 class Fake {
-  id = ''; value = ''; type = ''; textContent = ''; htmlFor = ''; className = ''; innerHTML = '';
+  id = ''; value = ''; type = ''; textContent = ''; htmlFor = ''; className = ''; innerHTML = ''; hidden = false;
   style: Record<string, string> = {};
   attributes: Record<string, string> = {};
   classes = new Set<string>();
@@ -41,6 +41,7 @@ class Fake {
     return event;
   }
   all(): Fake[] { return [this, ...this.children.flatMap(child => child.all())]; }
+  closest(tag: string): Fake | null { return this.tag === tag ? this : this.parent?.closest(tag) ?? null; }
   querySelector(selector: string) {
     return this.all().slice(1).find(node => selector.startsWith('.') ? node.classes.has(selector.slice(1)) : node.tag === selector) ?? null;
   }
@@ -64,7 +65,7 @@ class Fake {
 }
 
 // Moodle's sign-up form, in the order Moodle prints it.
-function mount({ emails = true, moodleModules = true, marked = false, password = '', passwordError = '' } = {}) {
+function mount({ emails = true, moodleModules = true, marked = false, password = '', passwordError = '', profile = [] as string[] } = {}) {
   const page = { activeElement: null as Fake | null };
   const form = new Fake('form');
   if (marked) form.classes.add('ignite-signup-ready');
@@ -73,11 +74,18 @@ function mount({ emails = true, moodleModules = true, marked = false, password =
     input.setAttribute('name', name);
     const message = new Fake('div', { id: `id_error_${name}` });
     message.classes.add('invalid-feedback');
-    return new Fake('div', { id: `fitem_id_${name}` }, [new Fake('label', { id: `id_${name}_label`, htmlFor: input.id, textContent: label }), input, message]);
+    const made = new Fake('div', { id: `fitem_id_${name}` }, [new Fake('label', { id: `id_${name}_label`, htmlFor: input.id, textContent: label }), input, message]);
+    made.classes.add('fitem');
+    return made;
   };
   form.append(row('username', 'Username'), new Fake('div', { id: 'fitem_id_passwordpolicyinfo' }), row('password', 'Password'),
     ...(emails ? [row('email', 'Email address'), row('email2', 'Email (again)')] : []),
     row('firstname', 'First name'), row('lastname', 'Last name'), row('city', 'City/town'), row('country', 'Country'));
+  // Profile fields shown on sign-up come after Country, inside a titled section.
+  if (profile.length) {
+    form.append(new Fake('fieldset', { id: 'id_category_1' }, [new Fake('legend', { textContent: 'Other fields' }),
+      new Fake('div', { id: 'id_category_1container' }, profile.map(name => row(`profile_field_${name}`, name)))]));
+  }
   const byId = (id: string) => form.all().find(node => node.id === id) ?? null;
   const typed = byId('id_password')!;
   typed.value = password;
@@ -134,6 +142,45 @@ it('lays the rows out as names, username and email, the two password boxes, then
     '#fitem_id_email2,\n        #fitem_id_ignite_confirm { grid-column: 2; grid-row: 3; }',
     '#fitem_id_country { grid-column: 2; grid-row: 4; }',
   ]) expect(styles).toContain(placement);
+});
+
+it('moves Grade and School up to the row under Country and hides the section Moodle printed them in', () => {
+  const page = mount({ profile: ['grade', 'school'] });
+  expect(page.rows()).toEqual(['firstname', 'lastname', 'username', 'email', 'email2', 'passwordpolicyinfo',
+    'password', 'ignite_confirm', 'city', 'country', 'profile_field_grade', 'profile_field_school', 'id_category_1']);
+  const section = page.byId('id_category_1')!;
+  expect(section.hidden).toBe(true);
+  expect(section.classes.has('d-none')).toBe(true);
+  expect(page.byId('id_profile_field_grade')!.attributes.name).toBe('profile_field_grade');
+});
+
+it('leaves the section showing while it still holds another field', () => {
+  const page = mount({ profile: ['grade', 'pronouns', 'school'] });
+  expect(page.rows().slice(-4)).toEqual(['country', 'profile_field_grade', 'profile_field_school', 'id_category_1']);
+  const section = page.byId('id_category_1')!;
+  expect(section.hidden).toBe(false);
+  expect(section.classes.has('d-none')).toBe(false);
+  expect(page.byId('fitem_id_profile_field_pronouns')!.closest('fieldset')).toBe(section);
+});
+
+it('gives Grade and School the row under Country, and lets the rows below follow only on a form with profile fields', () => {
+  for (const rule of [
+    '#fitem_id_profile_field_grade { grid-column: 1; grid-row: 5; }',
+    '#fitem_id_profile_field_school { grid-column: 2; grid-row: 5; }',
+    '#fitem_id_passwordpolicyinfo { grid-row: 5; font-size: .875rem; }\n        #fgroup_id_buttonar { grid-row: 6; }',
+    `.mform:has(> #fitem_id_profile_field_grade, > #fitem_id_profile_field_school, > fieldset) {
+            #fitem_id_passwordpolicyinfo,
+            #fgroup_id_buttonar { grid-row: auto; }
+        }`,
+  ]) expect(styles).toContain(rule);
+});
+
+it('makes Grade and School the way the sign-up script and styles expect them', () => {
+  const maker = read('signup-fields.php');
+  expect([...maker.matchAll(/^ {4}'(\w+)' => \['name' => '(\w+)', 'datatype' => '(\w+)'/gm)].map(match => match.slice(1)))
+    .toEqual([['grade', 'Grade', 'menu'], ['school', 'School', 'text']]);
+  // Required on sign-up, and locked so that Moodle never stops an older account at login to ask for them.
+  expect(maker).toContain("'required' => 1, 'locked' => 1, 'visible' => PROFILE_VISIBLE_PRIVATE, 'forceunique' => 0, 'signup' => 1,");
 });
 
 it('ends the password checklist on the bottom edge of the Country box beside it', () => {

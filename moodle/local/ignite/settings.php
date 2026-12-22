@@ -26,6 +26,11 @@ if ($hassiteconfig && has_capability('local/ignite:configure', context_system::i
         $settings->add(new admin_setting_configtext('local_ignite/' . $key, get_string($key, 'local_ignite'),
             get_string($key . '_desc', 'local_ignite'), $default, '/^[1-9][0-9]{0,8}$/', 9));
     }
+    // The Shop's limits on cashing in. Zero switches a limit off.
+    foreach (['shopminimum' => \local_ignite\shop::DEFAULT_MINIMUM, 'shopwait' => \local_ignite\shop::DEFAULT_WAIT] as $key => $default) {
+        $settings->add(new admin_setting_configtext('local_ignite/' . $key, get_string($key, 'local_ignite'),
+            get_string($key . '_desc', 'local_ignite'), $default, '/^[0-9]{1,5}$/', 5));
+    }
     $onboardingsetting = new \local_ignite\admin\onboarding_setting('local_ignite/onboardingconfig',
         get_string('onboardingconfig', 'local_ignite'), get_string('onboardingconfig_desc', 'local_ignite'),
         \local_ignite\onboarding_config::EMPTY, PARAM_RAW, 80, 12);
@@ -57,6 +62,9 @@ if ($hassiteconfig && has_capability('local/ignite:configure', context_system::i
     }
     $ADMIN->add('localplugins', new admin_externalpage('local_ignite_houses',
         get_string('managehouses', 'local_ignite'), new moodle_url('/local/ignite/houses.php'),
+        ['moodle/site:config', 'local/ignite:configure']));
+    $ADMIN->add('localplugins', new admin_externalpage('local_ignite_orders',
+        get_string('shop_orders', 'local_ignite'), new moodle_url('/local/ignite/orders.php'),
         ['moodle/site:config', 'local/ignite:configure']));
     $ADMIN->add('localplugins', new admin_externalpage('local_ignite_viewas',
         get_string('viewas', 'local_ignite'), new moodle_url('/local/ignite/viewas.php'),

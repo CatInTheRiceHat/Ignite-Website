@@ -1,0 +1,72 @@
+{{!
+    @template local_ignite/shop_checkout
+    The address page for a learner's package: what is in it, and the mailing address a parent or guardian gives.
+    Example context (json):
+    {"ember":"#","url":"#","shopurl":"#","sesskey":"x","button":"Cash in 150 Embers",
+     "items":[{"line":"1 × Stick Around Sol Sticker","embers":"50 Embers"},{"line":"1 × Ink-ferno Pen","embers":"100 Embers"}],
+     "counts":[{"code":"sticker","count":1},{"code":"pen","count":1}],"total":"150 Embers in all. You’ll have 0 left.",
+     "lines":[{"line":"name","label":"Name on the package","value":"","length":100,"autocomplete":"name","needed":true,"error":""}],
+     "countries":[{"code":"US","name":"United States","chosen":true}],"countryerror":"","guardianerror":""}
+}}
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <symbol id="ignite-ember" viewBox="0 0 138 160">
+        <image href="{{ember}}" width="138" height="160"/>
+    </symbol>
+</svg>
+<div class="ignite-shop ignite-shop--checkout">
+    <div class="ignite-shop__inner">
+        <header class="ignite-shop__head">
+            <div>
+                <h1>{{#str}}shop_checkout, local_ignite{{/str}}</h1>
+                <p class="ignite-shop__lead">{{#str}}shop_checkout_lead, local_ignite{{/str}} {{#str}}shop_ships, local_ignite{{/str}}</p>
+            </div>
+        </header>
+        <div class="ignite-shop__checkout">
+            <section class="ignite-shop__package">
+                <h2>{{#str}}shop_basket, local_ignite{{/str}}</h2>
+                <ul>
+                    {{#items}}
+                    <li><span>{{line}}</span><span>{{embers}}</span></li>
+                    {{/items}}
+                </ul>
+                <p><svg class="ignite-shop__ember" aria-hidden="true"><use href="#ignite-ember"/></svg>{{total}}</p>
+            </section>
+            <form class="ignite-shop__form" method="post" action="{{url}}">
+                <input type="hidden" name="sesskey" value="{{sesskey}}">
+                <input type="hidden" name="send" value="1">
+                {{#counts}}
+                <input type="hidden" name="q[{{code}}]" value="{{count}}">
+                {{/counts}}
+                <h2>{{#str}}shop_to, local_ignite{{/str}}</h2>
+                {{#lines}}
+                <p class="ignite-shop__field">
+                    <label for="ignite-shop-to-{{line}}">{{label}}</label>
+                    <input id="ignite-shop-to-{{line}}" type="text" name="to[{{line}}]" value="{{value}}" maxlength="{{length}}" autocomplete="{{autocomplete}}"{{#needed}} required{{/needed}}{{#error}} aria-invalid="true" aria-describedby="ignite-shop-to-{{line}}-error"{{/error}}>
+                    {{#error}}<span class="ignite-shop__error" id="ignite-shop-to-{{line}}-error">{{error}}</span>{{/error}}
+                </p>
+                {{/lines}}
+                <p class="ignite-shop__field">
+                    <label for="ignite-shop-to-country">{{#str}}shop_to_country, local_ignite{{/str}}</label>
+                    <select id="ignite-shop-to-country" name="to[country]" autocomplete="country" aria-describedby="ignite-shop-to-country-note" required>
+                        <option value="">{{#str}}shop_to_choose, local_ignite{{/str}}</option>
+                        {{#countries}}
+                        <option value="{{code}}"{{#chosen}} selected{{/chosen}}>{{name}}</option>
+                        {{/countries}}
+                    </select>
+                    <span class="ignite-shop__note" id="ignite-shop-to-country-note">{{#str}}shop_to_countrynote, local_ignite{{/str}}</span>
+                    {{#countryerror}}<span class="ignite-shop__error">{{countryerror}}</span>{{/countryerror}}
+                </p>
+                <p class="ignite-shop__check">
+                    <input id="ignite-shop-guardian" type="checkbox" name="guardian" value="1" required>
+                    <label for="ignite-shop-guardian">{{#str}}shop_to_guardian, local_ignite{{/str}}</label>
+                    {{#guardianerror}}<span class="ignite-shop__error">{{guardianerror}}</span>{{/guardianerror}}
+                </p>
+                <p class="ignite-shop__private">{{#str}}shop_to_private, local_ignite{{/str}}</p>
+                <p class="ignite-shop__actions">
+                    <button type="submit" class="ignite-shop__button">{{button}}</button>
+                    <a href="{{shopurl}}">{{#str}}shop_checkout_back, local_ignite{{/str}}</a>
+                </p>
+            </form>
+        </div>
+    </div>
+</div>

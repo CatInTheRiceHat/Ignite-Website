@@ -261,7 +261,9 @@ class Renderer {
     // The tagline is always bold Poppins, whatever fonts the email's theme uses.
     if (block.tagline.trim()) parts.push(`<p${this.classes(dark)} style="margin:${parts.length ? 12 : 0}px 0 0 0;font-family:${this.font('poppins')};font-size:15px;line-height:22px;font-weight:${FONTS.poppins.weight};color:${color};">${this.text(block.tagline)}</p>`);
     if (block.html.trim()) parts.push(`<div${this.classes(dark)} style="margin:${parts.length ? 12 : 0}px 0 0 0;${small}font-weight:400;">${richTextToEmail(block.html, { linkColor, linkClass: panel ? '' : this.darkClass(linkColor, 'text'), gap: 8 }, this.context)}</div>`);
-    if (block.address.trim()) parts.push(`<p${this.classes(dark)} style="margin:8px 0 0 0;${small}font-weight:${panel ? 700 : 400};">${this.text(block.address)}</p>`);
+    // Gmail and Apple Mail turn a postal address into a blue map link. The address sits in a link of its own that goes
+    // nowhere, which they leave alone, and the .em-address rule in styles() covers a link they add all the same.
+    if (block.address.trim()) parts.push(`<p${this.classes('em-address', dark)} style="margin:8px 0 0 0;${small}font-weight:${panel ? 700 : 400};"><a style="color:inherit;text-decoration:none;">${this.text(block.address)}</a></p>`);
     const links: string[] = [];
     const linkStyle = `color:${linkColor};font-weight:800;text-decoration:underline;`;
     if (block.showUnsubscribe) links.push(`<a href="${this.link('{{unsubscribe_link}}')}" target="_blank" style="${linkStyle}">${this.text(block.unsubscribeLabel || 'Unsubscribe')}</a>`);
@@ -382,6 +384,7 @@ class Renderer {
       // A word or address longer than the screen breaks instead of pushing the email sideways.
       'h1,h2,h3,p,li,td{word-break:break-word;overflow-wrap:anywhere;}',
       'a[x-apple-data-detectors]{color:inherit !important;text-decoration:none !important;}',
+      '.em-address a{color:inherit !important;text-decoration:none !important;}',
       `@media only screen and (max-width:${this.theme.width + 20}px){.em-wrap{padding:14px 10px !important;}.em-px{padding-left:22px !important;padding-right:22px !important;}.em-display{font-size:28px !important;line-height:35px !important;}.em-fluid{width:100% !important;height:auto !important;}.em-thumb{width:104px !important;padding:14px 0 14px 14px !important;}.em-links a{display:block !important;padding:3px 0 !important;}.em-sep{display:none !important;}}`,
       // Small phones: display titles and side padding step down once more so long words still fit on a line.
       '@media only screen and (max-width:400px){.em-px{padding-left:18px !important;padding-right:18px !important;}.em-display{font-size:24px !important;line-height:31px !important;}}',

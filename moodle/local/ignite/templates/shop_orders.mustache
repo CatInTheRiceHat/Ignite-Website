@@ -1,0 +1,94 @@
+{{!
+    @template local_ignite/shop_orders
+    Staff: the Shop packages waiting to be mailed, each with its address, and the latest ones sent or cancelled.
+    Example context (json):
+    {"open":true,"intro":"Pack it, mail it, then mark it as sent.","url":"#","sesskey":"x","haswaiting":true,"hasclosed":false,"closed":[],
+     "waiting":[{"id":1,"learner":"Sam Rivera","username":"sam","profile":"#","ordered":"December 21, 2026","closed":"December 21, 2026",
+      "items":["1 × Stick Around Sol Sticker","1 × Ink-ferno Pen"],"embers":"150 Embers",
+      "address":["Sam Rivera","12 Oak Street","Portland, OR 97201","United States"],
+      "deletes":"Cancelled by itself on February 19, 2027 if it is not sent","status":"Waiting"}]}
+}}
+{{^open}}
+<p class="alert alert-info">{{#str}}shop_desk_closed, local_ignite{{/str}}</p>
+{{/open}}
+<p>{{intro}}</p>
+<h3>{{#str}}shop_desk_waiting, local_ignite{{/str}}</h3>
+{{^haswaiting}}
+<p>{{#str}}shop_desk_none, local_ignite{{/str}}</p>
+{{/haswaiting}}
+{{#haswaiting}}
+<table class="generaltable table ignite-shop-orders">
+    <thead>
+        <tr>
+            <th scope="col">{{#str}}shop_desk_ordered, local_ignite{{/str}}</th>
+            <th scope="col">{{#str}}shop_desk_learner, local_ignite{{/str}}</th>
+            <th scope="col">{{#str}}shop_desk_pack, local_ignite{{/str}}</th>
+            <th scope="col">{{#str}}shop_desk_to, local_ignite{{/str}}</th>
+            <th scope="col"><span class="visually-hidden">{{#str}}actions{{/str}}</span></th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#waiting}}
+        <tr>
+            <td>{{ordered}}</td>
+            <td><a href="{{profile}}">{{learner}}</a><br><span class="text-muted">{{username}}</span></td>
+            <td>
+                <ul class="list-unstyled mb-1">{{#items}}<li>{{.}}</li>{{/items}}</ul>
+                <span class="text-muted">{{embers}}</span>
+            </td>
+            <td>
+                {{#address}}{{.}}<br>{{/address}}
+                <span class="text-muted small">{{deletes}}</span>
+            </td>
+            <td>
+                <form method="post" action="{{url}}" class="mb-2" data-confirm="{{#str}}shop_desk_sendconfirm, local_ignite{{/str}}">
+                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                    <input type="hidden" name="id" value="{{id}}">
+                    <input type="hidden" name="do" value="sent">
+                    <button type="submit" class="btn btn-primary">{{#str}}shop_desk_send, local_ignite{{/str}}</button>
+                </form>
+                <form method="post" action="{{url}}" data-confirm="{{#str}}shop_desk_cancelconfirm, local_ignite{{/str}}">
+                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                    <input type="hidden" name="id" value="{{id}}">
+                    <input type="hidden" name="do" value="cancel">
+                    <button type="submit" class="btn btn-secondary">{{#str}}shop_desk_cancel, local_ignite{{/str}}</button>
+                </form>
+            </td>
+        </tr>
+        {{/waiting}}
+    </tbody>
+</table>
+{{/haswaiting}}
+{{#hasclosed}}
+<h3 class="mt-5">{{#str}}shop_desk_done, local_ignite{{/str}}</h3>
+<table class="generaltable table">
+    <thead>
+        <tr>
+            <th scope="col">{{#str}}shop_desk_when, local_ignite{{/str}}</th>
+            <th scope="col">{{#str}}shop_desk_learner, local_ignite{{/str}}</th>
+            <th scope="col">{{#str}}shop_desk_pack, local_ignite{{/str}}</th>
+            <th scope="col">{{#str}}shop_desk_status, local_ignite{{/str}}</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#closed}}
+        <tr>
+            <td>{{closed}}</td>
+            <td><a href="{{profile}}">{{learner}}</a></td>
+            <td>{{#items}}{{.}}<br>{{/items}}<span class="text-muted">{{embers}}</span></td>
+            <td>{{status}}</td>
+        </tr>
+        {{/closed}}
+    </tbody>
+</table>
+{{/hasclosed}}
+{{#js}}
+// Both buttons delete the address for good, so each asks first.
+document.querySelectorAll('form[data-confirm]').forEach(form => {
+    form.addEventListener('submit', event => {
+        if (!window.confirm(form.dataset.confirm)) {
+            event.preventDefault();
+        }
+    });
+});
+{{/js}}

@@ -45,7 +45,7 @@ $tabs[] = html_writer::link(new moodle_url('/local/ignite_sol/logs.php'), $name(
 echo html_writer::tag('p', implode(' · ', $tabs));
 
 // "Needs a person" also lists the posts Sol kept hidden and anything it flagged as a worry, until a staff member has dealt with them.
-$attention = "(w.state = 'review' OR (w.state = 'done' AND w.decidedby = 0 AND ((w.kind = 'forum' AND w.verdict = 'revise') OR w.concern <> 'none')))";
+$attention = "(w.state = 'review' OR (w.state = 'done' AND w.decidedby = 0 AND ((w.kind IN ('forum', 'comment') AND w.verdict = 'revise') OR w.concern <> 'none')))";
 $where = $id ? 'w.id = :id' : ($show === 'all' ? '1 = 1' : $attention);
 $params = $id ? ['id' => $id] : [];
 $from = "FROM {local_ignite_sol_work} w LEFT JOIN {user} u ON u.id = w.userid LEFT JOIN {course} c ON c.id = w.courseid WHERE $where";
@@ -77,10 +77,21 @@ if (!$rows) {
         if ($row->coursename !== null) {
             try {
                 $modinfo[$row->courseid] ??= get_fast_modinfo($row->courseid);
-                $place .= html_writer::empty_tag('br') . format_string($modinfo[$row->courseid]->get_cm($row->cmid)->name);
+                $cm = $modinfo[$row->courseid]->get_cm($row->cmid);
+                $place .= html_writer::empty_tag('br') . format_string($cm->name);
                 if ($row->kind === 'assign') {
                     $open = html_writer::link(new moodle_url('/mod/assign/view.php',
                         ['id' => $row->cmid, 'action' => 'grader', 'userid' => $row->userid]), $name('act_open_work'));
+                } else if ($row->kind === 'comment') {
+                    // A comment is short, so its words are here to be read without opening the lesson.
+                    if ($comment = $DB->get_record('local_ignite_comments', ['id' => $row->itemid], 'id, content, state')) {
+                        $place .= html_writer::div(nl2br(s((string)$comment->content)), 'small mt-1', ['dir' => 'auto']);
+                        $open = html_writer::link(new moodle_url('/mod/' . $cm->modname . '/view.php', ['id' => $row->cmid],
+                            'ignite-comments'), $name('act_open_comment'));
+                        if ($comment->state !== 'visible') {
+                            $open .= ' ' . html_writer::span($name('queue_hidden'), 'badge bg-warning text-dark');
+                        }
+                    }
                 } else if ($post = $DB->get_record('forum_posts', ['id' => $row->itemid], 'id, discussion, parent, userid, privatereplyto')) {
                     $discussion = $DB->get_record('forum_discussions', ['id' => $post->discussion], 'id, timestart', MUST_EXIST);
                     $open = html_writer::link(new moodle_url('/mod/forum/discuss.php', ['d' => $post->discussion], 'p' . $post->id),
@@ -109,7 +120,7 @@ if (!$rows) {
         }
         $actions = $open === '' ? '' : html_writer::div($open, 'mb-1');
         if ($canmanage && $row->state !== 'queued') {
-            if ($row->kind === 'forum' && $row->verdict !== 'approve') {
+            if (in_array($row->kind, ['forum', 'comment'], true) && $row->verdict !== 'approve') {
                 $actions .= $button((int)$row->id, 'show', $name('act_show'), 'btn-primary') . ' '
                     . $button((int)$row->id, 'keep', $name('act_keep'), 'btn-secondary') . ' ';
             } else if ($row->state === 'review' || (!$row->decidedby && $row->concern !== 'none')) {

@@ -12,7 +12,8 @@ if ($hassiteconfig) {
             $missing = \local_ignite_sol\access::missing();
             $status = $missing ? $name('status_blocked') . html_writer::alist(array_map(
                     static fn(string $key): string => $name('missing_' . $key), $missing))
-                : $name(get_config('local_ignite_sol', 'enabled') ? 'status_ready' : 'status_off');
+                : $name(!get_config('local_ignite_sol', 'enabled') ? 'status_off'
+                    : (\local_ignite_sol\access::everyone() ? 'status_ready_everyone' : 'status_ready'));
         } catch (\Throwable $error) {
             $status = '';
         }
@@ -39,6 +40,8 @@ if ($hassiteconfig) {
             $name('courses'), $name('courses_desc'), [], $courses));
         $settings->add(new admin_setting_configcheckbox('local_ignite_sol/allcourses',
             $name('allcourses'), $name('allcourses_desc'), 0));
+        $settings->add(new admin_setting_configcheckbox('local_ignite_sol/everyone',
+            $name('everyone'), $name('everyone_desc'), 0));
         $cohorts = [0 => $name('pilotcohort_none')];
         foreach ($DB->get_records_menu('cohort', null, 'name', 'id, name') as $id => $cohort) {
             $cohorts[$id] = format_string($cohort, true, ['context' => context_system::instance()]);

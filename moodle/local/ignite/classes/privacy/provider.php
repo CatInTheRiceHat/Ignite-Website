@@ -50,6 +50,11 @@ final class provider implements \core_privacy\local\metadata\provider,
             'conditiontype' => 'privacy:conditiontype', 'regularxp' => 'privacy:regularxp', 'houseid' => 'privacy:houseid',
             'timeearned' => 'privacy:timequalified', 'earnmonth' => 'privacy:earnmonth', 'reversed' => 'privacy:reversed',
         ], 'privacy:xp');
+        $collection->add_database_table('local_ignite_order', [
+            'userid' => 'privacy:userid', 'items' => 'privacy:orderitems', 'embers' => 'privacy:orderembers',
+            'status' => 'privacy:orderstatus', 'address' => 'privacy:orderaddress',
+            'timecreated' => 'privacy:timecreated', 'timemodified' => 'privacy:timemodified',
+        ], 'privacy:order');
         return $collection;
     }
 
@@ -62,7 +67,8 @@ final class provider implements \core_privacy\local\metadata\provider,
                 $DB->record_exists('local_ignite_history', ['userid' => $userid]) ||
                 $DB->record_exists('local_ignite_feature', ['userid' => $userid]) ||
                 $DB->record_exists('local_ignite_xp', ['userid' => $userid]) ||
-                $DB->record_exists('local_ignite_credit', ['userid' => $userid])) {
+                $DB->record_exists('local_ignite_credit', ['userid' => $userid]) ||
+                (\local_ignite\shop::installed() && $DB->record_exists('local_ignite_order', ['userid' => $userid]))) {
             $list->add_user_context($userid);
         }
         return $list;
@@ -78,7 +84,9 @@ final class provider implements \core_privacy\local\metadata\provider,
                 $DB->record_exists('local_ignite_history', ['userid' => $context->instanceid]) ||
                 $DB->record_exists('local_ignite_feature', ['userid' => $context->instanceid]) ||
                 $DB->record_exists('local_ignite_xp', ['userid' => $context->instanceid]) ||
-                $DB->record_exists('local_ignite_credit', ['userid' => $context->instanceid]))) {
+                $DB->record_exists('local_ignite_credit', ['userid' => $context->instanceid]) ||
+                (\local_ignite\shop::installed() &&
+                    $DB->record_exists('local_ignite_order', ['userid' => $context->instanceid])))) {
             $userlist->add_user($context->instanceid);
         }
     }
@@ -112,6 +120,16 @@ final class provider implements \core_privacy\local\metadata\provider,
                 unset($record->id, $record->userid);
             }
             $data->$table = array_values($records);
+        }
+        // Shop packages, each with its mailing address for as long as that is still kept.
+        if (\local_ignite\shop::installed()) {
+            $orders = $DB->get_records('local_ignite_order', ['userid' => $userid], 'id');
+            foreach ($orders as $order) {
+                unset($order->id, $order->userid);
+                $order->items = json_decode($order->items, true);
+                $order->address = json_decode((string)$order->address, true);
+            }
+            $data->orders = array_values($orders);
         }
         $features = $DB->get_records('local_ignite_feature', ['userid' => $userid], 'slot',
             'id, badgeid, issuedid, slot, timemodified');
@@ -155,6 +173,9 @@ final class provider implements \core_privacy\local\metadata\provider,
                 $DB->delete_records('local_ignite_history', ['userid' => $userid]);
                 $DB->delete_records('local_ignite_xp', ['userid' => $userid]);
                 $DB->delete_records('local_ignite_credit', ['userid' => $userid]);
+                if (\local_ignite\shop::installed()) {
+                    $DB->delete_records('local_ignite_order', ['userid' => $userid]);
+                }
                 // Do not serve stale totals containing erased contributions. The next task republishes totals.
                 $DB->delete_records('local_ignite_total');
                 \local_ignite\reports::invalidate();

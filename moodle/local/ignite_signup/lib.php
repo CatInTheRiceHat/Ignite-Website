@@ -7,3 +7,32 @@ defined('MOODLE_INTERNAL') || die();
 function local_ignite_signup_post_signup_requests($data): void {
     \local_ignite_signup\instant::handle($data);
 }
+
+/**
+ * Moodle calls this while it builds the public sign-up form, once its own boxes are on it.
+ *
+ * A required drop-down profile field, such as Grade, is meant to start on "Choose...", so that
+ * nobody is recorded with the first answer in the list just by leaving the box alone. On the
+ * sign-up form Moodle loses that choice: profile_get_signup_fields() asks every field for its
+ * settings before the field is drawn, and a menu field answers by taking "Choose..." out of its own
+ * list. The box then opens on the first answer and "required" never complains. This puts the
+ * choice back. It does not follow the plugin's switch, which is only about the confirmation email.
+ *
+ * @param MoodleQuickForm $mform the sign-up form
+ */
+function local_ignite_signup_extend_signup_form($mform): void {
+    foreach ($mform->_elements as $element) {
+        $name = (string)$element->getName();
+        if ($element->getType() !== 'select' || !str_starts_with($name, 'profile_field_') ||
+                !$mform->isElementRequired($name)) {
+            continue;
+        }
+        foreach ($element->_options as $option) {
+            if ((string)($option['attr']['value'] ?? '') === '') {
+                // Moodle kept the choice after all, or the field has an empty answer of its own.
+                continue 2;
+            }
+        }
+        array_unshift($element->_options, ['text' => get_string('choose') . '...', 'attr' => ['value' => '']]);
+    }
+}
