@@ -200,7 +200,7 @@ verify(!$empty['hashearth'] && !$empty['hasearned'] && $empty['haspursue'], 'Sta
 verify(!$DB->record_exists('local_ignite_prefs', ['userid' => $users['alice']->id]), 'Opening Passport creates no onboarding state');
 verify(badge_state::get_current($first->id)['state'] === 'unearned' && !$first->is_issued($users['alice']->id), 'No early badge on opening Passport');
 $html = $OUTPUT->render_from_template('local_ignite/passport', $empty);
-verify(str_contains($html, 'Artwork awaiting approval') && str_contains($html, 'Not earned'), 'Labeled placeholders and textual unearned states render');
+verify(str_contains($html, 'Artwork Awaiting Approval') && str_contains($html, 'Not Earned'), 'Labeled placeholders and textual unearned states render');
 $detail = passport::badge_current($first->id);
 verify(str_contains($detail['criteria'], 'A real starter challenge') && !$detail['earned'], 'Details show real native activity criteria without a false celebration');
 verify(!$detail['placeholder'] && str_ends_with($detail['imageurl'], '/f3'), 'Approved native artwork uses the installed extensionless image size route');

@@ -100,7 +100,8 @@ namespace {
         static $words = null;
         if ($component === '') {
             // Moodle's own words, as its English language pack has them.
-            return ['thanks' => 'Thanks', 'confirmed' => 'Your registration has been confirmed', 'choose' => 'Choose'][$id]
+            return ['thanks' => 'Thanks', 'confirmed' => 'Your registration has been confirmed', 'choose' => 'Choose',
+                'selectacountry' => 'Select a country'][$id]
                 ?? throw new RuntimeException("No Moodle words for $id");
         }
         if ($words === null) {
@@ -137,9 +138,20 @@ namespace {
         }
     }
     final class standin_form {
+        /** @var array[] the rules added to the form, as they were given */
+        public array $rules = [];
         /** @param standin_box[] $_elements @param string[] $required names of the boxes that must be filled in */
         public function __construct(public array $_elements, private array $required) {}
         public function isElementRequired(string $name): bool { return in_array($name, $this->required, true); }
+        public function elementExists(string $name): bool {
+            return (bool)array_filter($this->_elements, static fn(standin_box $box): bool => $box->getName() === $name);
+        }
+        public function addRule(string $name, string $message, string $type, $format = null, string $validation = 'server'): void {
+            $this->rules[] = [$name, $message, $type, $format, $validation];
+            if ($type === 'required') {
+                $this->required[] = $name;
+            }
+        }
     }
     final class standin_admin {
         public array $added = [];
@@ -289,8 +301,15 @@ namespace {
     ];
     world::reset();
     $made = $boxes();
-    local_ignite_signup_extend_signup_form(new standin_form($made,
-        ['country', 'profile_field_grade', 'profile_field_school', 'profile_field_kept']));
+    $signupform = new standin_form($made, ['profile_field_grade', 'profile_field_school', 'profile_field_kept']);
+    local_ignite_signup_extend_signup_form($signupform);
+    check($signupform->rules === [['country', 'Select a country', 'required', null, 'client']] && $signupform->isElementRequired('country'),
+        'Country must be chosen: it gets one "required" rule, checked in the browser and by Moodle, that says "Select a country"');
+    local_ignite_signup_extend_signup_form($signupform);
+    check(count($signupform->rules) === 1, 'a Country box that is already required gets no second rule');
+    $nocountry = new standin_form(['school' => new standin_box('text', 'profile_field_school')], []);
+    local_ignite_signup_extend_signup_form($nocountry);
+    check($nocountry->rules === [], 'a form with no Country box is given no rule');
     check($made['grade']->answers() === ['=Choose...', 'Kindergarten=Kindergarten', '1st grade=1st grade', 'Other=Other'],
         'a required drop-down profile field gets "Choose..." back as its first answer, with an empty value');
     check($made['kept']->answers() === ['=Choose...', 'a=A'], 'a drop-down that still has its empty answer is left alone');
@@ -300,9 +319,10 @@ namespace {
     world::reset();
     world::$config['enabled'] = 0;
     $made = $boxes();
-    local_ignite_signup_extend_signup_form(new standin_form($made, ['profile_field_grade']));
-    check($made['grade']->answers()[0] === '=Choose...' && world::$steps === [],
-        'it does this with the confirmation email switch off too');
+    $switchedoff = new standin_form($made, ['profile_field_grade']);
+    local_ignite_signup_extend_signup_form($switchedoff);
+    check($made['grade']->answers()[0] === '=Choose...' && count($switchedoff->rules) === 1 && world::$steps === [],
+        'it does both with the confirmation email switch off too');
 
     // The settings page and the plugin's description of itself.
     $hassiteconfig = true;

@@ -35,7 +35,7 @@ test('new learner follows real onboarding, native quiz retries, deferred invitat
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await page.locator(`input[name="targetkey"][value="activity:${fixture.cmid}"]`).check();
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
-  await page.getByRole('button', { name: 'Start my first challenge', exact: true }).click();
+  await page.getByRole('button', { name: 'Start My First Challenge', exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`/local/ignite/mission.php\\?id=${fixture.missionid}$`));
   const mission = page.locator('.ignite-mission');
   await expect(mission.getByRole('link', { name: 'Try the budget activity', exact: true })).toHaveAttribute('href', new RegExp(`/mod/quiz/view.php\\?id=${fixture.cmid}`));
@@ -56,12 +56,12 @@ test('new learner follows real onboarding, native quiz retries, deferred invitat
   await expect(page.getByRole('button', { name: /Re-attempt quiz/i })).toHaveCount(0);
   await page.goto(`/local/ignite/mission.php?id=${fixture.missionid}`);
   await expect(mission.getByRole('link', { name: 'Next step: Explain your budget trade-off', exact: true })).toHaveAttribute('href', new RegExp(`/mission.php\\?id=${fixture.laterid}`));
-  await expect(mission.getByText('Badge status: Not earned', { exact: true })).toBeVisible();
+  await expect(mission.getByText('Badge status: Not Earned', { exact: true })).toBeVisible();
   await mission.getByRole('link', { name: 'Meet the Hearths', exact: true }).click();
-  await page.getByRole('button', { name: 'Choose later', exact: true }).click();
+  await page.getByRole('button', { name: 'Choose Later', exact: true }).click();
   await page.goto('/local/ignite/index.php');
   await expect(page.locator('.ignite-dashboard').getByText('You chose to decide later.', { exact: false })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Continue learning', exact: true })).toHaveAttribute('href', new RegExp(`/mission.php\\?id=${fixture.laterid}`));
+  await expect(page.getByRole('link', { name: 'Continue Learning', exact: true })).toHaveAttribute('href', new RegExp(`/mission.php\\?id=${fixture.laterid}`));
   await page.goto(`/local/ignite/mission.php?id=${fixture.laterid}`);
   await expect(page.getByRole('link', { name: 'Write your explanation', exact: true })).toHaveAttribute('href', new RegExp(`/mod/assign/view.php\\?id=${fixture.assignmentid}`));
 });
@@ -82,7 +82,7 @@ test('administrator controls, aggregate report and editor/mentor boundaries are 
   const reportScan = await new AxeBuilder({ page }).include('#region-main').analyze();
   expect(reportScan.violations).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
-  const sharedTable = page.getByRole('region', { name: 'Hearth shared challenges', exact: true });
+  const sharedTable = page.getByRole('region', { name: 'Hearth Shared Challenges', exact: true });
   if (await sharedTable.count() && await sharedTable.evaluate(el => el.scrollWidth > el.clientWidth)) {
     await sharedTable.focus();
     await page.keyboard.press('ArrowRight');
@@ -117,10 +117,10 @@ test('confirmed native badge, optional Hearth membership and released feedback s
   await expect(page.getByText('Earned', { exact: true }).first()).toBeVisible();
   await page.goto('/local/ignite/choosehearth.php?returnurl=/local/ignite/index.php');
   await page.getByRole('button', { name: 'Choose A renamed draft Hearth', exact: true }).click();
-  await page.getByRole('button', { name: 'Confirm my choice', exact: true }).click();
+  await page.getByRole('button', { name: 'Confirm My Choice', exact: true }).click();
   await expect(page.locator('.ignite-dashboard').getByText('A renamed draft Hearth', { exact: true })).toBeVisible();
   await expect(page.locator('.ignite-dashboard').getByText('Your credited contribution to this Hearth: 0 milestones.', { exact: true })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Continue learning', exact: true })).toHaveAttribute('href', new RegExp(`/mission.php\\?id=${fixture.laterid}`));
+  await expect(page.getByRole('link', { name: 'Continue Learning', exact: true })).toHaveAttribute('href', new RegExp(`/mission.php\\?id=${fixture.laterid}`));
   await context.close();
   const learnerContext = await browser.newContext(); const learner = await learnerContext.newPage();
   await login(learner, 'learner');
@@ -152,9 +152,9 @@ test('administrator initial invitation setting enables the earlier-selection pat
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await page.getByRole('button', { name: 'Meet the Hearths', exact: true }).click();
   await page.getByRole('button', { name: 'Choose A renamed draft Hearth', exact: true }).click();
-  await page.getByRole('button', { name: 'Confirm my choice', exact: true }).click();
+  await page.getByRole('button', { name: 'Confirm My Choice', exact: true }).click();
   await expect(page).toHaveURL(/\/local\/ignite\/onboarding.php$/);
-  await page.getByRole('button', { name: 'Start my first challenge', exact: true }).click();
+  await page.getByRole('button', { name: 'Start My First Challenge', exact: true }).click();
   await expect(page.locator('.ignite-mission').getByRole('link', { name: 'Try the budget activity', exact: true })).toBeVisible();
   await page.setViewportSize({ width: 360, height: 900 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);

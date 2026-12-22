@@ -274,7 +274,7 @@ try {
         str_contains($visit->out(false), 'returnurl='), 'Initial invitation delegates to installed route with local return destination');
     onboarding::save('next', 'hearth');
     verify(onboarding::step() === 'finish' && invitations::current()->state === 'deferred',
-        'Choose later advances the initial walkthrough without membership');
+        'Choose Later advances the initial walkthrough without membership');
     onboarding::save('home', 'finish');
     as_user($users['partial']);
     verify(invitations::current()->state === 'eligible' && invitations::can_offer(), 'Initial timing offers an installed route');

@@ -93,13 +93,13 @@ namespace {
     // Moodle has no letter to give: nothing marked yet, or a grade the viewer may not see.
     foreach (['-', '', ' '] as $none) {
         $waiting = $card($impact, $facts, 'impact.webp', $none);
-        check(!$waiting['graded'] && $waiting['grade'] === '' && $waiting['ungraded'] && $waiting['nograde'] === 'No grade yet',
-            'A course with no grade to show (“' . $none . '”) says “No grade yet”');
+        check(!$waiting['graded'] && $waiting['grade'] === '' && $waiting['ungraded'] && $waiting['nograde'] === 'No Grade Yet',
+            'A course with no grade to show (“' . $none . '”) says “No Grade Yet”');
     }
 
     // A course the person teaches has no grade of theirs, and a course the viewer may not open is not a link.
     $taught = $card(['id' => 34, 'name' => 'Social Impact and Project Development', 'url' => '#gradebook-34'], $facts, 'impact.webp', null);
-    check(!$taught['graded'] && !$taught['ungraded'], 'A course the person teaches shows no grade and no “No grade yet”');
+    check(!$taught['graded'] && !$taught['ungraded'], 'A course the person teaches shows no grade and no “No Grade Yet”');
     $closed = $card(['id' => 11, 'name' => 'Leadership, Teamwork & Conflict Resolution', 'url' => ''], [], 'leadership.webp', 'B+');
     check(!$closed['haslink'] && !$closed['hasteachers'] && !$closed['haschips'], 'A card copes with no link, no teachers and no facts');
 
@@ -112,9 +112,9 @@ namespace {
     check(str_contains($html, '<p class="ignite-course__grade"><span class="visually-hidden">Grade: </span>A-</p>') &&
         str_contains($html, '<p class="ignite-course__grade"><span class="visually-hidden">Grade: </span>B+</p>') &&
         substr_count($html, 'ignite-course__grade') === 2, 'A letter grade stands on each graded card, named for screen readers');
-    check(substr_count($html, '<p class="ignite-course__nograde">No grade yet</p>') === 1, 'The ungraded course says so once, and the taught course says nothing');
-    check(!preg_match('/ignite-course__(go|step|progress|status)|ignite-trail|Jump back in|Last opened/', $html),
-        'The cards have no button, no “Last opened” and no trail');
+    check(substr_count($html, '<p class="ignite-course__nograde">No Grade Yet</p>') === 1, 'The ungraded course says so once, and the taught course says nothing');
+    check(!preg_match('/ignite-course__(go|step|progress|status)|ignite-trail|Jump Back In|Last Opened/', $html),
+        'The cards have no button, no “Last Opened” and no trail');
     check(str_contains($html, '<a href="#grades-34">Social Impact and Project Development</a>') &&
         str_contains($html, '<h3 id="ignite-grade-taking-11">Leadership, Teamwork &amp; Conflict Resolution</h3>') &&
         str_contains($html, '<a href="#gradebook-34">'), 'A name is a link where there is somewhere to go, and plain text where there is not');

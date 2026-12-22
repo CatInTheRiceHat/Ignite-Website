@@ -38,34 +38,34 @@ test('new learner can finish the real walkthrough, edit later, and reopen Help',
   await expect(page.getByText('Make a weekly budget.', { exact: true })).toBeVisible();
   await page.locator(`input[name="targetkey"][value="activity:${fixtures.cmid}"]`).check();
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'You’re ready to begin' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'You’re Ready to Begin' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Meet the Hearths' })).toHaveCount(0);
   await expect(page.locator('.ignite-walk input[type="submit"].btn-primary')).toHaveCount(1);
-  await page.getByRole('button', { name: 'Start my first challenge', exact: true }).click();
+  await page.getByRole('button', { name: 'Start My First Challenge', exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`/mod/assign/view.php\\?id=${fixtures.cmid}$`));
   await page.goto('/local/ignite/index.php');
-  await expect(page.getByText('Getting started: Complete', { exact: true })).toBeVisible();
-  await page.getByRole('link', { name: 'Edit my interests', exact: true }).click();
+  await expect(page.getByText('Getting Started: Complete', { exact: true })).toBeVisible();
+  await page.getByRole('link', { name: 'Edit My Interests', exact: true }).click();
   await page.getByLabel('Money & Life Skills', { exact: true }).uncheck();
   await page.getByLabel('Career Exploration', { exact: true }).check();
-  await page.getByRole('button', { name: 'Save my interests', exact: true }).click();
+  await page.getByRole('button', { name: 'Save My Interests', exact: true }).click();
   await expect(page).toHaveURL(/\/local\/ignite\/index.php$/);
-  await page.getByRole('link', { name: 'Help and interface tour', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Find your way around Ignite' })).toBeVisible();
+  await page.getByRole('link', { name: 'Help and Interface Tour', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Find Your Way Around Ignite' })).toBeVisible();
   expect(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches)).toBe(true);
 });
 
 test('partial learner resumes; skipped learner stays dismissed; Back persists', async ({ page }) => {
   await login(page, 'partial');
-  await expect(page.getByRole('heading', { name: 'Choose a starting path' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Choose a Starting Path' })).toBeVisible();
   await page.getByRole('button', { name: 'Back', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'What would you like to do?' })).toBeVisible();
-  await page.getByRole('button', { name: 'Skip for now', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'What Would You Like to Do?' })).toBeVisible();
+  await page.getByRole('button', { name: 'Skip for Now', exact: true }).click();
   await expect(page).toHaveURL(/\/local\/ignite\/index.php$/);
   await page.goto('/my/');
   await expect(page).not.toHaveURL(/onboarding.php/);
   await page.goto('/local/ignite/onboarding.php');
-  await expect(page.getByRole('heading', { name: 'What would you like to do?' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'What Would You Like to Do?' })).toBeVisible();
 });
 
 test('returning learner, teacher and admin sessions retain ordinary landing pages', async ({ browser }) => {
@@ -111,7 +111,7 @@ test('empty recommendations, missing starter/sibling, and signed-out URLs remain
   const admin = await admincontext.newPage();
   await login(admin, 'admin');
   await admin.goto('/admin/settings.php?section=local_ignite');
-  const configuration = admin.getByLabel('Starter challenges and recommendation outcomes (JSON)', { exact: true });
+  const configuration = admin.getByLabel('Starter Challenges and Recommendation Outcomes (JSON)', { exact: true });
   const previous = await configuration.inputValue();
   await configuration.fill('{"starters":[],"outcomes":{}}');
   await admin.getByRole('button', { name: 'Save changes', exact: true }).click();
@@ -123,9 +123,9 @@ test('empty recommendations, missing starter/sibling, and signed-out URLs remain
     await page.getByRole('button', { name: 'Continue', exact: true }).click();
     await expect(page.getByText(/There are no matching starting paths available/)).toBeVisible();
     await page.getByRole('button', { name: 'Continue', exact: true }).click();
-    await expect(page.getByRole('heading', { name: 'You’re ready to begin' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'You’re Ready to Begin' })).toBeVisible();
     await expect(page.getByText(/No starter challenge is available to you yet/)).toBeVisible();
-    await expect(page.locator('.ignite-walk').getByRole('link', { name: 'Explore courses', exact: true })).toHaveAttribute('href', /course\/index.php$/);
+    await expect(page.locator('.ignite-walk').getByRole('link', { name: 'Explore Courses', exact: true })).toHaveAttribute('href', /course\/index.php$/);
     await page.goto('/local/ignite/invitation.php');
     await expect(page.getByText(/Your Hearth invitation is not available right now/)).toBeVisible();
     await expect(page.getByRole('button', { name: 'Meet the Hearths' })).toHaveCount(0);
@@ -150,13 +150,13 @@ test('empty recommendations, missing starter/sibling, and signed-out URLs remain
 test('Finish has one primary action and keeps Ignite home accessible', async ({ page }) => {
   await login(page, 'initial');
   await page.goto('/local/ignite/onboarding.php');
-  await expect(page.getByRole('heading', { name: 'You’re ready to begin' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'You’re Ready to Begin' })).toBeVisible();
   await expect(page.locator('.ignite-walk input[type="submit"].btn-primary')).toHaveCount(1);
-  await expect(page.getByRole('button', { name: 'Start my first challenge', exact: true })).toHaveClass(/btn-primary/);
-  await expect(page.getByRole('button', { name: 'Go to Ignite home', exact: true })).toHaveClass(/btn-secondary/);
+  await expect(page.getByRole('button', { name: 'Start My First Challenge', exact: true })).toHaveClass(/btn-primary/);
+  await expect(page.getByRole('button', { name: 'Go to Ignite Home', exact: true })).toHaveClass(/btn-secondary/);
   expect((await new AxeBuilder({ page }).include('.ignite-walk').analyze()).violations).toEqual([]);
   await page.screenshot({ path: 'test-results/ignite-onboarding-finish.png', fullPage: true });
-  await page.getByRole('button', { name: 'Go to Ignite home', exact: true }).click();
+  await page.getByRole('button', { name: 'Go to Ignite Home', exact: true }).click();
   await expect(page).toHaveURL(/\/local\/ignite\/index.php$/);
 });
 
@@ -170,7 +170,7 @@ test('automatic entry distinguishes learners from staff without enrollment', asy
   const learner = await learnercontext.newPage();
   await login(learner, 'deep');
   await expect(learner.getByRole('heading', { name: 'Welcome to Ignite. What do you want to try?' })).toBeVisible();
-  await learner.getByRole('link', { name: 'Go to Ignite home', exact: true }).click();
+  await learner.getByRole('link', { name: 'Go to Ignite Home', exact: true }).click();
   await expect(learner).toHaveURL(/\/local\/ignite\/index.php$/);
   await learnercontext.close();
 });

@@ -16,11 +16,11 @@ test('standalone collection is accessible and responsive with real earned and pe
   await login(page);
   await page.goto('/local/ignite/passport.php');
   const passport = page.locator('.ignite-passport');
-  await expect(passport.getByRole('heading', { name: 'Small steps. Real achievements.' })).toBeVisible();
+  await expect(passport.getByRole('heading', { name: 'Small Steps. Real Achievements.' })).toBeVisible();
   await expect(passport.getByText('Your personal collection. You can earn badges with or without a Hearth.')).toBeVisible();
   await expect(passport.locator('[data-state="earned"]')).not.toHaveCount(0);
   await expect(passport.locator('[data-state="pendinggrading"]')).not.toHaveCount(0);
-  await expect(page.getByRole('region', { name: 'Featured badges' }).locator('article')).toHaveCount(3);
+  await expect(page.getByRole('region', { name: 'Featured Badges' }).locator('article')).toHaveCount(3);
   for (const img of await passport.locator('img').all()) {
     await img.scrollIntoViewIfNeeded();
     await expect.poll(() => img.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
@@ -30,10 +30,10 @@ test('standalone collection is accessible and responsive with real earned and pe
     await page.setViewportSize({ width, height: 900 });
     expect(await passport.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
   }
-  const home = passport.getByRole('link', { name: 'Your Ignite home' });
+  const home = passport.getByRole('link', { name: 'Your Ignite Home' });
   await home.focus();
   await page.keyboard.press('Tab');
-  await expect(passport.getByRole('link', { name: 'Explore courses', exact: true })).toBeFocused();
+  await expect(passport.getByRole('link', { name: 'Explore Courses', exact: true })).toBeFocused();
   expect(await page.evaluate(() => getComputedStyle(document.activeElement!).outlineStyle)).toBe('solid');
   expect(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches)).toBe(true);
   await page.screenshot({ path: 'test-results/passport-mobile.png', fullPage: true });
@@ -44,17 +44,17 @@ test('details show actual evidence, safe celebration, and native course action',
   await page.goto(`/local/ignite/badge.php?id=${process.env.IGNITE_PASSPORT_BADGE}`);
   await expect(page.getByText('Achievement earned! Moodle has confirmed this badge in your collection.')).toBeVisible();
   await expect(page.locator('.ignite-passport').getByText('A real starter challenge', { exact: false })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Continue in this course' })).toHaveAttribute('href', /\/course\/view.php\?id=\d+/);
+  await expect(page.getByRole('link', { name: 'Continue in This Course' })).toHaveAttribute('href', /\/course\/view.php\?id=\d+/);
   expect((await new AxeBuilder({ page }).include('.ignite-passport').analyze()).violations).toEqual([]);
   await page.goto(`/local/ignite/badge.php?id=${process.env.IGNITE_PASSPORT_PROJECT}`);
-  await expect(page.getByText('Submitted work · awaiting grading', { exact: true })).toBeVisible();
+  await expect(page.getByText('Submitted Work · Awaiting Grading', { exact: true })).toBeVisible();
   await expect(page.getByText('Achievement earned! Moodle has confirmed this badge in your collection.')).toHaveCount(0);
 });
 
 test('native form saves owned featured choices and supports clearing all', async ({ page }) => {
   await login(page);
   await page.goto('/local/ignite/featured.php');
-  const select = page.getByLabel('Badges to feature', { exact: true });
+  const select = page.getByLabel('Badges to Feature', { exact: true });
   expect((await new AxeBuilder({ page }).include('.ignite-passport').analyze()).violations).toEqual([]);
   const original = await select.locator('option:checked').evaluateAll(els => els.map(el => (el as HTMLOptionElement).value));
   const options = await select.locator('option').evaluateAll(els => els.map(el => (el as HTMLOptionElement).value));
@@ -64,7 +64,7 @@ test('native form saves owned featured choices and supports clearing all', async
   await select.selectOption([process.env.IGNITE_PASSPORT_BADGE!]);
   await page.getByRole('button', { name: 'Save changes' }).click();
   await expect(page).toHaveURL(/\/local\/ignite\/passport.php$/);
-  const featured = page.getByRole('region', { name: 'Featured badges' });
+  const featured = page.getByRole('region', { name: 'Featured Badges' });
   await expect(featured.locator('article')).toHaveCount(1);
   await page.goto('/local/ignite/featured.php');
   await select.selectOption([]);

@@ -39,17 +39,17 @@ function words() {
     const cup = past.cup && team ? CUP : 0;
     const embers = past.banked + cup + DROPS.slice(0, earned).reduce((sum, drop) => sum + drop, 0);
     const blast = BLAST;
-    let [title, sub, go, next] = ['Your fuse is burning.',
-        `${state.goal - burned} XP to the big bomb.`, 'Continue learning', 'Up next: Loops and lists quiz'];
+    let [title, sub, go, next] = ['Your Fuse Is Burning.',
+        `${state.goal - burned} XP to the big bomb.`, 'Continue Learning', 'Up Next: Loops and lists quiz'];
     if (state.spent) {
         [title, sub, go, next] = ['You’ve burned through it all.',
-            'There is nothing left to pass in your courses. Pick a new course and a fresh fuse appears.', 'Find a course', ''];
+            'There is nothing left to pass in your courses. Pick a new course and a fresh fuse appears.', 'Find a Course', ''];
     } else if (burned === state.goal) {
-        [title, sub, go, next] = ['Boom. Fuse burned.',
+        [title, sub, go, next] = ['Boom. Fuse Burned.',
             `You set off all three bombs${team ? ` and blasted +${blast} XP onto the ${team}’ fire` : ''}. A new fuse arrives on ${past.next} 1.`,
             'Keep learning', ''];
     } else if (!state.xp) {
-        [title, sub] = ['Light the fuse.', `Earn your first XP to set ${past.month}’s fuse burning.`];
+        [title, sub] = ['Light the Fuse.', `Earn your first XP to set ${past.month}’s fuse burning.`];
     }
     home.classList.toggle('is-spent', state.spent);
     Object.assign(home.dataset, { goal: state.goal, award: XP, marks: set.join(), drops: DROPS.join(),
@@ -83,7 +83,7 @@ function words() {
     badge.querySelector('svg').style.display = past.photo ? 'none' : '';
     badge.querySelector('img').src = past.photo;
     text('badge').textContent = `${past.month} ${past.year} Badge`;
-    text('grade').textContent = earned ? grade[0].toUpperCase() + grade.slice(1) : 'Not earned yet';
+    text('grade').textContent = earned ? grade[0].toUpperCase() + grade.slice(1) : 'Not Earned Yet';
     document.querySelectorAll('.fuse-badge__steps li').forEach((step, index) => {
         step.dataset.grade = index < earned ? GRADES[index] : '';
     });

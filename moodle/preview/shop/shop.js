@@ -28,14 +28,14 @@ function show() {
     const embers = Number(controls.elements.embers.value);
     controls.elements.shown.value = embers;
     document.querySelector('[data-text="balance"]').textContent = embers;
-    document.querySelector('[data-text="saved"]').textContent = embers === 1 ? 'Ember saved' : 'Embers saved';
+    document.querySelector('[data-text="saved"]').textContent = embers === 1 ? 'Ember Saved' : 'Embers Saved';
     document.querySelector('.ignite-shop__tiers').replaceChildren(...TIERS.map(tier => {
         const section = copy('tier');
         const several = tier.prizes.length > 1;
         section.querySelector('h2').textContent = tier.name;
         section.querySelector('.ignite-shop__price span').textContent = `${tier.price} Embers${several ? ' each' : ''}`;
         Object.assign(section.querySelector('progress'), { max: tier.price, value: Math.min(embers, tier.price) });
-        section.querySelector('progress').setAttribute('aria-label', `Embers saved towards ${tier.name}`);
+        section.querySelector('progress').setAttribute('aria-label', `Embers Saved Towards ${tier.name}`);
         section.querySelector('.ignite-shop__togo span').textContent = embers >= tier.price
             ? `You have enough for ${several ? 'one of these' : 'this'}!` : `${tier.price - embers} more to go`;
         section.querySelector('.ignite-shop__prizes').append(...tier.prizes.map(([name, photo, words]) => {

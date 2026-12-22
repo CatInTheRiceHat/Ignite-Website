@@ -1,4 +1,4 @@
-# Ignite learner dashboard
+# Ignite Learner Dashboard
 
 The service-backed dashboard is documented in [Ignite dashboard implementation and setup](../docs/ignite-dashboard.md). It was deployed to live Learn after explicit approval on November 2, 2026 UTC. The default dashboard and 31 existing personal dashboards now show **Timeline → Ignite → Course overview**, with a flat Ignite section and no custom sidebar. The top tabs are Home, Courses, Hearth and Campfire; account-menu links retain My courses and authorized Site administration. Landing redirection and experimental stages remain off. See the [live deployment record](../docs/ignite-lms.md#live-deployment-record) for backups, verification and administrator setup. The notes below preserve the earlier live layout.
 
@@ -8,7 +8,7 @@ This arrangement was applied on November 1, 2026, to the default dashboard and 2
 
 The private backup `/var/backups/ignite-moodle/dashboard-timeline-20261102T035123Z.json` records the original block instances and positions, the site-announcement activity settings, and the single block created by this change. It is a layout manifest, not a theme-sync restore file. Moodle's native block manager verified the two-block order and empty sidebars on all 30 dashboards; Timeline and Course overview content rendered successfully for both enrolled and empty accounts.
 
-Accounts without active enrolled courses see **Add your first course**, the puzzled question-mark mascot, and **Explore courses** in Course overview. Moodle still supplies Create course or Request course buttons only when the account has the relevant permission. The same empty state appears on My courses. After joining or creating a course, Moodle returns to the normal course list. Empty search results or filters do not trigger this prompt.
+Accounts without active enrolled courses see **Add Your First Course**, the puzzled question-mark mascot, and **Explore Courses** in Course overview. Moodle still supplies Create course or Request course buttons only when the account has the relevant permission. The same empty state appears on My courses. After joining or creating a course, Moodle returns to the normal course list. Empty search results or filters do not trigger this prompt.
 
 The [Ignite Program Style Guide](../Ignite%20Program%20Style%20Guide.md) governs the appearance: cream `#FFF8F0`, orange `#F07B2A`, dark-orange hover `#D46A20`, charcoal `#1A1A2E`, Rammetto One display titles, Poppins headings and navigation, and Nunito body text. The image-led welcome uses white display text over the existing classroom artwork with a dark overlay for contrast. Rounded cards, outline icons, orange actions, and Ignite's existing mascot remain part of the design. Khan Academy informs the learning layout.
 

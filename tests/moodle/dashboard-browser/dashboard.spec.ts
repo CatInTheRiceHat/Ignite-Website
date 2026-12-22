@@ -28,14 +28,14 @@ test('real learner dashboard, native block, mobile, keyboard and contrast', asyn
   await page.goto('/local/ignite/index.php');
   const root = page.locator('.ignite-dashboard');
   await expect(root.getByRole('heading', { name: 'Welcome, Learner', exact: true })).toBeVisible();
-  const primary = root.getByRole('link', { name: 'Continue learning', exact: true });
+  const primary = root.getByRole('link', { name: 'Continue Learning', exact: true });
   await expect(primary).toHaveCount(1);
   await expect(primary).toHaveAttribute('href', new RegExp(`/mod/page/view.php\\?id=${fixture.cmids[2]}$`));
   await expect(root.locator('.ignite-dashboard__count').filter({ hasText: '2 of 3 tracked activities complete · 67%' })).toBeVisible();
   await expect(root.getByRole('heading', { name: 'My Hearth', exact: true })).toBeVisible();
   await expect(root.getByText('Planning starter', { exact: true }).first()).toBeVisible();
   await expect(root.getByText('Requirements', { exact: true })).toBeVisible();
-  await expect(root.getByRole('heading', { name: 'Your personal heat stage', exact: true })).toHaveCount(0);
+  await expect(root.getByRole('heading', { name: 'Your Personal Heat Stage', exact: true })).toHaveCount(0);
   const scan = await new AxeBuilder({ page }).include('.ignite-dashboard').analyze();
   expect(scan.violations).toEqual([]);
   for (const width of [1440, 360, 320]) {
@@ -69,21 +69,21 @@ test('new, deferred, completed and teaching sessions keep useful honest states',
     await page.goto('/local/ignite/index.php');
     const root = page.locator('.ignite-dashboard');
     if (user === 'new' || user === 'deferred') {
-      await expect(root.getByRole('heading', { name: 'Find your first course', exact: true })).toBeVisible();
+      await expect(root.getByRole('heading', { name: 'Find Your First Course', exact: true })).toBeVisible();
       await expect(root.locator('progress')).toHaveCount(0);
       await expect(root.getByText('No visible awards to show yet.', { exact: false })).toBeVisible();
-      await expect(root.getByRole('link', { name: 'Continue learning', exact: true })).toHaveAttribute('href', /\/enrol\/index.php\?id=/);
+      await expect(root.getByRole('link', { name: 'Continue Learning', exact: true })).toHaveAttribute('href', /\/enrol\/index.php\?id=/);
     }
     if (user === 'deferred') {
       await expect(root.getByText('You chose to decide later.', { exact: false })).toBeVisible();
       await expect(root.getByRole('link', { name: 'Meet the Hearths', exact: true })).toHaveCount(0);
-      await root.getByRole('link', { name: 'Choose your Hearth.', exact: true }).click();
-      await page.getByRole('button', { name: 'Choose later', exact: true }).click();
+      await root.getByRole('link', { name: 'Choose Your Hearth.', exact: true }).click();
+      await page.getByRole('button', { name: 'Choose Later', exact: true }).click();
       await expect(page.locator('.ignite-dashboard').getByText('You chose to decide later.', { exact: false })).toBeVisible();
     }
     if (user === 'complete') {
-      await expect(root.getByText('Course complete', { exact: true })).toBeVisible();
-      await expect(root.getByRole('link', { name: 'Continue learning', exact: true })).toHaveAttribute('href', /\/enrol\/index.php\?id=/);
+      await expect(root.getByText('Course Complete', { exact: true })).toBeVisible();
+      await expect(root.getByRole('link', { name: 'Continue Learning', exact: true })).toHaveAttribute('href', /\/enrol\/index.php\?id=/);
     }
     if (user === 'teacher') {
       await expect(root.getByText('Progress is unavailable because your role is not tracked', { exact: false })).toBeVisible();
@@ -114,7 +114,7 @@ test('administrator landing opt-in and optional heat stages use native settings'
   await expect(teacher).toHaveURL(/\/my\/$/);
   await adminFlag(admin, 'levels', true);
   await learner.goto('/local/ignite/index.php');
-  await expect(learner.getByRole('heading', { name: 'Your personal heat stage', exact: true })).toBeVisible();
+  await expect(learner.getByRole('heading', { name: 'Your Personal Heat Stage', exact: true })).toBeVisible();
   await expect(learner.getByText('Next: Flame at 3 total qualifying milestones. You need 1 more', { exact: false })).toBeVisible();
   const scan = await new AxeBuilder({ page: learner }).include('.ignite-dashboard').analyze();
   expect(scan.violations).toEqual([]);

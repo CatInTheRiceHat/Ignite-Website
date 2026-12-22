@@ -134,9 +134,9 @@
 
     if (!isSignup) return;
     const heading = document.querySelector('.signupform > h1');
-    if (heading) heading.textContent = 'Create account';
+    if (heading) heading.textContent = 'Create Account';
     const submit = document.getElementById('id_submitbutton');
-    if (submit) submit.value = 'Create account';
+    if (submit) submit.value = 'Create Account';
 
     // The rows read First name / Last name, Username / Email address, Password / Confirm password,
     // City / Country. The styles lay them out; moving the fields in the page as well makes the Tab
@@ -249,7 +249,7 @@
     login.id = 'ignite-signup-login';
     login.className = 'btn ignite-signup-login';
     login.href = new URL('/login/index.php', window.location.origin).href;
-    login.textContent = 'Log in';
+    login.textContent = 'Log In';
 
     // Keep the native control available to Moodle's form initialization.
     cancel.hidden = true;

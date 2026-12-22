@@ -16,22 +16,22 @@ test('learner home is responsive, accessible, and links to native Moodle', async
   await login(page, process.env.IGNITE_FIXTURE_LEARNER || 'admin');
   await page.goto('/local/ignite/index.php');
   const home = page.locator('.ignite-home');
-  await expect(home.getByRole('heading', { name: 'Find your next spark' })).toBeVisible();
-  await expect(home.getByRole('link', { name: 'Back to your Moodle dashboard' })).toHaveAttribute('href', /\/my\/$/);
+  await expect(home.getByRole('heading', { name: 'Find Your Next Spark' })).toBeVisible();
+  await expect(home.getByRole('link', { name: 'Back to Your Moodle Dashboard' })).toHaveAttribute('href', /\/my\/$/);
   const nextaction = home.locator('.ignite-home__action');
   await expect(nextaction).toHaveAttribute('href', /\/(?:my\/(?:courses.php)?|course\/index.php)$/);
-  await expect(home.getByRole('link', { name: 'View my badges' })).toHaveAttribute('href', /\/badges\/mybadges.php$/);
+  await expect(home.getByRole('link', { name: 'View My Badges' })).toHaveAttribute('href', /\/badges\/mybadges.php$/);
   await expect(page.locator('.primary-navigation a[href$="/local/ignite/index.php"]')).toHaveCount(1);
   const scan = await new AxeBuilder({ page }).include('.ignite-home').analyze();
   expect(scan.violations).toEqual([]);
   for (const width of [1440, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
     expect(await home.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
-    await expect(home.getByRole('link', { name: 'Back to your Moodle dashboard' })).toBeVisible();
+    await expect(home.getByRole('link', { name: 'Back to Your Moodle Dashboard' })).toBeVisible();
   }
   await nextaction.focus();
   await page.keyboard.press('Tab');
-  await expect(home.getByRole('link', { name: 'Back to your Moodle dashboard' })).toBeFocused();
+  await expect(home.getByRole('link', { name: 'Back to Your Moodle Dashboard' })).toBeFocused();
   expect(await page.evaluate(() => getComputedStyle(document.activeElement!).outlineStyle)).toBe('solid');
   expect(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches)).toBe(true);
   await page.screenshot({ path: 'test-results/ignite-foundation-mobile.png', fullPage: true });
@@ -45,10 +45,10 @@ test('administrator edits houses through native forms with validation', async ({
   await page.goto('/local/ignite/houses.php');
   await page.getByRole('link', { name: 'Edit Renamed by administrator', exact: true }).click();
   await expect(page.getByText('ember', { exact: true })).toBeVisible();
-  await page.getByLabel('Accent color', { exact: true }).fill('#FFFFFF');
+  await page.getByLabel('Accent Color', { exact: true }).fill('#FFFFFF');
   await page.getByRole('button', { name: 'Save changes' }).click();
   await expect(page.getByText('Choose a #RRGGBB color with at least 4.5:1 contrast against white.', { exact: true })).toBeVisible();
-  await page.getByLabel('Accent color', { exact: true }).fill('#934214');
+  await page.getByLabel('Accent Color', { exact: true }).fill('#934214');
   await page.getByLabel('Display name', { exact: true }).fill('Editable Ember');
   await page.getByRole('button', { name: 'Save changes' }).click();
   await expect(page.getByRole('link', { name: 'Edit Editable Ember', exact: true })).toBeVisible();

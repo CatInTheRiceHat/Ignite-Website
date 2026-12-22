@@ -48,6 +48,11 @@ $ignite-catalog-details-height: 9.25rem;
 $ignite-catalog-extra-details-height: 11.5rem;
 $ignite-catalog-description-lines: 2;
 
+// No Moodle page can be pulled past its top or bottom edge. A trackpad or a phone otherwise
+// stretches the page there and shows a strip of the bare page colour above or below it.
+html,
+body { overscroll-behavior: none; }
+
 // Shared redirect arrow: matches Lucide ArrowRight in the website's RedirectArrow.
 // A CSS mask survives Moodle's Text editor without inline SVG or an icon font.
 .ignite-redirect-icon {
@@ -540,7 +545,6 @@ $ignite-catalog-description-lines: 2;
 
     .login-container {
         padding: 2.5rem;
-        border: 1px solid $ignite-catalog-border;
         border-radius: 1.5rem;
         background: #fff;
         box-shadow: 0 8px 32px rgba(78, 42, 18, .07);

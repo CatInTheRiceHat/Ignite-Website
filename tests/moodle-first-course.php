@@ -52,7 +52,7 @@ foreach ($cases as $kind => $user) {
         check_first_course(!str_contains($html, 'ignite-first-course'), 'Enrolled users must retain the course list.');
         check_first_course(str_contains($html, 'data-region="courses-view"'), 'The native enrolled course list is missing.');
     } else {
-        check_first_course(str_contains($html, 'Add your first course'), 'The empty-course heading is missing.');
+        check_first_course(str_contains($html, 'Add Your First Course'), 'The empty-course heading is missing.');
         check_first_course(str_contains($html, '/mascots/Puzzled.png'), 'The question mascot is missing.');
         check_first_course(str_contains($html, $CFG->wwwroot . '/course/index.php'), 'The catalog action is missing.');
         check_first_course(str_contains($html, '/course/edit.php') === ($kind === 'creator'),

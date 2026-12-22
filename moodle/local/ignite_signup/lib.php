@@ -11,16 +11,23 @@ function local_ignite_signup_post_signup_requests($data): void {
 /**
  * Moodle calls this while it builds the public sign-up form, once its own boxes are on it.
  *
+ * Country must be chosen: Moodle's own sign-up form lets it stay on "Select a country".
+ *
  * A required drop-down profile field, such as Grade, is meant to start on "Choose...", so that
  * nobody is recorded with the first answer in the list just by leaving the box alone. On the
  * sign-up form Moodle loses that choice: profile_get_signup_fields() asks every field for its
  * settings before the field is drawn, and a menu field answers by taking "Choose..." out of its own
  * list. The box then opens on the first answer and "required" never complains. This puts the
- * choice back. It does not follow the plugin's switch, which is only about the confirmation email.
+ * choice back.
+ *
+ * Neither follows the plugin's switch, which is only about the confirmation email.
  *
  * @param MoodleQuickForm $mform the sign-up form
  */
 function local_ignite_signup_extend_signup_form($mform): void {
+    if ($mform->elementExists('country') && !$mform->isElementRequired('country')) {
+        $mform->addRule('country', get_string('selectacountry'), 'required', null, 'client');
+    }
     foreach ($mform->_elements as $element) {
         $name = (string)$element->getName();
         if ($element->getType() !== 'select' || !str_starts_with($name, 'profile_field_') ||

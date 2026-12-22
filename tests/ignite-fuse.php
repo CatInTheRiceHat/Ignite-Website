@@ -300,7 +300,7 @@ namespace {
     check($home['xp'] === 40 && $home['goal'] === 100 && $home['marks'] === '16,50,100' && $home['key'] === '7-' . $month,
         'Home reports 40 of 100 XP with bombs at 16, 50 and 100');
     check($home['balance'] === 20 && $home['embers'] === '20 Embers', 'One bomb so far has banked 20 Embers');
-    check($home['title'] === 'Your fuse is burning.' && $home['sub'] === '60 XP to the big bomb.' &&
+    check($home['title'] === 'Your Fuse Is Burning.' && $home['sub'] === '60 XP to the big bomb.' &&
         $home['summary'] === '40 of 100 XP burned this month', 'The burning fuse says how far there is to go');
     check($home['streak'] === '1-week streak', 'XP this week starts a streak');
     check(json_decode($config['fusegoals'], true) === [$month => 100], 'The month keeps the goal it opened with');
@@ -346,7 +346,7 @@ namespace {
     // A finished fuse, and nothing yet.
     $awards = [award($month, 140, $now)];
     $done = fuse::current();
-    check($done['xp'] === 100 && $done['title'] === 'Boom. Fuse burned.' && str_contains($done['summary'], '100 of 100'),
+    check($done['xp'] === 100 && $done['title'] === 'Boom. Fuse Burned.' && str_contains($done['summary'], '100 of 100'),
         'XP beyond the goal still reads as a finished fuse');
     check($done['badge']['grade'] === 'gold' && $done['badge']['gradelabel'] === 'Gold', 'A finished fuse makes the badge Gold');
     // On the Dashboard the block hands the badge on, and it is shown at the end of the page.
@@ -362,12 +362,12 @@ namespace {
     $awards = [];
     $config['fusegoals'] = json_encode([$month => 100]);
     $unlit = fuse::current();
-    check($unlit['xp'] === 0 && $unlit['balance'] === 0 && $unlit['title'] === 'Light the fuse.' &&
+    check($unlit['xp'] === 0 && $unlit['balance'] === 0 && $unlit['title'] === 'Light the Fuse.' &&
         $unlit['embers'] === '0 Embers' && $unlit['streak'] === 'No streak yet', 'A learner with no XP sees an unlit fuse');
-    check($unlit['badge']['grade'] === 'none' && $unlit['badge']['gradelabel'] === 'Not earned yet' &&
+    check($unlit['badge']['grade'] === 'none' && $unlit['badge']['gradelabel'] === 'Not Earned Yet' &&
         array_column($unlit['badge']['steps'], 'grade') === ['', '', ''], 'Before the first bomb the badge is not earned yet');
     check(array_column($unlit['collection'], 'grade', 'month') === [$month => 'none'] &&
-        $unlit['collection'][0]['gradelabel'] === 'Not earned yet', 'This month’s badge is in the collection before it is earned');
+        $unlit['collection'][0]['gradelabel'] === 'Not Earned Yet', 'This month’s badge is in the collection before it is earned');
 
     // Staff trying the fuse out from the view-as page, on the same 100 XP fuse with no real XP.
     $SESSION = (object)['local_ignite_pretendxp' => 50];
@@ -517,7 +517,7 @@ namespace {
     $was = \local_ignite\access::$fuse;
     \local_ignite\access::$fuse = true;
     check(\local_ignite\campfire::home($standings)['cupbadge'] === ['title' => $today->format('F Y') . ' Campfire Badge',
-        'state' => 'Not earned yet', 'photo' => \local_ignite\fuse::art((int)$today->format('Ym'), true)],
+        'state' => 'Not Earned Yet', 'photo' => \local_ignite\fuse::art((int)$today->format('Ym'), true)],
         'The Campfire page has this month’s Campfire badge, not earned yet, with the month’s picture where there is one');
     \local_ignite\access::$fuse = false;
     check(\local_ignite\campfire::home($standings)['cupbadge'] === null, 'With the fuse switched off the Campfire page has no badge');
@@ -549,10 +549,10 @@ namespace {
     check(!shop::open(), 'Cashing in needs the Shop switched on too');
     \local_ignite\access::$shop = true;
 
-    // The limits: out of the box a package holds at least 500 Embers of prizes, and a learner gets one every 30 days.
-    check(shop::rules() === ['minimum' => 500, 'wait' => 30], 'Out of the box a package needs 500 Embers of prizes and packages are 30 days apart');
+    // The limits: out of the box a package holds at least 500 Embers of prizes, and there is no wait between packages.
+    check(shop::rules() === ['minimum' => 500, 'wait' => 0], 'Out of the box a package needs 500 Embers of prizes and there is no wait between packages');
     $under = shop::data();
-    check($under['rules'] === 'One package every 30 days, with at least 500 Embers of prizes in it.' && $under['basket'] === null &&
+    check($under['rules'] === 'A package needs at least 500 Embers of prizes in it.' && $under['basket'] === null &&
         $under['tiers'][0]['prizes'][0]['pick'] === null && $under['short'] === 'Save up 200 more Embers and you can fill a package.' &&
         shop::problem(['sol-mate' => 1]) === 'toolittle' && shop::place(['sol-mate' => 1], []) === 'toolittle',
         'Out of the box 300 Embers are not enough for a package, and the learner is told how many more to save');
@@ -569,6 +569,22 @@ namespace {
         shop::problem(['pen' => 4]) === 'toolittle' && shop::problem(['pen' => 5]) === '' && shop::problem(['tote' => 1]) === '' &&
         shop::problem(['sol-mate' => 2, 'sticker' => 1]) === 'toomuch',
         'Out of the box a learner with 500 Embers can fill a package of 500, and nothing smaller');
+    // With no wait, the package still waiting is what holds the next one back; once it is mailed nothing does.
+    $mine = ['name' => 'Sam Rivera', 'line1' => '12 Oak Street', 'line2' => '', 'city' => 'Portland', 'region' => 'OR', 'postcode' => '97201', 'country' => 'US'];
+    check(shop::place(['tote' => 1], $mine) === '' && fuse::current()['balance'] === 0 && shop::problem(['tote' => 1]) === 'waiting' &&
+        shop::data()['notice']['next'] === 'You can fill your next package once this one has been mailed.',
+        'Out of the box a learner with a package waiting is told the next one comes after it is mailed, with no date');
+    $staff = true;
+    shop::send(1);
+    $staff = false;
+    $mailed = shop::data();
+    check(shop::standing(shop::orders(7), shop::rules()['wait'], time())['can'] && shop::problem(['tote' => 1]) === 'toomuch' &&
+        $mailed['notice']['title'] === 'Your Package Is on Its Way!' && $mailed['notice']['next'] === '' &&
+        $mailed['short'] === 'Save up 500 more Embers and you can fill a package.',
+        'Out of the box a mailed package holds nothing back, and the learner is still told it is on its way');
+    $orders[1]->timemodified -= 31 * 86400;
+    check(shop::data()['notice'] === null, 'A month after a package was mailed the note about it goes');
+    $orders = [];
     $awards = $rich;
     $config['fusegoals'] = $keepgoals;
     check(fuse::current()['balance'] === 300 && $orders === [], 'Those checks ordered nothing and the learner is back at 300 Embers');
@@ -595,8 +611,9 @@ namespace {
     check(str_contains(shop::desk()['intro'], lcfirst($ships)), 'The staff page states the shipping day learners are told');
     $staff = false;
 
-    // Filling a package. From here on staff have set the smallest package to 100 Embers, so 300 Embers fill more than one.
-    $config['shopminimum'] = '100';
+    // Filling a package. From here on staff have set the smallest package to 100 Embers, so 300 Embers fill more than one,
+    // and a wait of 30 days between packages.
+    [$config['shopminimum'], $config['shopwait']] = ['100', '30'];
     $picking = shop::data();
     check($picking['rules'] === 'One package every 30 days, with at least 100 Embers of prizes in it.' && $picking['short'] === '' &&
         $picking['notice'] === null && $picking['basket']['balance'] === 300 && $picking['basket']['minimum'] === 100 &&
@@ -630,7 +647,7 @@ namespace {
     $page = shop::checkout(['sticker' => 1, 'pen' => 1], [], []);
     check(array_column($page['items'], 'line') === ['1 × Stick Around Sol Sticker', '1 × Ink-ferno Pen'] &&
         array_column($page['items'], 'embers') === ['50 Embers', '100 Embers'] && $page['total'] === '150 Embers in all. You’ll have 150 left.' &&
-        $page['button'] === 'Cash in 150 Embers' && $page['counts'] === [['code' => 'sticker', 'count' => 1], ['code' => 'pen', 'count' => 1]],
+        $page['button'] === 'Cash In 150 Embers' && $page['counts'] === [['code' => 'sticker', 'count' => 1], ['code' => 'pen', 'count' => 1]],
         'The address page lists the package and what it costs');
     check(array_column($page['lines'], 'line') === array_keys(shop::LINES) && array_filter(array_column($page['lines'], 'error')) === [] &&
         $page['guardianerror'] === '' && array_column($page['countries'], 'chosen', 'code') === ['CA' => true, 'SG' => false, 'US' => false],
@@ -651,7 +668,7 @@ namespace {
     check(shop::place(['pen' => 1], $address) === 'waiting' && count($orders) === 1, 'A second click cannot order twice');
     $ordered = shop::data();
     check($ordered['basket'] === null && $ordered['tiers'][0]['prizes'][0]['pick'] === null &&
-        $ordered['notice']['title'] === 'Your package is ordered!' &&
+        $ordered['notice']['title'] === 'Your Package Is Ordered!' &&
         str_contains($ordered['notice']['text'], '1 × Stick Around Sol Sticker, 1 × Ink-ferno Pen') &&
         $ordered['notice']['next'] === 'You can fill your next package from ' . userdate($orders[1]->timecreated + 30 * 86400, '%B %d, %Y') . '.',
         'While a package waits the learner sees what is in it and when the next can be filled, and cannot fill another');
@@ -678,12 +695,15 @@ namespace {
     $staff = false;
     check(shop::data()['desk'] === null, 'Learners are not shown the staff line');
     $sent = shop::data();
-    check(fuse::current()['balance'] === 150 && $sent['notice']['title'] === 'Your package is on its way!' && $sent['basket'] === null &&
+    check(fuse::current()['balance'] === 150 && $sent['notice']['title'] === 'Your Package Is on Its Way!' && $sent['basket'] === null &&
         shop::problem(['pen' => 1]) === 'wait', 'After a package is mailed its Embers stay spent and the learner waits out the 30 days');
     $orders[1]->timecreated -= 31 * 86400;
     $later = shop::data();
-    check($later['notice'] === null && $later['basket']['balance'] === 150 && shop::problem(['pen' => 1]) === '',
+    check($later['notice']['title'] === 'Your Package Is on Its Way!' && $later['notice']['next'] === '' &&
+        $later['basket']['balance'] === 150 && shop::problem(['pen' => 1]) === '',
         'Thirty days after cashing in the learner can fill a package again');
+    $orders[1]->timemodified -= 31 * 86400;
+    check(shop::data()['notice'] === null && shop::data()['basket'] !== null, 'A month after that package was mailed the note about it goes');
 
     // A package staff cannot mail.
     check(shop::place(['pen' => 1], $address) === '' && fuse::current()['balance'] === 50, 'A second package uses more Embers');
@@ -692,7 +712,7 @@ namespace {
     $staff = false;
     $back = shop::data();
     check($orders[2]->status === 'cancelled' && $orders[2]->address === null && $back['balance'] === 150 &&
-        $back['notice']['title'] === 'Your package was not mailed' && str_contains($back['notice']['text'], '100 Embers') &&
+        $back['notice']['title'] === 'Your Package Was Not Mailed' && str_contains($back['notice']['text'], '100 Embers') &&
         $back['notice']['next'] === '' && $back['basket'] !== null,
         'A cancelled package gives its Embers back, loses its address, and the learner can fill a new one at once');
 
@@ -710,7 +730,7 @@ namespace {
     check(shop::place(['pen' => 1], $address) === '' && shop::problem(['sticker' => 1]) === 'waiting' &&
         shop::data()['notice']['next'] === 'You can fill your next package once this one has been mailed.',
         'A learner never has two packages waiting, even with no wait between them');
-    unset($config['shopwait']);
+    $config['shopwait'] = '30';
     $orders = [];
 
     // Too few Embers for a package, and Embers that were taken back after being spent.
@@ -746,7 +766,7 @@ namespace {
     $staff = false;
     $awards = [];
     $USER = null;
-    unset($config['shopminimum']);
+    unset($config['shopminimum'], $config['shopwait']);
 
     if (in_array('--json', $argv, true)) {
         echo json_encode(['home' => $later0, 'teamed' => $home, 'cupped' => $cupped, 'done' => $done, 'unlit' => $unlit, 'shop' => $shop,

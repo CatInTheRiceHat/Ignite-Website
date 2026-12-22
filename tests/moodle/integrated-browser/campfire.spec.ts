@@ -21,7 +21,7 @@ test('monthly standings, archive, personal XP and the original activity award on
   await page.goto('/local/ignite/passport.php?browse=1');
   const board = page.locator('#campfire-standings');
   await expect(board.getByRole('listitem')).toHaveCount(3);
-  await board.getByRole('link', { name: 'Previous month' }).click();
+  await board.getByRole('link', { name: 'Previous Month' }).click();
   await expect(page).toHaveURL(new RegExp('month=' + fixture.past));
   await expect(board.getByText(/^🏆 Campfire Cup · /)).toHaveCount(2);
   const forge = board.getByRole('listitem').filter({ hasText: 'Forgelings' });
@@ -41,9 +41,9 @@ test('monthly standings, archive, personal XP and the original activity award on
       await board.screenshot({ path: 'test-results/campfire-standings-mobile.png' });
     }
   }
-  await board.getByRole('link', { name: 'Previous month' }).click();
+  await board.getByRole('link', { name: 'Previous Month' }).click();
   await expect(board.getByText('No team earned XP this month. There is no champion.')).toBeVisible();
-  await board.getByRole('link', { name: 'Next month' }).click();
+  await board.getByRole('link', { name: 'Next Month' }).click();
   await expect(forge).toContainText('You contributed 7.5 Team XP');
   await page.goto('/user/profile.php');
   await expect(page.getByText('55 lifetime Regular XP · Level 1')).toBeVisible();
@@ -89,7 +89,7 @@ test('choose a Campfire and support it through an eligible activity', async ({ p
   await page.setViewportSize({ width: 360, height: 800 });
   await login(page, fixture.joiner);
   await page.goto('/local/ignite/passport.php');
-  const intro = page.getByRole('region', { name: 'Who will you represent?' });
+  const intro = page.getByRole('region', { name: 'Who Will You Represent?' });
   await expect(intro.getByRole('button', { name: /^Join / })).toHaveText('Join Forgelings');
   await expect(intro.getByRole('link', { name: /choose later/i })).toHaveCount(0);
   await intro.getByRole('button', { name: 'Join Forgelings' }).click();
@@ -101,7 +101,7 @@ test('choose a Campfire and support it through an eligible activity', async ({ p
   await expect(home.locator('.camp-heat')).toContainText(/The \w+ Heat ends in \d+ (day|hour|minute)/);
   await expect(home.locator('.camp-yours')).toContainText(/(You haven’t added Team XP yet|No fires are lit yet) this month\./);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(361);
-  await home.getByRole('link', { name: 'Find a course' }).click();
+  await home.getByRole('link', { name: 'Find a Course' }).click();
   await expect(page).toHaveURL(/\/(my\/courses|course\/index)\.php/);
   await page.goto('/mod/page/view.php?id=' + fixture.manualcmid);
   await page.locator('[data-action="toggle-manual-completion"]').first().click();
@@ -124,7 +124,7 @@ test('My Hearth shows the switched contributor’s Cup, native detail and curren
   const image = card.locator('img');
   await image.scrollIntoViewIfNeeded();
   await expect.poll(() => image.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
-  await expect(page.getByRole('heading', { name: 'Campfire Cup trophies' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Campfire Cup Trophies' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(361);
   await card.getByRole('link').click();
   await expect(page).toHaveURL(/badge.php\?id=/);
@@ -141,8 +141,8 @@ test('administrator can approve a changed champion through Moodle and clear the 
   await page.getByLabel('Password', { exact: true }).fill(password!);
   await page.getByRole('button', { name: 'Log in', exact: true }).click();
   await page.goto('/local/ignite/cupreview.php');
-  await expect(page.getByText('Published champions · Forgelings')).toBeVisible();
-  await expect(page.getByText('Corrected champions · Lanternlings')).toBeVisible();
-  await page.getByRole('button', { name: 'Publish corrected standings and reconcile badges' }).click();
+  await expect(page.getByText('Published Champions · Forgelings')).toBeVisible();
+  await expect(page.getByText('Corrected Champions · Lanternlings')).toBeVisible();
+  await page.getByRole('button', { name: 'Publish Corrected Standings and Reconcile Badges' }).click();
   await expect(page.getByText('No published winners are awaiting review.')).toBeVisible();
 });

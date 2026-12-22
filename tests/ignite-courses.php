@@ -135,17 +135,17 @@ namespace {
         'Each week of a tracked course is done, part done, or still ahead; a section with nothing to tick off is simply open');
     check(array_column($whole, 'note') === ['1 activity', 'Done', '3 of 9 done', '9 to do', '9 to do', '9 to do', '9 to do'],
         'Each stop says how much of its tracked work is done');
-    check(array_keys(array_filter(array_column($whole, 'here'))) === [2] && $whole[2]['heretext'] === 'You are here',
+    check(array_keys(array_filter(array_column($whole, 'here'))) === [2] && $whole[2]['heretext'] === 'You Are Here',
         'On the whole trail the learner is at week 2');
     check(array_column($whole, 'litin') === [false, true, true, false, false, false, false] &&
         array_column($whole, 'litout') === [true, true, false, false, false, false, false],
         'The trail is lit from the start as far as the week the learner is at, and no further');
     check(array_column($midway['stops'], 'label') === ['Week 2', 'Week 3', 'Week 4'] && $midway['stops'] === array_slice($whole, 2, 3) &&
-        $midway['stops'][0]['here'] && $midway['stops'][0]['heretext'] === 'You are here',
+        $midway['stops'][0]['here'] && $midway['stops'][0]['heretext'] === 'You Are Here',
         'The card shows three stops: the week that holds the learner’s next activity, and the two after it');
     check($midway['before'] && $midway['after'] && $midway['stops'][0]['litin'] && !$midway['stops'][0]['litout'],
         'The card knows the trail goes on before and after its three stops, and the way in is lit');
-    check($midway['step'] === ['label' => 'Up next', 'name' => 'Submit Money Lab 2'] &&
+    check($midway['step'] === ['label' => 'Up Next', 'name' => 'Submit Money Lab 2'] &&
         $midway['action'] === ['label' => 'Continue', 'url' => '#submit-money-lab-2', 'quiet' => false],
         'The button carries on at the next activity');
     check($midway['progress'] === '12 of 54 activities done' && !$midway['complete'], 'The panel gives Moodle’s own count for the whole course');
@@ -153,7 +153,7 @@ namespace {
         ['text' => 'Money & Business', 'topic' => true]], 'The catalog’s facts are shown as chips');
     check($whole[1]['label'] === 'Week 1' && $whole[1]['title'] === 'Wants vs Needs, Scarcity and Opportunity Cost' &&
         $whole[0]['hastitle'] === false, 'A stop shows the week, with the rest of the section’s name under it');
-    check($midway['trailname'] === 'Your path through Intro to Economics & Financial Literacy', 'The trail is named for screen readers');
+    check($midway['trailname'] === 'Your Path Through Intro to Economics & Financial Literacy', 'The trail is named for screen readers');
     check($midway['marked'] === true, 'A trail with a “you are here” keeps room for it above the stops');
 
     // The same course on day one.
@@ -171,8 +171,8 @@ namespace {
     $allofit = array_map(static fn(array $section): array => ['done' => $section['tracked']] + $section, $economics);
     $finished = $panel(course(16, 'Intro to Economics & Financial Literacy', ['known' => true, 'complete' => true, 'done' => 54, 'total' => 54,
         'next' => ['url' => '#mission', 'name' => 'A mission', 'cmid' => 0]]), $facts, $art('Financial Literacy & Economics.webp'), $allofit, null);
-    check($finished['progress'] === 'Course complete' && $finished['complete'] && $finished['step'] === false &&
-        $finished['action'] === ['label' => 'Review course', 'url' => '#course-16', 'quiet' => true],
+    check($finished['progress'] === 'Course Complete' && $finished['complete'] && $finished['step'] === false &&
+        $finished['action'] === ['label' => 'Review Course', 'url' => '#course-16', 'quiet' => true],
         'A finished course says so and offers a quiet way back in');
     check(array_column($finished['stops'], 'label') === ['Week 4', 'Week 5', 'Week 6'] && $finished['before'] && !$finished['after'] &&
         array_column($finished['stops'], 'state') === ['done', 'done', 'done'] && !in_array(true, array_column($finished['stops'], 'here'), true) &&
@@ -188,11 +188,11 @@ namespace {
     $last = ['cmid' => $impact[2]['cmids'][2], 'name' => 'Week #2 Reader · Web Page Outline', 'url' => '#web-page-outline'];
     $visited = $panel(course(34, 'Social Impact and Project Development', ['next' => ['url' => '#first', 'name' => 'Week #0 Reader', 'cmid' => $impact[0]['cmids'][0]]]),
         $impactfacts, $art('Project and Nonprofit Building.webp'), $impact, $last);
-    check($visited['step'] === ['label' => 'Last opened', 'name' => 'Week #2 Reader · Web Page Outline'] &&
-        $visited['action'] === ['label' => 'Jump back in', 'url' => '#web-page-outline', 'quiet' => false],
+    check($visited['step'] === ['label' => 'Last Opened', 'name' => 'Week #2 Reader · Web Page Outline'] &&
+        $visited['action'] === ['label' => 'Jump Back In', 'url' => '#web-page-outline', 'quiet' => false],
         'Without tracking, the button goes back to what the learner last opened, not to the course’s first activity');
     check(array_column($visited['stops'], 'label') === ['Week #2', 'Week #3', 'Week #4'] &&
-        $visited['stops'][0]['here'] && $visited['stops'][0]['heretext'] === 'You were here' &&
+        $visited['stops'][0]['here'] && $visited['stops'][0]['heretext'] === 'You Were Here' &&
         !in_array(true, array_merge(array_column($visited['stops'], 'litin'), array_column($visited['stops'], 'litout')), true),
         'Without tracking the stops start where the learner last was and nothing is lit, because nothing is proved');
     check($visited['progress'] === '' && array_unique(array_column($visited['stops'], 'state')) === ['open'] &&
@@ -232,7 +232,7 @@ namespace {
         'A section Moodle has not opened yet says so and is not a link');
     check($locked[0]['litout'] === false && $locked[1]['litin'] === false, 'With no next activity the trail is lit only up to the last week with work done');
     $blocked = $panel(course(16, 'Intro to Economics & Financial Literacy', ['known' => true, 'done' => 9, 'total' => 54]), $facts, '', $economics, $last);
-    check($blocked['action'] === ['label' => 'Open course', 'url' => '#course-16', 'quiet' => false] && $blocked['step'] === false,
+    check($blocked['action'] === ['label' => 'Open Course', 'url' => '#course-16', 'quiet' => false] && $blocked['step'] === false,
         'When Moodle will not name a next activity in a tracked course with work already done, the button opens the course');
     $unstarted = $panel(course(16, 'Intro to Economics & Financial Literacy', ['known' => true, 'done' => 0, 'total' => 54]), $facts, '', $economics, null);
     check($unstarted['action'] === ['label' => 'Start', 'url' => '#course-16', 'quiet' => false] && $unstarted['step'] === false,
@@ -255,7 +255,7 @@ namespace {
         str_contains($page([$finished]), '<div class="ignite-trail has-before">'),
         'The template marks a trail that goes on before or after the stops shown');
     check(substr_count($html, 'aria-current="step"') === 2 && substr_count($html, 'is-here') === 2 &&
-        str_contains($html, '<span class="ignite-trail__here">You are here</span>') && str_contains($html, '<span class="ignite-trail__here">You were here</span>'),
+        str_contains($html, '<span class="ignite-trail__here">You Are Here</span>') && str_contains($html, '<span class="ignite-trail__here">You Were Here</span>'),
         'The stop the learner is at is marked for people and for screen readers');
     check(str_contains($html, 'Intro to Economics &amp; Financial Literacy') && !str_contains($html, 'Economics & Financial'),
         'Names are escaped on their way into the page');
@@ -268,8 +268,8 @@ namespace {
         '.ignite-trail.is-marked, .ignite-courses__list:has(.ignite-trail.is-marked) .ignite-trail { --lead: calc(1.75 * var(--u)); }'),
         'Where one card has a “you are here”, every card keeps the room for it, so the stops line up from card to card');
     check(str_contains($html, '<a class="ignite-course__go" href="#submit-money-lab-2">Continue</a>') &&
-        str_contains($page([$finished]), '<a class="ignite-course__go is-quiet" href="#course-16">Review course</a>') &&
-        str_contains($page([$finished]), 'class="ignite-course__progress is-complete">Course complete</p>'),
+        str_contains($page([$finished]), '<a class="ignite-course__go is-quiet" href="#course-16">Review Course</a>') &&
+        str_contains($page([$finished]), 'class="ignite-course__progress is-complete">Course Complete</p>'),
         'The button and the progress line are drawn as the panel says');
     $emptystop = $page([$long]);
     check(substr_count($emptystop, '<span class="ignite-trail__body">') === 2 && substr_count($emptystop, '<a class="ignite-trail__body"') === 1,
@@ -289,13 +289,13 @@ namespace {
     // A learner with no courses: one card that points to the course list, and for staff the course buttons Moodle would give.
     $none = $page([]);
     check(substr_count($none, '<article class="ignite-course ignite-course--first"') === 1 && !str_contains($none, '<article class="ignite-course"') &&
-        str_contains($none, '<h3 id="ignite-course-first">Add your first course</h3>') &&
+        str_contains($none, '<h3 id="ignite-course-first">Add Your First Course</h3>') &&
         str_contains($none, '<img class="ignite-course__art" src="../../local/ignite/pix/first-course.jpg"') &&
-        str_contains($none, '<a class="ignite-course__go" href="#catalog">Explore courses</a>') && !str_contains($none, 'is-quiet') &&
+        str_contains($none, '<a class="ignite-course__go" href="#catalog">Explore Courses</a>') && !str_contains($none, 'is-quiet') &&
         !str_contains($none, 'ignite-trail'),
         'A learner with no courses gets the first-course card, with its picture and a button to the course list');
     check(is_file($plugin . '/pix/first-course.jpg'), 'The first-course card has its picture in the plugin');
-    $staffed = mustache($template, [['title' => 'Your courses', 'catalogurl' => '#catalog', 'cataloglabel' => 'Explore courses', 'courses' => [],
+    $staffed = mustache($template, [['title' => 'Your Courses', 'catalogurl' => '#catalog', 'cataloglabel' => 'Explore Courses', 'courses' => [],
         'first' => \local_ignite\my_courses::first('cover.jpg', '#catalog', [['label' => 'Manage courses', 'url' => '#manage'], ['label' => 'Create course', 'url' => '#create']])]]);
     check(str_contains($staffed, '<a class="ignite-course__go is-quiet" href="#manage">Manage courses</a>') &&
         str_contains($staffed, '<a class="ignite-course__go is-quiet" href="#create">Create course</a>'),

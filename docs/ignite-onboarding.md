@@ -10,13 +10,13 @@ This phase owns the walkthrough, simple interest matching, starter evidence chec
 
 ## Learner behavior and direct URLs
 
-- `/local/ignite/onboarding.php`: Welcome → interests (up to three, or unsure on its own) → optional goal → up to three eligible starting paths → Finish. Initial-timing invitations insert a Hearth step only when the sibling route is configured, installed, active, and available. Every step has Continue/Back as appropriate, plus Skip for now. A dismissed walkthrough resumes only through an explicit learner action.
+- `/local/ignite/onboarding.php`: Welcome → interests (up to three, or unsure on its own) → optional goal → up to three eligible starting paths → Finish. Initial-timing invitations insert a Hearth step only when the sibling route is configured, installed, active, and available. Every step has Continue/Back as appropriate, plus Skip for Now. A dismissed walkthrough resumes only through an explicit learner action.
 - `/local/ignite/onboarding.php?edit=1`: later interest edits, preserving walkthrough completion/dismissal, selected path, invitation state, and membership.
 - `/local/ignite/index.php`: existing Ignite home, with walkthrough, interest-edit, Help, and resumable Hearth invitation links. A newly eligible invitation is presented once; subsequent home visits retain a smaller return action. It is never a redirect or an assessment interruption.
-- `/local/ignite/invitation.php`: resumable invitation, Meet the Hearths and Choose later. A missing route, unmet evidence requirement, or existing membership produces an honest continuation message and a home link.
+- `/local/ignite/invitation.php`: resumable invitation, Meet the Hearths and Choose Later. A missing route, unmet evidence requirement, or existing membership produces an honest continuation message and a home link.
 - `/local/ignite/tour.php`: short, reopenable interface tour. It changes no progress. Links back to home, interests, and the accessible Moodle catalog.
 
-Finish offers **Start my first challenge** when an accessible configured substantive starter exists. It honors a selected starter, or one in the selected course; it does not switch a chosen activity to an unrelated challenge. When no eligible starter exists, the page explains the setup gap and uses the real selected target's next action or Moodle catalog. Finishing records walkthrough completion only. It never fabricates challenge completion or a badge.
+Finish offers **Start My First Challenge** when an accessible configured substantive starter exists. It honors a selected starter, or one in the selected course; it does not switch a chosen activity to an unrelated challenge. When no eligible starter exists, the page explains the setup gap and uses the real selected target's next action or Moodle catalog. Finishing records walkthrough completion only. It never fabricates challenge completion or a badge.
 
 The standard `after_require_login` local-plugin callback is verified in the installed `lib/moodlelib.php`: normal account/password, required profile, policy, and course access checks run first. Automatic entry is limited to plain GET requests without query parameters to `/my/index.php` or `/my/courses.php`. Ignite home always remains directly accessible, with an explicit resume action. It excludes guests, admins, editing/teaching/developer capabilities in system, category, or course contexts, including staff without active enrollment, role-switch and login-as sessions, CLI/AJAX/web services, `preventredirect`, activity requests, and sessions with a pending intended destination. Course/activity deep links, authentication, confirmation, password reset/change, policy, profile, and enrollment URLs are not intercepted. The plugin does not replace Moodle's login handler, mutate default-homepage preferences, or write `wantsurl`.
 
@@ -41,7 +41,7 @@ Transitions:
 - Missing row → `pending` on an Ignite invitation/home state evaluation; no preference reset.
 - `pending` → `eligible` when the available route and current timing/evidence permit an offer.
 - `eligible` → `shown` only when an invitation is actually rendered, not while navigation is built.
-- Any unaccepted state → `deferred` on CSRF-protected Choose later.
+- Any unaccepted state → `deferred` on CSRF-protected Choose Later.
 - Any state → `accepted` when a **real foundation membership** is found. A browser cannot submit acceptance. Existing members, including members of an inactive Hearth, are recognized without repeating selection.
 - `shown` and `deferred` are not automatically reissued after timing changes. A home action allows explicit resume when current eligibility permits it. Leaving a Hearth does not reopen an accepted onboarding invitation.
 
@@ -65,8 +65,8 @@ Keep production untouched. Install/upgrade on local or staging through Moodle's 
 
 1. Enable master/onboarding; enable Hearths only when its feature is ready.
 2. In the existing catalog, map any of `technology`, `money`, `entrepreneurship`, `creative`, `career`, `unsure` to real eligible courses (`courseids`) and native course modules (`activityids`). Older stable keys remain valid and preserved. Renaming/deleting definitions does not silently delete saved learner data.
-3. Add practical outcomes and configured starters in **Starter challenges and recommendation outcomes (JSON)**. No examples are installed as courses or activities.
-4. Keep **After the first starter challenge** as the proposed default, or select **During initial onboarding**. Configure the actual sibling selection route when installed. Changing timing never resets walkthroughs or membership.
+3. Add practical outcomes and configured starters in **Starter Challenges and Recommendation Outcomes (JSON)**. No examples are installed as courses or activities.
+4. Keep **After the first starter challenge** as the proposed default, or select **During Initial Onboarding**. Configure the actual sibling selection route when installed. Changing timing never resets walkthroughs or membership.
 
 Example (replace every ID with a real staging target):
 
@@ -82,7 +82,7 @@ Example (replace every ID with a real staging target):
 
 Configure the native activity to use **automatic completion** with a substantive completion rule or required grade. A manually checked activity and a view-only resource do not establish a real starter challenge, even if Moodle marks them complete. `requirepass: true` additionally requires a positive native grade-to-pass threshold and a confirmed final grade meeting it. Native `completionpassgrade` is always respected. If grading is required, no final grade or a grade item needing recalculation keeps the invitation pending. Failed/incomplete completion states do not qualify. A submission awaiting required grading is insufficient. No completion API mutation occurs in learner services; there is no dependency on Prompt 6 missions or badges.
 
-Only mapped targets with explicit outcomes appear in recommendations. The matching is deterministic, takes at most three unique targets, and uses learner interests; unsure/empty interests explore configured mappings. It rechecks course/category visibility, active enrollment and native course access, module user visibility/availability, applicable module view capability, and course permissions. Non-enrolled courses are offered only when an enabled native enrollment plugin reports `can_self_enrol() === true`, and link to **View enrollment options**. Activity names are not offered before active enrollment. Moodle owns actual enrollment, passwords, cohort restrictions, time windows, and any further destination checks. No recommendation or interest selection calls enrollment mutation APIs.
+Only mapped targets with explicit outcomes appear in recommendations. The matching is deterministic, takes at most three unique targets, and uses learner interests; unsure/empty interests explore configured mappings. It rechecks course/category visibility, active enrollment and native course access, module user visibility/availability, applicable module view capability, and course permissions. Non-enrolled courses are offered only when an enabled native enrollment plugin reports `can_self_enrol() === true`, and link to **View Enrollment Options**. Activity names are not offered before active enrollment. Moodle owns actual enrollment, passwords, cohort restrictions, time windows, and any further destination checks. No recommendation or interest selection calls enrollment mutation APIs.
 
 No mapping, missing outcomes, deleted/restricted content, or unavailable enrollments produce an honest empty state with the Moodle catalog. Site-specific enrollment plugins that do not expose native `can_self_enrol()` are conservatively omitted; they remain discoverable through normal Moodle pages.
 

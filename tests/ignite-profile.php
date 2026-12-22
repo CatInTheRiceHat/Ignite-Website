@@ -243,7 +243,7 @@ namespace {
 
     // A learner's own profile.
     fuse::$collection = [
-        ['month' => 202701, 'grade' => 'none', 'name' => 'January 2027', 'gradelabel' => 'Not earned yet', 'photo' => 'jan.jpg'],
+        ['month' => 202701, 'grade' => 'none', 'name' => 'January 2027', 'gradelabel' => 'Not Earned Yet', 'photo' => 'jan.jpg'],
         ['month' => 202612, 'grade' => 'gold', 'name' => 'December 2026', 'gradelabel' => 'Gold', 'photo' => 'dec.jpg']];
     passport::$earned = [['badgeid' => 5, 'name' => 'Campfire Cup: December 2026', 'dateissued' => gmmktime(12, 0, 0, 1, 2, 2027),
         'imageurl' => 'cup.png', 'detailurl' => '/local/ignite/badge.php?id=5', 'iscup' => true],
@@ -262,8 +262,8 @@ namespace {
         'contact' => ['editprofile', 'email'], 'coursedetails' => ['courseprofiles', 'igniteeditcourses']],
         'A learner’s own profile opens on their level and badges, then keeps only their details and courses');
     $button = $tree->nodes['igniteeditcourses'];
-    check($button->title === 'Edit courses' && $button->url === '/course/index.php' && $button->classes === 'ignite-profile-action',
-        'The courses card has an Edit courses button to the course list');
+    check($button->title === 'Edit Courses' && $button->url === '/course/index.php' && $button->classes === 'ignite-profile-action',
+        'The courses card has an Edit Courses button to the course list');
     $nocourses = new tree();
     $nocourses->add_category(new category('contact', 'Contact'));
     $nocourses->add_category(new category('coursedetails', 'Coursedetails'));
@@ -274,19 +274,19 @@ namespace {
     check($level['name'] === 'Level 3' && $level['percent'] === 40 && $level['progress'] === '40 / 100 XP' &&
         $level['left'] === '60 XP to Level 4' && $level['total'] === '240 XP all time', 'The level bar says how far into the level the learner is');
     check($level['chips'] === [
-        ['icon' => 'ember.png', 'value' => '120 Embers', 'label' => 'Spend them in the Shop', 'url' => '/local/ignite/shop.php'],
+        ['icon' => 'ember.png', 'value' => '120 Embers', 'label' => 'Spend Them in the Shop', 'url' => '/local/ignite/shop.php'],
         ['icon' => 'campfire/forgelings-medal.png', 'value' => 'Forgelings', 'label' => 'Your Campfire', 'url' => '/local/ignite/passport.php']],
         'Under the bar are the learner’s Embers and their team, each linking to its page');
     $shelf = $OUTPUT->rendered['local_ignite/profile_badges'];
     [$monthly, $campfire] = $shelf['groups'];
-    check(array_keys($shelf) === ['groups', 'native'] && array_column($shelf['groups'], 'title') === ['Monthly badges', 'Campfire badges'] &&
+    check(array_keys($shelf) === ['groups', 'native'] && array_column($shelf['groups'], 'title') === ['Monthly Badges', 'Campfire Badges'] &&
         array_column($monthly['badges'], 'name') === ['January 2027', 'December 2026'] &&
         array_column($campfire['badges'], 'name') === ['January 2027', 'December 2026', 'November 2026', 'October 2026', 'First steps'],
         'The collection is two shelves and nothing else: monthly badges on top and Campfire badges under them');
     check($monthly['badges'][0]['grade'] === 'none' && $monthly['badges'][1] === ['name' => 'December 2026', 'note' => 'Gold',
         'grade' => 'gold', 'photo' => 'dec.jpg', 'url' => ''] && $campfire['badges'][4]['note'] === 'January 2027',
         'A monthly badge carries its grade, and a Campfire badge that is not a Cup the month it was earned');
-    check($campfire['badges'][0] === ['name' => 'January 2027', 'note' => 'Not earned yet', 'grade' => 'none', 'photo' => '', 'url' => ''],
+    check($campfire['badges'][0] === ['name' => 'January 2027', 'note' => 'Not Earned Yet', 'grade' => 'none', 'photo' => '', 'url' => ''],
         'This month’s Campfire Cup is on the shelf before it is won, like this month’s badge');
     check($campfire['badges'][1] === ['name' => 'December 2026', 'note' => '', 'grade' => 'gold', 'photo' => 'cup202612.jpg',
         'url' => '/local/ignite/badge.php?id=5'],
@@ -320,14 +320,14 @@ namespace {
     // A new learner: nothing earned, no team.
     xp::$points = 0;
     houses::$house = null;
-    fuse::$collection = [['month' => 202701, 'grade' => 'none', 'name' => 'January 2027', 'gradelabel' => 'Not earned yet', 'photo' => '']];
+    fuse::$collection = [['month' => 202701, 'grade' => 'none', 'name' => 'January 2027', 'gradelabel' => 'Not Earned Yet', 'photo' => '']];
     passport::$earned = [];
     local_ignite\cup_badges::$owned = [];
     fuse::$cupbadges = [];
     profile::extend(moodle_tree(), true, null);
     $level = $OUTPUT->rendered['local_ignite/profile_level'];
     check($level['name'] === 'Level 1' && $level['percent'] === 0 && $level['left'] === '100 XP to Level 2' &&
-        $level['chips'][1] === ['icon' => '', 'value' => 'No Campfire yet', 'label' => 'Choose a team to support',
+        $level['chips'][1] === ['icon' => '', 'value' => 'No Campfire Yet', 'label' => 'Choose a Team to Support',
             'url' => '/local/ignite/passport.php'], 'A new learner starts at Level 1 with an empty bar and is asked to choose a team');
     $shelf = $OUTPUT->rendered['local_ignite/profile_badges'];
     check($shelf['groups'][0]['hasbadges'] && $shelf['groups'][0]['badges'][0]['grade'] === 'none', 'A badge that is not earned yet is still on the monthly shelf');
@@ -346,7 +346,7 @@ namespace {
     profile::extend($tree, true, null);
     check(isset($tree->sort_categories()['badges']) && $OUTPUT->rendered['local_ignite/profile_level']['chips'][1]['url'] ===
         '/local/ignite/choosehearth.php', 'Without Campfire, Moodle’s own badge list stays and the team link goes to the team chooser');
-    check(array_column($OUTPUT->rendered['local_ignite/profile_badges']['groups'], 'title') === ['Monthly badges'],
+    check(array_column($OUTPUT->rendered['local_ignite/profile_badges']['groups'], 'title') === ['Monthly Badges'],
         'Without Campfire the collection has the monthly shelf only');
     access::$off = ['passport', 'fuse', 'houses'];
     $tree = moodle_tree();

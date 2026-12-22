@@ -77,15 +77,15 @@
         });
     }
 
-    // The upvote arrow (Lucide "arrow-big-up").
-    function arrow() {
+    // The upvote mark: a flame in outline, which fills in once the person has upvoted.
+    function flame() {
         var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
         [['viewBox', '0 0 24 24'], ['width', '18'], ['height', '18'], ['fill', 'none'], ['stroke', 'currentColor'], ['stroke-width', '2'],
             ['stroke-linecap', 'round'], ['stroke-linejoin', 'round'], ['aria-hidden', 'true'], ['focusable', 'false']].forEach(function (pair) {
             svg.setAttribute(pair[0], pair[1]);
         });
         var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        path.setAttribute('d', 'M9 18v-6H5l7-7 7 7h-4v6H9z');
+        path.setAttribute('d', 'M12.6 2.2c.6 3.4 2.6 5.2 4.3 7.3 1.4 1.7 2.1 3.5 2.1 5.5a7 7 0 0 1-14 0c0-2.1.9-3.8 2.3-5.2.3 1.4 1 2.4 2.1 2.9-.1-3.7.8-7.5 3.2-10.5z');
         svg.appendChild(path);
         return svg;
     }
@@ -148,7 +148,7 @@
     function voteButton(node, c) {
         var count = el('span', {text: String(c.votes)});
         var vote = el('button', {type: 'button', 'class': 'ignite-comments-vote', 'aria-pressed': c.voted ? 'true' : 'false',
-            'aria-label': T.upvote + ' (' + c.votes + ')', disabled: !c.canvote}, [arrow(), count]);
+            'aria-label': T.upvote + ' (' + c.votes + ')', disabled: !c.canvote}, [flame(), count]);
         vote.addEventListener('click', function () {
             vote.disabled = true;
             call('local_ignite_comments_vote', {id: c.id, on: !c.voted}).then(function (result) {

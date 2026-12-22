@@ -22,7 +22,7 @@ async function highlight(page: Page, id: string) {
     selection.removeAllRanges();
     selection.addRange(range);
   }, id);
-  await expect(page.getByRole('toolbar', { name: 'Ask Sol about the highlighted words' })).toBeVisible();
+  await expect(page.getByRole('toolbar', { name: 'Ask Sol About the Highlighted Words' })).toBeVisible();
 }
 
 const requests = (page: Page) => page.evaluate(() => (window as unknown as { solRequests: { methodname: string; args: Record<string, unknown> }[] }).solRequests);
@@ -30,21 +30,21 @@ const requests = (page: Page) => page.evaluate(() => (window as unknown as { sol
 test('first use: says it is an AI, help works before agreeing, then greets', async ({ page }, info) => {
   await open(page, '');
   const dialog = page.getByRole('dialog', { name: 'Sol' });
-  await expect(dialog.getByText('AI learning helper')).toBeVisible();
+  await expect(dialog.getByText('AI Learning Helper')).toBeVisible();
   await expect(dialog.getByText('Sol is an AI, a computer program. Sol is not a person, and Sol can make mistakes.')).toBeVisible();
   await expect(dialog.getByText('Chats are deleted after 90 days.', { exact: false })).toBeVisible();
   await expect(dialog.getByPlaceholder('Ask about this lesson')).toBeHidden();
   await page.screenshot({ path: 'test-results/sol-panel-' + info.project.name + '-notice.png' });
 
-  await dialog.getByRole('button', { name: 'Need help now?' }).click();
-  const help = dialog.getByRole('region', { name: 'Need help now?' });
+  await dialog.getByRole('button', { name: 'Need Help Now?' }).click();
+  const help = dialog.getByRole('region', { name: 'Need Help Now?' });
   await expect(help.getByRole('heading', { name: 'You are not alone. Help is here.' })).toBeFocused();
   await expect(help.getByRole('link', { name: '1099' })).toHaveAttribute('href', 'tel:1099');
   await expect(help.getByRole('link', { name: 'Find a child helpline in your country' })).toHaveAttribute('rel', 'noopener noreferrer');
-  await expect(dialog.getByRole('link', { name: 'Talk to a person' })).toHaveAttribute('href', /^mailto:/);
+  await expect(dialog.getByRole('link', { name: 'Talk to a Person' })).toHaveAttribute('href', /^mailto:/);
   await help.getByRole('button', { name: 'Close' }).click();
 
-  await dialog.getByRole('button', { name: 'OK, I understand' }).click();
+  await dialog.getByRole('button', { name: 'OK, I Understand' }).click();
   await expect(dialog.getByText('Hi! I\'m Sol, an AI helper for your Ignite courses.', { exact: false })).toBeVisible();
   await expect(dialog.getByPlaceholder('Ask about this lesson')).toBeVisible();
   expect((await requests(page)).map(request => request.methodname)).toEqual(['local_ignite_sol_acknowledge']);
@@ -88,7 +88,7 @@ test('asking: Enter sends, no message count is shown, and answers are plain text
 
   await box.fill('I feel sad today');
   await box.press('Enter');
-  const help = dialog.getByRole('region', { name: 'Need help now?' });
+  const help = dialog.getByRole('region', { name: 'Need Help Now?' });
   await expect(help.getByRole('link', { name: '1099' })).toBeVisible();
   await expect(help.getByText('Tell an adult you trust', { exact: false })).toBeVisible();
   await page.screenshot({ path: 'test-results/sol-panel-' + info.project.name + '-help.png' });
@@ -106,7 +106,7 @@ test('asking: Enter sends, no message count is shown, and answers are plain text
 test('highlight to ask, and translate waits for a language', async ({ page }, info) => {
   await page.goto(preview + '?seen=1');
   await highlight(page, 'lesson-one');
-  const toolbar = page.getByRole('toolbar', { name: 'Ask Sol about the highlighted words' });
+  const toolbar = page.getByRole('toolbar', { name: 'Ask Sol About the Highlighted Words' });
   await expect(toolbar.getByRole('button')).toHaveText(['Explain', 'Simpler', 'Example', 'Translate']);
   const bar = await toolbar.boundingBox();
   const words = await page.locator('#lesson-one').boundingBox();
@@ -146,9 +146,9 @@ test('highlighting before the first-use notice carries on once it is agreed', as
   await highlight(page, 'lesson-two');
   await page.getByRole('toolbar').getByRole('button', { name: 'Simpler' }).click();
   const dialog = page.getByRole('dialog', { name: 'Sol' });
-  await expect(dialog.getByRole('button', { name: 'OK, I understand' })).toBeVisible();
+  await expect(dialog.getByRole('button', { name: 'OK, I Understand' })).toBeVisible();
   expect((await requests(page)).length).toBe(0);
-  await dialog.getByRole('button', { name: 'OK, I understand' }).click();
+  await dialog.getByRole('button', { name: 'OK, I Understand' }).click();
   await expect(dialog.getByText('Simpler: “Maya lent her favorite hoodie', { exact: false })).toBeVisible();
   expect((await requests(page)).map(request => request.args.mode ?? 'acknowledge')).toEqual(['acknowledge', 'simpler']);
 });
@@ -158,41 +158,41 @@ test('the hint ladder gives a nudge, a bigger hint, then a similar example', asy
   const dialog = page.getByRole('dialog', { name: 'Sol' });
   await dialog.getByRole('button', { name: 'I\'m stuck' }).click();
   await expect(dialog.getByText('Read the last line again. How does Maya feel?')).toBeVisible();
-  await dialog.getByRole('button', { name: 'Give me a bigger hint' }).click();
+  await dialog.getByRole('button', { name: 'Give Me a Bigger Hint' }).click();
   await expect(dialog.getByText('Try starting with "I feel..."', { exact: false })).toBeVisible();
-  await dialog.getByRole('button', { name: 'Show me a similar example' }).click();
+  await dialog.getByRole('button', { name: 'Show Me a Similar Example' }).click();
   await expect(dialog.getByText('Here is a similar one.', { exact: false })).toBeVisible();
-  await expect(dialog.getByRole('button', { name: 'Give me a bigger hint' })).toHaveCount(0);
-  await expect(dialog.getByRole('button', { name: 'Show me a similar example' })).toHaveCount(0);
+  await expect(dialog.getByRole('button', { name: 'Give Me a Bigger Hint' })).toHaveCount(0);
+  await expect(dialog.getByRole('button', { name: 'Show Me a Similar Example' })).toHaveCount(0);
   expect((await requests(page)).map(request => [request.args.mode, request.args.hintlevel])).toEqual([['stuck', 1], ['stuck', 2], ['stuck', 3]]);
   await page.screenshot({ path: 'test-results/sol-panel-' + info.project.name + '-stuck.png' });
 
-  await dialog.getByRole('button', { name: 'Summarize this page' }).click();
+  await dialog.getByRole('button', { name: 'Summarize This Page' }).click();
   await expect(dialog.getByText('Maya lent Sam her hoodie and he has not given it back.', { exact: false })).toBeVisible();
-  await expect(dialog.getByRole('button', { name: 'Check my draft' })).toHaveCount(0);
+  await expect(dialog.getByRole('button', { name: 'Check My Draft' })).toHaveCount(0);
 });
 
 test('draft feedback on an assignment page: one strength, one thing to improve, one question', async ({ page }, info) => {
   await open(page, '?seen=1&page=assign');
   const dialog = page.getByRole('dialog', { name: 'Sol' });
-  await dialog.getByRole('button', { name: 'Check my draft' }).click();
-  const draft = dialog.getByLabel('Paste your draft here');
+  await dialog.getByRole('button', { name: 'Check My Draft' }).click();
+  const draft = dialog.getByLabel('Paste Your Draft Here');
   await expect(draft).toBeFocused();
-  await dialog.getByRole('button', { name: 'Get feedback' }).click();
+  await dialog.getByRole('button', { name: 'Get Feedback' }).click();
   await expect(dialog.getByText('Paste your draft first.')).toBeVisible();
   await draft.fill('Maya feels upset because Sam kept her hoodie.');
-  await dialog.getByRole('button', { name: 'Get feedback' }).click();
-  await expect(dialog.getByText('One strength')).toBeVisible();
+  await dialog.getByRole('button', { name: 'Get Feedback' }).click();
+  await expect(dialog.getByText('One Strength')).toBeVisible();
   await expect(dialog.getByText('You said clearly how Maya feels.')).toBeVisible();
-  await expect(dialog.getByText('One thing to improve')).toBeVisible();
-  await expect(dialog.getByText('A question to think about')).toBeVisible();
+  await expect(dialog.getByText('One Thing to Improve')).toBeVisible();
+  await expect(dialog.getByText('A Question to Think About')).toBeVisible();
   await expect(dialog.getByText('Change your draft, then check it again.')).toBeVisible();
   expect((await requests(page))[0].args).toMatchObject({ mode: 'draft', draft: 'Maya feels upset because Sam kept her hoodie.' });
   await page.screenshot({ path: 'test-results/sol-panel-' + info.project.name + '-draft.png' });
 
-  await dialog.getByRole('button', { name: 'Check my draft' }).click();
-  await dialog.getByRole('button', { name: 'Use my saved work' }).click();
-  await expect(dialog.getByText('One strength')).toHaveCount(2);
+  await dialog.getByRole('button', { name: 'Check My Draft' }).click();
+  await dialog.getByRole('button', { name: 'Use My Saved Work' }).click();
+  await expect(dialog.getByText('One Strength')).toHaveCount(2);
   expect((await requests(page))[1].args).toMatchObject({ mode: 'draft', draft: '' });
 });
 
@@ -206,7 +206,7 @@ test('keyboard, focus and an accessibility scan', async ({ page }, info) => {
   await dialog.getByPlaceholder('Ask about this lesson').fill('What should Maya say?');
   await dialog.getByPlaceholder('Ask about this lesson').press('Enter');
   await expect(dialog.getByText('Good question!', { exact: false })).toBeVisible();
-  await dialog.getByRole('button', { name: 'Need help now?' }).click();
+  await dialog.getByRole('button', { name: 'Need Help Now?' }).click();
   // White on Ignite orange is the brand's button style; every other colour pair is checked.
   const scan = await new AxeBuilder({ page }).include('#ignite-sol').analyze();
   const problems = scan.violations.map(violation => ({ id: violation.id, nodes: violation.nodes.map(node => node.target.join(' ')) }));
@@ -219,15 +219,15 @@ test('keyboard, focus and an accessibility scan', async ({ page }, info) => {
   }
   expect(others).toEqual([]);
   await page.keyboard.press('Escape');
-  await expect(dialog.getByRole('region', { name: 'Need help now?' })).toBeHidden();
-  await expect(dialog.getByRole('button', { name: 'Need help now?' })).toBeFocused();
+  await expect(dialog.getByRole('region', { name: 'Need Help Now?' })).toBeHidden();
+  await expect(dialog.getByRole('button', { name: 'Need Help Now?' })).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
   await expect(launcher).toBeFocused();
   for (const size of info.project.name === 'phone' ? [{ width: 393, height: 727 }, { width: 320, height: 568 }] : [{ width: 1280, height: 720 }, { width: 800, height: 500 }]) {
     await page.setViewportSize(size);
     await launcher.click();
-    for (const name of ['Send', 'Need help now?', 'Close']) {
+    for (const name of ['Send', 'Need Help Now?', 'Close']) {
       const box = await dialog.getByRole('button', { name, exact: true }).first().boundingBox();
       expect(box!.x).toBeGreaterThanOrEqual(0);
       expect(box!.y).toBeGreaterThanOrEqual(0);

@@ -99,7 +99,7 @@ function render(team, situation) {
             score.innerHTML = `<b>${place(fire)}</b> <span><span class="fire__with">with </span><i></i> Team XP</span>`;
             countTo(score.querySelector('i'), fire.xp);
         } else {
-            score.textContent = 'Not lit yet';
+            score.textContent = 'Not Lit Yet';
         }
         // The leader's flame is full size; any Team XP at all keeps a small flame alight.
         item.style.setProperty('--size', fire.xp ? (.4 + .6 * fire.xp / leader).toFixed(3) : 0);

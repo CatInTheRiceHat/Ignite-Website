@@ -328,3 +328,13 @@ it('does nothing more to a sign-up page without the email boxes', () => {
   expect(page.form.classes.size).toBe(0);
   expect(page.byId('fitem_id_ignite_confirm')).toBeNull();
 });
+
+it('gives the login and sign-up card no border line', () => {
+  const card = styles.match(/\n {4}\.login-container \{[\s\S]*?\n {4}\}/)?.[0] ?? '';
+  expect(card).toContain('background: #fff;');
+  expect(card).not.toContain('border:');
+});
+
+it('lets no Moodle page be pulled past its top or bottom edge', () => {
+  expect(styles).toMatch(/^html,\nbody \{ overscroll-behavior: none; \}$/m);
+});

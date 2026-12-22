@@ -784,7 +784,7 @@ namespace {
     check('a second revise goes to a person', $row->state === 'review' && $row->note === 'second' && (int)$row->checks === 2
         && str_contains($DB->get_field('assignfeedback_comments', 'commenttext', ['grade' => $grade->id]), 'second try'));
     check('staff are told', count(array_filter($sent, static fn($message) => $message->name === 'review' && str_contains($message->contexturl, 'queue.php')
-        && str_contains($message->fullmessage, 'Waiting for a person in the Sol work queue: 1.'))) === 1);
+        && str_contains($message->fullmessage, 'Waiting for a person in the Sol Work Queue: 1.'))) === 1);
     alerts::review((int)$row->id, 'assign', 11, 'second');
     alerts::review((int)$row->id, 'assign', 11, 'second', time() + 1801);
     check('staff get at most one such notice every half hour', count(array_filter($sent, static fn($message) => $message->name === 'review')) === 2);
@@ -970,7 +970,7 @@ namespace {
     alerts::budget(60000000, 50000000);
     check('one notice at four fifths and one when the budget is spent', array_map(static fn($message) => $message->name, $sent) === ['budget', 'budget']);
 
-    // 16. The chat: "Summarize this page" replaces Moodle's own AI button.
+    // 16. The chat: "Summarize This Page" replaces Moodle's own AI button.
     reset_world();
     $USER = (object)['id' => 5, 'country' => 'PK'];
     $preferences = ['local_ignite_sol_notice' => access::NOTICE_VERSION];
@@ -1028,7 +1028,7 @@ namespace {
     $USER->id = 7; // A student nobody added to the pilot group.
     check('a student outside the pilot group does not see Sol', !access::can_use(context_module::$all[481]));
     $config['everyone'] = 1;
-    check('with Sol for everyone, that student sees it, still in the chosen courses only',
+    check('with Sol for Everyone, that student sees it, still in the chosen courses only',
         access::can_use(context_module::$all[481]) && !access::can_use($elsewhere));
     $config['pilotcohort'] = 0;
     (new ReflectionProperty(access::class, 'missing'))->setValue(null, []);

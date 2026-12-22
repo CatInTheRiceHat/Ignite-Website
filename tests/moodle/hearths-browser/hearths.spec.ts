@@ -14,7 +14,7 @@ async function login(page: Page, admin = false) {
 test('standalone selection, defer, confirm and switch preserve learning', async ({ page }) => {
   await login(page);
   await page.goto('/local/ignite/choosehearth.php?returnurl=https%3A%2F%2Fevil.example%2F');
-  await expect(page.getByRole('heading', { name: 'Choose your Hearth.', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Choose Your Hearth.', exact: true })).toBeVisible();
   const root = page.locator('.ignite-hearths');
   await expect(root.getByText('What sparks you?', { exact: true })).toBeVisible();
   const cards = root.locator('.ignite-hearths__grid > section');
@@ -27,7 +27,7 @@ test('standalone selection, defer, confirm and switch preserve learning', async 
     await page.setViewportSize({ width, height: 900 });
     expect(await root.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
   }
-  const defer = root.getByRole('button', { name: 'Choose later', exact: true });
+  const defer = root.getByRole('button', { name: 'Choose Later', exact: true });
   await defer.focus();
   await expect(defer).toBeFocused();
   expect(await defer.evaluate(el => getComputedStyle(el).outlineStyle)).toBe('solid');
@@ -39,12 +39,12 @@ test('standalone selection, defer, confirm and switch preserve learning', async 
   await page.getByRole('button', { name: 'Choose Cinderwick Hearth', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Join Cinderwick Hearth?', exact: true })).toBeVisible();
   await expect(page.getByText('Future contributions go to your new Hearth.', { exact: false }).first()).toBeVisible();
-  await page.getByRole('button', { name: 'Confirm my choice', exact: true }).click();
+  await page.getByRole('button', { name: 'Confirm My Choice', exact: true }).click();
   await expect(page).toHaveURL(/\/local\/ignite\/hearth.php$/);
   await expect(page.locator('.ignite-hearths').getByRole('heading', { name: 'Cinderwick Hearth', exact: true })).toBeVisible();
   await page.getByRole('link', { name: 'Switch Hearth', exact: true }).click();
   await page.getByRole('button', { name: 'Choose Embercrest Hearth', exact: true }).click();
-  await page.getByRole('button', { name: 'Confirm my choice', exact: true }).click();
+  await page.getByRole('button', { name: 'Confirm My Choice', exact: true }).click();
   await expect(page).toHaveURL(/\/local\/ignite\/hearth.php$/);
   await expect(page.locator('.ignite-hearths').getByRole('heading', { name: 'Embercrest Hearth', exact: true })).toBeVisible();
 });
@@ -55,8 +55,8 @@ test('hub is accessible and shows honest evidence-based progress and next action
   const root = page.locator('.ignite-hearths');
   await expect(root.getByText(/of 20 milestones completed/).first()).toBeVisible();
   await expect(root.getByText(/Your credited contribution/)).toBeVisible();
-  await expect(root.getByRole('link', { name: /Try the next eligible milestone:/ })).toBeVisible();
-  await expect(root.getByText('Mascot artwork awaiting approval')).toHaveCount(0); // Configured existing Sol asset.
+  await expect(root.getByRole('link', { name: /Try the Next Eligible Milestone:/ })).toBeVisible();
+  await expect(root.getByText('Mascot Artwork Awaiting Approval')).toHaveCount(0); // Configured existing Sol asset.
   expect((await new AxeBuilder({ page }).include('.ignite-hearths').analyze()).violations).toEqual([]);
   for (const width of [1440, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
@@ -64,7 +64,7 @@ test('hub is accessible and shows honest evidence-based progress and next action
   }
   await page.screenshot({ path: 'test-results/ignite-hearth-hub-mobile.png', fullPage: true });
   await page.goto('/user/profile.php');
-  await expect(page.getByRole('link', { name: 'Choose or switch your Hearth', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Choose or Switch Your Hearth', exact: true })).toBeVisible();
 });
 
 test('administrator reviews proposals, edits identity and sees immutable challenge periods', async ({ page }) => {
@@ -74,21 +74,21 @@ test('administrator reviews proposals, edits identity and sees immutable challen
   await expect(page.getByRole('button', { name: 'Embercrest Hearth', exact: true })).toBeVisible();
   await expect(page.getByLabel('I have reviewed these identity changes and their selected stable records.', { exact: true })).toBeVisible();
   await page.getByLabel('I have reviewed these identity changes and their selected stable records.', { exact: true }).check();
-  await page.getByRole('button', { name: 'Apply reviewed proposals', exact: true }).click();
+  await page.getByRole('button', { name: 'Apply Reviewed Proposals', exact: true }).click();
   await expect(page).toHaveURL(/\/local\/ignite\/houses.php$/);
   await page.getByRole('link', { name: 'Edit Embercrest Hearth', exact: true }).click();
-  await expect(page.getByLabel('Short name', { exact: true })).toHaveValue('Embercrest');
-  await page.getByLabel('Full name', { exact: true }).fill('Embercrest Hearth renamed');
-  await page.getByLabel('Personality invitation', { exact: true }).fill('Care, warmth and encouragement for everyone.');
+  await expect(page.getByLabel('Short Name', { exact: true })).toHaveValue('Embercrest');
+  await page.getByLabel('Full Name', { exact: true }).fill('Embercrest Hearth renamed');
+  await page.getByLabel('Personality Invitation', { exact: true }).fill('Care, warmth and encouragement for everyone.');
   await page.getByRole('button', { name: 'Save changes', exact: true }).click();
   await page.getByRole('link', { name: 'Edit Embercrest Hearth renamed', exact: true }).click();
-  await expect(page.getByLabel('Personality invitation', { exact: true })).toHaveValue('Care, warmth and encouragement for everyone.');
-  await page.getByLabel('Full name', { exact: true }).fill('Embercrest Hearth');
+  await expect(page.getByLabel('Personality Invitation', { exact: true })).toHaveValue('Care, warmth and encouragement for everyone.');
+  await page.getByLabel('Full Name', { exact: true }).fill('Embercrest Hearth');
   await page.getByRole('button', { name: 'Save changes', exact: true }).click();
   await page.goto('/local/ignite/hearthchallenges.php');
-  await expect(page.getByText('Started period — configuration locked', { exact: true }).first()).toBeVisible();
-  await page.getByRole('link', { name: 'Create a challenge period', exact: true }).click();
-  await expect(page.getByLabel('IANA timezone (for example America/Los_Angeles)', { exact: true })).toHaveValue('UTC');
+  await expect(page.getByText('Started Period — Configuration Locked', { exact: true }).first()).toBeVisible();
+  await page.getByRole('link', { name: 'Create a Challenge Period', exact: true }).click();
+  await expect(page.getByLabel('IANA Timezone (for example America/Los_Angeles)', { exact: true })).toHaveValue('UTC');
 });
 
 test('learner cannot configure and signed-out visitors must authenticate on direct routes', async ({ page }) => {

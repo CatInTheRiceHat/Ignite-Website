@@ -157,7 +157,7 @@ check($data['course']['done'] === 1 && $data['course']['total'] === 3 && $data['
 check($data['primary']['url'] === get_fast_modinfo($course)->get_cm($cms[1])->url->out(false), 'Next action advances after completion');
 check($data['passport']['recent'][0]['earned'], 'Only server-confirmed native award appears as earned');
 passport::save_featured_current([(int)$earned->id]);
-check(count(dashboard::data()['passport']['featured']) === 1, 'Featured badges reuse owned native award instances');
+check(count(dashboard::data()['passport']['featured']) === 1, 'Featured Badges reuse owned native award instances');
 $awardsbefore = $DB->get_records('badge_issued', ['userid' => $USER->id]);
 
 // Native availability prevents a jump over an earlier locked incomplete activity.

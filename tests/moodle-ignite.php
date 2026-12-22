@@ -208,7 +208,7 @@ as_user($users['alice']);
 $home = \local_ignite\home::data();
 verify(!$home['hascourses'] && $home['hashouse'] && $home['houseinactive'], 'Home displays real empty course and house state');
 $html = $OUTPUT->render_from_template('local_ignite/home', $home);
-verify(str_contains($html, 'Back to your Moodle dashboard') && str_contains($html, 'No active courses yet'),
+verify(str_contains($html, 'Back to Your Moodle Dashboard') && str_contains($html, 'No active courses yet'),
     'Home template renders useful empty states and native navigation');
 $nav = new \core\navigation\views\primary($PAGE);
 \local_ignite\navigation::primary(new \core\hook\navigation\primary_extend($nav));

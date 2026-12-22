@@ -3,8 +3,8 @@
 // Licensed under the GNU GPL v3 or later.
 defined('MOODLE_INTERNAL') || die();
 
-$string['pluginname'] = 'Ignite launch gate';
-$string['enabled'] = 'Only staff can sign in before launch';
+$string['pluginname'] = 'Ignite Launch Gate';
+$string['enabled'] = 'Only Staff Can Sign In Before Launch';
 $string['enabled_desc'] = 'Until the launch time on the login page, an account gets in only if it is a site administrator '
     . 'or has a manager, course developer or teacher role somewhere on the site (a mentor counts as a teacher). Anyone else '
     . 'is signed out again and told when student access opens; creating an account still works. This covers the login '

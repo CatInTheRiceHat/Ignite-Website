@@ -16,12 +16,17 @@ final class shop {
     ];
     /** Out of the box a package holds at least this many Embers of prizes, so nobody is mailed one small prize at a time. */
     public const DEFAULT_MINIMUM = 500;
-    /** Out of the box a learner waits this many days after cashing in before cashing in again. */
-    public const DEFAULT_WAIT = 30;
+    /**
+     * Out of the box there is no wait between a learner's packages: the smallest package, the one package waiting at a time
+     * and the monthly shipping day are the limits. Staff can set a number of days.
+     */
+    public const DEFAULT_WAIT = 0;
     /** The most of any one prize in a package. */
     public const MOST = 5;
     /** A package still waiting after this many days is cancelled, so that no address is kept for longer. */
     public const KEEP_DAYS = 60;
+    /** A learner is told about a mailed or a cancelled package for this many days afterwards. */
+    private const NEWS_DAYS = 30;
     /** The lines of a mailing address and the longest each may be. The country is picked from Moodle's own list. */
     public const LINES = ['name' => 100, 'line1' => 100, 'line2' => 100, 'city' => 60, 'region' => 60, 'postcode' => 20];
     /** Countries where every address has a state or province and a postal code. */
@@ -365,9 +370,10 @@ final class shop {
         $newest = $orders[0] ?? null;
         if ($standing['waiting']) {
             [$what, $order, $when] = ['ordered', $standing['waiting'], (int)$standing['waiting']->timecreated];
-        } else if ($newest && $newest->status === 'cancelled' && $now - (int)$newest->timemodified < 30 * self::DAY) {
+        } else if ($newest && $newest->status === 'cancelled' && $now - (int)$newest->timemodified < self::NEWS_DAYS * self::DAY) {
             [$what, $order, $when] = ['cancelled', $newest, (int)$newest->timemodified];
-        } else if (!$standing['can']) {
+        } else if (!$standing['can'] || ($standing['latest'] && $now - (int)$standing['latest']->timemodified < self::NEWS_DAYS * self::DAY)) {
+            // Mailed: said while the learner waits out any wait, and for a month after mailing even when there is none.
             [$what, $order, $when] = ['sent', $standing['latest'], (int)$standing['latest']->timemodified];
         } else {
             return null;
