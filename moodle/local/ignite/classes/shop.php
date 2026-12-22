@@ -24,7 +24,7 @@ final class shop {
     /** The most of any one prize in a package. */
     public const MOST = 5;
     /** A package still waiting after this many days is cancelled, so that no address is kept for longer. */
-    public const KEEP_DAYS = 60;
+    public const KEEP_DAYS = 30;
     /** A learner is told about a mailed or a cancelled package for this many days afterwards. */
     private const NEWS_DAYS = 30;
     /** The lines of a mailing address and the longest each may be. The country is picked from Moodle's own list. */
@@ -278,10 +278,6 @@ final class shop {
             'problem' => $open && in_array($problem, self::EXPLAINED, true) ? get_string('shop_error_' . $problem, 'local_ignite') : '',
             'notice' => $open ? self::notice($orders, $standing, $now) : null,
             'rules' => $open && $limits !== '' ? get_string('shop_rules_' . $limits, 'local_ignite', (object)$rules) : '',
-            // When packages go out, said whenever cashing in is open, whatever the limits are.
-            'ships' => $open ? get_string('shop_ships', 'local_ignite') : '',
-            'short' => $open && !$pretending && $standing['can'] && $balance < $least
-                ? get_string('shop_short', 'local_ignite', $least - $balance) : '',
             'basket' => !$picking ? null : ['url' => (new \moodle_url('/local/ignite/checkout.php'))->out(false),
                 'sesskey' => sesskey(), 'balance' => $balance, 'minimum' => $rules['minimum'],
                 'of' => get_string('shop_basket_of', 'local_ignite', $balance),

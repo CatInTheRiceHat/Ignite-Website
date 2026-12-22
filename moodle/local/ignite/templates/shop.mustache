@@ -4,7 +4,6 @@
     learner can afford has a "how many" box, and the package they fill is sent to the address page. Example context (json):
     {"balance":650,"saved":"Embers saved","ember":"#","desk":null,"pretending":"","problem":"","notice":null,
      "rules":"A package needs at least 500 Embers of prizes in it.",
-     "ships":"Packages are shipped on the first day of every month.","short":"",
      "tiers":[{"name":"Kindling","price":50,"saved":50,"pricelabel":"50 Embers each",
      "progresslabel":"Embers saved towards Kindling","status":"You have enough for one of these!",
      "prizes":[{"name":"Fired Up Button Pin","description":"A glossy cream button of Sol.","photo":"#",
@@ -47,12 +46,9 @@
             {{#next}}<p>{{next}}</p>{{/next}}
         </section>
         {{/notice}}
-        {{#ships}}
-        <p class="ignite-shop__rules">{{#rules}}{{rules}} {{/rules}}{{ships}}</p>
-        {{/ships}}
-        {{#short}}
-        <p class="ignite-shop__rules">{{short}}</p>
-        {{/short}}
+        {{#rules}}
+        <p class="ignite-shop__rules">{{rules}}</p>
+        {{/rules}}
         {{#tiers}}
         <section class="ignite-shop__tier">
             <header class="ignite-shop__tier-head">

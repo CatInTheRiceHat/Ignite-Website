@@ -15,6 +15,8 @@ final class thread {
     public const HOURLY = 15;
     /** Activity types with no comments until the setting says otherwise: a quiz's answers stay out of sight, and a forum is already a discussion. */
     public const SKIPPED = ['quiz', 'forum'];
+    /** Characters in a person's own tag, at most. */
+    public const TAG = 30;
     /** The orders a list can come in. */
     public const SORTS = ['top' => 'c.votes DESC, c.timecreated DESC, c.id DESC', 'new' => 'c.timecreated DESC, c.id DESC'];
 
@@ -31,6 +33,26 @@ final class thread {
     /** Whether activities of this type have comments at all. */
     public static function offered(string $modname): bool {
         return self::enabled() && !in_array($modname, self::skipped(), true);
+    }
+
+    /**
+     * People whose comments carry their own tag, such as Co-Founder, in place of the team tag. The setting has one line
+     * for each: their username, a bar, then the tag. Nobody can change their own username, so nobody can take a tag.
+     */
+    public static function tags(): array {
+        $tags = [];
+        foreach (preg_split('/\R/u', (string)get_config('local_ignite_comments', 'tags')) ?: [] as $line) {
+            $parts = explode('|', $line, 2);
+            if (count($parts) !== 2) {
+                continue;
+            }
+            $username = mb_strtolower(trim($parts[0]), 'UTF-8');
+            $tag = trim(mb_substr(self::clean(str_replace("\t", ' ', $parts[1])), 0, self::TAG, 'UTF-8'));
+            if ($username !== '' && $tag !== '') {
+                $tags[$username] = $tag;
+            }
+        }
+        return $tags;
     }
 
     public static function can_view(\context $context): bool {
@@ -135,7 +157,9 @@ final class thread {
         $manage = self::can_manage($context);
         $canpost = self::can_post($context);
         $userids = array_unique(array_filter(array_map(static fn(\stdClass $row): int => (int)$row->userid, $rows)));
-        $authors = $userids ? $DB->get_records_list('user', 'id', $userids, '', implode(', ', \core_user\fields::get_picture_fields())) : [];
+        $authors = $userids ? $DB->get_records_list('user', 'id', $userids, '',
+            implode(', ', array_merge(\core_user\fields::get_picture_fields(), ['username']))) : [];
+        $tags = self::tags();
         [$in, $params] = $DB->get_in_or_equal(array_keys($rows), SQL_PARAMS_NAMED, 'c');
         $voted = $DB->get_records_select_menu('local_ignite_comments_vote', "userid = :me AND commentid $in",
             $params + ['me' => (int)$USER->id], '', 'commentid, id');
@@ -156,6 +180,8 @@ final class thread {
                 'picture' => !$gone && $author && (int)$author->picture > 0 ? self::picture($author) : '',
                 'initials' => !$gone && $author ? \core_user::get_initials($author) : '',
                 'staff' => !$gone && (bool)$row->staff,
+                // Their own tag when the setting gives them one. Without one, staff show the team tag.
+                'tag' => !$gone && $author ? ($tags[mb_strtolower((string)$author->username, 'UTF-8')] ?? '') : '',
                 'mine' => $mine,
                 'time' => (int)$row->timecreated,
                 'date' => userdate($row->timecreated, get_string('strftimedatetimeshort', 'langconfig')),

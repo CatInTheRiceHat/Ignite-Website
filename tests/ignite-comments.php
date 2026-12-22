@@ -455,10 +455,11 @@ namespace {
     // course it does not check (18) with one page. Ayesha, Bilal and Chen are students, Tom teaches, Olu may only read.
     $DB = new sqlite_db();
     $made = $DB->build($dir . '/db/install.xml');
-    $DB->exec('CREATE TABLE user (id INTEGER PRIMARY KEY, picture INTEGER NOT NULL DEFAULT 0, firstname TEXT, lastname TEXT, imagealt TEXT, email TEXT)');
-    foreach ([[1, 'Guest', 'user', 0], [2, 'Admin', 'User', 0], [5, 'Ayesha', 'Khan', 0], [6, 'Tom', 'Teacher', 77], [7, 'Bilal', 'Aziz', 0],
-            [8, 'Chen', 'Wei', 12], [9, 'Olu', 'Observer', 0]] as $person) {
-        $DB->exec('INSERT INTO user (id, firstname, lastname, picture) VALUES (?, ?, ?, ?)', $person);
+    $DB->exec('CREATE TABLE user (id INTEGER PRIMARY KEY, picture INTEGER NOT NULL DEFAULT 0, firstname TEXT, lastname TEXT, imagealt TEXT, email TEXT, username TEXT)');
+    foreach ([[1, 'Guest', 'user', 0, 'guest'], [2, 'Admin', 'User', 0, 'admin'], [5, 'Ayesha', 'Khan', 0, 'ayesha'],
+            [6, 'Tom', 'Teacher', 77, 'tom.teacher'], [7, 'Bilal', 'Aziz', 0, 'bilal'], [8, 'Chen', 'Wei', 12, 'chen'],
+            [9, 'Olu', 'Observer', 0, 'olu']] as $person) {
+        $DB->exec('INSERT INTO user (id, firstname, lastname, picture, username) VALUES (?, ?, ?, ?, ?)', $person);
     }
     new context_system(1, 0, 10);
     $cms = [];
@@ -697,6 +698,15 @@ namespace {
         && !array_intersect(array_column($firstpage['threads'], 'id'), array_column($rest['threads'], 'id')));
     be(5);
     check('students see a staff comment with its tag', threads(451)[0]['staff'] === true && threads(451)[0]['author'] === 'Tom Teacher');
+    check('staff with no tag of their own carry the team tag only', threads(451)[0]['tag'] === '' && thread::tags() === []);
+    $config['local_ignite_comments']['tags'] = "TOM.TEACHER |  Co-Founder \r\nnobody\n | Lost\nbilal|\nayesha | " . str_repeat('x', 40) . "\n";
+    check('the setting gives a person their own tag, whatever the case of the username', threads(451)[0]['tag'] === 'Co-Founder'
+        && threads(451)[0]['staff'] === true && fit(load::execute_returns(), ['threads' => threads(451), 'more' => false], 'load')['threads'][0]['tag'] === 'Co-Founder');
+    check('lines with no name or no tag are passed over, and a tag stops at 30 characters', thread::tags() === ['tom.teacher' => 'Co-Founder', 'ayesha' => str_repeat('x', 30)]);
+    $own = write(451, 'Mine');
+    check('a listed person carries their tag on what they write, staff or not', $own['comment']['tag'] === str_repeat('x', 30) && $own['comment']['staff'] === false);
+    $config['local_ignite_comments']['tags'] = 'Tom Teacher | Co-Founder';
+    check('a tag goes by username, never by the name a person shows', thread::tags() === ['tom teacher' => 'Co-Founder'] && threads(451)[0]['tag'] === '');
 
     // 8. Where Sol does not check, and people who may only read.
     reset_world();
@@ -831,8 +841,9 @@ namespace {
     $risky = 'Is </script><script>alert(1)</script> safe & sound?';
     write(451, $risky);
     [$html, $data] = draw(451);
-    check('the page gets the section, its styles and its script', str_contains($html, '<section id="ignite-comments" class="ignite-comments"')
-        && str_contains($html, '/local/ignite_comments/comments.css?v=2026122100') && str_contains($html, '/local/ignite_comments/comments.js?v=2026122100" defer')
+    $rev = max(filemtime($dir . '/comments.js'), filemtime($dir . '/comments.css'));
+    check('the page gets the section, its styles and its script, named by the files\' own time', str_contains($html, '<section id="ignite-comments" class="ignite-comments"')
+        && str_contains($html, '/local/ignite_comments/comments.css?v=' . $rev . '">') && str_contains($html, '/local/ignite_comments/comments.js?v=' . $rev . '" defer') && $rev > 1700000000
         && substr_count($html, '<script') === 2 && substr_count($html, '</script>') === 2);
     check('a comment cannot break out of the page\'s data', $data['first']['threads'][0]['content'] === $risky);
     check('the first comments have the shape the page script loads later', fit(load::execute_returns(), $data['first'], 'first') === $data['first']);

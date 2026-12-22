@@ -16,6 +16,8 @@ if ($hassiteconfig) {
         $settings->add(new admin_setting_configmulticheckbox('local_ignite_comments/skipped',
             get_string('skipped', 'local_ignite_comments'), get_string('skipped_desc', 'local_ignite_comments'),
             array_fill_keys(\local_ignite_comments\thread::SKIPPED, 1), $types));
+        $settings->add(new admin_setting_configtextarea('local_ignite_comments/tags',
+            get_string('tags', 'local_ignite_comments'), get_string('tags_desc', 'local_ignite_comments'), '', PARAM_RAW, 60, 6));
     }
     $ADMIN->add('localplugins', $settings);
 }

@@ -49,7 +49,7 @@
 .ignite-comments .ignite-comments-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .125rem .625rem; }
 .ignite-comments .ignite-comments-meta strong { color: var(--ic-ink); font-family: 'Poppins', 'Nunito', system-ui, sans-serif; font-size: 1rem; font-weight: 600; overflow-wrap: anywhere; }
 .ignite-comments .ignite-comments-meta time { color: var(--ic-soft); font-size: .875rem; }
-.ignite-comments .ignite-comments-staff { padding: 0 .5rem; border: 1px solid var(--ic-line); border-radius: 999px; background: var(--ic-cream); color: var(--ic-ink); font-size: .8125rem; font-weight: 700; line-height: 1.6; }
+.ignite-comments .ignite-comments-staff { align-self: center; padding: .125rem .5rem 0; border: 1px solid var(--ic-orange); border-radius: 999px; background: var(--ic-orange); color: #fff; font-size: .8125rem; font-weight: 700; line-height: 1.45; }
 .ignite-comments .ignite-comments-text { margin-top: .125rem; color: var(--ic-soft); overflow-wrap: anywhere; white-space: pre-wrap; }
 .ignite-comments .ignite-comments-gone { grid-column: 1 / -1; color: var(--ic-soft); font-style: italic; }
 .ignite-comments .ignite-comments-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.125rem; margin-top: .375rem; }

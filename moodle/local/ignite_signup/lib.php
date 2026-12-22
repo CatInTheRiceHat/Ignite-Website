@@ -43,3 +43,14 @@ function local_ignite_signup_extend_signup_form($mform): void {
         array_unshift($element->_options, ['text' => get_string('choose') . '...', 'attr' => ['value' => '']]);
     }
 }
+
+/**
+ * Moodle calls this on every page that needs a sign-in, once the person is let in. An account made on
+ * the sign-up page before it asked for Grade, School and the rest is sent to answer them first.
+ */
+function local_ignite_signup_after_require_login($courseorid, $autologinguest, $cm, $setwantsurltome, $preventredirect): void {
+    if (!class_exists(\local_ignite_signup\details::class)) {
+        return; // Half-installed: nobody is sent anywhere.
+    }
+    \local_ignite_signup\details::enforce((bool)$preventredirect, (bool)$setwantsurltome);
+}

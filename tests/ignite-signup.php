@@ -7,6 +7,22 @@ namespace core\event {
         public static function create_from_userid(int $id): self { return new self($id); }
         public function trigger(): void { \world::$steps[] = 'event ' . $this->id; }
     }
+    final class user_updated {
+        private function __construct(private int $id) {}
+        public static function create_from_userid(int $id): self { return new self($id); }
+        public function trigger(): void { \world::$steps[] = 'updated ' . $this->id; }
+    }
+}
+namespace core\session {
+    final class manager {
+        public static bool $loggedinas = false;
+        public static function is_loggedinas(): bool { return self::$loggedinas; }
+    }
+}
+namespace core_privacy\local\sitepolicy {
+    final class manager {
+        public function get_redirect_url(bool $forguests): ?string { return \world::$policyurl; }
+    }
 }
 namespace core_privacy\local\metadata { interface null_provider { public static function get_reason(): string; } }
 
@@ -25,9 +41,29 @@ namespace {
         public static bool $createfails = false;
         /** null: the staff imports plugin has no merge; true or false: whether it connects this sign-up */
         public static ?bool $merges = null;
+        /** @var int[] accounts with a required sign-up question left empty */
+        public static array $owing = [];
+        public static string $sql = '';
+        public static array $preferences = [];
+        /** where Moodle would send someone with policies still to agree to; null when there are none */
+        public static ?string $policyurl = null;
+        /** @var standin_field[] every profile field of the site */
+        public static array $profilefields = [];
+        /** what was saved, by profile field short name */
+        public static array $saved = [];
         public static function reset(): void {
-            global $CFG, $SCRIPT, $PAGE, $OUTPUT;
+            global $CFG, $SCRIPT, $PAGE, $OUTPUT, $USER, $SESSION, $DB;
             self::$config = ['enabled' => 1];
+            self::$owing = [];
+            self::$sql = '';
+            self::$preferences = [];
+            self::$policyurl = null;
+            self::$profilefields = [];
+            self::$saved = [];
+            \core\session\manager::$loggedinas = false;
+            $USER = new stdClass();
+            $SESSION = new stdClass();
+            $DB = new standin_db();
             self::$steps = [];
             self::$accounts = [];
             self::$createfails = false;
@@ -96,6 +132,40 @@ namespace {
     function profile_save_data(stdClass $user): void { world::$steps[] = "profile $user->id"; }
     function send_confirmation_email(...$any): bool { world::$steps[] = 'email'; return false; }
     function email_to_user(...$any): bool { world::$steps[] = 'email'; return false; }
+    /** Moodle sending the browser somewhere else, which ends the request. */
+    final class redirected extends Exception {
+        public function __construct(public string $to) { parent::__construct($to); }
+    }
+    function isloggedin(): bool { global $USER; return !empty($USER->id); }
+    function isguestuser($user = null): bool { global $USER; return (($user ?? $USER)->username ?? '') === 'guest'; }
+    function is_siteadmin($user = null): bool { global $USER; return !empty(($user ?? $USER)->admin); }
+    function get_user_preferences(string $name, $default = null) { return world::$preferences[$name] ?? $default; }
+    function qualified_me(): string { global $SCRIPT; return 'https://hub.test' . $SCRIPT; }
+    function redirect($url): void { throw new redirected($url instanceof moodle_url ? $url->out(false) : (string)$url); }
+    function validate_email(string $address): bool { return (bool)filter_var($address, FILTER_VALIDATE_EMAIL); }
+    function profile_get_user_fields_with_data(int $userid): array { return world::$profilefields; }
+    function profile_load_custom_fields(stdClass $user): void { world::$steps[] = "reload $user->id"; }
+    final class standin_db {
+        public function sql_isempty(string $table, string $field, bool $nullable, bool $text): string { return "$field = ''"; }
+        public function record_exists_sql(string $sql, array $params): bool {
+            world::$steps[] = 'looked up ' . $params['userid'];
+            world::$sql = $sql;
+            return in_array($params['userid'], world::$owing, true);
+        }
+    }
+    /** A profile field, as far as the plugin looks at one. */
+    final class standin_field {
+        public stdClass $field;
+        public string $inputname;
+        public function __construct(private string $shortname, bool $signup = true, int $visible = 1, private ?string $category = 'Other fields') {
+            $this->field = (object)['visible' => $visible, 'signup' => $signup];
+            $this->inputname = 'profile_field_' . $shortname;
+        }
+        public function is_signup_field(): bool { return (bool)$this->field->signup; }
+        public function get_category_name(): ?string { return $this->category; }
+        public function get_shortname(): string { return $this->shortname; }
+        public function edit_save_data(stdClass $data): void { world::$saved[$this->shortname] = $data->{$this->inputname} ?? null; }
+    }
     function get_string(string $id, string $component = '', $a = null): string {
         static $words = null;
         if ($component === '') {
@@ -324,17 +394,140 @@ namespace {
     check($made['grade']->answers()[0] === '=Choose...' && count($switchedoff->rules) === 1 && world::$steps === [],
         'it does both with the confirmation email switch off too');
 
+    // An account made before the sign-up page asked for Grade, School and the rest is sent to answer them.
+    $details = \local_ignite_signup\details::class;
+    $page = '/local/ignite_signup/details.php';
+    /** Open a page that needs a sign-in: where the person is sent, or null when they are let through. */
+    function visit(string $script, bool $noredirect = false, bool $setwantsurl = true): ?string {
+        global $SCRIPT;
+        $SCRIPT = $script;
+        try {
+            local_ignite_signup_after_require_login(null, true, null, $setwantsurl, $noredirect);
+        } catch (redirected $sent) {
+            return $sent->to;
+        }
+        return null;
+    }
+    /** An earlier sign-up, signed in, with a required answer missing. */
+    $asking = static function (array $account = []): void {
+        global $USER;
+        world::reset();
+        world::$config['askdetails'] = 1;
+        world::$owing = [251];
+        $USER = (object)($account + ['id' => 251, 'username' => 'ubaid', 'auth' => 'email', 'policyagreed' => 1]);
+    };
+    $asking();
+    check(visit('/my/index.php') === $page && $SESSION->wantsurl === 'https://hub.test/my/index.php',
+        'an earlier sign-up that owes a required answer is sent to the questions, and the page it wanted is remembered');
+    check(str_contains(world::$sql, 'f.signup = 1') && str_contains(world::$sql, 'f.required = 1') &&
+        str_contains(world::$sql, 'f.visible <> 0') && str_contains(world::$sql, 'd.id IS NULL'),
+        'what is owed is a required, visible sign-up question with no answer');
+    $SESSION->wantsurl = 'https://hub.test/course/view.php?id=4';
+    check(visit('/my/index.php') === $page && $SESSION->wantsurl === 'https://hub.test/course/view.php?id=4',
+        'a page that was already remembered is kept');
+    $asking();
+    check(visit('/my/index.php', false, false) === $page && !isset($SESSION->wantsurl),
+        'a page that Moodle says not to remember is not remembered');
+    $asking();
+    world::$owing = [];
+    check(visit('/my/index.php') === null && world::$steps === ['looked up 251'], 'an account that owes nothing goes straight in');
+    check(visit('/course/view.php') === null && world::$steps === ['looked up 251'], 'and is not looked up again for the rest of that sign-in');
+    $asking();
+    world::$config['askdetails'] = 0;
+    check(visit('/my/index.php') === null && world::$steps === [] && !isset($SESSION->local_ignite_signup_answered),
+        'switched off, nobody is sent anywhere, and nobody is marked as done');
+    $asking(['auth' => 'manual']);
+    check(visit('/my/index.php') === null && world::$steps === [], 'a staff-made account is never asked');
+    $asking(['admin' => true]);
+    check(visit('/my/index.php') === null && world::$steps === [], 'a site administrator is never asked');
+    $asking(['id' => 1, 'username' => 'guest']);
+    check(visit('/my/index.php') === null, 'a guest is never asked');
+    $asking();
+    $USER = new stdClass();
+    check(visit('/my/index.php') === null, 'with nobody signed in it does nothing');
+    $asking();
+    check(visit('/my/index.php', true) === null && world::$steps === [], 'a request that cannot follow a redirect is left alone');
+    $left = [];
+    foreach (['/login/logout.php', '/login/change_password.php', '/admin/tool/policy/index.php', '/admin/tool/mfa/auth.php',
+            '/user/policy.php', '/pluginfile.php', '/webservice/pluginfile.php'] as $script) {
+        $asking();
+        $left[$script] = visit($script);
+    }
+    check(array_filter($left) === [], 'logging out, a password change, the policy pages, the second sign-in step and files are left alone');
+    $asking();
+    \core\session\manager::$loggedinas = true;
+    check(visit('/my/index.php') === null, 'staff looking at the site as a student are not asked on the student\'s behalf');
+    $asking();
+    world::$preferences['auth_forcepasswordchange'] = 1;
+    check(visit('/my/index.php') === null, 'a password that must be changed comes first');
+    $asking(['policyagreed' => 0]);
+    world::$policyurl = '/admin/tool/policy/index.php';
+    check(visit('/my/index.php') === null, 'policies still to agree to come first');
+    $asking(['policyagreed' => 0]);
+    check(visit('/my/index.php') === $page, 'on a site with no policies to agree to, the questions are still asked');
+
+    check($details::grown('College Freshman') && $details::grown(' college senior') && $details::grown('Adult (not in school)') &&
+        !$details::grown('9th Grade') && !$details::grown('Kindergarten') && !$details::grown('Other') && !$details::grown(''),
+        'college students and adults are the ones not asked for a parent or guardian, as on the sign-up page');
+    $minor = ['grade' => '9th Grade', 'school' => 'Lincoln High', 'parentname' => '', 'parentrelationship' => '', 'parentemail' => ' ',
+        'parentphone' => ''];
+    check($details::parent_problems($minor) === ['parentname' => 'details_parentname_missing',
+        'parentrelationship' => 'details_parentrelationship_missing', 'parentemail' => 'details_parentemail_missing'],
+        'a school student must give a parent or guardian\'s name, relationship and email; the phone number may stay empty');
+    $given = ['parentname' => 'Pat Lee', 'parentrelationship' => 'Mother', 'parentemail' => 'pat@example.test'] + $minor;
+    check($details::parent_problems($given) === [], 'with all three given there is nothing to fix');
+    check($details::parent_problems(['parentemail' => 'pat at home'] + $given) === ['parentemail' => 'details_parentemail_invalid'],
+        'an email address that cannot be one is refused');
+    foreach (['details_parentname_missing', 'details_parentrelationship_missing', 'details_parentemail_missing',
+            'details_parentemail_invalid'] as $message) {
+        get_string($message, 'local_ignite_signup'); // Throws when the words are missing.
+    }
+    check($details::parent_problems(['grade' => 'College Junior'] + $minor) === [] &&
+        $details::parent_problems(['grade' => 'Adult (not in school)'] + $minor) === [],
+        'a college student or an adult is not asked for a parent or guardian');
+    check(count($details::parent_problems(['grade' => ''] + $minor)) === 3, 'until a grade is chosen, the parent or guardian is asked for');
+    check($details::parent_problems(['grade' => '3rd Grade', 'parentname' => 'Pat Lee']) === [] &&
+        $details::parent_problems(['school' => 'Lincoln High', 'parentname' => '']) === [],
+        'a parent question the site no longer asks is not demanded, and without a Grade question there is no rule');
+
+    world::reset();
+    world::$profilefields = [new standin_field('grade'), new standin_field('staffonly', true, 0), new standin_field('later', false),
+        new standin_field('orphan', true, 1, null), new standin_field('school')];
+    check(array_keys($details::fields(251)) === ['grade', 'school'],
+        'the questions are the sign-up page\'s visible profile fields, in the site\'s order');
+
+    $names = ['grade', 'school', 'parentname', 'parentrelationship', 'parentemail', 'parentphone', 'mediapermission'];
+    $fields = array_combine($names, array_map(static fn(string $name): standin_field => new standin_field($name), $names));
+    $typed = static fn(string $grade): stdClass => (object)['profile_field_grade' => $grade, 'profile_field_school' => '  Lincoln High ',
+        'profile_field_parentname' => ' Pat Lee', 'profile_field_parentrelationship' => 'Mother',
+        'profile_field_parentemail' => 'pat@example.test ', 'profile_field_parentphone' => '555 0100',
+        'profile_field_mediapermission' => 'No, I do not give permission'];
+    world::reset();
+    $details::save((object)['id' => 251], $fields, $typed('9th Grade'));
+    check(world::$saved === ['grade' => '9th Grade', 'school' => 'Lincoln High', 'parentname' => 'Pat Lee',
+        'parentrelationship' => 'Mother', 'parentemail' => 'pat@example.test', 'parentphone' => '555 0100',
+        'mediapermission' => 'No, I do not give permission'] && world::$steps === ['reload 251', 'updated 251'],
+        'the answers are saved on the account without stray spaces; the account is then reloaded and announced as updated');
+    world::reset();
+    $details::save((object)['id' => 251], $fields, $typed('College Senior'));
+    check(world::$saved['grade'] === 'College Senior' && world::$saved['school'] === 'Lincoln High' &&
+        world::$saved['parentname'] === '' && world::$saved['parentrelationship'] === '' && world::$saved['parentemail'] === '' &&
+        world::$saved['parentphone'] === '' && world::$saved['mediapermission'] === 'No, I do not give permission',
+        'a college student saves no parent or guardian, as on the sign-up page');
+
     // The settings page and the plugin's description of itself.
     $hassiteconfig = true;
     $ADMIN = new standin_admin();
     require PLUGIN . '/settings.php';
     check(count($ADMIN->added) === 1 && $ADMIN->added[0][0] === 'localplugins', 'its settings page sits with the local plugins');
     $switch = $ADMIN->added[0][1]->settings[0] ?? null;
-    check($switch?->name === 'local_ignite_signup/enabled' && $switch->default === 1 && count($ADMIN->added[0][1]->settings) === 1,
-        'it has one switch, on by default');
+    $ask = $ADMIN->added[0][1]->settings[1] ?? null;
+    check($switch?->name === 'local_ignite_signup/enabled' && $switch->default === 1 &&
+        $ask?->name === 'local_ignite_signup/askdetails' && $ask->default === 1 && count($ADMIN->added[0][1]->settings) === 2,
+        'it has two switches, both on by default: the confirmation email and asking earlier sign-ups');
     $plugin = new stdClass();
     require PLUGIN . '/version.php';
-    check($plugin->component === 'local_ignite_signup' && $plugin->version >= 2026122100, 'the plugin names itself');
+    check($plugin->component === 'local_ignite_signup' && $plugin->version >= 2026122200, 'the plugin names itself');
     check(get_string(\local_ignite_signup\privacy\provider::get_reason(), 'local_ignite_signup') !== '', 'it declares that it stores no personal data');
 
     echo "\n$checks checks passed\n";

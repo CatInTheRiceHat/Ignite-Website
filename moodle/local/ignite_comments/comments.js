@@ -253,7 +253,7 @@
         node.appendChild(el('div', {'class': 'ignite-comments-body'}, [
             el('p', {'class': 'ignite-comments-meta'}, [
                 el('strong', {text: c.author}),
-                c.staff ? el('span', {'class': 'ignite-comments-staff', text: T.staff}) : null,
+                c.tag || c.staff ? el('span', {'class': 'ignite-comments-staff', text: c.tag || T.staff}) : null,
                 el('time', {datetime: new Date(c.time * 1000).toISOString(), title: c.date, text: ago(c.time) || c.date})
             ]),
             el('p', {'class': 'ignite-comments-text', dir: 'auto', text: c.content}),

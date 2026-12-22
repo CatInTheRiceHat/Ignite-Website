@@ -76,6 +76,18 @@ Three parts work together, installed in this order:
 
 All three have been on the live site since 22 December 2026, 00:51 UTC.
 
+## Earlier sign-ups are asked for the newer questions
+
+From 1.1.0, `local_ignite_signup` sends an account that was made on the sign-up page before it asked for Grade, School, the parent or guardian and the media permission to answer them. After signing in, and after any policies still to agree to, such an account lands on **Finish Your Account** (`/local/ignite_signup/details.php`) instead of the page it asked for, answers once, and goes on to that page. Until then every page that needs a sign-in leads back to it; logging out stays possible. A course the person is not in still shows its enrol page, which Moodle draws without that check.
+
+Who is asked: an account whose sign-in method is the sign-up page's (`email`), that is not a site administrator, and that has a required, visible sign-up profile field with no answer. Staff-made accounts are never asked, and staff using “Log in as” are not asked on a student's behalf. The Moodle app and background requests are left alone.
+
+The page shows every profile field of the sign-up page, each drawn and saved by the field itself, so it follows the list in **Site administration → Users → User profile fields**. It is the one place a person can fill in the locked fields. The sign-up page's parent or guardian rule lives in that page's own script (the `ignite-signup-parent` block of the site's footer): unless Grade starts with “College” or “Adult”, a name, a relationship and an email are needed. `classes/details.php` repeats that rule for this page (`PARENT_NEEDED`, `PARENT_ALL`, `grown()`), so a change to the rule or to those fields' short names has to be made in both places. The page's look is its own stylesheet, `details.css`, drawn like the Create Account card.
+
+The switch is **Ask Earlier Sign-Ups for Missing Details** in **Site administration → Plugins → Local plugins → Ignite Sign-Up**; from the server, `sudo -u www-data php admin/cli/cfg.php --component=local_ignite_signup --name=askdetails --set=0` stops the asking at once and leaves saved answers alone. `php tests/ignite-signup.php` covers the rules. On 22 December 2026 the update was run in a private copy of the live site: the install, its undo after a forced failure, and sign-ins through the web pages as earlier sign-ups, an account with policies still to agree to, an account from the new form, a staff-made account and an administrator.
+
+It has been on the live site since 22 December 2026, 02:36 UTC (version 1.1.0, 53 seconds of maintenance mode). The database and plugin backup from just before, the old files and the script that puts them back are in `/var/backups/ignite-moodle/askdetails-20261222T023537Z/` on the server.
+
 ## Sol virtual mentor
 
 The `local_ignite_sol` plugin, sourced from `moodle/local/ignite_sol`, puts Sol, an AI learning helper, in the courses chosen in its settings. Moodle never holds the Claude API key: the plugin signs each request with a shared secret and sends it to `https://ignitefindyourfire.org/api/mentor` on the website's Vercel project (`api/mentor.ts`, `server/sol/mentor.ts`), which calls the Claude API. No name, email address, account ID or file name is sent. The student's own words and work are.

@@ -8,4 +8,18 @@ $string['enabled'] = 'Create Accounts Without a Confirmation Email';
 $string['enabled_desc'] = 'An account made on the sign-up page is ready straight away. No confirmation email is sent and '
     . 'there is no link to click, so nobody checks that the email address belongs to the person. Switch this off to go '
     . 'back to Moodle\'s confirmation email, which needs outgoing mail to be working.';
+$string['askdetails'] = 'Ask Earlier Sign-Ups for Missing Details';
+$string['askdetails_desc'] = 'An account made on the sign-up page that has left a required sign-up question empty, such as Grade '
+    . 'or School, is sent to answer the sign-up questions after signing in, before any other page. Staff-made accounts '
+    . 'and site administrators are never asked.';
+$string['details_title'] = 'Finish Your Account';
+$string['details_intro'] = 'We added a few questions to sign-up after you made your account. Please answer them to keep going.';
+$string['details_save'] = 'Save and Continue';
+$string['details_parent'] = 'Parent or Guardian';
+$string['details_parent_desc'] = 'We need this for every student who is not in college or an adult.';
+$string['details_parentname_missing'] = 'Please enter a parent or guardian\'s name.';
+$string['details_parentrelationship_missing'] = 'Please choose one.';
+$string['details_parentemail_missing'] = 'Please enter a parent or guardian\'s email.';
+$string['details_parentemail_invalid'] = 'Please check this email address.';
+$string['details_school_hint'] = 'If none, write homeschool or not in school';
 $string['privacy:metadata'] = 'This plugin stores no personal data of its own. Accounts are stored by Moodle core.';

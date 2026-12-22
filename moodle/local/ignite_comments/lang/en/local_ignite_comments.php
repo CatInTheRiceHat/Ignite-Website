@@ -16,6 +16,8 @@ $string['enabled'] = 'Switch Comments On';
 $string['enabled_desc'] = 'With this on, a "Questions and Comments" section shows at the foot of each activity\'s page. Students in the course can ask a question, reply and upvote. Where Sol checks forum posts before classmates see them, it checks students\' comments the same way, and what it does not approve shows in the Sol work queue. Comments by staff are not checked.';
 $string['skipped'] = 'Activities Without Comments';
 $string['skipped_desc'] = 'Activity types that get no comments section. A quiz is left out so that answers are not passed around, and a forum is already a discussion.';
+$string['tags'] = 'Tags for People';
+$string['tags_desc'] = 'People whose comments carry their own tag beside their name in place of "Ignite Team". One line for each person: their username, a bar, then the tag, for example <code>sam.rivera | Co-Founder</code>. A tag can have up to 30 characters. Staff who are not listed keep the "Ignite Team" tag.';
 
 // Words on the page. {$a} is the most characters one comment can have.
 $string['ui_title'] = 'Questions and Comments';

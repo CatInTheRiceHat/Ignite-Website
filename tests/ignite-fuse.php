@@ -553,9 +553,9 @@ namespace {
     check(shop::rules() === ['minimum' => 500, 'wait' => 0], 'Out of the box a package needs 500 Embers of prizes and there is no wait between packages');
     $under = shop::data();
     check($under['rules'] === 'A package needs at least 500 Embers of prizes in it.' && $under['basket'] === null &&
-        $under['tiers'][0]['prizes'][0]['pick'] === null && $under['short'] === 'Save up 200 more Embers and you can fill a package.' &&
+        $under['tiers'][0]['prizes'][0]['pick'] === null &&
         shop::problem(['sol-mate' => 1]) === 'toolittle' && shop::place(['sol-mate' => 1], []) === 'toolittle',
-        'Out of the box 300 Embers are not enough for a package, and the learner is told how many more to save');
+        'Out of the box 300 Embers are not enough for a package');
     // Five finished fuses bank 500 Embers: enough for one package out of the box.
     $keepgoals = $config['fusegoals'];
     $four = $period->modify('-4 months');
@@ -564,7 +564,7 @@ namespace {
     $awards = array_merge([award((int)$four->format('Ym'), 100, $four->getTimestamp()),
         award((int)$three->format('Ym'), 100, $three->getTimestamp())], $rich);
     $full = shop::data();
-    check($full['balance'] === 500 && $full['basket']['minimum'] === 500 && $full['short'] === '' &&
+    check($full['balance'] === 500 && $full['basket']['minimum'] === 500 &&
         array_map(static fn(array $tier): ?int => $tier['prizes'][0]['pick']['most'] ?? null, $full['tiers']) === [5, 5, 2, 1] &&
         shop::problem(['pen' => 4]) === 'toolittle' && shop::problem(['pen' => 5]) === '' && shop::problem(['tote' => 1]) === '' &&
         shop::problem(['sol-mate' => 2, 'sticker' => 1]) === 'toomuch',
@@ -580,7 +580,7 @@ namespace {
     $mailed = shop::data();
     check(shop::standing(shop::orders(7), shop::rules()['wait'], time())['can'] && shop::problem(['tote' => 1]) === 'toomuch' &&
         $mailed['notice']['title'] === 'Your Package Is on Its Way!' && $mailed['notice']['next'] === '' &&
-        $mailed['short'] === 'Save up 500 more Embers and you can fill a package.',
+        $mailed['basket'] === null,
         'Out of the box a mailed package holds nothing back, and the learner is still told it is on its way');
     $orders[1]->timemodified -= 31 * 86400;
     check(shop::data()['notice'] === null, 'A month after a package was mailed the note about it goes');
@@ -598,15 +598,21 @@ namespace {
     check(shop::data()['rules'] === '', 'With both limits switched off the Shop states no rule');
     unset($config['shopminimum'], $config['shopwait']);
 
-    // When packages go out is said whenever cashing in is open, whatever the limits are, and on the staff page.
+    // The Shop page states the package rule and nothing else, underlined. When packages go out is said on the address page
+    // and on the staff page.
     $ships = 'Packages are shipped on the first day of every month.';
     [$config['shopminimum'], $config['shopwait']] = ['0', '0'];
-    check($shut['ships'] === '' && shop::data()['rules'] === '' && shop::data()['ships'] === $ships,
-        'The Shop says when packages are shipped even with both limits off, and not while cashing in is closed');
+    check(shop::data()['rules'] === '', 'With both limits off the Shop states no rule');
     unset($config['shopminimum'], $config['shopwait']);
-    \local_ignite\access::$cashin = false;
-    check(shop::data()['ships'] === '', 'With cashing in switched off the Shop says nothing about shipping');
-    \local_ignite\access::$cashin = true;
+    check(!array_key_exists('ships', shop::data()) && !array_key_exists('short', shop::data()),
+        'The Shop page is not given the shipping day, or how many Embers are still to save');
+    $shoppage = file_get_contents(dirname(__DIR__) . '/moodle/local/ignite/templates/shop.mustache');
+    check(substr_count($shoppage, 'ignite-shop__rules') === 1 && str_contains($shoppage, '<p class="ignite-shop__rules">{{rules}}</p>'),
+        'The Shop page prints the package rule alone');
+    check(preg_match('/\.ignite-shop__rules \{[^}]*text-decoration: underline;/', file_get_contents(dirname(__DIR__) . '/moodle/local/ignite/shop.css')) === 1,
+        'The package rule is underlined');
+    check(str_contains(file_get_contents(dirname(__DIR__) . '/moodle/local/ignite/templates/shop_checkout.mustache'), '{{#str}}shop_ships, local_ignite{{/str}}'),
+        'The address page says when packages are shipped');
     $staff = true;
     check(str_contains(shop::desk()['intro'], lcfirst($ships)), 'The staff page states the shipping day learners are told');
     $staff = false;
@@ -615,7 +621,7 @@ namespace {
     // and a wait of 30 days between packages.
     [$config['shopminimum'], $config['shopwait']] = ['100', '30'];
     $picking = shop::data();
-    check($picking['rules'] === 'One package every 30 days, with at least 100 Embers of prizes in it.' && $picking['short'] === '' &&
+    check($picking['rules'] === 'One package every 30 days, with at least 100 Embers of prizes in it.' &&
         $picking['notice'] === null && $picking['basket']['balance'] === 300 && $picking['basket']['minimum'] === 100 &&
         str_ends_with($picking['basket']['url'], '/local/ignite/checkout.php') &&
         $picking['basket']['toolittle'] === 'Add {n} more Embers of prizes to fill a package.',
@@ -716,14 +722,15 @@ namespace {
         $back['notice']['next'] === '' && $back['basket'] !== null,
         'A cancelled package gives its Embers back, loses its address, and the learner can fill a new one at once');
 
-    // A package nobody mailed for 60 days is cancelled, so its address is not kept.
+    // A package nobody mailed for 30 days is cancelled, so its address is not kept.
+    check(shop::KEEP_DAYS === 30, 'A package waits 30 days to be mailed');
     check(shop::place(['pen' => 1], $address) === '', 'A third package is ordered');
-    $orders[3]->timecreated -= 59 * 86400;
-    check(shop::tidy(time()) === 0 && $orders[3]->status === 'placed', 'A package is left waiting for 60 days');
+    $orders[3]->timecreated -= 29 * 86400;
+    check(shop::tidy(time()) === 0 && $orders[3]->status === 'placed', 'A package is left waiting for 30 days');
     $orders[3]->timecreated -= 2 * 86400;
     $orders[1]->address = '{"name":"left behind"}';
     check(shop::tidy(time()) === 1 && $orders[3]->status === 'cancelled' && $orders[3]->address === null && $orders[1]->address === null &&
-        fuse::current()['balance'] === 150, 'After 60 days a waiting package is cancelled, its Embers return, and no finished package keeps an address');
+        fuse::current()['balance'] === 150, 'After 30 days a waiting package is cancelled, its Embers return, and no finished package keeps an address');
 
     // With no wait, the one package still waiting is the limit.
     $config['shopwait'] = '0';
@@ -736,9 +743,8 @@ namespace {
     // Too few Embers for a package, and Embers that were taken back after being spent.
     $awards = [award($month, 50, $now)];
     $short = shop::data();
-    check($short['balance'] === 50 && $short['basket'] === null && $short['tiers'][0]['prizes'][0]['pick'] === null &&
-        $short['short'] === 'Save up 50 more Embers and you can fill a package.',
-        'A learner with fewer Embers than a package needs is told how many more to save');
+    check($short['balance'] === 50 && $short['basket'] === null && $short['tiers'][0]['prizes'][0]['pick'] === null,
+        'A learner with fewer Embers than a package needs has no package bar and no how-many boxes');
     $orders = [1 => (object)['id' => 1, 'userid' => 7, 'items' => '{"pen":1}', 'embers' => 100, 'status' => 'sent', 'address' => null,
         'timecreated' => $now, 'timemodified' => $now]];
     check(fuse::current()['balance'] === 0 && fuse::current()['embers'] === '0 Embers', 'The count never goes below zero');

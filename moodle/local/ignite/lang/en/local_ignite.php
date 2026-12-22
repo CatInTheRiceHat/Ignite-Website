@@ -642,7 +642,6 @@ $string['shop_rules_mw'] = 'One package every {$a->wait} days, with at least {$a
 $string['shop_rules_m'] = 'A package needs at least {$a->minimum} Embers of prizes in it.';
 $string['shop_rules_w'] = 'One package every {$a->wait} days.';
 $string['shop_ships'] = 'Packages are shipped on the first day of every month.';
-$string['shop_short'] = 'Save up {$a} more Embers and you can fill a package.';
 $string['shop_howmany'] = 'How Many?';
 $string['shop_howmany_of'] = 'How Many: {$a}';
 $string['shop_fewer'] = 'One Fewer: {$a}';
