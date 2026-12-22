@@ -32,6 +32,8 @@ const navSections = [
       { name: 'About Ignite', path: '/about' },
       { name: 'Our Team', path: '/team' },
       { name: RECORDS_PAGE.label, path: RECORDS_PAGE.path },
+      { name: 'Privacy Policy', path: '/privacy' },
+      { name: 'Terms of Service', path: '/terms' },
     ],
   },
 ];
