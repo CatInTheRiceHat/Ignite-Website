@@ -20,6 +20,14 @@ $functions = [
         'ajax' => true,
         'capabilities' => 'local/ignite_comments:post',
     ],
+    'local_ignite_comments_edit' => [
+        'classname' => 'local_ignite_comments\external\edit',
+        'methodname' => 'execute',
+        'description' => 'Change the words of the signed-in person\'s own comment.',
+        'type' => 'write',
+        'ajax' => true,
+        'capabilities' => 'local/ignite_comments:post',
+    ],
     'local_ignite_comments_vote' => [
         'classname' => 'local_ignite_comments\external\vote',
         'methodname' => 'execute',

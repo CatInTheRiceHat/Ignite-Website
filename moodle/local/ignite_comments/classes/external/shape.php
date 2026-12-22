@@ -31,6 +31,8 @@ final class shape {
             'canvote' => new external_value(PARAM_BOOL, 'The signed-in person may upvote it'),
             'canreply' => new external_value(PARAM_BOOL, 'The signed-in person may reply to it'),
             'candelete' => new external_value(PARAM_BOOL, 'The signed-in person may delete it'),
+            'edited' => new external_value(PARAM_BOOL, 'Its writer changed the words after posting it'),
+            'canedit' => new external_value(PARAM_BOOL, 'The signed-in person may change its words'),
         ];
         if ($thread) {
             $fields['replies'] = new external_multiple_structure(self::comment(false), 'Its replies, oldest first', VALUE_DEFAULT, []);

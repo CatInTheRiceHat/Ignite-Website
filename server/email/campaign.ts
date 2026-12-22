@@ -13,6 +13,11 @@ import { contactPath, signRequest, type SesConfig } from '../unsubscribe/ses';
 // contact, which is what /api/unsubscribe checks. Every send is written to a ledger before it
 // goes out, so a run that stopped half way can be started again and nobody gets the email twice.
 
+// Amazon SES counts opens and clicks only when an email names a configuration set that has been told
+// to count them. Each email carries its campaign's name as a tag, and the counts are filed under it.
+export const TRACKING_SET = 'ignite-campaigns';
+export const TRACKING_TAG = 'campaign';
+
 export type CampaignRecipient = { email: string; firstName?: string; audience: Audience };
 
 /**
@@ -61,6 +66,8 @@ export type CampaignOptions = {
   values?: MergeValues;
   /** ses: Amazon SES adds its own unsubscribe headers and refuses unsubscribed contacts. own: headers that point at /api/unsubscribe. */
   unsubscribeHeaders?: 'ses' | 'own';
+  /** The SES configuration set that counts opens and clicks. Left out, nothing is counted. */
+  tracking?: string;
   siteBase?: string;
   assetBase?: string;
   fetcher?: typeof fetch;
@@ -139,7 +146,7 @@ async function ensureContact(config: SesConfig, email: string, tools: Tools, aga
 /** One person's finished email and their unsubscribe link. Throws when the email would go out without that link. */
 export function campaignEmail(
   template: EmailTemplate, person: CampaignRecipient, token: string,
-  options: Pick<CampaignOptions, 'values' | 'siteBase' | 'assetBase'> = {},
+  options: Pick<CampaignOptions, 'values' | 'siteBase' | 'assetBase' | 'tracking'> = {},
 ): { link: string; message: OutboundEmail } {
   const link = unsubscribeLink(options.siteBase ?? ORGANIZATION.website, person.email, token);
   const message = buildOutboundEmail(template, {
@@ -149,16 +156,23 @@ export function campaignEmail(
   const inHtml = message.html.includes(link.replace(/&/g, '&amp;')) || message.html.includes(link);
   if (!inHtml || !message.text.includes(link)) throw new Error('The email has no unsubscribe link.');
   if (/\{\{[^{}]*\}\}/.test(message.subject + message.html + message.text)) throw new Error('The email still has a {{field}} that was not filled in.');
-  return { link, message };
+  if (!options.tracking) return { link, message };
+  // Click counting sends every link through Amazon's own address. The unsubscribe link is left as it is.
+  const escaped = link.replace(/&/g, '&amp;');
+  const html = message.html.replace(/<a\b[^>]*>/g, (tag) => (tag.includes(link) || tag.includes(escaped) ? tag.replace(/^<a\b/, '<a ses:no-track') : tag));
+  if (html === message.html) throw new Error('The unsubscribe link could not be kept out of click counting.');
+  return { link, message: { ...message, html } };
 }
 
-function sesPayload(config: SesConfig, message: OutboundEmail, link: string, headers: 'ses' | 'own') {
+function sesPayload(config: SesConfig, message: OutboundEmail, link: string, headers: 'ses' | 'own', tracking?: { set: string; campaign: string }) {
   const utf8 = (Data: string) => ({ Data, Charset: 'UTF-8' });
   return {
     FromEmailAddress: message.from,
     Destination: { ToAddresses: [message.to] },
     ...(message.replyTo ? { ReplyToAddresses: [message.replyTo] } : {}),
     ...(headers === 'ses' ? { ListManagementOptions: { ContactListName: config.contactList } } : {}),
+    // A tag may hold letters, digits, underscores and dashes only.
+    ...(tracking ? { ConfigurationSetName: tracking.set, EmailTags: [{ Name: TRACKING_TAG, Value: tracking.campaign.replace(/[^A-Za-z0-9_-]/g, '-').slice(0, 256) }] } : {}),
     Content: { Simple: {
       Subject: utf8(message.subject),
       Body: { Html: utf8(message.html), Text: utf8(message.text) },
@@ -169,6 +183,19 @@ function sesPayload(config: SesConfig, message: OutboundEmail, link: string, hea
       ] } : {}),
     } },
   };
+}
+
+/** Throws unless the tracking set is there and counts both opens and clicks, so an email never goes out uncounted by mistake. */
+async function checkTracking(credentials: CampaignOptions['credentials'], tools: Tools, set: string) {
+  const path = '/v2/email/configuration-sets/' + encodeURIComponent(set) + '/event-destinations';
+  let found = await call(await credentials(), tools, 'GET', path);
+  if (found.status === 403) found = await call(await credentials(true), tools, 'GET', path);
+  if (found.status !== 200) throw new Error('Amazon SES has no tracking set "' + set + '" (' + (found.status + ' ' + found.error).trim() + '). Nothing was sent.');
+  const counted = new Set<unknown>();
+  for (const destination of Array.isArray(found.data.EventDestinations) ? found.data.EventDestinations as Record<string, unknown>[] : []) {
+    if (destination?.Enabled === true && Array.isArray(destination.MatchingEventTypes)) destination.MatchingEventTypes.forEach((type) => counted.add(type));
+  }
+  if (!counted.has('OPEN') || !counted.has('CLICK')) throw new Error('The tracking set "' + set + '" does not count opens and clicks. Nothing was sent.');
 }
 
 export async function runCampaign(options: CampaignOptions): Promise<CampaignSummary> {
@@ -209,6 +236,7 @@ export async function runCampaign(options: CampaignOptions): Promise<CampaignSum
     for (const person of todo) campaignEmail(template, person, 'a'.repeat(32), options);
     return summary;
   }
+  if (options.tracking && todo.length > 0) await checkTracking(options.credentials, tools, options.tracking);
 
   const record = (email: string, outcome: Pick<Outcome, 'state' | 'messageId' | 'detail'>) =>
     ledger.append({ at: now().toISOString(), campaign, email, state: outcome.state, messageId: outcome.messageId, detail: outcome.detail });
@@ -222,7 +250,7 @@ export async function runCampaign(options: CampaignOptions): Promise<CampaignSum
     const { link, message } = campaignEmail(template, person, token, options);
     record(person.email, { state: 'attempt' });
     let reply: Reply;
-    try { reply = await call(config, tools, 'POST', SEND_PATH, sesPayload(config, message, link, options.unsubscribeHeaders ?? 'ses')); }
+    try { reply = await call(config, tools, 'POST', SEND_PATH, sesPayload(config, message, link, options.unsubscribeHeaders ?? 'ses', options.tracking ? { set: options.tracking, campaign } : undefined)); }
     catch (error) { return { state: 'unknown', status: 0, detail: reason(error) }; }
     if (reply.status === 200 && typeof reply.data.MessageId === 'string') return { state: 'sent', status: 200, messageId: reply.data.MessageId };
     const detail = (reply.status + ' ' + reply.error).trim();

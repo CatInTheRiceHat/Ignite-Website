@@ -20,7 +20,7 @@ final class provider implements \core_privacy\local\metadata\provider,
     public static function get_metadata(collection $collection): collection {
         $collection->add_database_table('local_ignite_comments', [
             'userid' => 'privacy:userid', 'cmid' => 'privacy:cmid', 'content' => 'privacy:content', 'state' => 'privacy:state',
-            'reason' => 'privacy:reason', 'timecreated' => 'privacy:timecreated',
+            'reason' => 'privacy:reason', 'timecreated' => 'privacy:timecreated', 'timeedited' => 'privacy:timeedited',
         ], 'privacy:comments');
         $collection->add_database_table('local_ignite_comments_vote', [
             'userid' => 'privacy:voter', 'commentid' => 'privacy:commentid', 'timecreated' => 'privacy:timevoted',
@@ -61,7 +61,7 @@ final class provider implements \core_privacy\local\metadata\provider,
             }
             $cmid = (int)$context->instanceid;
             $comments = $DB->get_records('local_ignite_comments', ['cmid' => $cmid, 'userid' => $userid], 'id',
-                'id, parent, content, state, reason, votes, timecreated');
+                'id, parent, content, state, reason, votes, timecreated, timeedited');
             $upvoted = $DB->get_records_sql('SELECT v.id, v.commentid, v.timecreated FROM {local_ignite_comments_vote} v
                   JOIN {local_ignite_comments} c ON c.id = v.commentid
                  WHERE c.cmid = :cmid AND v.userid = :userid ORDER BY v.id', ['cmid' => $cmid, 'userid' => $userid]);

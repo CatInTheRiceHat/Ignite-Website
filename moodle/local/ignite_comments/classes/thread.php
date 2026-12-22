@@ -5,18 +5,20 @@ namespace local_ignite_comments;
 
 defined('MOODLE_INTERNAL') || die();
 
-/** The comments under one activity: who sees which, and what posting, upvoting and deleting do. */
+/** The comments under one activity: who sees which, and what posting, changing, upvoting and deleting do. */
 final class thread {
     /** Characters in one comment, at most. */
     public const MAX = 2000;
     /** Top-level comments loaded at a time. Each comes with all of its replies. */
     public const PAGE = 20;
-    /** Comments one student may post in an hour. Each one can be a check by Sol. */
+    /** Comments one student may post or change in an hour. Each one can be a check by Sol. */
     public const HOURLY = 15;
     /** Activity types with no comments until the setting says otherwise: a quiz's answers stay out of sight, and a forum is already a discussion. */
     public const SKIPPED = ['quiz', 'forum'];
     /** Characters in a person's own tag, at most. */
     public const TAG = 30;
+    /** The kind of role a course developer holds. Whoever holds one carries the team tag in every course. */
+    public const DEVELOPER = 'coursecreator';
     /** The orders a list can come in. */
     public const SORTS = ['top' => 'c.votes DESC, c.timecreated DESC, c.id DESC', 'new' => 'c.timecreated DESC, c.id DESC'];
 
@@ -53,6 +55,19 @@ final class thread {
             }
         }
         return $tags;
+    }
+
+    /** Which of these people are course developers: they hold a role of that kind somewhere on the site. Keyed by user ID. */
+    public static function developers(array $userids): array {
+        global $DB;
+        if (!$userids) {
+            return [];
+        }
+        [$in, $params] = $DB->get_in_or_equal(array_values($userids), SQL_PARAMS_NAMED, 'u');
+        return $DB->get_records_sql("SELECT DISTINCT ra.userid
+                  FROM {role_assignments} ra
+                  JOIN {role} r ON r.id = ra.roleid
+                 WHERE r.archetype = :kind AND ra.userid $in", $params + ['kind' => self::DEVELOPER]);
     }
 
     public static function can_view(\context $context): bool {
@@ -160,6 +175,7 @@ final class thread {
         $authors = $userids ? $DB->get_records_list('user', 'id', $userids, '',
             implode(', ', array_merge(\core_user\fields::get_picture_fields(), ['username']))) : [];
         $tags = self::tags();
+        $developers = self::developers($userids);
         [$in, $params] = $DB->get_in_or_equal(array_keys($rows), SQL_PARAMS_NAMED, 'c');
         $voted = $DB->get_records_select_menu('local_ignite_comments_vote', "userid = :me AND commentid $in",
             $params + ['me' => (int)$USER->id], '', 'commentid, id');
@@ -179,7 +195,8 @@ final class thread {
                 // Someone with no picture of their own gets their initials, as in the rest of the site.
                 'picture' => !$gone && $author && (int)$author->picture > 0 ? self::picture($author) : '',
                 'initials' => !$gone && $author ? \core_user::get_initials($author) : '',
-                'staff' => !$gone && (bool)$row->staff,
+                // The team tag: for staff of this activity when they wrote it, and for course developers wherever they write.
+                'staff' => !$gone && ((bool)$row->staff || isset($developers[(int)$row->userid])),
                 // Their own tag when the setting gives them one. Without one, staff show the team tag.
                 'tag' => !$gone && $author ? ($tags[mb_strtolower((string)$author->username, 'UTF-8')] ?? '') : '',
                 'mine' => $mine,
@@ -190,6 +207,9 @@ final class thread {
                 'canvote' => $canpost && !$mine && $row->state === 'visible',
                 'canreply' => $canpost && !$row->parent && $row->state === 'visible',
                 'candelete' => !$gone && ($mine || $manage),
+                'edited' => !$gone && (int)($row->timeedited ?? 0) > 0,
+                // Not while Sol is reading it: the words Sol approves must be the words classmates get.
+                'canedit' => $mine && $canpost && in_array($row->state, ['visible', 'hidden'], true),
             ];
         }
         return $dressed;
@@ -245,8 +265,7 @@ final class thread {
         }
         $now = time();
         $staff = self::can_manage($context);
-        if (!$staff && $DB->count_records_select('local_ignite_comments', 'userid = :userid AND timecreated > :since',
-                ['userid' => (int)$USER->id, 'since' => $now - HOURSECS]) >= self::HOURLY) {
+        if (!$staff && self::written((int)$USER->id, $now) >= self::HOURLY) {
             return ['status' => 'limited'];
         }
         $checked = !$staff && self::checked((int)$cm->course);
@@ -258,7 +277,62 @@ final class thread {
         $transaction = $DB->start_delegated_transaction();
         $id = (int)$DB->insert_record('local_ignite_comments', (object)['cmid' => (int)$cm->id, 'courseid' => (int)$cm->course,
             'userid' => (int)$USER->id, 'parent' => $parentid, 'content' => $content, 'state' => $checked ? 'held' : 'visible',
-            'reason' => null, 'staff' => (int)$staff, 'votes' => 0, 'timecreated' => $now, 'timemodified' => $now]);
+            'reason' => null, 'staff' => (int)$staff, 'votes' => 0, 'timecreated' => $now, 'timemodified' => $now,
+            'timeedited' => 0, 'edits' => 0]);
+        if ($checked) {
+            \local_ignite_sol\work::queue('comment', $id, (int)$USER->id, (int)$cm->course, (int)$cm->id);
+        }
+        $transaction->allow_commit();
+        return ['status' => 'ok', 'comment' => self::dress([$id => self::find($id)], $context)[$id]];
+    }
+
+    /** How much one person wrote in the last hour: each new comment, and each change to one. */
+    private static function written(int $userid, int $now): int {
+        global $DB;
+        $params = ['userid' => $userid, 'since' => $now - HOURSECS];
+        return $DB->count_records_select('local_ignite_comments', 'userid = :userid AND timecreated > :since', $params)
+            + (int)array_sum($DB->get_fieldset_select('local_ignite_comments', 'edits', 'userid = :userid AND timeedited > :since', $params));
+    }
+
+    /**
+     * Change the words of your own comment. The answer carries a status as a new comment's does: ok (with the comment
+     * as it now stands), empty, toolong or limited. Sol reads a student's new words before classmates see them, so the
+     * comment waits again, and from then on it says that it was edited. Upvotes and replies stay.
+     */
+    public static function edit(\stdClass $comment, \context_module $context, string $content): array {
+        global $DB, $USER;
+        $cm = get_coursemodule_from_id('', $context->instanceid, 0, false, MUST_EXIST);
+        // A comment Sol is still reading is left alone until Sol is done, so that no words go to classmates unread.
+        if (!self::offered((string)$cm->modname) || !self::can_post($context) || (int)$comment->userid !== (int)$USER->id
+                || (int)$comment->cmid !== (int)$cm->id || !in_array($comment->state, ['visible', 'hidden'], true)) {
+            throw new \moodle_exception('notavailable', 'local_ignite_comments');
+        }
+        $content = self::clean($content);
+        if ($content === '') {
+            return ['status' => 'empty'];
+        }
+        if (mb_strlen($content, 'UTF-8') > self::MAX) {
+            return ['status' => 'toolong'];
+        }
+        $id = (int)$comment->id;
+        // Saved with the same words: nothing changed, so nothing is checked again and nothing says "Edited".
+        if ($content === (string)$comment->content) {
+            return ['status' => 'ok', 'comment' => self::dress([$id => $comment], $context)[$id]];
+        }
+        $now = time();
+        $staff = self::can_manage($context);
+        if (!$staff && self::written((int)$USER->id, $now) >= self::HOURLY) {
+            return ['status' => 'limited'];
+        }
+        $checked = !$staff && self::checked((int)$cm->course);
+        if ($checked && !method_exists(\local_ignite_sol\moderation::class, 'comment')) {
+            throw new \moodle_exception('notavailable', 'local_ignite_comments');
+        }
+        // Changes are counted in runs: an hour without one starts the count again.
+        $run = (int)($comment->timeedited ?? 0) > $now - HOURSECS ? (int)$comment->edits : 0;
+        $transaction = $DB->start_delegated_transaction();
+        $DB->update_record('local_ignite_comments', (object)['id' => $id, 'content' => $content, 'state' => $checked ? 'held' : 'visible',
+            'reason' => null, 'staff' => (int)$staff, 'timemodified' => $now, 'timeedited' => $now, 'edits' => $run + 1]);
         if ($checked) {
             \local_ignite_sol\work::queue('comment', $id, (int)$USER->id, (int)$cm->course, (int)$cm->id);
         }
@@ -312,7 +386,7 @@ final class thread {
         $DB->delete_records('local_ignite_comments_vote', ['commentid' => $comment->id]);
         if (!(int)$comment->parent && $DB->record_exists('local_ignite_comments', ['parent' => $comment->id])) {
             $DB->update_record('local_ignite_comments', (object)['id' => $comment->id, 'userid' => 0, 'content' => null,
-                'reason' => null, 'state' => 'deleted', 'staff' => 0, 'votes' => 0, 'timemodified' => time()]);
+                'reason' => null, 'state' => 'deleted', 'staff' => 0, 'votes' => 0, 'timemodified' => time(), 'timeedited' => 0, 'edits' => 0]);
             return true;
         }
         $DB->delete_records('local_ignite_comments', ['id' => $comment->id]);

@@ -11,7 +11,7 @@ final class panel {
     public const TEXT = ['title', 'label', 'placeholder', 'post', 'checked', 'reply', 'reply_label', 'reply_post', 'cancel', 'upvote',
         'sort', 'sort_top', 'sort_new', 'more', 'empty', 'empty_post', 'delete', 'delete_ask', 'delete_yes', 'delete_no', 'deleted',
         'staff', 'held', 'held_staff', 'hidden', 'hidden_staff', 'queue', 'approved', 'left', 'error_empty', 'error_toolong',
-        'error_limited', 'error_gone', 'error_failed'];
+        'error_limited', 'error_gone', 'error_failed', 'edit', 'edit_label', 'save', 'edited', 'saved'];
 
     public static function footer(\core\hook\output\before_footer_html_generation $hook): void {
         global $OUTPUT, $PAGE, $USER;

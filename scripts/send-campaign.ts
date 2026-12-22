@@ -4,7 +4,7 @@ import { homedir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs, promisify } from 'node:util';
-import { fileLedger, runCampaign, type CampaignOptions, type CampaignRecipient } from '../server/email/campaign';
+import { fileLedger, runCampaign, TRACKING_SET, type CampaignOptions, type CampaignRecipient } from '../server/email/campaign';
 import { readSesConfig, type SesConfig } from '../server/unsubscribe/ses';
 import { STARTER_TEMPLATES } from '../src/lib/email/templates';
 import type { MergeValues } from '../src/lib/email/types';
@@ -23,6 +23,7 @@ import type { MergeValues } from '../src/lib/email/types';
 //
 // Other options: --campaign <name>, --ledger <file>, --limit <how many>, --rate <emails a second>,
 // --set name=value (a value every email shares, such as account_setup_link), --headers own.
+// Amazon SES counts opens and clicks under the campaign's name; --tracking off sends without counting.
 // AWS access is the AWS CLI's current sign-in, or SES_ACCESS_KEY_ID and SES_SECRET_ACCESS_KEY when set.
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -67,7 +68,7 @@ async function main() {
     template: { type: 'string' }, recipients: { type: 'string' }, to: { type: 'string' }, 'first-name': { type: 'string' },
     audience: { type: 'string' }, campaign: { type: 'string' }, ledger: { type: 'string' }, send: { type: 'boolean' },
     confirm: { type: 'string' }, limit: { type: 'string' }, rate: { type: 'string' }, headers: { type: 'string' },
-    set: { type: 'string', multiple: true },
+    set: { type: 'string', multiple: true }, tracking: { type: 'string' },
   } });
   const template = STARTER_TEMPLATES.find((item) => item.id === values.template);
   if (!template) throw new Error('Pick an email with --template. The choices: ' + STARTER_TEMPLATES.map((item) => item.id).join(', '));
@@ -92,6 +93,7 @@ async function main() {
   const base: Omit<CampaignOptions, 'send'> = {
     campaign, template, recipients, ledger: fileLedger(ledgerPath), credentials: awsSignIn(process.env), values: shared,
     unsubscribeHeaders: values.headers === 'own' ? 'own' : 'ses',
+    tracking: values.tracking === 'off' ? undefined : values.tracking ?? TRACKING_SET,
     limit: amount('limit', values.limit, true), perSecond: amount('rate', values.rate, false),
   };
 
@@ -100,6 +102,7 @@ async function main() {
   console.log('Listed: ' + plan.listed + '. Bad addresses: ' + plan.invalid + '. Repeats: ' + plan.duplicates + '.');
   console.log('Already sent: ' + plan.alreadySent + '. Held back for a person to check: ' + plan.held + '.');
   console.log('To send now: ' + plan.toSend + '.');
+  console.log(base.tracking ? 'Opens and clicks: counted by Amazon SES (' + base.tracking + ').' : 'Opens and clicks: not counted.');
   if (!values.send) { console.log('Dry run: nothing was sent. Add --send to send.'); return; }
   if (plan.toSend === 0) { console.log('Nothing to send.'); return; }
   if (plan.toSend > 1 && values.confirm !== String(plan.toSend)) {
