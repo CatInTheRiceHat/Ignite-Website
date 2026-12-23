@@ -226,5 +226,5 @@ export const teamMembers: Mentor[] = [...mentors, ...interns].map((member) =>
 // Joined the recruitment team without going through the intern application, so they are not counted as interns.
 const notInterns = new Set(["Miras Nguyen", "Allen Yang", "Delsin DiZoglio", "Apollo King"]);
 
-/** The interns on the application list Austin confirmed on December 23, 2026. The cofounders are not interns. */
+/** Everyone in the current internship group. The cofounders are not interns. */
 export const internCount = teamMembers.filter((member) => member.role !== "Former Staff" && !member.role.startsWith("Cofounder") && !notInterns.has(member.name)).length;
