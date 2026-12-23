@@ -136,7 +136,11 @@ namespace {
             return $awards;
         }
         public function get_records_menu(string $table, array $conditions, string $sort, string $fields): array {
-            global $cups;
+            global $cups, $wins;
+            if ($table === 'local_ignite_winner') {
+                check($conditions === ['userid' => 7] && $fields === 'id, place', 'Only the learner’s own places are read');
+                return $wins;
+            }
             check($table === 'local_ignite_cup' && $conditions === [] && $fields === 'earnmonth, totals', 'The published Cups are read');
             return $cups;
         }
@@ -150,6 +154,8 @@ namespace {
         }
     }
     $orders = []; // The Shop's packages, as rows of its table.
+    $wins = []; // The places the learner has in Matches.
+    $entered = 0; // The Matches they entered without placing.
     /** The Shop's packages are kept in $orders. Any other table here means the Shop strayed. */
     trait fixture_orders {
         private static function mine(string $table): void {
@@ -214,6 +220,11 @@ namespace {
             self::mine($table);
             return count(self::matching($conditions));
         }
+        public function count_records_sql(string $sql, array $params): int {
+            global $entered;
+            check($params === [7] && str_contains($sql, '{assign_submission}'), 'Only the learner’s own entries are counted');
+            return $entered;
+        }
         public function get_records_list(string $table, string $field, array $values): array {
             return $table === 'user' && $field === 'id' && $values === [7]
                 ? [7 => (object)['id' => 7, 'username' => 'sam', 'firstname' => 'Sam', 'lastname' => 'Rivera']] : [];
@@ -254,6 +265,7 @@ namespace {
     require $plugin . '/classes/xp.php';
     require $plugin . '/classes/fuse.php';
     require $plugin . '/classes/shop.php';
+    require $plugin . '/classes/hall.php';
     use local_ignite\campfire;
     use local_ignite\fuse;
     use local_ignite\shop;
@@ -485,6 +497,16 @@ namespace {
     check(fuse::current()['balance'] === 30, 'XP with two teams in a month counts with the team of the latest award');
     $awards = [award($month, 20, $now)];
     check(fuse::current()['balance'] === 50 && shop::data()['balance'] === 50, 'Cup Embers add to the Embers from bombs, in the Shop too');
+    // Matches: a place pays by which it is and any other entry pays 50, once the winners' table is there.
+    $wins = [1 => '1', 2 => '3'];
+    $entered = 3;
+    check(fuse::current()['balance'] === 50, 'Wins are not counted before the winners’ table is there');
+    $config['hallwinners'] = '1';
+    check(fuse::current()['balance'] === 550 && shop::data()['balance'] === 550, 'A first place, a third place and three other entries add 500 Embers, in the Shop too');
+    $wins = [];
+    $entered = 0;
+    check(fuse::current()['balance'] === 50, 'A win taken back takes its Embers with it');
+    unset($config['hallwinners']);
     $awards = [];
     $sides = [side($before, 11)];
     $quiet = fuse::current();

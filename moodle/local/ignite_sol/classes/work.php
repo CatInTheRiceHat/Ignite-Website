@@ -15,8 +15,12 @@ final class work {
     /** Seconds to wait before each further try. */
     private const WAITS = [60, 300, 900];
 
-    /** Whether Sol does this job ('grading' or 'moderation') in a course. */
+    /** Whether Sol does this job ('grading' or 'moderation') in a course, or reads the high school forum ('community'), which belongs to no course. */
     public static function enabled(string $job, int $courseid): bool {
+        if ($job === 'community') {
+            return get_config('local_ignite_sol', 'enabled') && class_exists(\local_ignite_forum\board::class)
+                && \local_ignite_forum\board::enabled() && !access::missing(false);
+        }
         return get_config('local_ignite_sol', 'enabled') && get_config('local_ignite_sol', $job)
             && in_array($courseid, access::courses(), true) && !access::missing(false);
     }
@@ -97,7 +101,7 @@ final class work {
             self::settle($work, self::person('service'));
             return;
         }
-        if (!self::enabled($work->kind === 'assign' ? 'grading' : 'moderation', (int)$work->courseid)) {
+        if (!self::enabled(['assign' => 'grading', 'spark' => 'community'][$work->kind] ?? 'moderation', (int)$work->courseid)) {
             self::settle($work, self::person('off'));
             return;
         }
@@ -110,6 +114,7 @@ final class work {
             $result = match ($work->kind) {
                 'assign' => grading::check($work),
                 'comment' => moderation::comment($work),
+                'spark' => \local_ignite_forum\check::run($work),
                 default => moderation::check($work),
             };
         } catch (\Throwable $error) {
@@ -135,6 +140,11 @@ final class work {
     public static function settle(\stdClass $work, array $result): void {
         global $DB;
         $result += ['state' => 'done'];
+        if ($work->kind === 'spark' && $result['state'] === 'review' && class_exists(\local_ignite_forum\guard::class)) {
+            // The high school forum has a page of its own for what needs an adult, and tells them itself.
+            \local_ignite_forum\guard::stuck((int)$work->itemid, (string)($result['note'] ?? ''));
+            $result['state'] = 'done';
+        }
         $row = ['id' => $work->id, 'timemodified' => time()] +
             array_intersect_key($result, array_flip(['state', 'verdict', 'note', 'feedback', 'concern', 'checks', 'decidedby']));
         if (!empty($result['reply'])) {

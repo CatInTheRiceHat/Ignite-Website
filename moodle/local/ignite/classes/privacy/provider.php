@@ -56,7 +56,7 @@ final class provider implements \core_privacy\local\metadata\provider,
             'timecreated' => 'privacy:timecreated', 'timemodified' => 'privacy:timemodified',
         ], 'privacy:order');
         $collection->add_database_table('local_ignite_winner', ['userid' => 'privacy:userid', 'cmid' => 'privacy:cmid',
-            'title' => 'privacy:winnertitle', 'timecreated' => 'privacy:timecreated'], 'privacy:winner');
+            'place' => 'privacy:winnerplace', 'title' => 'privacy:winnertitle', 'timecreated' => 'privacy:timecreated'], 'privacy:winner');
         return $collection;
     }
 
@@ -138,7 +138,7 @@ final class provider implements \core_privacy\local\metadata\provider,
         }
         // The picture on the wall is a copy of the entry, which Moodle exports with the assignment.
         if (\local_ignite\hall::installed()) {
-            $data->matcheswon = array_values($DB->get_records('local_ignite_winner', ['userid' => $userid], 'id', 'cmid, title, timecreated'));
+            $data->matcheswon = array_values($DB->get_records('local_ignite_winner', ['userid' => $userid], 'id', 'cmid, place, title, timecreated'));
         }
         $features = $DB->get_records('local_ignite_feature', ['userid' => $userid], 'slot',
             'id, badgeid, issuedid, slot, timemodified');

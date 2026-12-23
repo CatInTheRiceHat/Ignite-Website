@@ -274,6 +274,9 @@ final class fuse {
             }
         }
 
+        // Every Match the learner entered pays its prize once the winners are picked, by the place they came in.
+        $balance += hall::embers($userid);
+
         // Embers cashed in at the Shop are gone from the count; a cancelled package gives its own back.
         $balance = max(0, $balance - shop::spent(shop::orders($userid)));
 

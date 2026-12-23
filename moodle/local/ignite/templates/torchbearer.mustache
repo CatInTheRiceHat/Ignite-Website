@@ -1,8 +1,9 @@
 {{!
     @template local_ignite/torchbearer
-    Staff pick a Match's winner from the entries sent in. Example context (json):
-    {"title":"Pick the Winner","intro":"Pick the winning entry.","back":"#","none":"","action":"#","sesskey":"x",
-     "entries":[{"id":1,"name":"Sample Student","image":"","open":"#","winner":false,"notes":[{"note":"This entry has no picture."}]}]}
+    Staff pick a Match's top three from the entries sent in. Example context (json):
+    {"title":"Pick the Winners","intro":"Pick the top 3 entries.","back":"#","none":"","action":"#","sesskey":"x",
+     "entries":[{"id":1,"name":"Sample Student","image":"","open":"#","notes":[{"note":"This entry has no picture."}],
+      "place":0,"tag":"","places":[{"number":1,"name":"1st Place","chosen":true}]}]}
 }}
 <div class="ignite-torchboard">
     <div class="ignite-torchboard__inner">
@@ -16,14 +17,23 @@
             <li class="ignite-hall__card">
                 {{#image}}<img src="{{image}}" alt="" loading="lazy">{{/image}}
                 <div class="ignite-hall__words">
-                    {{#winner}}<strong class="ignite-hall__tag">{{#str}}hall_tag, local_ignite{{/str}}</strong>{{/winner}}
+                    {{#place}}<strong class="ignite-hall__tag">{{tag}}</strong>{{/place}}
                     <h2>{{name}}</h2>
                     {{#notes}}<p>{{note}}</p>{{/notes}}
                     <p><a href="{{open}}">{{#str}}hall_open, local_ignite{{/str}}</a></p>
                     <form method="post" action="{{action}}">
                         <input type="hidden" name="sesskey" value="{{sesskey}}">
-                        {{^winner}}<input type="hidden" name="entry" value="{{id}}">{{/winner}}
-                        <button type="submit" class="ignite-torchboard__go{{#winner}} ignite-torchboard__go--quiet{{/winner}}">{{#winner}}{{#str}}hall_remove, local_ignite{{/str}}{{/winner}}{{^winner}}{{#str}}hall_crown, local_ignite{{/str}}{{/winner}}</button>
+                        {{#place}}
+                        <input type="hidden" name="place" value="{{place}}">
+                        <button type="submit" class="ignite-torchboard__go ignite-torchboard__go--quiet">{{#str}}hall_remove, local_ignite{{/str}}</button>
+                        {{/place}}
+                        {{^place}}
+                        <input type="hidden" name="entry" value="{{id}}">
+                        <select name="place" aria-label="{{#str}}hall_place, local_ignite, {{name}}{{/str}}">
+                            {{#places}}<option value="{{number}}"{{#chosen}} selected{{/chosen}}>{{name}}</option>{{/places}}
+                        </select>
+                        <button type="submit" class="ignite-torchboard__go">{{#str}}hall_crown, local_ignite{{/str}}</button>
+                        {{/place}}
                     </form>
                 </div>
             </li>

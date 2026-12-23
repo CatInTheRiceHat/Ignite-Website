@@ -49,26 +49,35 @@ body:has(.ignite-torchboard) { overscroll-behavior: none; }
 .ignite-torchboard__head p { max-width: 36rem; margin-top: .5rem; color: #4a4a5e; }
 
 /* The board: cork in a wooden frame. */
-.ignite-torchboard__board { margin-top: 2rem; padding: clamp(1rem, 3cqi, 2rem); border: .85rem solid #8a5a34; border-radius: 1.25rem; background: #dfb588 url("pix/matches/board.jpg") center / cover no-repeat padding-box; }
-/* Words on the board stand on white paper of their own: the picture's burnt corners are too dark to read against. */
+.ignite-torchboard__board { position: relative; scroll-margin-top: 7.5rem; margin-top: 2rem; --ignite-cork: clamp(1rem, 3cqi, 2rem); padding: var(--ignite-cork); border: .85rem solid #8a5a34; border-radius: 1.25rem; background: #dfb588 url("pix/matches/board.jpg") center / cover no-repeat padding-box; }
+/* Words on the board stand on white paper of their own, like the notes. */
 .ignite-torchboard__bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
 .ignite-torchboard__bar :is(h2, a) { padding: .2rem 1rem; border-radius: 1rem; background: #fff; }
-.ignite-torchboard__bar h2 { margin-right: auto; }
+.ignite-torchboard__bar h2 { margin-right: auto; background: #f07b2a; color: #fff; }
 .ignite-torchboard__bar a { color: #1a1a2e; font-weight: 700; text-decoration: underline; }
-.ignite-torchboard__notes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 2.25rem 1.5rem; margin-top: 1.75rem; }
-/* A note is a white card held up by one orange pin. */
-.ignite-torchboard__note { position: relative; display: grid; grid-template-rows: auto 1fr; border-radius: 1rem; background: #fff; }
-.ignite-torchboard__note::before { content: ""; position: absolute; top: -.7rem; left: calc(50% - .7rem); width: 1.4rem; height: 1.4rem; border: 3px solid #fff; border-radius: 50%; background: #f07b2a; }
+.ignite-torchboard__notes { position: relative; isolation: isolate; clip-path: inset(-4rem calc(-1 * var(--ignite-cork))); display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); align-content: start; gap: 2.25rem 1.5rem; margin-top: 1.75rem; }
+/* A note is a white sheet held up by one orange pin. The sheet swings from the pin, which stays put. */
+.ignite-torchboard__note { position: relative; --ignite-pin: .8rem; display: grid; grid-template-columns: minmax(0, 1fr); }
+.ignite-torchboard__note[hidden] { display: none; }
+.ignite-torchboard__sheet { display: grid; grid-template-rows: auto 1fr; }
+.ignite-torchboard__sheet, .ignite-torchboard__empty { border-radius: 1rem; background: #fff; }
+.ignite-torchboard__note::before { content: ""; position: absolute; z-index: 1; top: calc(var(--ignite-pin) - .7rem); left: calc(50% - .7rem); width: 1.4rem; height: 1.4rem; border: 3px solid #fff; border-radius: 50%; background: #f07b2a; }
+/* The string the notes are pinned to, behind them all and from one side of the frame to the other. Each note brings a length */
+/* far longer than the board, cut off at the frame, so every row has one. It stays still when the notes slide along it. */
+.ignite-torchboard__string { position: absolute; z-index: -2; top: calc(var(--ignite-pin) - .09375rem); left: -200rem; right: -200rem; height: .1875rem; background: #6b4226; }
 .ignite-torchboard__note img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 1rem 1rem 0 0; }
 /* Sol keeps the space until the challenge has a picture of its own. */
 .ignite-torchboard__note img.ignite-torchboard__sol { padding: 1.5rem; object-fit: contain; background: #fff1e4; }
 .ignite-torchboard__words { display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; grid-row: -2; padding: 1.25rem 1.5rem 1.5rem; }
 .ignite-torchboard__words p { color: #4a4a5e; }
-.ignite-torchboard__tags { display: flex; flex-wrap: wrap; gap: .5rem; font-size: .9375rem; font-weight: 700; line-height: 1.5rem; }
+.ignite-torchboard__tags { display: flex; flex-wrap: wrap; align-self: stretch; gap: .5rem; font-size: .9375rem; font-weight: 700; line-height: 1.5rem; }
 .ignite-torchboard__tags > * { padding: .125rem .75rem; border-radius: 2rem; }
 .ignite-torchboard__tags span { background: #fff1e4; color: #1a1a2e; }
+/* The Embers stand at the right-hand end of the row. */
+.ignite-torchboard__tags .ignite-torchboard__prize { margin-left: auto; }
+.ignite-torchboard__tags svg { width: 1.1em; height: 1.1em; margin-right: .3rem; vertical-align: -.15em; }
 .ignite-torchboard__tags strong { background: #1a1a2e; color: #fff8f0; }
-.ignite-torchboard .ignite-torchboard__when { color: #1a1a2e; font-weight: 700; }
+.ignite-torchboard .ignite-torchboard__when { color: #1a1a2e; font-weight: 700; text-wrap: balance; }
 /* Buttons follow the style guide, and stand along the foot of the notes in a row. */
 .ignite-torchboard a.ignite-torchboard__go { margin-top: auto; padding: .7rem 1.75rem; border: 2px solid #f07b2a; border-radius: 2rem; background: #f07b2a; color: #fff; font: 700 1.25rem/1.4 Nunito, system-ui, sans-serif; text-align: center; text-decoration: none; }
 .ignite-torchboard__words a.ignite-torchboard__go { align-self: center; }
@@ -77,21 +86,114 @@ body:has(.ignite-torchboard) { overscroll-behavior: none; }
 .ignite-torchboard a.ignite-torchboard__go--quiet:hover { border-color: #1a1a2e; background: #fff8f0; color: #1a1a2e; }
 .ignite-torchboard a:focus-visible { outline: 3px solid #1a1a2e; outline-offset: 3px; }
 .ignite-torchboard .ignite-torchboard__empty { grid-column: 1 / -1; padding: 2.5rem 1.5rem; text-align: center; font-weight: 700; }
-/* On a computer the board keeps one size, 16:9 (1152 by 648 at full width), whether it holds no notes or a row of three. */
-/* It grows only for a second row. One challenge on its own is shown large, with its picture beside the words. */
+/* The board is as tall as what is pinned to it. One challenge on its own is shown large, with its picture beside the words. */
 @container ignite-torchboard (min-width: 48rem) {
-    .ignite-torchboard__board { display: grid; grid-template-rows: auto 1fr; aspect-ratio: 16 / 9; }
-    .ignite-torchboard__notes:has(> :only-child) { align-content: center; }
     .ignite-torchboard__note:not(:only-child) .ignite-torchboard__about { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
     .ignite-torchboard__note:only-child { grid-column: 1 / -1; }
-    .ignite-torchboard__note:only-child:has(img) { grid-template: auto / minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+    .ignite-torchboard__note:only-child .ignite-torchboard__sheet { grid-template: auto / minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
     .ignite-torchboard__note:only-child:has(img) .ignite-torchboard__words { grid-row: auto; padding: 2rem; }
     .ignite-torchboard__note:only-child img { height: 100%; border-radius: 1rem 0 0 1rem; }
     .ignite-torchboard__note:only-child h3 { font-size: 1.75rem; }
+    /* The arrows sit on the sides of the frame. */
+    .ignite-torchboard .ignite-torchboard__flip { display: contents; }
+    .ignite-torchboard__arrow { position: absolute; top: calc(50% - 1.5rem); right: -1.925rem; }
+    .ignite-torchboard__arrow:first-child { right: auto; left: -1.925rem; }
+}
+/* On a phone the arrows stand under the notes. */
+.ignite-torchboard__flip { display: flex; justify-content: center; gap: 1rem; margin-top: 1.25rem; }
+.ignite-torchboard__arrow { display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0; border: 3px solid #fff; border-radius: 50%; background: #f07b2a; color: #fff; cursor: pointer; }
+.ignite-torchboard__arrow:hover { background: #d46a20; }
+.ignite-torchboard__arrow svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+/* The sheets drop from their pins one after another and tap the board twice before they hang still. One angle moves both the */
+/* sheet and its shadow on the board, which is widest and softest while the sheet stands out, and gone once it hangs flat. */
+@property --ignite-hang { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+@property --ignite-swing { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+@property --ignite-slide { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --ignite-lift { syntax: "<number>"; inherits: true; initial-value: 0; }
+@media (prefers-reduced-motion: no-preference) {
+    article.ignite-torchboard__note { animation: ignite-torchboard-hang 1s backwards; }
+    article.ignite-torchboard__note:nth-child(3n + 2) { animation-delay: .12s; }
+    article.ignite-torchboard__note:nth-child(3n) { animation-delay: .24s; }
+    /* Each part of a note slides by itself: a note moved as a whole would take its string along, in front of the notes before it. */
+    article.ignite-torchboard__note::before { transform: translateX(var(--ignite-slide)); }
+    .ignite-torchboard__sheet { transform: translateX(var(--ignite-slide)) perspective(150rem) rotate(var(--ignite-swing)) rotateX(var(--ignite-hang)); transform-origin: 50% var(--ignite-pin); backface-visibility: hidden; }
+    article.ignite-torchboard__note::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        border-radius: 1rem;
+        background: #3d1f08;
+        opacity: calc(.45 * clamp(0, 3 * cos(var(--ignite-hang)) + .26, 1) * clamp(0, 6 * sin(var(--ignite-hang)), 1));
+        filter: blur(calc(.25rem + 1.5rem * sin(var(--ignite-hang))));
+        transform: scaleY(calc(max(0, cos(var(--ignite-hang))) + .4 * sin(var(--ignite-hang))));
+        transform-origin: 50% var(--ignite-pin);
+    }
+    /* Small cartoon clouds pop out from behind a sheet as it hits the board: three to each side, the lowest the largest. */
+    .ignite-torchboard__dust i { animation: ignite-torchboard-dust .6s .47s ease-out; }
+    .ignite-torchboard__note:nth-child(3n + 2) i { animation-delay: .59s; }
+    .ignite-torchboard__note:nth-child(3n) i { animation-delay: .71s; }
+    /* The arrows move the notes along like clothes on a rack. They go behind the frame at the sides, trail as they are pushed, */
+    /* and swing on a little when they stop. The drop from the pins is only for opening the page. */
+    .ignite-torchboard__notes--rack :is(article.ignite-torchboard__note, .ignite-torchboard__dust i) { animation: none; }
+    .ignite-torchboard__notes--rack article.ignite-torchboard__note--out { animation: ignite-torchboard-rack-out .85s cubic-bezier(.5, 0, .25, 1) both, ignite-torchboard-swing 1.7s both; }
+    .ignite-torchboard__notes--rack article.ignite-torchboard__note--in { animation: ignite-torchboard-rack-in .85s cubic-bezier(.5, 0, .25, 1) backwards, ignite-torchboard-swing 1.7s backwards; }
+    .ignite-torchboard__notes--rack article.ignite-torchboard__note::after {
+        opacity: calc(.35 * var(--ignite-lift));
+        filter: blur(calc(.25rem + .6rem * var(--ignite-lift)));
+        transform: translate(var(--ignite-slide), calc(.9rem * var(--ignite-lift))) rotate(var(--ignite-swing));
+    }
+}
+/* No box of its own, or it would take a share of the note's height. */
+.ignite-torchboard__dust { display: contents; }
+.ignite-torchboard__dust i {
+    position: absolute;
+    z-index: -1;
+    bottom: -.25rem;
+    left: -.25rem;
+    width: 2.75rem;
+    aspect-ratio: 40 / 30;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cg fill='%23fff8f0' stroke='%23b98a52' stroke-width='3'%3E%3Ccircle cx='10' cy='19' r='7'/%3E%3Ccircle cx='20' cy='12' r='9'/%3E%3Ccircle cx='31' cy='18' r='7'/%3E%3Ccircle cx='20' cy='20' r='8'/%3E%3C/g%3E%3Cg fill='%23fff8f0'%3E%3Ccircle cx='10' cy='19' r='7'/%3E%3Ccircle cx='20' cy='12' r='9'/%3E%3Ccircle cx='31' cy='18' r='7'/%3E%3Ccircle cx='20' cy='20' r='8'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+    opacity: 0;
+    --ignite-puff: -1.6rem, .9rem;
+}
+.ignite-torchboard__dust i:nth-child(2) { bottom: 4rem; width: 1.75rem; --ignite-puff: -1.6rem, -.1rem; }
+.ignite-torchboard__dust i:nth-child(3) { left: 16%; width: 2rem; --ignite-puff: -.5rem, 1.6rem; }
+.ignite-torchboard__dust i:nth-child(n + 4) { right: -.25rem; left: auto; --ignite-puff: 1.6rem, .9rem; }
+.ignite-torchboard__dust i:nth-child(5) { bottom: 4rem; width: 1.75rem; --ignite-puff: 1.6rem, -.1rem; }
+.ignite-torchboard__dust i:nth-child(6) { right: 16%; width: 2rem; --ignite-puff: .5rem, 1.6rem; }
+@keyframes ignite-torchboard-dust {
+    from { opacity: .9; transform: scale(.2); }
+    45% { opacity: .9; transform: translate(var(--ignite-puff)) scale(1); }
+    to { opacity: 0; transform: translate(var(--ignite-puff)) scale(.6); }
+}
+@keyframes ignite-torchboard-hang {
+    0% { --ignite-hang: 95deg; animation-timing-function: ease-in; }
+    50% { --ignite-hang: 0deg; animation-timing-function: ease-out; }
+    66% { --ignite-hang: 12deg; animation-timing-function: ease-in; }
+    82% { --ignite-hang: 0deg; animation-timing-function: ease-out; }
+    91% { --ignite-hang: 4deg; animation-timing-function: ease-in; }
+    100% { --ignite-hang: 0deg; }
+}
+@keyframes ignite-torchboard-rack-out {
+    to { --ignite-slide: calc(-1 * var(--ignite-way) * var(--ignite-rack)); }
+}
+@keyframes ignite-torchboard-rack-in {
+    from { --ignite-slide: calc(var(--ignite-way) * var(--ignite-rack)); }
+}
+@keyframes ignite-torchboard-swing {
+    0% { --ignite-swing: var(--ignite-from, 0deg); --ignite-lift: 0; animation-timing-function: ease-out; }
+    18% { --ignite-swing: calc(var(--ignite-way) * -7deg); --ignite-lift: 1; animation-timing-function: ease-in-out; }
+    50% { --ignite-swing: calc(var(--ignite-way) * 3.5deg); --ignite-lift: 1; animation-timing-function: ease-in-out; }
+    68% { --ignite-swing: calc(var(--ignite-way) * -2deg); animation-timing-function: ease-in-out; }
+    84% { --ignite-swing: calc(var(--ignite-way) * .8deg); animation-timing-function: ease-in-out; }
+    100% { --ignite-swing: 0deg; --ignite-lift: 0; }
 }
 
 /* The Hall of Flames: the winners and their work, against the night sky of Home and the Campfire. */
-.ignite-hall { margin-top: 4.5rem; padding: clamp(1.25rem, 3cqi, 2.25rem); border-radius: 1.25rem; background: #0c1225 url("pix/campfire/hero-3.jpg") right bottom / cover no-repeat; color: #fff8f0; }
+/* What follows the board stands as far below it as the words above it do. */
+.ignite-hall, .ignite-torchboard__past { margin-top: 2.25rem; }
+.ignite-hall { padding: clamp(1.25rem, 3cqi, 2.25rem); border-radius: 1.25rem; background: #0c1225 url("pix/campfire/hero-3.jpg") right bottom / cover no-repeat; color: #fff8f0; }
 /* With nobody on it the wall is one low strip, so the picture sits lower in it and leaves air above the flames' heads. */
 .ignite-hall:not(:has(li)) { background-position: right bottom -1.75rem; }
 /* On a phone the flames are small enough to stand under the words instead. */
@@ -102,27 +204,32 @@ body:has(.ignite-torchboard) { overscroll-behavior: none; }
 .ignite-torchboard .ignite-hall__lead { margin-top: .35rem; }
 .ignite-hall__cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
 .ignite-hall__card { display: grid; grid-template-rows: auto 1fr; overflow: hidden; border-radius: 1rem; background: #fff; color: #1a1a2e; }
-/* The whole of the work is shown, whatever its shape. */
-.ignite-hall__card img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: #fff1e4; }
-.ignite-hall__card .ignite-hall__sol { padding: 1.5rem; }
+/* A Match's top three have borders in the gold, silver and bronze of the badges. */
+.ignite-hall__card[data-place] { border: .4rem solid #e0a526; }
+.ignite-hall__card[data-place="2"] { border-color: #9aa5b5; }
+.ignite-hall__card[data-place="3"] { border-color: #b9773f; }
+/* The work fills a square from edge to edge. One of another shape is cropped around its middle. */
+.ignite-hall__card > img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: #fff1e4; }
+.ignite-hall__card .ignite-hall__sol { padding: 1.5rem; object-fit: contain; }
 .ignite-hall__words { display: flex; flex-direction: column; align-items: flex-start; gap: .4rem; grid-row: -2; padding: 1.25rem 1.5rem 1.5rem; }
 .ignite-hall__words p { color: #4a4a5e; }
 .ignite-hall__words :is(h2, h3) { font: 700 1.25rem/1.3 Poppins, system-ui, sans-serif; overflow-wrap: anywhere; }
+.ignite-hall__words .ignite-hall__clan { display: flex; align-items: center; gap: .5rem; color: #1a1a2e; font-weight: 700; }
+.ignite-hall__clan img { width: 2rem; height: 2rem; }
 .ignite-hall__tag { padding: .125rem .75rem; border-radius: 2rem; background: #f07b2a; color: #fff; font-size: .9375rem; line-height: 1.5rem; }
 .ignite-hall__cards:not(:has(li)) { display: none; }
 .ignite-torchboard .ignite-hall__nobody { margin-top: .35rem; font-weight: 700; }
 /* The page staff pick a winner on. */
 .ignite-torchboard__head a, .ignite-hall__words a { color: #1a1a2e; font-weight: 700; text-decoration: underline; }
-.ignite-hall__words form { align-self: center; margin-top: auto; padding-top: .5rem; }
+.ignite-hall__words form { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; align-self: center; gap: .5rem; margin-top: auto; padding-top: .5rem; }
+.ignite-hall__words select { padding: .7rem 1rem; border: 2px solid #1a1a2e; border-radius: 2rem; background: #fff; color: #1a1a2e; font: 700 1.0625rem/1.4 Nunito, system-ui, sans-serif; }
 .ignite-torchboard button.ignite-torchboard__go { padding: .7rem 1.75rem; border: 2px solid #f07b2a; border-radius: 2rem; background: #f07b2a; color: #fff; font: 700 1.25rem/1.4 Nunito, system-ui, sans-serif; cursor: pointer; }
 .ignite-torchboard button.ignite-torchboard__go:hover { border-color: #d46a20; background: #d46a20; }
 .ignite-torchboard button.ignite-torchboard__go--quiet { border-color: #1a1a2e; background: #fff; color: #1a1a2e; }
 .ignite-torchboard button.ignite-torchboard__go--quiet:hover { border-color: #1a1a2e; background: #fff8f0; }
-.ignite-torchboard button:focus-visible { outline: 3px solid #1a1a2e; outline-offset: 3px; }
+.ignite-torchboard :is(button, select):focus-visible { outline: 3px solid #1a1a2e; outline-offset: 3px; }
 
 /* Challenges that have ended: a plain list under the board. */
-/* The same gap above the list as below it. */
-.ignite-torchboard__past, .ignite-torchboard__past + .ignite-hall { margin-top: 3rem; }
 .ignite-torchboard__past ul { margin: .75rem 0 0; padding: 0; list-style: none; }
 .ignite-torchboard__past li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1.5rem; padding: .85rem 0; border-top: 1px solid #e7d3b6; }
 .ignite-torchboard__past ul:last-child li:last-child { padding-bottom: 0; }

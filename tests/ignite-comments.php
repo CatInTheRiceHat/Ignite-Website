@@ -82,6 +82,7 @@ namespace {
         exit(1);
     }
     define('MOODLE_INTERNAL', true);
+    define('SITEID', 1);
     define('HOURSECS', 3600);
     define('IGNORE_MISSING', 0);
     define('MUST_EXIST', 2);
@@ -473,7 +474,7 @@ namespace {
     }
     new context_system(1, 0, 10);
     $cms = [];
-    foreach ([[451, 17, 'page'], [452, 17, 'quiz'], [453, 17, 'assign'], [454, 17, 'page'], [455, 17, 'forum'], [470, 18, 'page']] as [$cmid, $course, $modname]) {
+    foreach ([[451, 17, 'page'], [452, 17, 'quiz'], [453, 17, 'assign'], [454, 17, 'page'], [455, 17, 'forum'], [470, 18, 'page'], [480, 1, 'assign'], [481, 1, 'choice']] as [$cmid, $course, $modname]) {
         $cms[$cmid] = (object)['id' => $cmid, 'course' => $course, 'modname' => $modname, 'instance' => $cmid - 400];
         new context_module(7000 + $cmid, $cmid, CONTEXT_MODULE);
     }
@@ -612,6 +613,19 @@ namespace {
     check('the setting chooses which kinds of activity go without', !thread::offered('page') && thread::offered('forum'));
     $config['local_ignite_comments']['skipped'] = '';
     check('and it can leave none out', thread::offered('quiz') && thread::offered('page'));
+
+    reset_world();
+    check('a Match and its vote, on the site\'s front page, have none, staff included', (static function (): bool {
+        foreach ([5, 6] as $person) {
+            be($person);
+            foreach ([480, 481] as $match) {
+                if (draw($match)[0] !== '' || !refused(static fn() => threads($match)) || !refused(static fn() => write($match, 'Hello'))) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    })() && draw(453)[0] !== '');
 
     // 3. Where the comments are drawn.
     reset_world();

@@ -77,6 +77,8 @@ final class client {
             'feedback' => $feedback,
             'concern' => $data['concern'],
             'verdict' => $verdict,
+            // What a high school forum post was stopped for, when it pauses its writer at once. Empty from an older service.
+            'flag' => in_array($data['flag'] ?? '', ['contact', 'photos', 'sexual'], true) ? $data['flag'] : '',
             'model' => substr((string)($data['model'] ?? ''), 0, 60),
             'inputtokens' => max(0, (int)($usage['input'] ?? 0) + (int)($usage['cacheRead'] ?? 0) + (int)($usage['cacheWrite'] ?? 0)),
             'outputtokens' => max(0, (int)($usage['output'] ?? 0)),

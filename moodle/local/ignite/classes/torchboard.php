@@ -22,6 +22,8 @@ final class torchboard {
         }
     }
 
+    /** Matches on the board at a time. The arrows flip to the others. */
+    private const OPEN_SHOWN = 3;
     /** Past Matches on show before the button is pressed for the rest. */
     private const PAST_SHOWN = 3;
 
@@ -52,7 +54,7 @@ final class torchboard {
     private static function facts(\cm_info $cm): array {
         global $DB, $USER;
         $record = $DB->get_record($cm->modname, ['id' => $cm->instance], '*', MUST_EXIST);
-        $words = format_text((string)$record->intro, $record->introformat, ['context' => $cm->context]);
+        $words = format_module_intro($cm->modname, $record, $cm->id);
         $image = '';
         foreach (get_file_storage()->get_area_files($cm->context->id, 'mod_' . $cm->modname, 'intro', 0, 'filename', false) as $file) {
             if ($file->is_valid_image()) {
@@ -66,7 +68,7 @@ final class torchboard {
             // The template escapes what it prints, so names and words are handed over as plain text.
             'name' => html_entity_decode(strip_tags($cm->get_formatted_name()), ENT_QUOTES),
             'words' => shorten_text(trim(preg_replace('/\s+/u', ' ',
-                html_entity_decode(strip_tags(str_replace('<', ' <', $words)), ENT_QUOTES))), 240),
+                html_entity_decode(strip_tags(str_replace('<', ' <', $words)), ENT_QUOTES))), 280),
             'image' => $image, 'url' => $cm->url->out(false),
             'opens' => (int)($vote ? $record->timeopen : $record->allowsubmissionsfromdate),
             'closes' => (int)($vote ? $record->timeclose : ($record->duedate ?: $record->cutoffdate)),
@@ -96,24 +98,34 @@ final class torchboard {
             $open[] = $fact + ['kind' => get_string('torchboard_kind_' . $kind, 'local_ignite'),
                 'when' => $soon ? self::text('torchboard_opens', $fact['opens']) : ($fact['closes'] ?
                     self::text($fact['vote'] ? 'torchboard_votedue' : 'torchboard_due', $fact['closes']) : get_string('torchboard_always', 'local_ignite')),
+                // Every Match has the same prizes. A vote has none.
+                'prize' => $fact['vote'] ? '' : get_string('torchboard_prize', 'local_ignite', (object)['least' => hall::ENTRY, 'most' => max(hall::PRIZES)]),
                 'status' => $fact['done'] ? get_string($fact['vote'] ? 'torchboard_voted' : 'torchboard_entered', 'local_ignite') : '',
                 'action' => get_string('torchboard_' . $action, 'local_ignite'), 'quiet' => $soon || $fact['done'],
                 'order' => [$fact['vote'] ? 0 : ($soon ? 2 : 1), $soon ? $fact['opens'] : ($fact['closes'] ?: PHP_INT_MAX), $fact['id']]];
         }
         usort($open, static fn(array $a, array $b): int => $a['order'] <=> $b['order']);
         usort($past, static fn(array $a, array $b): int => $b['closes'] <=> $a['closes']);
+        foreach ($open as $index => $fact) {
+            $open[$index]['extra'] = $index >= self::OPEN_SHOWN;
+        }
         foreach ($past as $index => $fact) {
             $past[$index]['extra'] = $index >= self::PAST_SHOWN;
         }
         return ['title' => get_string('torchboard_title', 'local_ignite'), 'lead' => get_string('torchboard_lead', 'local_ignite'),
             'staff' => $staff, 'opentitle' => get_string('torchboard_open', 'local_ignite'), 'open' => $open,
             'empty' => $open ? '' : get_string('torchboard_empty', 'local_ignite'),
+            'openmore' => count($open) > self::OPEN_SHOWN, 'previous' => get_string('torchboard_previous', 'local_ignite'),
+            'next' => get_string('torchboard_next', 'local_ignite'),
+            // The script puts the number in place of the #.
+            'pageof' => get_string('torchboard_page', 'local_ignite', (object)['page' => '#', 'pages' => (int)ceil(count($open) / self::OPEN_SHOWN)]),
             'haspast' => (bool)$past, 'pasttitle' => get_string('torchboard_past', 'local_ignite'), 'past' => $past,
             'pastmore' => count($past) > self::PAST_SHOWN, 'more' => get_string('torchboard_more', 'local_ignite'),
             'less' => get_string('torchboard_less', 'local_ignite')];
     }
 
+    /** Dates are in Campfire time for everyone, and say so: many accounts are on another time zone than their own. */
     private static function text(string $id, int $time): string {
-        return get_string($id, 'local_ignite', userdate($time, get_string('torchboard_date', 'local_ignite')));
+        return get_string($id, 'local_ignite', userdate($time, get_string('torchboard_date', 'local_ignite'), campfire::TIMEZONE) . ' PT');
     }
 }

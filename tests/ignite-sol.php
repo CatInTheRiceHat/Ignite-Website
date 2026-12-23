@@ -79,6 +79,31 @@ namespace core\message {
     }
 }
 
+namespace local_ignite_forum {
+    /** The high school forum, as far as Sol's queue sees it. tests/ignite-forum.php checks the forum itself. */
+    final class board {
+        public static bool $on = false;
+        public static function enabled(): bool {
+            return self::$on;
+        }
+    }
+    final class check {
+        public static function run(\stdClass $work): array {
+            $reply = \local_ignite_sol\client::ask(['userId' => 'x', 'mode' => 'community', 'work' => 'Hi']);
+            if ($reply['status'] !== 'ok') {
+                return ['state' => 'review', 'note' => 'refused', 'reply' => $reply];
+            }
+            return ['verdict' => $reply['verdict'], 'note' => $reply['flag'], 'reply' => $reply];
+        }
+    }
+    final class guard {
+        public static array $stuck = [];
+        public static function stuck(int $postid, string $code): void {
+            self::$stuck[] = [$postid, $code];
+        }
+    }
+}
+
 namespace {
     if (PHP_SAPI !== 'cli') {
         exit(1);
@@ -1256,6 +1281,28 @@ namespace {
     $config['moderation'] = 1;
     check('with checks switched off meanwhile, a waiting comment goes to a person and not to the class', $row->state === 'review' && $row->note === 'off'
         && $DB->get_field('local_ignite_comments', 'state', ['id' => 905]) === 'held');
+
+    // The high school forum, which belongs to no course.
+    reset_world();
+    check('Sol reads the high school forum only while it is switched on', !work::enabled('community', SITEID));
+    \local_ignite_forum\board::$on = true;
+    check('and then without a course on the list', work::enabled('community', SITEID) && !work::enabled('moderation', SITEID));
+    work::queue('spark', 950, 5, SITEID, 0);
+    service(['verdict' => 'revise', 'flag' => 'contact', 'answer' => 'Please keep the chat here.']);
+    $row = run_last();
+    check('what a post was stopped for reaches the forum', $row->state === 'done' && $row->verdict === 'revise' && $row->note === 'contact');
+    work::queue('spark', 951, 5, SITEID, 0);
+    service(['verdict' => 'approve', 'flag' => 'something else']);
+    check('a flag Sol does not know is dropped', run_last()->note === '');
+    work::queue('spark', 952, 5, SITEID, 0);
+    service(['status' => 'refused']);
+    $sent = [];
+    $row = run_last();
+    check('what Sol cannot settle goes to the forum\'s own page, not to Sol\'s list', $row->state === 'done' && \local_ignite_forum\guard::$stuck === [[952, 'refused']] && $sent === []);
+    \local_ignite_forum\board::$on = false;
+    work::queue('spark', 953, 5, SITEID, 0);
+    run_last();
+    check('switched off meanwhile, a post waits for an adult', end(\local_ignite_forum\guard::$stuck) === [953, 'off']);
 
     // Sol's memory. The real tables are checked in a copy of Moodle (tests/moodle/sol-memory.php); here, the switches.
     reset_world();

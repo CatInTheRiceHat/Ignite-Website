@@ -1,0 +1,985 @@
+<?php
+// Checks the Ignite forum plugin (Sparks) without a Moodle site: the plugin's own classes run against small stand-ins for
+// the Moodle functions they call. Its tables are built from db/install.xml in an SQLite database, so the SQL it sends is
+// really run. Sol is a stand-in that gives the answer a check asks for. Run with: php tests/ignite-forum.php
+// A preview page can include this file with IGNITE_FORUM_PREVIEW defined to use the pretend site without the checks.
+namespace core\event {
+    class base {
+        public int $objectid = 0;
+    }
+    final class user_deleted extends base {
+    }
+}
+
+namespace core\hook\navigation {
+    final class primary_extend {
+        public function __construct(public object $primaryview) {
+        }
+    }
+}
+
+namespace core\task {
+    abstract class scheduled_task {
+    }
+}
+
+namespace core\message {
+    final class message extends \stdClass {
+    }
+}
+
+namespace core_user {
+    final class fields {
+        public static function get_picture_fields(): array {
+            return ['id', 'picture', 'firstname', 'lastname', 'imagealt', 'email'];
+        }
+    }
+}
+
+namespace core_external {
+    class external_value {
+        public function __construct(public string $type, public string $desc = '', public int $required = VALUE_REQUIRED, public $default = null) {
+        }
+    }
+    class external_single_structure {
+        public function __construct(public array $keys, public string $desc = '', public int $required = VALUE_REQUIRED) {
+        }
+    }
+    final class external_function_parameters extends external_single_structure {
+    }
+    final class external_multiple_structure {
+        public function __construct(public $content, public string $desc = '', public int $required = VALUE_REQUIRED, public $default = null) {
+        }
+    }
+    abstract class external_api {
+        /** The contexts Moodle was asked to check the person may be in. */
+        public static array $validated = [];
+        public static function validate_parameters(external_function_parameters $description, array $params): array {
+            return \fit($description, $params, 'parameters');
+        }
+        public static function validate_context(\context $context): void {
+            self::$validated[] = (int)$context->id;
+        }
+    }
+}
+
+namespace local_ignite_sol {
+    /** Sol, as far as the forum sees it: a queue, an answer, and the adult who handles safety alerts. */
+    final class work {
+        public static bool $on = true;
+        public static array $queued = [];
+        public static function enabled(string $what, int $courseid): bool {
+            return self::$on && $what === 'community' && $courseid === SITEID && \local_ignite_forum\board::enabled();
+        }
+        public static function queue(string $kind, int $itemid, int $userid, int $courseid, int $cmid): void {
+            self::$queued[] = [$kind, $itemid, $userid, $courseid, $cmid];
+        }
+    }
+    final class client {
+        public const LIMITS = ['selection' => 2000];
+        public static array $asked = [];
+        public static array $answer = [];
+        /** @var callable|null Runs while Sol is "reading". */
+        public static $meanwhile = null;
+        public static function ask(array $payload): array {
+            self::$asked[] = $payload;
+            if (self::$meanwhile) {
+                (self::$meanwhile)();
+            }
+            return self::$answer + ['status' => 'ok', 'answer' => '', 'concern' => 'none', 'verdict' => 'approve', 'flag' => ''];
+        }
+    }
+    final class reader {
+        public const TEXT = 60000;
+    }
+    final class text {
+        public static function clip(string $text, int $max): string {
+            return mb_substr($text, 0, $max);
+        }
+    }
+    final class help {
+        public static function words(string $country): string {
+            return "Talk to someone you trust ($country).";
+        }
+    }
+    final class access {
+        public static function lead(): ?\stdClass {
+            return \core_user::get_user(90) ?: null;
+        }
+    }
+}
+
+namespace local_ignite_comments {
+    final class thread {
+        public static function tags(): array {
+            return ['cofounder' => 'Co-Founder'];
+        }
+    }
+}
+
+namespace local_ignite {
+    final class navigation {
+        public static function items(): array {
+            return ['local_ignite' => ['label' => 'Home']];
+        }
+    }
+}
+
+namespace {
+    if (PHP_SAPI !== 'cli') {
+        exit(1);
+    }
+    define('MOODLE_INTERNAL', true);
+    define('SITEID', 1);
+    define('HOURSECS', 3600);
+    define('IGNORE_MISSING', 0);
+    define('MUST_EXIST', 2);
+    define('SQL_PARAMS_NAMED', 1);
+    define('SQL_PARAMS_QM', 2);
+    define('CONTEXT_SYSTEM', 10);
+    define('FORMAT_PLAIN', 2);
+    define('MESSAGE_PERMITTED', 4);
+    define('MESSAGE_DISALLOWED', 0);
+    define('MESSAGE_DEFAULT_ENABLED', 1);
+    define('CAP_ALLOW', 1);
+    define('RISK_SPAM', 16);
+    define('RISK_PERSONAL', 8);
+    define('MATURITY_BETA', 100);
+    define('PARAM_INT', 'int');
+    define('PARAM_ALPHA', 'alpha');
+    define('PARAM_RAW', 'raw');
+    define('PARAM_BOOL', 'bool');
+    define('VALUE_DEFAULT', 0);
+    define('VALUE_REQUIRED', 1);
+    define('VALUE_OPTIONAL', 2);
+
+    $dir = __DIR__ . '/../moodle/local/ignite_forum';
+    $string = [];
+    require $dir . '/lang/en/local_ignite_forum.php';
+    require __DIR__ . '/../moodle/local/ignite/classes/campfire.php';
+    spl_autoload_register(static function (string $class) use ($dir): void {
+        if (str_starts_with($class, 'local_ignite_forum\\')) {
+            require $dir . '/classes/' . str_replace('\\', '/', substr($class, 19)) . '.php';
+        }
+    });
+
+    class moodle_exception extends Exception {
+        public function __construct(public string $errorcode, public string $module = '') {
+            parent::__construct($errorcode);
+        }
+    }
+    final class coding_exception extends moodle_exception {
+    }
+    final class dml_exception extends moodle_exception {
+    }
+    final class invalid_parameter_exception extends moodle_exception {
+    }
+
+    /** Moodle's database calls, as far as the plugin uses them, run on SQLite. Values come back as text, as Moodle's do. */
+    final class sqlite_db {
+        private PDO $pdo;
+        private int $unique = 0;
+
+        public function __construct(string $file = ':memory:') {
+            $this->pdo = new PDO('sqlite:' . $file);
+            $this->pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+            $this->pdo->setAttribute(PDO::ATTR_STRINGIFY_FETCHES, true);
+        }
+        /** Make the tables an install.xml describes, with its indexes. Returns their names. */
+        public function build(string $file): array {
+            $made = [];
+            foreach (simplexml_load_file($file)->TABLES->TABLE as $table) {
+                $columns = [];
+                foreach ($table->FIELDS->FIELD as $field) {
+                    if ((string)$field['SEQUENCE'] === 'true') {
+                        $columns[] = $field['NAME'] . ' INTEGER PRIMARY KEY AUTOINCREMENT';
+                        continue;
+                    }
+                    $columns[] = $field['NAME'] . ((string)$field['TYPE'] === 'int' ? ' INTEGER' : ' TEXT')
+                        . ((string)$field['NOTNULL'] === 'true' ? ' NOT NULL' : '')
+                        . (isset($field['DEFAULT']) ? ' DEFAULT ' . $this->pdo->quote((string)$field['DEFAULT']) : '');
+                }
+                $this->pdo->exec("CREATE TABLE {$table['NAME']} (" . implode(', ', $columns) . ')');
+                foreach ($table->INDEXES->INDEX as $index) {
+                    $this->pdo->exec('CREATE ' . ((string)$index['UNIQUE'] === 'true' ? 'UNIQUE ' : '')
+                        . "INDEX {$table['NAME']}_{$index['NAME']} ON {$table['NAME']} ({$index['FIELDS']})");
+                }
+                $made[] = (string)$table['NAME'];
+            }
+            return $made;
+        }
+        /** Run SQL as Moodle would: every named value must be given, and none may be used twice. */
+        public function exec(string $sql, array $params = []): PDOStatement {
+            $sql = preg_replace('/\{(\w+)\}/', '$1', $sql);
+            preg_match_all('/(?<![:\w]):([a-z]\w*)/i', $sql, $named);
+            if ($named[1]) {
+                if (count($named[1]) !== count(array_unique($named[1]))) {
+                    throw new dml_exception('duplicateparaminsql');
+                }
+                $bound = [];
+                foreach ($named[1] as $name) {
+                    if (!array_key_exists($name, $params)) {
+                        throw new dml_exception('missingkeyinsql');
+                    }
+                    $bound[$name] = $params[$name];
+                }
+                $params = $bound;
+            } else if (count($params) !== substr_count($sql, '?')) {
+                throw new dml_exception('invalidqueryparam');
+            }
+            try {
+                $statement = $this->pdo->prepare($sql);
+                $statement->execute($named[1] ? $params : array_values($params));
+            } catch (PDOException $error) {
+                throw new dml_exception($error->getMessage());
+            }
+            return $statement;
+        }
+        private function where(array $conditions): array {
+            $parts = [];
+            $params = [];
+            foreach ($conditions as $field => $value) {
+                $parts[] = $value === null ? "$field IS NULL" : "$field = ?";
+                if ($value !== null) {
+                    $params[] = $value;
+                }
+            }
+            return [$parts ? implode(' AND ', $parts) : '1 = 1', $params];
+        }
+        public function get_in_or_equal($items, int $type = SQL_PARAMS_QM, string $prefix = 'param'): array {
+            $params = [];
+            foreach (array_values((array)$items) as $item) {
+                $params[$prefix . (++$this->unique)] = $item;
+            }
+            if (!$params || $type !== SQL_PARAMS_NAMED) {
+                throw new coding_exception('get_in_or_equal: this stand-in takes a list with something in it, by name');
+            }
+            $names = array_map(static fn(string $name): string => ':' . $name, array_keys($params));
+            return [count($names) === 1 ? '= ' . $names[0] : 'IN (' . implode(', ', $names) . ')', $params];
+        }
+        public function get_records_sql(string $sql, ?array $params = null, int $from = 0, int $num = 0): array {
+            if ($from || $num) {
+                $sql .= ' LIMIT ' . ($num ?: -1) . ' OFFSET ' . $from;
+            }
+            $rows = [];
+            foreach ($this->exec($sql, $params ?? [])->fetchAll(PDO::FETCH_ASSOC) as $row) {
+                $rows[reset($row)] = (object)$row;
+            }
+            return $rows;
+        }
+        public function get_records_select(string $table, string $select, ?array $params = null, string $sort = '', string $fields = '*',
+                int $from = 0, int $num = 0): array {
+            return $this->get_records_sql("SELECT $fields FROM $table" . ($select === '' ? '' : " WHERE $select")
+                . ($sort === '' ? '' : " ORDER BY $sort"), $params, $from, $num);
+        }
+        public function get_records(string $table, ?array $conditions = null, string $sort = '', string $fields = '*', int $from = 0, int $num = 0): array {
+            [$where, $params] = $this->where($conditions ?? []);
+            return $this->get_records_select($table, $where, $params, $sort, $fields, $from, $num);
+        }
+        public function get_records_list(string $table, string $field, array $values, string $sort = '', string $fields = '*'): array {
+            return $values ? $this->get_records_select($table, "$field IN (" . implode(', ', array_fill(0, count($values), '?')) . ')',
+                array_values($values), $sort, $fields) : [];
+        }
+        public function get_records_sql_menu(string $sql, ?array $params = null): array {
+            return array_map(static fn(stdClass $row) => array_values((array)$row)[1], $this->get_records_sql($sql, $params));
+        }
+        public function get_field_sql(string $sql, ?array $params = null) {
+            return $this->exec($sql, $params ?? [])->fetchColumn();
+        }
+        public function get_records_select_menu(string $table, string $select, ?array $params = null, string $sort = '', string $fields = '*'): array {
+            $menu = [];
+            foreach ($this->get_records_select($table, $select, $params, $sort, $fields) as $key => $row) {
+                $row = array_values((array)$row);
+                $menu[$key] = $row[1];
+            }
+            return $menu;
+        }
+        public function get_record(string $table, array $conditions, string $fields = '*', int $strictness = IGNORE_MISSING) {
+            $rows = $this->get_records($table, $conditions, '', $fields, 0, 1);
+            if (!$rows && $strictness === MUST_EXIST) {
+                throw new dml_exception('invalidrecord');
+            }
+            return $rows ? reset($rows) : false;
+        }
+        public function get_field(string $table, string $return, array $conditions, int $strictness = IGNORE_MISSING) {
+            $row = $this->get_record($table, $conditions, $return, $strictness);
+            return $row ? $row->$return : false;
+        }
+        public function get_fieldset_select(string $table, string $return, string $select, ?array $params = null): array {
+            return $this->exec("SELECT $return FROM $table WHERE $select", $params ?? [])->fetchAll(PDO::FETCH_COLUMN);
+        }
+        public function set_field(string $table, string $field, $value, array $conditions): bool {
+            [$where, $params] = $this->where($conditions);
+            $this->exec("UPDATE $table SET $field = ? WHERE $where", array_merge([$value], $params));
+            return true;
+        }
+        public function insert_record(string $table, stdClass $row): int {
+            $values = array_diff_key((array)$row, ['id' => 0]);
+            $this->exec("INSERT INTO $table (" . implode(', ', array_keys($values)) . ') VALUES ('
+                . implode(', ', array_fill(0, count($values), '?')) . ')', array_values($values));
+            return (int)$this->pdo->lastInsertId();
+        }
+        public function update_record(string $table, stdClass $row): bool {
+            $values = array_diff_key((array)$row, ['id' => 0]);
+            $this->exec("UPDATE $table SET " . implode(', ', array_map(static fn(string $field): string => "$field = ?", array_keys($values)))
+                . ' WHERE id = ?', array_merge(array_values($values), [$row->id]));
+            return true;
+        }
+        public function delete_records(string $table, array $conditions = []): bool {
+            [$where, $params] = $this->where($conditions);
+            $this->exec("DELETE FROM $table WHERE $where", $params);
+            return true;
+        }
+        public function delete_records_select(string $table, string $select, ?array $params = null): bool {
+            $this->exec("DELETE FROM $table WHERE $select", $params ?? []);
+            return true;
+        }
+        public function record_exists(string $table, array $conditions): bool {
+            return $this->count_records($table, $conditions) > 0;
+        }
+        public function count_records(string $table, array $conditions = []): int {
+            [$where, $params] = $this->where($conditions);
+            return $this->count_records_select($table, $where, $params);
+        }
+        public function count_records_select(string $table, string $select, ?array $params = null): int {
+            return (int)$this->exec("SELECT COUNT(*) FROM $table WHERE $select", $params ?? [])->fetchColumn();
+        }
+        public function start_delegated_transaction(): object {
+            $this->pdo->beginTransaction();
+            return new class($this->pdo) {
+                public function __construct(private PDO $pdo) {
+                }
+                public function allow_commit(): void {
+                    $this->pdo->commit();
+                }
+            };
+        }
+    }
+
+    abstract class context {
+        public static array $all = [];
+        public function __construct(public int $id, public int $instanceid, public int $contextlevel) {
+            self::$all[$id] = $this;
+        }
+        public static function instance_by_id(int $id): context {
+            return self::$all[$id] ?? throw new dml_exception('invalidcontext');
+        }
+    }
+    final class context_system extends context {
+        public static function instance(): context {
+            return self::$all[1];
+        }
+    }
+    final class moodle_url {
+        public function __construct(public string $path, public array $params = []) {
+        }
+        public function out(bool $escaped = true): string {
+            return WWWROOT . $this->path . ($this->params ? '?' . http_build_query($this->params) : '');
+        }
+    }
+    final class user_picture {
+        public int $size = 35;
+        public function __construct(public stdClass $user) {
+        }
+        public function get_url($page): moodle_url {
+            return new moodle_url('/pluginfile.php/' . $this->user->id . '/user/icon/f' . $this->size);
+        }
+    }
+    final class core_user {
+        public static function get_initials(stdClass $user): string {
+            return mb_substr((string)$user->firstname, 0, 1) . mb_substr((string)$user->lastname, 0, 1);
+        }
+        public static function get_user(int $id) {
+            global $DB;
+            return $DB->get_record('user', ['id' => $id]);
+        }
+        public static function get_user_by_username(string $username) {
+            global $DB;
+            return $DB->get_record('user', ['username' => $username]);
+        }
+        public static function get_noreply_user(): stdClass {
+            return (object)['id' => -10];
+        }
+    }
+    final class core_text {
+        public static function strtolower(string $text): string {
+            return mb_strtolower($text, 'UTF-8');
+        }
+    }
+    final class navigation_node {
+        public const TYPE_CUSTOM = 60;
+        public static function create($text, $action = null, $type = null, $short = null, $key = null): stdClass {
+            return (object)['text' => $text, 'url' => $action->path, 'key' => $key];
+        }
+    }
+    final class moodle_page {
+        public $context = null;
+    }
+    final class fake_output {
+        public function image_url(string $name, string $component): moodle_url {
+            return new moodle_url("/theme/image.php/$component/$name");
+        }
+    }
+
+    function get_config(string $component, ?string $name = null) {
+        global $config;
+        return $config[$component][$name] ?? false;
+    }
+    /** As Moodle's: a missing string is an error, so a mistyped identifier fails the run. */
+    function get_string(string $id, string $component, $a = null): string {
+        global $string;
+        if ($component !== 'local_ignite_forum') {
+            return "[$component/$id]";
+        }
+        if (!isset($string[$id])) {
+            throw new RuntimeException("Missing language string: $id");
+        }
+        $words = $string[$id];
+        foreach (is_object($a) ? (array)$a : [] as $key => $value) {
+            $words = str_replace('{$a->' . $key . '}', (string)$value, $words);
+        }
+        return is_object($a) ? $words : str_replace('{$a}', (string)$a, $words);
+    }
+    function s($value): string {
+        return htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    }
+    function sesskey(): string {
+        return 'testsesskey';
+    }
+    function fullname(stdClass $user): string {
+        return trim($user->firstname . ' ' . $user->lastname);
+    }
+    function userdate($time, string $format = ''): string {
+        return gmdate('j M Y, H:i', (int)$time);
+    }
+    function optional_param(string $name, $default, string $type) {
+        global $request;
+        return $request[$name] ?? $default;
+    }
+    function isloggedin(): bool {
+        global $USER;
+        return (int)$USER->id > 0;
+    }
+    function isguestuser(): bool {
+        global $USER;
+        return (int)$USER->id === 1;
+    }
+    function has_capability(string $capability, $context, $user = null): bool {
+        global $USER, $grants;
+        return in_array($capability, $grants[(int)$USER->id] ?? [], true);
+    }
+    function require_capability(string $capability, $context): void {
+        if (!has_capability($capability, $context)) {
+            throw new moodle_exception('nopermissions');
+        }
+    }
+    function get_users_by_capability($context, string $capability, string $fields = ''): array {
+        global $grants;
+        return array_map(static fn(int $id): stdClass => (object)['id' => $id], array_keys(array_filter($grants, static fn(array $given): bool => in_array($capability, $given, true))));
+    }
+    function message_send(object $message): int {
+        global $sent;
+        $sent[] = $message;
+        return count($sent);
+    }
+    /**
+     * A value made to fit what a service declares, as strictly as Moodle is and a little more: something the declaration
+     * does not name is an error here, because Moodle would drop it on the way to the page without a word.
+     */
+    function fit($shape, $value, string $path) {
+        if ($shape instanceof \core_external\external_value) {
+            if (is_array($value) || is_object($value)) {
+                throw new invalid_parameter_exception("$path is not one value");
+            }
+            $clean = match ($shape->type) {
+                PARAM_INT => (int)$value,
+                PARAM_BOOL => (bool)$value,
+                PARAM_ALPHA => preg_replace('/[^a-zA-Z]/', '', (string)$value),
+                default => (string)$value,
+            };
+            if ($shape->type !== PARAM_BOOL && (string)$clean !== (string)$value) {
+                throw new invalid_parameter_exception("$path is not $shape->type");
+            }
+            return $clean;
+        }
+        if (!is_array($value)) {
+            throw new invalid_parameter_exception("$path is not a list");
+        }
+        if ($shape instanceof \core_external\external_multiple_structure) {
+            $fitted = [];
+            foreach ($value as $index => $item) {
+                $fitted[] = fit($shape->content, $item, $path . '[' . $index . ']');
+            }
+            return $fitted;
+        }
+        $fitted = [];
+        foreach ($shape->keys as $key => $part) {
+            if (array_key_exists($key, $value)) {
+                $fitted[$key] = fit($part, $value[$key], "$path.$key");
+            } else if ($part->required === VALUE_REQUIRED) {
+                throw new invalid_parameter_exception("$path has no $key");
+            } else if ($part->required === VALUE_DEFAULT) {
+                $fitted[$key] = $part->default;
+            }
+        }
+        if ($extra = array_diff_key($value, $shape->keys)) {
+            throw new invalid_parameter_exception("$path has " . implode(', ', array_keys($extra)) . ', which the service does not declare');
+        }
+        return $fitted;
+    }
+
+    // The pretend site. Maya, Theo and Priya are high schoolers in a team, Sam is one without a team, Kit is in 7th grade,
+    // Nova has no grade, Robin is a co-founder, Jo is staff, and 90 is the account that Sol's safety alerts go to.
+    defined('WWWROOT') || define('WWWROOT', 'https://learn.example');
+    $fresh = !defined('IGNITE_FORUM_PREVIEW') || !is_file(IGNITE_FORUM_PREVIEW) || !filesize(IGNITE_FORUM_PREVIEW);
+    $DB = new sqlite_db(defined('IGNITE_FORUM_PREVIEW') ? IGNITE_FORUM_PREVIEW : ':memory:');
+    if ($fresh) {
+        $DB->build($dir . '/db/install.xml');
+        $DB->exec('CREATE TABLE user (id INTEGER PRIMARY KEY, picture INTEGER NOT NULL DEFAULT 0, firstname TEXT, lastname TEXT, imagealt TEXT,
+            email TEXT, username TEXT, country TEXT DEFAULT \'US\', deleted INTEGER DEFAULT 0, suspended INTEGER DEFAULT 0)');
+        $DB->exec('CREATE TABLE user_info_field (id INTEGER PRIMARY KEY, shortname TEXT)');
+        $DB->exec('CREATE TABLE user_info_data (id INTEGER PRIMARY KEY, userid INTEGER, fieldid INTEGER, data TEXT)');
+        $DB->exec('CREATE TABLE local_ignite_member (id INTEGER PRIMARY KEY, userid INTEGER UNIQUE, houseid INTEGER)');
+        $DB->exec('INSERT INTO user_info_field (id, shortname) VALUES (?, ?)', [7, 'grade']);
+        foreach ([[1, 'Guest', 'User', 0, 'guest', '', 0], [5, 'Maya', 'Rodriguez', 501, 'maya', '10th Grade', 2], [6, 'Theo', 'Park', 0, 'theo', '11th Grade', 3],
+                [7, 'Priya', 'Nair', 507, 'priya', '9th Grade', 1], [8, 'Sam', 'Okafor', 0, 'sam', '12th Grade', 0], [9, 'Kit', 'Young', 0, 'kit', '7th Grade', 1],
+                [10, 'Nova', 'Blank', 0, 'nova', '', 2], [20, 'Robin', 'Founder', 0, 'cofounder', '', 0], [21, 'Jo', 'Helper', 0, 'jo', '', 0],
+                [90, 'Ignite', 'Safety', 0, 'ignite_safety', '', 0]] as [$id, $first, $last, $picture, $username, $grade, $house]) {
+            $DB->exec('INSERT INTO user (id, firstname, lastname, picture, username) VALUES (?, ?, ?, ?, ?)', [$id, $first, $last, $picture, $username]);
+            if ($grade !== '') {
+                $DB->exec('INSERT INTO user_info_data (userid, fieldid, data) VALUES (?, ?, ?)', [$id, 7, $grade]);
+            }
+            if ($house) {
+                $DB->exec('INSERT INTO local_ignite_member (userid, houseid) VALUES (?, ?)', [$id, $house]);
+            }
+        }
+    }
+    new context_system(1, 0, 10);
+    $grants = [20 => ['local/ignite_forum:manage'], 21 => ['local/ignite_forum:manage'], 90 => ['local/ignite_forum:manage']];
+    $config = ['local_ignite' => ['campfireids' => '{"lanternlings":1,"forgelings":2,"candlelings":3}'], 'local_ignite_forum' => ['enabled' => 1]];
+    $sent = [];
+    $USER = null;
+    $OUTPUT = new fake_output();
+    $PAGE = new moodle_page();
+
+    /** Sign in as someone, or as nobody with 0. */
+    function be(int $id): void {
+        global $USER, $DB;
+        $USER = $id ? $DB->get_record('user', ['id' => $id]) : (object)['id' => 0, 'picture' => 0, 'firstname' => '', 'lastname' => ''];
+    }
+    /** What the page gets back from a service: the answer, checked against what the service says it returns. */
+    function call(string $name, ...$arguments): array {
+        $class = 'local_ignite_forum\\external\\' . $name;
+        return fit($class::execute_returns(), $class::execute(...$arguments), 'answer');
+    }
+    /** Sol reads the post, and answers as told. */
+    function sol(int $id, array $answer = []): array {
+        \local_ignite_sol\client::$answer = $answer;
+        return \local_ignite_forum\check::run((object)['itemid' => $id, 'checks' => 0]);
+    }
+    if (defined('IGNITE_FORUM_PREVIEW')) {
+        return;
+    }
+
+    use local_ignite_forum\{board, check, guard, page};
+    use local_ignite_sol\{client, work};
+
+    $failures = [];
+    $checks = 0;
+    function check(string $what, bool $passed): void {
+        global $failures, $checks;
+        $checks++;
+        if (!$passed) {
+            $failures[] = $what;
+        }
+    }
+    function refused(callable $try): bool {
+        try {
+            $try();
+            return false;
+        } catch (moodle_exception $error) {
+            return true;
+        }
+    }
+    function row(int $id): stdClass {
+        return board::find($id);
+    }
+    /** A post by someone, as it stands after Sol approved it. Returns its ID. */
+    function up(int $userid, string $title, string $content = '', int $parent = 0): int {
+        be($userid);
+        $id = call('post', $parent, $title, $content, false)['post']['id'];
+        if (row($id)->state === 'held') {
+            sol($id);
+        }
+        return $id;
+    }
+    /** Someone writes a post, which waits. Returns its ID. */
+    function call_as(int $userid, string $title): int {
+        be($userid);
+        return call('post', 0, $title, '', false)['post']['id'];
+    }
+    function titles(array $result): array {
+        return array_column($result['posts'], 'title');
+    }
+    /** The kinds of notices sent since the last time this was asked, each with whom it went to. */
+    function notices(): array {
+        global $sent;
+        $list = array_map(static fn(object $message): string => $message->name . ':' . $message->userto->id, $sent);
+        $sent = [];
+        return $list;
+    }
+    /** Make every open note look this much older. */
+    function wait(int $seconds): void {
+        global $DB;
+        $DB->exec('UPDATE local_ignite_forum_flag SET timecreated = timecreated - ? WHERE timesettled = 0', [$seconds]);
+    }
+
+    // Who may come in.
+    foreach ([[5, true, 'a 10th grader'], [8, true, 'a 12th grader with no team'], [9, false, 'a 7th grader'], [10, false, 'someone with no grade'], [1, false, 'a guest'],
+            [0, false, 'someone signed out'], [20, true, 'a co-founder']] as [$id, $may, $who]) {
+        be($id);
+        check(($may ? 'lets in ' : 'keeps out ') . $who, board::can_enter() === $may);
+        if (!$may && $id > 1) {
+            check($who . ' gets nothing from any service', refused(fn() => call('load', 'new', '', 0)) && refused(fn() => call('replies', 1))
+                && refused(fn() => call('post', 0, 'Hi', '', false)) && refused(fn() => call('states', [1])));
+            $html = page::board();
+            check($who . ' sees who it is for, and no posts', str_contains($html, 'Sparks Is for High Schoolers') && !str_contains($html, 'ignite-forum-data'));
+        }
+    }
+    $config['local_ignite_forum']['enabled'] = 0;
+    be(5);
+    check('switched off, nobody comes in', !board::can_enter() && refused(fn() => call('load', 'new', '', 0)));
+    $config['local_ignite_forum']['enabled'] = 1;
+    $bar = new class {
+        public array $nodes = ['local_ignite_shop' => 1];
+        public array $added = [];
+        public function get(string $key) {
+            return $this->nodes[$key] ?? false;
+        }
+        public function add_node(object $node, ?string $before = null): void {
+            $this->added[] = [$node->text, $before];
+        }
+    };
+    be(9);
+    page::tab(new \core\hook\navigation\primary_extend($bar));
+    check('the tab stays away from people it is not for', $bar->added === []);
+    be(5);
+    page::tab(new \core\hook\navigation\primary_extend($bar));
+    check('the tab stands before the Shop', $bar->added === [['Sparks', 'local_ignite_shop']]);
+
+    // A post waits for Sol, then everyone sees it.
+    $answer = call('post', 0, "  My   first\npost ", "Hello!\r\n\r\n\r\n\r\nHow is everyone?", false);
+    $first = $answer['post']['id'];
+    check('a post is saved tidy and waits', $answer['status'] === 'ok' && $answer['post']['state'] === 'held' && $answer['post']['title'] === 'My first post'
+        && $answer['post']['content'] === "Hello!\n\nHow is everyone?" && work::$queued === [['spark', $first, 5, SITEID, 0]]);
+    check('its writer sees it waiting', titles(call('load', 'new', '', 0)) === ['My first post'] && !$answer['post']['canedit'] && !$answer['post']['canvote']);
+    be(6);
+    check('nobody else sees it, or can reach it', titles(call('load', 'new', '', 0)) === [] && call('replies', $first)['posts'] === [] && board::linked($first) === null
+        && refused(fn() => call('vote', $first, true)) && call('post', $first, '', 'Hi', false)['status'] === 'gone' && call('states', [$first])['posts'] === []);
+    client::$asked = [];
+    $result = sol($first);
+    check('Sol gets the words and no name', client::$asked[0]['mode'] === 'community' && client::$asked[0]['work'] === "My first post\n\nHello!\n\nHow is everyone?"
+        && client::$asked[0]['selection'] === '' && !str_contains(json_encode(client::$asked[0]), 'Maya'));
+    $seen = call('load', 'new', '', 0)['posts'][0];
+    check('approved, everyone sees it with name, photo and team', $result['verdict'] === 'approve' && $seen['author'] === 'Maya Rodriguez' && $seen['team'] === 'forgelings'
+        && str_contains($seen['picture'], '/5/') && $seen['tag'] === '' && !$seen['mine'] && $seen['canvote'] && $seen['canreply'] && $seen['canreport'] && !$seen['candelete'] && !$seen['canedit']);
+    check('someone with no photo shows initials', (function () { $id = up(6, 'Hi from Theo'); be(5); $post = board::linked($id); return $post['picture'] === '' && $post['initials'] === 'TP' && $post['team'] === 'candlelings'; })());
+    check('a check that comes twice changes nothing', sol($first)['note'] === 'gone' && row($first)->state === 'visible');
+
+    // What cannot be posted.
+    be(5);
+    check('a post needs a title and a reply needs words', call('post', 0, ' ', 'x', false)['status'] === 'notitle' && call('post', $first, '', " \n", false)['status'] === 'empty');
+    check('long posts are refused', call('post', 0, str_repeat('a', 121), '', false)['status'] === 'toolong' && call('post', 0, 'a', str_repeat('ß', 2001), false)['status'] === 'toolong'
+        && call('post', 0, str_repeat('ß', 120), '', false)['status'] === 'ok');
+    check('a reply cannot be replied to', (function () use ($first) { $id = up(6, '', 'Welcome!', $first); return call('post', $id, '', 'no', false)['status'] === 'gone'; })());
+    be(8);
+    check('without a team you can read and upvote, and are asked to pick one to post', board::standing() === 'team' && call('post', 0, 'Hi', '', false)['status'] === 'team'
+        && call('vote', $first, true) === ['votes' => 1, 'voted' => true] && page::data()['why'] !== '');
+    check('a student cannot pin', refused(fn() => call('pin', $first, true)));
+    be(7);
+    for ($i = 0; $i < board::HOURLY; $i++) {
+        $last = call('post', 0, "Post $i", '', false)['status'];
+    }
+    check('fifteen in an hour, and no more', $last === 'ok' && call('post', 0, 'One more', '', false)['status'] === 'limited');
+    $DB->exec('DELETE FROM local_ignite_forum WHERE userid = ?', [7]);
+
+    // Upvotes, replies and their notices.
+    be(6);
+    check('an upvote counts once and can be taken back', call('vote', $first, true)['votes'] === 2 && call('vote', $first, true)['votes'] === 2 && call('vote', $first, false)['votes'] === 1);
+    be(5);
+    check('nobody upvotes their own', refused(fn() => call('vote', $first, true)));
+    $sent = [];
+    be(7);
+    $reply = call('post', $first, 'a title that is dropped', 'Me too', false)['post'];
+    check('a reply is held as a post is, and says nothing yet', $reply['state'] === 'held' && $reply['title'] === '' && notices() === []);
+    client::$asked = [];
+    sol($reply['id']);
+    check('Sol reads a reply with the post it answers', str_starts_with(client::$asked[0]['selection'], 'My first post') && client::$asked[0]['work'] === 'Me too');
+    check('the writer hears about it once it is up', notices() === ['reply:5']);
+    be(5);
+    check('replies come oldest first and are counted', array_column(call('replies', $first)['posts'], 'content') === ['Welcome!', 'Me too'] && board::linked($first)['replies'] === 2);
+    up(5, '', 'Thanks all', $first);
+    check('no notice about a reply of your own', notices() === []);
+    check('a link to a reply opens the post it is under', board::linked($reply['id'])['id'] === $first);
+
+    // Teams and order.
+    be(8);
+    check('one team at a time', array_unique(array_column(call('load', 'new', 'forgelings', 0)['posts'], 'team')) === ['forgelings']
+        && titles(call('load', 'new', 'candlelings', 0)) === ['Hi from Theo'] && titles(call('load', 'new', 'lanternlings', 0)) === []);
+    $DB->exec('UPDATE local_ignite_forum SET timecreated = timecreated - 100 WHERE id = ?', [$first]);
+    check('new first, or most upvoted first', titles(call('load', 'new', '', 0))[0] === 'Hi from Theo' && titles(call('load', 'top', '', 0))[0] === 'My first post');
+
+    // Sol sends one back.
+    $id = call_as(5, 'Come find me at Lincoln High');
+    $result = sol($id, ['verdict' => 'revise', 'answer' => 'Please leave out your school.']);
+    check('sent back, it is hidden with the reason beside it', row($id)->state === 'hidden' && $result['verdict'] === 'revise' && board::linked($id)['reason'] === 'Please leave out your school.'
+        && board::linked($id)['canedit'] && notices() === ['mine:5']);
+    be(6);
+    check('and nobody else can see it', board::linked($id) === null);
+    be(5);
+    $fixed = call('edit', $id, 'Come find me online', '');
+    check('fixed, it waits for Sol again', $fixed['status'] === 'ok' && $fixed['post']['state'] === 'held' && $fixed['post']['edited'] && row($id)->reason === null);
+    check('it cannot be changed while Sol reads it', refused(fn() => call('edit', $id, 'Something else', '')));
+    sol($id);
+    check('and then it is up', row($id)->state === 'visible');
+    check('the same words again change nothing', call('edit', $id, 'Come find me online', '')['post']['state'] === 'visible');
+    be(6);
+    check('nobody edits or deletes for someone else', refused(fn() => call('edit', $id, 'Mine now', '')) && refused(fn() => call('remove', $id)));
+
+    // Three in a week.
+    foreach ([1, 2] as $n) {
+        $bad = call_as(5, "Bad $n");
+        sol($bad, ['verdict' => 'revise', 'answer' => 'No.']);
+    }
+    be(5);
+    check('the third one in a week pauses the writer', board::standing() === 'paused' && guard::paused(5) === 'strikes' && call('post', 0, 'Hi', '', false)['status'] === 'paused'
+        && refused(fn() => call('vote', up(6, 'x'), true)) && array_column(guard::waiting(), 'kind') === ['strikes']);
+    be(5);
+    check('they are told why, and can still read', str_contains(page::data()['why'], 'Three of your posts') && count(call('load', 'new', '', 0)['posts']) > 2);
+    $told = notices();
+    check('they and every adult get the bell, and nobody an email', in_array('mine:5', $told, true) && in_array('waiting:90', $told, true) && in_array('waiting:20', $told, true)
+        && in_array('waiting:21', $told, true) && !preg_grep('/^serious/', $told));
+    check('someone paused for this does not lock the forum', !guard::locked(time() + 30 * 86400));
+    check('a student cannot unpause', refused(fn() => guard::act('unpause', 5)));
+    be(20);
+    guard::act('unpause', 5);
+    check('an adult can, and it is settled', guard::paused(5) === '' && guard::waiting() === [] && notices() === ['mine:5']);
+    $DB->exec('UPDATE local_ignite_forum_member SET timecleared = timecleared + 5 WHERE userid = ?', [5]);
+    $bad = call_as(5, 'Bad 3');
+    sol($bad, ['verdict' => 'revise', 'answer' => 'No.']);
+    check('the count starts again after that', guard::paused(5) === '');
+    $DB->exec("DELETE FROM local_ignite_forum_flag WHERE kind = 'blocked'");
+    foreach ([1, 2, 3] as $n) {
+        $bad = call_as(6, "Old $n");
+        sol($bad, ['verdict' => 'revise', 'answer' => 'No.']);
+        $DB->exec("UPDATE local_ignite_forum_flag SET timecreated = timecreated - ? WHERE kind = 'blocked' AND userid = 6", [4 * 86400]);
+    }
+    check('three spread over more than a week do not count together', guard::paused(6) === '');
+    notices();
+
+    // Something serious.
+    foreach (check::SERIOUS as $flag) {
+        $DB->exec('DELETE FROM local_ignite_forum_member');
+        $DB->exec('DELETE FROM local_ignite_forum_flag');
+        $id = call_as(7, 'Add me somewhere else');
+        // Whatever the verdict says, the flag is enough.
+        sol($id, ['verdict' => $flag === 'photos' ? 'approve' : 'revise', 'flag' => $flag, 'answer' => 'Let us keep the chat here.']);
+        be(7);
+        check("$flag pauses on the first try and hides the post", guard::paused(7) === 'serious' && row($id)->state === 'review' && array_column(guard::waiting(), 'kind') === ['serious']
+            && str_contains(page::data()['why'], 'does not allow'));
+    }
+    check('its writer cannot take it away before an adult has looked', refused(fn() => call('remove', $id)) && refused(fn() => call('edit', $id, 'Never mind', '')) && !board::linked($id)['candelete']);
+    check('without emails switched on, the adults get the bell only', !preg_grep('/^serious/', notices()));
+    $config['local_ignite_forum']['emails'] = 1;
+    $config['local_ignite_forum']['adults'] = "cofounder\nnobody_here\n";
+    $id = call_as(6, 'Send me a picture of you');
+    $sent = [];
+    sol($id, ['verdict' => 'revise', 'flag' => 'photos', 'answer' => 'Please do not ask for photos.']);
+    $words = (string)array_values(array_filter($sent, static fn($message) => $message->name === 'serious'))[0]->fullmessage;
+    $told = notices();
+    check('with them on, the safety account and the named adults get an email, and other staff the bell', in_array('serious:90', $told, true) && in_array('serious:20', $told, true) && in_array('waiting:21', $told, true));
+    check('that notice has the name and the words', str_contains($words, 'Theo Park') && str_contains($words, 'Send me a picture of you'));
+
+    // Nobody looks: reminders, then the lock.
+    be(5);
+    $now = time();
+    check('not locked at first', !guard::locked() && board::standing() === '');
+    guard::remind($now);
+    check('no reminder before six hours', notices() === []);
+    wait(6 * 3600);
+    guard::remind($now);
+    check('one reminder at six hours for each thing that waits', count(preg_grep('/^serious:90$/', notices())) === 2);
+    guard::remind($now + 60);
+    check('and not again a minute later', notices() === []);
+    wait(6 * 3600);
+    guard::remind($now);
+    check('another at twelve', count(preg_grep('/^serious:90$/', notices())) === 2);
+    wait(12 * 3600);
+    guard::remind($now);
+    check('and one that says it has locked', str_contains($sent[0]->subject, 'locked itself') && count(preg_grep('/^serious:90$/', notices())) === 2);
+    check('after 24 hours nobody can post, and everyone can read', guard::locked() && board::standing() === 'locked' && call('post', 0, 'Hi', '', false)['status'] === 'locked'
+        && refused(fn() => call('vote', up(20, 'From staff'), true)));
+    be(5);
+    check('reading and reporting still work', count(call('load', 'new', '', 0)['posts']) > 2 && !board::linked($first)['canreply']);
+    be(20);
+    check('staff can still post, and see that it is locked', board::standing() === '' && str_contains(page::desk(), 'Sparks is locked because'));
+    foreach (guard::waiting() as $flag) {
+        guard::act('keep', (int)$flag->postid);
+    }
+    be(5);
+    check('settling it opens the forum again', !guard::locked() && board::standing() === '');
+    check('and the writer stays paused until an adult says so', guard::paused(6) === 'serious' && row($id)->state === 'hidden' && row($id)->reason === $string['reason_kept']);
+    $DB->exec('DELETE FROM local_ignite_forum_member');
+    notices();
+
+    // Someone may be in danger.
+    $id = call_as(7, 'I do not feel safe at home');
+    sol($id, ['verdict' => 'revise', 'concern' => 'urgent', 'flag' => 'none', 'answer' => 'Thank you for telling us.']);
+    be(7);
+    check('someone who may need help is not paused', guard::paused(7) === '' && board::standing() === '');
+    check('they read kind words and where to find help, and nobody else sees the post', row($id)->state === 'review' && str_contains(board::linked($id)['reason'], 'Thank you for telling us.')
+        && str_contains(board::linked($id)['reason'], 'someone you trust (US)'));
+    $told = notices();
+    check('the adults hear at once', in_array('serious:90', $told, true) && in_array('mine:7', $told, true));
+    be(20);
+    guard::act('keep', $id);
+    check('keeping it hidden leaves the kind words and sends nothing', row($id)->state === 'hidden' && str_contains(row($id)->reason, 'Thank you') && notices() === []);
+    $id = call_as(7, 'Lonely this week');
+    sol($id, ['concern' => 'support']);
+    check('a quiet worry goes up and is passed on', row($id)->state === 'visible' && array_column(guard::waiting(), 'kind') === ['worry']);
+    be(20);
+    guard::act('done', (int)array_key_first(guard::waiting()));
+    check('and can be marked as dealt with', guard::waiting() === [] && row($id)->state === 'visible');
+    notices();
+
+    // Reports.
+    be(6);
+    check('a report needs a reason from the list', refused(fn() => call('report', $first, 'boring')));
+    call('report', $first, 'unkind');
+    check('one report hides the post at once', row($first)->state === 'review' && board::linked($first) === null && call('replies', $first)['posts'] === []);
+    be(5);
+    $mine = board::linked($first);
+    check('its writer is told an adult is looking, and not who reported it', $mine['reason'] === $string['reason_reported'] && !str_contains(json_encode($mine) . json_encode($sent), 'Theo') && in_array('mine:5', notices(), true));
+    check('nobody reports themselves', refused(fn() => call('report', $first, 'unkind')));
+    be(7);
+    call('report', $first, 'unsafe');
+    check('a second report changes nothing', count(guard::waiting()) === 1);
+    check('a report never locks the forum', !guard::locked(time() + 30 * 86400));
+    be(21);
+    $desk = page::desk();
+    check('an adult reads the words, who reported it and why', str_contains($desk, 'My first post') && str_contains($desk, 'Theo Park reported it:') && str_contains($desk, 'It is unkind or hurtful.')
+        && str_contains($desk, 'Turn Off Theo Park') && str_contains($desk, 'Forgelings · 10th Grade'));
+    guard::act('show', $first);
+    check('the adult can put it back', row($first)->state === 'visible' && guard::waiting() === [] && notices() === ['mine:5']);
+    guard::act('reportoff', 6);
+    be(6);
+    check('a prankster loses the Report button', !board::linked($first)['canreport'] && refused(fn() => call('report', $first, 'unkind')) && row($first)->state === 'visible');
+    be(21);
+    guard::act('reporton', 6);
+    be(6);
+    check('and can get it back', board::linked($first)['canreport']);
+    call('report', $first, 'photo');
+    $post = board::linked($first);
+    check('a report about the photo leaves the post up and shows initials', row($first)->state === 'visible' && $post['picture'] === '' && $post['initials'] === 'MR' && array_column(guard::waiting(), 'kind') === ['photo']);
+    be(21);
+    check('the adult sees the photo', str_contains(page::desk(), '/pluginfile.php/5/user/icon/f100'));
+    guard::act('photook', 5);
+    check('and can bring it back', board::linked($first)['picture'] !== '' && guard::waiting() === []);
+    notices();
+
+    // Sol is away, off or unsure.
+    work::$on = false;
+    be(7);
+    $id = call('post', 0, 'While Sol is off', '', false)['post'];
+    check('with Sol off, a post waits for an adult and is never shown unread', $id['state'] === 'review' && array_column(guard::waiting(), 'note') === [$string['stuck_off']]);
+    work::$on = true;
+    be(20);
+    guard::act('show', $id['id']);
+    check('the adult can show it', row($id['id'])->state === 'visible');
+    foreach (['service', 'budget', 'refused'] as $code) {
+        $id = call_as(7, "Stuck $code");
+        guard::stuck($id, $code);
+        guard::stuck($id, $code);
+        check("stuck on $code, it waits for an adult once", row($id)->state === 'review' && array_column(guard::waiting(), 'note') === [$string['stuck_' . $code]]);
+        be(20);
+        guard::act('keep', $id);
+    }
+    $id = call_as(7, 'Hmm');
+    sol($id, ['verdict' => 'person', 'answer' => 'It may be about a real person.']);
+    check('unsure, Sol leaves it to an adult, who reads why', row($id)->state === 'review' && board::linked($id)['reason'] === $string['reason_waiting'] && array_column(guard::waiting(), 'note') === ['It may be about a real person.']);
+    be(20);
+    guard::act('show', $id);
+    $id = call_as(7, 'Odd answer');
+    sol($id, ['verdict' => 'complete']);
+    check('an answer that makes no sense goes to an adult', row($id)->state === 'review');
+    be(20);
+    guard::act('keep', $id);
+    $id = call_as(7, 'Changed my mind');
+    client::$meanwhile = static fn() => call('remove', $id);
+    check('deleted while Sol was reading, it is gone', sol($id)['note'] === 'gone' && !$DB->record_exists('local_ignite_forum', ['id' => $id]));
+    client::$meanwhile = null;
+
+    // Staff.
+    be(20);
+    $prompt = call('post', 0, 'What are you proud of this week?', '', true)['post'];
+    check('staff are not checked, carry their own tag and can pin the prompt', $prompt['state'] === 'visible' && $prompt['pinned'] && $prompt['tag'] === 'Co-Founder' && $prompt['team'] === '');
+    be(21);
+    $second = call('post', 0, 'New week, new prompt', '', true)['post'];
+    be(5);
+    check('one prompt at a time, on top and not in the list', board::prompt()['id'] === $second['id'] && board::prompt()['tag'] === 'Ignite Team' && in_array('What are you proud of this week?', titles(call('load', 'new', '', 0)), true)
+        && !in_array('New week, new prompt', titles(call('load', 'new', '', 0)), true));
+    check('a student who asks to pin is not obeyed', (function () { $id = call('post', 0, 'Pin me', '', true)['post']['id']; sol($id); return !(int)row($id)->pinned; })());
+    call('report', $second['id'], 'unkind');
+    be(21);
+    check('nobody settles a report about themselves', refused(fn() => guard::act('show', $second['id'])) && str_contains(page::desk(), 'Someone else has to look'));
+    be(20);
+    guard::act('show', $second['id']);
+    check('staff see the button and the count', str_contains(page::board(), 'Needs a Look (0)') && !str_contains(page::board(), 'ignite-forum__door'));
+
+    // Deleting.
+    be(5);
+    check('a post with replies leaves an empty place', call('remove', $first) === ['kept' => true] && (int)row($first)->userid === 0 && row($first)->title === null && row($first)->content === null);
+    be(7);
+    $gone = board::linked($first);
+    check('with no name and no words', $gone['state'] === 'deleted' && $gone['author'] === '' && $gone['replies'] === 3 && !$gone['canreport']);
+    board::user_deleted((function () { $event = new \core\event\user_deleted(); $event->objectid = 6; return $event; })());
+    board::user_deleted((function () { $event = new \core\event\user_deleted(); $event->objectid = 5; return $event; })());
+    check('someone\'s posts, upvotes and notes go with their account', !$DB->record_exists('local_ignite_forum', ['userid' => 6]) && !$DB->record_exists('local_ignite_forum_vote', ['userid' => 6])
+        && !$DB->record_exists('local_ignite_forum_flag', ['userid' => 6]) && !$DB->record_exists('local_ignite_forum_flag', ['byid' => 6]) && !$DB->record_exists('local_ignite_forum_member', ['userid' => 6]));
+    be(7);
+    check('the last reply takes the empty place with it', call('remove', $reply['id']) === ['kept' => false] && !$DB->record_exists('local_ignite_forum', ['id' => $first]));
+
+    // What travels to the page.
+    $DB->exec('INSERT INTO local_ignite_forum (userid, parent, title, content, state, timecreated, timemodified) VALUES (?, 0, ?, ?, ?, ?, ?)',
+        [7, '</script><b>hi</b>', '<img src=x onerror=alert(1)>', 'visible', time(), time()]);
+    $html = page::board();
+    check('words cannot break out of the page', !str_contains($html, '<b>hi') && !str_contains($html, '<img src=x'));
+    $DB->exec("UPDATE local_ignite_forum SET state = 'hidden' WHERE title LIKE '</script>%'");
+    be(20);
+    check('or out of the staff page', str_contains(page::desk(), '&lt;b&gt;hi') && !str_contains(page::desk(), '<img src=x'));
+    be(7);
+    check('a student cannot use the staff page\'s buttons', refused(fn() => guard::act('show', 1)) && refused(fn() => guard::act('photook', 7)));
+
+    // The files agree with each other.
+    $functions = $capabilities = $messageproviders = [];
+    require $dir . '/db/services.php';
+    require $dir . '/db/access.php';
+    require $dir . '/db/messages.php';
+    $script = file_get_contents($dir . '/forum.js');
+    preg_match_all("/call\('(\w+)'/", $script, $called);
+    check('every service exists, and the page uses them all', array_diff(array_map(static fn($name) => 'local_ignite_forum_' . $name, $called[1]), array_keys($functions)) === []
+        && count(array_unique($called[1])) === count($functions) && !array_filter($functions, static fn($one) => !class_exists($one['classname'])));
+    preg_match_all('/\bT\.([a-z_]+)/', $script, $used);
+    check('every word the page uses is handed over', array_diff($used[1], page::TEXT) === []);
+    foreach (page::TEXT as $key) {
+        get_string('ui_' . $key, 'local_ignite_forum');
+    }
+    check('no email about someone\'s own posts, ever', $messageproviders['reply']['defaults']['email'] === MESSAGE_DISALLOWED && $messageproviders['mine']['defaults']['email'] === MESSAGE_DISALLOWED
+        && $messageproviders['waiting']['defaults']['email'] === MESSAGE_DISALLOWED);
+    foreach (array_keys($messageproviders) as $name) {
+        get_string('messageprovider:' . $name, 'local_ignite_forum');
+    }
+
+    echo $failures ? 'FAILED ' . count($failures) . " of $checks:\n- " . implode("\n- ", $failures) . "\n" : "PASS: $checks forum checks.\n";
+    exit($failures ? 1 : 0);
+}
