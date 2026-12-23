@@ -54,9 +54,8 @@ if ($template === 'local_ignite/campfire_home') {
     $data['forum'] = $forum;
     $forum = '';
 }
+$intro = $template === 'local_ignite/campfire_chooser' && class_exists(\local_ignite_forum\page::class) ?
+    \local_ignite_forum\page::intro($forum !== '') : '';
 echo $OUTPUT->header();
-if ($forum !== '' && $template === 'local_ignite/campfire_chooser') {
-    echo \local_ignite_forum\page::intro();
-}
-echo $OUTPUT->render_from_template($template, $data) . $forum;
+echo $intro . $OUTPUT->render_from_template($template, $data) . $forum;
 echo $OUTPUT->footer();

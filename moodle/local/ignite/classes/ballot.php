@@ -8,24 +8,43 @@ defined('MOODLE_INTERNAL') || die();
 /**
  * The vote on a Match that has ended, held on the Match's own card. Staff look through the entries and put up the ones people may
  * choose from, without names. Everyone who can see the Match has one vote, and the students' votes and the staff's count for half each.
- * It is over once first place is given.
+ * It closes by itself two weeks after it opens, or sooner if first place is given.
  */
 final class ballot {
     /** Site roles whose votes count as staff's, besides site administrators. */
     private const STAFF = ['manager', 'ignite_course_developer', 'ignite_manas_course_developer_viewer'];
+
+    /** How long people can vote. */
+    private const DAYS = 14;
 
     /** Whether the upgrade that adds the tables has run. */
     public static function installed(): bool {
         return (bool)get_config('local_ignite', 'matchvotes');
     }
 
-    /** Where an ended Match is: '' with no vote to hold or a winner already, 'soon' until staff put entries up, then 'vote'. */
+    /** The last minute of voting: 11:59 PM in Campfire time, two weeks after the day the vote opened. */
+    public static function deadline(int $opened): int {
+        return (new \DateTimeImmutable('@' . $opened))->setTimezone(new \DateTimeZone(campfire::TIMEZONE))
+            ->modify('+' . self::DAYS . ' days')->setTime(23, 59)->getTimestamp();
+    }
+
+    /** When the vote on a Match closes, or 0 before it opens. It opens at the Match's deadline, or when the first entry goes up after that. */
+    public static function closes(\stdClass $match, int $cmid): int {
+        global $DB;
+        $first = self::installed() ? (int)$DB->get_field_sql('SELECT MIN(timecreated) FROM {local_ignite_ballot} WHERE cmid = ?', [$cmid]) : 0;
+        return $first ? self::deadline(max($first, (int)($match->duedate ?: $match->cutoffdate))) : 0;
+    }
+
+    /** Where an ended Match is: '' with no vote to hold or a winner already, 'soon' until staff put entries up, 'vote', and 'count' once voting has closed. */
     public static function stage(\stdClass $match, int $cmid): string {
         global $DB;
         $closes = (int)($match->duedate ?: $match->cutoffdate);
         if (!self::installed() || !$closes || $closes > time() ||
                 $DB->record_exists('local_ignite_winner', ['cmid' => $cmid, 'place' => 1])) {
             return '';
+        }
+        if (($last = self::closes($match, $cmid)) && $last <= time()) {
+            return 'count';
         }
         return self::entries($cmid) ? 'vote' : ($DB->record_exists('assign_submission',
             ['assignment' => $match->id, 'latest' => 1, 'status' => 'submitted']) ? 'soon' : '');
@@ -96,18 +115,25 @@ final class ballot {
         }
     }
 
-    /** One vote each, for someone else's entry. Voting again moves the vote. */
-    public static function cast(\stdClass $match, int $cmid, int $ballotid, int $userid): void {
+    /**
+     * One vote each, for someone else's entry, and it stays as it is. False for someone who has voted already.
+     * Someone whose entry of choice is no longer there may vote again.
+     */
+    public static function cast(\stdClass $match, int $cmid, int $ballotid, int $userid): bool {
         global $DB;
         $entry = self::stage($match, $cmid) === 'vote' ? self::entries($cmid)[$ballotid] ?? null : null;
         if (!$entry || (int)$entry->userid === $userid) {
             throw new \moodle_exception('ballot_closed', 'local_ignite');
         }
-        access::locked('user:' . $userid, static function() use ($DB, $cmid, $ballotid, $userid) {
+        return access::locked('user:' . $userid, static function() use ($DB, $cmid, $ballotid, $userid): bool {
+            if (isset(self::entries($cmid)[self::choice($cmid, $userid)])) {
+                return false;
+            }
             $vote = ['ballotid' => $ballotid, 'staff' => (int)self::staff($userid), 'timemodified' => time()];
             $id = $DB->get_field('local_ignite_vote', 'id', ['cmid' => $cmid, 'userid' => $userid]);
             $id ? $DB->update_record('local_ignite_vote', (object)(['id' => $id] + $vote)) :
                 $DB->insert_record('local_ignite_vote', (object)(['cmid' => $cmid, 'userid' => $userid] + $vote));
+            return true;
         });
     }
 
@@ -143,22 +169,25 @@ final class ballot {
     /** The page people vote on: the entries by number, with no names. */
     public static function data(int $cmid, string $title, int $userid): array {
         $choice = self::choice($cmid, $userid);
+        $rows = self::entries($cmid);
         $entries = [];
-        foreach (array_values(self::entries($cmid)) as $index => $row) {
+        foreach (array_values($rows) as $index => $row) {
             $files = get_file_storage()->get_area_files(\context_system::instance()->id, 'local_ignite', 'ballot', $row->id, 'filename', false);
             $entries[] = self::card((int)$row->id, $index + 1, array_values(array_map(static fn(\stored_file $file): string =>
                 \moodle_url::make_pluginfile_url($file->get_contextid(), 'local_ignite', 'ballot', (int)$row->id, '/',
-                    $file->get_filename())->out(false), $files)), (int)$row->id === $choice, (int)$row->userid === $userid);
+                    $file->get_filename())->out(false), $files)), (int)$row->id === $choice, (int)$row->userid === $userid, isset($rows[$choice]));
         }
         return ['title' => get_string('ballot_title', 'local_ignite', $title), 'lead' => get_string('ballot_lead', 'local_ignite'),
+            // The script puts the entry's name in place of the #.
+            'sure' => get_string('ballot_suretext', 'local_ignite', '#'),
             'entries' => $entries];
     }
 
-    public static function card(int $id, int $number, array $pictures, bool $chosen, bool $own): array {
+    public static function card(int $id, int $number, array $pictures, bool $chosen, bool $own, bool $voted): array {
         $name = get_string('ballot_entry', 'local_ignite', $number);
         return ['id' => $id, 'name' => $name, 'pictures' => array_map(static fn(string $url): array => ['picture' => $url], $pictures),
             'chosen' => $chosen, 'tag' => $chosen || $own ? get_string($own ? 'ballot_own' : 'ballot_chosen', 'local_ignite') : '',
-            'canvote' => !$chosen && !$own, 'label' => get_string('ballot_votefor', 'local_ignite', $name)];
+            'canvote' => !$voted && !$own, 'label' => get_string('ballot_votefor', 'local_ignite', $name)];
     }
 
     /** A picture on that page, for someone who may see the Match, while the vote is on. */

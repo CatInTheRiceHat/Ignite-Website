@@ -644,9 +644,10 @@ namespace {
     be(5);
     check('a high schooler has it on the Campfire page, with its styles', str_contains(page::section(), 'id="forum"') && $PAGE->requires->sheets === ['/local/ignite_forum/forum.css']);
     be(8);
-    check('and so does one who has not picked a Campfire, who also reads what it is', str_contains(page::section(), 'id="forum"') && str_contains(page::intro(), 'Talk with high schoolers'));
+    check('and so does one who has not picked a Campfire, who also reads what it is', str_contains(page::section(), 'id="forum"') && str_contains(page::intro(true), 'Talk with high schoolers'));
     be(9);
-    check('a 7th grader does not', page::intro() === '');
+    check('a 7th grader reads about the teams instead, with nothing about the forum', page::section() === '' && str_contains(page::intro(false), '>Campfire</h2><p>Pick your team and earn Team XP together.</p>')
+        && !str_contains(page::intro(false), 'high schoolers'));
     be(5);
     // The two places on the Campfire page that show it, and no tab of its own.
     check('the Campfire page shows it', str_contains(file_get_contents($dir . '/../ignite/passport.php'), '\local_ignite_forum\page::section(')

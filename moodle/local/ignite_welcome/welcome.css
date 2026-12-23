@@ -35,8 +35,7 @@
 .iw-look { position: relative; overflow: hidden; border-radius: 12px; background: #fff8f0; color: #1a1a2e; }
 .iw-look--campfire { background: #0c1225; color: #fff; }
 .iw-look--shop { background: #fdf0d5; }
-/* The board's wooden frame stays put while the camera moves over the cork inside it. */
-.iw-look--matches { border: 9px solid #8a5a34; border-radius: 14px; background: #dfb588; }
+.iw-look--matches { background: #fee7ce; }
 .iw-page { position: absolute; inset: 0; isolation: isolate; display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: .6em; transform-origin: 0 0; }
 .iw-page img { max-width: none; }
@@ -50,12 +49,38 @@
 .iw-look--courses .iw-item strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; height: 3.75em; }
 .iw-item span { display: flex; align-items: center; gap: .3em; margin: .3em .8em .7em; font: 700 .64em/1.3 Nunito, sans-serif; }
 .iw-item__icon { width: 1.1em; height: 1.3em; object-fit: contain; }
-/* Matches hang on their board by an orange pin. Where a Match has no picture, the whole of Sol shows instead. */
-.iw-look--matches .iw-item { position: relative; overflow: visible; border: 0; }
-.iw-look--matches .iw-item::before { content: ""; position: absolute; top: -.2em; left: 50%; width: .8em; height: .8em; margin-left: -.4em;
+/* The Matches board is as big as what hangs on it, with the title above it in line with its frame. */
+.iw-look--matches .iw-page { display: grid; align-content: center; justify-items: start; }
+.iw-look--matches .iw-page__title { width: auto; }
+.iw-look--matches .iw-row { padding: .8em; border: .5em solid #8a5a34; border-radius: 1em;
+    background: #dfb588 url("../ignite/pix/matches/board.jpg") center / cover padding-box; }
+/* Each Match hangs by an orange pin. Where it has no picture, the whole of Sol shows instead. */
+.iw-look--matches .iw-item { position: relative; overflow: visible; width: 7.6em; border: 0; background: none; }
+.iw-look--matches .iw-item::before { content: ""; position: absolute; z-index: 1; top: -.2em; left: 50%; width: .8em; height: .8em; margin-left: -.4em;
     border: .12em solid #fff; border-radius: 50%; background: #f07b2a; }
+.iw-sheet { flex: 1; display: flex; flex-direction: column; border-radius: .7em; background: #fff; text-align: center; transition: background-color .9s; }
 .iw-look--matches .iw-item__photo { border-radius: .7em .7em 0 0; }
 .iw-look--matches .iw-item__photo[src$="/sol"] { background: #fff1e4; object-fit: contain; }
+/* A Match on its own is shown large, with its picture beside the words, as on the real board. */
+.iw-look--matches .iw-item:only-child { width: 24em; }
+.iw-item:only-child .iw-sheet { display: grid; grid-template: 1fr auto auto 1fr / 13.2em 1fr; }
+.iw-look--matches .iw-item:only-child .iw-item__photo { grid-row: 1 / -1; height: 7.6em; border-radius: .7em 0 0 .7em; }
+.iw-look--matches .iw-item:only-child strong { grid-area: 2 / 2; margin: 0 .8em; font-size: 1.25em; }
+.iw-look--matches .iw-item:only-child span { grid-area: 3 / 2; margin: .7em .5em 0; padding: .6em 0; font-size: .8em; }
+.iw-item:only-child .iw-vote { font-size: 1.25em; }
+/* Once its Match has ended, a sheet fades into the vote: navy with white words, and a button where the prize was. */
+.iw-sheet--vote { background: #1a1a2e; }
+.iw-look--matches .iw-sheet--vote .iw-item__photo[src$="/sol"] { background: none; }
+/* The words change over quickly halfway through, so they can be read all along. */
+.iw-sheet strong { transition: color .2s .3s; }
+.iw-sheet--vote strong { color: #fff; }
+.iw-look--matches .iw-item span { position: relative; display: block; text-wrap: balance; transition: color .3s; }
+.iw-look--matches .iw-sheet--vote span { color: transparent; }
+.iw-sheet .iw-item__icon { margin-right: .3em; vertical-align: -.3em; transition: opacity .3s; }
+.iw-sheet--vote .iw-item__icon { opacity: 0; }
+.iw-vote { position: absolute; inset: 0; width: fit-content; height: fit-content; margin: auto; padding: .35em 1em; border-radius: 2em; background: #f07b2a;
+    color: #fff; white-space: nowrap; opacity: 0; transition: opacity .5s .4s; }
+.iw-sheet--vote .iw-vote { opacity: 1; }
 /* Each flame grows out of its logs to the size the script gives it. */
 .iw-look--campfire .iw-item { overflow: visible; border: 0; background: none; text-align: center; }
 .iw-look--campfire .iw-item strong { margin: .5em 0 .4em; font-size: .82em; }

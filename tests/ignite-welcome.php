@@ -202,10 +202,11 @@ namespace {
     check(array_column($looks['courses']['items'], 'note') === ['6 Weeks', 'Life Skills', '6 Weeks'], 'a course with no length shows its topic');
     check(array_column($looks['campfire']['items'], 'name') === ['Lanternlings', 'Forgelings', 'Candlelings'], 'all three Campfires are shown');
     check(array_column($looks['matches']['items'], 'name') === ['The Hoodie Match', 'Name Our Mascot'], 'the Matches on the board are shown, without its votes');
+    check($looks['matches']['vote'] === 'Cast Vote', 'the vote a Match turns into has the button of the real one');
     check(array_column($looks['matches']['items'], 'image') === ['https://learn.example/hoodie.jpg', '/local_ignite/sol'], 'Sol stands in for a Match with no picture');
     check(array_column($looks['shop']['items'], 'name') === ['Burning Questions Notebook', 'Sol Mate', 'Carry the Torch Tote']
         && array_column($looks['shop']['items'], 'note') === ['250 Embers', '250 Embers', '500 Embers'], 'the notebook, plush and tote are shown at the Shop’s prices');
-    $pictures = array_merge([$looks['campfire']['back'], $looks['campfire']['logs'], $looks['matches']['back'], $looks['shop']['icon']],
+    $pictures = array_merge([$looks['campfire']['back'], $looks['campfire']['logs'], $looks['matches']['icon'], $looks['shop']['icon']],
         array_column($looks['campfire']['items'], 'image'), array_column($looks['shop']['items'], 'image'));
     check(!array_filter($pictures, static fn($src) => !glob(PLUGIN . '/../ignite/pix/' . substr($src, strlen('/local_ignite/')) . '.*')),
         'every picture from the plugin is there');

@@ -19,8 +19,9 @@ $PAGE->set_context(context_system::instance());
 $PAGE->set_url('/local/ignite/ballot.php', ['id' => $id]);
 if (data_submitted()) {
     require_sesskey();
-    ballot::cast($match, $id, required_param('entry', PARAM_INT), $userid);
-    redirect($PAGE->url, get_string('ballot_done', 'local_ignite'), null, \core\output\notification::NOTIFY_SUCCESS);
+    $cast = ballot::cast($match, $id, required_param('entry', PARAM_INT), $userid);
+    redirect($PAGE->url, get_string($cast ? 'ballot_done' : 'ballot_already', 'local_ignite'), null,
+        $cast ? \core\output\notification::NOTIFY_SUCCESS : \core\output\notification::NOTIFY_INFO);
 }
 $data = ballot::data($id, html_entity_decode(strip_tags($cm->get_formatted_name()), ENT_QUOTES), $userid);
 $PAGE->set_pagelayout('standard');

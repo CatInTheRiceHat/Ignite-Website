@@ -6,6 +6,7 @@ defined('MOODLE_INTERNAL') || die();
 $string['pluginname'] = 'Ignite Forum';
 $string['title'] = 'Campfire';
 $string['lead'] = 'Talk with high schoolers from every team. Share a win, ask a question or just say hi.';
+$string['lead_teams'] = 'Pick your team and earn Team XP together.';
 $string['ignite_forum:manage'] = 'Settle reports, see hidden posts and pin the prompt in the high school forum';
 $string['notavailable'] = 'That is not available here.';
 $string['notyourown'] = 'Someone else has to look at this one, because it is about you.';
@@ -27,7 +28,7 @@ $string['adults_desc'] = 'Usernames, one on each line. The person who handles So
 $string['standing_locked'] = 'The Campfire forum is read-only right now. An Ignite adult has something to check first.';
 $string['standing_paused_strikes'] = 'Three of your posts were sent back this week, so posting is off until an Ignite adult takes a look. You can still read everything.';
 $string['standing_paused_serious'] = 'Posting is off until an Ignite adult looks at something you wrote. The Campfire forum does not allow moving a chat somewhere private, asking for photos, or anything sexual. You can still read everything.';
-$string['standing_team'] = 'Pick a Campfire first, then you can post. Your team shows next to your name.';
+$string['standing_team'] = 'Pick a team Campfire first, then you can post. Your team shows next to your name.';
 
 // What a writer reads beside a post that others cannot see.
 $string['reason_plain'] = 'Something in it is not safe to share here. Change it and send it again.';
@@ -180,7 +181,7 @@ $string['ui_left'] = '{n} characters left';
 $string['ui_dopin'] = 'Pin';
 $string['ui_unpin'] = 'Unpin';
 $string['ui_linked'] = 'The Post You Opened';
-$string['ui_join'] = 'Pick a Campfire';
+$string['ui_join'] = 'Pick a Team Campfire';
 $string['ui_error_empty'] = 'Write something first.';
 $string['ui_error_notitle'] = 'Give your post a title.';
 $string['ui_error_notopic'] = 'Pick a tag for your post.';
@@ -189,7 +190,7 @@ $string['ui_error_limited'] = 'You have posted a lot in the last hour. Try again
 $string['ui_error_gone'] = 'That post is no longer there. Reload the page to see the latest.';
 $string['ui_error_locked'] = 'The Campfire forum is read-only right now. Reload the page to see why.';
 $string['ui_error_paused'] = 'Posting is off for you right now. Reload the page to see why.';
-$string['ui_error_team'] = 'Pick a Campfire first, then you can post.';
+$string['ui_error_team'] = 'Pick a team Campfire first, then you can post.';
 $string['ui_error_failed'] = 'That did not go through. Check your connection and try again.';
 $string['ui_error_choose'] = 'Choose what is wrong first.';
 

@@ -97,9 +97,17 @@ final class page {
         ];
     }
 
-    /** What the forum is, for the top of the page where someone picks their Campfire. After that the page speaks for itself. */
-    public static function intro(): string {
-        return board::can_enter() ? '<header class="ignite-forum-intro"><h2>' . self::text('title') . '</h2><p>' . self::text('lead') . '</p></header>' : '';
+    /**
+     * The heading of the page where someone picks their Campfire. After that the page speaks for itself.
+     * Its line is about the forum only when the forum is on the page, so middle schoolers read about the teams instead.
+     */
+    public static function intro(bool $forum): string {
+        global $PAGE;
+        if (!board::enabled()) {
+            return '';
+        }
+        $PAGE->requires->css(self::styles());
+        return '<header class="ignite-forum-intro"><h2>' . self::text('title') . '</h2><p>' . self::text($forum ? 'lead' : 'lead_teams') . '</p></header>';
     }
 
     /** The forum itself. */

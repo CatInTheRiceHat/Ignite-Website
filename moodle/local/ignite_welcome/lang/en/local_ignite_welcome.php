@@ -36,7 +36,7 @@ $string['step_campfire_text'] = 'A Campfire is your team. Choose one, and the XP
     . 'Teams compete for the Campfire Cup every month, and their place earns members Embers.';
 $string['step_matches'] = 'Matches';
 $string['step_matches_text'] = 'Matches are contests between Ignite students. Send in your entry before the deadline, '
-    . 'and the top three win Embers and a spot in the Hall of Flames.';
+    . 'then vote for your favorite. The top three win Embers and a spot in the Hall of Flames.';
 $string['step_shop'] = 'Shop';
 $string['step_shop_text'] = 'Trade your Embers for real prizes, like a notebook, a Sol plush keychain and a tote bag.';
 $string['step_shop_text_minimum'] = 'Trade your Embers for real prizes, like a notebook, a Sol plush keychain and a tote bag. '

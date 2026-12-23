@@ -155,7 +155,7 @@ final class welcome {
                     $items[] = ['name' => $match['name'], 'note' => $match['prize'], 'image' => $match['image'] ?: $image('sol')];
                 }
             }
-            return ['items' => $items, 'back' => $image('matches/board'), 'icon' => $image('ember')];
+            return ['items' => $items, 'icon' => $image('ember'), 'vote' => get_string('torchboard_vote', 'local_ignite')];
         }
         if ($key === 'shop') {
             $prices = \local_ignite\shop::prices();

@@ -117,8 +117,9 @@ final class hall {
         $context = \context_module::instance($cm->id);
         $placed = $DB->get_records_menu('local_ignite_winner', ['cmid' => $cm->id], '', 'userid, place');
         $votes = ballot::installed() ? ballot::tally((int)$cm->id) : [];
-        // First place ends the vote.
-        $voting = ballot::installed() && !in_array(1, array_map('intval', $placed), true);
+        // The vote ends by itself after its two weeks, or when first place is given.
+        $closes = ballot::closes($DB->get_record('assign', ['id' => $cm->instance], '*', MUST_EXIST), (int)$cm->id);
+        $voting = ballot::installed() && !in_array(1, array_map('intval', $placed), true) && (!$closes || $closes > time());
         $entries = [];
         foreach ($DB->get_records_sql("SELECT s.id, s.userid, u.firstname, u.lastname FROM {assign_submission} s
                 JOIN {user} u ON u.id = s.userid AND u.deleted = 0

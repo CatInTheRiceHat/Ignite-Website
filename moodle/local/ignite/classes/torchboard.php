@@ -73,7 +73,8 @@ final class torchboard {
             'image' => $image, 'url' => $cm->url->out(false),
             'opens' => (int)($vote ? $record->timeopen : $record->allowsubmissionsfromdate),
             'closes' => (int)($vote ? $record->timeclose : ($record->duedate ?: $record->cutoffdate)),
-            'stage' => $stage, 'voted' => $stage === 'vote' && isset(ballot::entries((int)$cm->id)[ballot::choice((int)$cm->id, (int)$USER->id)]),
+            'stage' => $stage, 'votecloses' => $stage === 'vote' ? ballot::closes($record, (int)$cm->id) : 0,
+            'voted' => in_array($stage, ['vote', 'count'], true) && isset(ballot::entries((int)$cm->id)[ballot::choice((int)$cm->id, (int)$USER->id)]),
             'done' => $vote ? $DB->record_exists('choice_answers', ['choiceid' => $cm->instance, 'userid' => $USER->id]) :
                 $DB->record_exists('assign_submission', ['assignment' => $cm->instance, 'userid' => $USER->id,
                     'latest' => 1, 'status' => 'submitted'])];
@@ -131,12 +132,13 @@ final class torchboard {
             'less' => get_string('torchboard_less', 'local_ignite')];
     }
 
-    /** The card of a Match that has ended: the same card, now the vote on its entries, or saying that the vote is on its way. */
+    /** The card of a Match that has ended: the same card, now the vote on its entries, or saying that the vote or the winners are on their way. */
     private static function ballot(array $fact): array {
         $on = $fact['stage'] === 'vote';
         return ['vote' => true, 'kind' => get_string('torchboard_kind_vote', 'local_ignite'),
-            'words' => get_string($on ? 'ballot_words' : 'ballot_soonwords', 'local_ignite'),
-            'when' => get_string($on ? 'ballot_open' : 'ballot_soon', 'local_ignite'), 'prize' => '',
+            'words' => get_string(['vote' => 'ballot_words', 'soon' => 'ballot_soonwords', 'count' => 'ballot_countwords'][$fact['stage']], 'local_ignite'),
+            'when' => $on ? self::text('torchboard_votedue', $fact['votecloses']) :
+                get_string($fact['stage'] === 'soon' ? 'ballot_soon' : 'ballot_counting', 'local_ignite'), 'prize' => '',
             'status' => $fact['voted'] ? get_string('torchboard_voted', 'local_ignite') : '',
             'action' => get_string($on ? ($fact['voted'] ? 'torchboard_myvote' : 'torchboard_vote') : 'torchboard_look', 'local_ignite'),
             'quiet' => !$on || $fact['voted'], 'staffpick' => $fact['pick'], 'order' => [0, $fact['closes'], $fact['id']],

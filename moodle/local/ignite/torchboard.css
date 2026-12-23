@@ -68,17 +68,19 @@ body:has(.ignite-torchboard) { overscroll-behavior: none; }
 .ignite-torchboard__note img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 1rem 1rem 0 0; }
 /* Sol keeps the space until the challenge has a picture of its own. */
 .ignite-torchboard__note img.ignite-torchboard__sol { padding: 2.25rem 1.5rem 1.25rem; object-fit: contain; background: #fff1e4; }
-.ignite-torchboard__words { display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; grid-row: -2; padding: 1.25rem 1.5rem 1.5rem; }
-.ignite-torchboard__words p { color: #4a4a5e; }
+.ignite-torchboard__words { display: flex; flex-direction: column; align-items: center; gap: .5rem; grid-row: -2; padding: 1.5rem; text-align: center; }
+/* The same space shows between all the lines of a note. Lines of text bring some of it with them, so what is added differs. */
+.ignite-torchboard .ignite-torchboard__words h3 { margin-top: .5rem; }
+.ignite-torchboard__words p { color: #4a4a5e; text-wrap: pretty; }
 .ignite-torchboard__tags { display: flex; flex-wrap: wrap; justify-content: center; align-self: stretch; gap: .5rem; font-size: .9375rem; font-weight: 700; line-height: 1.5rem; }
 .ignite-torchboard__tags > * { padding: .125rem .75rem; border-radius: 2rem; }
 .ignite-torchboard__tags span { background: #fff1e4; color: #1a1a2e; }
 .ignite-torchboard__tags svg { width: 1.1em; height: 1.1em; margin-right: .3rem; vertical-align: -.15em; }
 .ignite-torchboard__tags strong { background: #1a1a2e; color: #fff8f0; }
-.ignite-torchboard .ignite-torchboard__when { align-self: center; color: #1a1a2e; font-weight: 700; text-align: center; text-wrap: balance; }
-/* Buttons follow the style guide, and stand along the foot of the notes in a row. */
-.ignite-torchboard a.ignite-torchboard__go { margin-top: auto; padding: .7rem 1.75rem; border: 2px solid #f07b2a; border-radius: 2rem; background: #f07b2a; color: #fff; font: 700 1.25rem/1.4 Nunito, system-ui, sans-serif; text-align: center; text-decoration: none; }
-.ignite-torchboard__words a.ignite-torchboard__go { align-self: center; }
+/* The date and the button stand along the foot of the notes in a row, whatever is above them. */
+.ignite-torchboard .ignite-torchboard__when { margin-top: auto; padding-top: .125rem; color: #1a1a2e; font-weight: 700; text-wrap: balance; }
+/* Buttons follow the style guide. */
+.ignite-torchboard a.ignite-torchboard__go { margin-top: .625rem; padding: .7rem 1.75rem; border: 2px solid #f07b2a; border-radius: 2rem; background: #f07b2a; color: #fff; font: 700 1.25rem/1.4 Nunito, system-ui, sans-serif; text-align: center; text-decoration: none; }
 .ignite-torchboard a.ignite-torchboard__go:hover { border-color: #d46a20; background: #d46a20; color: #fff; }
 .ignite-torchboard a.ignite-torchboard__go--quiet { border-color: #1a1a2e; background: #fff; color: #1a1a2e; }
 .ignite-torchboard a.ignite-torchboard__go--quiet:hover { border-color: #1a1a2e; background: #fff8f0; color: #1a1a2e; }
@@ -88,11 +90,11 @@ body:has(.ignite-torchboard) { overscroll-behavior: none; }
 .ignite-torchboard__note--vote :is(.ignite-torchboard__sheet, img.ignite-torchboard__sol) { background: #1a1a2e; }
 .ignite-torchboard .ignite-torchboard__note--vote :is(h3, .ignite-torchboard__about, .ignite-torchboard__when) { color: #fff; }
 .ignite-torchboard__note--vote .ignite-torchboard__tags :is(span, strong) { background: #f07b2a; color: #fff; }
-.ignite-torchboard a.ignite-torchboard__pick { align-self: center; color: #fff; font-weight: 700; text-decoration: underline; }
+.ignite-torchboard a.ignite-torchboard__pick { margin-top: .375rem; color: #fff; font-weight: 700; text-decoration: underline; }
 .ignite-torchboard .ignite-torchboard__note--vote a:focus-visible { outline-color: #fff; }
 /* The board is as tall as what is pinned to it. One challenge on its own is shown large, with its picture beside the words. */
 @container ignite-torchboard (min-width: 48rem) {
-    .ignite-torchboard__note:not(:only-child) .ignite-torchboard__about { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+    .ignite-torchboard__note:not(:only-child) .ignite-torchboard__about { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; /* Room for the dots, which hang over the end of a centred line. */ margin-inline: -.75rem; padding-inline: .75rem; }
     /* It is wide, so it sways less. */
     .ignite-torchboard__note:only-child { --ignite-way: .15; grid-column: 1 / -1; }
     .ignite-torchboard__note:only-child .ignite-torchboard__sheet { grid-template: auto / minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
@@ -213,10 +215,15 @@ body:has(.ignite-torchboard) { overscroll-behavior: none; }
 /* The page everyone votes on: whole pictures, with nothing cropped off. */
 .ignite-ballot__pictures { display: grid; gap: .25rem; align-content: start; }
 .ignite-ballot__pictures img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; background: #fff1e4; }
-.ignite-ballot .ignite-hall__words { align-items: center; text-align: center; }
-/* After voting, the entries not voted for are under a see-through black. Their buttons still move the vote. */
+.ignite-ballot .ignite-hall__words { align-items: center; gap: .5rem; padding: 1.5rem; text-align: center; }
+/* After voting, the entries not voted for are under a see-through black. */
 .ignite-ballot .ignite-hall__card { position: relative; }
-.ignite-ballot:has(.ignite-ballot__chosen) > :not(.ignite-ballot__chosen)::after { content: ""; position: absolute; inset: 0; background: rgb(0 0 0 / .55); pointer-events: none; }
+.ignite-ballot:has(.ignite-ballot__chosen) > :not(.ignite-ballot__chosen)::after { content: ""; position: absolute; inset: 0; background: rgb(0 0 0 / .55); }
+/* A vote is final, so it is asked about once more. */
+.ignite-ballot__sure { width: min(26rem, calc(100vw - 2rem)); margin: auto; padding: 2rem 1.5rem; border: 0; border-radius: 1.25rem; background: #fff; color: #1a1a2e; text-align: center; }
+.ignite-ballot__sure::backdrop { background: rgb(0 0 0 / .55); }
+.ignite-ballot__sure p { margin-top: .5rem; text-wrap: balance; }
+.ignite-ballot__sure form { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 1.5rem; }
 .ignite-torchboard button.ignite-torchboard__go { padding: .7rem 1.75rem; border: 2px solid #f07b2a; border-radius: 2rem; background: #f07b2a; color: #fff; font: 700 1.25rem/1.4 Nunito, system-ui, sans-serif; cursor: pointer; }
 .ignite-torchboard button.ignite-torchboard__go:hover { border-color: #d46a20; background: #d46a20; }
 .ignite-torchboard button.ignite-torchboard__go--quiet { border-color: #1a1a2e; background: #fff; color: #1a1a2e; }
