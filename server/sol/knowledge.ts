@@ -1,7 +1,6 @@
 import { destinations, type DestinationId } from '../../src/sol/shared/destinations.js';
 import { courseCounts, launchCourses, courseFormats, developmentCourses, programCopy } from '../../src/data/program.js';
 import { teamMembers } from '../../src/data/mentors.js';
-import { internRoles } from '../../src/data/internRoles.js';
 import { siteContent } from './site-content.js';
 
 export const knowledgeRevision = {
@@ -20,7 +19,7 @@ type KnowledgeEntry = {
   facts: string;
 };
 
-const cofounders = teamMembers.filter(member => member.role.toLowerCase().startsWith('co-founder'));
+const cofounders = teamMembers.filter(member => member.role.toLowerCase().startsWith('cofounder'));
 const describeMember = (member: typeof teamMembers[number]) => [
   `${member.name}: ${member.role}`,
   member.school ? `School: ${member.school}${member.country ? `, ${member.country}` : ''}` : '',
@@ -43,12 +42,12 @@ export const knowledge: KnowledgeEntry[] = [
   {
     id: 'courses', destinationIds: ['program'], source: 'src/pages/Program.tsx; src/data/program.ts',
     keywords: ['course', 'courses', 'classes', 'learn', 'ai', 'research', 'design', 'communication', 'productivity', 'project', 'financial', 'money', 'physics', 'astronomy', 'python', 'scratch', 'game', 'leadership', 'cybersecurity', 'safety', 'career', 'stress', 'resilience', 'storytelling', 'marketing', 'civic', 'relationships', 'emergency', 'entrepreneurship'],
-    facts: `The catalog has ${courseCounts.all} courses: ${courseCounts.live} live and ${courseCounts.independent} independent. The first ${courseCounts.launch} to open are ${launchCourses.map(course => `${course.title} (${course.launch!.grades})`).join('; ')}. Every other course is still in development with no confirmed date. Full catalog: ${developmentCourses.map(course => `${course.title} (${course.format})${course.instructors?.length ? `; course team: ${course.instructors.map(instructor => `${instructor.name}${instructor.grades ? ` (Grades ${instructor.grades})` : ''}`).join(', ')}` : ''}`).join('; ')}. ${programCopy.availability}`,
+    facts: `The catalog has ${courseCounts.all} courses: ${courseCounts.live} live and ${courseCounts.independent} independent. The first ${courseCounts.launch} to open are ${launchCourses.map(course => course.title).join('; ')}. Six more open on January 15, 2027: ${developmentCourses.filter(course => course.opensNext).map(course => course.title).join('; ')}. Every other course is still in development with no confirmed date. Every course is for any age, and students can take more than one at a time. Full catalog: ${developmentCourses.map(course => `${course.title} (${course.format})${course.instructors?.length ? `; course team: ${course.instructors.map(instructor => `${instructor.name}${instructor.grades ? ` (Grades ${instructor.grades})` : ''}`).join(', ')}` : ''}`).join('; ')}. ${programCopy.availability}`,
   },
   {
     id: 'student-faq', destinationIds: ['apply', 'faq', 'program', 'contact'], source: 'src/pages/FAQ.tsx; src/data/program.ts; src/pages/Enroll.tsx',
     keywords: ['apply', 'application', 'student', 'grade', 'eligible', 'eligibility', 'experience', 'grades', 'fee', 'tuition', 'certificate', 'enroll', 'enrollment', 'pre-enrollment', 'preenrollment', 'sign up'],
-    facts: `Every Ignite course is free, with no card needed. ${programCopy.eligibility} Course-specific grade ranges and prerequisites are listed in the Program course descriptions. Physics & Astronomy needs no previous experience or advanced math. Certificates still need confirmation. ${programCopy.availability} To enroll, read the enrollment page at ${destinations.apply.path} and press Create free account; offer the apply destination and refer to the website's Enroll Now buttons. The old pre-enrollment form did not create an account, so students who filled it out still need one. The learning hub is where students with an account log in. Intern applications are separate.`,
+    facts: `Every Ignite course is free, with no card needed. ${programCopy.eligibility} Every course is for any age. The Campfire forum is only for high school students. Physics & Astronomy needs no previous experience or advanced math. Certificates still need confirmation. ${programCopy.availability} To enroll, read the enrollment page at ${destinations.apply.path} and press Create free account; offer the apply destination and refer to the website's Enroll Now buttons. The old pre-enrollment form did not create an account, so students who filled it out still need one. The learning hub is where students with an account log in. The internship has ended.`,
   },
   {
     id: 'founders', destinationIds: ['team', 'about'], source: 'src/data/mentors.ts; src/pages/Mentors.tsx',
@@ -56,14 +55,14 @@ export const knowledge: KnowledgeEntry[] = [
     facts: `Ignite's cofounders listed on the website are ${cofounders.map(member => `${member.name} (${member.role})`).join('; ')}. These names and roles come directly from the public team profiles.`,
   },
   {
-    id: 'team', destinationIds: ['team', 'hiring', 'intern'], source: 'src/data/mentors.ts; src/pages/Mentors.tsx; src/pages/Hiring.tsx; src/lib/links.ts',
+    id: 'team', destinationIds: ['team', 'hiring'], source: 'src/data/mentors.ts; src/pages/Mentors.tsx; src/pages/Hiring.tsx; src/lib/links.ts',
     keywords: ['team', 'mentor', 'mentors', 'staff', 'former', 'developer', 'developers', 'ambassador', 'ambassadors', 'teach', 'teaches', 'teaching', 'instructor', 'instructors', 'intern', 'interns', 'internship', 'hiring', 'join', 'volunteer', 'job', 'compensation', 'paid', ...teamMembers.flatMap(member => [member.name, member.name.split(' ')[0]])],
-    facts: `The website's current staff profiles: ${teamMembers.filter(member => member.role !== 'Former Staff').map(describeMember).join(' | ')}. Former staff profiles: ${teamMembers.filter(member => member.role === 'Former Staff').map(describeMember).join(' | ')}. Course associations are the published profile labels, not confirmed teaching schedules. Hiring invites visitors to apply as a student intern. The intern application uses INTERN_FORM_URL, whose source default can be overridden by Ignite's VITE_INTERN_FORM_URL. Intern eligibility, application deadlines and hiring outcomes are unconfirmed. Answer questions about listed people using these profiles and preserve the distinction between current and former staff.`,
+    facts: `The website's current staff profiles: ${teamMembers.filter(member => member.role !== 'Former Staff').map(describeMember).join(' | ')}. Former staff profiles: ${teamMembers.filter(member => member.role === 'Former Staff').map(describeMember).join(' | ')}. Course associations are the published profile labels, not confirmed teaching schedules. The internship has ended and Ignite is not taking new interns. Answer questions about listed people using these profiles and preserve the distinction between current and former staff.`,
   },
   {
-    id: 'hiring', destinationIds: ['hiring', 'intern'], source: 'src/pages/Hiring.tsx; src/data/internRoles.ts',
+    id: 'hiring', destinationIds: ['hiring'], source: 'src/pages/Hiring.tsx',
     keywords: ['hiring', 'intern', 'interns', 'internship', 'roles', 'developer', 'mentor', 'sponsor', 'sponsorship', 'researcher', 'marketing', 'ambassador', 'miscellaneous', 'payout', 'payment', 'paid', 'compensation', 'salary', 'college', 'portfolio', 'portfolios', 'résumé', 'resume', 'ownership', 'impact'],
-    facts: `The Hiring page lists these intern roles and their payout terms: ${internRoles.map(role => `${role.title}: ${role.desc} ${role.details.title}: ${role.details.paragraphs.join(' ')}`).join(' | ')} These are conditional payouts for completed work or outcomes, not a salary or guaranteed earnings. Preserve all approval, completion, funding and written-agreement conditions.`,
+    facts: 'The internship has ended and Ignite is not taking new interns, so do not offer an intern application or quote intern payouts. Ignite plans to look for subject specialists next. The details are not ready and will be shared on the Hiring page.',
   },
   {
     id: 'records', destinationIds: ['records'], source: 'src/pages/Records.tsx; src/config/records.ts',

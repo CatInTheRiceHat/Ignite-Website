@@ -1,12 +1,11 @@
-import { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import BlurFade from '../components/ui/blur-fade';
 import Embers from '../components/ui/embers';
 import { HeartHandshake, MessagesSquare, Trophy, Users, type LucideIcon } from 'lucide-react';
 import { RedirectArrow } from '../components/ui/redirect-arrow';
 import { COURSE_LAUNCH_DAY, coursesAreOpen } from '../config/launch';
-import { ENROLL_PATH } from '../lib/links';
+import { ENROLL_PATH, PARTNERSHIP_MEETING_URL } from '../lib/links';
 
 const headingStyles = 'text-balance font-rammetto text-3xl/[1.35] md:text-5xl/[1.35]';
 const label = 'inline-block rounded-full bg-[var(--text-charcoal)] px-4 py-1.5 text-base font-bold text-white';
@@ -15,7 +14,6 @@ const tools = [
   { title: 'Ignite Guides', art: '/mascots/Curious.webp', text: 'Short articles you can read online, for when you need help with something real today.' },
   { title: 'Printables', art: '/mascots/Finance.webp', text: 'Budget planners, study schedules and checklists to put on the fridge. You will find them in the Ignite shop too.' },
   { title: 'Short videos', art: '/mascots/Project.webp', text: 'One skill in a couple of minutes, for when you do not have time for a whole lesson.' },
-  { title: '7 Day Challenges', art: '/mascots/Productivity.webp', text: 'One small thing to try in real life each day, like saying no kindly or tracking what you spend.' },
   { title: 'Kits for teachers and clubs', art: '/mascots/Mentor.webp', text: 'Everything you need to run an Ignite session with your own group.' },
 ];
 
@@ -74,26 +72,22 @@ const Planner = () => (
 );
 
 function Merch() {
-  const track = useRef<HTMLElement>(null);
-  const still = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: track, offset: ['start end', 'end start'] });
-  const x = useTransform(scrollYProgress, [0, 1], ['4%', '-55%']);
   return (
-    <section ref={track} id="merch" className="scroll-mt-32 overflow-hidden bg-[var(--primary-orange)] py-16 text-white md:py-24" aria-labelledby="merch-heading">
-      <div className="px-4 text-center">
+    <section id="merch" className="scroll-mt-32 overflow-hidden bg-[var(--primary-orange)] px-4 py-16 text-white md:py-24" aria-labelledby="merch-heading">
+      <div className="text-center">
         <span className={label}>Coming soon</span>
         <h2 id="merch-heading" className={`${headingStyles} mt-4 text-white`}>Ignite Merch</h2>
         <p className="mx-auto mt-4 max-w-2xl text-xl font-bold leading-relaxed">Take a little Sol with you. We are working on these now, and you will be able to trade the Embers you earn for them.</p>
       </div>
-      <motion.ul style={still ? undefined : { x }} className={`mt-12 flex gap-6 px-4 ${still ? 'flex-wrap justify-center' : 'w-max'}`}>
+      <ul className="mx-auto mt-12 flex max-w-7xl flex-wrap justify-center gap-3 sm:gap-4">
         {merch.map((item, i) => (
-          <li key={item.name} className={`w-56 overflow-hidden rounded-[2rem] bg-white text-center text-[var(--text-charcoal)] transition-transform duration-300 hover:-translate-y-2 md:w-72 ${i % 2 ? 'rotate-2' : '-rotate-2'}`}>
+          <li key={item.name} className="w-[calc(50%-.375rem)] sm:w-[calc(33.333%-.75rem)] lg:w-[calc(16.666%-.875rem)]"><BlurFade delay={(i % 6) * 0.06} className={`h-full overflow-hidden rounded-3xl bg-white text-center text-[var(--text-charcoal)] transition-transform duration-300 hover:-translate-y-2 hover:rotate-0 ${i % 2 ? 'rotate-1' : '-rotate-1'}`}>
             {item.art ? <img src={`/shop/${encodeURIComponent(item.art)}.webp`} alt="" width={1024} height={1024} loading="lazy" className="aspect-square w-full object-cover" /> : <Planner />}
-            <p className="px-3 pt-4 font-display text-xl font-bold leading-snug">{item.name}</p>
-            <p className="px-3 pb-5 pt-1 text-base text-[var(--text-light)]">{item.text}</p>
-          </li>
+            <p className="px-2 pt-3 font-display text-lg font-bold leading-snug">{item.name}</p>
+            <p className="px-2 pb-4 pt-1 text-base leading-snug text-[var(--text-light)]">{item.text}</p>
+          </BlurFade></li>
         ))}
-      </motion.ul>
+      </ul>
     </section>
   );
 }
@@ -115,7 +109,7 @@ const Resources = () => (
         <div className="text-center"><span className={label}>Coming next</span><h2 id="tools-heading" className={`${headingStyles} mt-4 text-[var(--primary-orange)]`}>Ignite Resources</h2><p className="mx-auto mt-4 max-w-2xl text-xl leading-relaxed text-[var(--text-light)]">Free tools for students, families and teachers.</p></div>
         <ul className="mt-12 flex flex-wrap justify-center gap-6">
           {tools.map((tool, i) => (
-            <li key={tool.title} className="w-full sm:w-[calc(50%-.75rem)] lg:w-[calc(33.333%-1rem)]"><BlurFade delay={i * 0.08} className="group h-full rounded-[2rem] border-2 border-orange-100 bg-white p-7 text-center transition hover:-translate-y-1 hover:shadow-lg">
+            <li key={tool.title} className="w-full sm:w-[calc(50%-.75rem)] lg:w-[calc(25%-1.125rem)]"><BlurFade delay={i * 0.08} className="group h-full rounded-[2rem] border-2 border-orange-100 bg-white p-7 text-center transition hover:-translate-y-1 hover:shadow-lg">
               <img src={tool.art} alt="" loading="lazy" className="mx-auto h-32 w-32 object-contain transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110" />
               <h3 className="mt-5 text-2xl leading-snug">{tool.title}</h3>
               <p className="mt-3 text-lg leading-relaxed text-[var(--text-light)]">{tool.text}</p>
@@ -180,6 +174,18 @@ const Resources = () => (
           {campfires.map((team, i) => <li key={team.name}><BlurFade delay={i * 0.1} className="group h-full overflow-hidden rounded-[2rem] bg-white shadow-sm"><div className="overflow-hidden"><img src={team.art} alt="" width={1200} height={670} loading="lazy" className="aspect-[4/3] h-auto w-full object-cover transition-transform duration-500 group-hover:scale-110" /></div><div className="p-6 text-center"><h4 className="font-display text-2xl font-bold">{team.name}</h4><p className="mt-1 text-lg text-[var(--text-light)]">{team.line}</p></div></BlurFade></li>)}
         </ul>
         <div className="mt-10 text-center"><Link to={ENROLL_PATH} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--primary-orange)] px-8 py-4 text-button font-bold text-white shadow-button-depth transition-colors hover:bg-[var(--primary-orange-dark)]">Enroll Free<RedirectArrow /></Link></div>
+      </div>
+    </section>
+
+    <section id="organizations" className="relative isolate scroll-mt-32 overflow-hidden px-4 py-16 md:py-28" aria-labelledby="organizations-heading">
+      <img src="/backgrounds/Practical%20Learning.webp" alt="" loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover" />
+      <div className="mx-auto max-w-4xl rounded-[2.5rem] bg-[var(--bg-cream)] p-7 text-center shadow-2xl sm:p-12">
+        <span className={label}>Our next big project</span>
+        <h2 id="organizations-heading" className={`${headingStyles} mt-4 text-[var(--primary-orange)]`}>Ignite for Organizations</h2>
+        <p className="mt-5 font-display text-2xl font-bold leading-snug">Your students know you. Let’s bring life skills to where they already are.</p>
+        <p className="mx-auto mt-4 max-w-2xl text-xl leading-relaxed text-[var(--text-light)]">We want to design lessons and activities with schools, clubs and nonprofits, built around your students and the program you already run. This is a huge part of where Ignite is going, and the first groups will shape it with us.</p>
+        <a href={PARTNERSHIP_MEETING_URL} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-[var(--primary-orange)] px-8 py-4 text-button font-bold text-white shadow-button-depth transition-colors hover:bg-[var(--primary-orange-dark)]">Talk About Your Program<RedirectArrow /></a>
+        <p className="mt-4 text-lg text-[var(--text-light)]">Pick a time and tell us what your students need.</p>
       </div>
     </section>
 

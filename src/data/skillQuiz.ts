@@ -11,10 +11,7 @@ export const quizCourses: Record<Pick, { title: string; me: string; child: strin
 };
 export type QuizPick = Pick;
 
-/** Relationships and Economics are made for grades 4 to 8, and Marketing for grades 9 to 12 and adults. */
-export const picksFor = (age: 'younger' | 'older'): Pick[] => age === 'younger'
-  ? ['relationships', 'economics', 'leadership', 'investing', 'productivity']
-  : ['leadership', 'investing', 'marketing', 'productivity'];
+export const quizPicks = Object.keys(quizCourses) as Pick[];
 
 export const quizQuestions: { me: string; child: string; mood: Mood; answers: Record<Pick, { me: string; child: string }> }[] = [
   {

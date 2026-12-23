@@ -48,13 +48,14 @@ export interface DevelopmentCourse {
   headerImage?: string;
   headerPosition?: string;
   duration?: string;
-  audience?: string;
   commitment?: string;
   description?: string;
   prerequisites?: string;
   note?: string;
   /** Set on the courses that open with the December 25 launch; shown on the enrollment page. */
-  launch?: { grades: string; summary: string };
+  launch?: { summary: string };
+  /** Set on the six courses that open next, on January 15, 2027. */
+  opensNext?: true;
 }
 
 export const developmentCourses: DevelopmentCourse[] = [
@@ -66,10 +67,11 @@ export const developmentCourses: DevelopmentCourse[] = [
     icon: '/mascots/Productivity.webp',
     headerImage: '/courses/Productivity,%20Time%20Management%20&%20Organization.webp?v=f3b4083f',
     description: 'Make time for schoolwork and the things you enjoy. Try ways to plan your week, stay focused, and stop leaving everything until later.',
-    launch: { grades: 'All ages', summary: 'Set goals, plan your week and beat distractions with a system that works for you.' },
+    launch: { summary: 'Set goals, plan your week and beat distractions with a system that works for you.' },
   },
   {
     title: 'Resilience & Stress Management',
+    opensNext: true,
     field: 'personal',
     instructors: [{ name: 'Emma Zhou' }],
     format: 'independent',
@@ -85,12 +87,11 @@ export const developmentCourses: DevelopmentCourse[] = [
     instructors: [{ name: 'Nikhil Tadepalli' }],
     format: 'independent',
     duration: 'Six weeks',
-    audience: 'Grades 6–8, with support for grades 4–5.',
     commitment: 'About 4½ hours per week. All work is completed individually.',
     icon: '/mascots/Mentors.webp',
     headerImage: '/courses/Relationships,%20Boundaries%20&%20Social%20Skills.webp',
     description: 'Learn to say what you’re comfortable with and respect other people’s limits. Practice making friends, reading social cues, and handling peer pressure.',
-    launch: { grades: 'Grades 4 to 8', summary: 'Set limits, read social cues and handle peer pressure. Finish with your own friendship playbook.' },
+    launch: { summary: 'Set limits, read social cues and handle peer pressure. Finish with your own friendship playbook.' },
   },
   {
     title: 'Emergency Preparedness & Safety',
@@ -114,12 +115,11 @@ export const developmentCourses: DevelopmentCourse[] = [
     title: 'Intro to Economics & Financial Literacy',
     field: 'career',
     format: 'independent',
-    audience: 'Grades 4–8.',
     commitment: '40 hours total.',
     icon: '/mascots/Finance.webp',
     headerImage: '/courses/Financial%20Literacy%20&%20Economics.webp?v=045e492c',
     description: 'Money decisions show up every day. Learn how spending, saving, and trade work, and how they connect to the wider economy.',
-    launch: { grades: 'Grades 4 to 8', summary: 'Earning, budgeting, saving and smart shopping. Finish with your own money plan.' },
+    launch: { summary: 'Earning, budgeting, saving and smart shopping. Finish with your own money plan.' },
   },
   {
     title: 'Marketing, Branding & Digital Design',
@@ -129,7 +129,7 @@ export const developmentCourses: DevelopmentCourse[] = [
     icon: '/mascots/Artist.webp',
     headerImage: '/courses/Digital%20Design.webp?v=fce78e31',
     description: 'Give an idea a look and a voice. Put words, colors, and layouts together to make designs people can understand and remember.',
-    launch: { grades: 'Grades 9 to 12 and adults', summary: 'Research an audience, design a brand and plan its launch.' },
+    launch: { summary: 'Research an audience, design a brand and plan its launch.' },
   },
   {
     title: 'Career Exploration & Pathway Planning',
@@ -145,7 +145,6 @@ export const developmentCourses: DevelopmentCourse[] = [
     field: 'career',
     instructors: [{ name: 'Benjamin Oluwadamilare Oluyemi' }],
     format: 'independent',
-    audience: 'New entrepreneurs and small business owners.',
     icon: '/mascots/Project.webp',
     headerImage: '/courses/Entrepreneurship%20&%20Business%20Building.webp',
     description: 'Work through the everyday side of running a small business: planning tasks, keeping records, and knowing what’s coming in and going out.',
@@ -158,7 +157,7 @@ export const developmentCourses: DevelopmentCourse[] = [
     icon: '/mascots/Finance.webp',
     headerImage: '/courses/Stock%20Market.webp',
     description: 'Learn how markets work, what risk means, and how people invest over time. Practice with pretend money only.',
-    launch: { grades: 'All ages', summary: 'Learn how markets work and what risk means, using pretend money only.' },
+    launch: { summary: 'Learn how markets work and what risk means, using pretend money only.' },
   },
   {
     title: 'Communication & Public Speaking',
@@ -172,6 +171,7 @@ export const developmentCourses: DevelopmentCourse[] = [
   },
   {
     title: 'Game Development (Scratch)',
+    opensNext: true,
     field: 'technology',
     instructors: [{ name: 'Jake Hu' }],
     format: 'live',
@@ -181,11 +181,11 @@ export const developmentCourses: DevelopmentCourse[] = [
   },
   {
     title: 'AI Literacy',
+    opensNext: true,
     field: 'technology',
     instructors: [{ name: 'Kevin Liu' }],
     format: 'independent',
     duration: 'Six weeks',
-    audience: 'Grades 4–8.',
     icon: '/mascots/AI.webp',
     headerImage: '/courses/AI%20Literacy.webp',
     description: 'See what AI can do, where it makes mistakes, and how to use it thoughtfully. Learn about privacy, bias, and content that looks real but isn’t.',
@@ -202,6 +202,7 @@ export const developmentCourses: DevelopmentCourse[] = [
   },
   {
     title: 'Intro to Computer Science (Python)',
+    opensNext: true,
     field: 'technology',
     instructors: [{ name: 'Yuenching Shao' }, { name: 'Daniel Yeh' }],
     format: 'independent',
@@ -226,10 +227,11 @@ export const developmentCourses: DevelopmentCourse[] = [
     headerImage: '/courses/Leadership,%20Teamwork%20&%20Conflict%20Resolution.webp',
     commitment: 'Work individually and at your own pace.',
     description: 'Help a group work well together, even when people disagree. Practice sharing responsibilities, listening to others, and finding a fair way forward.',
-    launch: { grades: 'All ages', summary: 'Help a group work well together, even when people disagree. Finish by planning your own club.' },
+    launch: { summary: 'Help a group work well together, even when people disagree. Finish by planning your own club.' },
   },
   {
     title: 'Social Impact & Project Development',
+    opensNext: true,
     field: 'leadership',
     instructors: [{ name: 'Anisa Doshi Chandra' }],
     format: 'independent',
@@ -248,6 +250,7 @@ export const developmentCourses: DevelopmentCourse[] = [
   },
   {
     title: 'Scientific Research',
+    opensNext: true,
     field: 'leadership',
     instructors: [{ name: 'Daniya Shivapur' }],
     format: 'independent',
@@ -279,18 +282,18 @@ export const launchCourses = developmentCourses.filter((course) => course.launch
 
 export const programCopy = {
   direction: 'Practical skills for everyday life: managing your time, communicating clearly, staying safe online, understanding money, and turning ideas into projects.',
-  availability: 'Our first six courses open on December 25, 2026. Students can create a free account now and use it to start any of them.',
-  eligibility: 'Ignite welcomes all students. Bring your curiosity and a willingness to learn.',
+  availability: 'Our first six courses open on December 25, 2026. Six more open on January 15, 2027. Students can create a free account now and use it to start any of them.',
+  eligibility: 'Every Ignite course is for any age. Bring your curiosity and a willingness to learn.',
   expansion: 'After Summer 2026, Ignite is working toward free online learning that combines live classes with independent courses. The goal is to help more students build useful skills, wherever they learn.',
   proposals: 'Professional curriculum review, new partnerships, and broader reach are proposals. Their launch, approval, and growth targets have not been confirmed.',
 };
 
 export const programFaqs = [
   { question: 'Is it free?', answer: 'Yes. Every Ignite course is free, and we never ask for a card.' },
-  { question: 'How do I start?', answer: 'Press any Enroll Now button, create a free account, choose a course and begin with Week 1. Our first six courses open on December 25, 2026, and you can create your account now.' },
-  { question: 'Which courses open first?', answer: `${launchCourses.map((course) => course.title).join('; ')}. More courses are in development.` },
+  { question: 'How do I start?', answer: 'Press any Enroll Now button, create a free account, choose a course and begin with Week 1. You can take more than one course at a time. Our first six courses open on December 25, 2026, and you can create your account now.' },
+  { question: 'Which courses open first?', answer: `${launchCourses.map((course) => course.title).join('; ')}. Six more open on January 15, 2027: ${developmentCourses.filter((course) => course.opensNext).map((course) => course.title).join('; ')}. The rest are in development.` },
   { question: 'How long does a course take?', answer: 'Each of the first six courses is six weeks, at about 4 to 5 hours a week. You can go faster or slower.' },
-  { question: 'Who are the courses for?', answer: 'Ignite welcomes all students. Relationships and Economics are made for grades 4 to 8. Marketing is for grades 9 to 12 and adults. The other three work for all ages.' },
+  { question: 'Who are the courses for?', answer: 'Anyone. Every Ignite course is for any age, and you do not need any experience.' },
   { question: 'Who helps me when I am stuck?', answer: 'Sol, our AI mentor, is inside every course. Sol gives hints, explains things more simply and checks your drafts. Sol is in beta and can make mistakes, so you can also write to our team.' },
   { question: 'Where will learning happen?', answer: 'Online, on the Ignite Learning Hub. Courses include weekly lessons, practice, quizzes, feedback and a final project.' },
   { question: 'I filled out the pre-enrollment form. Do I need to do anything?', answer: 'Yes. Please create your free account to start. The form saved your interest but did not make an account.' },

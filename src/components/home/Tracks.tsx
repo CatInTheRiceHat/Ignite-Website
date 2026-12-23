@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Flame } from 'lucide-react';
-import { COURSE_LAUNCH_DAY, coursesAreOpen } from '../../config/launch';
+import { courseStatus } from '../../config/launch';
 import { coursePath } from '../../data/courseDetails';
 import { courseFields, developmentCourses } from '../../data/program';
 
@@ -49,7 +49,7 @@ export default function Tracks() {
                         </span>
                         <span className="min-w-0">
                           <span className="block font-display text-lg font-bold leading-snug group-hover:underline">{course.title.split(':')[0]}</span>
-                          <span className={`mt-1 block text-base ${course.launch ? 'font-bold' : 'text-[var(--text-light)]'}`}>{!course.launch ? 'In development' : coursesAreOpen() ? 'Open now' : `Opens ${COURSE_LAUNCH_DAY}`}</span>
+                          <span className={`mt-1 block text-base ${course.launch || course.opensNext ? 'font-bold' : 'text-[var(--text-light)]'}`}>{courseStatus(course)}</span>
                         </span>
                       </Link>
                     </motion.li>

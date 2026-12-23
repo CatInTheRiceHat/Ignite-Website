@@ -1,6 +1,6 @@
 import { RedirectArrow } from '../ui/redirect-arrow';
 import { Link } from 'react-router-dom';
-import { ENROLL_PATH, LEARNING_HUB_URL, INTERN_FORM_URL, REFERRAL_PAGE_PATH, REFERRAL_PORTAL_URL } from '../../lib/links';
+import { ENROLL_PATH, LEARNING_HUB_URL, REFERRAL_PAGE_PATH, REFERRAL_PORTAL_URL } from '../../lib/links';
 import { RECORDS_PAGE } from '../../config/records';
 
 const Footer = () => {
@@ -53,15 +53,6 @@ const Footer = () => {
                 className="inline-flex items-center justify-center gap-2 border-2 border-white bg-transparent px-8 py-4 rounded-full text-white hover:bg-white hover:text-[var(--primary-orange)] active:scale-95 transition-all font-sans font-bold text-button"
               >
                 Learning Hub
-                <RedirectArrow />
-              </a>
-              <a
-                href={INTERN_FORM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 border-2 border-white bg-transparent px-8 py-4 rounded-full text-white hover:bg-white hover:text-[var(--primary-orange)] active:scale-95 transition-all font-sans font-bold text-button"
-              >
-                Apply as an Intern
                 <RedirectArrow />
               </a>
             </div>

@@ -21,7 +21,7 @@ export const mentors: Mentor[] = [
     initial: "A",
     name: "Austin Zhao",
     courses: ["Marketing & Digital Design", "Productivity, Goal Setting & Decision Making"],
-    role: "Co-founder, Chief Executive Officer",
+    role: "Cofounder, Chief Executive Officer",
     school: "Saratoga High School",
     image: "/staff/austin_zhao.webp",
     country: "United States",
@@ -32,7 +32,7 @@ export const mentors: Mentor[] = [
     initial: "E",
     name: "Elaine Che",
     courses: ["Project / Nonprofit Building"],
-    role: "Co-founder, Chief Product and Technology Officer",
+    role: "Cofounder, Chief Product and Technology Officer",
     school: "Saratoga High School",
     image: "/staff/elaine_che.webp",
     country: "United States",
@@ -43,7 +43,7 @@ export const mentors: Mentor[] = [
     initial: "M",
     name: "Michael Zhao",
     courses: ["Science Research"],
-    role: "Co-founder, Chief Operations Officer",
+    role: "Cofounder, Chief Operations Officer",
     school: "Saratoga High School",
     image: "/staff/michael_zhao.webp",
     country: "United States",
@@ -66,6 +66,7 @@ export const mentors: Mentor[] = [
     school: "East Stroudsburg South Senior High School",
     image: DEFAULT_STAFF_IMAGE,
     educationLevel: "High School",
+    graduatingClass: "Class of 2028",
   },
   {
     initial: "A",
@@ -83,6 +84,7 @@ export const mentors: Mentor[] = [
     school: "Saratoga High School",
     image: "/staff/delsin_dizoglio.webp",
     educationLevel: "High School",
+    graduatingClass: "Class of 2028",
   },
   {
     initial: "A",
@@ -91,6 +93,7 @@ export const mentors: Mentor[] = [
     school: "Saratoga High School",
     image: DEFAULT_STAFF_IMAGE,
     educationLevel: "High School",
+    graduatingClass: "Class of 2028",
   },
   {
     initial: "N",
@@ -185,6 +188,15 @@ export const mentors: Mentor[] = [
     educationLevel: "High School",
     graduatingClass: "Class of 2029",
   },
+  {
+    initial: "T",
+    name: "Terrence Shu",
+    role: "Former Staff",
+    school: "Saratoga High School",
+    educationLevel: "High School",
+    graduatingClass: "Class of 2027",
+    image: DEFAULT_STAFF_IMAGE,
+  },
 ];
 
 // Keep the historical roster fixed as new course developers join the team.
@@ -219,3 +231,6 @@ export const teamMembers: Mentor[] = [...mentors, ...interns].map((member) =>
         ),
       },
 );
+
+/** Everyone on the team today: interns, the recruitment team and the three cofounders. */
+export const teamSize = teamMembers.filter((member) => member.role !== "Former Staff").length;

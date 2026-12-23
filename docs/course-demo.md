@@ -76,7 +76,7 @@ The subsequent style and language revision replaces clipped slogans with connect
 
 ### Monthly feature and reusable introduction
 
-The home page includes `FeaturedCourse.tsx` immediately after the hero, headed “Featured course this month.” It shows only the course artwork, title, creator portrait/name and a sample link, taken from the selection in `src/config/courseDemo.ts`. The Home hero and Program sample links use that same selection. `CourseCreators.tsx` uses the catalog's instructor assignments and public team portraits on both the feature and the sample page. Supporting descriptions, pathway labels, workload badges and account messaging were removed from this card to keep the feature simple; the sample itself still explains its scope and workload. The redundant Free Learning benefit card was also removed from Home.
+The home page no longer features a course (December 2026). The Program sample link uses the selection in `src/config/courseDemo.ts`, and `CourseCreators.tsx` uses the catalog's instructor assignments and public team portraits on the sample page.
 
 The demo introduction now uses `LearningTimeline.tsx` instead of the separate hoodie story card. All eight timeline entries come from the existing week outline; each opens its section, supports keyboard activation and reflects saved completion. This is a timeline of the sample week, not a claim about the content or availability of later weeks. The complete hoodie case remains part of the learning experience. The timeline component accepts any set of titled steps and does not depend on characters, a particular activity type or pathway.
 
@@ -94,7 +94,7 @@ Changed files:
 
 - Page and route: `src/pages/CourseDemo.tsx`, `src/config/courseDemo.ts`, `src/App.tsx`.
 - Learning components: `src/components/demo/CaseStudy.tsx`, `Friends.tsx`, `Lesson.tsx`, `LearningTimeline.tsx`, `Question.tsx`, `Quiz.tsx`, `Writing.tsx`, `useDemoProgress.ts`, and `demo.css`.
-- Featured course presentation: `src/components/program/FeaturedCourse.tsx` and `CourseCreators.tsx`, with selection and public sample details in `src/config/courseDemo.ts`.
+- Course creators: `src/components/program/CourseCreators.tsx`, with selection and public sample details in `src/config/courseDemo.ts`.
 - Curriculum data: `src/data/demo/week.ts`, `questions.ts`, `warmupQuestions.ts`, `typesQuestions.ts`, `choicesQuestions.ts`, and `finalQuestions.ts`.
 - Progress/export: `src/lib/demoProgress.ts`.
 - Entry points and metadata: `src/pages/Home.tsx`, `src/pages/Program.tsx`, `src/components/layout/Layout.tsx`, `src/config/pageMetadata.ts`.

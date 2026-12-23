@@ -1,4 +1,4 @@
-import { RedirectArrow } from '../components/ui/redirect-arrow';
+import { Link } from 'react-router-dom';
 import { type ReactNode } from 'react';
 import {
   BookOpenCheck,
@@ -11,7 +11,6 @@ import {
 import StaffImage from '../components/ui/staff-image';
 import { RECORDS_PAGE } from '../config/records';
 import { summer2026Mentors } from '../data/mentors';
-import { INTERN_FORM_URL } from '../lib/links';
 import ProgramNextSteps from '../components/program/ProgramNextSteps';
 
 const recordTeam = summer2026Mentors;
@@ -234,15 +233,7 @@ const Records = () => {
                     </div>
                   ))}
                 </div>
-                <a
-                  href={INTERN_FORM_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-[var(--text-charcoal)] shadow-lg transition-all hover:scale-105 hover:text-[var(--primary-orange)] active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-300 font-sans font-bold text-button"
-                >
-                  Apply as an Intern
-                  <RedirectArrow />
-                </a>
+                <Link to="/team" className="mt-8 inline-flex min-h-12 items-center justify-center rounded-full bg-white px-6 py-3 font-sans text-button font-bold text-[var(--text-charcoal)] shadow-lg transition-all hover:scale-105 active:scale-95">Meet the Whole Team</Link>
               </div>
             </article>
           </div>

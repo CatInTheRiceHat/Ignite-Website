@@ -5,8 +5,8 @@ import SampleLesson from '../components/course/SampleLesson';
 import CourseCreators from '../components/program/CourseCreators';
 import BlurFade from '../components/ui/blur-fade';
 import { RedirectArrow } from '../components/ui/redirect-arrow';
-import { DEMO_PATH, featuredCourse } from '../config/courseDemo';
-import { COURSE_LAUNCH_DAY, coursesAreOpen } from '../config/launch';
+import { DEMO_PATH, sampleWeek } from '../config/courseDemo';
+import { courseStatus } from '../config/launch';
 import { courseBySlug, courseDetails, coursePath } from '../data/courseDetails';
 import { courseFields, courseFormats, developmentCourses } from '../data/program';
 import { courseTasters } from '../data/samples';
@@ -26,10 +26,10 @@ const Course = () => {
   const neighbors = developmentCourses.filter((item) => item.field === course.field && item !== course)
     .sort((a, b) => Number(!!b.launch) - Number(!!a.launch)).slice(0, 3);
   const facts = [
-    { label: 'Who it is for', value: course.launch?.grades ?? course.audience?.replace(/\.$/, '') ?? 'Anyone curious' },
+    { label: 'Who it is for', value: 'Any age' },
     { label: 'How long', value: course.launch ? 'Six weeks, 4 to 5 hours a week' : course.duration ?? 'To be announced' },
     { label: 'Cost', value: 'Free' },
-    { label: 'Status', value: !course.launch ? 'In development' : coursesAreOpen() ? 'Open now' : `Opens ${COURSE_LAUNCH_DAY}` },
+    { label: 'Status', value: courseStatus(course) },
   ];
 
   return (
@@ -83,7 +83,7 @@ const Course = () => {
             <>
               <p className="mx-auto mb-10 mt-4 max-w-2xl text-center text-xl leading-relaxed text-[var(--text-light)]">No account needed. Read a little, play a little and ask Sol when you get stuck.</p>
               <SampleLesson sample={sample} course={course.title} />
-              {course === featuredCourse.course && <p className="mt-8 text-center text-lg">Want more? <Link to={DEMO_PATH} className="font-bold underline decoration-[var(--primary-orange)] decoration-2 underline-offset-4">Try the whole first week</Link>.</p>}
+              {course === sampleWeek.course && <p className="mt-8 text-center text-lg">Want more? <Link to={DEMO_PATH} className="font-bold underline decoration-[var(--primary-orange)] decoration-2 underline-offset-4">Try the whole first week</Link>.</p>}
             </>
           ) : <p className="mx-auto mt-4 max-w-2xl text-center text-xl leading-relaxed text-[var(--text-light)]">We are still building this course. You will be able to try a lesson here before it opens.</p>}
         </div>

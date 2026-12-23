@@ -8,6 +8,12 @@ export const COURSE_LAUNCH_DAY = new Intl.DateTimeFormat('en-US', {
 
 export const coursesAreOpen = (now = Date.now()) => now >= COURSE_LAUNCH.getTime();
 
+// The next six courses. Austin confirmed the date on December 21, 2026.
+export const NEXT_COURSES_DAY = 'January 15';
+
+export const courseStatus = (course: { launch?: unknown; opensNext?: boolean }) =>
+  course.launch ? (coursesAreOpen() ? 'Open now' : `Opens ${COURSE_LAUNCH_DAY}`) : course.opensNext ? `Opens ${NEXT_COURSES_DAY}` : 'In development';
+
 // After launch the home page popup announces the open courses for a week, then stops appearing.
 export const COURSE_LAUNCH_NEWS_ENDS = new Date(COURSE_LAUNCH.getTime() + 7 * 86_400_000);
 

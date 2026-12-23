@@ -1,18 +1,16 @@
-import { RedirectArrow } from '../components/ui/redirect-arrow';
 import { BookOpen, GraduationCap, MapPin } from 'lucide-react';
 import StaffImage from '../components/ui/staff-image';
-import { teamMembers, type Mentor } from '../data/mentors';
-import { INTERN_FORM_URL } from '../lib/links';
+import { teamMembers, teamSize, type Mentor } from '../data/mentors';
 
-const isCoFounder = (role: string) => role.toLowerCase().startsWith('co-founder');
+const isCoFounder = (role: string) => role.toLowerCase().startsWith('cofounder');
 const isDirector = (role: string) => role.toLowerCase().startsWith('director');
 const isRecruitmentCoordinator = (role: string) => role === 'Coordinator of Recruitment';
 const currentStaff = teamMembers.filter((member) => member.role !== 'Former Staff');
 const recruitmentDirector = currentStaff.find((member) => member.role === 'Director of Recruitment');
 const staffSections = [
   {
-    id: 'co-founders',
-    title: 'Co-Founders',
+    id: 'cofounders',
+    title: 'Cofounders',
     members: currentStaff.filter((member) => isCoFounder(member.role)),
   },
   {
@@ -123,7 +121,7 @@ const Mentors = () => {
         </div>
         <div className="container mx-auto px-4 relative z-10">
           <h1 className="text-5xl md:text-7xl font-rammetto text-white">Our Team</h1>
-          <p className="text-xl md:text-2xl opacity-90 mt-4 leading-relaxed">50+ interns helping students find their fire.</p>
+          <p className="text-xl md:text-2xl opacity-90 mt-4 leading-relaxed">{teamSize} interns helping students find their fire.</p>
         </div>
       </section>
 
@@ -161,24 +159,6 @@ const Mentors = () => {
         </div>
       </div>
 
-      {/* Contact */}
-      <section className="py-24 bg-white rounded-t-[4rem]">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-4xl font-rammetto text-[var(--primary-orange)] mb-6">Apply to Be an Intern!</h2>
-          <p className="text-lg text-[var(--text-light)] max-w-2xl mx-auto leading-relaxed">
-            Want to help younger students build confidence and explore new interests? Apply to join the Ignite intern team.
-          </p>
-          <a
-            href={INTERN_FORM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-8 inline-flex items-center justify-center gap-2 bg-[var(--primary-orange)] text-white px-10 py-4 rounded-full hover:scale-105 hover:bg-[var(--primary-orange-dark)] active:scale-95 transition-all shadow-button-depth font-sans font-bold text-button"
-          >
-            Apply as an Intern
-            <RedirectArrow />
-          </a>
-        </div>
-      </section>
     </div>
   );
 };

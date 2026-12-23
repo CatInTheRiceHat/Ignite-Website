@@ -1,6 +1,9 @@
 import { Link } from 'react-router-dom';
+import { MessagesSquare, ShoppingBag, Trophy, Zap, type LucideIcon } from 'lucide-react';
 import { RedirectArrow } from '../components/ui/redirect-arrow';
-import { COURSE_LAUNCH_DAY, coursesAreOpen } from '../config/launch';
+import SummerResults from '../components/program/SummerResults';
+import StartEarly from '../components/program/StartEarly';
+import { COURSE_LAUNCH_DAY, coursesAreOpen, NEXT_COURSES_DAY } from '../config/launch';
 import { coursePath } from '../data/courseDetails';
 import { launchCourses } from '../data/program';
 import { LEARNING_HUB_SIGNUP_URL, LEARNING_HUB_URL } from '../lib/links';
@@ -23,19 +26,22 @@ const solPoints = [
 const parentNotes = [
   { title: 'What does it cost?', text: 'Nothing. There is no trial, no card and nothing to cancel.' },
   { title: 'How do you keep students safe?', text: 'Every student agrees to our safety rules before joining. Forum posts may be checked before other students see them, and students are told never to share private details like a phone number or address.' },
-  { title: 'What do you ask for, and why?', text: 'Name, email, location, school and grade, plus a parent or guardian’s name and email for students under 18. We use it to run the courses, keep students safe and reach you when needed. Our yearly report uses totals only.' },
+  { title: 'What do you ask for, and why?', text: 'Name, email, location, school and grade, plus a parent or guardian’s name and email for students under 18. We use it to run the courses, keep students safe and reach you when needed. Our annual impact report uses totals only.' },
   { title: 'Who runs Ignite?', text: 'Ignite was started by three high school students and is built by a student team. Ignite Education is a California nonprofit public benefit corporation.' },
 ];
 
-const results = [
-  { value: '110', label: 'students took part in our first program in June 2026' },
-  { value: '77', label: 'different schools those students attend' },
-  { value: '10', label: 'live classes, taught by student mentors over three weeks' },
+const extras: { icon: LucideIcon; title: string; text: string }[] = [
+  { icon: Zap, title: 'Compete by learning', text: 'What you finish earns Embers and helps your team win the monthly Campfire Cup.' },
+  { icon: ShoppingBag, title: 'Visit the shop', text: 'Trade your Embers for things like pins, stickers and a tiny plush Sol.' },
+  { icon: Trophy, title: 'Take on a Match', text: 'Make something for a challenge and send it in. The top three join the Hall of Flames.' },
+  { icon: MessagesSquare, title: 'Sit by the Campfire', text: 'High school students can talk, ask questions and find teammates in our moderated forum.' },
 ];
 
 const questions = [
-  { question: 'Who are the courses for?', answer: 'Relationships and Economics are made for grades 4 to 8. Marketing is for grades 9 to 12 and adults. The other three work for all ages.' },
+  { question: 'Who are the courses for?', answer: 'Anyone. Every course is for any age, and you do not need any experience.' },
+  { question: 'Can I take more than one course?', answer: 'Yes. Take as many as you like, one after another or at the same time.' },
   { question: 'How much time does a course take?', answer: 'Each course is six weeks, at about 4 to 5 hours a week. You can go faster or slower.' },
+  { question: 'What opens after the first six?', answer: `Six more courses open ${NEXT_COURSES_DAY}: Resilience, AI Literacy, Python, Social Impact, Scientific Research and Scratch game development. The same free account works for all of them.` },
   { question: 'I filled out the pre-enrollment form. Do I need to do anything?', answer: 'Yes. Please create your free account to start. The form saved your interest but did not make an account.' },
   { question: 'What if I have another question?', answer: 'Write to contact@ignitefindyourfire.org and our team will answer.' },
 ];
@@ -44,7 +50,7 @@ const Enroll = () => {
   const open = coursesAreOpen();
   const steps = [
     { title: 'Create a free account', text: 'Read the safety agreements and fill in one short form.' },
-    { title: 'Choose a course', text: open ? 'Start with whatever interests you. All six are open.' : `Start with whatever interests you. All six open ${COURSE_LAUNCH_DAY}.` },
+    { title: 'Choose your courses', text: 'Pick one, or take a few at the same time. You can add more whenever you like.' },
     { title: 'Start with Week 1', text: 'Lessons, games and quizzes lead up to a final project that is yours to keep.' },
   ];
 
@@ -55,20 +61,21 @@ const Enroll = () => {
         <div className="absolute inset-0 -z-10 bg-[rgb(26_26_46/0.45)]" />
         <div className="mx-auto max-w-4xl text-white">
           <h1 id="enroll-heading" className="text-balance font-rammetto text-4xl/[1.3] text-white md:text-6xl/[1.3]">Free online courses in the skills you use every day</h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg font-semibold leading-relaxed md:text-2xl/relaxed">Learn about money, friendships, leadership and more at your own pace.</p>
+          <p className="mx-auto mt-6 max-w-2xl text-lg font-semibold leading-relaxed md:text-2xl/relaxed">Manage your money. Set boundaries. Beat procrastination. Handle stress. Settle an argument. Spot a scam. All at your own pace.</p>
           <div className="mt-9 flex flex-col items-center gap-5">
             <CreateAccount />
             <p className="text-lg font-semibold">
               Already have an account? <a href={LEARNING_HUB_URL} className="rounded font-bold underline underline-offset-4">Log in</a>
             </p>
           </div>
-          <p className="mt-8 text-lg font-bold">{open ? 'Six courses are open now.' : `Six courses open ${COURSE_LAUNCH_DAY}. Create your account now so you are ready.`}</p>
+          <p className="mt-8 text-lg font-bold">{open ? `Six courses are open now. Six more open ${NEXT_COURSES_DAY}.` : `Six courses open ${COURSE_LAUNCH_DAY}, and six more open ${NEXT_COURSES_DAY}. Create your account now so you are ready.`}</p>
         </div>
       </section>
 
       <section className="px-4 py-20 md:py-24" aria-labelledby="enroll-courses-heading">
         <div className="mx-auto max-w-7xl">
           <h2 id="enroll-courses-heading" className={`${headingStyles} text-center text-[var(--primary-orange)]`}>{open ? 'Six courses, open now' : `Six courses, opening ${COURSE_LAUNCH_DAY}`}</h2>
+          <p className="mt-4 text-center text-xl font-bold">Every course is six weeks long, free and for any age.</p>
           <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {launchCourses.map((course) => {
               const { title, headerImage, launch } = course;
@@ -76,13 +83,13 @@ const Enroll = () => {
                 <img src={headerImage} alt="" width={2752} height={1536} loading="lazy" className="aspect-[43/24] h-auto w-full object-cover" />
                 <div className="flex flex-1 flex-col gap-3 p-6 sm:p-7">
                   <h3 className="text-xl leading-snug">{title}</h3>
-                  <p className="font-bold text-[var(--text-charcoal)]">{launch!.grades}, 6 weeks, free</p>
                   <p className="leading-relaxed text-[var(--text-light)]">{launch!.summary}</p>
                   <Link to={coursePath(course)} aria-label={`Try a lesson from ${title}`} className="mt-auto pt-2 text-lg font-bold underline decoration-[var(--primary-orange)] decoration-2 underline-offset-4 after:absolute after:inset-0">Try a lesson</Link>
                 </div>
               </li>;
             })}
           </ul>
+          <p className="mx-auto mt-10 max-w-3xl text-center text-xl leading-relaxed"><strong>Opening {NEXT_COURSES_DAY}:</strong> Resilience, AI Literacy, Python, Social Impact, Scientific Research and Scratch.</p>
         </div>
       </section>
 
@@ -98,6 +105,17 @@ const Enroll = () => {
               </li>
             ))}
           </ol>
+          <div className="mt-14 rounded-[2.5rem] bg-[#FFE6CC] p-6 sm:p-10">
+            <h3 className="text-center text-2xl sm:text-3xl"><span className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-white font-rammetto text-2xl mx-auto" aria-hidden="true">4</span>Then keep your fire going</h3>
+            <ul className="mt-8 grid gap-x-8 gap-y-7 sm:grid-cols-2">
+              {extras.map(({ icon: Icon, title, text }) => (
+                <li key={title} className="flex items-start gap-4">
+                  <span aria-hidden="true" className="flex h-14 w-14 flex-none items-center justify-center rounded-2xl bg-[var(--primary-orange)] text-white"><Icon className="h-7 w-7" /></span>
+                  <div><h4 className="font-display text-xl font-bold">{title}</h4><p className="mt-1 text-lg leading-relaxed">{text}</p></div>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -115,6 +133,8 @@ const Enroll = () => {
           </div>
         </div>
       </section>
+
+      <StartEarly />
 
       <section className="px-4 py-20 md:py-24" aria-labelledby="enroll-parents-heading">
         <div className="mx-auto max-w-6xl">
@@ -135,19 +155,7 @@ const Enroll = () => {
         </div>
       </section>
 
-      <section className="bg-white px-4 py-20 md:py-24" aria-labelledby="enroll-results-heading">
-        <div className="mx-auto max-w-6xl">
-          <h2 id="enroll-results-heading" className={`${headingStyles} text-center text-[var(--primary-orange)]`}>Our first summer</h2>
-          <dl className="mt-12 grid gap-10 text-center md:grid-cols-3">
-            {results.map((result) => (
-              <div key={result.value} className="flex flex-col-reverse justify-end gap-3">
-                <dt className="mx-auto max-w-[16rem] text-lg leading-relaxed text-[var(--text-light)]">{result.label}</dt>
-                <dd className="font-rammetto text-6xl text-[var(--text-charcoal)]">{result.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+      <SummerResults />
 
       <section className="px-4 py-20 md:py-24" aria-labelledby="enroll-questions-heading">
         <div className="mx-auto max-w-4xl">

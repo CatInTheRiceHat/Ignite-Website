@@ -1,7 +1,8 @@
 import BlurFade from '../components/ui/blur-fade';
 import Founders from '../components/program/Founders';
 import { whyFacts } from '../data/why';
-import { programCopy } from '../data/program';
+import StartEarly from '../components/program/StartEarly';
+import AboutVideo from '../components/program/AboutVideo';
 
 const About = () => {
   return (
@@ -39,25 +40,22 @@ const About = () => {
             </p>
             <div className="space-y-5 text-[var(--text-charcoal)] text-xl leading-relaxed">
               <p>
-                You've probably been asked that since you were five. Nobody really updates the answer though.
-                By the time you graduate college, a lot of the careers you're being pointed toward today will
-                look different. Some might not exist the same way at all. That is not meant to scare anyone. It is
-                just where things are heading.
+                Most of us hear that question from the age of five. But AI is changing work so quickly that some
+                of the jobs we were told to aim for may look completely different by the time we get there.
               </p>
               <p>
-                So the question isn't what job to pick. It's whether you actually know how to communicate,
-                how to carry yourself, how to figure out what you're good at. That's harder to teach than
-                it sounds, and most school curriculums aren't built for it.
+                So we think there is a better question. Whatever the world looks like, can you think for yourself,
+                talk to people, look after your time and money, make a good decision and learn something new?
+                Those skills will still matter, and most schools do not have time to teach them.
               </p>
               <p>
-                Ignite is a student-led education initiative building free courses in practical life skills.
-                Our Summer 2026 program brought students and high school mentors together. Now we’re
-                developing live and independent learning so students can keep exploring and practicing.
+                We know what it is like to learn them late. We have seen how much stress comes from figuring out time,
+                communication and everyday decisions by trial and error. We started Ignite so more
+                students can learn them early, try them on real projects and help each other along the way.
               </p>
-              <p>{programCopy.direction}</p>
-              <p>{programCopy.eligibility}</p>
+              <p>And it is free, because where you live or what your family earns should not decide whether you get the chance.</p>
               <p className="text-xl font-bold text-[var(--text-charcoal)]">
-                Right now, knowing yourself is more useful than knowing what job to aim for.
+                You do not have to know what you want to be. Start by finding out what you can do.
               </p>
             </div>
             </div>
@@ -65,10 +63,14 @@ const About = () => {
         </div>
       </section>
 
+      <AboutVideo />
+
       <Founders />
 
+      <StartEarly />
+
       {/* Mission Section */}
-      <section className="py-24 bg-white rounded-[4rem]">
+      <section className="py-24">
         <div className="max-w-7xl mx-auto px-4">
           <h2 className="text-4xl md:text-5xl font-rammetto text-center text-[var(--primary-orange)] mb-16">Our Mission</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -87,7 +89,7 @@ const About = () => {
               }
             ].map((item, i) => (
               <BlurFade key={i} delay={i * 0.1}>
-                <div className="bg-[var(--bg-cream)] p-10 rounded-3xl border-2 border-orange-50 hover:border-[var(--primary-orange)] transition-colors shadow-sm group h-full">
+                <div className="bg-white p-10 rounded-3xl border-2 border-orange-50 hover:border-[var(--primary-orange)] transition-colors shadow-sm group h-full">
                   <h3 className="text-2xl font-bold mb-4 text-[var(--text-charcoal)]">{item.title}</h3>
                   <p className="text-[var(--text-light)] text-lg leading-relaxed">{item.desc}</p>
                 </div>

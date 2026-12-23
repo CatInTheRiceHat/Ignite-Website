@@ -8,7 +8,6 @@ export const destinations = {
   hiring: { label: 'Join the team', path: '/hiring', source: 'src/pages/Hiring.tsx' },
   records: { label: 'Explore records & student work', path: '/records', source: 'src/config/records.ts' },
   learning: { label: 'Learning Hub (Moodle sign-in)', url: 'https://learn.ignitefindyourfire.org', source: 'src/lib/links.ts' },
-  intern: { label: 'Intern application', url: 'https://forms.gle/wV8e5edRNVNpUJvt7', source: 'src/lib/links.ts' },
   contact: { label: 'Email Ignite', url: 'mailto:ignitefindyourfire@gmail.com', source: 'src/pages/FAQ.tsx' },
 } as const;
 

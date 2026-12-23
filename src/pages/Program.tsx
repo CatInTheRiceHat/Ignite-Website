@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { featuredCourse } from '../config/courseDemo';
-import { courseCounts, courseFields, courseFormats, developmentCourses, programCopy, type CourseField, type CourseFormat, type DevelopmentCourse } from '../data/program';
-import { COURSE_LAUNCH_DAY, coursesAreOpen } from '../config/launch';
+import { sampleWeek } from '../config/courseDemo';
+import { courseFields, courseFormats, developmentCourses, programCopy, type CourseField, type CourseFormat, type DevelopmentCourse } from '../data/program';
+import { COURSE_LAUNCH_DAY, courseStatus, coursesAreOpen, NEXT_COURSES_DAY } from '../config/launch';
 import ProgramNextSteps from '../components/program/ProgramNextSteps';
 import { courseDetails, coursePath } from '../data/courseDetails';
 import { courseTasters } from '../data/samples';
@@ -28,7 +28,7 @@ const CourseCard = ({ course }: { course: DevelopmentCourse }) => {
       <div className="flex min-w-0 flex-1 flex-col gap-4 p-6 sm:p-8">
         <div className="flex gap-2 whitespace-nowrap text-xs font-bold text-[var(--text-charcoal)]">
           <span className="rounded-full bg-orange-100 px-3 py-1">{courseFormats[course.format].label}</span>
-          <span className="rounded-full bg-[var(--bg-cream)] px-3 py-1">{!course.launch ? 'In development' : coursesAreOpen() ? 'Open now' : `Opens ${COURSE_LAUNCH_DAY}`}</span>
+          <span className="rounded-full bg-[var(--bg-cream)] px-3 py-1">{courseStatus(course)}</span>
         </div>
         {/* The title's link covers the whole card. */}
         <h4 className="text-xl font-bold text-[var(--text-charcoal)] leading-snug"><Link to={coursePath(course)} className="after:absolute after:inset-0 hover:underline">{course.title}</Link></h4>
@@ -85,7 +85,7 @@ const Program = () => {
         <div className="container mx-auto px-4 relative z-10">
           <h1 className="text-5xl md:text-7xl font-rammetto text-white">The Program</h1>
           <p className="text-xl md:text-2xl opacity-90 mt-4">Practical life skills. Two ways to learn.</p>
-          <p className="max-w-2xl mx-auto mt-6 text-lg leading-relaxed">{coursesAreOpen() ? 'Our first six courses are open now.' : `Our first six courses open ${COURSE_LAUNCH_DAY}.`} Learn at your own pace, with Sol, our AI mentor, there when you get stuck.</p>
+          <p className="max-w-2xl mx-auto mt-6 text-lg leading-relaxed">{coursesAreOpen() ? 'Our first six courses are open now.' : `Our first six courses open ${COURSE_LAUNCH_DAY}, and six more open ${NEXT_COURSES_DAY}.`} Every course is free and for any age. Learn at your own pace, with Sol, our AI mentor, there when you get stuck.</p>
           <p className="mt-6 text-lg font-bold">Create your free account now.</p>
           <Link to={ENROLL_PATH} className="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-4 text-[var(--primary-orange)] shadow-lg transition-transform hover:scale-105 active:scale-95 font-sans font-bold text-button">
             Enroll Now
@@ -96,8 +96,8 @@ const Program = () => {
 
       <section className="mx-auto max-w-7xl px-4 py-12" aria-labelledby="sample-week-heading">
         <div className="flex flex-col gap-6 rounded-[2rem] border-2 border-orange-100 bg-white p-7 md:flex-row md:items-center md:justify-between md:p-10">
-          <div className="max-w-2xl"><p className="text-sm font-bold text-[var(--text-light)]">A complete sample week · No account needed</p><h2 id="sample-week-heading" className="mt-2 text-2xl md:text-3xl">Experience learning on Ignite.</h2><p className="mt-3 text-[var(--text-light)]">Explore Week {featuredCourse.weekNumber} of {featuredCourse.course.title}. {featuredCourse.summary} {featuredCourse.workload}, at your pace.</p></div>
-          <Link to={featuredCourse.path} className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-[var(--primary-orange)] shadow-button-depth px-7 py-4 text-white transition-colors hover:bg-[var(--primary-orange-dark)] font-sans font-bold text-button">Explore a sample week<RedirectArrow /></Link>
+          <div className="max-w-2xl"><p className="text-sm font-bold text-[var(--text-light)]">A complete sample week · No account needed</p><h2 id="sample-week-heading" className="mt-2 text-2xl md:text-3xl">Experience learning on Ignite.</h2><p className="mt-3 text-[var(--text-light)]">Explore Week {sampleWeek.weekNumber} of {sampleWeek.course.title}. {sampleWeek.summary} {sampleWeek.workload}, at your pace.</p></div>
+          <Link to={sampleWeek.path} className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-[var(--primary-orange)] shadow-button-depth px-7 py-4 text-white transition-colors hover:bg-[var(--primary-orange-dark)] font-sans font-bold text-button">Explore a sample week<RedirectArrow /></Link>
         </div>
       </section>
 
@@ -153,7 +153,7 @@ const Program = () => {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-10">
             <h2 id="catalog-heading" className="text-3xl md:text-5xl font-rammetto text-[var(--primary-orange)]">Our Courses</h2>
-            <p className="text-[var(--text-light)] text-lg mt-6 max-w-2xl mx-auto">Six courses {coursesAreOpen() ? 'are open now' : `open ${COURSE_LAUNCH_DAY}`}. The other {courseCounts.all - courseCounts.launch} are in development.</p>
+            <p className="text-[var(--text-light)] text-lg mt-6 max-w-2xl mx-auto">Six courses {coursesAreOpen() ? 'are open now' : `open ${COURSE_LAUNCH_DAY}`}. Six more open {NEXT_COURSES_DAY}, and the rest are in development.</p>
           </div>
           <div role="group" aria-label="Filter courses by track" className="flex flex-wrap justify-center gap-3 mb-4">
             {[{ id: 'all', label: 'All tracks' }, ...courseFields].map((group) => (

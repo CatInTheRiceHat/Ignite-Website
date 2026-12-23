@@ -4,12 +4,11 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { coursePath } from '../../data/courseDetails';
 import { developmentCourses } from '../../data/program';
 import type { Mood } from '../../data/samples';
-import { picksFor, quizCourses, quizQuestions, type QuizPick } from '../../data/skillQuiz';
+import { quizCourses, quizPicks, quizQuestions, type QuizPick } from '../../data/skillQuiz';
 import { RedirectArrow } from '../ui/redirect-arrow';
 import SolFace from '../ui/sol-face';
 
 type Who = 'me' | 'child';
-type Age = 'younger' | 'older';
 const answerStyles = 'min-h-14 w-full rounded-2xl border-2 border-orange-200 bg-white px-5 py-3 text-left text-lg font-bold leading-snug text-[var(--text-charcoal)] transition hover:-translate-y-0.5 hover:border-[var(--primary-orange)] hover:bg-orange-50 active:scale-[0.98]';
 
 function Burst() {
@@ -20,50 +19,47 @@ function Burst() {
   })}</span>;
 }
 
-/** Five quick taps, then one course to start with. */
+/** Four quick taps, then one course to start with. */
 export default function SkillQuiz() {
   const [who, setWho] = useState<Who | null>(null);
-  const [age, setAge] = useState<Age | null>(null);
   const [picks, setPicks] = useState<QuizPick[]>([]);
   const heading = useRef<HTMLHeadingElement>(null);
   const still = useReducedMotion();
-  const step = !who ? 0 : !age ? 1 : 2 + picks.length;
+  const step = !who ? 0 : 1 + picks.length;
   const finished = picks.length === quizQuestions.length;
   const question = quizQuestions[picks.length];
-  const mood: Mood = finished ? 'love' : step === 0 ? 'excited' : step === 1 ? 'thinking' : question.mood;
+  const mood: Mood = finished ? 'love' : step === 0 ? 'excited' : question.mood;
   // Later answers count a little more, so there is always one clear winner.
-  const ranked = age ? picksFor(age).map((pick) => ({ pick, score: picks.reduce((sum, item, i) => sum + (item === pick ? 10 + i : 0), 0) })).sort((a, b) => b.score - a.score) : [];
+  const ranked = quizPicks.map((pick) => ({ pick, score: picks.reduce((sum, item, i) => sum + (item === pick ? 10 + i : 0), 0) })).sort((a, b) => b.score - a.score);
   const next = (change: () => void) => { change(); requestAnimationFrame(() => heading.current?.focus({ preventScroll: true })); };
-  const restart = () => next(() => { setWho(null); setAge(null); setPicks([]); });
-  const back = () => next(() => { if (picks.length) setPicks(picks.slice(0, -1)); else if (age) setAge(null); else setWho(null); });
-  const title = step === 0 ? 'Who is this for?' : step === 1 ? (who === 'me' ? 'What grade are you in?' : 'What grade is your child in?') : finished ? '' : question[who!];
+  const restart = () => next(() => { setWho(null); setPicks([]); });
+  const back = () => next(() => { if (picks.length) setPicks(picks.slice(0, -1)); else setWho(null); });
+  const title = step === 0 ? 'Who is this for?' : finished ? '' : question[who!];
   const options: { label: string; art?: string; choose: () => void }[] = step === 0
     ? [{ label: 'Me', art: '/mascots/Grades.webp', choose: () => setWho('me') }, { label: 'My child', art: '/mascots/Mentors.webp', choose: () => setWho('child') }]
-    : step === 1
-      ? [{ label: 'Grade 8 or below', art: '/mascots/Curious.webp', choose: () => setAge('younger') }, { label: who === 'me' ? 'Grade 9 or above, or finished with school' : 'Grade 9 or above', art: '/mascots/Graduation.webp', choose: () => setAge('older') }]
-      : finished ? [] : picksFor(age!).map((pick) => ({ label: question.answers[pick][who!], choose: () => setPicks([...picks, pick]) }));
+    : finished ? [] : quizPicks.map((pick) => ({ label: question.answers[pick][who!], choose: () => setPicks([...picks, pick]) }));
   const [winner, second] = finished ? ranked.map(({ pick }) => ({ ...quizCourses[pick], course: developmentCourses.find((course) => course.title === quizCourses[pick].title)! })) : [];
 
   return (
     <section id="skill-quiz" className="scroll-mt-32 px-4 py-14 md:py-20" aria-labelledby="skill-quiz-heading">
       <div className="mx-auto max-w-6xl">
         <h2 id="skill-quiz-heading" className="text-center font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-5xl/[1.35]">What should you learn first?</h2>
-        <p className="mx-auto mb-10 mt-4 max-w-2xl text-center text-xl leading-relaxed text-[var(--text-light)]">Five quick taps and Sol will find your course. There are no wrong answers.</p>
+        <p className="mx-auto mb-10 mt-4 max-w-2xl text-center text-xl leading-relaxed text-[var(--text-light)]">Four quick taps and Sol will find your course. There are no wrong answers.</p>
         <div className="relative grid items-center gap-2 rounded-[2.5rem] border-2 border-orange-100 bg-white p-5 shadow-sm sm:p-8 md:grid-cols-[17rem_1fr] md:gap-10 md:p-10">
           <div className="relative mx-auto">
             <motion.div animate={still ? undefined : { y: [0, -8, 0] }} transition={{ repeat: Infinity, duration: 2.6, ease: 'easeInOut' }}><SolFace mood={mood} className="h-32 w-32 md:h-64 md:w-64" /></motion.div>
             {finished && !still && <Burst />}
           </div>
           <div className="min-w-0">
-            <div role="progressbar" aria-label="Quiz progress" aria-valuemin={0} aria-valuemax={5} aria-valuenow={step} className="mb-6 flex gap-2">
-              {[0, 1, 2, 3, 4].map((dot) => <span key={dot} className="h-2.5 flex-1 overflow-hidden rounded-full bg-orange-100"><motion.span className="block h-full rounded-full bg-[var(--primary-orange)]" initial={false} animate={{ width: step > dot ? '100%' : '0%' }} transition={{ duration: 0.35 }} /></span>)}
+            <div role="progressbar" aria-label="Quiz progress" aria-valuemin={0} aria-valuemax={4} aria-valuenow={step} className="mb-6 flex gap-2">
+              {[0, 1, 2, 3].map((dot) => <span key={dot} className="h-2.5 flex-1 overflow-hidden rounded-full bg-orange-100"><motion.span className="block h-full rounded-full bg-[var(--primary-orange)]" initial={false} animate={{ width: step > dot ? '100%' : '0%' }} transition={{ duration: 0.35 }} /></span>)}
             </div>
             <AnimatePresence mode="wait" initial={false}>
               <motion.div key={step} initial={{ opacity: 0, x: still ? 0 : 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: still ? 0 : -40 }} transition={{ duration: 0.2 }} className="md:min-h-[24rem]">
                 {!finished ? (
                   <>
                     <h3 ref={heading} tabIndex={-1} className="text-2xl leading-snug outline-none sm:text-3xl">{title}</h3>
-                    <div className={`mt-5 grid gap-3 ${step < 2 ? 'grid-cols-2 sm:gap-5' : ''}`}>
+                    <div className={`mt-5 grid gap-3 ${step === 0 ? 'grid-cols-2 sm:gap-5' : ''}`}>
                       {options.map((option, i) => <motion.button key={option.label} type="button" initial={still ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }} onClick={() => next(option.choose)} className={`${answerStyles} ${option.art ? 'flex flex-col items-center gap-3 !p-5 !text-center' : ''}`}>{option.art && <img src={option.art} alt="" className="h-24 w-24 object-contain sm:h-40 sm:w-40" />}{option.label}</motion.button>)}
                     </div>
                   </>

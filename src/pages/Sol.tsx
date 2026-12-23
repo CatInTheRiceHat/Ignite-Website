@@ -141,7 +141,11 @@ const Sol = () => {
       <section className="px-4 py-16 md:py-24" aria-labelledby="try-sol-heading">
         <div className="mx-auto max-w-7xl">
           <h2 id="try-sol-heading" className={`${headingStyles} text-center text-[var(--primary-orange)]`}>Try Sol in a lesson</h2>
-          <p className="mx-auto mt-4 max-w-2xl text-center text-xl leading-relaxed text-[var(--text-light)]">This is the real Sol, with the same panel students see in their courses, in English and 12 other languages. This demo does not save your chat, and Sol forgets each question once it is answered. Please do not type your name or other personal details.</p>
+          <p className="mx-auto mt-4 max-w-2xl text-center text-xl leading-relaxed text-[var(--text-light)]">This is the real Sol, with the same panel students see in their courses, in English and 12 other languages. Please do not type your name or other personal details.</p>
+          <div className="mx-auto mt-8 grid max-w-5xl gap-4 text-lg leading-relaxed md:grid-cols-[1fr_1.6fr]">
+            <p className="rounded-3xl bg-white p-6"><strong className="mb-1 block font-display text-xl">In this demo</strong>Sol forgets each question once it is answered, and your chat is not saved.</p>
+            <p className="rounded-3xl bg-[#FFE6CC] p-6"><strong className="mb-1 block font-display text-xl">In your real courses</strong>Sol knows how far you are in the course and how your quizzes went, and you can open your past chats in that course and keep talking.</p>
+          </div>
           <Tryout />
         </div>
       </section>
