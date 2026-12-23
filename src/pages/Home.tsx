@@ -1,14 +1,12 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
-import { RedirectArrow } from '../components/ui/redirect-arrow';
-import BlurFade from '../components/ui/blur-fade';
 import StaffImage from '../components/ui/staff-image';
 import { DEFAULT_STAFF_IMAGE, internCount, teamMembers } from '../data/mentors';
-import { ENROLL_PATH } from '../lib/links';
 import AboutVideo from '../components/program/AboutVideo';
 import LaunchPopup from '../components/program/LaunchPopup';
 import SummerResults from '../components/program/SummerResults';
+import HomeHero from '../components/home/HomeHero';
 import MeetSol from '../components/home/MeetSol';
 import SeasonIntro from '../components/home/SeasonIntro';
 import SkillQuiz from '../components/home/SkillQuiz';
@@ -27,26 +25,7 @@ const Home = () => {
   return (
     <div className="bg-[var(--bg-cream)]">
 
-      {/* Words stay in the dark sky and buttons on the open ground, so nothing covers Sol at the campfire. */}
-      <section className="relative isolate flex min-h-[max(38rem,calc(100svh-8rem))] flex-col items-center justify-between gap-60 overflow-hidden px-4 pb-28 pt-10 text-center md:gap-48 md:pb-14 md:pt-12">
-        <img src="/backgrounds/Hero.webp?v=cada5551" alt="" loading="eager" className="absolute inset-0 -z-20 h-full w-full object-cover object-[36%_50%] md:object-center" />
-        <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-3/5 bg-gradient-to-b from-[rgb(26_26_46/0.8)] via-[rgb(26_26_46/0.55)] to-transparent" />
-        <BlurFade delay={0} className="w-full max-w-6xl">
-          <h1 className="text-balance break-words font-rammetto text-[2.1rem]/[1.35] text-white sm:text-5xl/[1.35] lg:text-6xl/[1.35]">
-            Find Your Fire. <span className="block">Build Skills for Life.</span>
-          </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-xl font-bold leading-relaxed text-white md:text-2xl/relaxed">Free life skills courses, built by {internCount} interns.</p>
-        </BlurFade>
-        <BlurFade delay={0.2} className="grid w-full grid-cols-2 gap-3 sm:flex sm:justify-center sm:gap-4">
-          <Link to={ENROLL_PATH} className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--primary-orange)] px-3 py-4 font-sans text-lg sm:py-5 sm:text-button font-bold text-white shadow-button-depth transition-transform hover:scale-105 hover:bg-[var(--primary-orange-dark)] active:scale-95 sm:px-10">
-            Enroll Now
-            <RedirectArrow />
-          </Link>
-          <Link to="/program" className="inline-flex items-center justify-center rounded-full bg-white px-3 py-4 font-sans text-lg sm:py-5 sm:text-button font-bold text-[var(--primary-orange-dark)] transition-transform hover:scale-105 active:scale-95 sm:px-10">
-            Explore Courses
-          </Link>
-        </BlurFade>
-      </section>
+      <HomeHero play={!introOpen} />
 
       <SkillQuiz />
 
