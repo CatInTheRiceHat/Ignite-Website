@@ -7,12 +7,11 @@ import AboutVideo from '../components/program/AboutVideo';
 import LaunchPopup from '../components/program/LaunchPopup';
 import SummerResults from '../components/program/SummerResults';
 import HomeHero from '../components/home/HomeHero';
+import LifeStory from '../components/home/LifeStory';
 import MeetSol from '../components/home/MeetSol';
 import SeasonIntro from '../components/home/SeasonIntro';
 import SkillQuiz from '../components/home/SkillQuiz';
-import StillYou from '../components/home/StillYou';
 import Tracks from '../components/home/Tracks';
-import WhyIgnite from '../components/home/WhyIgnite';
 import { seasonIntroDue } from '../config/season';
 
 const faces = teamMembers.filter((member) => member.role !== 'Former Staff' && member.image && member.image !== DEFAULT_STAFF_IMAGE).slice(0, 14);
@@ -29,9 +28,7 @@ const Home = () => {
 
       <SkillQuiz />
 
-      <WhyIgnite />
-
-      <StillYou />
+      <LifeStory />
 
       <Tracks />
 

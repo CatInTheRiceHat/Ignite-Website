@@ -57,7 +57,7 @@ const Enroll = () => {
   return (
     <div className="bg-[var(--bg-cream)]">
       <section className="relative isolate overflow-hidden px-4 py-20 text-center md:py-28" aria-labelledby="enroll-heading">
-        <img src="/backgrounds/Hero.webp?v=cada5551" alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" fetchPriority="high" />
+        <img src="/backgrounds/Hero.webp?v=4ec25f88" alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" fetchPriority="high" />
         <div className="absolute inset-0 -z-10 bg-[rgb(26_26_46/0.45)]" />
         <div className="mx-auto max-w-4xl text-white">
           <h1 id="enroll-heading" className="text-balance font-rammetto text-4xl/[1.3] text-white md:text-6xl/[1.3]">Free online courses in the skills you use every day</h1>
