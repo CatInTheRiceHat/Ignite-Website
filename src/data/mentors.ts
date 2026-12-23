@@ -55,7 +55,7 @@ export const mentors: Mentor[] = [
     name: "Miras Nguyen",
     role: "Director of Recruitment",
     school: "BASIS Oro Valley",
-    image: DEFAULT_STAFF_IMAGE,
+    image: "/staff/miras_nguyen.webp",
     educationLevel: "High School",
     graduatingClass: "Class of 2029",
   },
