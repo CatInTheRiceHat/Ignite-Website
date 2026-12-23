@@ -55,6 +55,8 @@ final class provider implements \core_privacy\local\metadata\provider,
             'status' => 'privacy:orderstatus', 'address' => 'privacy:orderaddress',
             'timecreated' => 'privacy:timecreated', 'timemodified' => 'privacy:timemodified',
         ], 'privacy:order');
+        $collection->add_database_table('local_ignite_winner', ['userid' => 'privacy:userid', 'cmid' => 'privacy:cmid',
+            'title' => 'privacy:winnertitle', 'timecreated' => 'privacy:timecreated'], 'privacy:winner');
         return $collection;
     }
 
@@ -68,6 +70,7 @@ final class provider implements \core_privacy\local\metadata\provider,
                 $DB->record_exists('local_ignite_feature', ['userid' => $userid]) ||
                 $DB->record_exists('local_ignite_xp', ['userid' => $userid]) ||
                 $DB->record_exists('local_ignite_credit', ['userid' => $userid]) ||
+                (\local_ignite\hall::installed() && $DB->record_exists('local_ignite_winner', ['userid' => $userid])) ||
                 (\local_ignite\shop::installed() && $DB->record_exists('local_ignite_order', ['userid' => $userid]))) {
             $list->add_user_context($userid);
         }
@@ -85,6 +88,8 @@ final class provider implements \core_privacy\local\metadata\provider,
                 $DB->record_exists('local_ignite_feature', ['userid' => $context->instanceid]) ||
                 $DB->record_exists('local_ignite_xp', ['userid' => $context->instanceid]) ||
                 $DB->record_exists('local_ignite_credit', ['userid' => $context->instanceid]) ||
+                (\local_ignite\hall::installed() &&
+                    $DB->record_exists('local_ignite_winner', ['userid' => $context->instanceid])) ||
                 (\local_ignite\shop::installed() &&
                     $DB->record_exists('local_ignite_order', ['userid' => $context->instanceid])))) {
             $userlist->add_user($context->instanceid);
@@ -131,6 +136,10 @@ final class provider implements \core_privacy\local\metadata\provider,
             }
             $data->orders = array_values($orders);
         }
+        // The picture on the wall is a copy of the entry, which Moodle exports with the assignment.
+        if (\local_ignite\hall::installed()) {
+            $data->matcheswon = array_values($DB->get_records('local_ignite_winner', ['userid' => $userid], 'id', 'cmid, title, timecreated'));
+        }
         $features = $DB->get_records('local_ignite_feature', ['userid' => $userid], 'slot',
             'id, badgeid, issuedid, slot, timemodified');
         $data->passportfeatures = array_values(array_map(static function($feature) {
@@ -176,6 +185,7 @@ final class provider implements \core_privacy\local\metadata\provider,
                 if (\local_ignite\shop::installed()) {
                     $DB->delete_records('local_ignite_order', ['userid' => $userid]);
                 }
+                \local_ignite\hall::clear(['userid' => $userid]);
                 // Do not serve stale totals containing erased contributions. The next task republishes totals.
                 $DB->delete_records('local_ignite_total');
                 \local_ignite\reports::invalidate();

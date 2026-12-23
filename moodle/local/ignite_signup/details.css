@@ -1,0 +1,39 @@
+/* "Finish Your Account": the page an earlier sign-up answers the newer sign-up questions on.
+   It is drawn like the Create Account card. The page links this file itself. */
+/* The picture is the current season's, set by the login pages' script (moodle/authentication.html). */
+#page-local-ignite_signup-details #page { background: #FFF8F0 center / cover no-repeat fixed; }
+#page-local-ignite_signup-details #page-content { justify-content: center; align-items: center; padding: clamp(1rem, 3vw, 2.5rem); }
+#page-local-ignite_signup-details .login-layout-left { display: none !important; }
+#page-local-ignite_signup-details #page-footer { display: none; }
+#page-local-ignite_signup-details #region-main.login-layout-right { flex: 0 1 32rem; width: 100%; min-width: 0; min-height: 0; padding: 0; }
+#page-local-ignite_signup-details .login-layout-right-content { width: 100%; max-width: none; margin: 0; }
+#page-local-ignite_signup-details .login-container { padding: 2.5rem; border-radius: 1.5rem; background: #fff; box-shadow: 0 8px 32px rgba(78, 42, 18, .07); }
+.ignite-details::before { content: ""; display: block; width: 7rem; height: 7rem; margin: 0 auto 1.5rem; background: url("https://ignitefindyourfire.org/mascots/Logo.png") center / contain no-repeat; }
+.ignite-details-title { margin-bottom: .75rem; font-size: 2rem; text-align: center; }
+.ignite-details-intro { margin-bottom: 1.5rem; text-align: center; }
+.ignite-details .mform .fitem > [class*="col-"] { flex: 0 0 100%; width: 100%; max-width: 100%; }
+.ignite-details .mform .fitem .form-label-addon { margin-inline-start: .25rem; }
+.ignite-details .form-control,
+.ignite-details .form-select { width: 100%; min-height: 3rem; max-width: 100%; border-radius: .75rem; background-color: #f8f9fa; }
+.ignite-details-group { margin: 8px 0 12px; }
+.ignite-details-group h2 { margin: 0 0 4px; font-size: 1.35rem; }
+.ignite-details-group p { margin: 0; color: #5b6270; }
+.ignite-details #fitem_id_submitbutton > .col-form-label { display: none; }
+.ignite-details #fitem_id_submitbutton { padding-inline-end: 0; }
+.ignite-details #id_submitbutton { flex: 1 1 100%; width: 100%; min-height: 3rem; margin: 0; border-radius: .75rem; }
+.ignite-details-logout { margin-top: 1rem; text-align: center; }
+.ignite-details-logout a { color: #F07B2A; }
+@media (max-width: 575.98px) {
+    #page-local-ignite_signup-details #page-content { padding: 1rem; }
+    #page-local-ignite_signup-details .login-container { padding: 1.5rem 1rem; }
+}
+@media (min-width: 768px) {
+    #page-local-ignite_signup-details #region-main.login-layout-right { flex-basis: 56rem; }
+    #page-local-ignite_signup-details .login-container { padding: 2rem; }
+    .ignite-details::before { width: 5rem; height: 5rem; margin-bottom: 1rem; }
+    .ignite-details .mform { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2rem; }
+    .ignite-details .mform > * { grid-column: 1 / -1; min-width: 0; }
+    .ignite-details .mform > .fitem { grid-column: auto; margin: 0 !important; --bs-gutter-x: 0; align-content: flex-start; }
+    .ignite-details .mform > .fitem:has([data-ignite-wide]),
+    .ignite-details .mform > #fitem_id_submitbutton { grid-column: 1 / -1; }
+}

@@ -7,8 +7,12 @@ defined('MOODLE_INTERNAL') || die();
 
 /** Who may talk to Sol, and whether Sol may be shown to anyone yet. */
 final class access {
-    /** Raise this when the first-use notice changes, so that every student reads the new one. */
+    /** Raise this by 2 when the first-use notice changes, so that every student reads the new one. */
     public const NOTICE_VERSION = 1;
+    /** The site agreement, accepted when signing up, that tells a student what the first-use notice does. */
+    public const AGREEMENT = 'Sol AI Mentor Notice';
+    /** The newest notice that agreement stands in for. Raise it only once the agreement says what the newer notice says. */
+    public const AGREEMENT_COVERS = 2;
 
     /** @var array What is still missing, worked out once for each page. */
     private static $missing = [];
@@ -109,8 +113,27 @@ final class access {
         }
     }
 
-    /** Whether the signed-in student has read that Sol is an AI and that chats are saved. */
+    /** The notice a student must have read: the one that says Sol sees their progress counts as newer. */
+    public static function notice(): int {
+        return self::NOTICE_VERSION + (progress::enabled() ? 1 : 0);
+    }
+
+    /** Whether the signed-in student has read that Sol is an AI and that chats are saved, here or in the agreement for the site. */
     public static function acknowledged(): bool {
-        return (int)get_user_preferences('local_ignite_sol_notice', 0) >= self::NOTICE_VERSION;
+        return (int)get_user_preferences('local_ignite_sol_notice', 0) >= self::notice() ||
+            (self::notice() <= self::AGREEMENT_COVERS && self::agreed());
+    }
+
+    /** Whether they have accepted the agreement about Sol as it now stands. Without one of that name, Sol shows its own notice. */
+    private static function agreed(): bool {
+        global $CFG, $DB, $USER;
+        if (($CFG->sitepolicyhandler ?? '') !== 'tool_policy') {
+            return false;
+        }
+        return $DB->record_exists_sql('SELECT 1
+              FROM {tool_policy_acceptances} a
+              JOIN {tool_policy} p ON p.currentversionid = a.policyversionid
+              JOIN {tool_policy_versions} v ON v.id = p.currentversionid
+             WHERE a.userid = ? AND a.status = 1 AND v.name = ?', [(int)$USER->id, self::AGREEMENT]);
     }
 }

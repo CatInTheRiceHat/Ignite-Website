@@ -2,7 +2,8 @@
 <script>
 (() => {
     const isSignup = document.body.id === 'page-login-signup';
-    if (!isSignup && document.body.id !== 'page-login-index') return;
+    // Finish Your Account (local_ignite_signup) shares only the seasonal background below.
+    if (!isSignup && !['page-login-index', 'page-local-ignite_signup-details'].includes(document.body.id)) return;
 
     const backgrounds = __IGNITE_SEASONAL_BACKGROUNDS__;
     const page = document.getElementById('page');

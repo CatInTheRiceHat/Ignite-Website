@@ -31,5 +31,7 @@ export const pageMetadata: Record<string, { title: string; description: string }
   '/confirmation': confirmationMetadata,
   '/thank-you': confirmationMetadata,
   '/unsubscribe': { title: 'Unsubscribe | Ignite Education', description: 'Stop getting emails from Ignite Education.' },
+  '/privacy': { title: 'Privacy Policy | Ignite Education', description: 'What information Ignite Education collects, why we collect it, and how to ask to see or delete it.' },
+  '/terms': { title: 'Terms of Service | Ignite Education', description: 'The terms for using Ignite Education: the Student Safety Agreement, the Sol AI Mentor Notice, and Parent or Guardian Permission.' },
   [RECORDS_PAGE.path]: { title: RECORDS_PAGE.metaTitle, description: RECORDS_PAGE.metaDescription },
 };

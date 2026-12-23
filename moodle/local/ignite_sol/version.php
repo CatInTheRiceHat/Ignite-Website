@@ -4,8 +4,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_ignite_sol';
-$plugin->version = 2026122101;
+$plugin->version = 2026122200;
 $plugin->requires = 2026042000;
 $plugin->supported = [502, 502];
 $plugin->maturity = MATURITY_BETA;
-$plugin->release = '0.1.5';
+$plugin->release = '0.1.8';

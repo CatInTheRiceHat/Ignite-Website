@@ -28,9 +28,11 @@ final class provider implements \core_privacy\local\metadata\provider,
         ], 'privacy:work');
         $collection->add_user_preference('local_ignite_sol_notice', 'privacy:notice');
         $collection->add_user_preference('local_ignite_sol_lang', 'privacy:lang');
-        // No name, email address or account ID leaves Moodle: only the lesson and the student's own words.
+        // No name, email address or account ID leaves Moodle: only the lesson, the student's own words and, when
+        // staff switch it on, their progress in the course.
         $collection->add_external_location_link('solservice', [
             'question' => 'privacy:question', 'selection' => 'privacy:selection', 'work' => 'privacy:sentwork',
+            'progress' => 'privacy:progress',
         ], 'privacy:service');
         return $collection;
     }

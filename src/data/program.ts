@@ -274,17 +274,6 @@ export const developmentCourses: DevelopmentCourse[] = [
     headerImage: '/courses/Intro%20to%20Computer%20Science%20(Python).jpg',
     description: 'Write your first programs in Python and get a feel for how code works. Break a problem into steps a computer can follow.',
   },
-  {
-    title: 'Introduction to Algebra',
-    field: 'leadership',
-    instructors: [{ name: 'Terrence Shu' }],
-    format: 'independent',
-    duration: 'To be confirmed',
-    icon: '/mascots/Research.webp',
-    headerImage: '/courses/Algebra.webp?v=c7cb74ff',
-    description: 'Get comfortable with letters showing up in math. Work with expressions, equations, and patterns, then use them to figure out everyday problems.',
-    note: 'Designed to supplement school learning, not replace a course at school.',
-  },
 ];
 
 export const courseCounts = {

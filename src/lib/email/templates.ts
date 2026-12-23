@@ -1,5 +1,5 @@
 import { brandAsset } from './assets';
-import { CALLOUT_TONES, createBlock, createTemplate, HEADING_PRESETS } from './blocks';
+import { createBlock, createTemplate, HEADING_PRESETS } from './blocks';
 import { ORGANIZATION } from './brand';
 import { paragraphs } from './richText';
 import type { Audience, BlockType, EmailBlock, EmailTemplate, TemplateAudience, TemplateCategory } from './types';
@@ -9,8 +9,9 @@ import type { Audience, BlockType, EmailBlock, EmailTemplate, TemplateAudience, 
 // and the Learning Hub (the confirmation page, the FAQ, the Campfire pages), with dates and results
 // left as merge fields so nothing there promises a date, a deadline or a number.
 //
-// The emails say only what Sol does for every student: feedback on handed-in work. Ask Sol, the
-// chat, is switched on for a student only after a parent opts in, so no email promises it.
+// The other emails say only that Sol gives feedback on handed-in work. Ask Sol, the chat, has been
+// on for every student since December 21, 2026, so the two onboarding emails, whose wording comes
+// from the copies saved in Email Studio, mention it too.
 
 type BlockOf<T extends BlockType> = Extract<EmailBlock, { type: T }>;
 const make = <T extends BlockType>(type: T, patch: Partial<BlockOf<T>> = {}) => ({ ...createBlock(type), ...patch }) as BlockOf<T>;
@@ -30,8 +31,7 @@ const courseCard = (file: string, courseTitle: string, description: string) => {
   const imageSrc = `/email/courses/${file}.jpg`;
   return make('course', { title: courseTitle, description, imageSrc, imageAlt: brandAsset(imageSrc)?.alt ?? '', href: '', buttonLabel: '', layout: 'side', paddingTop: 6, paddingBottom: 6 });
 };
-const callout = (tone: BlockOf<'callout'>['tone'], patch: Partial<BlockOf<'callout'>>) =>
-  make('callout', { tone, fill: CALLOUT_TONES[tone].fill, accent: CALLOUT_TONES[tone].accent, label: '', ...patch });
+const callout = (patch: Partial<BlockOf<'callout'>>) => make('callout', patch);
 const footer = (reason: string, patch: Partial<BlockOf<'footer'>> = {}) => make('footer', { html: paragraphs(reason), ...patch });
 
 const CONTACT = `<a href="mailto:${ORGANIZATION.contactEmail}">${ORGANIZATION.contactEmail}</a>`;
@@ -85,7 +85,7 @@ const starters: Starter[] = [
         'Each course has six weeks of slideshows, games, real-life stories and a final project you’ll be proud of. Go at your own pace, about 4 hours a week, whenever it suits you.',
         'You won’t be learning alone: Sol, Ignite’s flame mascot and AI learning helper, gives you feedback on the work you hand in.',
       ),
-      callout('announcement', {
+      callout({
         title: 'Get ready now',
         html: paragraphs('Create your account today so you can jump in the moment we open. It takes two minutes. Students under 13 should sign up with a parent’s email.'),
       }),
@@ -111,14 +111,13 @@ const starters: Starter[] = [
       text('We’re so glad you’re here. Ignite is a student-led team building free courses in practical life skills. Here’s how to get started.'),
       heading('Your first steps'),
       steps('number',
-        ['Sign in to the Learning Hub', 'Your dashboard is where your courses live.'],
-        ['Tell us what you want to try', 'Choose up to three interests. Picking them doesn’t enroll you in anything.'],
         ['Choose a Campfire', 'Join the Candlelings, Forgelings or Lanternlings. When you finish an activity, your team earns Team XP toward the month’s Campfire Cup.'],
         ['Find your first course', 'Start learning whenever you’re ready.'],
-        ['Meet Sol', 'Sol is Ignite’s flame mascot and your AI learning helper. Hand in your work and Sol gives you feedback on it.'],
+        ['Meet Sol', 'Sol is Ignite’s flame mascot and your AI learning helper. Ask Sol questions in English or 12 other languages, and get feedback on the work you hand in. Sol is still in beta, so your feedback helps it get better.'],
+        ['Learn safely', 'Sol follows strict safety rules. It won’t give you quiz answers or do your work for you. If you ever tell Sol you’re in trouble, Sol shows you where to get help and lets our safety team know right away.'],
       ),
       button('Open my dashboard', '{{dashboard_link}}'),
-      callout('highlight', {
+      callout({
         title: 'Have a question?',
         html: paragraphs(`Send us an email at ${CONTACT} and we’ll get back to you as soon as we can.`),
         imageSrc: '/email/sol/puzzled.png',
@@ -145,11 +144,12 @@ const starters: Starter[] = [
       steps('check',
         ['Skills for everyday life', 'The first six courses cover managing time, understanding money and investing, leading a team, building healthy relationships, and marketing and design.'],
         ['Learning at their own pace', 'Every course is self-paced: six weeks of slideshows, games, real-life stories and a final project, at about 4 hours a week.'],
-        ['Sol, an AI learning helper', 'Sol is Ignite’s flame mascot and the AI helper inside our courses. Sol gives students feedback on the work they hand in, and our team steps in when a person is needed.'],
+        ['Sol, an AI learning helper', 'Sol is Ignite’s flame mascot and the AI helper inside every course. Students can ask questions in English or 12 other languages and get feedback on the work they hand in. Sol is new and still in beta, and our team steps in whenever a person is needed.'],
+        ['Safety comes first', 'We take student safety very seriously. Sol follows strict safety rules: it won’t hand out quiz answers or do students’ work, and it checks every forum post before other students can see it. If a student writes something worrying, Sol shows them where to find help and alerts Ignite’s safety team right away. Every student also agrees to our safety guidelines when they sign up.'],
         ['Always free', 'Ignite’s mission is to keep practical life skills learning free.'],
         ['Updates by email', 'We’ll email you about course availability, enrollment, and next steps.'],
       ),
-      callout('announcement', {
+      callout({
         title: 'The Learning Hub',
         html: paragraphs('Students sign in to the Learning Hub to find their courses and keep track of their progress.'),
         imageSrc: '/email/sol/laptop.png',
@@ -177,7 +177,7 @@ const starters: Starter[] = [
       only('student', text('You started your Ignite pre-enrollment form but haven’t finished it yet. Pick up right where you left off.')),
       only('parent', text('You started a pre-enrollment form for {{student_name}} but haven’t finished it yet. Pick up right where you left off.')),
       button('Finish my pre-enrollment', '{{application_link}}'),
-      callout('highlight', {
+      callout({
         title: 'Good to know',
         html: paragraphs('Ignite courses are free and open to all students. Once you pre-enroll, we’ll email you about course availability, enrollment, and next steps.'),
         imageSrc: '/email/sol/lightbulb.png',
@@ -221,12 +221,12 @@ const starters: Starter[] = [
       logo(),
       banner('/email/Release.jpg'),
       title('Ignite is live!'),
-      text('Hi {{first_name}},', 'Today’s the day! Ignite’s first courses are officially open, and we couldn’t be more excited to learn with you.'),
+      text('Hi {{first_name}},', 'Ignite’s first courses are officially open, and we couldn’t be more excited to learn with you.'),
       text(`<strong>Start now:</strong> log in at <a href="${ORGANIZATION.learningHub}">learn.ignitefindyourfire.org</a> and pick your course.`),
       button('Log in and pick my course', '{{dashboard_link}}'),
       text('<strong>New here?</strong> Create your free account in two minutes.'),
       button('Create my free account', '{{account_setup_link}}', { variant: 'outline' }),
-      callout('highlight', {
+      callout({
         title: 'Not sure where to begin?',
         html: paragraphs('Open Week 1, flip through the slideshow, and play the Kahoot. It’s the fastest way to get hooked.'),
       }),
@@ -253,7 +253,7 @@ const starters: Starter[] = [
       only('parent', title('Congratulations to {{student_name}}!')),
       only('student', text('You completed <strong>{{course_name}}</strong>. That took real work, and we’re proud of you.')),
       only('parent', text('Hi {{first_name}},', '{{student_name|Your student}} completed <strong>{{course_name}}</strong>. That took real work, and we’re proud of them.')),
-      callout('success', {
+      callout({
         title: 'Course complete',
         html: paragraphs('The course is marked complete on the Learning Hub, and any badges earned along the way are in the Campfire collection.'),
       }),

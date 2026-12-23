@@ -227,6 +227,34 @@
         slot.querySelector('textarea').focus();
     }
 
+    // Change your own comment where it stands: its words turn into a box with the words in it.
+    function openEdit(node, c, opener) {
+        var body = node.querySelector('.ignite-comments-body');
+        var words = body.querySelector('.ignite-comments-text');
+        // What Sol said about a comment it kept back stays in view while the writer puts it right.
+        var parts = Array.prototype.filter.call(body.children, function (part) {
+            return (part === words || part.classList.contains('ignite-comments-actions')) && !part.hidden;
+        });
+        var form = composer(c.parent, function (changed) {
+            fill(node, changed);
+            status.textContent = changed.state === 'held' ? T.held : T.saved;
+        }, function () {
+            body.removeChild(form);
+            parts.forEach(function (part) {
+                part.hidden = false;
+            });
+            opener.focus();
+        }, c);
+        parts.forEach(function (part) {
+            part.hidden = true;
+        });
+        body.insertBefore(form, words.nextSibling);
+        var box = form.querySelector('textarea');
+        form.fit();
+        box.focus();
+        box.setSelectionRange(box.value.length, box.value.length);
+    }
+
     // Draw one comment, or draw it again after it changed.
     function fill(node, c) {
         node.textContent = '';
@@ -244,6 +272,12 @@
                 openReply(node, c);
             }));
         }
+        if (c.canedit) {
+            var edit = button(T.edit, 'ignite-comments-link', function () {
+                openEdit(node, c, edit);
+            });
+            row.appendChild(edit);
+        }
         if (c.candelete) {
             row.appendChild(button(T['delete'], 'ignite-comments-link', function () {
                 askDelete(node, c, row);
@@ -253,8 +287,10 @@
         node.appendChild(el('div', {'class': 'ignite-comments-body'}, [
             el('p', {'class': 'ignite-comments-meta'}, [
                 el('strong', {text: c.author}),
-                c.staff ? el('span', {'class': 'ignite-comments-staff', text: T.staff}) : null,
-                el('time', {datetime: new Date(c.time * 1000).toISOString(), title: c.date, text: ago(c.time) || c.date})
+                // A person's own tag, such as Co-Founder, stands out more than the team's.
+                c.tag || c.staff ? el('span', {'class': 'ignite-comments-staff' + (c.tag ? ' ignite-comments-own' : ''), text: c.tag || T.staff}) : null,
+                el('time', {datetime: new Date(c.time * 1000).toISOString(), title: c.date, text: ago(c.time) || c.date}),
+                c.edited ? el('span', {'class': 'ignite-comments-edited', text: T.edited}) : null
             ]),
             el('p', {'class': 'ignite-comments-text', dir: 'auto', text: c.content}),
             note(c),
@@ -281,13 +317,17 @@
         ]);
     }
 
-    // The box a comment or a reply is written in.
-    function composer(parent, posted, cancel) {
-        var id = 'ignite-comments-box-' + parent;
+    // The box a comment or a reply is written in. With 'editing', the box a person changes that comment of theirs in.
+    function composer(parent, posted, cancel, editing) {
+        var id = 'ignite-comments-box-' + (editing ? 'edit-' + editing.id : parent);
+        var label = editing ? T.edit_label : parent ? T.reply_label : T.label;
         var box = el('textarea', {id: id, rows: parent ? '2' : '3', dir: 'auto', maxlength: String(data.max),
-            placeholder: parent ? T.reply_label : T.placeholder});
+            placeholder: editing ? null : parent ? T.reply_label : T.placeholder});
+        if (editing) {
+            box.value = editing.content;
+        }
         var left = el('span', {'class': 'ignite-comments-left', 'aria-live': 'polite'});
-        var send = el('button', {type: 'submit', 'class': 'ignite-comments-post', text: parent ? T.reply_post : T.post});
+        var send = el('button', {type: 'submit', 'class': 'ignite-comments-post', text: editing ? T.save : parent ? T.reply_post : T.post});
         var field = el('div', {'class': 'ignite-comments-field'}, [box, el('div', {'class': 'ignite-comments-send'}, [
             left, cancel ? button(T.cancel, 'ignite-comments-link', cancel) : null, send])]);
         function grow() {
@@ -296,7 +336,7 @@
             var room = data.max - box.value.length;
             left.textContent = room <= 200 ? T.left.replace('{n}', String(room)) : '';
         }
-        var form = el('form', {'class': 'ignite-comments-form' + (parent ? ' ignite-comments-form-reply' : ''), on: {submit: function (event) {
+        var form = el('form', {'class': 'ignite-comments-form' + (editing ? ' ignite-comments-form-edit' : parent ? ' ignite-comments-form-reply' : ''), on: {submit: function (event) {
             event.preventDefault();
             var words = box.value.trim();
             complain(field, '');
@@ -309,24 +349,29 @@
                 return;
             }
             send.disabled = true;
-            call('local_ignite_comments_post', {contextid: data.contextid, parent: parent, content: words}).then(function (result) {
+            (editing ? call('local_ignite_comments_edit', {id: editing.id, content: words})
+                : call('local_ignite_comments_post', {contextid: data.contextid, parent: parent, content: words})).then(function (result) {
                 send.disabled = false;
                 if (result.status !== 'ok' || !result.comment) {
                     complain(field, T['error_' + result.status] || T.error_failed);
                     return;
                 }
-                box.value = '';
-                grow();
+                if (!editing) {
+                    box.value = '';
+                    grow();
+                }
                 posted(result.comment);
             }, function () {
                 send.disabled = false;
                 complain(field, T.error_failed);
             });
         }}}, [
-            el('label', {'for': id, 'class': 'ignite-comments-sr', text: parent ? T.reply_label : T.label}),
-            face(data.me, !!parent),
+            el('label', {'for': id, 'class': 'ignite-comments-sr', text: label}),
+            // The comment being changed has its writer's picture beside it already.
+            editing ? null : face(data.me, !!parent),
             field
         ]);
+        form.fit = grow;
         box.addEventListener('input', grow);
         box.addEventListener('keydown', function (event) {
             // Enter is a new line. Ctrl+Enter, or Command+Enter on a Mac, posts.
@@ -379,6 +424,8 @@
                         entry.comment.state = found[id].state;
                         entry.comment.reason = found[id].reason;
                         entry.comment.canreply = found[id].state === 'visible' && !entry.comment.parent && data.canpost;
+                        // Sol is done reading, so the writer may change the words again.
+                        entry.comment.canedit = !!data.canpost;
                         fill(entry.node, entry.comment);
                         status.textContent = found[id].state === 'visible' ? T.approved : T.hidden + ' ' + found[id].reason;
                     }

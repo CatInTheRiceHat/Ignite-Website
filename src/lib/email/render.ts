@@ -211,16 +211,17 @@ class Renderer {
     return `<table ${TABLE} width="100%">${rows.join('')}</table>`;
   }
 
+  /** Every announcement box looks the same: light orange with an orange streak down the left and a dark heading. */
   private callout(block: CalloutBlock) {
-    const label = block.label.trim() ? `<p style="margin:0 0 4px 0;font-family:${this.font(this.theme.headingFont)};font-size:13px;line-height:18px;font-weight:700;color:${block.accent};">${this.text(block.label)}</p>` : '';
-    const title = block.title.trim() ? `<p style="margin:0 0 6px 0;${this.headingStyle(19)}"${this.classes(this.darkClass(this.theme.heading, 'text'))}>${this.text(block.title)}</p>` : '';
-    const body = block.html.trim() ? `<div style="${this.bodyStyle(this.theme.baseSize - 1)}"${this.classes(this.darkClass(this.theme.text, 'text'))}>${this.rich(block.html, this.theme.link, 10)}</div>` : '';
-    const content = `${label}${title}${body}`;
+    const { theme } = this;
+    const title = block.title.trim() ? `<p style="margin:0 0 6px 0;${this.headingStyle(19)}"${this.classes(this.darkClass(theme.heading, 'text'))}>${this.text(block.title)}</p>` : '';
+    const body = block.html.trim() ? `<div style="${this.bodyStyle(theme.baseSize - 1)}"${this.classes(this.darkClass(theme.text, 'text'))}>${this.rich(block.html, theme.link, 10)}</div>` : '';
+    const content = `${title}${body}`;
     const picture = block.imageSrc ? this.image(block.imageSrc, block.imageAlt, 64) : '';
     const inner = picture
       ? `<table ${TABLE} width="100%"><tr><td width="80" valign="middle" style="width:80px;">${picture}</td><td valign="middle">${content}</td></tr></table>`
       : content;
-    return `<table ${TABLE} width="100%"><tr><td bgcolor="${block.fill}"${this.classes(this.darkClass(block.fill, 'bg'))} style="background-color:${block.fill};border-left:6px solid ${block.accent};border-radius:18px;padding:22px 24px;">${inner}</td></tr></table>`;
+    return `<table ${TABLE} width="100%"><tr><td bgcolor="${BRAND.orangeTint}"${this.classes(this.darkClass(BRAND.orangeTint, 'bg'))} style="background-color:${BRAND.orangeTint};border-left:6px solid ${theme.accent};border-radius:18px;padding:22px 26px;">${inner}</td></tr></table>`;
   }
 
   private course(block: CourseBlock) {
@@ -451,7 +452,7 @@ ${body}
       case 'checklist':
         return block.items.map((item, index) => [`${block.marker === 'number' ? `${index + 1}.` : '-'} ${this.plain(item.title)}`, item.text.trim() ? `   ${this.plain(item.text)}` : ''].filter(Boolean).join('\n')).join('\n');
       case 'callout':
-        return [this.plain(block.label), this.plain(block.title), richTextToPlain(block.html, this.context)].filter(Boolean).join('\n');
+        return [this.plain(block.title), richTextToPlain(block.html, this.context)].filter(Boolean).join('\n');
       case 'course':
         return [this.plain(block.title), this.plain(block.meta), this.plain(block.description), block.href.trim() ? `${this.plain(block.buttonLabel) || 'View course'}: ${this.plain(block.href)}` : ''].filter(Boolean).join('\n');
       case 'divider':

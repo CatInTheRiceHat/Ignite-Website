@@ -16,6 +16,8 @@ const publicPages = [
   { path: '/hiring', source: 'src/pages/Hiring.tsx' },
   { path: '/partnerships', source: 'src/pages/Partnerships.tsx' },
   { path: '/records', source: 'src/pages/Records.tsx' },
+  { path: '/privacy', source: 'src/pages/Privacy.tsx' },
+  { path: '/terms', source: 'src/pages/Terms.tsx' },
 ];
 
 // Read the page's public text, not attributes, scripts, icons or hidden animation counters.

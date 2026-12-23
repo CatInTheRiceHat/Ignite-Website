@@ -95,6 +95,10 @@ const Footer = () => {
 
         <div className="mt-12 border-t border-white/20 pt-6 flex flex-col gap-3 text-sm font-semibold text-white/70 sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 Ignite. All rights reserved.</p>
+          <p className="flex gap-6">
+            <Link to="/privacy" className="underline underline-offset-4 hover:text-white">Privacy Policy</Link>
+            <Link to="/terms" className="underline underline-offset-4 hover:text-white">Terms of Service</Link>
+          </p>
           <p>Student-led. Mentor-powered. Free for every student.</p>
         </div>
       </div>

@@ -307,8 +307,11 @@ namespace {
     $CFG = (object)['enabledashboard' => 1];
     check(isset(navigation::items()['local_ignite_shop']), 'The Shop tab is in the top bar while the Shop is on');
     access::$off = ['shop'];
+    check(array_keys(navigation::items()) === ['local_ignite', 'local_ignite_explore', 'local_ignite_passport', 'local_ignite_torchboard'],
+        'With the Shop switched off the top bar has Home, Courses, Campfire and Matches');
+    access::$off = ['shop', 'torchboard'];
     check(array_keys(navigation::items()) === ['local_ignite', 'local_ignite_explore', 'local_ignite_passport'],
-        'With the Shop switched off the top bar has Home, Courses and Campfire');
+        'With Matches switched off as well its tab is gone too');
     access::$off = [];
 
     fuse::$from = 202612;

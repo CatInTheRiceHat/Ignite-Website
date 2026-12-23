@@ -278,3 +278,60 @@ test('placement: above Moodle\'s corner button, full screen on a phone, mirrored
   const mirrored = (await launcher.boundingBox())!;
   expect(mirrored.x).toBeLessThan(40);
 });
+test('past chats: list, open, carry on, start new', async ({ page }, info) => {
+  await open(page, '?seen=1&past=1');
+  const dialog = page.getByRole('dialog', { name: 'Sol' });
+  await dialog.getByRole('button', { name: 'Past Chats' }).click();
+  await expect(dialog.getByRole('heading', { name: 'Your Past Chats in This Course' })).toBeFocused();
+  await expect(dialog.getByPlaceholder('Ask about this lesson')).toBeHidden();
+  await expect(dialog.getByText('Chats are deleted after 90 days.', { exact: true })).toBeVisible();
+  await expect(dialog.getByRole('button', { name: 'Explain: “A boundary is a limit”' })).toBeVisible();
+  await page.screenshot({ path: 'test-results/sol-panel-' + info.project.name + '-past.png' });
+  expect((await new AxeBuilder({ page }).include('.ignite-sol-past').analyze()).violations).toEqual([]);
+
+  await dialog.getByRole('button', { name: 'How do I say no to a friend?' }).click();
+  await expect(dialog.getByText('Start with how you feel.')).toBeVisible();
+  await expect(dialog.getByText('<img src=x onerror="window.solBroken=1">')).toBeVisible();
+  expect(await page.evaluate(() => (window as unknown as { solBroken?: number }).solBroken)).toBeUndefined();
+  await page.screenshot({ path: 'test-results/sol-panel-' + info.project.name + '-reopened.png' });
+  const box = dialog.getByPlaceholder('Ask about this lesson');
+  await box.fill('And then?');
+  await box.press('Enter');
+  await expect(dialog.getByText('Good question!', { exact: false })).toBeVisible();
+  expect((await requests(page)).at(-1)!.args.thread).toBe(77);
+
+  await dialog.getByRole('button', { name: 'Past Chats' }).click();
+  await dialog.getByRole('button', { name: 'Explain: “A boundary is a limit”' }).click();
+  await expect(dialog.getByText('Your past chats could not be opened. Please try again.')).toBeVisible();
+  await dialog.getByRole('button', { name: 'Start a New Chat' }).click();
+  await expect(dialog.getByText('Start with how you feel.')).toHaveCount(0);
+  await box.fill('New question');
+  await box.press('Enter');
+  await expect(dialog.getByText('Good question!', { exact: false })).toBeVisible();
+  expect((await requests(page)).at(-1)!.args.thread).toBe(0);
+});
+
+test('past chats: Back keeps the open conversation, and an empty list says so', async ({ page }) => {
+  await open(page, '?seen=1&past=none');
+  const dialog = page.getByRole('dialog', { name: 'Sol' });
+  await dialog.getByRole('button', { name: 'Past Chats' }).click();
+  await expect(dialog.getByText('No past chats here yet.')).toBeVisible();
+  await dialog.getByRole('button', { name: 'Need Help Now?' }).click();
+  await expect(dialog.getByRole('heading', { name: 'You are not alone. Help is here.' })).toBeVisible();
+  await dialog.getByRole('button', { name: 'Past Chats' }).click();
+  await dialog.getByRole('button', { name: 'Back' }).click();
+  await expect(dialog.getByText('Hi! I\'m Sol', { exact: false })).toBeVisible();
+  await expect(dialog.getByPlaceholder('Ask about this lesson')).toBeVisible();
+});
+
+test('the memory switches: off shows neither, and progress is in the notice', async ({ page }) => {
+  await open(page);
+  await expect(page.getByRole('button', { name: 'Past Chats' })).toHaveCount(0);
+  await open(page, '?progress=1&past=1');
+  const dialog = page.getByRole('dialog', { name: 'Sol' });
+  await expect(dialog.getByText('Sol can see how you are doing in this course', { exact: false })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Past Chats' })).toBeHidden();
+  await dialog.getByRole('button', { name: 'OK, I Understand' }).click();
+  await expect(dialog.getByRole('button', { name: 'Past Chats' })).toBeVisible();
+  expect((await requests(page))[0].args).toMatchObject({ version: 2 });
+});

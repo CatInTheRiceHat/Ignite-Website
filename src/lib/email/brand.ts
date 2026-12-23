@@ -10,7 +10,6 @@ export const BRAND = {
   white: '#FFFFFF',
   green: '#58CC02',
   orangeTint: '#FFF1E4',
-  greenTint: '#EFFAE3',
   warmBorder: '#F4E2D0',
 } as const;
 
@@ -38,7 +37,7 @@ export const FONTS: Record<FontKey, { label: string; stack: string; google?: str
 
 export const DEFAULT_THEME: EmailTheme = {
   pageBackground: BRAND.cream,
-  cardBackground: BRAND.cream,
+  cardBackground: BRAND.white,
   cardBorder: BRAND.warmBorder,
   text: BRAND.textLight,
   heading: BRAND.charcoal,

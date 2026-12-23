@@ -11,7 +11,7 @@ final class panel {
     public const TEXT = ['title', 'label', 'placeholder', 'post', 'checked', 'reply', 'reply_label', 'reply_post', 'cancel', 'upvote',
         'sort', 'sort_top', 'sort_new', 'more', 'empty', 'empty_post', 'delete', 'delete_ask', 'delete_yes', 'delete_no', 'deleted',
         'staff', 'held', 'held_staff', 'hidden', 'hidden_staff', 'queue', 'approved', 'left', 'error_empty', 'error_toolong',
-        'error_limited', 'error_gone', 'error_failed'];
+        'error_limited', 'error_gone', 'error_failed', 'edit', 'edit_label', 'save', 'edited', 'saved'];
 
     public static function footer(\core\hook\output\before_footer_html_generation $hook): void {
         global $OUTPUT, $PAGE, $USER;
@@ -45,14 +45,15 @@ final class panel {
                 'first' => thread::load($context),
                 'text' => $text,
             ];
-            $version = get_config('local_ignite_comments', 'version');
+            // The files' own time goes in their address, so a changed script or stylesheet reaches browsers at once.
+            $rev = max((int)@filemtime(dirname(__DIR__) . '/comments.js'), (int)@filemtime(dirname(__DIR__) . '/comments.css'));
             $base = (new \moodle_url('/local/ignite_comments/'))->out(false);
-            $hook->add_html('<link rel="stylesheet" href="' . $base . 'comments.css?v=' . $version . '">' .
+            $hook->add_html('<link rel="stylesheet" href="' . $base . 'comments.css?v=' . $rev . '">' .
                 '<section id="ignite-comments" class="ignite-comments" aria-labelledby="ignite-comments-title">' .
                 '<h2 id="ignite-comments-title">' . s($text['title']) . '</h2></section>' .
                 '<script type="application/json" id="ignite-comments-data">' .
                 json_encode($data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE) . '</script>' .
-                '<script src="' . $base . 'comments.js?v=' . $version . '" defer></script>');
+                '<script src="' . $base . 'comments.js?v=' . $rev . '" defer></script>');
         } catch (\Throwable $error) {
             // A lesson must open even when its comments cannot. The kind of failure only: a message could carry someone's words.
             error_log('Ignite comments: the comments could not be drawn (' . get_class($error) . ').');

@@ -26,7 +26,7 @@ Until launch, the login page shows an announcement in place of the form: the who
 
 ## Short addresses
 
-`/home`, `/courses`, `/campfire` and `/shop` are Apache rewrite rules, kept in `moodle/short-urls.conf` and installed on the server as `/etc/apache2/ignite-short-urls.conf`, which the HTTPS virtual host includes. A plain visit to the long address (`/my/`, `/course/index.php`, `/local/ignite/passport.php`, `/local/ignite/shop.php`) is redirected to the short one; anything with a query string keeps the long address. No Moodle code or setting depends on the rules, so removing the `Include` line and reloading Apache restores the long addresses. To change them, edit the file, copy it up, run `apachectl configtest`, then `systemctl reload apache2`.
+`/home`, `/courses`, `/campfire`, `/matches` and `/shop` are Apache rewrite rules, kept in `moodle/short-urls.conf` and installed on the server as `/etc/apache2/ignite-short-urls.conf`, which the HTTPS virtual host includes. A plain visit to the long address (`/my/`, `/course/index.php`, `/local/ignite/passport.php`, `/local/ignite/torchboard.php`, `/local/ignite/shop.php`) is redirected to the short one; anything with a query string keeps the long address. No Moodle code or setting depends on the rules, so removing the `Include` line and reloading Apache restores the long addresses. To change them, edit the file, copy it up, run `apachectl configtest`, then `systemctl reload apache2`.
 
 ## Site administration layout
 
@@ -76,6 +76,35 @@ Three parts work together, installed in this order:
 
 All three have been on the live site since 22 December 2026, 00:51 UTC.
 
+## Earlier sign-ups are asked for the newer questions
+
+From 1.1.0, `local_ignite_signup` sends an account that was made on the sign-up page before it asked for Grade, School, the parent or guardian and the media permission to answer them. After signing in, and after any policies still to agree to, such an account lands on **Finish Your Account** (`/local/ignite_signup/details.php`) instead of the page it asked for, answers once, and goes on to that page. Until then every page that needs a sign-in leads back to it; logging out stays possible. A course the person is not in still shows its enrol page, which Moodle draws without that check.
+
+Who is asked: an account whose sign-in method is the sign-up page's (`email`), that is not a site administrator, and that has a required, visible sign-up profile field with no answer. Staff-made accounts are never asked, and staff using “Log in as” are not asked on a student's behalf. The Moodle app and background requests are left alone.
+
+The page shows every profile field of the sign-up page, each drawn and saved by the field itself, so it follows the list in **Site administration → Users → User profile fields**. It is the one place a person can fill in the locked fields. The sign-up page's parent or guardian rule lives in that page's own script (the `ignite-signup-parent` block of the site's footer): unless Grade starts with “College” or “Adult”, a name, a relationship and an email are needed. `classes/details.php` repeats that rule for this page (`PARENT_NEEDED`, `PARENT_ALL`, `grown()`), so a change to the rule or to those fields' short names has to be made in both places. The page's look is its own stylesheet, `details.css`, drawn like the Create Account card.
+
+The switch is **Ask Earlier Sign-Ups for Missing Details** in **Site administration → Plugins → Local plugins → Ignite Sign-Up**; from the server, `sudo -u www-data php admin/cli/cfg.php --component=local_ignite_signup --name=askdetails --set=0` stops the asking at once and leaves saved answers alone. `php tests/ignite-signup.php` covers the rules. On 22 December 2026 the update was run in a private copy of the live site: the install, its undo after a forced failure, and sign-ins through the web pages as earlier sign-ups, an account with policies still to agree to, an account from the new form, a staff-made account and an administrator.
+
+It has been on the live site since 22 December 2026, 02:36 UTC (version 1.1.0, 53 seconds of maintenance mode). The database and plugin backup from just before, the old files and the script that puts them back are in `/var/backups/ignite-moodle/askdetails-20261222T023537Z/` on the server.
+
+## Signing in and signing up with Google
+
+Moodle's own OAuth 2 sign-in does the work; `local_ignite_signup` 1.2.0 fits it to this site, and `moodle/google-signin.php` prepares the Google service without its two keys. Until the client ID and secret are typed into **Site administration → Server → OAuth 2 services → Google**, no button shows anywhere. The keys are never in this repository. That page also needs its box “I understand that disabling email verification can be a security issue” ticked when it is saved: Google has already checked the address, so the Hub sends no confirmation email of its own. The return address Google needs is `https://learn.ignitefindyourfire.org/admin/oauth2callback.php`.
+
+What the plugin adds, all in `classes/provider_login.php` unless said otherwise:
+
+- “Sign Up with Google” above the Create Account form, and the login page's own “Log in with Google” moved above its form. The look is in `styles.css`.
+- A new account made with Google is sent to **Finish Your Account** for Country, Grade, School and the rest (`classes/details.php`), after the policies.
+- Moodle joins a Google account to the first Hub account with the same email. When several accounts share that address, a first Google sign-in is turned back, the join is undone, and the login page says to use a username and password. A join made while the address had one account keeps working.
+- An account that never answered its confirmation email is confirmed by a Google sign-in, so Moodle does not delete it a week later.
+
+A Google photo is not copied to the profile. Someone who starts from Create Account agrees to the policies there and is asked again after Google, because Moodle does not carry that agreement over. A Google account with no last name lands on Moodle's profile form first.
+
+To hide the buttons at once, disable Google on the OAuth 2 services page; accounts and joins stay. An account made with Google has no Hub password, so its owner cannot sign in while Google is off.
+
+It has been on the live site since 22 December 2026, 23:12 UTC (39 seconds of maintenance mode). The database and plugin backup, the old files, `run.sh` and `undo.php` are in `/var/backups/ignite-moodle/google-signin-20261222T231120Z/` on the server. `php tests/ignite-signup.php` covers the rules.
+
 ## Sol virtual mentor
 
 The `local_ignite_sol` plugin, sourced from `moodle/local/ignite_sol`, puts Sol, an AI learning helper, in the courses chosen in its settings. Moodle never holds the Claude API key: the plugin signs each request with a shared secret and sends it to `https://ignitefindyourfire.org/api/mentor` on the website's Vercel project (`api/mentor.ts`, `server/sol/mentor.ts`), which calls the Claude API. No name, email address, account ID or file name is sent. The student's own words and work are.
@@ -87,6 +116,8 @@ Sol has three jobs. **Switch Sol On** is the main switch, and the last two have 
 - **Sol Checks Forum Posts Before Classmates See Them**, for every forum in the chosen courses except Announcements. Moodle has no approval step, so a student's new reply is made private to its author and a new discussion gets a start date of 1 January 2100 until Sol approves it, usually within a minute or two. The start date only hides a discussion while the Forum plugin's "Timed posts" setting is on, which is Moodle's default; Sol's settings page says so if it has been switched off. Staff see held posts as usual. A post Sol does not approve stays hidden, and the student is told why and asked to post again. In a forum where each person starts one discussion the student cannot post again, so that post goes to the work queue for a person to show, or to delete in the forum. Posts by staff are not checked, and a post with a picture or a file waits for a person. Moodle still counts a hidden post as posted, for activity completion and for seeing classmates' answers in a Q&A forum.
 
 Staff pages are under **Site administration → Reports**: **Sol Chats** lists every exchange and flags the worrying ones, and **Sol Work Queue** lists what Sol checked and what needs a person, with buttons to show or keep hidden a forum post and to ask Sol again. The safeguarding lead is notified at once when a chat, a piece of work or a post suggests a student is in danger. The notice names the student, quotes what they wrote (the first 2,000 characters) and links to the rest, so only people who handle safety should be able to read that person's inbox.
+
+With **Weekly Summary Email** ticked (off by default), the safeguarding lead also gets one short email every Monday at 14:00 server time: how many students used Sol, what they asked most, where they got stuck and one thing to fix. It names no student, only counts chats flagged as a worry, and is not sent for a week when nobody used Sol.
 
 Set up in this order:
 

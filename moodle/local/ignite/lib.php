@@ -38,6 +38,12 @@ function local_ignite_after_require_login($courseorid, $autologinguest, $cm, $se
 function local_ignite_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload, array $options = []): void {
     global $DB;
     require_login();
+    if ($context->contextlevel === CONTEXT_SYSTEM && $filearea === 'winner') {
+        // A winning entry in the Hall of Flames, for anyone who may open the page it is on.
+        \local_ignite\access::learner('torchboard');
+        $file = \local_ignite\hall::allowed((int)array_shift($args));
+        $file ? send_stored_file($file, 3600, 0, $forcedownload, $options) : send_file_not_found();
+    }
     if ($context->contextlevel !== CONTEXT_SYSTEM || !in_array($filearea, ['emblem', 'mascot'], true)) {
         send_file_not_found();
     }

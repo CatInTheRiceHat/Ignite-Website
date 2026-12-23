@@ -123,8 +123,10 @@ const Enroll = () => {
               </div>
             ))}
           </div>
-          <p className="mt-8 text-center text-lg text-[var(--text-light)]">
-            <Link to="/team" className="rounded font-bold text-[var(--text-charcoal)] underline decoration-[var(--primary-orange)] decoration-2 underline-offset-4">Meet the team</Link>
+          <p className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3 text-lg">
+            {[{ to: '/team', label: 'Meet the team' }, { to: '/privacy', label: 'Read our Privacy Policy' }].map((link) => (
+              <Link key={link.to} to={link.to} className="rounded font-bold text-[var(--text-charcoal)] underline decoration-[var(--primary-orange)] decoration-2 underline-offset-4">{link.label}</Link>
+            ))}
           </p>
         </div>
       </section>

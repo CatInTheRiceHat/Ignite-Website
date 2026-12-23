@@ -1,5 +1,5 @@
 /* Questions and comments under an activity. Colours and type follow IGNITE_STYLE_GUIDE.md. Flat on purpose: no shadows and no motion. */
-.ignite-comments { --ic-orange: #F07B2A; --ic-ink: #1A1A2E; --ic-soft: #4A4A5E; --ic-cream: #FFF8F0; --ic-line: #EFDBC9; --ic-edge: #9A8A7C;
+.ignite-comments { --ic-orange: #F07B2A; --ic-ink: #1A1A2E; --ic-soft: #4A4A5E; --ic-cream: #FFF8F0; --ic-light: #FFD9B8; --ic-line: #EFDBC9; --ic-edge: #9A8A7C;
     clear: both; margin-block: 3rem 1rem; margin-inline: calc(-1 * var(--ic-reach-start, 0px)) calc(-1 * var(--ic-reach-end, 0px));
     /* The rule above the comments runs across the whole lesson sheet. What is under it keeps to a centred column that reads well. */
     padding-block-start: 2rem; padding-inline: calc(var(--ic-reach-start, 0px) + max(0px, (100% - 46rem) / 2)) calc(var(--ic-reach-end, 0px) + max(0px, (100% - 46rem) / 2));
@@ -27,6 +27,8 @@
 .ignite-comments .ignite-comments-face { display: grid; place-items: center; width: 40px; height: 40px; overflow: hidden; border-radius: 50%; background: var(--ic-line); color: var(--ic-ink);
     font-size: .9375rem; font-weight: 700; line-height: 1; object-fit: cover; }
 .ignite-comments .ignite-comments-reply .ignite-comments-face, .ignite-comments .ignite-comments-form-reply .ignite-comments-face { width: 32px; height: 32px; font-size: .8125rem; }
+/* Changing a comment: the box takes the place of its words, beside the picture that is already there. */
+.ignite-comments .ignite-comments-form-edit { display: block; margin-top: .375rem; }
 .ignite-comments .ignite-comments-field { padding: .625rem .625rem .625rem 1rem; border: 1.5px solid var(--ic-edge); border-radius: 14px; background: #fff; }
 .ignite-comments .ignite-comments-field:focus-within { border-color: var(--ic-orange); outline: 2px solid var(--ic-orange); }
 .ignite-comments .ignite-comments-field textarea { display: block; width: 100%; min-height: 3.2em; margin: 0; padding: .25rem 0; border: 0; border-radius: 0; outline: 0; box-shadow: none; background: transparent;
@@ -48,8 +50,11 @@
 .ignite-comments .ignite-comments-list { display: grid; gap: 1.75rem; margin-top: 2rem; }
 .ignite-comments .ignite-comments-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .125rem .625rem; }
 .ignite-comments .ignite-comments-meta strong { color: var(--ic-ink); font-family: 'Poppins', 'Nunito', system-ui, sans-serif; font-size: 1rem; font-weight: 600; overflow-wrap: anywhere; }
-.ignite-comments .ignite-comments-meta time { color: var(--ic-soft); font-size: .875rem; }
-.ignite-comments .ignite-comments-staff { padding: 0 .5rem; border: 1px solid var(--ic-line); border-radius: 999px; background: var(--ic-cream); color: var(--ic-ink); font-size: .8125rem; font-weight: 700; line-height: 1.6; }
+.ignite-comments .ignite-comments-meta time, .ignite-comments .ignite-comments-edited { color: var(--ic-soft); font-size: .875rem; }
+/* The team's tag is light orange. A person's own tag, such as Co-Founder, is the full orange. Both sit level with the middle of the name's capitals.
+   The tag starts at the top of the row and is a whole number of pixels high, so a browser rounds it the same way as the name wherever the row falls. */
+.ignite-comments .ignite-comments-staff { align-self: flex-start; padding: .125rem .5rem .0625rem; border: 1px solid var(--ic-light); border-radius: 999px; background: var(--ic-light); color: var(--ic-ink); font-size: .8125rem; font-weight: 700; line-height: 1.125rem; }
+.ignite-comments .ignite-comments-staff.ignite-comments-own { border-color: var(--ic-orange); background: var(--ic-orange); color: #fff; }
 .ignite-comments .ignite-comments-text { margin-top: .125rem; color: var(--ic-soft); overflow-wrap: anywhere; white-space: pre-wrap; }
 .ignite-comments .ignite-comments-gone { grid-column: 1 / -1; color: var(--ic-soft); font-style: italic; }
 .ignite-comments .ignite-comments-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.125rem; margin-top: .375rem; }

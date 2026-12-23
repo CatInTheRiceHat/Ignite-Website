@@ -22,6 +22,7 @@ final class shape {
             'picture' => new external_value(PARAM_RAW, 'Address of the writer\'s picture, or empty'),
             'initials' => new external_value(PARAM_RAW, 'The writer\'s initials, for when there is no picture'),
             'staff' => new external_value(PARAM_BOOL, 'Written by staff'),
+            'tag' => new external_value(PARAM_RAW, 'The writer\'s own tag, such as Co-Founder, as plain text, or empty', VALUE_OPTIONAL),
             'mine' => new external_value(PARAM_BOOL, 'Written by the signed-in person'),
             'time' => new external_value(PARAM_INT, 'When it was written'),
             'date' => new external_value(PARAM_RAW, 'The same moment, written out'),
@@ -30,6 +31,8 @@ final class shape {
             'canvote' => new external_value(PARAM_BOOL, 'The signed-in person may upvote it'),
             'canreply' => new external_value(PARAM_BOOL, 'The signed-in person may reply to it'),
             'candelete' => new external_value(PARAM_BOOL, 'The signed-in person may delete it'),
+            'edited' => new external_value(PARAM_BOOL, 'Its writer changed the words after posting it'),
+            'canedit' => new external_value(PARAM_BOOL, 'The signed-in person may change its words'),
         ];
         if ($thread) {
             $fields['replies'] = new external_multiple_structure(self::comment(false), 'Its replies, oldest first', VALUE_DEFAULT, []);

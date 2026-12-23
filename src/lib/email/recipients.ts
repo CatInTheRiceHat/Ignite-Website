@@ -19,27 +19,27 @@ const sampleProgress = {
 
 export const SAMPLE_RECIPIENTS: Recipient[] = [
   {
-    id: 'maya', label: 'Maya', note: 'Student', audience: 'student', email: 'maya@example.com',
-    values: { first_name: 'Maya', student_name: 'Maya', parent_name: 'Linda', course_name: 'Productivity, Time Management & Organization', team_name: 'Forgelings', ...sampleLinks, ...sampleProgress },
+    id: 'elaine', label: 'Elaine', note: 'Student', audience: 'student', email: 'elaine@example.com',
+    values: { first_name: 'Elaine', student_name: 'Elaine', parent_name: 'Michael', course_name: 'Productivity, Time Management & Organization', team_name: 'Forgelings', ...sampleLinks, ...sampleProgress },
   },
   {
-    id: 'linda', label: 'Linda', note: 'Maya’s parent', audience: 'parent', email: 'linda@example.com',
-    values: { first_name: 'Linda', student_name: 'Maya', parent_name: 'Linda', course_name: 'Productivity, Time Management & Organization', team_name: 'Forgelings', ...sampleLinks, ...sampleProgress },
+    id: 'michael', label: 'Michael', note: 'Parent', audience: 'parent', email: 'michael@example.com',
+    values: { first_name: 'Michael', student_name: 'Elaine', parent_name: 'Michael', course_name: 'Productivity, Time Management & Organization', team_name: 'Forgelings', ...sampleLinks, ...sampleProgress },
   },
   {
-    id: 'maximiliano', label: 'Maximiliano', note: 'Student with long names', audience: 'student', email: 'maximiliano@example.com',
-    values: { first_name: 'Maximiliano', student_name: 'Maximiliano', parent_name: 'Guadalupe', course_name: 'Entrepreneurship Essentials: Planning, Record-Keeping & Financial Tracking', team_name: 'Candlelings', ...sampleLinks, ...sampleProgress, team_rank: '1st', champion_team: 'Candlelings' },
+    id: 'austin', label: 'Austin', note: 'Student with a long course name', audience: 'student', email: 'austin@example.com',
+    values: { first_name: 'Austin', student_name: 'Austin', parent_name: 'Michael', course_name: 'Entrepreneurship Essentials: Planning, Record-Keeping & Financial Tracking', team_name: 'Candlelings', ...sampleLinks, ...sampleProgress, team_rank: '1st', champion_team: 'Candlelings' },
   },
   {
-    id: 'guadalupe', label: 'Guadalupe', note: 'Parent with long names', audience: 'parent', email: 'guadalupe@example.com',
-    values: { first_name: 'Guadalupe', student_name: 'Maximiliano', parent_name: 'Guadalupe', course_name: 'Entrepreneurship Essentials: Planning, Record-Keeping & Financial Tracking', team_name: 'Candlelings', ...sampleLinks, ...sampleProgress, team_rank: '1st', champion_team: 'Candlelings' },
+    id: 'michael-long-course', label: 'Michael', note: 'Parent with a long course name', audience: 'parent', email: 'michael@example.com',
+    values: { first_name: 'Michael', student_name: 'Austin', parent_name: 'Michael', course_name: 'Entrepreneurship Essentials: Planning, Record-Keeping & Financial Tracking', team_name: 'Candlelings', ...sampleLinks, ...sampleProgress, team_rank: '1st', champion_team: 'Candlelings' },
   },
   // Only an email address and an unsubscribe link: shows how each email reads when details are missing.
   { id: 'blank-student', label: 'Missing details', note: 'Student with no saved details', audience: 'student', email: 'student@example.com', values: { unsubscribe_link: sampleLinks.unsubscribe_link } },
   { id: 'blank-parent', label: 'Missing details', note: 'Parent with no saved details', audience: 'parent', email: 'parent@example.com', values: { unsubscribe_link: sampleLinks.unsubscribe_link } },
 ];
 
-/** The matching sample person for the other audience: Maya and Linda are one family, and so on. */
+/** The matching sample person for the other audience: Elaine and Michael are one family, and so on. */
 export function counterpart(recipientId: string, audience: Audience): Recipient {
   const index = SAMPLE_RECIPIENTS.findIndex((recipient) => recipient.id === recipientId);
   const current = SAMPLE_RECIPIENTS[index];

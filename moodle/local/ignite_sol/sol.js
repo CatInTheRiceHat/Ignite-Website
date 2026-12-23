@@ -13,7 +13,7 @@
     }
     var T = data.text;
     var state = {open: false, busy: false, thread: 0, remaining: data.remaining, acknowledged: data.acknowledged,
-        language: data.language || '', greeted: false, pending: null, selection: '', range: null, pressing: false};
+        language: data.language || '', greeted: false, past: 0, pending: null, selection: '', range: null, pressing: false};
 
     // Everything Sol or the student writes goes in as text, never as HTML.
     function el(tag, attributes, children) {
@@ -94,7 +94,7 @@
     var agree = button(T.notice_agree, 'ignite-sol-primary', acknowledge);
     var notice = el('div', {'class': 'ignite-sol-notice', hidden: state.acknowledged}, [
         el('h3', {text: T.notice_title}),
-        el('ul', {}, ['notice_ai', 'notice_log', 'notice_private', 'notice_help'].map(function (key) {
+        el('ul', {}, ['notice_ai', 'notice_log', data.progress && 'notice_progress', 'notice_private', 'notice_help'].filter(Boolean).map(function (key) {
             return el('li', {text: T[key]});
         })),
         agree,
@@ -103,6 +103,9 @@
 
     var helpCard = el('div', {'class': 'ignite-sol-help', hidden: true, role: 'region', 'aria-label': T.helpnow});
     function showHelp(services) {
+        if (pastView && !pastView.hidden) {
+            hidePast();
+        }
         var list = services && services.length ? services : data.help || [];
         helpCard.textContent = '';
         helpCard.appendChild(el('button', {type: 'button', 'class': 'ignite-sol-help-close', 'aria-label': T.close, on: {click: function () {
@@ -231,6 +234,95 @@
     }
     var controls = el('div', {'class': 'ignite-sol-controls', hidden: !state.acknowledged}, [draftForm, chips, composer,
         el('div', {'class': 'ignite-sol-language'}, [el('label', {'for': 'ignite-sol-language', text: T.language}), language]), meta]);
+
+    // The student's own earlier chats in this course. The list takes the place of the conversation while it is open.
+    var pastButton = data.pastchats ? button(T.past, 'ignite-sol-past-open', showPast) : null;
+    var pastTitle = el('h3', {tabindex: '-1', text: T.past_title});
+    var pastList = el('ul', {});
+    var pastNote = el('p', {role: 'status', text: ''});
+    var pastView = data.pastchats ? el('div', {'class': 'ignite-sol-past', hidden: true}, [
+        el('div', {'class': 'ignite-sol-row'}, [
+            button(T.past_back, 'ignite-sol-chip', function () {
+                hidePast();
+                focusInside();
+            }),
+            button(T.past_new, 'ignite-sol-chip', function () {
+                begin(0);
+                say('sol', T.greeting);
+                hidePast();
+                focusInside();
+            })
+        ]),
+        pastTitle, pastNote, pastList
+    ]) : null;
+    if (pastButton) {
+        pastButton.hidden = !state.acknowledged;
+    }
+    function hidePast() {
+        // An answer that arrives after this belongs to a list the student has left.
+        state.past += 1;
+        pastView.hidden = true;
+        log.hidden = controls.hidden = pastButton.hidden = false;
+        log.scrollTop = log.scrollHeight;
+    }
+    /** Empty the conversation and continue the given one, or start a new one with 0. */
+    function begin(thread) {
+        log.textContent = '';
+        helpCard.hidden = true;
+        state.thread = thread;
+    }
+    function showPast() {
+        if (state.busy) {
+            return;
+        }
+        var turn = state.past += 1;
+        pastView.hidden = false;
+        log.hidden = controls.hidden = pastButton.hidden = true;
+        pastList.textContent = '';
+        pastNote.textContent = '…';
+        pastTitle.focus();
+        call('local_ignite_sol_chats', {contextid: data.contextid}).then(function (chats) {
+            if (turn !== state.past) {
+                return;
+            }
+            pastNote.textContent = chats.length ? T.past_note : T.past_none;
+            chats.forEach(function (chat) {
+                pastList.appendChild(el('li', {}, [el('button', {type: 'button', 'class': 'ignite-sol-past-chat', on: {click: function () {
+                    openPast(chat.thread);
+                }}}, [el('strong', {dir: 'auto', text: wording(chat.mode, chat.text)}),
+                    el('small', {dir: 'auto', text: (chat.where ? chat.where + ' · ' : '') + chat.time})])]));
+            });
+        }, function () {
+            if (turn === state.past) {
+                pastNote.textContent = T.past_error;
+            }
+        });
+    }
+    function openPast(thread) {
+        var turn = state.past += 1;
+        pastNote.textContent = '…';
+        call('local_ignite_sol_open_chat', {contextid: data.contextid, thread: thread}).then(function (messages) {
+            if (turn !== state.past) {
+                return;
+            }
+            if (!messages.length) {
+                pastNote.textContent = T.past_error;
+                return;
+            }
+            begin(thread);
+            messages.forEach(function (message) {
+                say('user', wording(message.mode, message.text));
+                say('sol', message.answer);
+            });
+            say('sol', T.past_again);
+            hidePast();
+            focusInside();
+        }, function () {
+            if (turn === state.past) {
+                pastNote.textContent = T.past_error;
+            }
+        });
+    }
     var foot = el('div', {'class': 'ignite-sol-foot'}, [
         el('a', {href: data.human, 'class': 'ignite-sol-person', text: T.person}),
         button(T.helpnow, 'ignite-sol-helpnow', function () {
@@ -242,9 +334,10 @@
         el('header', {'class': 'ignite-sol-header'}, [
             el('img', {src: data.mascot, alt: '', width: '44', height: '48'}),
             el('div', {}, [title, el('p', {text: T.subtitle})]),
+            pastButton,
             closeButton
         ]),
-        notice, log, controls, foot
+        notice, log, pastView, controls, foot
     ]);
     // The button matches Ask Sol on Ignite's website: Sol moves, unless the device asks for less motion.
     var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -304,6 +397,12 @@
         return bubble;
     }
 
+    /** How something the student asked reads in the conversation. */
+    function wording(mode, words) {
+        return {ask: words, summary: T.summary, draft: T.draft, stuck: T.stuck + (words ? ' ' + words : '')}[mode]
+            || T[mode] + ': “' + clip(words, 200) + '”';
+    }
+
     function offer(label, mode, options) {
         var next = button(label, 'ignite-sol-chip ignite-sol-next', function () {
             next.remove();
@@ -315,7 +414,7 @@
 
     function setBusy(busy) {
         state.busy = busy;
-        Array.prototype.forEach.call(root.querySelectorAll('.ignite-sol-chip, .ignite-sol-send, .ignite-sol-tool, .ignite-sol-draft .ignite-sol-primary'),
+        Array.prototype.forEach.call(root.querySelectorAll('.ignite-sol-chip, .ignite-sol-past-open, .ignite-sol-send, .ignite-sol-tool, .ignite-sol-draft .ignite-sol-primary'),
             function (item) {
                 item.disabled = busy;
             });
@@ -332,9 +431,10 @@
         }
         var selection = options.selection ? clip(options.selection, data.limits.selection) : '';
         var level = options.level || 1;
-        var shown = {ask: options.message, summary: T.summary, draft: T.draft,
-            stuck: level === 1 ? (T.stuck + (options.message ? ' ' + options.message : '')) : (level === 2 ? T.stuck_more : T.stuck_example)}[mode]
-            || T[mode] + ': “' + clip(selection, 200) + '”';
+        var shown = level > 1 ? (level === 2 ? T.stuck_more : T.stuck_example) : wording(mode, options.message || selection);
+        if (pastView && !pastView.hidden) {
+            hidePast();
+        }
         Array.prototype.forEach.call(log.querySelectorAll('.ignite-sol-next'), function (old) {
             old.remove();
         });
@@ -364,6 +464,9 @@
                 state.acknowledged = false;
                 notice.hidden = false;
                 controls.hidden = true;
+                if (pastButton) {
+                    pastButton.hidden = true;
+                }
                 agree.focus();
             } else {
                 say('error', T['error_' + result.status] || T.error_unavailable);
@@ -385,10 +488,18 @@
     function acknowledge() {
         agree.disabled = true;
         noticeError.hidden = true;
-        call('local_ignite_sol_acknowledge', {contextid: data.contextid}).then(function () {
+        call('local_ignite_sol_acknowledge', {contextid: data.contextid, version: data.notice}).then(function (recorded) {
+            if (!recorded) {
+                // The notice changed while this page was open. Load the page again to show the new one.
+                location.reload();
+                return;
+            }
             state.acknowledged = true;
             notice.hidden = true;
             controls.hidden = false;
+            if (pastButton) {
+                pastButton.hidden = false;
+            }
             agree.disabled = false;
             greet();
             var waiting = state.pending;

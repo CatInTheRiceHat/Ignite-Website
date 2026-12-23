@@ -99,13 +99,12 @@ body:has(.ignite-shop) { overscroll-behavior: none; }
 
 /* Cashing in. Staff get a line to the packages waiting; a learner is told where their own package is, and the limits. */
 .ignite-shop .ignite-shop__desk { margin-top: 1rem; font-weight: 700; }
-.ignite-shop__desk a { color: #1a1a2e; text-decoration: underline; }
+.ignite-shop .ignite-shop__desk a { display: inline-block; color: #fff; text-decoration: none; }
 .ignite-shop .ignite-shop__notice { margin-top: 1.5rem; padding: 1rem 1.5rem; border: 1px solid #e7d3b6; border-radius: 1.25rem; background: #fff; }
 .ignite-shop .ignite-shop__notice h2 { margin: 0 0 .25rem; }
 .ignite-shop__notice p + p { margin-top: .25rem; }
 .ignite-shop .ignite-shop__notice--problem { border: 2px solid #1a1a2e; font-weight: 700; }
-.ignite-shop .ignite-shop__rules { margin-top: 1.5rem; font-weight: 700; }
-.ignite-shop .ignite-shop__rules + .ignite-shop__rules { margin-top: .25rem; }
+.ignite-shop .ignite-shop__rules { margin-top: 1.5rem; font-weight: 700; text-decoration: underline; }
 /* How many of a prize go in the package: a number with a minus and a plus either side. */
 .ignite-shop__pick { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-top: .5rem; font-weight: 700; }
 /* The words take the spare height, so the boxes line up along the foot of the cards in a row. */

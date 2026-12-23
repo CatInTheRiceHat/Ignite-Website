@@ -18,6 +18,8 @@ import Records from './pages/Records';
 import NotFound from './pages/NotFound';
 import ThankYou from './pages/ThankYou';
 import Unsubscribe from './pages/Unsubscribe';
+import Privacy from './pages/Privacy';
+import Terms from './pages/Terms';
 import { DEMO_PATH, LEGACY_DEMO_PATH } from './config/courseDemo';
 import { ENROLL_PATH } from './lib/links';
 import { RECORDS_PAGE } from './config/records';
@@ -44,7 +46,7 @@ function AdminArea({ children }: { children: ReactNode }) {
 function App() {
   const [loading, setLoading] = useState(() => {
     if (EMAIL_STUDIO_ENABLED && isAdminPath(window.location.pathname)) return false;
-    if ([DEMO_PATH, LEGACY_DEMO_PATH, '/sponsors', ENROLL_PATH, '/confirmation', '/thank-you', '/unsubscribe'].includes(window.location.pathname.replace(/\/+$/, ''))) return false;
+    if ([DEMO_PATH, LEGACY_DEMO_PATH, '/sponsors', ENROLL_PATH, '/confirmation', '/thank-you', '/unsubscribe', '/privacy', '/terms'].includes(window.location.pathname.replace(/\/+$/, ''))) return false;
     if (introBypassed) return false;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
     if (introDebugEnabled) return true;
@@ -93,6 +95,8 @@ function App() {
               <Route path="/confirmation" element={<ThankYou />} />
               <Route path="/thank-you" element={<PageRedirect to="/confirmation" />} />
               <Route path="/unsubscribe" element={<Unsubscribe />} />
+              <Route path="/privacy" element={<Privacy />} />
+              <Route path="/terms" element={<Terms />} />
               <Route path={RECORDS_PAGE.path} element={<Records />} />
               <Route path="*" element={<NotFound />} />
             </Routes>

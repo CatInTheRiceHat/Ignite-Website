@@ -455,10 +455,21 @@ namespace {
     // course it does not check (18) with one page. Ayesha, Bilal and Chen are students, Tom teaches, Olu may only read.
     $DB = new sqlite_db();
     $made = $DB->build($dir . '/db/install.xml');
-    $DB->exec('CREATE TABLE user (id INTEGER PRIMARY KEY, picture INTEGER NOT NULL DEFAULT 0, firstname TEXT, lastname TEXT, imagealt TEXT, email TEXT)');
-    foreach ([[1, 'Guest', 'user', 0], [2, 'Admin', 'User', 0], [5, 'Ayesha', 'Khan', 0], [6, 'Tom', 'Teacher', 77], [7, 'Bilal', 'Aziz', 0],
-            [8, 'Chen', 'Wei', 12], [9, 'Olu', 'Observer', 0]] as $person) {
-        $DB->exec('INSERT INTO user (id, firstname, lastname, picture) VALUES (?, ?, ?, ?)', $person);
+    $DB->exec('CREATE TABLE user (id INTEGER PRIMARY KEY, picture INTEGER NOT NULL DEFAULT 0, firstname TEXT, lastname TEXT, imagealt TEXT, email TEXT, username TEXT)');
+    foreach ([[1, 'Guest', 'user', 0, 'guest'], [2, 'Admin', 'User', 0, 'admin'], [5, 'Ayesha', 'Khan', 0, 'ayesha'],
+            [6, 'Tom', 'Teacher', 77, 'tom.teacher'], [7, 'Bilal', 'Aziz', 0, 'bilal'], [8, 'Chen', 'Wei', 12, 'chen'],
+            [9, 'Olu', 'Observer', 0, 'olu'], [10, 'Dev', 'Patel', 0, 'dev']] as $person) {
+        $DB->exec('INSERT INTO user (id, firstname, lastname, picture, username) VALUES (?, ?, ?, ?, ?)', $person);
+    }
+    // Dev is a course developer: he holds that role for the whole site, twice over, and in a course he is a student like the others.
+    $DB->exec('CREATE TABLE role (id INTEGER PRIMARY KEY, shortname TEXT, archetype TEXT)');
+    $DB->exec('CREATE TABLE role_assignments (id INTEGER PRIMARY KEY, roleid INTEGER, contextid INTEGER, userid INTEGER)');
+    foreach ([[3, 'editingteacher', 'editingteacher'], [5, 'student', 'student'], [10, 'ignite_course_developer', 'coursecreator'],
+            [13, 'ignite_developer_viewer', 'coursecreator']] as $role) {
+        $DB->exec('INSERT INTO role (id, shortname, archetype) VALUES (?, ?, ?)', $role);
+    }
+    foreach ([[3, 60, 6], [5, 60, 5], [5, 60, 7], [5, 60, 10], [10, 1, 10], [13, 1, 10]] as $given) {
+        $DB->exec('INSERT INTO role_assignments (roleid, contextid, userid) VALUES (?, ?, ?)', $given);
     }
     new context_system(1, 0, 10);
     $cms = [];
@@ -468,7 +479,7 @@ namespace {
     }
     $student = ['local/ignite_comments:view', 'local/ignite_comments:post'];
     $grants = [1 => $student, 2 => [...$student, 'local/ignite_comments:manage', 'local/ignite_sol:viewlogs'], 5 => $student,
-        6 => [...$student, 'local/ignite_comments:manage'], 7 => $student, 8 => $student, 9 => ['local/ignite_comments:view']];
+        6 => [...$student, 'local/ignite_comments:manage'], 7 => $student, 8 => $student, 9 => ['local/ignite_comments:view'], 10 => $student];
     $config = [];
     $request = [];
     $USER = null;
@@ -476,7 +487,7 @@ namespace {
     $PAGE = new moodle_page();
 
     use core_external\external_api;
-    use local_ignite_comments\external\{load, post, remove, states, vote};
+    use local_ignite_comments\external\{edit, load, post, remove, states, vote};
     use local_ignite_comments\{panel, thread};
     use local_ignite_sol\work;
 
@@ -550,7 +561,7 @@ namespace {
     check('both tables are built from install.xml', $made === ['local_ignite_comments', 'local_ignite_comments_vote']);
     $functions = [];
     require $dir . '/db/services.php';
-    $agree = count($functions) === 5;
+    $agree = count($functions) === 6;
     foreach ($functions as $name => $function) {
         $class = $function['classname'];
         $agree = $agree && str_starts_with($name, 'local_ignite_comments_') && class_exists($class) && $function['methodname'] === 'execute'
@@ -578,6 +589,10 @@ namespace {
     $plugin = new stdClass();
     require $dir . '/version.php';
     check('the version file names the plugin', $plugin->component === 'local_ignite_comments' && $plugin->version >= 2026122100);
+    $upgrade = (string)file_get_contents($dir . '/db/upgrade.php');
+    check('a site on the first version is given the two new columns and brought to this version', str_contains($upgrade, "'timeedited'")
+        && str_contains($upgrade, "'edits'") && substr_count($upgrade, (string)$plugin->version) === 2
+        && str_contains($upgrade, 'function xmldb_local_ignite_comments_upgrade('));
     preg_match_all('/\bT\.([a-z_]+)/', (string)file_get_contents($dir . '/comments.js'), $asked);
     $words = array_merge($asked[1], ['delete', 'sort_top', 'sort_new', 'error_empty', 'error_toolong', 'error_limited', 'error_gone']);
     $unsent = array_values(array_diff($words, panel::TEXT));
@@ -697,6 +712,15 @@ namespace {
         && !array_intersect(array_column($firstpage['threads'], 'id'), array_column($rest['threads'], 'id')));
     be(5);
     check('students see a staff comment with its tag', threads(451)[0]['staff'] === true && threads(451)[0]['author'] === 'Tom Teacher');
+    check('staff with no tag of their own carry the team tag only', threads(451)[0]['tag'] === '' && thread::tags() === []);
+    $config['local_ignite_comments']['tags'] = "TOM.TEACHER |  Co-Founder \r\nnobody\n | Lost\nbilal|\nayesha | " . str_repeat('x', 40) . "\n";
+    check('the setting gives a person their own tag, whatever the case of the username', threads(451)[0]['tag'] === 'Co-Founder'
+        && threads(451)[0]['staff'] === true && fit(load::execute_returns(), ['threads' => threads(451), 'more' => false], 'load')['threads'][0]['tag'] === 'Co-Founder');
+    check('lines with no name or no tag are passed over, and a tag stops at 30 characters', thread::tags() === ['tom.teacher' => 'Co-Founder', 'ayesha' => str_repeat('x', 30)]);
+    $own = write(451, 'Mine');
+    check('a listed person carries their tag on what they write, staff or not', $own['comment']['tag'] === str_repeat('x', 30) && $own['comment']['staff'] === false);
+    $config['local_ignite_comments']['tags'] = 'Tom Teacher | Co-Founder';
+    check('a tag goes by username, never by the name a person shows', thread::tags() === ['tom teacher' => 'Co-Founder'] && threads(451)[0]['tag'] === '');
 
     // 8. Where Sol does not check, and people who may only read.
     reset_world();
@@ -747,6 +771,100 @@ namespace {
     check('classmates get neither the comment nor the reason', threads(451) === [] && call(states::class, at(451)->id, [$kept]) === []);
     be(6);
     check('staff see it and why', threads(451)[0]['state'] === 'hidden' && threads(451)[0]['reason'] === 'Please take out your phone number.');
+
+    // Changing your own comment.
+    reset_world();
+    $mine = shown(451, 'What does sep do');
+    be(7);
+    call(vote::class, $mine, true);
+    $answer = shown(451, 'It goes between the things you print.', $mine);
+    check('nobody changes a classmate\'s comment', refused(static fn() => call(edit::class, $mine, 'Hacked')));
+    be(6);
+    check('not even staff, who can only delete it', refused(static fn() => call(edit::class, $mine, 'Tidied')) && threads(451)[0]['canedit'] === false
+        && threads(451)[0]['candelete'] === true);
+    be(5);
+    work::$queued = [];
+    $seen = threads(451)[0];
+    check('its writer is offered the change, and it does not say edited yet', $seen['canedit'] === true && $seen['edited'] === false);
+    $same = call(edit::class, $mine, "  What does sep do\r\n");
+    check('saving the same words changes nothing', $same['status'] === 'ok' && $same['comment']['edited'] === false
+        && $same['comment']['state'] === 'visible' && work::$queued === []);
+    check('nothing at all, or too much, is refused as for a new comment', call(edit::class, $mine, " \n ")['status'] === 'empty'
+        && call(edit::class, $mine, str_repeat('x', 2001))['status'] === 'toolong'
+        && $DB->get_field('local_ignite_comments', 'content', ['id' => $mine]) === 'What does sep do');
+    $changed = call(edit::class, $mine, "What does <b>sep</b> do?\x07");
+    check('new words are saved as tidy plain text, marked as edited, and wait for Sol again', $changed['status'] === 'ok'
+        && $changed['comment']['content'] === 'What does <b>sep</b> do?' && $changed['comment']['edited'] === true
+        && $changed['comment']['state'] === 'held' && work::$queued === [['comment', $mine, 5, 17, 451]]);
+    check('while Sol reads them the words cannot be changed again', $changed['comment']['canedit'] === false
+        && refused(static fn() => call(edit::class, $mine, 'Again')) && count(work::$queued) === 1);
+    check('the upvote it had stays', $changed['comment']['votes'] === 1);
+    be(7);
+    check('classmates do not see the new words until Sol has read them', threads(451) === []);
+    $DB->set_field('local_ignite_comments', 'state', 'visible', ['id' => $mine]);
+    $seen = threads(451)[0];
+    check('then they do, with the word that it was edited, and the replies are where they were', $seen['content'] === 'What does <b>sep</b> do?'
+        && $seen['edited'] === true && $seen['canedit'] === false && array_column($seen['replies'], 'id') === [$answer]
+        && $seen['replies'][0]['edited'] === false && $seen['replies'][0]['canedit'] === true);
+    be(5);
+    $DB->update_record('local_ignite_comments', (object)['id' => $mine, 'state' => 'hidden', 'reason' => 'Please take out your phone number.']);
+    work::$queued = [];
+    check('a comment Sol kept back offers the change too', threads(451)[0]['canedit'] === true);
+    $fixed = call(edit::class, $mine, 'What does sep do in print?');
+    check('putting it right takes the reason away and sends it to Sol again', $fixed['comment']['state'] === 'held' && $fixed['comment']['reason'] === ''
+        && work::$queued === [['comment', $mine, 5, 17, 451]]);
+    $config['local_ignite_comments']['enabled'] = 0;
+    $DB->set_field('local_ignite_comments', 'state', 'visible', ['id' => $mine]);
+    check('with comments switched off nothing can be changed', refused(static fn() => call(edit::class, $mine, 'Late')));
+    reset_world();
+    $one = shown(451, 'Draft 0');
+    for ($n = 1; $n <= 14; $n++) {
+        $last = call(edit::class, $one, "Draft $n");
+        $DB->set_field('local_ignite_comments', 'state', 'visible', ['id' => $one]);
+    }
+    check('a comment and fourteen changes to it in an hour are taken', $last['status'] === 'ok' && count(work::$queued) === 15);
+    check('the next change is asked to wait, and so is a new comment, and Sol is not asked', call(edit::class, $one, 'Draft 15')['status'] === 'limited'
+        && write(451, 'Another')['status'] === 'limited' && count(work::$queued) === 15
+        && $DB->get_field('local_ignite_comments', 'content', ['id' => $one]) === 'Draft 14');
+    $DB->exec('UPDATE local_ignite_comments SET timecreated = timecreated - 3601, timeedited = timeedited - 3601 WHERE id = ?', [$one]);
+    check('an hour on there is room again, and the changes are counted from one', call(edit::class, $one, 'Draft 15')['status'] === 'ok'
+        && (int)$DB->get_field('local_ignite_comments', 'edits', ['id' => $one]) === 1);
+    reset_world();
+    be(6);
+    $note = write(451, 'Welcome to week 1')['comment']['id'];
+    for ($n = 1; $n <= 20; $n++) {
+        $edited = call(edit::class, $note, "Welcome to week 1, everyone $n");
+    }
+    check('staff change their own comment as often as they like, and it shows at once', $edited['status'] === 'ok' && $edited['comment']['state'] === 'visible'
+        && $edited['comment']['edited'] === true && $edited['comment']['staff'] === true && $edited['comment']['canedit'] === true && work::$queued === []);
+    be(5);
+    $plain = write(470, 'Hello')['comment']['id'];
+    $shown = call(edit::class, $plain, 'Hello all');
+    check('where Sol does not check, a change shows at once', $shown['comment']['state'] === 'visible' && $shown['comment']['edited'] === true && work::$queued === []);
+    $top = shown(451, 'Top');
+    be(7);
+    shown(451, 'Under', $top);
+    be(5);
+    call(remove::class, $top);
+    check('a deleted comment cannot be changed, nor one that is not there', refused(static fn() => call(edit::class, $top, 'Back'))
+        && refused(static fn() => call(edit::class, 99999, 'Back'), 'gone') && threads(451)[0]['edited'] === false && threads(451)[0]['canedit'] === false);
+    be(9);
+    check('someone who may only read cannot change anything', refused(static fn() => call(edit::class, $plain, 'Hi')));
+
+    // Course developers.
+    reset_world();
+    be(10);
+    $dev = write(451, 'I wrote this lesson. Ask me anything.');
+    check('a course developer carries the team tag, and Sol still reads what they write', $dev['comment']['staff'] === true && $dev['comment']['state'] === 'held'
+        && (int)$DB->get_field('local_ignite_comments', 'staff', ['id' => $dev['comment']['id']]) === 0 && work::$queued === [['comment', $dev['comment']['id'], 10, 17, 451]]);
+    check('that goes by the kind of role, for the people asked about only', array_map('intval', array_keys(thread::developers([5, 6, 10]))) === [10]
+        && thread::developers([5, 6]) === [] && thread::developers([]) === []);
+    $DB->set_field('local_ignite_comments', 'state', 'visible', ['id' => $dev['comment']['id']]);
+    be(5);
+    check('classmates see the team tag on it, and none on a classmate', threads(451)[0]['staff'] === true && threads(451)[0]['tag'] === ''
+        && write(451, 'Thanks')['comment']['staff'] === false);
+    $config['local_ignite_comments']['tags'] = 'dev | Lead Developer';
+    check('a tag of their own comes with it', threads(451, 'new')[1]['tag'] === 'Lead Developer' && threads(451, 'new')[1]['staff'] === true);
 
     // 11. Deleting.
     reset_world();
@@ -831,8 +949,9 @@ namespace {
     $risky = 'Is </script><script>alert(1)</script> safe & sound?';
     write(451, $risky);
     [$html, $data] = draw(451);
-    check('the page gets the section, its styles and its script', str_contains($html, '<section id="ignite-comments" class="ignite-comments"')
-        && str_contains($html, '/local/ignite_comments/comments.css?v=2026122100') && str_contains($html, '/local/ignite_comments/comments.js?v=2026122100" defer')
+    $rev = max(filemtime($dir . '/comments.js'), filemtime($dir . '/comments.css'));
+    check('the page gets the section, its styles and its script, named by the files\' own time', str_contains($html, '<section id="ignite-comments" class="ignite-comments"')
+        && str_contains($html, '/local/ignite_comments/comments.css?v=' . $rev . '">') && str_contains($html, '/local/ignite_comments/comments.js?v=' . $rev . '" defer') && $rev > 1700000000
         && substr_count($html, '<script') === 2 && substr_count($html, '</script>') === 2);
     check('a comment cannot break out of the page\'s data', $data['first']['threads'][0]['content'] === $risky);
     check('the first comments have the shape the page script loads later', fit(load::execute_returns(), $data['first'], 'first') === $data['first']);

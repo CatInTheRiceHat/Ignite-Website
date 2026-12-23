@@ -180,5 +180,21 @@ function xmldb_local_ignite_upgrade(int $oldversion): bool {
         set_config('shoporders', 1, 'local_ignite');
         upgrade_plugin_savepoint(true, 2026122103, 'local', 'ignite');
     }
+    if ($oldversion < 2026122300) {
+        // The Torchboard: accounts may enter challenges and vote on the front page. Its tab starts switched off.
+        \local_ignite\torchboard::open_front_page();
+        if (get_config('local_ignite', 'torchboard') === false) {
+            set_config('torchboard', 0, 'local_ignite');
+        }
+        // The Hall of Flames: one row for each Match's winner. The code leaves the table alone until this has run.
+        $file = new xmldb_file(__DIR__ . '/install.xml');
+        $file->loadXMLStructure();
+        $table = $file->getStructure()->getTable('local_ignite_winner');
+        if (!$DB->get_manager()->table_exists($table)) {
+            $DB->get_manager()->create_table($table);
+        }
+        set_config('hallwinners', 1, 'local_ignite');
+        upgrade_plugin_savepoint(true, 2026122300, 'local', 'ignite');
+    }
     return true;
 }

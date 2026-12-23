@@ -14,6 +14,8 @@ $messageproviders = [
     'budget' => $both,
     // Tells staff that a piece of work or a forum post needs a person.
     'review' => $both,
+    // Tells the safeguarding lead once a week how Sol was used, with no student named.
+    'weekly' => $both,
     // Tells a student that Sol has checked their work and it is not complete yet.
     'feedback' => $both,
     // Tells a student that their forum post needs a change before classmates can see it.

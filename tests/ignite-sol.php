@@ -157,6 +157,22 @@ namespace {
         public function get_records_select(string $table, string $select, array $params = [], string $sort = '', string $fields = '*', int $from = 0, int $limit = 0): array {
             return [];
         }
+        /** The question is put to a real database holding the site's agreements, so its SQL is checked too. */
+        public function record_exists_sql(string $sql, array $params): bool {
+            $pdo = new PDO('sqlite::memory:');
+            $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+            foreach (['tool_policy' => ['id', 'currentversionid'], 'tool_policy_versions' => ['id', 'name'],
+                    'tool_policy_acceptances' => ['id', 'policyversionid', 'userid', 'status']] as $table => $fields) {
+                $pdo->exec("CREATE TABLE $table (" . implode(' INTEGER, ', $fields) . ' INTEGER)');
+                foreach ($this->tables[$table] ?? [] as $row) {
+                    $pdo->prepare("INSERT INTO $table VALUES (" . implode(', ', array_fill(0, count($fields), '?')) . ')')
+                        ->execute(array_map(static fn($field) => $row->$field, $fields));
+                }
+            }
+            $query = $pdo->prepare(preg_replace('/\{(\w+)\}/', '$1', $sql));
+            $query->execute($params);
+            return (bool)$query->fetch();
+        }
         public function get_field(string $table, string $field, array $conditions, int $strictness = IGNORE_MISSING) {
             $row = $this->get_record($table, $conditions, '*', $strictness);
             return $row ? $row->$field : false;
@@ -1240,6 +1256,60 @@ namespace {
     $config['moderation'] = 1;
     check('with checks switched off meanwhile, a waiting comment goes to a person and not to the class', $row->state === 'review' && $row->note === 'off'
         && $DB->get_field('local_ignite_comments', 'state', ['id' => 905]) === 'held');
+
+    // Sol's memory. The real tables are checked in a copy of Moodle (tests/moodle/sol-memory.php); here, the switches.
+    reset_world();
+    $preferences['local_ignite_sol_notice'] = 1;
+    $before = $USER;
+    $USER = (object)['id' => 5, 'country' => 'PK'];
+    $memory = ['mode' => 'ask', 'message' => 'How am I doing?', 'selection' => '', 'draft' => '', 'hintlevel' => 1, 'language' => '', 'thread' => 0];
+    service(['answer' => 'Hello.']);
+    $config['dailylimit'] = 0;
+    chat::ask(context_module::$all[481], $memory);
+    check('with the switch off, nothing about progress is sent', ($asked[0]['progress'] ?? '') === '');
+    check('with the switch off, past chats stay closed', \local_ignite_sol\past::chats(11, 5) === [] && \local_ignite_sol\past::open(1000, 11, 5) === []);
+    $config['progress'] = 1;
+    check('switching progress on asks for the new notice', !access::acknowledged() && access::notice() === access::NOTICE_VERSION + 1
+        && chat::ask(context_module::$all[481], $memory)['status'] === 'needsack');
+    $config['progress'] = 0;
+    check('switching it off again does not', access::acknowledged());
+
+    // Someone who accepted the site's agreement about Sol when signing up is not asked to read the same thing again.
+    $preferences = [];
+    $config['progress'] = 1;
+    $DB->put('tool_policy', ['id' => 3, 'currentversionid' => 6]);
+    $DB->put('tool_policy_versions', ['id' => 5, 'name' => access::AGREEMENT]);
+    $DB->put('tool_policy_versions', ['id' => 6, 'name' => access::AGREEMENT]);
+    $DB->put('tool_policy_acceptances', ['id' => 1, 'policyversionid' => 6, 'userid' => 6, 'status' => 1]);
+    $DB->put('tool_policy_acceptances', ['id' => 2, 'policyversionid' => 5, 'userid' => 5, 'status' => 1]);
+    $CFG->sitepolicyhandler = 'tool_policy';
+    check('an older agreement, or someone else’s, does not stand in for the notice', !access::acknowledged());
+    $DB->put('tool_policy_acceptances', ['id' => 3, 'policyversionid' => 6, 'userid' => 5, 'status' => 0]);
+    check('nor does one that was declined', !access::acknowledged());
+    $DB->tables['tool_policy_acceptances'][3]->status = 1;
+    check('the agreement made when signing up stands in for the notice', access::acknowledged() && access::notice() === access::AGREEMENT_COVERS);
+    $config['progress'] = 0;
+    check('and Sol answers them', chat::ask(context_module::$all[481], $memory)['status'] === 'ok');
+    $config['progress'] = 1;
+    $DB->tables['tool_policy_versions'][6]->name = 'Privacy Notice';
+    check('an agreement about something else does not', !access::acknowledged());
+    $DB->tables['tool_policy_versions'][6]->name = access::AGREEMENT;
+    unset($CFG->sitepolicyhandler);
+    check('without the site’s agreements Sol shows its own notice', !access::acknowledged());
+    $config['progress'] = 0;
+    $preferences['local_ignite_sol_notice'] = 1;
+    $config['pastchats'] = 1;
+    $DB->put('local_ignite_sol_msg', ['id' => 70, 'thread' => 70, 'courseid' => 11, 'userid' => 5, 'mode' => 'draft', 'question' => 'My long draft',
+        'selection' => null, 'answer' => 'Good.', 'concern' => 'none', 'status' => 'ok']);
+    $opened = \local_ignite_sol\past::open(70, 11, 5);
+    check('a student opens their own chat, and a draft is not repeated', $opened === [['mode' => 'draft', 'text' => '', 'answer' => 'Good.']]);
+    check('nobody opens it as another student or from another course', \local_ignite_sol\past::open(70, 11, 6) === []
+        && \local_ignite_sol\past::open(70, 12, 5) === []);
+    $DB->put('local_ignite_sol_msg', ['id' => 71, 'thread' => 70, 'courseid' => 11, 'userid' => 5, 'mode' => 'ask', 'question' => 'I feel sad',
+        'selection' => null, 'answer' => 'I am sorry.', 'concern' => 'support', 'status' => 'ok']);
+    check('a chat with a worry in it stays closed on a phone others may use', \local_ignite_sol\past::open(70, 11, 5) === []);
+    unset($config['pastchats'], $config['progress']);
+    $USER = $before;
 
     // Labels that pages build from a name: a missing one shows as a warning on a staff page.
     $needed = array_merge(

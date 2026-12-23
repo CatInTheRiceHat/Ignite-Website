@@ -22,14 +22,17 @@ type Saved = { UnsubscribeAll: boolean; AttributesData?: string; TopicPreference
 type Mail = {
   Destination: { ToAddresses: string[] };
   ListManagementOptions?: { ContactListName: string };
+  ConfigurationSetName?: string;
+  EmailTags?: { Name: string; Value: string }[];
   Content: { Simple: { Body: { Html: { Data: string }; Text: { Data: string } }; Headers?: { Name: string; Value: string }[] } };
 };
 
 /**
  * A stand-in for Amazon SES: a contact list, and a send call that answers with the given statuses
  * in turn (0 is a dropped connection). busyFirst makes the first calls answer "too many requests".
+ * sets names the configuration sets that exist, each with the events it counts.
  */
-function ses(start: Record<string, Saved> = {}, sendStatuses: number[] = [], busyFirst = 0) {
+function ses(start: Record<string, Saved> = {}, sendStatuses: number[] = [], busyFirst = 0, sets: Record<string, string[]> = {}) {
   const contacts = new Map(Object.entries(start));
   const seen: { method: string; path: string; body: unknown }[] = [];
   const statuses = [...sendStatuses];
@@ -48,6 +51,13 @@ function ses(start: Record<string, Saved> = {}, sendStatuses: number[] = [], bus
       return status === 200
         ? Response.json({ MessageId: 'message-' + count })
         : new Response('{"message":"no"}', { status, headers: { 'x-amzn-errortype': 'BadRequestException' } });
+    }
+    const set = /^\/v2\/email\/configuration-sets\/([^/]+)\/event-destinations$/.exec(path);
+    if (set) {
+      const events = sets[decodeURIComponent(set[1])];
+      return events
+        ? Response.json({ EventDestinations: [{ Name: 'counts', Enabled: true, MatchingEventTypes: events }] })
+        : new Response('{"message":"Configuration set does not exist."}', { status: 404, headers: { 'x-amzn-errortype': 'NotFoundException' } });
     }
     const email = decodeURIComponent(path.split('/contacts/')[1] ?? '');
     if (method === 'GET') {
@@ -183,6 +193,40 @@ describe('sending a campaign', () => {
     const headers = Object.fromEntries((mail.Content.Simple.Headers ?? []).map((header) => [header.Name, header.Value]));
     expect(headers['List-Unsubscribe']).toMatch(/^<https:\/\/ignitefindyourfire\.org\/api\/unsubscribe\?e=[\w-]+&t=0123456789abcdef0123456789abcdef>$/);
     expect(headers['List-Unsubscribe-Post']).toBe('List-Unsubscribe=One-Click');
+  });
+
+  it('names the tracking set, tags the email with its campaign and keeps the unsubscribe link out of click counting', async () => {
+    const fake = ses({}, [], 0, { 'ignite-campaigns': ['SEND', 'DELIVERY', 'OPEN', 'CLICK', 'BOUNCE', 'COMPLAINT'] });
+    const summary = await run(fake, { campaign: 'holiday launch 2', tracking: 'ignite-campaigns' });
+    expect(summary.sent).toBe(1);
+    const [mail] = fake.mails();
+    expect(mail.ConfigurationSetName).toBe('ignite-campaigns');
+    expect(mail.EmailTags).toEqual([{ Name: 'campaign', Value: 'holiday-launch-2' }]);
+    const links = mail.Content.Simple.Body.Html.Data.match(/<a\b[^>]*>/g) ?? [];
+    const untracked = links.filter((tag) => tag.includes('ses:no-track'));
+    expect(untracked).toHaveLength(1);
+    expect(untracked[0]).toContain('/unsubscribe?');
+    expect(links.some((tag) => tag.includes('/login/signup.php') && !tag.includes('ses:no-track'))).toBe(true);
+  });
+
+  it('counts nothing unless a tracking set is named', async () => {
+    const fake = ses();
+    await run(fake);
+    const [mail] = fake.mails();
+    expect(mail.ConfigurationSetName).toBeUndefined();
+    expect(mail.EmailTags).toBeUndefined();
+    expect(mail.Content.Simple.Body.Html.Data).not.toContain('ses:no-track');
+  });
+
+  it('sends nothing when the tracking set is missing or does not count opens and clicks', async () => {
+    const ledger = memoryLedger();
+    const missing = ses();
+    await expect(run(missing, { ledger, tracking: 'ignite-campaigns' })).rejects.toThrow(/no tracking set/);
+    const partial = ses({}, [], 0, { 'ignite-campaigns': ['SEND', 'BOUNCE'] });
+    await expect(run(partial, { ledger, tracking: 'ignite-campaigns' })).rejects.toThrow(/does not count opens and clicks/);
+    expect(missing.mails()).toEqual([]);
+    expect(partial.mails()).toEqual([]);
+    expect(ledger.entries()).toEqual([]);
   });
 
   it('sends to no more people than the limit', async () => {
