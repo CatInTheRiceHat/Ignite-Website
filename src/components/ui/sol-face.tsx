@@ -11,14 +11,14 @@ export default function SolFace({ mood = 'normal', className = 'h-40 w-40', alt 
           key={mood}
           src={`/sol/${mood}.webp`}
           alt={alt}
-          width={480}
-          height={480}
+          width={1000}
+          height={1000}
           className="absolute inset-0 h-full w-full object-contain"
           style={{ transformOrigin: '50% 95%' }}
-          initial={still ? false : { scaleX: 1.18, scaleY: 0.78, opacity: 0 }}
+          initial={still ? false : { scaleX: 1.08, scaleY: 0.9, opacity: 0 }}
           animate={{ scaleX: 1, scaleY: 1, opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.08 } }}
-          transition={still ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 13, opacity: { duration: 0.08 } }}
+          transition={still ? { duration: 0 } : { type: 'spring', stiffness: 380, damping: 18, opacity: { duration: 0.08 } }}
         />
       </AnimatePresence>
     </span>
