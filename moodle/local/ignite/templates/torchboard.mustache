@@ -6,7 +6,8 @@
      "opentitle":"Open Challenges","empty":"",
      "open":[{"id":1,"kind":"Challenge","name":"Design the Next Ignite Hoodie","words":"Draw a design.","image":"","url":"#",
       "when":"Enter by January 31","status":"","action":"Enter Challenge","quiet":false}],
-     "haspast":true,"pasttitle":"Past Challenges","past":[{"id":2,"name":"Name Our Mascot","url":"#","when":"Ended December 1","pick":false}],
+     "haspast":true,"pasttitle":"Past Challenges","past":[{"id":2,"name":"Name Our Mascot","url":"#","when":"Ended December 1","pick":false,"extra":false}],
+     "pastmore":false,"more":"Show More","less":"Show Less",
      "halltitle":"Hall of Flames","halllead":"Here are the people and the works that have previously won Match contests.","tag":"Torchbearer","sol":"#","nobody":"",
      "winners":[{"name":"Sample","match":"The Hoodie Match","url":"#","month":"January 2027","picture":"","alt":""}]}
 }}
@@ -41,11 +42,12 @@
         {{#haspast}}
         <section class="ignite-torchboard__past" aria-labelledby="ignite-torchboard-past">
             <h2 id="ignite-torchboard-past">{{pasttitle}}</h2>
-            <ul>
+            <ul id="ignite-torchboard-pastlist">
                 {{#past}}
-                <li><a href="{{url}}">{{name}}</a> <span>{{when}}{{#pick}} <a href="{{url}}">{{label}}</a>{{/pick}}</span></li>
+                <li{{#extra}} hidden{{/extra}}><a href="{{url}}">{{name}}</a> <span>{{when}}{{#pick}} <a href="{{url}}">{{label}}</a>{{/pick}}</span></li>
                 {{/past}}
             </ul>
+            {{#pastmore}}<button type="button" class="ignite-torchboard__go ignite-torchboard__go--quiet" aria-controls="ignite-torchboard-pastlist" aria-expanded="false" data-less="{{less}}">{{more}}</button>{{/pastmore}}
         </section>
         {{/haspast}}
         <section class="ignite-hall" aria-labelledby="ignite-hall-title">
@@ -68,3 +70,16 @@
         </section>
     </div>
 </div>
+{{#js}}
+// Past Matches shows the latest few, and the button brings out the rest or puts them away again.
+document.querySelectorAll('.ignite-torchboard__past button').forEach(button => {
+    const extra = document.querySelectorAll('.ignite-torchboard__past li[hidden]');
+    const words = [button.textContent, button.dataset.less];
+    button.addEventListener('click', () => {
+        const open = button.getAttribute('aria-expanded') !== 'true';
+        extra.forEach(row => { row.hidden = !open; });
+        button.setAttribute('aria-expanded', open);
+        button.textContent = words[Number(open)];
+    });
+});
+{{/js}}

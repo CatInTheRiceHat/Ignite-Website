@@ -118,6 +118,8 @@ namespace {
     $always = $make(4, 'Teach Us Something', '', '');
     $ended = $make(5, 'Name the Puzzled Sol', '', '2026-12-20 23:59');
     $older = $make(6, 'Snowflake Code', '', '2026-12-01 23:59');
+    $oldest = [$make(8, 'The Bookmark Match', '', '2026-11-20 23:59'), $make(9, 'The Campfire Story Match', '', '2026-11-05 23:59'),
+        $make(10, 'The Logo Match', '', '2026-10-20 23:59')];
     $vote = $make(7, 'Vote for the Winning Sticker', '', '2026-12-31 23:59', ['vote' => true, 'words' => 'Three finalists, one sticker. Pick your favorite.']);
     $staff = [['label' => get_string('torchboard_new', 'local_ignite'), 'url' => '#'], ['label' => get_string('torchboard_newvote', 'local_ignite'), 'url' => '#']];
     $board = static fn(array $facts, array $links = []): array => \local_ignite\torchboard::board($facts, $links, $now);
@@ -137,7 +139,7 @@ namespace {
             'image' => $image, 'open' => '#', 'winner' => $id === 1, 'notes' => array_map(static fn(string $note): array =>
                 ['note' => get_string($note, 'local_ignite')], $notes)];
         echo json_encode(['one' => $board([$hoodie]) + $empty, 'entered' => $board([['done' => true] + $hoodie]) + $empty,
-            'full' => $board([$hoodie, $sticker, $soon, $ended, $older, $vote]) + $wall, 'empty' => $board([]) + $empty,
+            'full' => $board([$hoodie, $sticker, $soon, $ended, $older, $vote, ...$oldest]) + $wall, 'empty' => $board([]) + $empty,
             'staff' => $board([$hoodie, $pick + $ended], $staff) + $wall,
             'pick' => ['title' => get_string('hall_pick', 'local_ignite'), 'intro' => get_string('hall_pick_intro', 'local_ignite', 'The Sticker Match'),
                 'back' => '/matches?view=staff', 'none' => '', 'action' => '#', 'sesskey' => '', 'entries' => [
@@ -149,6 +151,10 @@ namespace {
     $all = $board([$always, $soon, $older, $hoodie, $ended, $vote, $sticker]);
     check(array_column($all['open'], 'id') === [7, 2, 1, 4, 3], 'Votes first, then the nearest deadline, then no deadline, then those still to open');
     check(array_column($all['past'], 'id') === [5, 6], 'Ended challenges are under Past Matches, newest first');
+    check(!$all['pastmore'] && array_column($all['past'], 'extra') === [false, false], 'Two past Matches need no button');
+    $long = $board([...$oldest, $older, $ended]);
+    check($long['pastmore'] && array_column($long['past'], 'extra', 'id') === [5 => false, 6 => false, 8 => false, 9 => true, 10 => true],
+        'The latest three past Matches are on show and the rest wait for the button');
     check($all['haspast'] && $all['empty'] === '', 'A full board has a past list and no empty message');
     $by = array_column($all['open'], null, 'id');
     check($by[1]['when'] === 'Enter by January 31 at 11:59 PM' && $by[1]['action'] === 'Enter Match' && !$by[1]['quiet'], 'An open challenge gives its deadline and asks for an entry');
@@ -166,7 +172,7 @@ namespace {
 
     // Every value the template prints is one the board supplies.
     preg_match_all('/\{\{[#^\/]?(\w+)\}\}/', preg_replace('/\{\{!.*?\}\}/s', '', file_get_contents($plugin . '/templates/torchboard.mustache')), $tags);
-    $given = array_merge(array_keys($all), array_keys($all['open'][0]), array_keys($all['past'][0]), ['label'],
+    $given = array_merge(array_keys($all), array_keys($all['open'][0]), array_keys($all['past'][0]), ['label', 'js'],
         array_keys(\local_ignite\hall::wall()), array_keys(\local_ignite\hall::card($won(1, 1, 'Maya', 'The Sticker Match', '2026-12-20'), true, 'x', '#')));
     check(!array_diff($tags[1], $given), 'The template asks for nothing the board does not give');
     // The Hall of Flames.

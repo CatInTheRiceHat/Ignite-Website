@@ -102,10 +102,15 @@ final class torchboard {
         }
         usort($open, static fn(array $a, array $b): int => $a['order'] <=> $b['order']);
         usort($past, static fn(array $a, array $b): int => $b['closes'] <=> $a['closes']);
+        foreach ($past as $index => $fact) {
+            $past[$index]['extra'] = $index >= self::PAST_SHOWN;
+        }
         return ['title' => get_string('torchboard_title', 'local_ignite'), 'lead' => get_string('torchboard_lead', 'local_ignite'),
             'staff' => $staff, 'opentitle' => get_string('torchboard_open', 'local_ignite'), 'open' => $open,
             'empty' => $open ? '' : get_string('torchboard_empty', 'local_ignite'),
-            'haspast' => (bool)$past, 'pasttitle' => get_string('torchboard_past', 'local_ignite'), 'past' => $past];
+            'haspast' => (bool)$past, 'pasttitle' => get_string('torchboard_past', 'local_ignite'), 'past' => $past,
+            'pastmore' => count($past) > self::PAST_SHOWN, 'more' => get_string('torchboard_more', 'local_ignite'),
+            'less' => get_string('torchboard_less', 'local_ignite')];
     }
 
     private static function text(string $id, int $time): string {

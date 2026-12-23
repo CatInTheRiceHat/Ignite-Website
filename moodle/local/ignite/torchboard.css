@@ -121,9 +121,12 @@ body:has(.ignite-torchboard) { overscroll-behavior: none; }
 .ignite-torchboard button:focus-visible { outline: 3px solid #1a1a2e; outline-offset: 3px; }
 
 /* Challenges that have ended: a plain list under the board. */
-.ignite-torchboard__past { margin-top: 2.5rem; }
+/* The same gap above the list as below it. */
+.ignite-torchboard__past, .ignite-torchboard__past + .ignite-hall { margin-top: 3rem; }
 .ignite-torchboard__past ul { margin: .75rem 0 0; padding: 0; list-style: none; }
 .ignite-torchboard__past li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1.5rem; padding: .85rem 0; border-top: 1px solid #e7d3b6; }
+.ignite-torchboard__past ul:last-child li:last-child { padding-bottom: 0; }
+.ignite-torchboard__past button { display: block; margin: 1rem auto 0; }
 .ignite-torchboard__past a { color: #1a1a2e; font-weight: 700; text-decoration: underline; }
 .ignite-torchboard__past span { color: #4a4a5e; }
 .ignite-torchboard__past span a { margin-left: .75rem; }
