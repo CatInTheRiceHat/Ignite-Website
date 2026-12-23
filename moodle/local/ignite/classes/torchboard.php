@@ -22,6 +22,9 @@ final class torchboard {
         }
     }
 
+    /** Past Matches on show before the button is pressed for the rest. */
+    private const PAST_SHOWN = 3;
+
     /** The page for whoever is signed in: only what they are allowed to open is on it. */
     public static function data(): array {
         $staff = [];
