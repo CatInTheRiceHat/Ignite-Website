@@ -1,6 +1,6 @@
 import { BRAND, DEFAULT_SENDER, DEFAULT_THEME, ORGANIZATION } from './brand';
 import { decodeEntities, paragraphs, sanitizeRichText } from './richText';
-import type { BlockType, CalloutBlock, EmailBlock, EmailTemplate, HeadingBlock, TemplateCategory } from './types';
+import type { BlockType, EmailBlock, EmailTemplate, HeadingBlock, TemplateCategory } from './types';
 
 export const newId = () => (globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`).replace(/-/g, '').slice(0, 12);
 
@@ -28,12 +28,6 @@ export const HEADING_PRESETS: Record<'display' | 'heading' | 'subheading', Pick<
   subheading: { level: 3, font: 'heading', size: 18, color: BRAND.textLight },
 };
 
-export const CALLOUT_TONES: Record<CalloutBlock['tone'], { label: string; fill: string; accent: string }> = {
-  announcement: { label: 'Announcement', fill: BRAND.white, accent: BRAND.orange },
-  highlight: { label: 'Highlight', fill: BRAND.white, accent: BRAND.charcoal },
-  success: { label: 'Good news', fill: BRAND.white, accent: BRAND.green },
-};
-
 /** A new block with Ignite's default look. */
 export function createBlock(type: BlockType): EmailBlock {
   const id = newId();
@@ -59,7 +53,7 @@ export function createBlock(type: BlockType): EmailBlock {
         ],
       };
     case 'callout':
-      return { ...base, id, type, paddingTop: 14, paddingBottom: 14, tone: 'announcement', label: '', title: 'Something worth knowing', html: paragraphs('Add the details here.'), fill: CALLOUT_TONES.announcement.fill, accent: CALLOUT_TONES.announcement.accent, imageSrc: '', imageAlt: '' };
+      return { ...base, id, type, paddingTop: 14, paddingBottom: 14, title: 'Something worth knowing', html: paragraphs('Add the details here.'), imageSrc: '', imageAlt: '' };
     case 'course':
       return { ...base, id, type, paddingTop: 14, paddingBottom: 14, title: '{{course_name}}', description: '', meta: '', imageSrc: '', imageAlt: '', href: '{{dashboard_link}}', buttonLabel: 'View course', layout: 'stacked' };
     case 'divider':

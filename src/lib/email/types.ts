@@ -42,8 +42,7 @@ export interface ImageBlock extends BlockBase { type: 'image'; src: string; alt:
 export interface ChecklistItem { id: string; title: string; text: string }
 export interface ChecklistBlock extends BlockBase { type: 'checklist'; marker: 'number' | 'check'; accent: string; items: ChecklistItem[] }
 export interface CalloutBlock extends BlockBase {
-  type: 'callout'; tone: 'announcement' | 'highlight' | 'success'; label: string; title: string; html: string;
-  fill: string; accent: string; imageSrc: string; imageAlt: string;
+  type: 'callout'; title: string; html: string; imageSrc: string; imageAlt: string;
 }
 export interface CourseBlock extends BlockBase {
   type: 'course'; title: string; description: string; meta: string; imageSrc: string; imageAlt: string;

@@ -1,0 +1,34 @@
+{{!
+    @template local_ignite/torchbearer
+    Staff pick a Match's winner from the entries sent in. Example context (json):
+    {"title":"Pick the Winner","intro":"Pick the winning entry.","back":"#","none":"","action":"#","sesskey":"x",
+     "entries":[{"id":1,"name":"Sample Student","image":"","open":"#","winner":false,"notes":[{"note":"This entry has no picture."}]}]}
+}}
+<div class="ignite-torchboard">
+    <div class="ignite-torchboard__inner">
+        <header class="ignite-torchboard__head">
+            <h1>{{title}}</h1>
+            <p>{{intro}}</p>
+            <p><a href="{{back}}">{{#str}}hall_back, local_ignite{{/str}}</a></p>
+        </header>
+        <ul class="ignite-hall__cards ignite-hall__cards--entries">
+            {{#entries}}
+            <li class="ignite-hall__card">
+                {{#image}}<img src="{{image}}" alt="" loading="lazy">{{/image}}
+                <div class="ignite-hall__words">
+                    {{#winner}}<strong class="ignite-hall__tag">{{#str}}hall_tag, local_ignite{{/str}}</strong>{{/winner}}
+                    <h2>{{name}}</h2>
+                    {{#notes}}<p>{{note}}</p>{{/notes}}
+                    <p><a href="{{open}}">{{#str}}hall_open, local_ignite{{/str}}</a></p>
+                    <form method="post" action="{{action}}">
+                        <input type="hidden" name="sesskey" value="{{sesskey}}">
+                        {{^winner}}<input type="hidden" name="entry" value="{{id}}">{{/winner}}
+                        <button type="submit" class="ignite-torchboard__go{{#winner}} ignite-torchboard__go--quiet{{/winner}}">{{#winner}}{{#str}}hall_remove, local_ignite{{/str}}{{/winner}}{{^winner}}{{#str}}hall_crown, local_ignite{{/str}}{{/winner}}</button>
+                    </form>
+                </div>
+            </li>
+            {{/entries}}
+        </ul>
+        {{#none}}<p>{{none}}</p>{{/none}}
+    </div>
+</div>

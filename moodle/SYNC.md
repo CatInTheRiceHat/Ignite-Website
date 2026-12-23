@@ -26,7 +26,7 @@ Until launch, the login page shows an announcement in place of the form: the who
 
 ## Short addresses
 
-`/home`, `/courses`, `/campfire` and `/shop` are Apache rewrite rules, kept in `moodle/short-urls.conf` and installed on the server as `/etc/apache2/ignite-short-urls.conf`, which the HTTPS virtual host includes. A plain visit to the long address (`/my/`, `/course/index.php`, `/local/ignite/passport.php`, `/local/ignite/shop.php`) is redirected to the short one; anything with a query string keeps the long address. No Moodle code or setting depends on the rules, so removing the `Include` line and reloading Apache restores the long addresses. To change them, edit the file, copy it up, run `apachectl configtest`, then `systemctl reload apache2`.
+`/home`, `/courses`, `/campfire`, `/matches` and `/shop` are Apache rewrite rules, kept in `moodle/short-urls.conf` and installed on the server as `/etc/apache2/ignite-short-urls.conf`, which the HTTPS virtual host includes. A plain visit to the long address (`/my/`, `/course/index.php`, `/local/ignite/passport.php`, `/local/ignite/torchboard.php`, `/local/ignite/shop.php`) is redirected to the short one; anything with a query string keeps the long address. No Moodle code or setting depends on the rules, so removing the `Include` line and reloading Apache restores the long addresses. To change them, edit the file, copy it up, run `apachectl configtest`, then `systemctl reload apache2`.
 
 ## Site administration layout
 

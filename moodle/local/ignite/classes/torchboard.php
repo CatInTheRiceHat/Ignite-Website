@@ -1,0 +1,110 @@
+<?php
+// This file is part of Moodle - https://moodle.org/
+// Licensed under the GNU GPL v3 or later.
+namespace local_ignite;
+
+defined('MOODLE_INTERNAL') || die();
+
+/**
+ * The board Ignite's challenges are pinned to. Learners see it as the Matches tab. There is nothing of its own to fill in. Every Assignment on
+ * the site's front page is a challenge and every Choice there is a vote, because everyone signed in belongs to the front
+ * page and only site administrators can add to it. "Restrict access" on one decides which grades it is shown to.
+ */
+final class torchboard {
+    /** What an ordinary account needs on the front page to send in an entry and to vote. */
+    private const PERMISSIONS = ['mod/assign:view', 'mod/assign:submit', 'mod/choice:view', 'mod/choice:choose'];
+
+    /** Let every signed-in account enter and vote on the front page, and nowhere else. A choice staff made stays. */
+    public static function open_front_page(): void {
+        $front = \context_course::instance(SITEID);
+        foreach (self::PERMISSIONS as $permission) {
+            assign_capability($permission, CAP_ALLOW, (int)get_config('core', 'defaultuserroleid'), $front);
+        }
+    }
+
+    /** The page for whoever is signed in: only what they are allowed to open is on it. */
+    public static function data(): array {
+        $staff = [];
+        if (has_capability('moodle/course:manageactivities', \context_course::instance(SITEID))) {
+            foreach (['assign' => 'torchboard_new', 'choice' => 'torchboard_newvote'] as $module => $label) {
+                $staff[] = ['label' => get_string($label, 'local_ignite'), 'url' => (new \moodle_url('/course/modedit.php',
+                    ['add' => $module, 'course' => SITEID, 'section' => 0, 'return' => 0]))->out(false)];
+            }
+        }
+        $facts = [];
+        $crowned = $staff ? hall::crowned() : [];
+        foreach (get_fast_modinfo(SITEID)->get_cms() as $cm) {
+            if (in_array($cm->modname, ['assign', 'choice'], true) && $cm->visible && $cm->uservisible) {
+                // Beside a Match that has ended, staff have a link to pick its winner.
+                $facts[] = self::facts($cm) + ['pick' => $staff && hall::installed() ? [
+                    'label' => get_string(isset($crowned[$cm->id]) ? 'hall_change' : 'hall_pick', 'local_ignite'),
+                    'url' => (new \moodle_url('/local/ignite/torchbearer.php', ['id' => $cm->id]))->out(false)] : false];
+            }
+        }
+        return self::board($facts, $staff, time()) + hall::wall();
+    }
+
+    /** One Assignment or Choice, read from Moodle: its words, picture and dates, and whether this person has answered it. */
+    private static function facts(\cm_info $cm): array {
+        global $DB, $USER;
+        $record = $DB->get_record($cm->modname, ['id' => $cm->instance], '*', MUST_EXIST);
+        $words = format_text((string)$record->intro, $record->introformat, ['context' => $cm->context]);
+        $image = '';
+        foreach (get_file_storage()->get_area_files($cm->context->id, 'mod_' . $cm->modname, 'intro', 0, 'filename', false) as $file) {
+            if ($file->is_valid_image()) {
+                $image = \moodle_url::make_pluginfile_url($cm->context->id, 'mod_' . $cm->modname, 'intro', null,
+                    $file->get_filepath(), $file->get_filename())->out(false);
+                break;
+            }
+        }
+        $vote = $cm->modname === 'choice';
+        return ['id' => (int)$cm->id, 'vote' => $vote,
+            // The template escapes what it prints, so names and words are handed over as plain text.
+            'name' => html_entity_decode(strip_tags($cm->get_formatted_name()), ENT_QUOTES),
+            'words' => shorten_text(trim(preg_replace('/\s+/u', ' ',
+                html_entity_decode(strip_tags(str_replace('<', ' <', $words)), ENT_QUOTES))), 240),
+            'image' => $image, 'url' => $cm->url->out(false),
+            'opens' => (int)($vote ? $record->timeopen : $record->allowsubmissionsfromdate),
+            'closes' => (int)($vote ? $record->timeclose : ($record->duedate ?: $record->cutoffdate)),
+            'done' => $vote ? $DB->record_exists('choice_answers', ['choiceid' => $cm->instance, 'userid' => $USER->id]) :
+                $DB->record_exists('assign_submission', ['assignment' => $cm->instance, 'userid' => $USER->id,
+                    'latest' => 1, 'status' => 'submitted'])];
+    }
+
+    /**
+     * What goes where. Votes come first because they are short, then open challenges with the nearest deadline first, then
+     * those still to open. A challenge past its deadline moves to Past Challenges, and a vote that has closed comes down.
+     */
+    public static function board(array $facts, array $staff, int $now): array {
+        $open = $past = [];
+        foreach ($facts as $fact) {
+            $ended = $fact['closes'] && $fact['closes'] <= $now;
+            $soon = !$ended && $fact['opens'] > $now;
+            if ($fact['vote'] && ($ended || $soon)) {
+                continue;
+            }
+            if ($ended) {
+                $past[] = $fact + ['when' => self::text('torchboard_ended', $fact['closes'])];
+                continue;
+            }
+            $kind = $fact['vote'] ? 'vote' : 'challenge';
+            $action = $soon ? 'look' : ($fact['vote'] ? ($fact['done'] ? 'myvote' : 'vote') : ($fact['done'] ? 'myentry' : 'enter'));
+            $open[] = $fact + ['kind' => get_string('torchboard_kind_' . $kind, 'local_ignite'),
+                'when' => $soon ? self::text('torchboard_opens', $fact['opens']) : ($fact['closes'] ?
+                    self::text($fact['vote'] ? 'torchboard_votedue' : 'torchboard_due', $fact['closes']) : get_string('torchboard_always', 'local_ignite')),
+                'status' => $fact['done'] ? get_string($fact['vote'] ? 'torchboard_voted' : 'torchboard_entered', 'local_ignite') : '',
+                'action' => get_string('torchboard_' . $action, 'local_ignite'), 'quiet' => $soon || $fact['done'],
+                'order' => [$fact['vote'] ? 0 : ($soon ? 2 : 1), $soon ? $fact['opens'] : ($fact['closes'] ?: PHP_INT_MAX), $fact['id']]];
+        }
+        usort($open, static fn(array $a, array $b): int => $a['order'] <=> $b['order']);
+        usort($past, static fn(array $a, array $b): int => $b['closes'] <=> $a['closes']);
+        return ['title' => get_string('torchboard_title', 'local_ignite'), 'lead' => get_string('torchboard_lead', 'local_ignite'),
+            'staff' => $staff, 'opentitle' => get_string('torchboard_open', 'local_ignite'), 'open' => $open,
+            'empty' => $open ? '' : get_string('torchboard_empty', 'local_ignite'),
+            'haspast' => (bool)$past, 'pasttitle' => get_string('torchboard_past', 'local_ignite'), 'past' => $past];
+    }
+
+    private static function text(string $id, int $time): string {
+        return get_string($id, 'local_ignite', userdate($time, get_string('torchboard_date', 'local_ignite')));
+    }
+}

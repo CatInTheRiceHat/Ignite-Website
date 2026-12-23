@@ -10,7 +10,6 @@ export const BRAND = {
   white: '#FFFFFF',
   green: '#58CC02',
   orangeTint: '#FFF1E4',
-  greenTint: '#EFFAE3',
   warmBorder: '#F4E2D0',
 } as const;
 

@@ -1,0 +1,70 @@
+{{!
+    @template local_ignite/torchboard
+    The Torchboard: the board Ignite's challenges and votes are pinned to, with the ones that have ended listed under it.
+    Example context (json):
+    {"title":"The Torchboard","lead":"Pick a challenge and send in your entry.","staff":[{"label":"Pin a New Challenge","url":"#"}],
+     "opentitle":"Open Challenges","empty":"",
+     "open":[{"id":1,"kind":"Challenge","name":"Design the Next Ignite Hoodie","words":"Draw a design.","image":"","url":"#",
+      "when":"Enter by January 31","status":"","action":"Enter Challenge","quiet":false}],
+     "haspast":true,"pasttitle":"Past Challenges","past":[{"id":2,"name":"Name Our Mascot","url":"#","when":"Ended December 1","pick":false}],
+     "halltitle":"Hall of Flames","halllead":"Here are the people and the works that have previously won Match contests.","tag":"Torchbearer","sol":"#","nobody":"",
+     "winners":[{"name":"Sample","match":"The Hoodie Match","url":"#","month":"January 2027","picture":"","alt":""}]}
+}}
+<div class="ignite-torchboard">
+    <div class="ignite-torchboard__inner">
+        <header class="ignite-torchboard__head">
+            <h1>{{title}}</h1>
+            <p>{{lead}}</p>
+        </header>
+        <section class="ignite-torchboard__board" aria-labelledby="ignite-torchboard-open">
+            <div class="ignite-torchboard__bar">
+                <h2 id="ignite-torchboard-open">{{opentitle}}</h2>
+                {{#staff}}<a href="{{url}}">{{label}}</a>{{/staff}}
+            </div>
+            <div class="ignite-torchboard__notes">
+                {{#open}}
+                <article class="ignite-torchboard__note" aria-labelledby="ignite-torchboard-{{id}}">
+                    {{#image}}<img src="{{image}}" alt="" width="1200" height="675">{{/image}}
+                    {{^image}}<img class="ignite-torchboard__sol" src="{{sol}}" alt="" width="1200" height="675">{{/image}}
+                    <div class="ignite-torchboard__words">
+                        <p class="ignite-torchboard__tags"><span>{{kind}}</span>{{#status}}<strong>{{status}}</strong>{{/status}}</p>
+                        <h3 id="ignite-torchboard-{{id}}">{{name}}</h3>
+                        <p>{{words}}</p>
+                        <p class="ignite-torchboard__when">{{when}}</p>
+                        <a class="ignite-torchboard__go{{#quiet}} ignite-torchboard__go--quiet{{/quiet}}" href="{{url}}" aria-describedby="ignite-torchboard-{{id}}">{{action}}</a>
+                    </div>
+                </article>
+                {{/open}}
+                {{#empty}}<p class="ignite-torchboard__note ignite-torchboard__empty">{{empty}}</p>{{/empty}}
+            </div>
+        </section>
+        {{#haspast}}
+        <section class="ignite-torchboard__past" aria-labelledby="ignite-torchboard-past">
+            <h2 id="ignite-torchboard-past">{{pasttitle}}</h2>
+            <ul>
+                {{#past}}
+                <li><a href="{{url}}">{{name}}</a> <span>{{when}}{{#pick}} <a href="{{url}}">{{label}}</a>{{/pick}}</span></li>
+                {{/past}}
+            </ul>
+        </section>
+        {{/haspast}}
+        <section class="ignite-hall" aria-labelledby="ignite-hall-title">
+            <h2 id="ignite-hall-title">{{halltitle}}</h2>
+            {{#halllead}}<p class="ignite-hall__lead">{{halllead}}</p>{{/halllead}}
+            <ul class="ignite-hall__cards">
+                {{#winners}}
+                <li class="ignite-hall__card">
+                    {{#picture}}<img src="{{picture}}" alt="{{alt}}" loading="lazy">{{/picture}}
+                    {{^picture}}<img class="ignite-hall__sol" src="{{sol}}" alt="" loading="lazy">{{/picture}}
+                    <div class="ignite-hall__words">
+                        <strong class="ignite-hall__tag">{{tag}}</strong>
+                        <h3>{{name}}</h3>
+                        <p>{{#url}}<a href="{{url}}">{{match}}</a>{{/url}}{{^url}}{{match}}{{/url}}<br>{{month}}</p>
+                    </div>
+                </li>
+                {{/winners}}
+            </ul>
+            {{#nobody}}<p class="ignite-hall__nobody">{{nobody}}</p>{{/nobody}}
+        </section>
+    </div>
+</div>

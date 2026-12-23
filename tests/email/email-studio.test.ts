@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createBlock, createTemplate } from '../../src/lib/email/blocks';
+import { createBlock, createTemplate, normalizeTemplate } from '../../src/lib/email/blocks';
 import { buildOutboundEmail, buildSesTemplate, formatSender, notConnectedProvider, SES_PLAN } from '../../src/lib/email/delivery';
 import { createMoodleAssetStore, createMoodleCall, createMoodleTemplateStore, MOODLE_FUNCTION } from '../../src/lib/email/moodle';
 import { fieldsUsed, preflight } from '../../src/lib/email/preflight';
@@ -13,7 +13,7 @@ import { uploadPreview, uploadSrc } from '../../src/lib/email/uploads';
 
 const AUDIENCES: Audience[] = ['student', 'parent'];
 const starter = (id: string) => STARTER_TEMPLATES.find((template) => template.id === id)!;
-const maya = SAMPLE_RECIPIENTS[0];
+const elaine = SAMPLE_RECIPIENTS[0];
 const withBlocks = (...blocks: EmailBlock[]): EmailTemplate => ({ ...createTemplate('Test'), subject: 'Hello', preheader: 'A quick hello', blocks });
 const block = <T extends EmailBlock['type']>(type: T, patch: Partial<Extract<EmailBlock, { type: T }>>) => ({ ...createBlock(type), ...patch }) as Extract<EmailBlock, { type: T }>;
 const memory = (initial: Record<string, string> = {}) => {
@@ -68,23 +68,23 @@ describe('starter templates', () => {
   });
 
   it('uses the team’s launch copy, with its date and courses', () => {
-    const first = renderEmail(starter('holiday-launch'), { audience: 'student', tokens: 'merge', values: maya.values });
+    const first = renderEmail(starter('holiday-launch'), { audience: 'student', tokens: 'merge', values: elaine.values });
     expect(first.subject).toBe('Your Ignite courses open December 25!');
-    for (const words of ['Hi Maya,', 'On December 25, six brand new courses go live, all completely free:', 'Relationships, Boundaries & Social Skills',
+    for (const words of ['Hi Elaine,', 'On December 25, six brand new courses go live, all completely free:', 'Relationships, Boundaries & Social Skills',
       'Intro to Economics & Financial Literacy', 'Leadership, Teamwork & Conflict Resolution', 'Marketing, Branding & Design', 'Productivity, Time Management & Organization',
       'Introduction to the Stock Market and Investing', 'Students under 13 should sign up with a parent’s email.', 'See you on the 25th,']) {
       expect(first.text).toContain(words);
     }
     expect(first.html).toContain('https://ignitefindyourfire.org/email/Launch.jpg');
-    const second = renderEmail(starter('course-opening'), { audience: 'student', tokens: 'merge', values: maya.values });
+    const second = renderEmail(starter('course-opening'), { audience: 'student', tokens: 'merge', values: elaine.values });
     expect(second.subject).toBe('Ignite is live! Your first course is waiting');
     expect(second.text).toContain('Open Week 1, flip through the slideshow, and play the Kahoot.');
     expect(second.html).toContain('https://ignitefindyourfire.org/email/Release.jpg');
-    const welcome = renderEmail(starter('student-onboarding'), { audience: 'student', tokens: 'merge', values: maya.values });
+    const welcome = renderEmail(starter('student-onboarding'), { audience: 'student', tokens: 'merge', values: elaine.values });
     expect(welcome.html).toContain('https://ignitefindyourfire.org/email/Student%20Welcome.jpg');
     const parents = renderEmail(starter('parent-onboarding'), { audience: 'parent', tokens: 'merge', values: SAMPLE_RECIPIENTS.find((recipient) => recipient.audience === 'parent')!.values });
     expect(parents.html).toContain('https://ignitefindyourfire.org/email/Parent%20Welcome.jpg');
-    const finished = renderEmail(starter('course-completion'), { audience: 'student', tokens: 'merge', values: maya.values });
+    const finished = renderEmail(starter('course-completion'), { audience: 'student', tokens: 'merge', values: elaine.values });
     expect(finished.html).toContain('https://ignitefindyourfire.org/email/Course%20Completion.jpg');
   });
 
@@ -93,8 +93,8 @@ describe('starter templates', () => {
       const { text } = renderEmail(starter(id), { audience, tokens: 'raw' });
       expect(text, id).toMatch(/\bSol\b/);
       expect(text, id).toMatch(/AI (learning )?helper/);
-      // Ask Sol, the chat, needs a parent's opt-in, so no email offers it.
-      expect(text, id).not.toMatch(/ask sol|chat/i);
+      // Only the onboarding emails mention Ask Sol, the chat, which was switched on for every student later.
+      if (!id.endsWith('-onboarding')) expect(text, id).not.toMatch(/ask sol|chat/i);
     }
     const parents = renderEmail(starter('parent-onboarding'), { audience: 'parent', tokens: 'raw' }).text;
     expect(parents).toContain('Every course is self-paced');
@@ -105,6 +105,17 @@ describe('starter templates', () => {
     const emptyHanded = renderEmail(withBlocks(block('text', { html: '<p>Starts: {{launch_date}}</p>' })), { audience: 'student', tokens: 'merge', values: {} }).text;
     expect(emptyHanded).toContain('Starts: to be announced');
     expect(SAMPLE_RECIPIENTS.every((recipient) => recipient.values.launch_date === undefined)).toBe(true);
+  });
+});
+
+describe('announcement boxes', () => {
+  it('all have the one orange look, whatever colours an older save kept', () => {
+    const box = block('callout', { title: 'Good to know', html: '<p>Courses are free.</p>' });
+    const older = { ...box, tone: 'success', label: 'Old label', fill: '#EFFAE3', accent: '#58CC02' } as EmailBlock;
+    const [now, before] = [box, older].map((item) => renderEmail(normalizeTemplate(withBlocks(item)), { audience: 'student', tokens: 'merge', values: {} }));
+    expect(now.html).toContain('background-color:#FFF1E4;border-left:6px solid #F07B2A;');
+    expect(before.html).toBe(now.html);
+    expect(before.text).toBe(now.text);
   });
 });
 
@@ -158,7 +169,7 @@ describe('rendering', () => {
     expect(parent.text).toContain('For parents');
     expect(parent.text).toContain('For everyone');
     expect([student.subject, parent.subject]).toEqual(['Hello', 'Hello, parents']);
-    expect(counterpart('maya', 'parent').id).toBe('linda');
+    expect(counterpart('elaine', 'parent').id).toBe('michael');
   });
 
   it('marks blocks for the editor only when asked, and follows the reader’s colour scheme by default', () => {
@@ -447,7 +458,7 @@ describe('Moodle storage', () => {
     expect(site.requests[0]).toMatchObject({ action: 'addpicture', payload: { name: 'sol.png', content: 'QUJD' } });
     expect(uploadSrc(asset)).toBe('https://learn.test/pluginfile.php/1/local_ignite_emails/art/123456789/sol.png');
     expect(uploadPreview(asset)).toBe(uploadSrc(asset));
-    const html = renderEmail(withBlocks(block('image', { src: uploadSrc(asset), alt: 'Sol' })), { audience: 'student', tokens: 'merge', values: maya.values }).html;
+    const html = renderEmail(withBlocks(block('image', { src: uploadSrc(asset), alt: 'Sol' })), { audience: 'student', tokens: 'merge', values: elaine.values }).html;
     expect(html).toContain('src="https://learn.test/pluginfile.php/1/local_ignite_emails/art/123456789/sol.png"');
   });
 });
@@ -456,14 +467,14 @@ describe('delivery boundary', () => {
   it('cannot send: the only provider reports that sending is not connected', async () => {
     expect(SES_PLAN).toMatchObject({ provider: 'Amazon SES', region: 'us-east-2', connected: false, sender: { name: 'Ignite Education', email: 'mail@ignitefindyourfire.org' } });
     expect(notConnectedProvider.connected).toBe(false);
-    expect((await notConnectedProvider.send(buildOutboundEmail(starter('holiday-launch'), maya))).status).toBe('not-connected');
+    expect((await notConnectedProvider.send(buildOutboundEmail(starter('holiday-launch'), elaine))).status).toBe('not-connected');
   });
 
   it('prepares a complete message and an Amazon SES template for later', () => {
-    const message = buildOutboundEmail(starter('course-completion'), maya);
-    expect(message).toMatchObject({ from: 'Ignite Education <mail@ignitefindyourfire.org>', to: 'maya@example.com', subject: 'You completed Productivity, Time Management & Organization!' });
+    const message = buildOutboundEmail(starter('course-completion'), elaine);
+    expect(message).toMatchObject({ from: 'Ignite Education <mail@ignitefindyourfire.org>', to: 'elaine@example.com', subject: 'You completed Productivity, Time Management & Organization!' });
     expect(message.headers).toEqual({ 'List-Unsubscribe': '<https://example.com/unsubscribe/sample>', 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' });
-    expect(buildOutboundEmail(starter('holiday-launch'), maya).replyTo).toBe('contact@ignitefindyourfire.org');
+    expect(buildOutboundEmail(starter('holiday-launch'), elaine).replyTo).toBe('contact@ignitefindyourfire.org');
     expect(formatSender('Ignite, Education', 'a@b.org')).toBe('"Ignite, Education" <a@b.org>');
     const ses = buildSesTemplate(starter('course-completion'), 'parent');
     expect(ses.TemplateName).toBe('ignite-course-completion-congratulations-parent');

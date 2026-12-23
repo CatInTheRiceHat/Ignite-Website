@@ -1,0 +1,212 @@
+<?php
+// Checks what The Torchboard pins up, and where, without a Moodle site: the plugin's own class sorts sample challenges.
+// Run with: php tests/ignite-torchboard.php
+// With --samples it prints the sample pages as JSON instead, for drawing them outside Moodle.
+namespace {
+    if (PHP_SAPI !== 'cli') {
+        exit(1);
+    }
+    define('MOODLE_INTERNAL', true);
+    date_default_timezone_set('America/Los_Angeles');
+    $plugin = __DIR__ . '/../moodle/local/ignite';
+    $string = [];
+    require $plugin . '/lang/en/local_ignite.php';
+
+    /** As Moodle's: a missing string is an error, so a mistyped identifier fails the run. */
+    function get_string(string $id, string $component, $a = null): string {
+        global $string;
+        if ($component !== 'local_ignite' || !isset($string[$id])) {
+            throw new RuntimeException("Missing language string: $id");
+        }
+        return preg_replace_callback('/\{\$a(?:->(\w+))?\}/', static fn($match) =>
+            (string)(isset($match[1]) ? $a->{$match[1]} : $a), $string[$id]);
+    }
+
+    define('MEMORY_HUGE', -2);
+    define('SITEID', 1);
+    /** The front page as this person sees it: Match 4 is open to them, Match 3 is for other grades, and the rest are gone. */
+    function get_fast_modinfo(int $course): object {
+        return new class {
+            public function get_cms(): array {
+                $match = static fn(int $id, bool $allowed): stdClass => (object)['visible' => 1, 'uservisible' => $allowed,
+                    'url' => new moodle_url("/mod/assign/view.php?id=$id")];
+                return [4 => $match(4, true), 3 => $match(3, false)];
+            }
+        };
+    }
+    function raise_memory_limit($limit): void {
+    }
+    function get_config(string $component, string $name) {
+        return $name === 'hallwinners' ? '1' : false;
+    }
+    final class moodle_url {
+        public function __construct(private string $path) {
+        }
+        public static function make_pluginfile_url(int $context, string $component, string $area, ?int $item, string $path, string $name): self {
+            return new self("/pluginfile.php/$context/$component/$area/$item$path$name");
+        }
+        public function out(bool $escaped = true): string {
+            return $this->path;
+        }
+    }
+    final class stored_file {
+        public function get_contextid(): int {
+            return 1;
+        }
+        public function get_filename(): string {
+            return 'winner.jpg';
+        }
+    }
+    final class context_system {
+        public int $id = 1;
+        public static function instance(): self {
+            return new self();
+        }
+    }
+    /** The files Moodle holds: a picture for every winner but number 3, whose entry had none. */
+    function get_file_storage(): object {
+        return new class {
+            public function get_file(int $context, string $component, string $area, int $id, string $path, string $name) {
+                return $id === 3 ? false : new stored_file();
+            }
+        };
+    }
+    $OUTPUT = new class {
+        public function image_url(string $name, string $component): moodle_url {
+            return new moodle_url("/$name.png");
+        }
+    };
+    /** The winners and each one's answer to the media question. */
+    $DB = new class {
+        public array $rows = [];
+        public array $answers = [];
+        public function get_records_sql(string $sql): array {
+            check(str_contains($sql, 'u.deleted = 0') && !str_contains($sql, 'lastname'), 'The wall leaves out deleted accounts and never reads a last name');
+            return $this->rows;
+        }
+        public function get_field_sql(string $sql, array $params) {
+            return $this->answers[$params[1]] ?? false;
+        }
+        public function get_field(string $table, string $field, array $conditions) {
+            return $this->rows[$conditions['id']]->userid ?? false;
+        }
+    };
+
+    function userdate(int $time, string $format): string {
+        return date(strtr($format, ['%B' => 'F', '%d' => 'j', ' at ' => ' \\a\\t ', '%I' => 'g', '%M' => 'i', '%p' => 'A', '%Y' => 'Y']), $time);
+    }
+
+    function check(bool $ok, string $message): void {
+        if (!$ok) {
+            throw new RuntimeException('FAIL ' . $message);
+        }
+        fwrite(STDERR, "PASS $message\n");
+    }
+
+    require $plugin . '/classes/torchboard.php';
+    require $plugin . '/classes/hall.php';
+
+    $now = strtotime('2026-12-26 10:00');
+    $make = static function(int $id, string $name, string $opens, string $closes, array $more = []): array {
+        return $more + ['pick' => false, 'id' => $id, 'vote' => false, 'name' => $name, 'words' => '', 'image' => '', 'url' => "#$id",
+            'opens' => $opens ? strtotime($opens) : 0, 'closes' => $closes ? strtotime($closes) : 0, 'done' => false];
+    };
+    $hoodie = $make(1, 'The Hoodie Match', '2026-12-25', '2027-01-31 23:59', ['image' => 'hoodie',
+        'words' => 'Draw your best idea for the next Ignite hoodie, on paper or on a screen, and send us a picture of it. Votes are counted from students and staff.']);
+    $sticker = $make(2, 'Draw a Sol Sticker', '', '2027-01-10 23:59', ['words' => 'What is Sol up to today? Draw it and we’ll turn the winner into a sticker.']);
+    $soon = $make(3, 'Weekend Hackathon', '2027-02-05 17:00', '2027-02-07 17:00', ['words' => 'Build something in one weekend, on your own or with friends.']);
+    $always = $make(4, 'Teach Us Something', '', '');
+    $ended = $make(5, 'Name the Puzzled Sol', '', '2026-12-20 23:59');
+    $older = $make(6, 'Snowflake Code', '', '2026-12-01 23:59');
+    $vote = $make(7, 'Vote for the Winning Sticker', '', '2026-12-31 23:59', ['vote' => true, 'words' => 'Three finalists, one sticker. Pick your favorite.']);
+    $staff = [['label' => get_string('torchboard_new', 'local_ignite'), 'url' => '#'], ['label' => get_string('torchboard_newvote', 'local_ignite'), 'url' => '#']];
+    $board = static fn(array $facts, array $links = []): array => \local_ignite\torchboard::board($facts, $links, $now);
+
+    $won = static fn(int $id, int $user, string $name, string $title, string $when): stdClass => (object)['id' => $id, 'cmid' => $id,
+        'userid' => $user, 'firstname' => $name, 'title' => $title, 'timecreated' => strtotime($when)];
+
+    if (in_array('--samples', $argv, true)) {
+        // Made-up winners; the pictures are stand-ins from the website's own artwork.
+        $card = static fn(stdClass $row, bool $shared, string $picture): array => \local_ignite\hall::card($row, $shared, $picture, '#');
+        $empty = \local_ignite\hall::wall();
+        $wall = ['nobody' => '', 'halllead' => get_string('hall_lead', 'local_ignite'), 'winners' => [$card($won(3, 3, 'Maya', 'The Sticker Match', '2026-12-20'), true, '/sample/Sticker.jpg'),
+            $card($won(2, 2, 'Leo', 'The Tote Bag Match', '2026-12-01'), true, '/sample/Tote%20Bag.jpg'),
+            $card($won(1, 1, 'Sam', 'The Notebook Match', '2026-11-20'), false, '/sample/Notebook.jpg')]] + $empty;
+        $pick = ['pick' => ['label' => get_string('hall_pick', 'local_ignite'), 'url' => '/matches?view=pick']];
+        $entry = static fn(int $id, string $name, string $image, array $notes = []): array => ['id' => $id, 'name' => $name,
+            'image' => $image, 'open' => '#', 'winner' => $id === 1, 'notes' => array_map(static fn(string $note): array =>
+                ['note' => get_string($note, 'local_ignite')], $notes)];
+        echo json_encode(['one' => $board([$hoodie]) + $empty, 'entered' => $board([['done' => true] + $hoodie]) + $empty,
+            'full' => $board([$hoodie, $sticker, $soon, $ended, $older, $vote]) + $wall, 'empty' => $board([]) + $empty,
+            'staff' => $board([$hoodie, $pick + $ended], $staff) + $wall,
+            'pick' => ['title' => get_string('hall_pick', 'local_ignite'), 'intro' => get_string('hall_pick_intro', 'local_ignite', 'The Sticker Match'),
+                'back' => '/matches?view=staff', 'none' => '', 'action' => '#', 'sesskey' => '', 'entries' => [
+                    $entry(1, 'Maya Sample', '/sample/Sticker.jpg'), $entry(2, 'Leo Sample', '/sample/Button%20Pin.jpg', ['hall_noshare']),
+                    $entry(3, 'Ada Sample', '', ['hall_nopicture'])]]]);
+        exit(0);
+    }
+
+    $all = $board([$always, $soon, $older, $hoodie, $ended, $vote, $sticker]);
+    check(array_column($all['open'], 'id') === [7, 2, 1, 4, 3], 'Votes first, then the nearest deadline, then no deadline, then those still to open');
+    check(array_column($all['past'], 'id') === [5, 6], 'Ended challenges are under Past Matches, newest first');
+    check($all['haspast'] && $all['empty'] === '', 'A full board has a past list and no empty message');
+    $by = array_column($all['open'], null, 'id');
+    check($by[1]['when'] === 'Enter by January 31 at 11:59 PM' && $by[1]['action'] === 'Enter Match' && !$by[1]['quiet'], 'An open challenge gives its deadline and asks for an entry');
+    check($by[3]['when'] === 'Opens February 5 at 5:00 PM' && $by[3]['action'] === 'See Match' && $by[3]['quiet'], 'One still to open says when, and does not ask for an entry');
+    check($by[4]['when'] === 'Open Now', 'A challenge with no dates is open');
+    check($by[7]['when'] === 'Vote by December 31 at 11:59 PM' && $by[7]['action'] === 'Vote Now', 'A vote asks for a vote');
+    $done = $board([['done' => true] + $hoodie, ['done' => true] + $vote])['open'];
+    check([$done[0]['status'], $done[0]['action'], $done[0]['quiet']] === ['You Voted!', 'See My Vote', true], 'Someone who voted is told so');
+    check([$done[1]['status'], $done[1]['action'], $done[1]['quiet']] === ['You’re In!', 'See My Entry', true], 'Someone who entered is told so');
+    check(\local_ignite\torchboard::board([$hoodie], [], $hoodie['closes'])['open'] === [], 'A challenge comes off the board at its deadline');
+    $closed = \local_ignite\torchboard::board([$vote], [], $vote['closes']);
+    check(!$closed['open'] && !$closed['past'], 'A vote that has closed comes down altogether');
+    $none = $board([]);
+    check($none['empty'] !== '' && !$none['haspast'], 'An empty board says so');
+
+    // Every value the template prints is one the board supplies.
+    preg_match_all('/\{\{[#^\/]?(\w+)\}\}/', preg_replace('/\{\{!.*?\}\}/s', '', file_get_contents($plugin . '/templates/torchboard.mustache')), $tags);
+    $given = array_merge(array_keys($all), array_keys($all['open'][0]), array_keys($all['past'][0]), ['label'],
+        array_keys(\local_ignite\hall::wall()), array_keys(\local_ignite\hall::card($won(1, 1, 'Maya', 'The Sticker Match', '2026-12-20'), true, 'x', '#')));
+    check(!array_diff($tags[1], $given), 'The template asks for nothing the board does not give');
+    // The Hall of Flames.
+    $DB->rows = [4 => $won(4, 14, 'Maya', 'The Sticker Match', '2026-12-20'), 3 => $won(3, 13, 'Leo', 'The Poem Match', '2026-12-10'),
+        2 => $won(2, 12, 'Sam', 'The Tote Match', '2026-12-01'), 1 => $won(1, 11, 'Ada', 'The Logo Match', '2026-11-20')];
+    $DB->answers = [14 => 'Yes, I give permission', 13 => 'Yes, I give permission', 12 => 'No, I do not give permission'];
+    $wall = \local_ignite\hall::wall();
+    check($wall['nobody'] === '' && array_column($wall['winners'], 'match') === ['The Sticker Match', 'The Poem Match', 'The Tote Match', 'The Logo Match'],
+        'Every winner has a card');
+    check($wall['winners'][0]['name'] === 'Maya' && $wall['winners'][0]['picture'] !== '' && $wall['winners'][0]['month'] === 'December 2026',
+        'With permission a winner is there by first name, with their work');
+    check($wall['winners'][1]['name'] === 'Leo' && $wall['winners'][1]['picture'] === '', 'A winning entry with no picture still has its winner');
+    check(array_column($wall['winners'], 'url') === ['/mod/assign/view.php?id=4', '', '', ''],
+        'A Match’s name leads to it only for someone who may open it');
+    foreach ([2 => 'said no', 3 => 'never answered'] as $index => $who) {
+        check($wall['winners'][$index]['name'] === 'A Secret Torchbearer' && $wall['winners'][$index]['picture'] === '' &&
+            !preg_match('/Sam|Ada/', json_encode($wall['winners'][$index])), "Someone who $who is not named or shown");
+    }
+    check(\local_ignite\hall::allowed(4) !== null && \local_ignite\hall::allowed(2) === null && \local_ignite\hall::allowed(1) === null &&
+        \local_ignite\hall::allowed(99) === null, 'The address of a picture answers only while the permission is a yes');
+    $DB->answers[14] = 'No, I do not give permission';
+    check(\local_ignite\hall::wall()['winners'][0]['name'] === 'A Secret Torchbearer' && \local_ignite\hall::allowed(4) === null,
+        'Changing the answer to no takes the name and the work down');
+
+    // A phone photo: lying on its side, red on the left, with a place written into the file.
+    $photo = imagecreatetruecolor(2400, 1200);
+    imagefilledrectangle($photo, 0, 0, 1199, 1199, imagecolorallocate($photo, 255, 0, 0));
+    ob_start();
+    imagejpeg($photo, null, 90);
+    $plain = ob_get_clean();
+    $tiff = "II*\0" . pack('V', 8) . pack('v', 2) . pack('vvVV', 0x010E, 2, 12, 38) . pack('vvVvv', 0x0112, 3, 1, 6, 0) . pack('V', 0) . "SECRETPLACE\0";
+    $photo = "\xFF\xD8\xFF\xE1" . pack('n', strlen($tiff) + 8) . "Exif\0\0" . $tiff . substr($plain, 2);
+    check(str_contains($photo, 'SECRETPLACE') && exif_read_data('data://image/jpeg;base64,' . base64_encode($photo))['Orientation'] === 6,
+        'The sample photo carries a place and is on its side');
+    $small = \local_ignite\hall::small($photo);
+    [$width, $height] = getimagesizefromstring($small);
+    check([$width, $height] === [600, 1200], 'The copy for the wall is stood upright and made smaller');
+    $copy = imagecreatefromstring($small);
+    check((imagecolorat($copy, 300, 200) >> 16) > 200 && (imagecolorat($copy, 300, 1000) >> 16) < 50, 'It is turned the right way round');
+    check(!str_contains($small, 'SECRETPLACE') && !str_contains($small, 'Exif'), 'Nothing the phone wrote into the photo is in the copy');
+    check(\local_ignite\hall::small('not a picture') === null, 'A file that is not a picture gives none');
+    echo "All Torchboard checks passed.\n";
+}

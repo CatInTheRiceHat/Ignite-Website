@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowUp, Plus, Trash2 } from 'lucide-react';
 import { COURSE_CATALOG } from '../../../lib/email/assets';
-import { BLOCK_INFO, CALLOUT_TONES, HEADING_PRESETS, newId } from '../../../lib/email/blocks';
+import { BLOCK_INFO, HEADING_PRESETS, newId } from '../../../lib/email/blocks';
 import { FONTS, SOCIAL_PLATFORMS } from '../../../lib/email/brand';
 import {
   TEMPLATE_CATEGORIES, type Audience, type EmailBlock, type EmailTemplate, type EmailTheme, type FontKey,
@@ -142,17 +142,12 @@ function ChecklistForm({ block, change }: Props<'checklist'>) {
 }
 
 function CalloutForm({ block, change }: Props<'callout'>) {
-  const tones = Object.entries(CALLOUT_TONES).map(([value, tone]) => ({ value: value as keyof typeof CALLOUT_TONES, label: tone.label }));
   return (
     <>
-      <SegmentedField label="Kind" value={block.tone} onChange={(tone) => change({ tone, fill: CALLOUT_TONES[tone].fill, accent: CALLOUT_TONES[tone].accent })} options={tones} />
-      <TextField label="Small label (optional)" value={block.label} onChange={(label) => change({ label })} tokens />
       <TextField label="Title" value={block.title} onChange={(title) => change({ title })} tokens />
       <RichTextField label="Details" value={block.html} onChange={(html) => change({ html })} />
       <ImageField label="Picture (optional)" src={block.imageSrc} alt={block.imageAlt} optional
         onChange={(image) => change({ ...(image.src !== undefined ? { imageSrc: image.src } : {}), ...(image.alt !== undefined ? { imageAlt: image.alt } : {}) })} />
-      <ColorField label="Box colour" value={block.fill} onChange={(fill) => change({ fill })} />
-      <ColorField label="Accent colour" value={block.accent} onChange={(accent) => change({ accent })} />
     </>
   );
 }

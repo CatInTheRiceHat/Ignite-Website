@@ -47,7 +47,7 @@ test('edits show in the preview as you type and survive a save and reload', asyn
   await openEditor(page);
   await email(page).locator('[data-type="heading"]').first().click();
   await page.locator('.es-inspector textarea').first().fill('Nearly there, {{first_name|friend}}!');
-  await expect(email(page).locator('[data-type="heading"]').first()).toHaveText('Nearly there, Maya!');
+  await expect(email(page).locator('[data-type="heading"]').first()).toHaveText('Nearly there, Elaine!');
   await expect(page.locator('.es-savestate')).toHaveText('Unsaved changes');
 
   await page.getByRole('button', { name: 'Add block' }).click();
@@ -60,7 +60,7 @@ test('edits show in the preview as you type and survive a save and reload', asyn
   await page.getByRole('button', { name: 'Save draft' }).click();
   await expect(page.locator('.es-savestate')).toHaveText('Saved just now');
   await page.reload();
-  await expect(email(page).locator('[data-type="heading"]').first()).toHaveText('Nearly there, Maya!');
+  await expect(email(page).locator('[data-type="heading"]').first()).toHaveText('Nearly there, Elaine!');
   await expect(page.locator('.es-row')).toHaveCount(10);
 });
 
@@ -89,10 +89,10 @@ test('the preview can be used while its pictures are still on their way', async 
 test('the preview switches audience, placeholders, phone width and dark mode', async ({ page }) => {
   await openEditor(page, '/admin/emails/course-completion');
   const heading = email(page).locator('[data-type="heading"]').first();
-  await expect(heading).toHaveText('Congratulations, Maya!');
+  await expect(heading).toHaveText('Congratulations, Elaine!');
   await page.getByRole('button', { name: 'Parent', exact: true }).click();
-  await expect(heading).toHaveText('Congratulations to Maya!');
-  await expect(page.locator('.es-inbox__subject')).toHaveText('Maya completed Productivity, Time Management & Organization!');
+  await expect(heading).toHaveText('Congratulations to Elaine!');
+  await expect(page.locator('.es-inbox__subject')).toHaveText('Elaine completed Productivity, Time Management & Organization!');
   await page.getByLabel('Sample recipient').selectOption('blank-parent');
   await expect(heading).toHaveText('Congratulations to your student!');
   await page.getByRole('button', { name: 'Placeholders' }).click();

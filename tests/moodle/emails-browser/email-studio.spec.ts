@@ -57,14 +57,14 @@ test('someone without the permission gets no link and cannot open the page', asy
 
 test('a save is kept in Moodle, a teammate sees it, and two people cannot overwrite each other', async ({ page, browser }) => {
   await openTemplate(page, REMINDER);
-  await retitle(page, 'Nearly there, {{first_name|friend}}!', 'Nearly there, Maya!');
+  await retitle(page, 'Nearly there, {{first_name|friend}}!', 'Nearly there, Elaine!');
   await page.getByRole('button', { name: 'Save draft' }).click();
   await expect(page.locator('.es-savestate')).toHaveText('Saved just now');
 
   // A second person, in their own browser, gets the saved version.
   const teammate = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
   await openTemplate(teammate, REMINDER);
-  await expect(heading(teammate)).toHaveText('Nearly there, Maya!');
+  await expect(heading(teammate)).toHaveText('Nearly there, Elaine!');
   await retitle(teammate, 'From the teammate');
   await teammate.getByRole('button', { name: 'Save draft' }).click();
   await expect(teammate.locator('.es-savestate')).toHaveText('Saved just now');

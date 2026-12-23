@@ -1,0 +1,27 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { buildHubEmail, HUB_WELCOME, hubEmailFile } from '../../server/email/hubWelcome';
+
+describe('the welcome emails the Learning Hub sends', () => {
+  it.each(HUB_WELCOME)('$file is the current $starter email (if not: npm run build:welcome-emails)', ({ starter, audience, file }) => {
+    expect(readFileSync(resolve(__dirname, '../..', file), 'utf8')).toBe(hubEmailFile(buildHubEmail(starter, audience)));
+  });
+
+  it.each(HUB_WELCOME)('$starter leaves only fields the Hub fills in, and offers no unsubscribe link', ({ starter, audience }) => {
+    const email = buildHubEmail(starter, audience);
+    expect(Object.keys(email.fallbacks).every((key) => ['first_name', 'student_name', 'dashboard_link'].includes(key))).toBe(true);
+    expect(email.html).toContain('© {{current_year}} Ignite');
+    expect(`${email.html}${email.text}`).not.toMatch(/unsubscribe|2999/i);
+    expect(email.html).toContain('1401 21st St');
+  });
+
+  it('does not tell a student who has just signed in to sign in, or to pick interests on a page Home does not link to', () => {
+    expect(buildHubEmail('student-onboarding', 'student').text).not.toMatch(/sign in to the learning hub|up to three interests/i);
+  });
+
+  it('tells students and parents about safety', () => {
+    expect(buildHubEmail('student-onboarding', 'student').text).toContain('Learn safely');
+    expect(buildHubEmail('parent-onboarding', 'parent').text).toContain('Safety comes first');
+  });
+});

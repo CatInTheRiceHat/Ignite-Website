@@ -1,0 +1,15 @@
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { buildHubEmail, HUB_WELCOME, hubEmailFile } from '../server/email/hubWelcome';
+
+// Draws the welcome emails the Learning Hub sends at a student's first sign-in. Run it after changing the
+// "Student onboarding" or "Parent onboarding" starter: npm run build:welcome-emails. It sends nothing.
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+for (const { starter, audience, file } of HUB_WELCOME) {
+  const path = join(ROOT, file);
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, hubEmailFile(buildHubEmail(starter, audience)));
+  console.log(`${starter} -> ${file}`);
+}

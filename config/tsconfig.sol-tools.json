@@ -14,7 +14,9 @@
     "../scripts/render-sol-page.ts",
     "../scripts/build-demo-entry.ts",
     "../scripts/send-campaign.ts",
+    "../scripts/build-welcome-emails.ts",
     "../tests/email/campaign.test.ts",
+    "../tests/email/hub-welcome.test.ts",
     "../tests/sol",
     "*.ts"
   ]
