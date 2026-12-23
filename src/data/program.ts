@@ -23,7 +23,7 @@ export const courseFormats = {
     label: 'Live',
     technicalLabel: 'Synchronous',
     duration: 'Two weeks',
-    commitment: 'Five 60-minute sessions per week, Monday through Friday, plus course-specific work outside class.',
+    commitment: 'Five 60-minute sessions per week, Monday through Friday, plus some work outside class.',
     description: 'Learn together through live lessons, guided practice, discussion, and applied tasks that build toward a final project.',
     icon: '/mascots/Zoom.webp',
   },
@@ -31,7 +31,7 @@ export const courseFormats = {
     label: 'Independent',
     technicalLabel: 'Asynchronous',
     duration: 'Varies by course',
-    commitment: 'Course lengths and workloads vary. Published course plans include five-, six-, and eight-week courses, plus a 40-hour economics course. See individual descriptions for details.',
+    commitment: 'Course lengths and workloads vary. Published course plans run five, six or eight weeks, and the economics course takes about 40 hours. See individual descriptions for details.',
     description: 'Work through weekly lessons, practice, quizzes, and applied work. Use feedback to revise your work and build toward a final project.',
     icon: '/mascots/Laptop.webp',
   },
@@ -65,7 +65,7 @@ export const developmentCourses: DevelopmentCourse[] = [
     description: 'Make stories people can follow, from the first idea to the final edit. Try telling them with words, pictures, and sound.',
   },
   {
-    title: 'Professional Communication & Public Speaking',
+    title: 'Communication & Public Speaking',
     field: 'career',
     instructors: [{ name: 'Anisa Doshi Chandra' }],
     format: 'live',
@@ -104,7 +104,7 @@ export const developmentCourses: DevelopmentCourse[] = [
     launch: { grades: 'Grades 9 to 12 and adults', summary: 'Research an audience, design a brand and plan its launch.' },
   },
   {
-    title: 'Scientific Research & Data Analysis',
+    title: 'Scientific Research',
     field: 'leadership',
     instructors: [{ name: 'Daniya Shivapur' }],
     format: 'independent',
@@ -122,7 +122,7 @@ export const developmentCourses: DevelopmentCourse[] = [
     description: 'Take an idea for helping your community and work out how to make it happen. Choose a goal, plan the steps, and figure out what you need.',
   },
   {
-    title: 'Resilience & Stress-Management',
+    title: 'Resilience & Stress Management',
     field: 'personal',
     instructors: [{ name: 'Emma Zhou' }],
     format: 'independent',
@@ -133,7 +133,7 @@ export const developmentCourses: DevelopmentCourse[] = [
     note: 'Students are never asked to share personal stories in submitted work. Mentors are not licensed counselors and cannot provide personal counseling.',
   },
   {
-    title: 'AI Literacy and Responsible Use',
+    title: 'AI Literacy',
     field: 'technology',
     instructors: [{ name: 'Kevin Liu' }],
     format: 'independent',
@@ -144,7 +144,7 @@ export const developmentCourses: DevelopmentCourse[] = [
     description: 'See what AI can do, where it makes mistakes, and how to use it thoughtfully. Learn about privacy, bias, and content that looks real but isn’t.',
   },
   {
-    title: '3D Design and CAD Basics',
+    title: '3D Design & CAD Basics',
     field: 'technology',
     instructors: [{ name: 'Imoleayo Babatunde', displayName: 'Babatunde Imoleayo' }, { name: 'Achyut Karthikeyan' }],
     format: 'independent',
@@ -154,7 +154,7 @@ export const developmentCourses: DevelopmentCourse[] = [
     description: 'Turn simple sketches into 3D designs in Onshape. Get comfortable with the tools and see how a flat drawing becomes an object.',
   },
   {
-    title: 'Onshape 3D CAD Foundations',
+    title: 'Onshape 3D CAD',
     field: 'technology',
     instructors: [{ name: 'Ridwanullah Ashiru' }],
     format: 'independent',
@@ -193,11 +193,11 @@ export const developmentCourses: DevelopmentCourse[] = [
     launch: { grades: 'Grades 4 to 8', summary: 'Earning, budgeting, saving and smart shopping. Finish with your own money plan.' },
   },
   {
-    title: 'Entrepreneurship Essentials: Planning, Record-Keeping & Financial Tracking',
+    title: 'Entrepreneurship & Business Building',
     field: 'career',
     instructors: [{ name: 'Benjamin Oluwadamilare Oluyemi' }],
     format: 'independent',
-    audience: 'Early-stage entrepreneurs and small business owners.',
+    audience: 'New entrepreneurs and small business owners.',
     icon: '/mascots/Project.webp',
     headerImage: '/courses/Entrepreneurship%20&%20Business%20Building.webp',
     description: 'Work through the everyday side of running a small business: planning tasks, keeping records, and knowing what’s coming in and going out.',
@@ -255,7 +255,7 @@ export const developmentCourses: DevelopmentCourse[] = [
     description: 'Know what to plan for before an emergency happens. Get familiar with home safety, basic first aid, and ways to prepare for a disaster.',
   },
   {
-    title: 'Introduction to Physics & Astronomy',
+    title: 'Intro to Physics & Astronomy',
     field: 'leadership',
     instructors: [{ name: 'Michelle Thomatis' }],
     format: 'independent',
@@ -266,7 +266,7 @@ export const developmentCourses: DevelopmentCourse[] = [
     prerequisites: 'No previous physics or astronomy experience or advanced math required.',
   },
   {
-    title: 'Introduction to Computer Science (Python-Based)',
+    title: 'Intro to Computer Science (Python)',
     field: 'technology',
     instructors: [{ name: 'Yuenching Shao' }, { name: 'Daniel Yeh' }],
     format: 'independent',

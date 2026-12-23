@@ -9,7 +9,7 @@ import { PARTNERSHIP_FORM_URL } from '../lib/links';
 const collaborationIdeas = [
   { icon: BookOpen, title: 'Bring learning to your community', description: 'Explore Ignite courses or sample lessons for a school, club, or community program.' },
   { icon: Megaphone, title: 'Help students discover Ignite', description: 'Share learning opportunities through newsletters, community channels, or events.' },
-  { icon: Sparkles, title: 'Create something useful together', description: 'Develop or review practical-skills learning resources with us.' },
+  { icon: Sparkles, title: 'Create something useful together', description: 'Develop or review learning resources for practical skills with us.' },
   { icon: Presentation, title: 'Make space for hands-on learning', description: 'Explore hosting a workshop or live learning experience around your community’s interests.' },
   { icon: HandHeart, title: 'Help keep learning accessible', description: 'Support access through sponsorship, resources, or professional expertise.' },
 ];

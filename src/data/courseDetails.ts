@@ -39,11 +39,11 @@ export const courseDetails: Record<string, CourseDetail> = {
     make: 'A productivity system that fits your life',
     inside: 'Short lessons, videos, quizzes and weekly practice',
   },
-  'Introduction to Physics & Astronomy': {
+  'Intro to Physics & Astronomy': {
     learn: ['Motion and forces', 'Gravity', 'Light and telescopes', 'Planets and stars', 'Galaxies and black holes'],
     make: 'A project on one discovery',
   },
-  'Resilience & Stress-Management': {
+  'Resilience & Stress Management': {
     learn: ['What stress is', 'Ways to calm down', 'Make decisions under pressure', 'Recover from a setback', 'Let go of being perfect'],
     make: 'A Resilience Playbook',
   },
@@ -54,11 +54,11 @@ export const courseDetails: Record<string, CourseDetail> = {
   'Cybersecurity, Online Safety & Media Literacy': {
     learn: ['Protect your accounts', 'Keep your devices safe', 'Stay safe online', 'Judge what you see online'],
   },
-  'Introduction to Computer Science (Python-Based)': {
+  'Intro to Computer Science (Python)': {
     learn: ['Variables', 'If statements', 'Lists and dictionaries', 'Loops', 'Functions'],
     make: 'A fraction calculator you coded yourself',
   },
-  'AI Literacy and Responsible Use': {
+  'AI Literacy': {
     learn: ['How AI works', 'Write better prompts', 'Check what AI tells you', 'Privacy, scams and deepfakes', 'Use AI honestly for schoolwork'],
   },
   'Social Impact & Project Development': {
@@ -68,25 +68,25 @@ export const courseDetails: Record<string, CourseDetail> = {
     learn: ['How to call for help', 'Find hazards at home', 'Pack an emergency kit', 'Prepare for natural disasters', 'Basic first aid and staying calm'],
     make: 'A Family Safety Portfolio',
   },
-  'Scientific Research & Data Analysis': {
+  'Scientific Research': {
     learn: ['Ask a good research question', 'Read a scientific paper', 'Research ethics', 'Design an experiment', 'Collect and make sense of data'],
   },
-  'Entrepreneurship Essentials: Planning, Record-Keeping & Financial Tracking': {
+  'Entrepreneurship & Business Building': {
     learn: ['Organize business files', 'Track income and expenses', 'Understand cash flow', 'Put together a monthly report'],
   },
   'Civic Literacy & Community Action': {
     learn: ['Rights and duties of citizens', 'How government works', 'Solve a problem in your community'],
   },
-  '3D Design and CAD Basics': {
+  '3D Design & CAD Basics': {
     learn: ['Draw a first sketch in Onshape', 'Turn a flat drawing into a 3D object', 'Get comfortable with the main tools'],
   },
-  'Onshape 3D CAD Foundations': {
+  'Onshape 3D CAD': {
     learn: ['Design parts that fit together', 'Build a working mechanism', 'Change a design when the plan changes'],
   },
   'Content Creation & Digital Storytelling': {
     learn: ['Find a story people can follow', 'Tell it with words, pictures and sound', 'Edit it into something finished'],
   },
-  'Professional Communication & Public Speaking': {
+  'Communication & Public Speaking': {
     learn: ['Get comfortable speaking in front of others', 'Get your point across', 'Listen well and handle questions'],
   },
   'Game Development (Scratch)': {

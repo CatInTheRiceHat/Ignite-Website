@@ -37,13 +37,13 @@ const studentWork = [
   {
     course: 'Marketing & Digital Design',
     title: 'Nice Tea campaign',
-    description: 'A student-created promotional design featuring products, store details, and a special offer.',
+    description: 'A promotional design made by a student featuring products, store details, and a special offer.',
     image: '/assets/StudentDesign.webp',
     alt: 'Student promotional design for Nice Tea with drinks, pastries, store hours, and an offer',
   },
   {
     course: 'Science Research',
-    title: 'Plant light-absorption study',
+    title: 'Plant light absorption study',
     description: 'A student research results page comparing basil growth under red, green, blue, and white light.',
     image: '/assets/StudentResearch.webp',
     alt: 'Student science research results comparing basil plant growth under red, green, blue, and white light',
@@ -177,7 +177,7 @@ const Records = () => {
               <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
                 <div>
                   <p className="text-sm font-extrabold uppercase tracking-[0.16em] text-[var(--primary-orange)]">Live learning</p>
-                  <h3 className="mt-2 text-2xl font-bold text-[var(--text-charcoal)] sm:text-3xl">Built around real-time connection</h3>
+                  <h3 className="mt-2 text-2xl font-bold text-[var(--text-charcoal)] sm:text-3xl">Built around real time connection</h3>
                 </div>
                 <CalendarDays className="h-10 w-10 flex-none text-[var(--primary-orange)]" aria-hidden="true" />
               </div>
@@ -216,7 +216,7 @@ const Records = () => {
             <article className="relative overflow-hidden rounded-[2.5rem] bg-[var(--text-charcoal)] p-7 text-white shadow-xl sm:p-9 md:p-10">
               <GraduationCap className="absolute -right-8 -top-10 h-48 w-48 text-white/5" aria-hidden="true" />
               <div className="relative z-10">
-                <p className="text-sm font-extrabold uppercase tracking-[0.16em] text-orange-300">Team-powered</p>
+                <p className="text-sm font-extrabold uppercase tracking-[0.16em] text-orange-300">Team powered</p>
                 <div className="mt-3 flex items-end gap-4">
                   <span className="font-rammetto text-6xl leading-none text-white">{statistics.mentors}</span>
                   <h3 className="max-w-48 pb-1 text-2xl font-bold leading-tight text-white">Mentors</h3>
@@ -259,7 +259,7 @@ const Records = () => {
       >
         <div className="mx-auto max-w-7xl px-4">
           <SectionHeading eyebrow="Summer 2026 projects and capstones" title="Student work" id="student-work-heading">
-            A selection of student-created projects showing how course skills become meaningful final work.
+            A selection of student projects showing how course skills become meaningful final work.
           </SectionHeading>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
