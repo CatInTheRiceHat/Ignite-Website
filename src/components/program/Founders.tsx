@@ -14,7 +14,7 @@ const story = [
   { when: 'Before Ignite', title: 'Our first try wasn’t even Ignite.', text: 'It was a school club called Saratoga Synergy. It was there to connect young people with adults and help them form that connection, and it didn’t work out.' },
   { when: 'January 2026', title: 'So we started over.', text: 'We still wanted to help kids. Three of us started Ignite, with free courses on the things you actually need in life.' },
   { when: 'June 2026', title: 'We were teaching live classes on Zoom.', text: '110 students came, from 77 schools. Some of them were in Canada, Japan, Thailand and Hong Kong. All three of us taught.' },
-  { when: 'December 2026', title: 'Now we’re a team of 64 students.', text: 'Our first six courses open December 25, with Sol built in. More are on the way, and they will stay free.' },
+  { when: 'December 2026', title: 'Now 64 interns build it with us.', text: 'Our first six courses open December 25, with Sol built in. More are on the way, and they will stay free.' },
 ];
 
 export default function Founders() {

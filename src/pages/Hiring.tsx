@@ -1,6 +1,6 @@
 import { RedirectArrow } from '../components/ui/redirect-arrow';
 import { Link } from 'react-router-dom';
-import { INTERN_FORM_URL } from '../lib/links';
+import { INTERN_FORM_URL, LINKEDIN_URL } from '../lib/links';
 import FadingCarousel from '../components/ui/fading-carousel';
 import { internRoles } from '../data/internRoles';
 
@@ -27,7 +27,8 @@ const Hiring = () => {
 
       <section className="px-4 py-16 text-center md:py-20" aria-labelledby="specialists-heading">
         <h2 id="specialists-heading" className="text-balance font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-5xl/[1.35]">Do you know one subject really well?</h2>
-        <p className="mx-auto mt-5 max-w-2xl text-xl leading-relaxed text-[var(--text-light)]">Next, we want to work with subject specialists who can check our courses closely and make them even better. The details are not ready yet. We will share them here.</p>
+        <p className="mx-auto mt-5 max-w-2xl text-xl leading-relaxed text-[var(--text-light)]">Next, we want to work with subject specialists who can check our courses closely and make them even better. The details are not ready yet. We will share them here and on LinkedIn.</p>
+        <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-[var(--primary-orange)] px-8 py-4 font-sans text-button font-bold text-white shadow-button-depth transition-colors hover:bg-[var(--primary-orange-dark)]">Follow Us on LinkedIn<RedirectArrow /></a>
       </section>
 
       {/* The internship has ended. The roles stay below, blurred, so they are ready if it comes back. */}

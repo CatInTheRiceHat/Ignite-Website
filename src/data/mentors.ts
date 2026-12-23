@@ -188,15 +188,6 @@ export const mentors: Mentor[] = [
     educationLevel: "High School",
     graduatingClass: "Class of 2029",
   },
-  {
-    initial: "T",
-    name: "Terrence Shu",
-    role: "Former Staff",
-    school: "Saratoga High School",
-    educationLevel: "High School",
-    graduatingClass: "Class of 2027",
-    image: DEFAULT_STAFF_IMAGE,
-  },
 ];
 
 // Keep the historical roster fixed as new course developers join the team.
@@ -232,5 +223,8 @@ export const teamMembers: Mentor[] = [...mentors, ...interns].map((member) =>
       },
 );
 
-/** Everyone on the team today: interns, the recruitment team and the three cofounders. */
-export const teamSize = teamMembers.filter((member) => member.role !== "Former Staff").length;
+// Joined the recruitment team without going through the intern application, so they are not counted as interns.
+const notInterns = new Set(["Miras Nguyen", "Allen Yang", "Delsin DiZoglio", "Apollo King"]);
+
+/** The interns on the application list Austin confirmed on December 23, 2026. The cofounders are not interns. */
+export const internCount = teamMembers.filter((member) => member.role !== "Former Staff" && !member.role.startsWith("Cofounder") && !notInterns.has(member.name)).length;

@@ -4,7 +4,7 @@ import { AnimatePresence } from 'framer-motion';
 import { RedirectArrow } from '../components/ui/redirect-arrow';
 import BlurFade from '../components/ui/blur-fade';
 import StaffImage from '../components/ui/staff-image';
-import { DEFAULT_STAFF_IMAGE, teamMembers, teamSize } from '../data/mentors';
+import { DEFAULT_STAFF_IMAGE, internCount, teamMembers } from '../data/mentors';
 import { ENROLL_PATH } from '../lib/links';
 import AboutVideo from '../components/program/AboutVideo';
 import LaunchPopup from '../components/program/LaunchPopup';
@@ -35,7 +35,7 @@ const Home = () => {
           <h1 className="text-balance break-words font-rammetto text-[2.1rem]/[1.35] text-white sm:text-5xl/[1.35] lg:text-6xl/[1.35]">
             Find Your Fire. <span className="block">Build Skills for Life.</span>
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-xl font-bold leading-relaxed text-white md:text-2xl/relaxed">Free life skills courses, built by {teamSize} interns.</p>
+          <p className="mx-auto mt-4 max-w-2xl text-xl font-bold leading-relaxed text-white md:text-2xl/relaxed">Free life skills courses, built by {internCount} interns.</p>
         </BlurFade>
         <BlurFade delay={0.2} className="grid w-full grid-cols-2 gap-3 sm:flex sm:justify-center sm:gap-4">
           <Link to={ENROLL_PATH} className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--primary-orange)] px-3 py-4 font-sans text-lg sm:py-5 sm:text-button font-bold text-white shadow-button-depth transition-transform hover:scale-105 hover:bg-[var(--primary-orange-dark)] active:scale-95 sm:px-10">
@@ -63,7 +63,7 @@ const Home = () => {
       <AboutVideo />
 
       <section className="px-4 pb-20 text-center md:pb-24" aria-labelledby="home-team-heading">
-        <h2 id="home-team-heading" className="mx-auto max-w-4xl text-balance font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-5xl/[1.35]">Built by {teamSize} interns, for anyone who is curious</h2>
+        <h2 id="home-team-heading" className="mx-auto max-w-4xl text-balance font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-5xl/[1.35]">Built by {internCount} interns, for anyone who is curious</h2>
         <p className="mx-auto mt-4 max-w-2xl text-xl leading-relaxed text-[var(--text-light)]">Any age, anywhere. You do not need experience, and you do not need to know what you want to be.</p>
         <ul aria-hidden="true" className="mx-auto mt-10 flex max-w-7xl flex-wrap justify-center gap-y-3 pl-4">
           {faces.map((member) => <li key={member.name} className="-ml-4 transition-transform duration-300 hover:-translate-y-2"><StaffImage src={member.image} alt="" loading="lazy" className="h-16 w-16 rounded-full border-4 border-[var(--bg-cream)] object-cover md:h-24 md:w-24" /></li>)}

@@ -8,6 +8,7 @@ export const LEARNING_HUB_SIGNUP_URL = `${LEARNING_HUB_URL}/login/signup.php`;
 export const REFERRAL_PORTAL_URL = import.meta.env.VITE_REFERRAL_PORTAL_URL?.trim() ?? '';
 export const REFERRAL_PAGE_PATH = '/confirmation#refer';
 export const PARTNERSHIP_MEETING_URL = 'https://cal.com/ignitefindyourfire/partnership-meeting';
+export const LINKEDIN_URL = 'https://www.linkedin.com/company/ignitefindyourfire';
 export const INTERN_FORM_URL = import.meta.env.VITE_INTERN_FORM_URL ?? 'https://forms.gle/wV8e5edRNVNpUJvt7';
 // Use the supplied direct link: Google's embedded version requires cookie/sign-in access.
 export const PARTNERSHIP_FORM_URL = import.meta.env.VITE_PARTNERSHIP_FORM_URL?.trim()

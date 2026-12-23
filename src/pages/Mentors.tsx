@@ -1,6 +1,6 @@
 import { BookOpen, GraduationCap, MapPin } from 'lucide-react';
 import StaffImage from '../components/ui/staff-image';
-import { teamMembers, teamSize, type Mentor } from '../data/mentors';
+import { internCount, teamMembers, type Mentor } from '../data/mentors';
 
 const isCoFounder = (role: string) => role.toLowerCase().startsWith('cofounder');
 const isDirector = (role: string) => role.toLowerCase().startsWith('director');
@@ -121,7 +121,7 @@ const Mentors = () => {
         </div>
         <div className="container mx-auto px-4 relative z-10">
           <h1 className="text-5xl md:text-7xl font-rammetto text-white">Our Team</h1>
-          <p className="text-xl md:text-2xl opacity-90 mt-4 leading-relaxed">{teamSize} interns helping students find their fire.</p>
+          <p className="text-xl md:text-2xl opacity-90 mt-4 leading-relaxed">{internCount} interns helping students find their fire.</p>
         </div>
       </section>
 
