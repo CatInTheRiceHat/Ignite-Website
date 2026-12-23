@@ -50,7 +50,7 @@ final class torchboard {
         return self::board($facts, $staff, time()) + hall::wall();
     }
 
-    /** One Assignment or Choice, read from Moodle: its words, picture and dates, and whether this person has answered it. */
+    /** One Assignment or Choice, read from Moodle: its words, picture and dates, whether this person has answered it, and the vote on it if it has ended. */
     private static function facts(\cm_info $cm): array {
         global $DB, $USER;
         $record = $DB->get_record($cm->modname, ['id' => $cm->instance], '*', MUST_EXIST);
@@ -64,6 +64,7 @@ final class torchboard {
             }
         }
         $vote = $cm->modname === 'choice';
+        $stage = $vote ? '' : ballot::stage($record, (int)$cm->id);
         return ['id' => (int)$cm->id, 'vote' => $vote,
             // The template escapes what it prints, so names and words are handed over as plain text.
             'name' => html_entity_decode(strip_tags($cm->get_formatted_name()), ENT_QUOTES),
@@ -72,6 +73,8 @@ final class torchboard {
             'image' => $image, 'url' => $cm->url->out(false),
             'opens' => (int)($vote ? $record->timeopen : $record->allowsubmissionsfromdate),
             'closes' => (int)($vote ? $record->timeclose : ($record->duedate ?: $record->cutoffdate)),
+            'stage' => $stage, 'votecloses' => $stage === 'vote' ? ballot::closes($record, (int)$cm->id) : 0,
+            'voted' => in_array($stage, ['vote', 'count'], true) && isset(ballot::entries((int)$cm->id)[ballot::choice((int)$cm->id, (int)$USER->id)]),
             'done' => $vote ? $DB->record_exists('choice_answers', ['choiceid' => $cm->instance, 'userid' => $USER->id]) :
                 $DB->record_exists('assign_submission', ['assignment' => $cm->instance, 'userid' => $USER->id,
                     'latest' => 1, 'status' => 'submitted'])];
@@ -79,7 +82,8 @@ final class torchboard {
 
     /**
      * What goes where. Votes come first because they are short, then open challenges with the nearest deadline first, then
-     * those still to open. A challenge past its deadline moves to Past Challenges, and a vote that has closed comes down.
+     * those still to open. A challenge past its deadline turns into the vote on its entries until first place is given, then
+     * moves to Past Challenges. A vote of its own comes down once it has closed.
      */
     public static function board(array $facts, array $staff, int $now): array {
         $open = $past = [];
@@ -87,6 +91,10 @@ final class torchboard {
             $ended = $fact['closes'] && $fact['closes'] <= $now;
             $soon = !$ended && $fact['opens'] > $now;
             if ($fact['vote'] && ($ended || $soon)) {
+                continue;
+            }
+            if ($ended && !empty($fact['stage'])) {
+                $open[] = self::ballot($fact);
                 continue;
             }
             if ($ended) {
@@ -124,8 +132,25 @@ final class torchboard {
             'less' => get_string('torchboard_less', 'local_ignite')];
     }
 
-    /** Dates are in Campfire time for everyone, and say so: many accounts are on another time zone than their own. */
+    /** The card of a Match that has ended: the same card, now the vote on its entries, or saying that the vote or the winners are on their way. */
+    private static function ballot(array $fact): array {
+        $on = $fact['stage'] === 'vote';
+        return ['vote' => true, 'kind' => get_string('torchboard_kind_vote', 'local_ignite'),
+            'words' => get_string(['vote' => 'ballot_words', 'soon' => 'ballot_soonwords', 'count' => 'ballot_countwords'][$fact['stage']], 'local_ignite'),
+            'when' => $on ? self::text('torchboard_votedue', $fact['votecloses']) :
+                get_string($fact['stage'] === 'soon' ? 'ballot_soon' : 'ballot_counting', 'local_ignite'), 'prize' => '',
+            'status' => $fact['voted'] ? get_string('torchboard_voted', 'local_ignite') : '',
+            'action' => get_string($on ? ($fact['voted'] ? 'torchboard_myvote' : 'torchboard_vote') : 'torchboard_look', 'local_ignite'),
+            'quiet' => !$on || $fact['voted'], 'staffpick' => $fact['pick'], 'order' => [0, $fact['closes'], $fact['id']],
+            'url' => $on ? (new \moodle_url('/local/ignite/ballot.php', ['id' => $fact['id']]))->out(false) : $fact['url']] + $fact;
+    }
+
+    /**
+     * Dates are in Campfire time for everyone, and say so: many accounts are on another time zone than their own.
+     * A long line can only break before the "at", so the day and the hour each stay whole.
+     */
     private static function text(string $id, int $time): string {
-        return get_string($id, 'local_ignite', userdate($time, get_string('torchboard_date', 'local_ignite'), campfire::TIMEZONE) . ' PT');
+        $when = userdate($time, get_string('torchboard_date', 'local_ignite'), campfire::TIMEZONE) . ' PT';
+        return get_string($id, 'local_ignite', str_replace([' ', "\u{A0}at\u{A0}"], ["\u{A0}", " at\u{A0}"], $when));
     }
 }

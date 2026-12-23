@@ -9,4 +9,4 @@ $plugin->requires = 2026042000;
 $plugin->supported = [502, 502];
 $plugin->maturity = MATURITY_BETA;
 $plugin->release = '0.1.0';
-$plugin->dependencies = ['local_ignite' => 2026122301];
+$plugin->dependencies = ['local_ignite' => 2026122302];

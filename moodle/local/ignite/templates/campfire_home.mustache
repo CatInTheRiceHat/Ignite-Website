@@ -67,17 +67,21 @@
         </ul>
     </section>
 
-    <section class="camp-yours" aria-label="{{#str}}home_yourpart, local_ignite{{/str}}">
-        <p>{{{contribution}}}</p>
-        <a class="camp-button" href="{{learnurl}}">{{#str}}home_findcourse, local_ignite{{/str}}</a>
-    </section>
+    <div class="camp-paper">
+        <section class="camp-yours" aria-label="{{#str}}home_yourpart, local_ignite{{/str}}">
+            <p>{{{contribution}}}</p>
+            <a class="camp-button" href="{{learnurl}}">{{#str}}home_findcourse, local_ignite{{/str}}</a>
+        </section>
+        {{#hasfeed}}
+        <section class="camp-blasts" aria-labelledby="camp-blasts-title">
+            <h2 id="camp-blasts-title">{{#str}}home_blasts, local_ignite{{/str}}</h2>
+            <ul>{{#feed}}<li>{{.}}</li>{{/feed}}</ul>
+        </section>
+        {{/hasfeed}}
+    </div>
 
-    {{#hasfeed}}
-    <section class="camp-blasts" aria-labelledby="camp-blasts-title">
-        <h2 id="camp-blasts-title">{{#str}}home_blasts, local_ignite{{/str}}</h2>
-        <ul>{{#feed}}<li>{{.}}</li>{{/feed}}</ul>
-    </section>
-    {{/hasfeed}}
+    {{! The high school forum, drawn by its own plugin. Empty for everyone it is not for. }}
+    {{{forum}}}
 </div>
 {{#js}}
 const home = document.querySelector('.camp-home');

@@ -26,7 +26,7 @@ final class hall {
     /** The wall: the newest Match first, and its places in order. A Match keeps its spot when one of its places is picked again. */
     public static function wall(): array {
         global $DB, $OUTPUT;
-        $winners = [];
+        $events = [];
         $rows = self::installed() ? $DB->get_records_sql('SELECT w.id, w.cmid, w.userid, w.place, w.title, m.picked AS timecreated, u.firstname, t.houseid
             FROM {local_ignite_winner} w JOIN {user} u ON u.id = w.userid AND u.deleted = 0
             LEFT JOIN {local_ignite_member} t ON t.userid = w.userid
@@ -39,24 +39,25 @@ final class hall {
             // The Match's name leads to it, for those who may open it: it can be for other grades, or gone.
             $cm = $matches[$row->cmid] ?? null;
             $file = $shared ? self::picture((int)$row->id) : null;
-            $winners[] = self::card($row, $shared, $file ? \moodle_url::make_pluginfile_url($file->get_contextid(), 'local_ignite',
+            $events[$row->cmid] ??= ['match' => $row->title, 'month' => userdate($row->timecreated, '%B %Y'),
+                'url' => $cm && $cm->visible && $cm->uservisible ? $cm->url->out(false) : '', 'winners' => []];
+            $events[$row->cmid]['winners'][] = self::card($row, $shared, $file ? \moodle_url::make_pluginfile_url($file->get_contextid(), 'local_ignite',
                 'winner', (int)$row->id, '/', $file->get_filename())->out(false) : '',
-                $cm && $cm->visible && $cm->uservisible ? $cm->url->out(false) : '',
                 $clans[(int)$row->houseid] ?? '');
         }
-        return ['halltitle' => get_string('hall_title', 'local_ignite'), 'halllead' => $winners ? get_string('hall_lead', 'local_ignite') : '',
+        return ['halltitle' => get_string('hall_title', 'local_ignite'), 'halllead' => $events ? get_string('hall_lead', 'local_ignite') : '',
             'sol' => $OUTPUT->image_url('sol', 'local_ignite')->out(false),
             'ember' => $OUTPUT->image_url('ember', 'local_ignite')->out(false),
-            'winners' => $winners, 'nobody' => $winners ? '' : get_string('hall_empty', 'local_ignite')];
+            'events' => array_values($events), 'nobody' => $events ? '' : get_string('hall_empty', 'local_ignite')];
     }
 
     /** One winner as the wall shows them. Without the permission there is no name, no picture, and no clan, which could give a member of a small one away. */
-    public static function card(\stdClass $row, bool $shared, string $picture, string $url, string $clan = ''): array {
+    public static function card(\stdClass $row, bool $shared, string $picture, string $clan = ''): array {
         global $OUTPUT;
         $clan = $shared ? $clan : '';
         $place = (int)$row->place;
         $name = $shared ? $row->firstname : get_string($place === 1 ? 'hall_secret' : 'hall_secret_place', 'local_ignite');
-        return ['name' => $name, 'place' => $place, 'tag' => self::tag($place), 'match' => $row->title, 'url' => $url, 'month' => userdate($row->timecreated, '%B %Y'),
+        return ['name' => $name, 'place' => $place, 'tag' => self::tag($place),
             'picture' => $shared ? $picture : '', 'clan' => campfire::TEAMS[$clan] ?? '',
             'crest' => $clan ? $OUTPUT->image_url('campfire/' . $clan . '-medal', 'local_ignite')->out(false) : '',
             'alt' => get_string('hall_alt', 'local_ignite', (object)['name' => $name, 'title' => $row->title])];
@@ -84,6 +85,13 @@ final class hall {
         return self::installed() ? $DB->get_records_menu('local_ignite_winner', ['place' => 1], '', 'cmid, id') : [];
     }
 
+    /** One entry sent in for a Match. */
+    public static function entry(\stdClass $cm, int $submissionid): \stdClass {
+        global $DB;
+        return $DB->get_record('assign_submission', ['id' => $submissionid, 'assignment' => $cm->instance, 'latest' => 1,
+            'status' => 'submitted'], 'id, userid', MUST_EXIST);
+    }
+
     /**
      * The Embers someone has from Matches: the prize of every place they have, and the smaller one of every Match they entered
      * without placing, which is known once its winners are picked. An entry sent in after that has no part in it.
@@ -103,38 +111,46 @@ final class hall {
         return array_sum(array_map(static fn($place): int => self::PRIZES[$place], $places)) + self::ENTRY * $entered;
     }
 
-    /** What staff choose from: every entry sent in for a Match. */
+    /** What staff choose from: every entry sent in for a Match, the best scores first once there are votes. */
     public static function entries(\stdClass $cm): array {
         global $DB;
         $context = \context_module::instance($cm->id);
         $placed = $DB->get_records_menu('local_ignite_winner', ['cmid' => $cm->id], '', 'userid, place');
+        $votes = ballot::installed() ? ballot::tally((int)$cm->id) : [];
+        // The vote ends by itself after its two weeks, or when first place is given.
+        $closes = ballot::closes($DB->get_record('assign', ['id' => $cm->instance], '*', MUST_EXIST), (int)$cm->id);
+        $voting = ballot::installed() && !in_array(1, array_map('intval', $placed), true) && (!$closes || $closes > time());
         $entries = [];
         foreach ($DB->get_records_sql("SELECT s.id, s.userid, u.firstname, u.lastname FROM {assign_submission} s
                 JOIN {user} u ON u.id = s.userid AND u.deleted = 0
                 WHERE s.assignment = ? AND s.latest = 1 AND s.status = 'submitted' ORDER BY s.timemodified, s.id", [$cm->instance]) as $row) {
-            $file = self::work($context, (int)$row->id);
+            $file = self::works($context, (int)$row->id)[0] ?? null;
+            $shared = self::shared((int)$row->userid);
+            $vote = $votes[$row->id] ?? null;
             $notes = [];
-            if (!self::shared((int)$row->userid)) {
+            if (!$shared) {
                 $notes[] = ['note' => get_string('hall_noshare', 'local_ignite')];
             } else if (!$file) {
                 $notes[] = ['note' => get_string('hall_nopicture', 'local_ignite')];
             }
             $entries[] = ['id' => (int)$row->id, 'name' => $row->firstname . ' ' . $row->lastname, 'notes' => $notes,
+                'votes' => $vote ? get_string('ballot_count', 'local_ignite', (object)$vote) : '', 'score' => $vote['score'] ?? -1,
+                'putup' => $voting && !$vote && $shared && $file, 'takedown' => $voting && $vote,
                 'image' => $file ? \moodle_url::make_pluginfile_url($context->id, 'assignsubmission_file', 'submission_files',
                     (int)$row->id, $file->get_filepath(), $file->get_filename())->out(false) : '',
                 'open' => (new \moodle_url('/mod/assign/view.php', ['id' => $cm->id, 'action' => 'grader',
                     'userid' => $row->userid]))->out(false)] + self::standing((int)($placed[$row->userid] ?? 0), $placed);
         }
+        usort($entries, static fn(array $a, array $b): int => $b['score'] <=> $a['score']);
         return $entries;
     }
 
-    /** Where one entry stands: the place it has, or the places it can be given, with the first one still open chosen. */
+    /** Where one entry stands: the place it has, or the places still open to it. */
     public static function standing(int $place, array $taken): array {
-        $all = array_keys(self::PRIZES);
-        $open = array_values(array_diff($all, array_map('intval', $taken)))[0] ?? 1;
-        return ['place' => $place, 'tag' => $place ? self::tag($place) : '',
-            'places' => $place ? [] : array_map(static fn(int $number): array => ['number' => $number,
-                'name' => get_string('hall_place' . $number, 'local_ignite'), 'chosen' => $number === $open], $all)];
+        $open = $place ? [] : array_values(array_diff(array_keys(self::PRIZES), array_map('intval', $taken)));
+        return ['place' => $place, 'tag' => $place ? self::tag($place) : '', 'canplace' => (bool)$open,
+            'places' => array_map(static fn(int $number): array => ['number' => $number, 'short' => get_string('hall_short' . $number, 'local_ignite'),
+                'label' => get_string('hall_place' . $number, 'local_ignite')], $open)];
     }
 
     /** Give an entry a place in its Match, instead of whoever had that place, and put it up on the wall. */
@@ -143,9 +159,8 @@ final class hall {
         if (!isset(self::PRIZES[$place])) {
             throw new \invalid_parameter_exception('There is no such place');
         }
-        $entry = $DB->get_record('assign_submission', ['id' => $submissionid, 'assignment' => $cm->instance, 'latest' => 1,
-            'status' => 'submitted'], 'id, userid', MUST_EXIST);
-        $file = self::work(\context_module::instance($cm->id), (int)$entry->id);
+        $entry = self::entry($cm, $submissionid);
+        $file = self::works(\context_module::instance($cm->id), $submissionid)[0] ?? null;
         $picture = $file ? self::small($file->get_content()) : null;
         access::locked('hall', static function() use ($DB, $cm, $entry, $place, $picture) {
             // One person to a place, and one place to a person.
@@ -185,15 +200,10 @@ final class hall {
         return $userid && self::shared((int)$userid) ? self::picture($id) : null;
     }
 
-    /** The first picture among the files of an entry, or null. */
-    private static function work(\context_module $context, int $submissionid): ?\stored_file {
-        foreach (get_file_storage()->get_area_files($context->id, 'assignsubmission_file', 'submission_files', $submissionid,
-                'filepath, filename', false) as $file) {
-            if ($file->is_valid_image()) {
-                return $file;
-            }
-        }
-        return null;
+    /** The pictures among the files of an entry. */
+    public static function works(\context_module $context, int $submissionid): array {
+        return array_values(array_filter(get_file_storage()->get_area_files($context->id, 'assignsubmission_file', 'submission_files',
+            $submissionid, 'filepath, filename', false), static fn(\stored_file $file): bool => $file->is_valid_image()));
     }
 
     /**

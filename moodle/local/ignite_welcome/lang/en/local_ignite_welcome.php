@@ -6,7 +6,7 @@ defined('MOODLE_INTERNAL') || die();
 $string['pluginname'] = 'Ignite Welcome';
 $string['enabled'] = 'Welcome Screen and Tour';
 $string['enabled_desc'] = 'The first time someone opens Home, a welcome screen greets them by name with their member number, '
-    . 'then a short tour explains the fuse, badges, Courses, Campfire and the Shop. It stops showing once they finish or skip it. '
+    . 'then a short tour explains the fuse, badges, Courses, Campfire, Matches and the Shop. It stops showing once they finish or skip it. '
     . 'To see it again, open /my/?welcome=1.';
 $string['hello'] = 'Welcome to Ignite, {$a}!';
 $string['number'] = 'You’re Ignite’s #{$a} Member';
@@ -34,6 +34,9 @@ $string['step_courses_text'] = 'Pick something you want to learn and enroll. You
 $string['step_campfire'] = 'Campfire';
 $string['step_campfire_text'] = 'A Campfire is your team. Choose one, and the XP you earn counts for the team too. '
     . 'Teams compete for the Campfire Cup every month, and their place earns members Embers.';
+$string['step_matches'] = 'Matches';
+$string['step_matches_text'] = 'Matches are contests between Ignite students. Send in your entry before the deadline, '
+    . 'then vote for your favorite. The top three win Embers and a spot in the Hall of Flames.';
 $string['step_shop'] = 'Shop';
 $string['step_shop_text'] = 'Trade your Embers for real prizes, like a notebook, a Sol plush keychain and a tote bag.';
 $string['step_shop_text_minimum'] = 'Trade your Embers for real prizes, like a notebook, a Sol plush keychain and a tote bag. '

@@ -4,13 +4,14 @@
     Example context (json):
     {"title":"The Torchboard","lead":"Pick a challenge and send in your entry.","staff":[{"label":"Pin a New Challenge","url":"#"}],
      "opentitle":"Open Challenges","empty":"",
-     "open":[{"id":1,"kind":"Challenge","name":"Design the Next Ignite Hoodie","words":"Draw a design.","image":"","url":"#",
+     "open":[{"id":1,"vote":false,"kind":"Challenge","name":"Design the Next Ignite Hoodie","words":"Draw a design.","image":"","url":"#",
       "when":"Enter by January 31","status":"","prize":"Win 50 to 250 Embers","action":"Enter Challenge","quiet":false,"extra":false}],
      "openmore":false,"previous":"Previous Matches","next":"Next Matches","pageof":"Page # of 1",
      "haspast":true,"pasttitle":"Past Challenges","past":[{"id":2,"name":"Name Our Mascot","url":"#","when":"Ended December 1","pick":false,"extra":false}],
      "pastmore":false,"more":"Show More","less":"Show Less",
      "halltitle":"Hall of Flames","halllead":"Here are the people and the works that have previously won Match contests.","sol":"#","ember":"#","nobody":"",
-     "winners":[{"name":"Sample","place":1,"tag":"Torchbearer","match":"The Hoodie Match","url":"#","month":"January 2027","picture":"","alt":"","clan":"Forgelings","crest":"#"}]}
+     "events":[{"match":"The Hoodie Match","url":"#","month":"January 2027",
+      "winners":[{"name":"Sample","place":1,"tag":"Torchbearer","picture":"","alt":"","clan":"Forgelings","crest":"#"}]}]}
 }}
 <div class="ignite-torchboard">
     <div class="ignite-torchboard__inner">
@@ -25,7 +26,7 @@
             </div>
             <div class="ignite-torchboard__notes">
                 {{#open}}
-                <article class="ignite-torchboard__note" aria-labelledby="ignite-torchboard-{{id}}"{{#extra}} hidden{{/extra}}>
+                <article class="ignite-torchboard__note{{#vote}} ignite-torchboard__note--vote{{/vote}}" aria-labelledby="ignite-torchboard-{{id}}"{{#extra}} hidden{{/extra}}>
                     <span class="ignite-torchboard__string" aria-hidden="true"></span>
                     <div class="ignite-torchboard__sheet">
                         {{#image}}<img src="{{image}}" alt="" width="1200" height="675">{{/image}}
@@ -36,9 +37,9 @@
                             <p class="ignite-torchboard__about">{{words}}</p>
                             <p class="ignite-torchboard__when">{{when}}</p>
                             <a class="ignite-torchboard__go{{#quiet}} ignite-torchboard__go--quiet{{/quiet}}" href="{{url}}" aria-describedby="ignite-torchboard-{{id}}">{{action}}</a>
+                            {{#staffpick}}<a class="ignite-torchboard__pick" href="{{url}}">{{label}}</a>{{/staffpick}}
                         </div>
                     </div>
-                    <span class="ignite-torchboard__dust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
                 </article>
                 {{/open}}
                 {{#empty}}<p class="ignite-torchboard__note ignite-torchboard__empty"><span class="ignite-torchboard__string" aria-hidden="true"></span>{{empty}}</p>{{/empty}}
@@ -65,20 +66,26 @@
         <section class="ignite-hall" aria-labelledby="ignite-hall-title">
             <h2 id="ignite-hall-title">{{halltitle}}</h2>
             {{#halllead}}<p class="ignite-hall__lead">{{halllead}}</p>{{/halllead}}
-            <ul class="ignite-hall__cards">
-                {{#winners}}
-                <li class="ignite-hall__card" data-place="{{place}}">
-                    {{#picture}}<img src="{{picture}}" alt="{{alt}}" loading="lazy">{{/picture}}
-                    {{^picture}}<img class="ignite-hall__sol" src="{{sol}}" alt="" loading="lazy">{{/picture}}
-                    <div class="ignite-hall__words">
-                        <strong class="ignite-hall__tag">{{tag}}</strong>
-                        <h3>{{name}}</h3>
-                        {{#clan}}<p class="ignite-hall__clan"><img src="{{crest}}" alt="" width="384" height="384">{{clan}}</p>{{/clan}}
-                        <p>{{#url}}<a href="{{url}}">{{match}}</a>{{/url}}{{^url}}{{match}}{{/url}}<br>{{month}}</p>
-                    </div>
-                </li>
-                {{/winners}}
-            </ul>
+            <div class="ignite-hall__events">
+                {{#events}}
+                <article class="ignite-hall__event">
+                    <header><h3>{{#url}}<a href="{{url}}">{{match}}</a>{{/url}}{{^url}}{{match}}{{/url}}</h3><span>{{month}}</span></header>
+                    <ul class="ignite-hall__cards">
+                        {{#winners}}
+                        <li class="ignite-hall__card" data-place="{{place}}">
+                            {{#picture}}<img src="{{picture}}" alt="{{alt}}" loading="lazy">{{/picture}}
+                            {{^picture}}<img class="ignite-hall__sol" src="{{sol}}" alt="" loading="lazy">{{/picture}}
+                            <div class="ignite-hall__words">
+                                <strong class="ignite-hall__tag">{{tag}}</strong>
+                                <h4>{{name}}</h4>
+                                {{#clan}}<p class="ignite-hall__clan"><img src="{{crest}}" alt="" width="384" height="384">{{clan}}</p>{{/clan}}
+                            </div>
+                        </li>
+                        {{/winners}}
+                    </ul>
+                </article>
+                {{/events}}
+            </div>
             {{#nobody}}<p class="ignite-hall__nobody">{{nobody}}</p>{{/nobody}}
         </section>
     </div>
@@ -109,7 +116,6 @@ document.querySelectorAll('.ignite-torchboard__flip').forEach(flip => {
         holder.style.minHeight = box.height + 'px';
         holder.style.setProperty('--ignite-way', step);
         holder.style.setProperty('--ignite-rack', box.width + parseFloat(getComputedStyle(holder).columnGap) + 'px');
-        holder.classList.add('ignite-torchboard__notes--rack');
         // Those leaving keep their places while the next ones take theirs in the grid.
         leaving.forEach(({note, place, swing}) => {
             note.classList.remove('ignite-torchboard__note--in');

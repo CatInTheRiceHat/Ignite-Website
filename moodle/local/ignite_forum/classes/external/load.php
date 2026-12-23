@@ -17,16 +17,16 @@ final class load extends external_api {
     public static function execute_parameters(): external_function_parameters {
         return new external_function_parameters([
             'sort' => new external_value(PARAM_ALPHA, 'new or top'),
-            'team' => new external_value(PARAM_ALPHA, 'A team, or empty for everyone'),
+            'topic' => new external_value(PARAM_ALPHA, 'A tag, or empty for all posts'),
             'offset' => new external_value(PARAM_INT, 'How many posts the page already has'),
         ]);
     }
 
-    public static function execute(string $sort, string $team, int $offset): array {
-        $params = self::validate_parameters(self::execute_parameters(), compact('sort', 'team', 'offset'));
+    public static function execute(string $sort, string $topic, int $offset): array {
+        $params = self::validate_parameters(self::execute_parameters(), compact('sort', 'topic', 'offset'));
         self::validate_context(\context_system::instance());
         board::require_enter();
-        return board::load($params['sort'], $params['team'], $params['offset']);
+        return board::load($params['sort'], $params['topic'], $params['offset']);
     }
 
     public static function execute_returns(): external_single_structure {

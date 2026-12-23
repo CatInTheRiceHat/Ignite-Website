@@ -32,6 +32,10 @@ namespace core_course\external {
     }
 }
 namespace local_ignite {
+    /** Stands in for the Matches page, whose cards are Moodle activities. Its own checks are in ignite-torchboard.php. */
+    final class torchboard {
+        public static function data(): array { global $matches; return ['open' => $matches]; }
+    }
     /** Stands in for the catalog, whose facts come from Moodle's course fields. */
     final class course_catalog {
         public static function describe(array $courses): array {
@@ -137,9 +141,9 @@ namespace {
     }
     /** A fresh site with this person on their own Home for the first time. */
     function visit(int $id, string $firstname = 'Maya'): void {
-        global $CFG, $DB, $USER, $PAGE, $OUTPUT, $config, $query, $courses;
+        global $CFG, $DB, $USER, $PAGE, $OUTPUT, $config, $query, $courses, $matches;
         $CFG = (object)['siteguest' => 1];
-        $config = ['local_ignite_welcome' => ['enabled' => 1], 'local_ignite' => ['enabled' => 1, 'fuse' => 1, 'passport' => 1, 'shop' => 1,
+        $config = ['local_ignite_welcome' => ['enabled' => 1], 'local_ignite' => ['enabled' => 1, 'fuse' => 1, 'passport' => 1, 'torchboard' => 1, 'shop' => 1,
             'shopminimum' => 500, 'fusegoal' => 250, 'fusegoals' => '{"202612":300,"202611":200}']];
         $query = [];
         \core\session\manager::$loginas = false;
@@ -157,6 +161,10 @@ namespace {
                 'weeks' => $course === 14 ? '' : '6'];
             $DB->run('INSERT INTO enrol VALUES (?, ?, 0, ?)', [$course, 'self', $course >= 12 ? 1 : 0]);
         }
+        // A vote, one Match with a picture and one without.
+        $matches = [['vote' => true, 'name' => 'Next Theme', 'prize' => '', 'image' => ''],
+            ['vote' => false, 'name' => 'The Hoodie Match', 'prize' => 'Win Embers', 'image' => 'https://learn.example/hoodie.jpg'],
+            ['vote' => false, 'name' => 'Name Our Mascot', 'prize' => 'Win Embers', 'image' => '']];
         $OUTPUT = new output();
         be($id, $firstname);
         $PAGE = new page();
@@ -181,21 +189,24 @@ namespace {
     $data = data();
     check($data['hello'] === 'Welcome to Ignite, Maya!', 'a new person is greeted by name');
     check($data['number'] === 'You’re Ignite’s #2 Member', 'the number leaves out the guest, removed and unconfirmed accounts');
-    check(array_column($data['steps'], 'key') === ['fuse', 'badge', 'courses', 'campfire', 'shop'], 'the tour covers the five parts in order');
+    check(array_column($data['steps'], 'key') === ['fuse', 'badge', 'courses', 'campfire', 'matches', 'shop'], 'the tour covers the six parts in order');
     check(str_contains($data['steps'][0]['text'], ' 300 XP'), 'the fuse step names this month’s fuse length');
-    check(str_contains($data['steps'][4]['text'], 'at least 500 Embers'), 'the shop step names the smallest package');
+    check(str_contains($data['steps'][5]['text'], 'at least 500 Embers'), 'the shop step names the smallest package');
     check($data['words']['count'] === '{step} of {steps}', 'the page script is left to fill in the step count');
     check(!preg_match('/\{\$a/', json_encode($data)), 'no placeholder is left in the words');
     check(\core\lock\lock_config::$held === 0, 'the lock is let go');
     $looks = array_column($data['steps'], 'look', 'key');
-    check(array_keys($looks) === ['courses', 'campfire', 'shop'], 'each tab’s step has a look inside it');
+    check(array_keys($looks) === ['courses', 'campfire', 'matches', 'shop'], 'each tab’s step has a look inside it');
     check(array_column($looks['courses']['items'], 'name') === ['Brands & Design', 'Money', 'Teams'],
         'the courses shown are visible, open and have a picture, with plain names');
     check(array_column($looks['courses']['items'], 'note') === ['6 Weeks', 'Life Skills', '6 Weeks'], 'a course with no length shows its topic');
     check(array_column($looks['campfire']['items'], 'name') === ['Lanternlings', 'Forgelings', 'Candlelings'], 'all three Campfires are shown');
+    check(array_column($looks['matches']['items'], 'name') === ['The Hoodie Match', 'Name Our Mascot'], 'the Matches on the board are shown, without its votes');
+    check($looks['matches']['vote'] === 'Cast Vote', 'the vote a Match turns into has the button of the real one');
+    check(array_column($looks['matches']['items'], 'image') === ['https://learn.example/hoodie.jpg', '/local_ignite/sol'], 'Sol stands in for a Match with no picture');
     check(array_column($looks['shop']['items'], 'name') === ['Burning Questions Notebook', 'Sol Mate', 'Carry the Torch Tote']
         && array_column($looks['shop']['items'], 'note') === ['250 Embers', '250 Embers', '500 Embers'], 'the notebook, plush and tote are shown at the Shop’s prices');
-    $pictures = array_merge([$looks['campfire']['back'], $looks['campfire']['logs'], $looks['shop']['icon']],
+    $pictures = array_merge([$looks['campfire']['back'], $looks['campfire']['logs'], $looks['matches']['icon'], $looks['shop']['icon']],
         array_column($looks['campfire']['items'], 'image'), array_column($looks['shop']['items'], 'image'));
     check(!array_filter($pictures, static fn($src) => !glob(PLUGIN . '/../ignite/pix/' . substr($src, strlen('/local_ignite/')) . '.*')),
         'every picture from the plugin is there');
@@ -204,9 +215,11 @@ namespace {
     foreach ([14, 15, 16] as $course) { $DB->run('UPDATE enrol SET customint6 = 0 WHERE courseid = ?', [$course]); }
     check(array_column(data()['steps'][2]['look']['items'], 'name') === ['Brands & Design', 'Closed', 'Money'], 'closed courses fill in when few are open');
     $courses = [];
-    check(!isset(data()['steps'][2]['look']) && count(data()['steps']) === 5, 'with no course to show, the step has only its words');
+    check(!isset(data()['steps'][2]['look']) && count(data()['steps']) === 6, 'with no course to show, the step has only its words');
+    $matches = [];
+    check(!isset(data()['steps'][4]['look']) && data()['steps'][4]['key'] === 'matches', 'with nothing on the board, the Matches step has only its words');
     $DB->pdo->exec('DROP TABLE enrol');
-    check(count(data()['steps']) === 5 && isset(data()['steps'][4]['look']), 'a look that cannot be made leaves the tour whole');
+    check(count(data()['steps']) === 6 && isset(data()['steps'][5]['look']), 'a look that cannot be made leaves the tour whole');
 
     visit(7);
     check(welcome::number() === 3, 'accounts are numbered in the order they were made');
@@ -239,11 +252,11 @@ namespace {
     check(data()['number'] === 'You’re Ignite’s #2 Member', 'the welcome can be asked for again');
 
     visit(5);
-    $config['local_ignite'] = ['enabled' => 1, 'fuse' => 0, 'passport' => 0, 'shop' => 1];
+    $config['local_ignite'] = ['enabled' => 1, 'fuse' => 0, 'passport' => 0, 'torchboard' => 0, 'shop' => 1];
     check(array_column(data()['steps'], 'key') === ['courses'], 'parts that are switched off are left out');
     visit(5);
     $config['local_ignite']['shopminimum'] = 0;
-    check(!str_contains(data()['steps'][4]['text'], 'at least'), 'a shop with no smallest package does not name one');
+    check(!str_contains(data()['steps'][5]['text'], 'at least'), 'a shop with no smallest package does not name one');
 
     $listed = local_ignite_welcome_user_preferences();
     check(array_keys($listed) === [welcome::DONE], 'a browser may set only the finished mark, never the number');

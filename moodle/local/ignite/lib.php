@@ -48,6 +48,12 @@ function local_ignite_pluginfile($course, $cm, $context, $filearea, $args, $forc
         $file = \local_ignite\hall::allowed((int)array_shift($args));
         $file ? send_stored_file($file, 3600, 0, $forcedownload, $options) : send_file_not_found();
     }
+    if ($context->contextlevel === CONTEXT_SYSTEM && $filearea === 'ballot') {
+        // An entry up for vote, for anyone who may vote on it.
+        \local_ignite\access::learner('torchboard');
+        $file = count($args) === 2 ? \local_ignite\ballot::allowed((int)$args[0], $args[1]) : null;
+        $file ? send_stored_file($file, 3600, 0, $forcedownload, $options) : send_file_not_found();
+    }
     if ($context->contextlevel !== CONTEXT_SYSTEM || !in_array($filearea, ['emblem', 'mascot'], true)) {
         send_file_not_found();
     }

@@ -1,7 +1,7 @@
 <?php
 // This file is part of Moodle - https://moodle.org/
 // Licensed under the GNU GPL v3 or later.
-// Staff pick a Match's top three here, and they go up in the Hall of Flames.
+// Staff put a Match's entries up for vote here, and give the top three their places in the Hall of Flames.
 require_once(__DIR__ . '/../../config.php');
 
 use local_ignite\hall;
@@ -17,6 +17,12 @@ $PAGE->set_url('/local/ignite/torchbearer.php', ['id' => $id]);
 if (data_submitted()) {
     require_sesskey();
     $entry = optional_param('entry', 0, PARAM_INT);
+    if ($vote = optional_param('vote', '', PARAM_ALPHA)) {
+        $vote === 'up' ? \local_ignite\ballot::put_up($cm, $entry) :
+            \local_ignite\ballot::take_down(['cmid' => $cm->id, 'submissionid' => $entry]);
+        redirect(new moodle_url($PAGE->url, [], 'entry-' . $entry), get_string($vote === 'up' ? 'ballot_up' : 'ballot_down', 'local_ignite'),
+            null, \core\output\notification::NOTIFY_SUCCESS);
+    }
     $place = required_param('place', PARAM_INT);
     $entry ? hall::crown($cm, $entry, $place) : hall::clear(['cmid' => $cm->id, 'place' => $place]);
     // Back to this page, since there are three places to give.

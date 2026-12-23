@@ -5,32 +5,43 @@ namespace local_ignite_forum;
 
 defined('MOODLE_INTERNAL') || die();
 
-/** The forum's two pages, the board itself and the staff page, and its tab in the bar at the top. */
+/** The forum as the last part of the Campfire page, and the staff page. */
 final class page {
     /** Words the page script shows, kept in the language file under these names with a ui_ prefix. */
     public const TEXT = ['start', 'title_label', 'title_hint', 'words_label', 'words_hint', 'post', 'pin', 'checked', 'reply_label', 'reply_post',
-        'cancel', 'upvote', 'sort', 'sort_new', 'sort_top', 'teams', 'everyone', 'prompt', 'answer', 'replies_none', 'replies_one', 'replies_many',
-        'readmore', 'readless', 'more', 'empty', 'empty_team', 'edit', 'save', 'edited', 'saved', 'delete', 'delete_ask', 'delete_reply_ask', 'delete_yes', 'delete_no',
+        'cancel', 'upvote', 'sort', 'sort_new', 'sort_top', 'topics', 'topic_label', 'all', 'prompt', 'answer', 'replies_none', 'replies_one', 'replies_many',
+        'readmore', 'readless', 'more', 'empty', 'empty_topic', 'edit', 'save', 'edited', 'saved', 'delete', 'delete_ask', 'delete_reply_ask', 'delete_yes', 'delete_no',
         'deleted', 'report', 'report_ask', 'report_unkind', 'report_private', 'report_unsafe', 'report_photo', 'report_send', 'reported', 'reported_photo',
         'held', 'held_staff', 'hidden', 'hidden_staff', 'review', 'review_staff', 'desk', 'approved', 'left', 'dopin', 'unpin', 'linked', 'join',
-        'error_empty', 'error_notitle', 'error_toolong', 'error_limited', 'error_gone', 'error_locked', 'error_paused', 'error_team', 'error_failed', 'error_choose'];
+        'error_empty', 'error_notitle', 'error_notopic', 'error_toolong', 'error_limited', 'error_gone', 'error_locked', 'error_paused', 'error_team', 'error_failed', 'error_choose'];
 
-    /** A tab among Ignite's own, for the people who may come in. */
-    public static function tab(\core\hook\navigation\primary_extend $hook): void {
+    /** Where the forum is: on the Campfire page, at one post when a link names it. */
+    public static function url(int $post = 0): \moodle_url {
+        return new \moodle_url('/local/ignite/passport.php', $post ? ['post' => $post] : [], 'forum');
+    }
+
+    /** The forum for the Campfire page, or nothing for someone it is not for. */
+    public static function section(int $linked = 0): string {
+        global $PAGE;
         try {
-            if (!board::can_enter() || !\local_ignite\navigation::items()) {
-                return;
+            if (!board::can_enter()) {
+                return '';
             }
-            $view = $hook->primaryview;
-            $view->add_node(\navigation_node::create(get_string('title', 'local_ignite_forum'), new \moodle_url('/local/ignite_forum/index.php'),
-                \navigation_node::TYPE_CUSTOM, null, 'local_ignite_forum'), $view->get('local_ignite_shop') ? 'local_ignite_shop' : null);
+            $html = self::board($linked);
+            $PAGE->requires->css(self::styles());
+            return $html;
         } catch (\Throwable $error) {
-            // Every page draws this bar, so a page must open even when the tab cannot.
-            error_log('Ignite forum: the tab could not be drawn (' . get_class($error) . ').');
+            // The Campfire page must open even when the forum cannot.
+            error_log('Ignite forum: the forum could not be drawn (' . get_class($error) . ').');
+            return '';
         }
     }
 
-    /** What both pages tell Moodle about themselves. */
+    private static function styles(): \moodle_url {
+        return new \moodle_url('/local/ignite_forum/forum.css', ['rev' => (int)@filemtime(dirname(__DIR__) . '/forum.css')]);
+    }
+
+    /** What the staff page tells Moodle about itself. */
     public static function open(string $path, string $title): void {
         global $PAGE;
         $PAGE->set_context(\context_system::instance());
@@ -39,11 +50,7 @@ final class page {
         $PAGE->add_body_class('ignite-forum-page');
         $PAGE->set_title($title);
         $PAGE->set_heading($title);
-        $PAGE->requires->css(new \moodle_url('/local/ignite_forum/forum.css', ['rev' => (int)@filemtime(dirname(__DIR__) . '/forum.css')]));
-    }
-
-    private static function frame(string $inner): string {
-        return '<div class="ignite-forum"><div class="ignite-forum__inner">' . $inner . '</div></div>';
+        $PAGE->requires->css(self::styles());
     }
 
     private static function text(string $key, $a = null): string {
@@ -63,6 +70,10 @@ final class page {
         foreach (board::teams() as $code => $team) {
             $teams[] = ['code' => $code, 'name' => $team['name'], 'flame' => $team['flame']];
         }
+        $topics = [];
+        foreach (board::TOPICS as $code) {
+            $topics[] = ['code' => $code, 'name' => get_string('topic_' . $code, 'local_ignite_forum')];
+        }
         return [
             'sesskey' => sesskey(),
             'service' => (new \moodle_url('/lib/ajax/service.php'))->out(false),
@@ -77,6 +88,7 @@ final class page {
             'me' => ['picture' => (int)$USER->picture > 0 && empty(guard::member((int)$USER->id)->nophoto) ? board::picture($USER) : '',
                 'initials' => \core_user::get_initials($USER)],
             'teams' => $teams,
+            'topics' => $topics,
             'sol' => $OUTPUT->image_url('sol', 'local_ignite')->out(false),
             'prompt' => board::prompt(),
             'linked' => $linked ? board::linked($linked) : null,
@@ -85,20 +97,29 @@ final class page {
         ];
     }
 
-    /** The forum, or a short word to someone it is not for. */
-    public static function board(int $linked = 0): string {
-        if (!board::can_enter()) {
-            return self::frame('<header class="ignite-forum__head"><h1>' . self::text('title') . '</h1></header>'
-                . '<div class="ignite-forum__card ignite-forum__door"><h2>' . self::text('door_title') . '</h2><p>' . self::text('door_words') . '</p>'
-                . '<a class="ignite-forum__go" href="' . s((new \moodle_url('/my/'))->out(false)) . '">' . self::text('door_home') . '</a></div>');
+    /**
+     * The heading of the page where someone picks their Campfire. After that the page speaks for itself.
+     * Its line is about the forum only when the forum is on the page, so middle schoolers read about the teams instead.
+     */
+    public static function intro(bool $forum): string {
+        global $PAGE;
+        if (!board::enabled()) {
+            return '';
         }
+        $PAGE->requires->css(self::styles());
+        return '<header class="ignite-forum-intro"><h2>' . self::text('title') . '</h2><p>' . self::text($forum ? 'lead' : 'lead_teams') . '</p></header>';
+    }
+
+    /** The forum itself. */
+    private static function board(int $linked): string {
         $waiting = board::staff() ? count(guard::waiting()) : 0;
         $rev = (int)@filemtime(dirname(__DIR__) . '/forum.js');
         $flags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE;
-        return self::frame('<header class="ignite-forum__head"><div><h1>' . self::text('title') . '</h1><p>' . self::text('lead') . '</p></div>'
-            . (board::staff() ? '<a class="ignite-forum__desk" href="' . s((new \moodle_url('/local/ignite_forum/desk.php'))->out(false)) . '">'
-                . self::text('desk_link', $waiting) . '</a>' : '') . '</header>'
-            . '<div id="ignite-forum"></div>')
+        return '<section class="ignite-forum ignite-forum--campfire" id="forum" aria-labelledby="forum-title"><div class="ignite-forum__inner">'
+            . '<h2 class="ignite-forum__sr" id="forum-title">' . self::text('title') . '</h2>'
+            . (board::staff() ? '<p class="ignite-forum__staff"><a class="ignite-forum__desk" href="' . s((new \moodle_url('/local/ignite_forum/desk.php'))->out(false)) . '">'
+                . self::text('desk_link', $waiting) . '</a></p>' : '')
+            . '<div id="ignite-forum"></div></div></section>'
             . '<script type="application/json" id="ignite-forum-data">' . json_encode(self::data($linked), $flags) . '</script>'
             . '<script src="' . s((new \moodle_url('/local/ignite_forum/forum.js', ['v' => $rev]))->out(false)) . '" defer></script>';
     }
@@ -145,7 +166,7 @@ final class page {
         };
         $when = static fn(int $time): string => '<span class="ignite-forum__soft">' . s(userdate($time, get_string('strftimedatetimeshort', 'langconfig'))) . '</span>';
         $html = '<header class="ignite-forum__head"><div><h1>' . self::text('desk_title') . '</h1><p>' . self::text('desk_lead') . '</p></div>'
-            . '<a class="ignite-forum__desk" href="' . s((new \moodle_url('/local/ignite_forum/index.php'))->out(false)) . '">' . self::text('desk_back') . '</a></header>';
+            . '<a class="ignite-forum__desk" href="' . s(self::url()->out(false)) . '">' . self::text('desk_back') . '</a></header>';
         if (guard::locked()) {
             $html .= '<p class="ignite-forum__card ignite-forum__banner"><strong>' . self::text('desk_locked') . '</strong></p>';
         }
@@ -209,6 +230,6 @@ final class page {
             }
             $html .= '</section>';
         }
-        return self::frame($html);
+        return '<div class="ignite-forum"><div class="ignite-forum__inner">' . $html . '</div></div>';
     }
 }

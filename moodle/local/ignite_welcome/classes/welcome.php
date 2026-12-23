@@ -123,6 +123,9 @@ final class welcome {
         if ($on('passport')) {
             $add('campfire', 'step_campfire_text');
         }
+        if ($on('torchboard')) {
+            $add('matches', 'step_matches_text');
+        }
         if ($on('fuse') && $on('shop')) {
             $minimum = (int)($config->shopminimum ?? 0);
             $add('shop', $minimum ? 'step_shop_text_minimum' : 'step_shop_text', $minimum);
@@ -130,7 +133,7 @@ final class welcome {
         return $steps;
     }
 
-    /** What the card of a tab's step shows of the page behind the tab: three examples, each a picture with a name. */
+    /** What the card of a tab's step shows of the page behind the tab: up to three examples, each a picture with a name. */
     private static function look(string $key): array {
         global $OUTPUT;
         $image = static fn(string $name): string => $OUTPUT->image_url($name, 'local_ignite')->out(false);
@@ -143,6 +146,16 @@ final class welcome {
                 $items[] = ['name' => $name, 'image' => $image('campfire/' . $code . '-flame')];
             }
             return ['items' => $items, 'back' => $image('campfire/fires'), 'logs' => $image('campfire/logs')];
+        }
+        if ($key === 'matches') {
+            $items = [];
+            foreach (\local_ignite\torchboard::data()['open'] as $match) {
+                if (!$match['vote'] && count($items) < 3) {
+                    // Sol stands in for a missing picture, as on the board itself.
+                    $items[] = ['name' => $match['name'], 'note' => $match['prize'], 'image' => $match['image'] ?: $image('sol')];
+                }
+            }
+            return ['items' => $items, 'icon' => $image('ember'), 'vote' => get_string('torchboard_vote', 'local_ignite')];
         }
         if ($key === 'shop') {
             $prices = \local_ignite\shop::prices();

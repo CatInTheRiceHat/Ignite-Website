@@ -214,5 +214,19 @@ function xmldb_local_ignite_upgrade(int $oldversion): bool {
         }
         upgrade_plugin_savepoint(true, 2026122301, 'local', 'ignite');
     }
+    if ($oldversion < 2026122302) {
+        // A Match that has ended turns into the vote on its entries: the entries staff put up, and one vote for each person.
+        // The code leaves the tables alone until this has run.
+        $file = new xmldb_file(__DIR__ . '/install.xml');
+        $file->loadXMLStructure();
+        foreach (['local_ignite_ballot', 'local_ignite_vote'] as $name) {
+            $table = $file->getStructure()->getTable($name);
+            if (!$DB->get_manager()->table_exists($table)) {
+                $DB->get_manager()->create_table($table);
+            }
+        }
+        set_config('matchvotes', 1, 'local_ignite');
+        upgrade_plugin_savepoint(true, 2026122302, 'local', 'ignite');
+    }
     return true;
 }

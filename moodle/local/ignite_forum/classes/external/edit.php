@@ -19,14 +19,15 @@ final class edit extends external_api {
             'id' => new external_value(PARAM_INT, 'The post'),
             'title' => new external_value(PARAM_RAW, 'The title, as plain text'),
             'content' => new external_value(PARAM_RAW, 'The words, as plain text'),
+            'topic' => new external_value(PARAM_ALPHA, 'Its tag, or empty to keep the one it has', VALUE_DEFAULT, ''),
         ]);
     }
 
-    public static function execute(int $id, string $title, string $content): array {
-        $params = self::validate_parameters(self::execute_parameters(), compact('id', 'title', 'content'));
+    public static function execute(int $id, string $title, string $content, string $topic = ''): array {
+        $params = self::validate_parameters(self::execute_parameters(), compact('id', 'title', 'content', 'topic'));
         self::validate_context(\context_system::instance());
         board::require_enter();
-        return board::edit(board::find($params['id']), $params['title'], $params['content']);
+        return board::edit(board::find($params['id']), $params['title'], $params['content'], $params['topic']);
     }
 
     public static function execute_returns(): external_single_structure {

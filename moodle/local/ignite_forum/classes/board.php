@@ -16,6 +16,8 @@ final class board {
     public const HOURLY = 15;
     /** The answers to the Grade question on the account that open the forum. */
     public const GRADES = ['9th Grade', '10th Grade', '11th Grade', '12th Grade'];
+    /** The tags a post can carry, in the order the page shows them. Each has its name in the language file, as topic_ and the code. */
+    public const TOPICS = ['lms', 'homework', 'wins', 'advice', 'random'];
     /** The orders the list can come in. */
     public const SORTS = ['new' => 'p.timecreated DESC, p.id DESC', 'top' => 'p.votes DESC, p.timecreated DESC, p.id DESC'];
 
@@ -109,15 +111,14 @@ final class board {
         return "($alias.state IN ('visible', 'deleted') OR $alias.userid = :$name)";
     }
 
-    /** One page of posts, newest or most upvoted first, from everyone or from one team. The pinned prompt is not among them. */
-    public static function load(string $sort = 'new', string $team = '', int $offset = 0): array {
+    /** One page of posts, newest or most upvoted first, all of them or those with one tag. The pinned prompt is not among them. */
+    public static function load(string $sort = 'new', string $topic = '', int $offset = 0): array {
         global $DB;
         $params = [];
         $where = 'p.parent = 0 AND p.pinned = 0 AND ' . self::seen('p', $params);
-        $teams = self::teams();
-        if (isset($teams[$team])) {
-            $where .= ' AND EXISTS (SELECT 1 FROM {local_ignite_member} m WHERE m.userid = p.userid AND m.houseid = :house)';
-            $params['house'] = $teams[$team]['id'];
+        if (in_array($topic, self::TOPICS, true)) {
+            $where .= ' AND p.topic = :topic';
+            $params['topic'] = $topic;
         }
         // A deleted post keeps its place only while it has a reply this person can see.
         $where .= " AND (p.state <> 'deleted' OR EXISTS (SELECT 1 FROM {local_ignite_forum} r
@@ -192,6 +193,7 @@ final class board {
                 'state' => (string)$row->state,
                 'title' => $gone ? '' : (string)$row->title,
                 'content' => $gone ? '' : (string)$row->content,
+                'topic' => $gone ? '' : (string)$row->topic,
                 // Only the writer and staff are ever given a post that is not visible, so only they read why.
                 'reason' => in_array($row->state, ['hidden', 'review'], true) ? (string)$row->reason : '',
                 'author' => $gone ? '' : ($author ? fullname($author) : get_string('someone', 'local_ignite_forum')),
@@ -269,9 +271,9 @@ final class board {
 
     /**
      * Write a post, or a reply when $parentid names a post. The answer carries a status the page has words for: ok (with
-     * the new post), notitle, empty, toolong, limited, gone, locked, paused or team.
+     * the new post), notitle, notopic, empty, toolong, limited, gone, locked, paused or team.
      */
-    public static function post(int $parentid, string $title, string $content, bool $pin = false): array {
+    public static function post(int $parentid, string $title, string $content, bool $pin = false, string $topic = ''): array {
         global $DB, $USER;
         self::require_enter();
         if (($standing = self::standing()) !== '') {
@@ -280,6 +282,11 @@ final class board {
         [$status, $title, $content] = self::words($parentid > 0, $title, $content);
         if ($status !== 'ok') {
             return ['status' => $status];
+        }
+        $topic = !$parentid && in_array($topic, self::TOPICS, true) ? $topic : null;
+        // Staff may leave the tag out, since the week's prompt needs none.
+        if (!$parentid && $topic === null && !self::staff()) {
+            return ['status' => 'notopic'];
         }
         // Replies go one level deep, under a post everyone can see.
         if ($parentid && !$DB->record_exists('local_ignite_forum', ['id' => $parentid, 'parent' => 0, 'state' => 'visible'])) {
@@ -293,7 +300,7 @@ final class board {
         // Saved and queued together, so a post never waits for a check that nobody asked for.
         $transaction = $DB->start_delegated_transaction();
         $id = (int)$DB->insert_record('local_ignite_forum', (object)['userid' => (int)$USER->id, 'parent' => $parentid,
-            'title' => $parentid ? null : $title, 'content' => $content, 'state' => $staff ? 'visible' : 'held', 'reason' => null,
+            'title' => $parentid ? null : $title, 'topic' => $topic, 'content' => $content, 'state' => $staff ? 'visible' : 'held', 'reason' => null,
             'staff' => (int)$staff, 'pinned' => 0, 'votes' => 0, 'timecreated' => $now, 'timemodified' => $now, 'timeedited' => 0, 'edits' => 0]);
         if (!$staff) {
             check::queue(self::find($id));
@@ -309,9 +316,9 @@ final class board {
 
     /**
      * Change the words of your own post. Sol reads a student's new words before anyone else sees them, so the post waits
-     * again, and from then on it says that it was edited. Upvotes and replies stay.
+     * again, and from then on it says that it was edited. Upvotes and replies stay. With no tag given, the post keeps its own.
      */
-    public static function edit(\stdClass $post, string $title, string $content): array {
+    public static function edit(\stdClass $post, string $title, string $content, string $topic = ''): array {
         global $DB, $USER;
         self::require_enter();
         // A post that Sol or an adult is still reading is left alone, so that no words go out unread.
@@ -326,8 +333,11 @@ final class board {
             return ['status' => $status];
         }
         $id = (int)$post->id;
-        // Saved with the same words: nothing changed, so nothing is checked again and nothing says "Edited".
+        $topic = !(int)$post->parent && in_array($topic, self::TOPICS, true) ? $topic : $post->topic;
+        // Saved with the same words: nothing is checked again and nothing says "Edited". A tag is not the writer's own words, so it changes at once.
         if ($title === (string)$post->title && $content === (string)$post->content) {
+            $DB->set_field('local_ignite_forum', 'topic', $topic, ['id' => $id]);
+            $post->topic = $topic;
             return ['status' => 'ok', 'post' => self::dress([$id => $post])[$id]];
         }
         $now = time();
@@ -338,7 +348,7 @@ final class board {
         // Changes are counted in runs: an hour without one starts the count again.
         $run = (int)$post->timeedited > $now - HOURSECS ? (int)$post->edits : 0;
         $transaction = $DB->start_delegated_transaction();
-        $DB->update_record('local_ignite_forum', (object)['id' => $id, 'title' => $post->parent ? null : $title, 'content' => $content,
+        $DB->update_record('local_ignite_forum', (object)['id' => $id, 'title' => $post->parent ? null : $title, 'topic' => $topic, 'content' => $content,
             'state' => $staff ? 'visible' : 'held', 'reason' => null, 'timemodified' => $now, 'timeedited' => $now, 'edits' => $run + 1]);
         if (!$staff) {
             check::queue(self::find($id));
@@ -409,7 +419,7 @@ final class board {
             $DB->update_record('local_ignite_forum_flag', (object)['id' => $flag->id, 'timesettled' => time(), 'settledby' => (int)($USER->id ?? 0)]);
         }
         if (!(int)$post->parent && $DB->record_exists('local_ignite_forum', ['parent' => $post->id])) {
-            $DB->update_record('local_ignite_forum', (object)['id' => $post->id, 'userid' => 0, 'title' => null, 'content' => null, 'reason' => null,
+            $DB->update_record('local_ignite_forum', (object)['id' => $post->id, 'userid' => 0, 'title' => null, 'topic' => null, 'content' => null, 'reason' => null,
                 'state' => 'deleted', 'staff' => 0, 'pinned' => 0, 'votes' => 0, 'timemodified' => time(), 'timeedited' => 0, 'edits' => 0]);
             return true;
         }

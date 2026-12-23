@@ -124,6 +124,7 @@ namespace {
     require $plugin . '/classes/campfire.php';
     require $plugin . '/classes/torchboard.php';
     require $plugin . '/classes/hall.php';
+    require $plugin . '/classes/ballot.php';
 
     $now = strtotime('2026-12-26 10:00');
     $make = static function(int $id, string $name, string $opens, string $closes, array $more = []): array {
@@ -131,7 +132,7 @@ namespace {
             'opens' => $opens ? strtotime($opens) : 0, 'closes' => $closes ? strtotime($closes) : 0, 'done' => false];
     };
     $hoodie = $make(1, 'The Hoodie Match', '2026-12-25', '2027-02-28 23:59', ['image' => 'hoodie',
-        'words' => 'Draw your best idea for the next Ignite hoodie, on paper or on a screen, and send us a picture of it. Votes are counted from students and staff. 1st place gets the hoodie, and 250 Embers, 2nd gets 150, 3rd gets 100, and everyone else who enters gets 50.']);
+        'words' => 'Draw your best idea for the next Ignite hoodie, on paper or on a screen, and send us a picture of it. Votes are counted from students and staff. 1st place gets the hoodie and 250 Embers, 2nd gets 150, 3rd gets 100, and everyone else who enters gets 50.']);
     $sticker = $make(2, 'Draw a Sol Sticker', '', '2027-01-10 23:59', ['words' => 'What is Sol up to today? Draw it and we’ll turn the winner into a sticker.']);
     $soon = $make(3, 'Weekend Hackathon', '2027-02-05 17:00', '2027-02-07 17:00', ['words' => 'Build something in one weekend, on your own or with friends.']);
     $always = $make(4, 'Teach Us Something', '', '');
@@ -139,6 +140,10 @@ namespace {
     $older = $make(6, 'Snowflake Code', '', '2026-12-01 23:59');
     $oldest = [$make(8, 'The Bookmark Match', '', '2026-11-20 23:59'), $make(9, 'The Campfire Story Match', '', '2026-11-05 23:59'),
         $make(10, 'The Logo Match', '', '2026-10-20 23:59')];
+    // A Match that has ended, with its entries up for vote, and one whose entries staff still have to look at.
+    $voting = ['stage' => 'vote', 'voted' => false, 'votecloses' => \local_ignite\ballot::deadline(strtotime('2026-12-25 09:00'))] + $make(11, 'The Tote Match', '', '2026-12-24 23:59', ['words' => 'Design a tote bag.']);
+    $waiting = ['stage' => 'soon', 'voted' => false] + $make(12, 'The Poster Match', '', '2026-12-25 23:59');
+    $counting = ['stage' => 'count', 'voted' => true] + $make(13, 'The Mug Match', '', '2026-12-10 23:59');
     $vote = $make(7, 'Vote for the Winning Sticker', '', '2026-12-31 23:59', ['vote' => true, 'words' => 'Three finalists, one sticker. Pick your favorite.']);
     $staff = [['label' => get_string('torchboard_new', 'local_ignite'), 'url' => '#'], ['label' => get_string('torchboard_newvote', 'local_ignite'), 'url' => '#']];
     $board = static fn(array $facts, array $links = []): array => \local_ignite\torchboard::board($facts, $links, $now);
@@ -148,24 +153,49 @@ namespace {
 
     if (in_array('--samples', $argv, true)) {
         // Made-up winners; the pictures are stand-ins from the website's own artwork.
-        $card = static fn(stdClass $row, bool $shared, string $picture, string $clan = ''): array => \local_ignite\hall::card($row, $shared, $picture, '#', $clan);
+        $card = static fn(stdClass $row, bool $shared, string $picture, string $clan = ''): array => \local_ignite\hall::card($row, $shared, $picture, $clan);
+        $event = static fn(string $match, string $month, array $winners): array => ['match' => $match, 'url' => '#', 'month' => $month, 'winners' => $winners];
         $empty = \local_ignite\hall::wall();
-        $wall = ['nobody' => '', 'halllead' => get_string('hall_lead', 'local_ignite'), 'winners' => [$card($won(3, 3, 'Maya', 'The Sticker Match', '2026-12-20'), true, '/sample/Sticker.jpg', 'forgelings'),
+        $wall = ['nobody' => '', 'halllead' => get_string('hall_lead', 'local_ignite'), 'events' => [$event('The Sticker Match', 'December 2026', [$card($won(3, 3, 'Maya', 'The Sticker Match', '2026-12-20'), true, '/sample/Sticker.jpg', 'forgelings'),
             $card($won(2, 2, 'Leo', 'The Sticker Match', '2026-12-20', 2), true, '/sample/Tote%20Bag.jpg', 'lanternlings'),
-            $card($won(1, 1, 'Ada', 'The Sticker Match', '2026-12-20', 3), true, '/sample/Notebook.jpg', 'candlelings'),
-            $card($won(4, 4, 'Sam', 'The Notebook Match', '2026-11-20'), false, '', 'forgelings')]] + $empty;
+            $card($won(1, 1, 'Ada', 'The Sticker Match', '2026-12-20', 3), true, '/sample/Notebook.jpg', 'candlelings')]),
+            $event('The Pin Match', 'November 2026', [$card($won(4, 4, 'Sam', 'The Pin Match', '2026-11-20'), false, '', 'forgelings'),
+            $card($won(5, 5, 'Kai', 'The Pin Match', '2026-11-20', 2), true, '/sample/Button%20Pin.jpg', 'forgelings'),
+            $card($won(6, 6, 'Alexandria', 'The Pin Match', '2026-11-20', 3), true, '/sample/Sticker.jpg')])]] + $empty;
         $pick = ['pick' => ['label' => get_string('hall_pick', 'local_ignite'), 'url' => '/matches?view=pick']];
-        $entry = static fn(int $id, string $name, string $image, array $notes = []): array => ['id' => $id, 'name' => $name,
+        $entry = static fn(int $id, string $name, string $image, array $notes = [], ?array $votes = null): array => ['id' => $id, 'name' => $name,
+            'votes' => $votes ? get_string('ballot_count', 'local_ignite', (object)$votes) : '', 'putup' => !$votes && !$notes, 'takedown' => (bool)$votes,
             'image' => $image, 'open' => '#', 'notes' => array_map(static fn(string $note): array =>
-                ['note' => get_string($note, 'local_ignite')], $notes)] + \local_ignite\hall::standing($id === 1 ? 1 : 0, [1]);
+                ['note' => get_string($note, 'local_ignite')], $notes)] + \local_ignite\hall::standing($id === 3 ? 3 : 0, [3]);
+        $votes = \local_ignite\ballot::score([1 => ['students' => 18, 'staff' => 3], 2 => ['students' => 12, 'staff' => 1], 3 => ['students' => 6, 'staff' => 1]]);
+        $page = static function(string $match, string $back, int $choice, array $files): array {
+            $cards = [];
+            foreach ($files as $index => $file) {
+                $cards[] = \local_ignite\ballot::card($index + 1, $index + 1, ['/sample/' . $file], $index + 1 === $choice, $index === 3, (bool)$choice);
+            }
+            return ['title' => get_string('ballot_title', 'local_ignite', $match), 'lead' => get_string('ballot_lead', 'local_ignite'), 'sure' => get_string('ballot_suretext', 'local_ignite', '#'), 'back' => '/matches?view=' . $back,
+                'action' => '#', 'sesskey' => '', 'entries' => $cards];
+        };
+        $merch = ['Tote%20Bag.jpg', 'Sticker.jpg', 'Notebook.jpg', 'Button%20Pin.jpg'];
+        $drawn = ['hoodie-1.svg', 'hoodie-2.svg', 'hoodie-3.svg', 'hoodie-4.svg'];
+        // The Hoodie Match in March, after its deadline.
+        $march = strtotime('2027-03-02 10:00');
+        $closed = ['stage' => 'vote', 'voted' => false, 'votecloses' => \local_ignite\ballot::deadline(strtotime('2027-03-01 09:00'))] + $hoodie;
+        $after = static fn(array $facts): array => \local_ignite\torchboard::board($facts, [], $march);
         echo json_encode(['one' => $board([$hoodie]) + $empty, 'entered' => $board([['done' => true] + $hoodie]) + $empty,
-            'full' => $board([$hoodie, $sticker, $soon, $always, $ended, $older, $vote, ...$oldest]) + $wall, 'empty' => $board([]) + $empty,
-            'staff' => $board([$hoodie, $pick + $ended], $staff) + $wall,
+            'full' => $board([$hoodie, $sticker, $soon, $always, $ended, $older, $voting, ...$oldest]) + $wall, 'empty' => $board([]) + $empty,
+            'staff' => $board([$hoodie, $pick + $voting, $pick + $waiting, $pick + $ended], $staff) + ['events' => array_slice($wall['events'], 0, 1)] + $wall,
+            'voted' => $board([$hoodie, $sticker, ['voted' => true] + $voting]) + $wall,
+            'ballot' => $page('The Tote Match', 'full', 0, $merch), 'ballotvoted' => $page('The Tote Match', 'voted', 2, $merch),
+            'hoodievote' => $after([$closed]) + $empty, 'hoodieballot' => $page('The Hoodie Match', 'hoodievote', 0, $drawn),
+            'hoodievoted' => $page('The Hoodie Match', 'hoodiedone', 2, $drawn), 'hoodiedone' => $after([['voted' => true] + $closed]) + $empty,
+            'hoodiecount' => $after([['stage' => 'count', 'voted' => true] + $hoodie]) + $empty,
             'pick' => ['title' => get_string('hall_pick', 'local_ignite'), 'intro' => get_string('hall_pick_intro', 'local_ignite',
-                    (object)['title' => 'The Sticker Match', 'first' => 250, 'second' => 150, 'third' => 100, 'entry' => 50]),
+                    (object)['title' => 'The Tote Match', 'first' => 250, 'second' => 150, 'third' => 100, 'entry' => 50]),
                 'back' => '/matches?view=staff', 'none' => '', 'action' => '#', 'sesskey' => '', 'entries' => [
-                    $entry(1, 'Maya Sample', '/sample/Sticker.jpg'), $entry(2, 'Leo Sample', '/sample/Button%20Pin.jpg', ['hall_noshare']),
-                    $entry(3, 'Ada Sample', '', ['hall_nopicture'])]]]);
+                    $entry(1, 'Maya Sample', '/sample/Tote%20Bag.jpg', [], $votes[1]), $entry(2, 'Leo Sample', '/sample/Sticker.jpg', [], $votes[2]),
+                    $entry(3, 'Kai Sample', '/sample/Notebook.jpg', [], $votes[3]), $entry(4, 'Alexandria Sample', '/sample/Button%20Pin.jpg'),
+                    $entry(5, 'Sam Sample', '/sample/Sticker.jpg', ['hall_noshare']), $entry(6, 'Ada Sample', '', ['hall_nopicture'])]]]);
         exit(0);
     }
 
@@ -181,6 +211,8 @@ namespace {
         'Three are on the board at a time and the arrows flip to the rest');
     check(!$board([$hoodie, $sticker, $vote])['openmore'], 'Three or fewer need no arrows');
     $by = array_column($all['open'], null, 'id');
+    check($by[1]['when'] === "Enter by February\u{A0}28 at\u{A0}11:59\u{A0}PM\u{A0}PT", 'A date breaks nowhere but before its "at"');
+    $by = array_map(static fn(array $match): array => ['when' => str_replace("\u{A0}", ' ', $match['when'])] + $match, $by);
     check($by[1]['when'] === 'Enter by February 28 at 11:59 PM PT' && $by[1]['action'] === 'Enter Match' && !$by[1]['quiet'], 'An open challenge gives its deadline and asks for an entry');
     check($by[3]['when'] === 'Opens February 5 at 5:00 PM PT' && $by[3]['action'] === 'See Match' && $by[3]['quiet'], 'One still to open says when, and does not ask for an entry');
     check($by[4]['when'] === 'Open Now', 'A challenge with no dates is open');
@@ -193,28 +225,63 @@ namespace {
     check(\local_ignite\torchboard::board([$hoodie], [], $hoodie['closes'])['open'] === [], 'A challenge comes off the board at its deadline');
     $closed = \local_ignite\torchboard::board([$vote], [], $vote['closes']);
     check(!$closed['open'] && !$closed['past'], 'A vote that has closed comes down altogether');
+    // The vote on a Match that has ended is on the Match's own card.
+    $ballots = $board([$hoodie, $waiting, $voting, $counting, $ended]);
+    check(array_column($ballots['open'], 'id') === [13, 11, 12, 1] && array_column($ballots['past'], 'id') === [5],
+        'A Match that has ended stays on the board as a vote until first place is given');
+    [$over, $on, $before] = $ballots['open'];
+    check([$on['vote'], $on['kind'], $on['name'], str_replace("\u{A0}", ' ', $on['when']), $on['action'], $on['quiet'], $on['prize'], $on['url']] ===
+        [true, 'Vote', 'The Tote Match', 'Vote by January 8 at 11:59 PM PT', 'Cast Vote', false, '', '/local/ignite/ballot.php'], 'Its card asks for a vote and leads to the entries');
+    check([$before['vote'], $before['when'], $before['action'], $before['quiet'], $before['url']] === [true, 'Voting Opens Soon', 'See Match', true, '#12'],
+        'Until staff put entries up, its card says that voting opens soon');
+    check([$over['when'], $over['action'], $over['quiet'], $over['url'], $over['status']] === ['Winners Coming Soon', 'See Match', true, '#13', 'You Voted!'],
+        'Once voting has closed its card says that the winners are next');
+    check(\local_ignite\ballot::deadline(strtotime('2027-03-01 00:01')) === strtotime('2027-03-15 23:59') &&
+        \local_ignite\ballot::deadline(strtotime('2027-03-01 23:58')) === strtotime('2027-03-15 23:59'), 'Voting closes two weeks later at 11:59 PM, over the change of clocks too');
+    $mine = $board([['voted' => true] + $voting])['open'][0];
+    check([$mine['status'], $mine['action'], $mine['quiet']] === ['You Voted!', 'See My Vote', true], 'Someone who voted on the entries is told so');
+    $score = static fn(array $votes): array => array_column(\local_ignite\ballot::score(array_map(static fn(array $one): array =>
+        ['students' => $one[0], 'staff' => $one[1]], $votes)), 'score');
+    check($score([[90, 0], [10, 2]]) === [45, 55], 'Students and staff count for half each, however many of them vote');
+    check($score([[3, 0], [1, 0]]) === [75, 25] && $score([[0, 1], [0, 3]]) === [25, 75], 'While only one side has voted the score is that side’s');
+    check($score([[0, 0], [0, 0]]) === [0, 0] && $score([]) === [], 'No votes, no score');
+    $cards = [\local_ignite\ballot::card(8, 1, ['a', 'b'], false, false, false), \local_ignite\ballot::card(9, 2, ['c'], true, false, true), \local_ignite\ballot::card(10, 3, ['d'], false, true, false)];
+    check(!\local_ignite\ballot::card(8, 1, ['a'], false, false, true)['canvote'], 'After a vote no entry has a button any more');
+    check(array_column($cards, 'canvote') === [true, false, false] && array_column($cards, 'tag') === ['', 'Your Vote', 'Your Entry'] &&
+        array_column($cards, 'chosen') === [false, true, false] &&
+        array_column($cards, 'name') === ['Entry 1', 'Entry 2', 'Entry 3'], 'Entries go by number, and nobody can vote for their own');
+    preg_match_all('/\{\{[#^\/]?(\w+)\}\}/', preg_replace('/\{\{!.*?\}\}/s', '', file_get_contents($plugin . '/templates/ballot.mustache')), $tags);
+    check(!array_diff($tags[1], ['title', 'lead', 'sure', 'back', 'action', 'sesskey', 'entries', 'picture', 'str', 'js', ...array_keys($cards[0])]), 'The voting page asks for nothing it is not given');
+    check(!\local_ignite\ballot::installed() && \local_ignite\ballot::allowed(1, '1.jpg') === null, 'Nothing is served before the tables are there');
     $none = $board([]);
     check($none['empty'] !== '' && !$none['haspast'], 'An empty board says so');
 
     // Every value the template prints is one the board supplies.
     preg_match_all('/\{\{[#^\/]?(\w+)\}\}/', preg_replace('/\{\{!.*?\}\}/s', '', file_get_contents($plugin . '/templates/torchboard.mustache')), $tags);
-    $given = array_merge(array_keys($all), array_keys($all['open'][0]), array_keys($all['past'][0]), ['label', 'js'],
-        array_keys(\local_ignite\hall::wall()), array_keys(\local_ignite\hall::card($won(1, 1, 'Maya', 'The Sticker Match', '2026-12-20'), true, 'x', '#')));
+    $given = array_merge(array_keys($all), array_keys($all['open'][0]), array_keys($all['past'][0]), ['label', 'js', 'staffpick'],
+        array_keys(\local_ignite\hall::wall()), array_keys(\local_ignite\hall::card($won(1, 1, 'Maya', 'The Sticker Match', '2026-12-20'), true, 'x')), ['match', 'month', 'winners']);
     check(!array_diff($tags[1], $given), 'The template asks for nothing the board does not give');
     // The Hall of Flames.
     $DB->rows = [4 => $won(4, 14, 'Maya', 'The Sticker Match', '2026-12-20', 1, 2), 3 => $won(3, 13, 'Leo', 'The Poem Match', '2026-12-10'),
         2 => $won(2, 12, 'Sam', 'The Tote Match', '2026-12-01', 1, 3), 1 => $won(1, 11, 'Ada', 'The Logo Match', '2026-11-20')];
     $DB->answers = [14 => 'Yes, I give permission', 13 => 'Yes, I give permission', 12 => 'No, I do not give permission'];
+    $DB->rows[7] = $won(7, 15, 'Kai', 'The Sticker Match', '2026-12-20', 2);
+    $DB->rows[7]->cmid = 4;
     $wall = \local_ignite\hall::wall();
-    check($wall['nobody'] === '' && array_column($wall['winners'], 'match') === ['The Sticker Match', 'The Poem Match', 'The Tote Match', 'The Logo Match'],
+    check(array_map('count', array_column($wall['events'], 'winners')) === [2, 1, 1, 1] && $wall['events'][0]['month'] === 'December 2026',
+        'The winners of a Match are together under its name');
+    unset($DB->rows[7]);
+    $wall = \local_ignite\hall::wall();
+    check($wall['nobody'] === '' && array_column($wall['events'], 'match') === ['The Sticker Match', 'The Poem Match', 'The Tote Match', 'The Logo Match'],
         'Every winner has a card');
-    check($wall['winners'][0]['name'] === 'Maya' && $wall['winners'][0]['picture'] !== '' && $wall['winners'][0]['month'] === 'December 2026',
+    check(array_column($wall['events'], 'url') === ['/mod/assign/view.php?id=4', '', '', ''],
+        'A Match’s name leads to it only for someone who may open it');
+    $wall['winners'] = array_merge(...array_column($wall['events'], 'winners'));
+    check($wall['winners'][0]['name'] === 'Maya' && $wall['winners'][0]['picture'] !== '',
         'With permission a winner is there by first name, with their work');
     check(array_column($wall['winners'], 'clan') === ['Forgelings', '', '', ''] && $wall['winners'][0]['crest'] === '/campfire/forgelings-medal.png',
         'A winner’s clan is there with its crest, but not for someone with no clan or no permission');
     check($wall['winners'][1]['name'] === 'Leo' && $wall['winners'][1]['picture'] === '', 'A winning entry with no picture still has its winner');
-    check(array_column($wall['winners'], 'url') === ['/mod/assign/view.php?id=4', '', '', ''],
-        'A Match’s name leads to it only for someone who may open it');
     foreach ([2 => 'said no', 3 => 'never answered'] as $index => $who) {
         check($wall['winners'][$index]['name'] === 'A Secret Torchbearer' && $wall['winners'][$index]['picture'] === '' &&
             !preg_match('/Sam|Ada/', json_encode($wall['winners'][$index])), "Someone who $who is not named or shown");
@@ -222,20 +289,21 @@ namespace {
     check(\local_ignite\hall::allowed(4) !== null && \local_ignite\hall::allowed(2) === null && \local_ignite\hall::allowed(1) === null &&
         \local_ignite\hall::allowed(99) === null, 'The address of a picture answers only while the permission is a yes');
     $DB->answers[14] = 'No, I do not give permission';
-    check(\local_ignite\hall::wall()['winners'][0]['name'] === 'A Secret Torchbearer' && \local_ignite\hall::allowed(4) === null,
+    check(\local_ignite\hall::wall()['events'][0]['winners'][0]['name'] === 'A Secret Torchbearer' && \local_ignite\hall::allowed(4) === null,
         'Changing the answer to no takes the name and the work down');
 
     $DB->rows[5] = $won(5, 14, 'Maya', 'The Pin Match', '2026-12-21', 2);
     $DB->rows[6] = $won(6, 15, 'Kai', 'The Pin Match', '2026-12-21', 3);
     $DB->entered = [14 => 1, 16 => 2];
     $first = \local_ignite\hall::standing(0, []);
-    check(array_column($first['places'], 'name') === ['1st Place', '2nd Place', '3rd Place'] && array_column($first['places'], 'chosen') === [true, false, false] &&
-        !$first['place'], 'An entry with no place can be given any of the three, first place to begin with');
-    check(array_column(\local_ignite\hall::standing(0, [12 => '1', 14 => '2'])['places'], 'chosen') === [false, false, true], 'The next open place is chosen for staff');
+    check(array_column($first['places'], 'label') === ['1st Place', '2nd Place', '3rd Place'] && $first['canplace'] && !$first['place'],
+        'An entry with no place can be given any of the three');
+    check(array_column(\local_ignite\hall::standing(0, [12 => '1', 14 => '2'])['places'], 'number') === [3] &&
+        !\local_ignite\hall::standing(0, [12 => '1', 14 => '2', 15 => '3'])['canplace'], 'Only the places still open are offered');
     $third = \local_ignite\hall::standing(3, [11 => '3']);
     check([$third['tag'], $third['places']] === ['3rd Place', []] &&
         \local_ignite\hall::standing(1, [11 => '1'])['tag'] === 'Torchbearer', 'An entry with a place says which, and can have it taken back');
-    $places = array_map(static fn(int $place): array => \local_ignite\hall::card($won(1, 1, 'Ada', 'The Pin Match', '2026-12-21', $place), $place !== 3, 'x', '#'), [1, 2, 3]);
+    $places = array_map(static fn(int $place): array => \local_ignite\hall::card($won(1, 1, 'Ada', 'The Pin Match', '2026-12-21', $place), $place !== 3, 'x'), [1, 2, 3]);
     check(array_column($places, 'place') === [1, 2, 3] && array_column($places, 'tag') === ['Torchbearer', '2nd Place', '3rd Place'] &&
         array_column($places, 'name') === ['Ada', 'Ada', 'A Secret Winner'] && $places[2]['picture'] === '', 'Each card says its place, and only first place is called the Torchbearer');
     check(\local_ignite\hall::embers(12) === 250 && \local_ignite\hall::embers(15) === 100 && \local_ignite\hall::embers(16) === 100 && \local_ignite\hall::embers(99) === 0,

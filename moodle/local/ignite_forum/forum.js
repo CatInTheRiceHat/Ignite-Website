@@ -1,4 +1,4 @@
-// Sparks, the high school forum. Plain script, no build step, small on slow data.
+// The high school forum on the Campfire page. Plain script, no build step, small on slow data.
 (function () {
     'use strict';
     const source = document.getElementById('ignite-forum-data');
@@ -17,8 +17,10 @@
     const B = 'ignite-forum__';
     const teams = {};
     data.teams.forEach(team => { teams[team.code] = team; });
+    const topics = {};
+    data.topics.forEach(topic => { topics[topic.code] = topic.name; });
     // loaded: posts the server has handed over, which is where "Show More Posts" carries on from.
-    const state = {sort: 'new', team: '', loaded: 0, waiting: {}, timer: null, turn: 0};
+    const state = {sort: 'new', topic: '', loaded: 0, waiting: {}, timer: null, turn: 0};
 
     // Everything a person wrote goes in as text, never as HTML.
     function el(tag, attributes, children) {
@@ -235,7 +237,7 @@
 
     // Change your own post where it stands: its words turn into boxes with the words in them.
     function openEdit(node, p) {
-        const parts = [':scope > h2', ':scope > .' + B + 'words', ':scope > .' + B + 'more-words', ':scope > .' + B + 'actions'].map(name => node.querySelector(name)).filter(part => part && !part.hidden);
+        const parts = [':scope > h3', ':scope > .' + B + 'words', ':scope > .' + B + 'more-words', ':scope > .' + B + 'actions'].map(name => node.querySelector(name)).filter(part => part && !part.hidden);
         const form = composer({post: p, done: changed => {
             fill(node, changed);
             say(changed.state === 'held' ? T.held : T.saved);
@@ -301,10 +303,11 @@
                 p.tag ? el('span', {'class': B + 'tag', text: p.tag}) : null,
                 team ? el('span', {'class': B + 'team', 'data-team': p.team}, [el('img', {src: team.flame, alt: '', width: '14', height: '20'}), el('span', {text: team.name})]) : null,
                 el('time', {datetime: new Date(p.time * 1000).toISOString(), title: p.date, text: ago(p.time) || p.date}),
-                p.edited ? el('span', {'class': B + 'soft', text: T.edited}) : null
+                p.edited ? el('span', {'class': B + 'soft', text: T.edited}) : null,
+                topics[p.topic] ? el('span', {'class': B + 'topic', text: topics[p.topic]}) : null
             ])]));
             if (p.title) {
-                node.appendChild(el('h2', {dir: 'auto', text: p.title}));
+                node.appendChild(el('h3', {dir: 'auto', text: p.title}));
             }
             if (p.content) {
                 const words = el('p', {'class': B + 'words', dir: 'auto', text: p.content});
@@ -399,6 +402,13 @@
                 title.value = editing.title;
             }
         }
+        let topic = editing ? editing.topic : '';
+        const pick = key => {
+            topic = key;
+            press(tags, key);
+            complain(form, '');
+        };
+        const tags = reply ? null : choices(T.topic_label, data.topics.map(item => ({key: item.code, name: item.name})), topic, pick);
         const left = el('span', {'class': B + 'left', 'aria-live': 'polite'});
         const pin = data.staff && !reply && !editing ? el('input', {type: 'checkbox', id: id + '-pin'}) : null;
         const send = el('button', {type: 'submit', 'class': B + 'go', text: editing ? T.save : reply ? T.reply_post : T.post});
@@ -423,11 +433,16 @@
                 (missing === 'notitle' ? title : box).focus();
                 return;
             }
+            if (tags && !topic && !data.staff) {
+                complain(form, T.error_notopic);
+                tags.querySelector('button').focus();
+                return;
+            }
             if (send.disabled) {
                 return;
             }
             send.disabled = true;
-            const words = {title: title ? title.value : '', content: box.value};
+            const words = {title: title ? title.value : '', content: box.value, topic: topic};
             (editing ? call('edit', Object.assign({id: editing.id}, words))
                 : call('post', Object.assign({parent: options.parent || 0, pin: !!pin && pin.checked}, words))).then(result => {
                 send.disabled = false;
@@ -439,6 +454,7 @@
                     box.value = '';
                     if (title) {
                         title.value = '';
+                        pick('');
                     }
                     grow();
                 }
@@ -447,8 +463,12 @@
                 send.disabled = false;
                 complain(form, T.error_failed);
             });
-        }}}, [field]);
+        }}}, [tags ? el('div', {'class': B + 'tags-row'}, [el('span', {'aria-hidden': 'true', text: T.topic_label}), tags]) : null, field]);
         form.begin = () => {
+            // Someone looking at one tag most likely writes about it.
+            if (tags && !topic) {
+                pick(state.topic);
+            }
             grow();
             (title || box).focus();
         };
@@ -518,11 +538,11 @@
     const foot = el('div', {'class': B + 'foot'}, [more]);
     const choices = (label, items, chosen, pick) => el('div', {'class': B + 'choices', role: 'group', 'aria-label': label}, items.map(item =>
         el('button', {type: 'button', 'aria-pressed': String(item.key === chosen), 'data-key': item.key, on: {click: () => pick(item.key)}},
-            [item.flame ? el('img', {src: item.flame, alt: '', width: '14', height: '20'}) : null, el('span', {text: item.name})])));
+            [el('span', {text: item.name})])));
     const press = (group, key) => Array.from(group.children).forEach(choice => choice.setAttribute('aria-pressed', String(choice.dataset.key === key)));
-    const byteam = choices(T.teams, [{key: '', name: T.everyone}].concat(data.teams.map(team => ({key: team.code, name: team.name, flame: team.flame}))), '', key => {
-        state.team = key;
-        press(byteam, key);
+    const bytopic = choices(T.topics, [{key: '', name: T.all}].concat(data.topics.map(topic => ({key: topic.code, name: topic.name}))), '', key => {
+        state.topic = key;
+        press(bytopic, key);
         load(0);
     });
     const bysort = choices(T.sort, ['new', 'top'].map(key => ({key: key, name: T['sort_' + key]})), 'new', key => {
@@ -532,7 +552,7 @@
     });
 
     function tidy() {
-        empty.textContent = state.team ? T.empty_team : T.empty;
+        empty.textContent = state.topic ? T.empty_topic : T.empty;
         empty.hidden = list.children.length > 0;
         list.hidden = !list.children.length;
     }
@@ -558,7 +578,7 @@
         const turn = ++state.turn;
         more.disabled = true;
         complain(foot, '');
-        call('load', {sort: state.sort, team: state.team, offset: offset}).then(result => {
+        call('load', {sort: state.sort, topic: state.topic, offset: offset}).then(result => {
             if (turn === state.turn) {
                 more.disabled = false;
                 show(result, offset === 0);
@@ -615,7 +635,7 @@
         root.appendChild(el('p', {'class': B + 'over', text: T.prompt}));
         root.appendChild(card(data.prompt));
     }
-    root.appendChild(el('div', {'class': B + 'bar'}, [byteam, bysort]));
+    root.appendChild(el('div', {'class': B + 'bar'}, [bytopic, bysort]));
     root.appendChild(empty);
     root.appendChild(list);
     root.appendChild(foot);

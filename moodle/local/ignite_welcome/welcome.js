@@ -1,4 +1,4 @@
-// The welcome screen on a person's first visit to Home, then a tour of the fuse, badges, Courses, Campfire and Shop.
+// The welcome screen on a person's first visit to Home, then a tour of the fuse, badges, Courses, Campfire, Matches and Shop.
 (function () {
     'use strict';
     var source = document.getElementById('ignite-welcome-data');
@@ -7,7 +7,7 @@
 
     var data = JSON.parse(source.textContent), words = data.words;
     var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var TABS = { courses: 'local_ignite_explore', campfire: 'local_ignite_passport', shop: 'local_ignite_shop' };
+    var TABS = { courses: 'local_ignite_explore', campfire: 'local_ignite_passport', matches: 'local_ignite_torchboard', shop: 'local_ignite_shop' };
     var SVG = 'http://www.w3.org/2000/svg';
     var asleep = [];
 
@@ -215,10 +215,10 @@
         return copy;
     }
 
-    // A look inside a tab: a small picture of its page with three examples, which a camera moves in on one after the other.
+    // A look inside a tab: a small picture of its page with up to three examples, which a camera moves in on one after the other.
     function look(step) {
         var box = make('div', 'iw-look iw-look--' + step.key), page = make('div', 'iw-page'), row = make('div', 'iw-row');
-        var fires = [], camera = { on: false }, view = { s: 1, x: 0, y: 0 }, at = null;
+        var fires = [], sheets = [], camera = { on: false }, view = { s: 1, x: 0, y: 0 }, at = null;
         function picture(src, cls) {
             var node = make('img', cls);
             node.src = src;
@@ -229,6 +229,12 @@
         page.appendChild(make('div', 'iw-page__title', step.title));
         step.look.items.forEach(function (item) {
             var node = make('div', 'iw-item'), note;
+            row.appendChild(node);
+            if (step.look.vote) {
+                // A Match is a sheet of its own, under the pin.
+                node = node.appendChild(make('div', 'iw-sheet'));
+                sheets.push(node);
+            }
             if (step.look.logs) {
                 var fire = make('div', 'iw-fire');
                 fire.appendChild(picture(item.image, 'iw-fire__flame'));
@@ -242,9 +248,9 @@
             if (item.note) {
                 note = make('span', '', item.note);
                 if (step.look.icon) { note.insertBefore(picture(step.look.icon, 'iw-item__icon'), note.firstChild); }
+                if (step.look.vote) { note.appendChild(make('b', 'iw-vote', step.look.vote)); }
                 node.appendChild(note);
             }
-            row.appendChild(node);
         });
         page.appendChild(row);
         box.appendChild(page);
@@ -272,6 +278,8 @@
                 if (part === 1 && done) { done(); }
             });
         }
+        // The first Match ends: its white sheet fades into the navy vote on its entries, as on the real board.
+        function turn() { sheets[0].classList.add('iw-sheet--vote'); }
         function burn(sizes) { fires.forEach(function (fire, n) { fire.style.setProperty('--size', sizes[n]); }); }
         return {
             box: box,
@@ -288,16 +296,22 @@
                     set(frame(row));
                     return;
                 }
+                // One example on its own is already large, so the whole page stays in view.
+                if (items.length < 2) {
+                    if (sheets.length) { after(1500, show, turn); }
+                    return;
+                }
                 show.undo = function () { camera.on = false; };
                 (function next(n) {
                     if (n < items.length) {
                         move(items[n], n ? 750 : 900, function () {
                             if (fires[n]) { fires[n].style.setProperty('--size', .85); }
-                            after(fires[n] ? 1150 : 1000, show, function () { next(n + 1); });
+                            if (sheets.length && !n) { after(900, show, turn); }
+                            after(sheets.length && !n ? 3200 : fires[n] ? 1150 : 1000, show, function () { next(n + 1); });
                         });
                         return;
                     }
-                    // The camera moves back out to all three. The Campfires then race, and any of them can win.
+                    // The camera moves back out to all of them. The Campfires then race, and any of them can win.
                     move(row, 900);
                     if (fires.length) {
                         [[1, .6, .75], [.65, 1, .8], [.8, .7, 1], [.9, .9, .9]].forEach(function (sizes, turn) {

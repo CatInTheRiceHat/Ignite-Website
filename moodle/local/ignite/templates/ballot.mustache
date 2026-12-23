@@ -1,0 +1,58 @@
+{{!
+    @template local_ignite/ballot
+    The entries of a Match that has ended, to vote on. No names. Example context (json):
+    {"title":"Vote for The Hoodie Match","lead":"You have one vote.","sure":"This is your vote for #.","back":"#","action":"#","sesskey":"x",
+     "entries":[{"id":1,"name":"Entry 1","pictures":[{"picture":"#"}],"chosen":false,"tag":"","canvote":true,"label":"Vote for Entry 1"}]}
+}}
+<div class="ignite-torchboard">
+    <div class="ignite-torchboard__inner">
+        <header class="ignite-torchboard__head">
+            <h1>{{title}}</h1>
+            <p>{{lead}}</p>
+            <p><a href="{{back}}">{{#str}}hall_back, local_ignite{{/str}}</a></p>
+        </header>
+        <ul class="ignite-hall__cards ignite-ballot">
+            {{#entries}}
+            <li class="ignite-hall__card{{#chosen}} ignite-ballot__chosen{{/chosen}}">
+                <div class="ignite-ballot__pictures">{{#pictures}}<img src="{{picture}}" alt="{{name}}" loading="lazy">{{/pictures}}</div>
+                <div class="ignite-hall__words">
+                    {{#tag}}<strong class="ignite-hall__tag">{{tag}}</strong>{{/tag}}
+                    <h2>{{name}}</h2>
+                    {{#canvote}}
+                    <form method="post" action="{{action}}">
+                        <input type="hidden" name="sesskey" value="{{sesskey}}">
+                        <input type="hidden" name="entry" value="{{id}}">
+                        <button type="submit" class="ignite-torchboard__go" aria-label="{{label}}">{{#str}}ballot_vote, local_ignite{{/str}}</button>
+                    </form>
+                    {{/canvote}}
+                </div>
+            </li>
+            {{/entries}}
+        </ul>
+        <dialog class="ignite-ballot__sure" aria-labelledby="ignite-ballot-sure" data-words="{{sure}}">
+            <h2 id="ignite-ballot-sure">{{#str}}ballot_sure, local_ignite{{/str}}</h2>
+            <p></p>
+            <form method="dialog">
+                <button value="" class="ignite-torchboard__go ignite-torchboard__go--quiet">{{#str}}ballot_goback, local_ignite{{/str}}</button>
+                <button value="yes" class="ignite-torchboard__go">{{#str}}ballot_vote, local_ignite{{/str}}</button>
+            </form>
+        </dialog>
+    </div>
+</div>
+{{#js}}
+// A vote cannot be changed, so it is sent only after a yes.
+const sure = document.querySelector('.ignite-ballot__sure');
+let chosen = null;
+document.querySelectorAll('.ignite-ballot form').forEach(form => form.addEventListener('submit', event => {
+    event.preventDefault();
+    chosen = form;
+    sure.returnValue = '';
+    sure.querySelector('p').textContent = sure.dataset.words.replace('#', form.closest('li').querySelector('h2').textContent);
+    sure.showModal();
+}));
+sure.addEventListener('close', () => {
+    if (sure.returnValue === 'yes') {
+        chosen.submit();
+    }
+});
+{{/js}}

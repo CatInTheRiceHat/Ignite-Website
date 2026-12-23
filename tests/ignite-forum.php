@@ -1,5 +1,5 @@
 <?php
-// Checks the Ignite forum plugin (Sparks) without a Moodle site: the plugin's own classes run against small stand-ins for
+// Checks the Ignite forum plugin without a Moodle site: the plugin's own classes run against small stand-ins for
 // the Moodle functions they call. Its tables are built from db/install.xml in an SQLite database, so the SQL it sends is
 // really run. Sol is a stand-in that gives the answer a check asks for. Run with: php tests/ignite-forum.php
 // A preview page can include this file with IGNITE_FORUM_PREVIEW defined to use the pretend site without the checks.
@@ -8,13 +8,6 @@ namespace core\event {
         public int $objectid = 0;
     }
     final class user_deleted extends base {
-    }
-}
-
-namespace core\hook\navigation {
-    final class primary_extend {
-        public function __construct(public object $primaryview) {
-        }
     }
 }
 
@@ -113,14 +106,6 @@ namespace local_ignite_comments {
     final class thread {
         public static function tags(): array {
             return ['cofounder' => 'Co-Founder'];
-        }
-    }
-}
-
-namespace local_ignite {
-    final class navigation {
-        public static function items(): array {
-            return ['local_ignite' => ['label' => 'Home']];
         }
     }
 }
@@ -371,10 +356,10 @@ namespace {
         }
     }
     final class moodle_url {
-        public function __construct(public string $path, public array $params = []) {
+        public function __construct(public string $path, public array $params = [], public ?string $anchor = null) {
         }
         public function out(bool $escaped = true): string {
-            return WWWROOT . $this->path . ($this->params ? '?' . http_build_query($this->params) : '');
+            return WWWROOT . $this->path . ($this->params ? '?' . http_build_query($this->params) : '') . ($this->anchor === null ? '' : '#' . $this->anchor);
         }
     }
     final class user_picture {
@@ -406,14 +391,17 @@ namespace {
             return mb_strtolower($text, 'UTF-8');
         }
     }
-    final class navigation_node {
-        public const TYPE_CUSTOM = 60;
-        public static function create($text, $action = null, $type = null, $short = null, $key = null): stdClass {
-            return (object)['text' => $text, 'url' => $action->path, 'key' => $key];
-        }
-    }
     final class moodle_page {
         public $context = null;
+        public object $requires;
+        public function __construct() {
+            $this->requires = new class {
+                public array $sheets = [];
+                public function css(moodle_url $url): void {
+                    $this->sheets[] = $url->path;
+                }
+            };
+        }
     }
     final class fake_output {
         public function image_url(string $name, string $component): moodle_url {
@@ -570,6 +558,10 @@ namespace {
     /** What the page gets back from a service: the answer, checked against what the service says it returns. */
     function call(string $name, ...$arguments): array {
         $class = 'local_ignite_forum\\external\\' . $name;
+        // Most checks are not about tags, so a post that names none carries one here.
+        if ($name === 'post' && count($arguments) === 4 && !$arguments[0]) {
+            $arguments[] = 'random';
+        }
         return fit($class::execute_returns(), $class::execute(...$arguments), 'answer');
     }
     /** Sol reads the post, and answers as told. */
@@ -642,30 +634,25 @@ namespace {
         if (!$may && $id > 1) {
             check($who . ' gets nothing from any service', refused(fn() => call('load', 'new', '', 0)) && refused(fn() => call('replies', 1))
                 && refused(fn() => call('post', 0, 'Hi', '', false)) && refused(fn() => call('states', [1])));
-            $html = page::board();
-            check($who . ' sees who it is for, and no posts', str_contains($html, 'Sparks Is for High Schoolers') && !str_contains($html, 'ignite-forum-data'));
+            check($who . ' has nothing of it on the Campfire page', page::section() === '' && $PAGE->requires->sheets === []);
         }
     }
     $config['local_ignite_forum']['enabled'] = 0;
     be(5);
-    check('switched off, nobody comes in', !board::can_enter() && refused(fn() => call('load', 'new', '', 0)));
+    check('switched off, nobody comes in', !board::can_enter() && page::section() === '' && refused(fn() => call('load', 'new', '', 0)));
     $config['local_ignite_forum']['enabled'] = 1;
-    $bar = new class {
-        public array $nodes = ['local_ignite_shop' => 1];
-        public array $added = [];
-        public function get(string $key) {
-            return $this->nodes[$key] ?? false;
-        }
-        public function add_node(object $node, ?string $before = null): void {
-            $this->added[] = [$node->text, $before];
-        }
-    };
-    be(9);
-    page::tab(new \core\hook\navigation\primary_extend($bar));
-    check('the tab stays away from people it is not for', $bar->added === []);
     be(5);
-    page::tab(new \core\hook\navigation\primary_extend($bar));
-    check('the tab stands before the Shop', $bar->added === [['Sparks', 'local_ignite_shop']]);
+    check('a high schooler has it on the Campfire page, with its styles', str_contains(page::section(), 'id="forum"') && $PAGE->requires->sheets === ['/local/ignite_forum/forum.css']);
+    be(8);
+    check('and so does one who has not picked a Campfire, who also reads what it is', str_contains(page::section(), 'id="forum"') && str_contains(page::intro(true), 'Talk with high schoolers'));
+    be(9);
+    check('a 7th grader reads about the teams instead, with nothing about the forum', page::section() === '' && str_contains(page::intro(false), '>Campfire</h2><p>Pick your team and earn Team XP together.</p>')
+        && !str_contains(page::intro(false), 'high schoolers'));
+    be(5);
+    // The two places on the Campfire page that show it, and no tab of its own.
+    check('the Campfire page shows it', str_contains(file_get_contents($dir . '/../ignite/passport.php'), '\local_ignite_forum\page::section(')
+        && str_contains(file_get_contents($dir . '/../ignite/templates/campfire_home.mustache'), '{{{forum}}}') && !is_file($dir . '/db/hooks.php'));
+    check('a link to a post leads to the forum on the Campfire page', str_ends_with(page::url(12)->out(), '/local/ignite/passport.php?post=12#forum') && str_ends_with(page::url()->out(), '/passport.php#forum'));
 
     // A post waits for Sol, then everyone sees it.
     $answer = call('post', 0, "  My   first\npost ", "Hello!\r\n\r\n\r\n\r\nHow is everyone?", false);
@@ -722,10 +709,22 @@ namespace {
     check('no notice about a reply of your own', notices() === []);
     check('a link to a reply opens the post it is under', board::linked($reply['id'])['id'] === $first);
 
-    // Teams and order.
+    // Tags and order.
+    be(5);
+    check('a post needs a tag from the list', call('post', 0, 'No tag', '', false, '')['status'] === 'notopic' && call('post', 0, 'Odd tag', '', false, 'gossip')['status'] === 'notopic');
+    call('edit', $first, 'My first post', "Hello!\n\nHow is everyone?", 'homework');
+    check('its writer can change the tag, and that waits for nobody', row($first)->topic === 'homework' && row($first)->state === 'visible' && !(int)row($first)->timeedited);
+    call('edit', $first, 'My first post', "Hello!\n\nHow is everyone?");
+    check('with no tag given it keeps its own', board::linked($first)['topic'] === 'homework');
+    check('one tag at a time', titles(call('load', 'new', 'homework', 0)) === ['My first post'] && !in_array('My first post', titles(call('load', 'new', 'random', 0)), true)
+        && titles(call('load', 'new', 'wins', 0)) === [] && count(call('load', 'new', '', 0)['posts']) > 1);
+    $tagged = call('post', $first, '', 'Tagged?', false, 'wins')['post']['id'];
+    check('a reply has no tag', row($tagged)->topic === null);
+    $DB->exec('DELETE FROM local_ignite_forum WHERE id = ?', [$tagged]);
     be(8);
-    check('one team at a time', array_unique(array_column(call('load', 'new', 'forgelings', 0)['posts'], 'team')) === ['forgelings']
-        && titles(call('load', 'new', 'candlelings', 0)) === ['Hi from Theo'] && titles(call('load', 'new', 'lanternlings', 0)) === []);
+    foreach (board::TOPICS as $topic) {
+        get_string('topic_' . $topic, 'local_ignite_forum');
+    }
     $DB->exec('UPDATE local_ignite_forum SET timecreated = timecreated - 100 WHERE id = ?', [$first]);
     check('new first, or most upvoted first', titles(call('load', 'new', '', 0))[0] === 'Hi from Theo' && titles(call('load', 'top', '', 0))[0] === 'My first post');
 
@@ -822,7 +821,7 @@ namespace {
     be(5);
     check('reading and reporting still work', count(call('load', 'new', '', 0)['posts']) > 2 && !board::linked($first)['canreply']);
     be(20);
-    check('staff can still post, and see that it is locked', board::standing() === '' && str_contains(page::desk(), 'Sparks is locked because'));
+    check('staff can still post, and see that it is locked', board::standing() === '' && str_contains(page::desk(), 'The Campfire forum is locked because'));
     foreach (guard::waiting() as $flag) {
         guard::act('keep', (int)$flag->postid);
     }
@@ -934,7 +933,7 @@ namespace {
     check('nobody settles a report about themselves', refused(fn() => guard::act('show', $second['id'])) && str_contains(page::desk(), 'Someone else has to look'));
     be(20);
     guard::act('show', $second['id']);
-    check('staff see the button and the count', str_contains(page::board(), 'Needs a Look (0)') && !str_contains(page::board(), 'ignite-forum__door'));
+    check('staff see the button and the count', str_contains(page::section(), 'Needs a Look (0)'));
 
     // Deleting.
     be(5);
@@ -952,8 +951,8 @@ namespace {
     // What travels to the page.
     $DB->exec('INSERT INTO local_ignite_forum (userid, parent, title, content, state, timecreated, timemodified) VALUES (?, 0, ?, ?, ?, ?, ?)',
         [7, '</script><b>hi</b>', '<img src=x onerror=alert(1)>', 'visible', time(), time()]);
-    $html = page::board();
-    check('words cannot break out of the page', !str_contains($html, '<b>hi') && !str_contains($html, '<img src=x'));
+    $html = page::section();
+    check('words cannot break out of the page', str_contains($html, 'ignite-forum-data') && !str_contains($html, '<b>hi') && !str_contains($html, '<img src=x'));
     $DB->exec("UPDATE local_ignite_forum SET state = 'hidden' WHERE title LIKE '</script>%'");
     be(20);
     check('or out of the staff page', str_contains(page::desk(), '&lt;b&gt;hi') && !str_contains(page::desk(), '<img src=x'));

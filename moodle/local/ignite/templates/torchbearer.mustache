@@ -1,9 +1,9 @@
 {{!
     @template local_ignite/torchbearer
-    Staff pick a Match's top three from the entries sent in. Example context (json):
+    Staff put the entries sent in for a Match up for vote and give the top three their places. Example context (json):
     {"title":"Pick the Winners","intro":"Pick the top 3 entries.","back":"#","none":"","action":"#","sesskey":"x",
      "entries":[{"id":1,"name":"Sample Student","image":"","open":"#","notes":[{"note":"This entry has no picture."}],
-      "place":0,"tag":"","places":[{"number":1,"name":"1st Place","chosen":true}]}]}
+      "votes":"","putup":true,"takedown":false,"place":0,"tag":"","canplace":true,"places":[{"number":1,"short":"1st","label":"1st Place"}]}]}
 }}
 <div class="ignite-torchboard">
     <div class="ignite-torchboard__inner">
@@ -14,27 +14,46 @@
         </header>
         <ul class="ignite-hall__cards ignite-hall__cards--entries">
             {{#entries}}
-            <li class="ignite-hall__card">
+            <li class="ignite-hall__card" id="entry-{{id}}">
                 {{#image}}<img src="{{image}}" alt="" loading="lazy">{{/image}}
                 <div class="ignite-hall__words">
                     {{#place}}<strong class="ignite-hall__tag">{{tag}}</strong>{{/place}}
                     <h2>{{name}}</h2>
                     {{#notes}}<p>{{note}}</p>{{/notes}}
                     <p><a href="{{open}}">{{#str}}hall_open, local_ignite{{/str}}</a></p>
-                    <form method="post" action="{{action}}">
-                        <input type="hidden" name="sesskey" value="{{sesskey}}">
+                    {{#votes}}<p class="ignite-hall__votes">{{votes}}</p>{{/votes}}
+                    <div class="ignite-hall__actions">
+                        {{#putup}}
+                        <form method="post" action="{{action}}">
+                            <input type="hidden" name="sesskey" value="{{sesskey}}">
+                            <input type="hidden" name="entry" value="{{id}}">
+                            <button type="submit" name="vote" value="up" class="ignite-torchboard__go">{{#str}}ballot_putup, local_ignite{{/str}}</button>
+                        </form>
+                        {{/putup}}
+                        {{#takedown}}
+                        <form method="post" action="{{action}}" data-confirm="{{#str}}ballot_takedownconfirm, local_ignite{{/str}}">
+                            <input type="hidden" name="sesskey" value="{{sesskey}}">
+                            <input type="hidden" name="entry" value="{{id}}">
+                            <input type="hidden" name="vote" value="down">
+                            <button type="submit" class="ignite-torchboard__go ignite-torchboard__go--quiet">{{#str}}ballot_takedown, local_ignite{{/str}}</button>
+                        </form>
+                        {{/takedown}}
+                        {{#canplace}}
+                        <form method="post" action="{{action}}" class="ignite-hall__places">
+                            <input type="hidden" name="sesskey" value="{{sesskey}}">
+                            <input type="hidden" name="entry" value="{{id}}">
+                            <span>{{#str}}hall_place, local_ignite{{/str}}</span>
+                            {{#places}}<button type="submit" name="place" value="{{number}}" aria-label="{{label}}: {{name}}">{{short}}</button>{{/places}}
+                        </form>
+                        {{/canplace}}
                         {{#place}}
-                        <input type="hidden" name="place" value="{{place}}">
-                        <button type="submit" class="ignite-torchboard__go ignite-torchboard__go--quiet">{{#str}}hall_remove, local_ignite{{/str}}</button>
+                        <form method="post" action="{{action}}">
+                            <input type="hidden" name="sesskey" value="{{sesskey}}">
+                            <input type="hidden" name="place" value="{{place}}">
+                            <button type="submit" class="ignite-torchboard__go ignite-torchboard__go--quiet">{{#str}}hall_remove, local_ignite{{/str}}</button>
+                        </form>
                         {{/place}}
-                        {{^place}}
-                        <input type="hidden" name="entry" value="{{id}}">
-                        <select name="place" aria-label="{{#str}}hall_place, local_ignite, {{name}}{{/str}}">
-                            {{#places}}<option value="{{number}}"{{#chosen}} selected{{/chosen}}>{{name}}</option>{{/places}}
-                        </select>
-                        <button type="submit" class="ignite-torchboard__go">{{#str}}hall_crown, local_ignite{{/str}}</button>
-                        {{/place}}
-                    </form>
+                    </div>
                 </div>
             </li>
             {{/entries}}
@@ -42,3 +61,12 @@
         {{#none}}<p>{{none}}</p>{{/none}}
     </div>
 </div>
+{{#js}}
+document.querySelectorAll('.ignite-torchboard form[data-confirm]').forEach(form => {
+    form.addEventListener('submit', event => {
+        if (!window.confirm(form.dataset.confirm)) {
+            event.preventDefault();
+        }
+    });
+});
+{{/js}}

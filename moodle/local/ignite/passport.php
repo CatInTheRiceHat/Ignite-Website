@@ -46,6 +46,16 @@ if (!$browse && $month === '' && $data['standings']['chooseurl']) {
     $template = 'local_ignite/campfire_home';
     $data = $home;
 }
+// The high school forum is the last part of this page. It gives nothing for someone it is not for.
+$forum = $month === '' && class_exists(\local_ignite_forum\page::class) ?
+    \local_ignite_forum\page::section(optional_param('post', 0, PARAM_INT)) : '';
+if ($template === 'local_ignite/campfire_home') {
+    // A member's own page has a background of its own, so the forum goes inside it.
+    $data['forum'] = $forum;
+    $forum = '';
+}
+$intro = $template === 'local_ignite/campfire_chooser' && class_exists(\local_ignite_forum\page::class) ?
+    \local_ignite_forum\page::intro($forum !== '') : '';
 echo $OUTPUT->header();
-echo $OUTPUT->render_from_template($template, $data);
+echo $intro . $OUTPUT->render_from_template($template, $data) . $forum;
 echo $OUTPUT->footer();
