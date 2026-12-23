@@ -4,6 +4,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import BlurFade from '../components/ui/blur-fade';
 import Embers from '../components/ui/embers';
 import { RedirectArrow } from '../components/ui/redirect-arrow';
+import { COURSE_LAUNCH_DAY, coursesAreOpen } from '../config/launch';
 import { ENROLL_PATH } from '../lib/links';
 
 const headingStyles = 'text-balance font-rammetto text-3xl/[1.35] md:text-5xl/[1.35]';
@@ -21,6 +22,8 @@ const campfires = [
   { name: 'Candlelings', line: 'The curious minds of Ignite.', art: '/campfire/Candlelings.webp' },
   { name: 'Lanternlings', line: 'The ones who bring people together.', art: '/campfire/Lanternlings.webp' },
 ];
+
+const matchSeasons = ['Winter', 'Spring', 'Summer', 'Fall'];
 
 const merch = ['Tote Bag', 'Plush Keychain', 'Notebook', 'Enamel Pin', 'Pencil Case', 'Sticker', 'Keychain', 'Button Pin'];
 
@@ -78,16 +81,25 @@ const Resources = () => (
     <section id="matches" className="scroll-mt-32 overflow-x-clip bg-[var(--text-charcoal)] px-4 py-16 text-white md:py-24" aria-labelledby="matches-heading">
       <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <div>
-          <span className="inline-block rounded-full bg-white px-4 py-1.5 text-base font-bold text-[var(--text-charcoal)]">Coming to the Learning Hub</span>
+          <span className="inline-block rounded-full bg-white px-4 py-1.5 text-base font-bold text-[var(--text-charcoal)]">{coursesAreOpen() ? 'Open now' : `Opens ${COURSE_LAUNCH_DAY}`}</span>
           <h2 id="matches-heading" className={`${headingStyles} mt-4 text-white`}>Ignite Matches</h2>
-          <p className="mt-5 text-xl leading-relaxed">Pick a challenge, make something and send it in. Students vote, and the winners become Torchbearers in the Hall of Flames.</p>
-          <p className="mt-4 text-xl leading-relaxed">One we have in mind: design the next Ignite hoodie.</p>
+          <p className="mt-5 text-xl leading-relaxed">Pick a challenge, make something and send it in. Everyone votes, and the top three win Embers and a spot in the Hall of Flames.</p>
+          <p className="mt-4 text-xl leading-relaxed">A new season of Matches starts four times a year.</p>
         </div>
         <motion.div initial={{ rotate: 6, y: -30, opacity: 0 }} whileInView={{ rotate: -2, y: 0, opacity: 1 }} viewport={{ once: true, margin: '-80px' }} transition={{ type: 'spring', stiffness: 90, damping: 7 }} style={{ transformOrigin: '50% 0' }} className="rounded-lg bg-[var(--bg-cream)] p-4 pb-6 text-[var(--text-charcoal)] shadow-2xl">
           <img src="/matches/Hoodie1.webp" alt="Three flame mascots sewing a hoodie in a cozy workshop" width={1376} height={768} loading="lazy" className="h-auto w-full rounded" />
           <h3 className="mt-4 px-2 text-2xl">Design the Next Ignite Hoodie</h3>
         </motion.div>
       </div>
+      <ul aria-label="Match seasons" className="mx-auto mt-14 grid max-w-7xl grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+        {matchSeasons.map((name, i) => (
+          <li key={name}><BlurFade delay={i * 0.08} className="group relative isolate flex aspect-[4/3] items-end overflow-hidden rounded-3xl p-4 sm:p-6">
+            <img src={`/backgrounds/${name}.webp`} alt="" loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />
+            <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[rgb(26_26_46/0.9)] to-transparent" />
+            <p className="text-xl font-bold sm:text-2xl">{name}{i === 0 && <span className="block text-base sm:text-lg">{coursesAreOpen() ? 'Season one, on now' : `Season one, ${COURSE_LAUNCH_DAY}`}</span>}</p>
+          </BlurFade></li>
+        ))}
+      </ul>
     </section>
 
     <section id="campfires" className="scroll-mt-32 px-4 py-16 md:py-24" aria-labelledby="campfires-heading">

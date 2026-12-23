@@ -11,10 +11,10 @@ const founders: { name: string; does: string; taught: string; note?: string; til
 ];
 
 const story = [
-  { when: 'Before Ignite', title: 'We tried a school club. It didn’t work.', text: 'We wanted students to meet interesting people and work on real projects. Getting approval was slow, and it could only reach one school.' },
-  { when: 'January 2026', title: 'So we started over, online.', text: 'Free classes that anyone can join, whatever school they go to. We called it Ignite.' },
-  { when: 'June 2026', title: 'We taught the first classes ourselves.', text: 'For three weeks, 110 students from 77 schools joined us on Zoom. All three of us were teaching.' },
-  { when: 'December 2026', title: 'Now it’s open to everyone.', text: 'A team of more than 50 students helped build our courses. The first six open this month, with Sol inside.' },
+  { when: 'Before Ignite', title: 'Our first try wasn’t even Ignite.', text: 'It was a school club called Saratoga Synergy. It was there to connect young people with adults and help them form that connection, and it didn’t work out.' },
+  { when: 'January 2026', title: 'So we started over.', text: 'We still wanted to help kids. Three of us started Ignite, with free courses on the things you actually need in life.' },
+  { when: 'June 2026', title: 'We were teaching live classes on Zoom.', text: '110 students came, from 77 schools. Some of them were in Canada, Japan, Thailand and Hong Kong. All three of us taught.' },
+  { when: 'December 2026', title: 'Now we’re a team of 64 students.', text: 'Our first six courses open December 25, with Sol built in. More are on the way, and they will stay free.' },
 ];
 
 export default function Founders() {
