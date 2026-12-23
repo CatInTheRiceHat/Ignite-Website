@@ -1,13 +1,7 @@
 <?php
 // This file is part of Moodle - https://moodle.org/
 // Licensed under the GNU GPL v3 or later.
+// The forum is on the Campfire page. Notices and staff links come through here and are sent on to the post they name.
 require_once(__DIR__ . '/../../config.php');
 require_login();
-if (!\local_ignite_forum\board::enabled() || isguestuser()) {
-    // The forum is switched off: its address leads Home.
-    redirect(new moodle_url('/my/'));
-}
-\local_ignite_forum\page::open('/local/ignite_forum/index.php', get_string('title', 'local_ignite_forum'));
-echo $OUTPUT->header();
-echo \local_ignite_forum\page::board(optional_param('post', 0, PARAM_INT));
-echo $OUTPUT->footer();
+redirect(\local_ignite_forum\board::can_enter() ? \local_ignite_forum\page::url(optional_param('post', 0, PARAM_INT)) : new moodle_url('/my/'));

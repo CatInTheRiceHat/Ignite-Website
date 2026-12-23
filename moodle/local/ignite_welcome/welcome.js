@@ -1,4 +1,4 @@
-// The welcome screen on a person's first visit to Home, then a tour of the fuse, badges, Courses, Campfire and Shop.
+// The welcome screen on a person's first visit to Home, then a tour of the fuse, badges, Courses, Campfire, Matches and Shop.
 (function () {
     'use strict';
     var source = document.getElementById('ignite-welcome-data');
@@ -7,7 +7,7 @@
 
     var data = JSON.parse(source.textContent), words = data.words;
     var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var TABS = { courses: 'local_ignite_explore', campfire: 'local_ignite_passport', shop: 'local_ignite_shop' };
+    var TABS = { courses: 'local_ignite_explore', campfire: 'local_ignite_passport', matches: 'local_ignite_torchboard', shop: 'local_ignite_shop' };
     var SVG = 'http://www.w3.org/2000/svg';
     var asleep = [];
 
@@ -215,7 +215,7 @@
         return copy;
     }
 
-    // A look inside a tab: a small picture of its page with three examples, which a camera moves in on one after the other.
+    // A look inside a tab: a small picture of its page with up to three examples, which a camera moves in on one after the other.
     function look(step) {
         var box = make('div', 'iw-look iw-look--' + step.key), page = make('div', 'iw-page'), row = make('div', 'iw-row');
         var fires = [], camera = { on: false }, view = { s: 1, x: 0, y: 0 }, at = null;
@@ -275,9 +275,9 @@
         function burn(sizes) { fires.forEach(function (fire, n) { fire.style.setProperty('--size', sizes[n]); }); }
         return {
             box: box,
-            fit: function (width, height) {
-                // Everything on the page is measured in its letter size, so it keeps its proportions in any box.
-                page.style.fontSize = Math.min(width / 28.5, height / 15) + 'px';
+            fit: function () {
+                // Everything on the page is measured in its letter size, so it keeps its proportions in any box, inside its frame if it has one.
+                page.style.fontSize = Math.min(box.clientWidth / 28.5, box.clientHeight / 15) + 'px';
                 if (!camera.on) { set(frame(at)); }
             },
             play: function (show) {
@@ -297,7 +297,7 @@
                         });
                         return;
                     }
-                    // The camera moves back out to all three. The Campfires then race, and any of them can win.
+                    // The camera moves back out to all of them. The Campfires then race, and any of them can win.
                     move(row, 900);
                     if (fires.length) {
                         [[1, .6, .75], [.65, 1, .8], [.8, .7, 1], [.9, .9, .9]].forEach(function (sizes, turn) {
@@ -402,7 +402,7 @@
             if (height < 90) { return; }
             tall = height + 14;
             inside.box.style.height = height + 'px';
-            inside.fit(width, height);
+            inside.fit();
         }
         function paint() {
             var room = 40;

@@ -4,32 +4,29 @@
 defined('MOODLE_INTERNAL') || die();
 
 $string['pluginname'] = 'Ignite Forum';
-$string['title'] = 'Sparks';
-$string['lead'] = 'Talk with high schoolers from every Campfire. Share a win, ask a question or just say hi.';
+$string['title'] = 'Campfire';
+$string['lead'] = 'Talk with high schoolers from every team. Share a win, ask a question or just say hi.';
 $string['ignite_forum:manage'] = 'Settle reports, see hidden posts and pin the prompt in the high school forum';
 $string['notavailable'] = 'That is not available here.';
 $string['notyourown'] = 'Someone else has to look at this one, because it is about you.';
 $string['gone'] = 'That post is no longer there.';
 $string['someone'] = 'Someone';
 $string['team_tag'] = 'Ignite Team';
-$string['open'] = 'Open Sparks';
+$string['open'] = 'Open Campfire';
 $string['task_remind'] = 'Remind adults about serious forum posts that are waiting';
-$string['door_title'] = 'Sparks Is for High Schoolers';
-$string['door_words'] = 'It opens for accounts in 9th to 12th grade. If that is you and your grade is wrong or missing, ask an Ignite adult to fix it.';
-$string['door_home'] = 'Back to Home';
 
 // Settings.
-$string['enabled'] = 'Switch Sparks On';
-$string['enabled_desc'] = 'Adds the Sparks tab, a forum for accounts whose Grade is 9th to 12th. Sol reads each post before anyone else sees it. While Sol is off or away, posts wait for an adult.';
+$string['enabled'] = 'Switch the Campfire Forum On';
+$string['enabled_desc'] = 'Adds a forum to the bottom of the Campfire page, for accounts whose Grade is 9th to 12th. Sol reads each post before anyone else sees it. While Sol is off or away, posts wait for an adult.';
 $string['emails'] = 'Emails to Adults';
 $string['emails_desc'] = 'With this on, the person who handles Sol\'s safety alerts and the people below get an email when something serious is posted, reminders after 6 and 12 hours, and one more when the forum locks itself after 24 hours. With this off, they only get the bell.';
 $string['adults'] = 'Other Adults to Email';
 $string['adults_desc'] = 'Usernames, one on each line. The person who handles Sol\'s safety alerts is always included.';
 
 // Why someone cannot write just now.
-$string['standing_locked'] = 'Sparks is read-only right now. An Ignite adult has something to check first.';
+$string['standing_locked'] = 'The Campfire forum is read-only right now. An Ignite adult has something to check first.';
 $string['standing_paused_strikes'] = 'Three of your posts were sent back this week, so posting is off until an Ignite adult takes a look. You can still read everything.';
-$string['standing_paused_serious'] = 'Posting is off until an Ignite adult looks at something you wrote. Sparks does not allow moving a chat somewhere private, asking for photos, or anything sexual. You can still read everything.';
+$string['standing_paused_serious'] = 'Posting is off until an Ignite adult looks at something you wrote. The Campfire forum does not allow moving a chat somewhere private, asking for photos, or anything sexual. You can still read everything.';
 $string['standing_team'] = 'Pick a Campfire first, then you can post. Your team shows next to your name.';
 
 // What a writer reads beside a post that others cannot see.
@@ -56,10 +53,10 @@ $string['why_private'] = 'It shares or asks for something private.';
 $string['why_unsafe'] = 'It feels unsafe or makes me uncomfortable.';
 $string['why_photo'] = 'The person\'s photo is not okay.';
 $string['desk_title'] = 'Needs a Look';
-$string['desk_lead'] = 'Posts that wait for an adult. Something marked Serious or May Need Help Now locks Sparks if it waits 24 hours.';
+$string['desk_lead'] = 'Posts that wait for an adult. Something marked Serious or May Need Help Now locks the Campfire forum if it waits 24 hours.';
 $string['desk_link'] = 'Needs a Look ({$a})';
-$string['desk_back'] = 'Back to Sparks';
-$string['desk_locked'] = 'Sparks is locked because something serious waited 24 hours. Settle it below and it opens again.';
+$string['desk_back'] = 'Back to Campfire';
+$string['desk_locked'] = 'The Campfire forum is locked because something serious waited 24 hours. Settle it below and it opens again.';
 $string['desk_waiting'] = 'Waiting for You';
 $string['desk_none'] = 'Nothing is waiting.';
 $string['desk_sentback'] = 'Sent Back by Sol This Week';
@@ -84,37 +81,44 @@ $string['act_reportoff'] = 'Turn Off {$a}\'s Report Button';
 $string['act_reporton'] = 'Turn Report Button On';
 
 // Notices.
-$string['messageprovider:reply'] = 'Someone replied to your post in Sparks';
-$string['messageprovider:mine'] = 'What happened to your post in Sparks';
-$string['messageprovider:waiting'] = 'Something in Sparks waits for an adult';
-$string['messageprovider:serious'] = 'Something serious in Sparks waits for an adult';
+$string['messageprovider:reply'] = 'Someone replied to your post in Campfire';
+$string['messageprovider:mine'] = 'What happened to your post in Campfire';
+$string['messageprovider:waiting'] = 'Something in Campfire waits for an adult';
+$string['messageprovider:serious'] = 'Something serious in Campfire waits for an adult';
 $string['notice_reply'] = '{$a->name} replied to "{$a->title}"';
 $string['notice_sentback'] = 'Your post needs a small change';
-$string['notice_sentback_body'] = 'Sol read your post in Sparks before anyone else could see it. Change it and send it again.';
-$string['notice_paused'] = 'Posting in Sparks is off for now';
+$string['notice_sentback_body'] = 'Sol read your post in Campfire before anyone else could see it. Change it and send it again.';
+$string['notice_paused'] = 'Posting in Campfire is off for now';
 $string['notice_paused_body'] = 'An Ignite adult needs to look at something you wrote before you can post again. You can still read everything.';
 $string['notice_cared'] = 'We read what you wrote';
 $string['notice_cared_body'] = 'Only you and Ignite\'s adults can see this post.';
 $string['notice_review'] = 'An Ignite adult is taking a look at your post';
 $string['notice_review_body'] = 'It is hidden until they are done. You do not need to do anything.';
 $string['notice_shown'] = 'Your post is up';
-$string['notice_shown_body'] = 'An Ignite adult read your post in Sparks and it is up for everyone.';
+$string['notice_shown_body'] = 'An Ignite adult read your post in Campfire and it is up for everyone.';
 $string['notice_kept'] = 'Your post stays hidden';
-$string['notice_kept_body'] = 'An Ignite adult read your post in Sparks and kept it hidden.';
-$string['notice_unpaused'] = 'You can post in Sparks again';
+$string['notice_kept_body'] = 'An Ignite adult read your post in Campfire and kept it hidden.';
+$string['notice_unpaused'] = 'You can post in Campfire again';
 $string['notice_unpaused_body'] = 'An Ignite adult took a look, and posting is back on for you.';
-$string['notice_waiting'] = 'Something in Sparks needs a look';
+$string['notice_waiting'] = 'Something in Campfire needs a look';
 $string['notice_waiting_body'] = '{$a->what}: a post by {$a->name}. Open Needs a Look to settle it.';
-$string['notice_serious'] = 'Sparks: something serious needs a look now';
-$string['notice_serious_body'] = '{$a->what}. {$a->name} wrote this in Sparks:
+$string['notice_serious'] = 'Campfire: something serious needs a look now';
+$string['notice_serious_body'] = '{$a->what}. {$a->name} wrote this in Campfire:
 
 {$a->words}
 
-Nobody else can see it. If nobody settles it within 24 hours, Sparks locks itself.';
-$string['notice_remind'] = 'Sparks: something serious is still waiting';
-$string['notice_remind_body'] = 'It has waited {$a} hours. If nobody settles it within 24 hours, Sparks locks itself.';
-$string['notice_locked'] = 'Sparks has locked itself';
+Nobody else can see it. If nobody settles it within 24 hours, the Campfire forum locks itself.';
+$string['notice_remind'] = 'Campfire: something serious is still waiting';
+$string['notice_remind_body'] = 'It has waited {$a} hours. If nobody settles it within 24 hours, the Campfire forum locks itself.';
+$string['notice_locked'] = 'The Campfire forum has locked itself';
 $string['notice_locked_body'] = 'Something serious waited {$a} hours, so nobody can post until an adult settles it. Everyone can still read.';
+
+// The tags a post can carry.
+$string['topic_lms'] = 'Learning Platform';
+$string['topic_homework'] = 'Homework';
+$string['topic_wins'] = 'Wins';
+$string['topic_advice'] = 'Advice';
+$string['topic_random'] = 'Random';
 
 // Words on the page. {n} is filled in by the page.
 $string['ui_start'] = 'Start a Post';
@@ -132,8 +136,9 @@ $string['ui_upvote'] = 'Upvote';
 $string['ui_sort'] = 'Sort Posts';
 $string['ui_sort_new'] = 'New';
 $string['ui_sort_top'] = 'Top';
-$string['ui_teams'] = 'Show Posts From';
-$string['ui_everyone'] = 'Everyone';
+$string['ui_topics'] = 'Show Posts About';
+$string['ui_topic_label'] = 'Pick a Tag';
+$string['ui_all'] = 'All';
 $string['ui_prompt'] = 'This Week\'s Prompt';
 $string['ui_answer'] = 'Answer';
 $string['ui_replies_none'] = 'Reply';
@@ -143,7 +148,7 @@ $string['ui_readmore'] = 'Read More';
 $string['ui_readless'] = 'Read Less';
 $string['ui_more'] = 'Show More Posts';
 $string['ui_empty'] = 'No posts yet. Be the first to say something!';
-$string['ui_empty_team'] = 'No posts from this team yet.';
+$string['ui_empty_topic'] = 'No posts with this tag yet.';
 $string['ui_edit'] = 'Edit';
 $string['ui_save'] = 'Save';
 $string['ui_edited'] = 'Edited';
@@ -178,10 +183,11 @@ $string['ui_linked'] = 'The Post You Opened';
 $string['ui_join'] = 'Pick a Campfire';
 $string['ui_error_empty'] = 'Write something first.';
 $string['ui_error_notitle'] = 'Give your post a title.';
+$string['ui_error_notopic'] = 'Pick a tag for your post.';
 $string['ui_error_toolong'] = 'That is too long. Make it a bit shorter.';
 $string['ui_error_limited'] = 'You have posted a lot in the last hour. Try again in a little while.';
 $string['ui_error_gone'] = 'That post is no longer there. Reload the page to see the latest.';
-$string['ui_error_locked'] = 'Sparks is read-only right now. Reload the page to see why.';
+$string['ui_error_locked'] = 'The Campfire forum is read-only right now. Reload the page to see why.';
 $string['ui_error_paused'] = 'Posting is off for you right now. Reload the page to see why.';
 $string['ui_error_team'] = 'Pick a Campfire first, then you can post.';
 $string['ui_error_failed'] = 'That did not go through. Check your connection and try again.';
@@ -191,6 +197,7 @@ $string['ui_error_choose'] = 'Choose what is wrong first.';
 $string['privacy:posts'] = 'Posts and replies in the high school forum.';
 $string['privacy:userid'] = 'Who it is about.';
 $string['privacy:title'] = 'The title of the post.';
+$string['privacy:topic'] = 'The tag on the post';
 $string['privacy:content'] = 'The words of the post.';
 $string['privacy:state'] = 'Whether others can see the post.';
 $string['privacy:reason'] = 'What the writer was told when a post was kept from others.';

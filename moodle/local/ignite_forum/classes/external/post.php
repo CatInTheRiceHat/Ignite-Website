@@ -20,19 +20,20 @@ final class post extends external_api {
             'title' => new external_value(PARAM_RAW, 'The title, as plain text'),
             'content' => new external_value(PARAM_RAW, 'The words, as plain text'),
             'pin' => new external_value(PARAM_BOOL, 'Staff only: pin it as the prompt of the week'),
+            'topic' => new external_value(PARAM_ALPHA, 'Its tag; a reply has none', VALUE_DEFAULT, ''),
         ]);
     }
 
-    public static function execute(int $parent, string $title, string $content, bool $pin): array {
-        $params = self::validate_parameters(self::execute_parameters(), compact('parent', 'title', 'content', 'pin'));
+    public static function execute(int $parent, string $title, string $content, bool $pin, string $topic = ''): array {
+        $params = self::validate_parameters(self::execute_parameters(), compact('parent', 'title', 'content', 'pin', 'topic'));
         self::validate_context(\context_system::instance());
         board::require_enter();
-        return board::post($params['parent'], $params['title'], $params['content'], $params['pin']);
+        return board::post($params['parent'], $params['title'], $params['content'], $params['pin'], $params['topic']);
     }
 
     public static function execute_returns(): external_single_structure {
         return new external_single_structure([
-            'status' => new external_value(PARAM_ALPHA, 'ok, notitle, empty, toolong, limited, gone, locked, paused or team'),
+            'status' => new external_value(PARAM_ALPHA, 'ok, notitle, notopic, empty, toolong, limited, gone, locked, paused or team'),
             'post' => shape::post(VALUE_OPTIONAL),
         ]);
     }

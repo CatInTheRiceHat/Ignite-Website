@@ -10,6 +10,7 @@
         <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Who wrote it; 0 once it has been deleted."/>
         <FIELD NAME="parent" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="The post this replies to, or 0."/>
         <FIELD NAME="title" TYPE="char" LENGTH="160" NOTNULL="false" SEQUENCE="false" COMMENT="Plain text. Replies have none."/>
+        <FIELD NAME="topic" TYPE="char" LENGTH="20" NOTNULL="false" SEQUENCE="false" COMMENT="The tag its writer picked, such as homework. Replies have none."/>
         <FIELD NAME="content" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="Plain text, never HTML."/>
         <FIELD NAME="state" TYPE="char" LENGTH="10" NOTNULL="true" DEFAULT="held" SEQUENCE="false" COMMENT="held (Sol is reading it), review (an adult has to look), visible, hidden (sent back to its writer) or deleted (an empty place that still has replies)."/>
         <FIELD NAME="reason" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="What the writer is told while others cannot see it."/>

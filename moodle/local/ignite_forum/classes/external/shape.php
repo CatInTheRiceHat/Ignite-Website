@@ -17,6 +17,7 @@ final class shape {
             'state' => new external_value(PARAM_ALPHA, 'held, review, visible, hidden or deleted'),
             'title' => new external_value(PARAM_RAW, 'The title, as plain text'),
             'content' => new external_value(PARAM_RAW, 'The words, as plain text'),
+            'topic' => new external_value(PARAM_ALPHA, 'The code of its tag, or empty'),
             'reason' => new external_value(PARAM_RAW, 'Why others cannot see it, as plain text'),
             'author' => new external_value(PARAM_RAW, 'The writer\'s name, as plain text'),
             'picture' => new external_value(PARAM_RAW, 'Address of the writer\'s picture, or empty'),

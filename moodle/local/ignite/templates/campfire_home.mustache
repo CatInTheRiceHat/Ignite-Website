@@ -78,6 +78,9 @@
         <ul>{{#feed}}<li>{{.}}</li>{{/feed}}</ul>
     </section>
     {{/hasfeed}}
+
+    {{! The high school forum, drawn by its own plugin. Empty for everyone it is not for. }}
+    {{{forum}}}
 </div>
 {{#js}}
 const home = document.querySelector('.camp-home');

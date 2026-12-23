@@ -313,7 +313,7 @@ describe('summaries, handed-in work and forum posts', () => {
   it('checks a high school forum post with rules of its own', async () => {
     expect(() => parseMentorInput({ mode: 'community' })).toThrow();
     expect(parseMentorInput({ mode: 'community', work: 'Hi', progress: 'Finished 2 of 5.' }).progress).toBe('');
-    const board = { ...place, course: 'Ignite Hub', section: '', activity: 'Sparks', activityType: 'forum', content: '' };
+    const board = { ...place, course: 'Ignite Hub', section: '', activity: 'Campfire', activityType: 'forum', content: '' };
     const upstream = mockFetch(provider({ verdict: 'approve', flag: 'none', reason: 'ignored', concern: 'none' }));
     const reply = await (await post(await start(upstream), envelope({ mode: 'community', work: 'Anyone else into chess?', selection: 'What are your hobbies?', place: board }))).json();
     expect(reply).toMatchObject({ status: 'ok', verdict: 'approve', answer: '', flag: 'none', concern: 'none' });

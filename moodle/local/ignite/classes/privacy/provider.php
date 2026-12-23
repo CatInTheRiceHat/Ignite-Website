@@ -57,6 +57,10 @@ final class provider implements \core_privacy\local\metadata\provider,
         ], 'privacy:order');
         $collection->add_database_table('local_ignite_winner', ['userid' => 'privacy:userid', 'cmid' => 'privacy:cmid',
             'place' => 'privacy:winnerplace', 'title' => 'privacy:winnertitle', 'timecreated' => 'privacy:timecreated'], 'privacy:winner');
+        $collection->add_database_table('local_ignite_ballot', ['userid' => 'privacy:userid', 'cmid' => 'privacy:cmid',
+            'submissionid' => 'privacy:ballotentry', 'timecreated' => 'privacy:timecreated'], 'privacy:ballot');
+        $collection->add_database_table('local_ignite_vote', ['userid' => 'privacy:userid', 'cmid' => 'privacy:cmid',
+            'ballotid' => 'privacy:votechoice', 'staff' => 'privacy:votestaff', 'timemodified' => 'privacy:timemodified'], 'privacy:vote');
         return $collection;
     }
 
@@ -71,6 +75,7 @@ final class provider implements \core_privacy\local\metadata\provider,
                 $DB->record_exists('local_ignite_xp', ['userid' => $userid]) ||
                 $DB->record_exists('local_ignite_credit', ['userid' => $userid]) ||
                 (\local_ignite\hall::installed() && $DB->record_exists('local_ignite_winner', ['userid' => $userid])) ||
+                \local_ignite\ballot::has($userid) ||
                 (\local_ignite\shop::installed() && $DB->record_exists('local_ignite_order', ['userid' => $userid]))) {
             $list->add_user_context($userid);
         }
@@ -90,6 +95,7 @@ final class provider implements \core_privacy\local\metadata\provider,
                 $DB->record_exists('local_ignite_credit', ['userid' => $context->instanceid]) ||
                 (\local_ignite\hall::installed() &&
                     $DB->record_exists('local_ignite_winner', ['userid' => $context->instanceid])) ||
+                \local_ignite\ballot::has((int)$context->instanceid) ||
                 (\local_ignite\shop::installed() &&
                     $DB->record_exists('local_ignite_order', ['userid' => $context->instanceid])))) {
             $userlist->add_user($context->instanceid);
@@ -140,6 +146,10 @@ final class provider implements \core_privacy\local\metadata\provider,
         if (\local_ignite\hall::installed()) {
             $data->matcheswon = array_values($DB->get_records('local_ignite_winner', ['userid' => $userid], 'id', 'cmid, place, title, timecreated'));
         }
+        if (\local_ignite\ballot::installed()) {
+            $data->entriesupforvote = array_values($DB->get_records('local_ignite_ballot', ['userid' => $userid], 'id', 'submissionid, cmid, timecreated'));
+            $data->votes = array_values($DB->get_records('local_ignite_vote', ['userid' => $userid], 'id', 'cmid, ballotid, staff, timemodified'));
+        }
         $features = $DB->get_records('local_ignite_feature', ['userid' => $userid], 'slot',
             'id, badgeid, issuedid, slot, timemodified');
         $data->passportfeatures = array_values(array_map(static function($feature) {
@@ -186,6 +196,7 @@ final class provider implements \core_privacy\local\metadata\provider,
                     $DB->delete_records('local_ignite_order', ['userid' => $userid]);
                 }
                 \local_ignite\hall::clear(['userid' => $userid]);
+                \local_ignite\ballot::erase($userid);
                 // Do not serve stale totals containing erased contributions. The next task republishes totals.
                 $DB->delete_records('local_ignite_total');
                 \local_ignite\reports::invalidate();
