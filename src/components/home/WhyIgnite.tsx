@@ -8,17 +8,21 @@ const school = ['MATH', 'SCIENCE', 'HISTORY', 'LANGUAGE'];
 const THICK = 46;
 const APART = 65;
 
-/** One book lying flat, drawn from the corner so it looks solid. */
+/** One book lying flat, drawn from the corner: spine on the left, pages on the right between the two covers. */
 function Book({ label, ours }: { label: string; ours?: boolean }) {
   const [top, spine, edge] = ours ? ['#FFA45F', '#F07B2A', '#D46A20'] : ['#6C6C83', '#4A4A5E', '#35354A'];
   return (
     <svg viewBox="0 0 400 176" className="w-[25rem]" aria-hidden="true">
+      <path d="M200 164 392 104 384 101 200 158Z" fill={edge} />
+      <path d="M200 126 384 68.5V104.5L200 162Z" fill="#FFF8F0" />
+      <path d="M200 138 384 80.5M200 145 384 87.5M200 152 384 94.5" stroke="#E4D3C2" strokeWidth="2" />
+      <path d="M200 163.5 392 103.5V110L200 170Z" fill={edge} />
+      <path d="M200 126 392 66V72.5L200 132.5Z" fill={edge} />
       <path d="M200 6 392 66 200 126 8 66Z" fill={top} />
       <path d="M8 66 200 126V170L8 110Z" fill={spine} />
-      <path d="M200 126 392 66V110L200 170Z" fill={edge} />
-      <path d="M208 131 386 75V101L208 157Z" fill="#FFF8F0" />
-      <path d="M208 140 386 84M208 148 386 92" stroke="#E4D3C2" strokeWidth="2" />
-      <text transform="translate(104 118) skewY(17.35)" textAnchor="middle" fill="#fff" fontFamily="Poppins, sans-serif" fontWeight="800" fontSize={label.length > 9 ? 20 : 24} letterSpacing="1.5">{label}</text>
+      <path d="M200 126 206 124V168L200 170Z" fill={edge} />
+      <path d="M20 70V113.5M188 122.5V166" stroke={top} strokeWidth="3" />
+      <text transform="translate(104 116.5) skewY(17.35)" textAnchor="middle" fill="#fff" fontFamily="'Rammetto One', Poppins, sans-serif" fontSize={label.length > 9 ? 16 : 20}>{label}</text>
     </svg>
   );
 }
@@ -73,6 +77,7 @@ function Scroller() {
   const sol = useTransform(p, [0.87, 0.93], [-520, 0]);
   const solShown = useTransform(p, [0.86, 0.88], [0, 1]);
   const squash = useTransform(p, [0.925, 0.94, 0.96], [1, 0.8, 1]);
+  const landed = useTransform(p, [0.9, 0.93], [0, 1]);
   const glow = useTransform(p, [0.86, 0.96], [0, 1]);
   const turn = useTransform(p, [0, 0.2, 0.77, 0.87, 0.93, 0.945, 0.96], [0, -3, 3, 0, 0, 1.5, 0]);
   return (
@@ -91,7 +96,10 @@ function Scroller() {
               <div className="relative h-44 w-[25rem] scale-[0.5] min-[400px]:scale-[0.56] md:scale-75 lg:scale-100">
                 {school.map((label, i) => <SchoolBook key={label} label={label} i={i} p={p} />)}
                 {whyFacts.map((fact, i) => <OurBook key={fact.id} label={fact.book} i={i} p={p} />)}
-                <motion.img src="/sol/excited.webp" alt="" width={480} height={480} style={{ y: sol, opacity: solShown, scaleY: squash, transformOrigin: '50% 100%', zIndex: 20 }} className="absolute left-1/2 top-[-17.2rem] -ml-28 h-56 w-56 max-w-none" />
+                {/* Light and a soft shadow, so Sol looks like part of the same scene as the books. */}
+                <motion.div style={{ opacity: glow, zIndex: 19 }} className="absolute left-1/2 top-[-21rem] -ml-64 h-[32rem] w-[32rem] bg-[radial-gradient(circle,rgb(255_164_95/0.38),transparent_65%)]" />
+                <motion.div style={{ opacity: landed, zIndex: 19 }} className="absolute left-1/2 top-[-5.9rem] -ml-16 h-8 w-32 rounded-[50%] bg-[rgb(120_45_10/0.55)] blur-md" />
+                <motion.img src="/sol/excited.webp" alt="" width={480} height={480} style={{ y: sol, opacity: solShown, scaleY: squash, transformOrigin: '50% 100%', zIndex: 20 }} className="absolute left-1/2 top-[-17.7rem] -ml-28 h-56 w-56 max-w-none" />
               </div>
             </motion.div>
           </div>

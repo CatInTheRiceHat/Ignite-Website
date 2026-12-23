@@ -38,11 +38,11 @@ export default function Founders() {
           ))}
         </ul>
         <ol ref={line} className="relative mx-auto mt-20 max-w-3xl space-y-12 pl-14 sm:pl-20">
-          <span aria-hidden="true" className="absolute bottom-0 left-4 top-2 w-1.5 rounded-full bg-orange-100 sm:left-6" />
-          <motion.span aria-hidden="true" style={{ scaleY: still ? 1 : grow }} className="absolute bottom-0 left-4 top-2 w-1.5 origin-top rounded-full bg-[var(--primary-orange)] sm:left-6" />
+          <span aria-hidden="true" className="absolute bottom-0 left-[17px] top-2 w-1.5 rounded-full bg-orange-100 sm:left-[25px]" />
+          <motion.span aria-hidden="true" style={{ scaleY: still ? 1 : grow }} className="absolute bottom-0 left-[17px] top-2 w-1.5 origin-top rounded-full bg-[var(--primary-orange)] sm:left-[25px]" />
           {story.map((step) => (
             <motion.li key={step.when} className="relative" initial={still ? false : { opacity: 0, x: 50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: '-100px' }} transition={{ duration: 0.45 }}>
-              <img src="/mascots/Logo.webp" alt="" className="absolute -left-14 top-0 h-10 w-10 object-contain sm:-left-[4.6rem] sm:h-14 sm:w-14" />
+              <img src="/mascots/Logo.webp" alt="" className="absolute -left-14 top-0 h-10 w-10 object-contain sm:-left-20 sm:h-14 sm:w-14" />
               <p className="text-lg font-bold text-[var(--text-light)]">{step.when}</p>
               <h3 className="mt-1 text-2xl leading-snug sm:text-3xl">{step.title}</h3>
               <p className="mt-2 text-xl leading-relaxed text-[var(--text-light)]">{step.text}</p>

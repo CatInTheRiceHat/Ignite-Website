@@ -4,8 +4,8 @@ import { confirmedPartners, type Partner } from '../../data/partnerships';
 const PartnerLogo = ({ partner, duplicate = false }: { partner: Partner; duplicate?: boolean }) => {
   const logo = (
     <>
-      {partner.logo && <img src={partner.logo} alt={`${partner.name} logo`} className="h-32 w-52 object-contain sm:h-44 sm:w-72" loading="eager" decoding="async" />}
-      <span className="sr-only">{partner.name}</span>
+      {partner.logo ? <img src={partner.logo} alt={`${partner.name} logo`} className="h-32 w-52 object-contain sm:h-44 sm:w-72" loading="eager" decoding="async" /> : <span className="text-center font-display text-4xl font-bold text-[var(--text-charcoal)] sm:text-5xl">{partner.name}</span>}
+      {partner.logo && <span className="sr-only">{partner.name}</span>}
     </>
   );
 

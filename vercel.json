@@ -38,6 +38,9 @@
     "api/status.ts": {
       "maxDuration": 30
     },
+    "api/try-sol.ts": {
+      "maxDuration": 60
+    },
     "api/mentor.ts": {
       "maxDuration": 60
     }

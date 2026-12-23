@@ -1,13 +1,13 @@
 import { useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, X } from 'lucide-react';
-import type { CourseSample } from '../../data/samples';
+import type { CourseSample, Mood } from '../../data/samples';
 import { ENROLL_PATH } from '../../lib/links';
 import { RedirectArrow } from '../ui/redirect-arrow';
 import { Link } from 'react-router-dom';
 import SolFace from '../ui/sol-face';
-import { Highlight, SolPanel } from '../sol/SolChat';
-import { chipStyles, useSolChat } from '../sol/useSolChat';
+import { SolLesson, SolPanel } from '../sol/SolChat';
+import { useSolChat } from '../sol/useSolChat';
 import Game from './games';
 
 const primary = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--primary-orange)] px-7 py-3 text-button font-bold text-white shadow-button-depth transition-colors hover:bg-[var(--primary-orange-dark)]';
@@ -23,36 +23,19 @@ export default function SampleLesson({ sample, course }: { sample: CourseSample;
   const [step, setStep] = useState(0);
   const [done, setDone] = useState<number[]>([]);
   const [chosen, setChosen] = useState<number | null>(null);
-  const [hint, setHint] = useState(0);
+  const [mood, setMood] = useState<Mood>('normal');
   const [showSol, setShowSol] = useState(false);
   const top = useRef<HTMLDivElement>(null);
-  const chat = useSolChat('Hi! I’m Sol, an AI helper for your Ignite courses. Tap the highlighted words and I’ll explain them, or ask me for a hint.');
+  const chat = useSolChat(course);
   const question = sample.practice[0];
   const finish = (index: number) => setDone((all) => (all.includes(index) ? all : [...all, index]));
   const go = (index: number) => {
     if (step === 0) finish(0);
-    if (index === 3) { finish(3); chat.setMood('awe'); }
+    if (index === 3) finish(3);
+    setMood('normal');
     setStep(index);
     top.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
   };
-  const ask: typeof chat.ask = (...args) => { setShowSol(true); chat.ask(...args); };
-  const stuck = () => {
-    ask(['I’m stuck', 'Give me a bigger hint', 'Show me a similar example'][hint], question.hints[hint], (['thinking', 'idea', 'wink'] as const)[hint]);
-    setHint(Math.min(2, hint + 1));
-  };
-  const solControls = step === 2
-    ? <button type="button" className={chipStyles} disabled={chat.thinking} onClick={stuck}>{['I’m Stuck', 'Give Me a Bigger Hint', 'Show Me a Similar Example'][hint]}</button>
-    : null;
-  const extra = (
-    <div className="flex flex-wrap gap-2">
-      {solControls}
-      {step === 2 && <button type="button" className={chipStyles} disabled={chat.thinking} onClick={() => ask('Just tell me the answer', 'I won’t give you the answer, because then it wouldn’t be yours. I’ll happily help you find it. Want a hint?', 'wink')}>Just Tell Me the Answer</button>}
-      {step < 2 && <button type="button" className={chipStyles} disabled={chat.thinking} onClick={() => ask('Give me an example', sample.key.example, 'wink')}>Give Me an Example</button>}
-      {step < 2 && <button type="button" className={chipStyles} disabled={chat.thinking} onClick={() => ask('Quiz me', question.question, 'determined')}>Quiz Me</button>}
-      {step === 3 && <button type="button" className={chipStyles} disabled={chat.thinking} onClick={() => ask('How did I do?', 'You finished a whole lesson! Try using it once today. That is how it sticks.', 'love')}>How Did I Do?</button>}
-    </div>
-  );
-
   return (
     <div ref={top} className="scroll-mt-40 overflow-clip rounded-[2rem] border-2 border-orange-100 bg-white shadow-sm">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 bg-[var(--text-charcoal)] px-5 py-3 text-white">
@@ -74,27 +57,29 @@ export default function SampleLesson({ sample, course }: { sample: CourseSample;
           </ol>
           <AnimatePresence mode="wait" initial={false}>
             <motion.div key={step} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.2 }} className="p-5 sm:p-8">
-              <h3 className="mb-4 text-2xl sm:text-3xl">{steps[step].name}</h3>
+              <div className="mb-4 flex items-center justify-between gap-3">
+                <h3 className="text-2xl sm:text-3xl">{steps[step].name}</h3>
+                {(step === 1 || step === 2) && <SolFace mood={mood} className="h-20 w-20 flex-none sm:h-24 sm:w-24" />}
+              </div>
               {step === 0 && (
                 <div className="text-lg leading-relaxed">
-                  <p>{sample.before}</p>
-                  <Highlight item={sample.key} ask={ask} busy={chat.thinking} />
+                  <SolLesson item={sample.key} chat={chat} onAsk={() => setShowSol(true)}><p>{sample.before}</p></SolLesson>
                   {sample.after.map((paragraph) => <p key={paragraph} className="mt-4">{paragraph}</p>)}
                 </div>
               )}
-              {step === 1 && <Game game={sample.game} onDone={() => finish(1)} onMood={chat.setMood} />}
+              {step === 1 && <Game game={sample.game} onDone={() => finish(1)} onMood={setMood} />}
               {step === 2 && (
                 <div>
                   <p className="text-xl font-bold leading-relaxed">{question.question}</p>
                   <div className="mt-5 grid gap-3">
                     {question.options.map((option, index) => (
-                      <button key={option} type="button" aria-pressed={chosen === index} onClick={() => { setChosen(index); chat.setMood(index === question.answer ? 'excited' : 'confused'); if (index === question.answer) finish(2); }} className={`flex min-h-12 items-center gap-3 rounded-2xl border-2 px-5 py-3 text-left text-lg font-bold leading-snug transition-colors ${chosen === index ? 'border-[var(--primary-orange)] bg-orange-100' : 'border-orange-200 bg-white hover:bg-orange-50'}`}>
+                      <button key={option} type="button" aria-pressed={chosen === index} onClick={() => { setChosen(index); setMood(index === question.answer ? 'excited' : 'confused'); if (index === question.answer) finish(2); }} className={`flex min-h-12 items-center gap-3 rounded-2xl border-2 px-5 py-3 text-left text-lg font-bold leading-snug transition-colors ${chosen === index ? 'border-[var(--primary-orange)] bg-orange-100' : 'border-orange-200 bg-white hover:bg-orange-50'}`}>
                         {chosen === index && (index === question.answer ? <Check aria-hidden="true" className="h-6 w-6 flex-none text-[var(--primary-orange-dark)]" /> : <X aria-hidden="true" className="h-6 w-6 flex-none text-[var(--text-light)]" />)}{option}
                       </button>
                     ))}
                   </div>
                   <p role="status" className="mt-4 min-h-14 text-lg leading-relaxed">{chosen !== null && (chosen === question.answer ? `Yes! ${question.why}` : 'Not yet. Ask Sol for a hint and try again.')}</p>
-                  <button type="button" onClick={stuck} disabled={chat.thinking} className={`${chipStyles} lg:hidden`}>I’m stuck, ask Sol</button>
+                  <button type="button" onClick={() => { setShowSol(true); void chat.ask('stuck', { hintLevel: 1, sample: question.hints[0] }); }} disabled={chat.busy} className="min-h-11 rounded-full border border-[#E0B890] bg-[var(--bg-cream)] px-4 py-1.5 text-base font-bold disabled:opacity-50 lg:hidden">I’m stuck, ask Sol</button>
                 </div>
               )}
               {step === 3 && (
@@ -113,7 +98,7 @@ export default function SampleLesson({ sample, course }: { sample: CourseSample;
           </div>
         </div>
         <div className={`border-orange-100 bg-[#FFF0E4] p-4 max-lg:border-t-2 lg:border-l-2 ${showSol ? '' : 'max-lg:hidden'}`}>
-          <SolPanel chat={chat} className="h-[32rem] lg:sticky lg:top-40">{extra}</SolPanel>
+          <SolPanel chat={chat} question={question} className="h-[40rem] lg:sticky lg:top-32" />
         </div>
         {!showSol && (
           <div className="border-t-2 border-orange-100 bg-[#FFF0E4] p-4 text-center lg:hidden">

@@ -6,7 +6,7 @@ import { ChevronDown, Megaphone, Menu, X } from 'lucide-react';
 import { RECORDS_PAGE } from '../../config/records';
 import { ENROLL_PATH } from '../../lib/links';
 
-const announcementText = '3,000+ pre-enrollment forms completed. Create your free account!';
+const announcementText = '35,000+ students started signing up. 3,400+ are already in. Join them!';
 const navSections = [
   {
     id: 'program',
@@ -23,6 +23,7 @@ const navSections = [
     links: [
       { name: 'Coming Next', path: '/resources' },
       { name: 'Ignite Matches', path: '/resources#matches' },
+      { name: 'Campfire', path: '/resources#campfires' },
       { name: 'Ignite Merch', path: '/resources#merch' },
     ],
   },

@@ -1,5 +1,6 @@
 // Five-minute tasters for the course pages. They are written for the website and use the same topics as each course,
-// so they are a taste of Week 1 and not a copy of it. Sol's replies here are written in advance.
+// so they are a taste of Week 1 and not a copy of it. Sol answers for real; the replies here
+// are only shown when Sol cannot be reached.
 export type Mood = 'normal' | 'surprised' | 'sparkle' | 'worried' | 'happy' | 'excited' | 'awe' | 'love' | 'wink' | 'shy' | 'idea' | 'thinking' | 'confused' | 'determined' | 'laughing' | 'sad';
 
 export interface KeyPhrase {

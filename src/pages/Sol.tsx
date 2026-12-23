@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { EyeOff, HeartHandshake, MessageCircleQuestion, ShieldCheck, UserRound, type LucideIcon } from 'lucide-react';
-import { Highlight, SolPanel } from '../components/sol/SolChat';
-import { chipStyles, useSolChat } from '../components/sol/useSolChat';
+import { SolLesson, SolPanel } from '../components/sol/SolChat';
+import { useSolChat } from '../components/sol/useSolChat';
 import BlurFade from '../components/ui/blur-fade';
 import Embers from '../components/ui/embers';
 import { RedirectArrow } from '../components/ui/redirect-arrow';
@@ -22,7 +22,8 @@ const pokes: { mood: Mood; line: string }[] = [
   { mood: 'awe', line: 'You really like buttons, huh?' },
 ];
 
-const lesson = courseTasters['Relationships, Boundaries & Social Skills'];
+const COURSE = 'Relationships, Boundaries & Social Skills';
+const lesson = courseTasters[COURSE];
 
 const situations: { asks: string; options: [string, string]; answer: 0 | 1; mood: Mood; does: string }[] = [
   {
@@ -53,7 +54,7 @@ const situations: { asks: string; options: [string, string]; answer: 0 | 1; mood
 ];
 
 const promises: { icon: LucideIcon; title: string; text: string }[] = [
-  { icon: UserRound, title: 'Our team can read the chats', text: 'Ignite saves chats with Sol so our team can review them and keep students safe. Students are told this before their first chat.' },
+  { icon: UserRound, title: 'Only approved people can read chats', text: 'In courses, Ignite saves chats with Sol to keep students safe. Not everyone on our team can read them. Only the people we have given access to can. Students are told their chats are saved before they start.' },
   { icon: HeartHandshake, title: 'A person gets the alert', text: 'When a student’s words suggest they may be in danger or very upset, our safety contact is alerted.' },
   { icon: ShieldCheck, title: 'Forum posts are checked', text: 'Sol checks course forum posts before classmates see them, and holds back anything unkind, private or unsafe.' },
   { icon: EyeOff, title: 'Names are left out', text: 'Sol runs on Claude, an AI made by Anthropic. When a student asks a question, Ignite does not attach their name or email address to it.' },
@@ -61,28 +62,22 @@ const promises: { icon: LucideIcon; title: string; text: string }[] = [
 ];
 
 function Tryout() {
-  const chat = useSolChat('Hi! I’m Sol, an AI helper for your Ignite courses. Tap the highlighted words, or pick a question below.');
-  const [hint, setHint] = useState(0);
+  const chat = useSolChat(COURSE);
   const question = lesson.practice[0];
-  const stuck = () => {
-    chat.ask(['I’m stuck', 'Give me a bigger hint', 'Show me a similar example'][hint], question.hints[hint], (['thinking', 'idea', 'wink'] as const)[hint]);
-    setHint(Math.min(2, hint + 1));
-  };
   return (
-    <div className="mt-12 grid gap-6 lg:grid-cols-[1.1fr_1fr]">
+    <div className="mt-12 grid items-start gap-6 lg:grid-cols-[1.1fr_1fr]">
       <div className="rounded-[2rem] border-2 border-orange-100 bg-white p-6 text-lg leading-relaxed sm:p-9">
         <h3 className="text-2xl sm:text-3xl">{lesson.title}</h3>
-        <p className="mt-4">{lesson.before}</p>
-        <Highlight item={lesson.key} ask={chat.ask} busy={chat.thinking} />
-        <p className="rounded-2xl bg-[var(--bg-cream)] p-5"><strong className="block font-display">Your turn</strong>{question.question}</p>
+        <SolLesson item={lesson.key} chat={chat} className="mt-4"><p>{lesson.before}</p></SolLesson>
+        <div className="rounded-2xl bg-[var(--bg-cream)] p-5"><strong className="block font-display">Your turn</strong>{question.question}</div>
+        <h4 className="mt-7 font-display text-xl font-bold">Three things to try</h4>
+        <ul className="mt-2 list-disc space-y-1 pl-6 text-lg marker:text-[var(--primary-orange)]">
+          <li>Highlight a few words and press Translate.</li>
+          <li>Ask Sol for the answer and see what happens.</li>
+          <li>Write to Sol in another language.</li>
+        </ul>
       </div>
-      <SolPanel chat={chat} className="h-[36rem]">
-        <div className="flex flex-wrap gap-2">
-          <button type="button" className={chipStyles} disabled={chat.thinking} onClick={stuck}>{['I’m Stuck', 'Give Me a Bigger Hint', 'Show Me a Similar Example'][hint]}</button>
-          <button type="button" className={chipStyles} disabled={chat.thinking} onClick={() => chat.ask('Just tell me the answer', 'I won’t give you the answer, because then it wouldn’t be yours. I’ll happily help you find it. Want a hint?', 'wink')}>Just Tell Me the Answer</button>
-          <button type="button" className={chipStyles} disabled={chat.thinking} onClick={() => chat.ask('Check my draft: “Priya, that’s my hoodie. Give it back.”', 'You said clearly what you want. Next, add why it matters to you, like “It was my brother’s.” What could you say if Priya laughs it off?', 'sparkle')}>Check My Draft</button>
-        </div>
-      </SolPanel>
+      <SolPanel chat={chat} question={question} className="mx-auto h-[42rem] w-full max-w-md" />
     </div>
   );
 }
@@ -146,7 +141,7 @@ const Sol = () => {
       <section className="px-4 py-16 md:py-24" aria-labelledby="try-sol-heading">
         <div className="mx-auto max-w-7xl">
           <h2 id="try-sol-heading" className={`${headingStyles} text-center text-[var(--primary-orange)]`}>Try Sol in a lesson</h2>
-          <p className="mx-auto mt-4 max-w-2xl text-center text-xl leading-relaxed text-[var(--text-light)]">In your courses, you can highlight any words and Sol will explain them, in English or 12 other languages.</p>
+          <p className="mx-auto mt-4 max-w-2xl text-center text-xl leading-relaxed text-[var(--text-light)]">This is the real Sol, with the same panel students see in their courses, in English and 12 other languages. This demo does not save your chat, and Sol forgets each question once it is answered. Please do not type your name or other personal details.</p>
           <Tryout />
         </div>
       </section>
@@ -168,7 +163,8 @@ const Sol = () => {
               </BlurFade></li>
             ))}
           </ul>
-          <p className="mt-12 rounded-3xl bg-white p-6 text-lg leading-relaxed sm:p-8">Sol is in beta. It can make mistakes, and it is not a counselor or an emergency service. If someone is in danger, contact local emergency services or find a free helpline at <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-4">findahelpline.com</a>. You can read the full rules in our <Link to="/terms" className="font-bold underline underline-offset-4">Terms of Service</Link> and <Link to="/privacy" className="font-bold underline underline-offset-4">Privacy Policy</Link>.</p>
+          <p className="mt-12 text-center font-display text-2xl font-bold leading-snug">Sol is still growing. More features are on the way.</p>
+          <p className="mt-8 rounded-3xl bg-white p-6 text-lg leading-relaxed sm:p-8">Sol is in beta. It can make mistakes, and it is not a counselor or an emergency service. If someone is in danger, contact local emergency services or find a free helpline at <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-4">findahelpline.com</a>. You can read the full rules in our <Link to="/terms" className="font-bold underline underline-offset-4">Terms of Service</Link> and <Link to="/privacy" className="font-bold underline underline-offset-4">Privacy Policy</Link>.</p>
           <div className="mt-10 text-center"><Link to={ENROLL_PATH} className={primary}>Enroll Free<RedirectArrow /></Link></div>
         </div>
       </section>

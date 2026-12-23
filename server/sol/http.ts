@@ -1,10 +1,12 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { isIP } from 'node:net';
-import { configuredOrigins, readConfig } from './config.js';
+import { configuredOrigins, readConfig, type ServerConfig } from './config.js';
 import { MAX_BODY_BYTES, parseChatInput } from '../../src/sol/shared/protocol.js';
 import { resolveDestination } from '../../src/sol/shared/destinations.js';
 import { reserveRequest } from './rate-limit.js';
 import { askClaude } from './anthropic.js';
+import { askMentor } from './mentor.js';
+import { parseTryInput } from './try.js';
 
 type ApiRequest = IncomingMessage & { body?: unknown };
 type Dependencies = {
@@ -32,9 +34,27 @@ export async function readBody(req: ApiRequest, maxBytes: number = MAX_BODY_BYTE
   return JSON.parse(Buffer.concat(chunks).toString('utf8')) as unknown;
 }
 
+const replies = {
+  chat: (config: ServerConfig, body: unknown) => {
+    const input = parseChatInput(body);
+    return async (fetcher: typeof fetch) => {
+      const reply = await askClaude(config, input, fetcher);
+      return { ...reply, navigation: reply.destinationIds.map(id => resolveDestination(id, config.websiteBaseUrl)) };
+    };
+  },
+  // "Try Sol" on the website: the same Sol as in the courses, one question at a time, with nothing kept.
+  try: (config: ServerConfig, body: unknown, model?: string) => {
+    const input = parseTryInput(body);
+    return async (fetcher: typeof fetch) => {
+      const { status, answer, feedback, concern } = await askMentor({ apiKey: config.apiKey, secret: '', model: model?.trim() || 'claude-opus-5-5' }, input, fetcher);
+      return { status, answer, feedback, concern };
+    };
+  },
+};
+
 const UNAVAILABLE = 'Sol’s conversational replies are unavailable. You can still explore Ignite using the links below.';
 
-export function createHandler(endpoint: 'chat' | 'status', dependencies: Dependencies = {}) {
+export function createHandler(endpoint: 'chat' | 'status' | 'try', dependencies: Dependencies = {}) {
   return async (req: ApiRequest, res: ServerResponse) => {
     const env = dependencies.env || process.env;
     const fetcher = dependencies.fetcher || fetch;
@@ -72,8 +92,8 @@ export function createHandler(endpoint: 'chat' | 'status', dependencies: Depende
     if (!/^application\/json(?:\s*;|$)/i.test(String(req.headers['content-type'] || ''))) {
       return send(415, { error: { code: 'invalid_content_type', message: 'Send application/json.' } });
     }
-    let input;
-    try { input = parseChatInput(await readBody(req)); }
+    let reply;
+    try { reply = replies[endpoint](config, await readBody(req), env.SOL_MENTOR_MODEL); }
     catch (error) {
       return send(error instanceof BodyTooLarge ? 413 : 400, {
         error: { code: 'invalid_input', message: error instanceof BodyTooLarge ? 'Request is too large.' : 'Please send a question of 1–1000 characters with a short conversation history.' },
@@ -86,7 +106,9 @@ export function createHandler(endpoint: 'chat' | 'status', dependencies: Depende
       : req.socket.remoteAddress || '';
     if (!isIP(ip)) return send(503, { error: { code: 'unavailable', message: UNAVAILABLE } });
     try {
-      const limit = await reserveRequest(config, ip, fetcher);
+      const limit = await reserveRequest(
+        // Its own counters, so visitors trying the sample lessons never use up the website's Ask Sol.
+        endpoint === 'try' ? { ...config, namespace: config.namespace + '-try' } : config, ip, fetcher);
       if (!limit.allowed) {
         res.setHeader('Retry-After', limit.retryAfter);
         return send(429, { error: { code: 'rate_limited', message: 'Sol has reached a request limit. Please try again later; the quick links still work.', retryAfter: limit.retryAfter } });
@@ -95,9 +117,7 @@ export function createHandler(endpoint: 'chat' | 'status', dependencies: Depende
       return send(503, { error: { code: 'protection_unavailable', message: UNAVAILABLE } });
     }
     try {
-      const reply = await askClaude(config, input, fetcher);
-      const navigation = reply.destinationIds.map(id => resolveDestination(id, config.websiteBaseUrl));
-      return send(200, { ...reply, navigation });
+      return send(200, await reply(fetcher));
     } catch {
       // Deliberately do not log prompts, history, keys, or provider error payloads.
       return send(502, { error: { code: 'reply_failed', message: 'Sol couldn’t get a reply. Please retry or use a quick link.' } });

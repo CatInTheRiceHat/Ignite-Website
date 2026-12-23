@@ -72,7 +72,7 @@ it('indexes the confirmed partners, partnership possibilities, and the applicati
   expect(partnerships).toContain('rather than confirmed services or schedules');
   expect(partnerships).toMatch(/^Current Partnerships$/m);
   expect(partnerships).toContain('Doorstop Education');
-  expect(partnerships).toContain('Sophie');
+  expect(partnerships).toContain('Quadron');
   expect(partnerships).not.toContain('Start small. Build together.');
   expect(partnerships).toContain('Open partnership application');
   expect(partnerships).not.toContain('Our partnership application will be available');
