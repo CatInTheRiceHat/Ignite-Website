@@ -42,7 +42,7 @@ const Course = () => {
               <img src={course.headerImage ?? course.icon} alt="" width={2752} height={1536} className="aspect-[43/24] h-auto w-full object-cover" />
             </motion.div>
             <div>
-              <p className="text-lg font-bold text-[var(--text-light)]">{field.track} track</p>
+              <p className="text-lg font-bold text-[var(--text-light)]">{field.label}</p>
               <h1 className="mt-2 text-balance font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-5xl/[1.3]">{course.title}</h1>
               <p className="mt-5 text-xl leading-relaxed">{course.description}</p>
               <div className="mt-7 flex flex-wrap gap-4">
@@ -91,7 +91,7 @@ const Course = () => {
 
       <section className="bg-white px-4 py-16 md:py-20" aria-labelledby="track-heading">
         <div className="mx-auto max-w-7xl">
-          <h2 id="track-heading" className="font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-4xl/[1.35]">More in {field.track}</h2>
+          <h2 id="track-heading" className="font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-4xl/[1.35]">More in {field.label}</h2>
           <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {neighbors.map((item) => (
               <li key={item.title}>

@@ -8,10 +8,10 @@ import { courseFields, developmentCourses } from '../../data/program';
 
 /** The course catalog as four paths, with the courses that open first at the start of each one. */
 export default function Tracks() {
-  const [active, setActive] = useState(2);
+  const [active, setActive] = useState(0);
   const still = useReducedMotion();
   const track = courseFields[active];
-  const courses = developmentCourses.filter((course) => course.field === track.id).sort((a, b) => Number(!!b.launch) - Number(!!a.launch));
+  const courses = developmentCourses.filter((course) => course.field === track.id);
   return (
     <section id="tracks" className="scroll-mt-32 overflow-hidden px-4 py-20 md:py-24" aria-labelledby="tracks-heading">
       <div className="mx-auto max-w-7xl">
@@ -27,7 +27,7 @@ export default function Tracks() {
           {courseFields.map((item, i) => (
             <button key={item.id} id={`track-tab-${i}`} type="button" role="tab" aria-selected={active === i} aria-controls="track-panel" tabIndex={active === i ? 0 : -1} onClick={() => setActive(i)} className={`group relative flex flex-col items-center rounded-[2rem] border-2 px-3 pb-4 pt-3 transition-all ${active === i ? 'border-[var(--primary-orange)] bg-[#FFE6CC]' : 'border-orange-100 bg-white hover:-translate-y-1 hover:border-orange-200'}`}>
               <img src={item.art} alt="" loading="lazy" className={`h-20 w-20 object-contain transition-transform duration-300 md:h-28 md:w-28 ${active === i ? '-translate-y-1 scale-110' : 'group-hover:rotate-6'}`} />
-              <span className="mt-2 font-display text-xl font-bold md:text-2xl">{item.track}</span>
+              <span className="mt-2 text-balance text-center font-display text-lg/snug font-bold md:text-xl/snug">{item.label}</span>
             </button>
           ))}
         </div>

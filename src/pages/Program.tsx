@@ -37,7 +37,7 @@ const CourseCard = ({ course }: { course: DevelopmentCourse }) => {
         {detail.make && <p className="text-base leading-relaxed"><strong>You make: </strong>{detail.make}</p>}
         <p className="mt-auto pt-1 text-lg font-bold underline decoration-[var(--primary-orange)] decoration-2 underline-offset-4">{courseTasters[course.title] ? 'See the course and try a lesson' : 'See the course'}</p>
         <footer className={`flex min-w-0 flex-col items-center justify-center rounded-2xl bg-[var(--bg-cream)] px-4 py-4 text-center text-sm text-[var(--text-light)] ${instructors.length > 1 ? 'min-h-[6.5rem]' : 'min-h-[5.5rem]'}`}>
-          <p className="font-bold text-[var(--text-charcoal)]">{instructors.length > 1 ? 'Teachers' : 'Teacher'}</p>
+          <p className="font-bold text-[var(--text-charcoal)]">{instructors.length > 1 ? 'Developers' : 'Developer'}</p>
           {instructors.length > 0 ? (
             <ul className="mt-1 w-full space-y-1">
               {instructors.map((instructor) => (
@@ -158,7 +158,7 @@ const Program = () => {
           <div role="group" aria-label="Filter courses by track" className="flex flex-wrap justify-center gap-3 mb-4">
             {[{ id: 'all', label: 'All tracks' }, ...courseFields].map((group) => (
               <button key={group.id} type="button" aria-pressed={field === group.id} aria-controls="development-courses" onClick={() => setField(group.id as CourseField | 'all')} className={`min-h-12 px-5 py-3 rounded-full font-bold border-2 transition-colors ${field === group.id ? 'bg-orange-100 border-[var(--primary-orange)] text-[var(--text-charcoal)]' : 'bg-white border-orange-200 text-[var(--text-charcoal)] hover:bg-orange-50'}`}>
-                {'track' in group ? group.track : group.label} ({group.id === 'all' ? coursesForFormat.length : coursesForFormat.filter((course) => course.field === group.id).length})
+                {group.label} ({group.id === 'all' ? coursesForFormat.length : coursesForFormat.filter((course) => course.field === group.id).length})
               </button>
             ))}
           </div>
@@ -176,7 +176,7 @@ const Program = () => {
             {visibleGroups.map((group) => (
                 <section key={group.id} aria-labelledby={`field-${group.id}`}>
                   <div className="flex items-center gap-3 sm:gap-4 mb-6 text-[var(--primary-orange)]">
-                    <h3 id={`field-${group.id}`} className="text-xl sm:text-2xl font-bold">{group.track}<span className="block text-base font-semibold text-[var(--text-light)]">{group.label}</span></h3>
+                    <h3 id={`field-${group.id}`} className="text-xl sm:text-2xl font-bold">{group.label}</h3>
                     <span className="ml-auto shrink-0 text-sm font-bold text-[var(--text-light)]">{group.courses.length} {group.courses.length === 1 ? 'course' : 'courses'}</span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">

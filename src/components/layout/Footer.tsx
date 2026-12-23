@@ -87,7 +87,7 @@ const Footer = () => {
               <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-white/70">Program</h2>
               <div className="mt-5 grid gap-3 text-lg font-semibold text-white/90">
                 <p>Live &amp; independent plans</p>
-                <p>A growing list of self-paced courses</p>
+                <p>Self-paced courses</p>
                 <p>Free learning mission</p>
                 <Link to="/program" className="underline underline-offset-4">For all students</Link>
               </div>

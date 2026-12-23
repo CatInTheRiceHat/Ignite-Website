@@ -77,11 +77,8 @@ export const courseDetails: Record<string, CourseDetail> = {
   'Civic Literacy & Community Action': {
     learn: ['Rights and duties of citizens', 'How government works', 'Solve a problem in your community'],
   },
-  '3D Design & CAD Basics': {
-    learn: ['Draw a first sketch in Onshape', 'Turn a flat drawing into a 3D object', 'Get comfortable with the main tools'],
-  },
-  'Onshape 3D CAD': {
-    learn: ['Design parts that fit together', 'Build a working mechanism', 'Change a design when the plan changes'],
+  '3D Design & CAD Fundamentals': {
+    learn: ['Draw a first sketch in Onshape', 'Turn a flat drawing into a 3D object', 'Design parts that fit together', 'Change a design when the plan changes'],
   },
   'Content Creation & Digital Storytelling': {
     learn: ['Find a story people can follow', 'Tell it with words, pictures and sound', 'Edit it into something finished'],
