@@ -8,7 +8,7 @@ use local_ignite\hall;
 
 $id = required_param('id', PARAM_INT);
 require_login();
-require_capability('moodle/course:manageactivities', context_course::instance(SITEID));
+\local_ignite\access::administrator();
 \local_ignite\access::learner('torchboard');
 $cm = get_coursemodule_from_id('assign', $id, SITEID, false, MUST_EXIST);
 $board = new moodle_url('/local/ignite/torchboard.php');

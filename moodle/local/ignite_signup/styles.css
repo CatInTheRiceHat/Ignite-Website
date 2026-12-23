@@ -20,6 +20,9 @@
 /* On the login page the button is moved above the form (provider_login.php), with the same gaps as on sign-up. */
 #page-login-index .login-identityprovider-btn { margin-bottom: 0 !important; }
 #page-login-index .login-identityproviders + .login-separator { margin-block: 1.5rem !important; }
+/* With more than one provider, the same gap as between the Log in and Sign up buttons. */
+#page-login-index .login-identityprovider-btn + .login-identityprovider-btn,
+#page-login-signup .login-identityprovider-btn + .login-identityprovider-btn { margin-top: 1rem; }
 /* On a phone the form's boxes sit in from the card's edge; the button above them lines up with them. */
 @media (max-width: 767.98px) {
     #ignite-signup-providers { margin-inline: 15px; }

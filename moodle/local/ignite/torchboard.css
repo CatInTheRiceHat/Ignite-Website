@@ -7,18 +7,40 @@ html body.ignite-torchboard-page #page.drawers div[role="main"] { padding-inline
 html body.ignite-torchboard-page #page.drawers #region-main { padding: 0; border: 0; background: none; }
 .ignite-torchboard-page #page-header { display: none; }
 .ignite-torchboard-page #page-content { padding-bottom: 0 !important; }
-/* The page stops dead at its ends rather than bouncing, and anything a browser still shows past them is the page's colour. */
-html:has(.ignite-torchboard) { overscroll-behavior: none; background-color: #fdf0d5; }
+/* The page stops dead at its ends rather than bouncing, and anything a browser still shows past the foot is grass-coloured, not white. */
+html:has(.ignite-torchboard) { overscroll-behavior: none; background-color: #344033; }
 body:has(.ignite-torchboard) { overscroll-behavior: none; }
 .ignite-torchboard, .ignite-torchboard *, .ignite-torchboard *::before { box-sizing: border-box; }
 .ignite-torchboard {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     min-height: 100vh;
-    padding: clamp(1.25rem, 4vw, 3rem) clamp(1rem, 4vw, 3rem) 4rem;
-    background: #fdf0d5;
+    padding: clamp(1.25rem, 4vw, 3rem) clamp(1rem, 4vw, 3rem) 0;
+    /* The colour of the picture's top row of pixels, carried on upward for as many challenges as there are, as in the Shop. */
+    background: #fee7ce;
     color: #1a1a2e;
     font: 400 1.0625rem/1.55 Nunito, system-ui, sans-serif;
 }
 .ignite-torchboard__inner { max-width: 72rem; margin-inline: auto; container: ignite-torchboard / inline-size; }
+/* The three flames with their torch, pinned to the foot of the page. The top fades out, so it meets the plain colour without an edge. */
+.ignite-torchboard::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 0;
+    aspect-ratio: 2752 / 1536;
+    background: url("pix/matches/background.jpg") center / cover no-repeat;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%);
+    mask-image: linear-gradient(to bottom, transparent, #000 18%);
+}
+/* Room below the words for the scene, with some of its plain sky as open air above the torch. */
+.ignite-torchboard::after { content: ""; display: block; aspect-ratio: 2752 / 1250; }
+/* On a phone the full-width picture would be tiny, so it is shown larger and cropped to the flames. */
+@media (max-width: 40rem) {
+    .ignite-torchboard::before { aspect-ratio: 1; }
+    .ignite-torchboard::after { aspect-ratio: 5 / 4; }
+}
 .ignite-torchboard p { margin: 0; }
 .ignite-torchboard :is(h1, h2, h3) { margin: 0; color: #1a1a2e; }
 .ignite-torchboard h1 { font: 400 clamp(2.25rem, 7cqi, 3.25rem)/1.1 "Rammetto One", Poppins, system-ui, sans-serif; }
@@ -27,11 +49,13 @@ body:has(.ignite-torchboard) { overscroll-behavior: none; }
 .ignite-torchboard__head p { max-width: 36rem; margin-top: .5rem; color: #4a4a5e; }
 
 /* The board: cork in a wooden frame. */
-.ignite-torchboard__board { margin-top: 2rem; padding: clamp(1rem, 3cqi, 2rem); border: .85rem solid #8a5a34; border-radius: 1.25rem; background: #dfb588; }
-.ignite-torchboard__bar { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1.5rem; }
+.ignite-torchboard__board { margin-top: 2rem; padding: clamp(1rem, 3cqi, 2rem); border: .85rem solid #8a5a34; border-radius: 1.25rem; background: #dfb588 url("pix/matches/board.jpg") center / cover no-repeat padding-box; }
+/* Words on the board stand on white paper of their own: the picture's burnt corners are too dark to read against. */
+.ignite-torchboard__bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
+.ignite-torchboard__bar :is(h2, a) { padding: .2rem 1rem; border-radius: 1rem; background: #fff; }
 .ignite-torchboard__bar h2 { margin-right: auto; }
 .ignite-torchboard__bar a { color: #1a1a2e; font-weight: 700; text-decoration: underline; }
-.ignite-torchboard__notes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 2.25rem 1.5rem; margin-top: 2rem; }
+.ignite-torchboard__notes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 2.25rem 1.5rem; margin-top: 1.75rem; }
 /* A note is a white card held up by one orange pin. */
 .ignite-torchboard__note { position: relative; display: grid; grid-template-rows: auto 1fr; border-radius: 1rem; background: #fff; }
 .ignite-torchboard__note::before { content: ""; position: absolute; top: -.7rem; left: calc(50% - .7rem); width: 1.4rem; height: 1.4rem; border: 3px solid #fff; border-radius: 50%; background: #f07b2a; }
@@ -53,8 +77,12 @@ body:has(.ignite-torchboard) { overscroll-behavior: none; }
 .ignite-torchboard a.ignite-torchboard__go--quiet:hover { border-color: #1a1a2e; background: #fff8f0; color: #1a1a2e; }
 .ignite-torchboard a:focus-visible { outline: 3px solid #1a1a2e; outline-offset: 3px; }
 .ignite-torchboard .ignite-torchboard__empty { grid-column: 1 / -1; padding: 2.5rem 1.5rem; text-align: center; font-weight: 700; }
-/* One challenge on its own is shown large, with its picture beside the words. */
+/* On a computer the board keeps one size, 16:9 (1152 by 648 at full width), whether it holds no notes or a row of three. */
+/* It grows only for a second row. One challenge on its own is shown large, with its picture beside the words. */
 @container ignite-torchboard (min-width: 48rem) {
+    .ignite-torchboard__board { display: grid; grid-template-rows: auto 1fr; aspect-ratio: 16 / 9; }
+    .ignite-torchboard__notes:has(> :only-child) { align-content: center; }
+    .ignite-torchboard__note:not(:only-child) .ignite-torchboard__about { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
     .ignite-torchboard__note:only-child { grid-column: 1 / -1; }
     .ignite-torchboard__note:only-child:has(img) { grid-template: auto / minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
     .ignite-torchboard__note:only-child:has(img) .ignite-torchboard__words { grid-row: auto; padding: 2rem; }
@@ -85,7 +113,7 @@ body:has(.ignite-torchboard) { overscroll-behavior: none; }
 .ignite-torchboard .ignite-hall__nobody { margin-top: .35rem; font-weight: 700; }
 /* The page staff pick a winner on. */
 .ignite-torchboard__head a, .ignite-hall__words a { color: #1a1a2e; font-weight: 700; text-decoration: underline; }
-.ignite-hall__words form { margin-top: auto; padding-top: .5rem; }
+.ignite-hall__words form { align-self: center; margin-top: auto; padding-top: .5rem; }
 .ignite-torchboard button.ignite-torchboard__go { padding: .7rem 1.75rem; border: 2px solid #f07b2a; border-radius: 2rem; background: #f07b2a; color: #fff; font: 700 1.25rem/1.4 Nunito, system-ui, sans-serif; cursor: pointer; }
 .ignite-torchboard button.ignite-torchboard__go:hover { border-color: #d46a20; background: #d46a20; }
 .ignite-torchboard button.ignite-torchboard__go--quiet { border-color: #1a1a2e; background: #fff; color: #1a1a2e; }

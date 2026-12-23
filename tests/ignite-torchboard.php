@@ -154,7 +154,7 @@ namespace {
     check($by[1]['when'] === 'Enter by January 31 at 11:59 PM' && $by[1]['action'] === 'Enter Match' && !$by[1]['quiet'], 'An open challenge gives its deadline and asks for an entry');
     check($by[3]['when'] === 'Opens February 5 at 5:00 PM' && $by[3]['action'] === 'See Match' && $by[3]['quiet'], 'One still to open says when, and does not ask for an entry');
     check($by[4]['when'] === 'Open Now', 'A challenge with no dates is open');
-    check($by[7]['when'] === 'Vote by December 31 at 11:59 PM' && $by[7]['action'] === 'Vote Now', 'A vote asks for a vote');
+    check($by[7]['when'] === 'Vote by December 31 at 11:59 PM' && $by[7]['action'] === 'Cast Vote', 'A vote asks for a vote');
     $done = $board([['done' => true] + $hoodie, ['done' => true] + $vote])['open'];
     check([$done[0]['status'], $done[0]['action'], $done[0]['quiet']] === ['You Voted!', 'See My Vote', true], 'Someone who voted is told so');
     check([$done[1]['status'], $done[1]['action'], $done[1]['quiet']] === ['You’re In!', 'See My Entry', true], 'Someone who entered is told so');

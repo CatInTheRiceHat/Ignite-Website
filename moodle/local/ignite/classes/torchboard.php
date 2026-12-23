@@ -8,11 +8,11 @@ defined('MOODLE_INTERNAL') || die();
 /**
  * The board Ignite's challenges are pinned to. Learners see it as the Matches tab. There is nothing of its own to fill in. Every Assignment on
  * the site's front page is a challenge and every Choice there is a vote, because everyone signed in belongs to the front
- * page and only site administrators can add to it. "Restrict access" on one decides which grades it is shown to.
+ * page and only site administrators are given the links to add to it. "Restrict access" on one decides which grades it is shown to.
  */
 final class torchboard {
-    /** What an ordinary account needs on the front page to send in an entry and to vote. */
-    private const PERMISSIONS = ['mod/assign:view', 'mod/assign:submit', 'mod/choice:view', 'mod/choice:choose'];
+    /** What an ordinary account needs on the front page to send in an entry, see it afterwards, and vote. */
+    private const PERMISSIONS = ['mod/assign:view', 'mod/assign:submit', 'mod/assign:viewownsubmissionsummary', 'mod/choice:view', 'mod/choice:choose'];
 
     /** Let every signed-in account enter and vote on the front page, and nowhere else. A choice staff made stays. */
     public static function open_front_page(): void {
@@ -25,7 +25,8 @@ final class torchboard {
     /** The page for whoever is signed in: only what they are allowed to open is on it. */
     public static function data(): array {
         $staff = [];
-        if (has_capability('moodle/course:manageactivities', \context_course::instance(SITEID))) {
+        // Site administrators only: a manager may edit the front page too, but posting a Match is for the co-founders.
+        if (is_siteadmin()) {
             foreach (['assign' => 'torchboard_new', 'choice' => 'torchboard_newvote'] as $module => $label) {
                 $staff[] = ['label' => get_string($label, 'local_ignite'), 'url' => (new \moodle_url('/course/modedit.php',
                     ['add' => $module, 'course' => SITEID, 'section' => 0, 'return' => 0]))->out(false)];
