@@ -11,6 +11,9 @@ import About from './pages/About';
 import Mentors from './pages/Mentors';
 import Program from './pages/Program';
 import Enroll from './pages/Enroll';
+import Course from './pages/Course';
+import Sol from './pages/Sol';
+import Resources from './pages/Resources';
 import FAQ from './pages/FAQ';
 import Hiring from './pages/Hiring';
 import Partnerships from './pages/Partnerships';
@@ -85,6 +88,10 @@ function App() {
               <Route path="/program" element={<Program />} />
               <Route path={DEMO_PATH} element={<Suspense fallback={<p data-page-loading role="status" className="p-12 text-center">Opening your sample week…</p>}><CourseDemo /></Suspense>} />
               <Route path={LEGACY_DEMO_PATH} element={<PageRedirect to={DEMO_PATH} />} />
+              <Route path="/courses" element={<Navigate to="/program#course-catalog" replace />} />
+              <Route path="/courses/:slug" element={<Course />} />
+              <Route path="/sol" element={<Sol />} />
+              <Route path="/resources" element={<Resources />} />
               <Route path="/faq" element={<FAQ />} />
               <Route path="/enroll" element={<Enroll />} />
               <Route path="/apply" element={<Navigate to={ENROLL_PATH} replace />} />

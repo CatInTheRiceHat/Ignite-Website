@@ -13,7 +13,17 @@ const navSections = [
     name: 'Program',
     links: [
       { name: 'Program Overview', path: '/program' },
+      { name: 'Meet Sol', path: '/sol' },
       { name: 'FAQ', path: '/faq' },
+    ],
+  },
+  {
+    id: 'resources',
+    name: 'Resources',
+    links: [
+      { name: 'Coming Next', path: '/resources' },
+      { name: 'Ignite Matches', path: '/resources#matches' },
+      { name: 'Ignite Merch', path: '/resources#merch' },
     ],
   },
   {
@@ -177,7 +187,7 @@ const Navbar = () => {
                           to={link.path}
                           onClick={closeMenus}
                           className={({ isActive: isLinkActive }) =>
-                            `block rounded-xl px-3 py-2.5 text-lg transition-colors hover:bg-orange-50 hover:text-[var(--primary-orange)] ${focusStyles} ${isLinkActive ? 'bg-orange-50 text-[var(--primary-orange)]' : 'text-[var(--text-light)]'}`
+                            `block rounded-xl px-3 py-2.5 text-lg transition-colors hover:bg-orange-50 hover:text-[var(--primary-orange)] ${focusStyles} ${isLinkActive && !link.path.includes('#') ? 'bg-orange-50 text-[var(--primary-orange)]' : 'text-[var(--text-light)]'}`
                           }
                         >
                           {link.name}

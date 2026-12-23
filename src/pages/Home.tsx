@@ -1,7 +1,7 @@
 import { RedirectArrow } from '../components/ui/redirect-arrow';
 import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { useInView, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, useInView, useReducedMotion } from 'framer-motion';
 import {
   BookOpenCheck,
   CalendarDays,
@@ -18,6 +18,13 @@ import { programCopy } from '../data/program';
 import { ENROLL_PATH } from '../lib/links';
 import FeaturedCourse from '../components/program/FeaturedCourse';
 import LaunchPopup from '../components/program/LaunchPopup';
+import MeetSol from '../components/home/MeetSol';
+import SeasonIntro from '../components/home/SeasonIntro';
+import SkillQuiz from '../components/home/SkillQuiz';
+import Tracks from '../components/home/Tracks';
+import WhyIgnite from '../components/home/WhyIgnite';
+import Embers from '../components/ui/embers';
+import { seasonIntroDue } from '../config/season';
 
 // ---------------------------------------------------------------------------
 // Sub-components
@@ -126,6 +133,10 @@ const programStatistics = [
 // ---------------------------------------------------------------------------
 
 const Home = () => {
+  // The season intro already says what the launch popup says, so a visit shows one or the other.
+  const [introPlays] = useState(seasonIntroDue);
+  const [introOpen, setIntroOpen] = useState(introPlays);
+
   return (
     <div className="bg-[var(--bg-cream)]">
 
@@ -139,6 +150,7 @@ const Home = () => {
             loading="eager"
           />
         </div>
+        <Embers className="absolute inset-0 z-10 h-full w-full" />
         <div className="relative z-20 mx-auto w-full min-w-0 max-w-5xl">
           <BlurFade delay={0}>
             <h1 className="break-words text-[2.1rem] sm:text-5xl md:text-6xl lg:text-7xl font-rammetto text-white mb-6 drop-shadow-[0_3px_10px_rgba(0,0,0,0.35)]">
@@ -165,6 +177,14 @@ const Home = () => {
           </BlurFade>
         </div>
       </section>
+
+      <SkillQuiz />
+
+      <WhyIgnite />
+
+      <Tracks />
+
+      <MeetSol />
 
       <FeaturedCourse />
 
@@ -291,7 +311,8 @@ const Home = () => {
         </BlurFade>
       </section>
 
-      <LaunchPopup />
+      <AnimatePresence>{introOpen && <SeasonIntro onClose={() => setIntroOpen(false)} />}</AnimatePresence>
+      {!introPlays && <LaunchPopup />}
 
     </div>
   );

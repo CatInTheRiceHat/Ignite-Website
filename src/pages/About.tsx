@@ -1,5 +1,6 @@
-import { Check } from 'lucide-react';
 import BlurFade from '../components/ui/blur-fade';
+import Founders from '../components/program/Founders';
+import { whyFacts } from '../data/why';
 import { programCopy } from '../data/program';
 
 const About = () => {
@@ -64,6 +65,8 @@ const About = () => {
         </div>
       </section>
 
+      <Founders />
+
       {/* Mission Section */}
       <section className="py-24 bg-white rounded-[4rem]">
         <div className="max-w-7xl mx-auto px-4">
@@ -111,18 +114,14 @@ const About = () => {
               <p className="text-xl text-[var(--text-light)]">Students everywhere ask: "What am I good at? What could I become?"</p>
             </div>
             <div className="grid gap-6">
-              {[
-                { text: "Many students do not get early access to this kind of support" },
-                { text: "Trying new skills early can make school feel less confusing" },
-                { text: "High school mentors can explain things in a way younger students understand" },
-                { text: "Small wins help students feel more ready for what comes next" }
-              ].map((item, i) => (
-                <BlurFade key={i} delay={i * 0.08}>
-                  <div className="flex items-center gap-6 p-6 bg-white rounded-2xl shadow-sm border-l-8 border-[var(--primary-orange)] hover:translate-x-2 transition-transform">
-                    <div className="bg-orange-100 text-[var(--primary-orange)] p-2 rounded-lg">
-                      <Check className="w-5 h-5" />
+              {whyFacts.map((fact, i) => (
+                <BlurFade key={fact.id} delay={i * 0.08}>
+                  <div className="flex flex-col gap-2 rounded-2xl bg-white p-6 shadow-sm transition-transform hover:translate-x-2 sm:flex-row sm:items-center sm:gap-6">
+                    <p className="font-rammetto text-3xl text-[var(--primary-orange)] sm:w-60 sm:flex-none">{fact.figure}</p>
+                    <div>
+                      <p className="text-lg font-semibold text-[var(--text-charcoal)]">{fact.text}</p>
+                      <a href={fact.url} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-base text-[var(--text-light)] underline underline-offset-4">{fact.source}</a>
                     </div>
-                    <p className="text-lg font-semibold text-[var(--text-charcoal)]">{item.text}</p>
                   </div>
                 </BlurFade>
               ))}

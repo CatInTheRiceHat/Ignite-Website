@@ -1,10 +1,10 @@
 export type CourseFormat = 'live' | 'independent';
 
 export const courseFields = [
-  { id: 'technology', label: 'Technology & Creation' },
-  { id: 'career', label: 'Career & Business' },
-  { id: 'personal', label: 'Personal Skills & Wellbeing' },
-  { id: 'leadership', label: 'Leadership & Discovery' },
+  { id: 'technology', label: 'Technology & Creation', track: 'Make It', pitch: 'For the ones who take things apart to see how they work. Build games, stories, 3D models and your first programs.', art: '/mascots/Laptop.webp' },
+  { id: 'career', label: 'Career & Business', track: 'Earn It', pitch: 'For the ones with big plans and an empty piggy bank. Money, markets, brands and work.', art: '/mascots/Finance.webp' },
+  { id: 'personal', label: 'Personal Skills & Wellbeing', track: 'Handle It', pitch: 'For everyone who has ever had one of those weeks. Friendships, stress, time and staying safe.', art: '/mascots/Productivity.webp' },
+  { id: 'leadership', label: 'Leadership & Discovery', track: 'Lead It', pitch: 'For the ones who ask why, then go and do something about it. Teams, communities and big questions.', art: '/mascots/Project.webp' },
 ] as const;
 
 export type CourseField = (typeof courseFields)[number]['id'];

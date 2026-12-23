@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { RedirectArrow } from '../components/ui/redirect-arrow';
 import { COURSE_LAUNCH_DAY, coursesAreOpen } from '../config/launch';
+import { coursePath } from '../data/courseDetails';
 import { launchCourses } from '../data/program';
 import { LEARNING_HUB_SIGNUP_URL, LEARNING_HUB_URL } from '../lib/links';
 
@@ -69,16 +70,18 @@ const Enroll = () => {
         <div className="mx-auto max-w-7xl">
           <h2 id="enroll-courses-heading" className={`${headingStyles} text-center text-[var(--primary-orange)]`}>{open ? 'Six courses, open now' : `Six courses, opening ${COURSE_LAUNCH_DAY}`}</h2>
           <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {launchCourses.map(({ title, headerImage, launch }) => (
-              <li key={title} className="flex flex-col overflow-hidden rounded-[2rem] border-2 border-orange-100 bg-white">
+            {launchCourses.map((course) => {
+              const { title, headerImage, launch } = course;
+              return <li key={title} className="relative transition hover:-translate-y-1 hover:shadow-lg flex flex-col overflow-hidden rounded-[2rem] border-2 border-orange-100 bg-white">
                 <img src={headerImage} alt="" width={2752} height={1536} loading="lazy" className="aspect-[43/24] h-auto w-full object-cover" />
                 <div className="flex flex-1 flex-col gap-3 p-6 sm:p-7">
                   <h3 className="text-xl leading-snug">{title}</h3>
                   <p className="font-bold text-[var(--text-charcoal)]">{launch!.grades}, 6 weeks, free</p>
                   <p className="leading-relaxed text-[var(--text-light)]">{launch!.summary}</p>
+                  <Link to={coursePath(course)} aria-label={`Try a lesson from ${title}`} className="mt-auto pt-2 text-lg font-bold underline decoration-[var(--primary-orange)] decoration-2 underline-offset-4 after:absolute after:inset-0">Try a lesson</Link>
                 </div>
-              </li>
-            ))}
+              </li>;
+            })}
           </ul>
         </div>
       </section>
@@ -108,6 +111,7 @@ const Enroll = () => {
               {solPoints.map((point) => <li key={point}>{point}</li>)}
             </ul>
             <p className="mt-6 text-lg leading-relaxed text-white/80">Sol is in beta and can make mistakes. Tell us when something looks wrong and we will fix it.</p>
+            <Link to="/sol" className="mt-6 inline-flex min-h-12 items-center rounded text-lg font-bold underline decoration-[var(--primary-orange)] decoration-2 underline-offset-4">Meet Sol and see our AI safety rules</Link>
           </div>
         </div>
       </section>
