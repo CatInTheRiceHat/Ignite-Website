@@ -39,7 +39,7 @@ export default function SeasonIntro({ onClose }: { onClose: () => void }) {
     <motion.div ref={dialog} role="dialog" aria-modal="true" aria-labelledby="season-title" tabIndex={-1} exit={{ opacity: 0, scale: 1.08 }} transition={{ duration: 0.45 }} className="fixed inset-0 z-[2147483000] overflow-hidden bg-[var(--text-charcoal)] text-center text-white outline-none">
       <Embers count={50} />
       {/* The spark: Sol drops in out of the dark, squashes, and lights the screen. */}
-      <motion.img src="/sol/determined.webp" alt="" className="absolute left-1/2 top-1/2 -ml-20 -mt-24 h-40 w-40" style={{ transformOrigin: '50% 95%' }} initial={{ y: -700, scaleX: 0.85, scaleY: 1.2 }} animate={{ y: [-700, 0, 0, 0, 0], scaleX: [0.85, 1.35, 1, 1, 9], scaleY: [1.2, 0.6, 1, 1, 9], opacity: [1, 1, 1, 1, 0] }} transition={{ duration: 1.35, times: [0, 0.32, 0.5, 0.78, 1], ease: 'easeInOut' }} />
+      <motion.img src="/sol/determined.webp" alt="" className="absolute inset-x-0 -top-[14vh] bottom-0 m-auto h-[min(110vw,85vh,44rem)] w-[min(110vw,85vh,44rem)]" style={{ transformOrigin: '50% 95%' }} initial={{ y: -1100, scaleX: 0.85, scaleY: 1.2 }} animate={{ y: [-1100, 0, 0, 0, 0], scaleX: [0.85, 1.35, 1, 1, 5], scaleY: [1.2, 0.6, 1, 1, 5], opacity: [1, 1, 1, 1, 0] }} transition={{ duration: 1.35, times: [0, 0.32, 0.5, 0.78, 1], ease: 'easeInOut' }} />
       <motion.div className="absolute inset-0" initial={{ clipPath: 'circle(0% at 50% 50%)' }} animate={{ clipPath: 'circle(80% at 50% 50%)' }} transition={{ delay: 1.1, duration: 0.7, ease: [0.7, 0, 0.2, 1] }}>
         <motion.img src={season.art} alt="" className="h-full w-full object-cover" initial={{ scale: 1.5 }} animate={{ scale: 1.04 }} transition={{ delay: 1.1, duration: 3.2, ease: [0.1, 0.7, 0.2, 1] }} />
         <div className="absolute inset-0 bg-gradient-to-b from-[rgb(26_26_46/0.78)] via-[rgb(26_26_46/0.42)] to-[rgb(26_26_46/0.82)]" />
@@ -67,7 +67,6 @@ export default function SeasonIntro({ onClose }: { onClose: () => void }) {
           </div>
         </motion.div>
       </motion.div>
-      <motion.img src="/sol/excited.webp" alt="" className="pointer-events-none absolute bottom-0 left-[4%] hidden h-56 w-56 md:block" style={{ transformOrigin: '50% 100%' }} initial={{ y: 300 }} animate={{ y: [300, -60, 10], scaleY: [1.2, 1.1, 1] }} transition={{ delay: 3.1, duration: 0.6 }} />
       <button type="button" onClick={onClose} className="absolute right-4 top-4 min-h-12 rounded-full bg-[rgb(26_26_46/0.7)] px-5 text-lg font-bold text-white hover:bg-[var(--text-charcoal)]">Skip</button>
     </motion.div>,
     document.body,
