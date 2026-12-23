@@ -1,0 +1,175 @@
+/* Sparks: the high school forum. Three teams, one fire. */
+/* On Moodle the page fills the window, as the Shop and Matches do: no side padding, no page heading, nothing under it. */
+/* Each rule is written to outrank the theme rule it replaces, whichever stylesheet loads first. */
+html body.ignite-forum-page #page.drawers { padding-inline: 0; background: none; }
+html body.ignite-forum-page #page.drawers .main-inner { width: 100%; max-width: none; margin: 0 auto; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+html body.ignite-forum-page #page.drawers div[role="main"] { padding-inline: 0; }
+html body.ignite-forum-page #page.drawers #region-main { padding: 0; border: 0; background: none; }
+.ignite-forum-page #page-header { display: none; }
+.ignite-forum-page #page-content { padding-bottom: 0 !important; }
+/* The page stops dead at its ends rather than bouncing, and anything a browser still shows past the foot is the colour of the clearing, not white. */
+html:has(.ignite-forum) { overscroll-behavior: none; background-color: #4c5867; }
+body:has(.ignite-forum) { overscroll-behavior: none; }
+.ignite-forum, .ignite-forum *, .ignite-forum *::before { box-sizing: border-box; }
+.ignite-forum {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 100vh;
+    padding: clamp(1.25rem, 4vw, 3rem) clamp(1rem, 4vw, 3rem) 0;
+    /* The colour of the picture's top row of pixels, carried on upward for as many posts as there are. */
+    background: #2b3156;
+    color: #1a1a2e;
+    font: 400 1.0625rem/1.55 Nunito, system-ui, sans-serif;
+}
+.ignite-forum__inner { max-width: 52rem; margin-inline: auto; }
+/* The clearing with the three teams' flames on one set of logs, at the foot of the page. The top fades out, so it meets the plain colour without an edge. */
+.ignite-forum::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 0;
+    aspect-ratio: 2400 / 1340;
+    background: url("pix/background.jpg") center / cover no-repeat;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%);
+    mask-image: linear-gradient(to bottom, transparent, #000 18%);
+}
+/* Room below the posts for the fire. */
+.ignite-forum::after { content: ""; display: block; aspect-ratio: 2400 / 880; }
+/* On a phone the full-width picture would be tiny, so it is shown larger and cropped to the fire. */
+@media (max-width: 40rem) {
+    .ignite-forum::before { aspect-ratio: 1; }
+    .ignite-forum::after { aspect-ratio: 5 / 4; }
+}
+.ignite-forum [hidden] { display: none !important; }
+.ignite-forum :is(p, ol, ul, fieldset, legend, h1, h2, h3) { margin: 0; padding: 0; }
+.ignite-forum :is(ol) { list-style: none; }
+.ignite-forum fieldset { border: 0; }
+.ignite-forum button { cursor: pointer; font-family: inherit; }
+.ignite-forum button:disabled { cursor: default; }
+.ignite-forum :is(a, button, input, [tabindex]):focus-visible { outline: 3px solid #f07b2a; outline-offset: 2px; box-shadow: none; }
+.ignite-forum .ignite-forum__sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+
+.ignite-forum__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 1.75rem; color: #fff8f0; }
+.ignite-forum__head > div { flex: 1 1 20rem; }
+.ignite-forum h1 { color: #fff8f0; font: 400 clamp(2.25rem, 7vw, 3.25rem)/1.1 "Rammetto One", Poppins, system-ui, sans-serif; }
+.ignite-forum__head p { max-width: 34rem; margin-top: .5rem; }
+.ignite-forum a.ignite-forum__desk { padding: .4rem 1.1rem; border-radius: 2rem; background: #fff; color: #1a1a2e; font-weight: 700; text-decoration: none; }
+.ignite-forum a.ignite-forum__desk:hover { background: #fff1e4; }
+
+/* Every post is a white card. */
+.ignite-forum__card { position: relative; padding: 1.25rem 1.5rem; border-radius: 1rem; background: #fff; }
+.ignite-forum__list { display: grid; gap: 1rem; }
+.ignite-forum :is(h2, h3) { color: #1a1a2e; font: 700 1.25rem/1.35 Poppins, system-ui, sans-serif; overflow-wrap: anywhere; }
+.ignite-forum__card > h2 { margin-top: .75rem; }
+.ignite-forum__by { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .75rem; }
+.ignite-forum__by > p { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .6rem; }
+.ignite-forum__by strong { font: 600 1.0625rem/1.5rem Poppins, system-ui, sans-serif; overflow-wrap: anywhere; }
+.ignite-forum__face { display: grid; place-items: center; flex: none; width: 44px; height: 44px; overflow: hidden; border-radius: 50%; background: #ffd9b8; color: #1a1a2e; font-size: 1rem; font-weight: 700; line-height: 1; object-fit: cover; }
+.ignite-forum__soft, .ignite-forum__by time { color: #4a4a5e; font-size: .9375rem; }
+/* The team stands beside the name with its own flame. Staff carry an orange tag there instead. */
+.ignite-forum__team, .ignite-forum__tag { display: inline-flex; align-items: center; gap: .35rem; height: 1.625rem; padding: 0 .7rem; border-radius: 2rem; background: #fff1e4; color: #1a1a2e; font-size: .9375rem; font-weight: 700; line-height: 1; }
+.ignite-forum__team img { width: auto; height: 1.05rem; }
+.ignite-forum__team[data-team="forgelings"] { background: #ffe5dd; }
+.ignite-forum__team[data-team="candlelings"] { background: #fff0dc; }
+.ignite-forum__team[data-team="lanternlings"] { background: #fff7d8; }
+.ignite-forum__tag { background: #f07b2a; color: #fff; }
+.ignite-forum__words { margin-top: .4rem !important; color: #4a4a5e; overflow-wrap: anywhere; white-space: pre-wrap; }
+.ignite-forum__words--short { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 6; }
+.ignite-forum__more-words, .ignite-forum__link { min-height: 40px; padding: 0; border: 0; background: none; color: #1a1a2e; font-size: 1.0625rem; font-weight: 700; line-height: 1.4; }
+.ignite-forum :is(.ignite-forum__more-words, .ignite-forum__link):hover { text-decoration: underline; }
+.ignite-forum__gone { color: #4a4a5e; font-style: italic; }
+.ignite-forum__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; margin-top: .75rem; }
+.ignite-forum__link--end { margin-left: auto; color: #4a4a5e; }
+.ignite-forum__vote { display: inline-flex; align-items: center; gap: .35rem; min-height: 40px; padding: 0 .9rem 0 .65rem; border: 2px solid #1a1a2e; border-radius: 2rem; background: #fff; color: #1a1a2e; font-size: 1.0625rem; font-weight: 700; line-height: 1; }
+.ignite-forum__vote:hover:enabled { background: #fff1e4; }
+.ignite-forum__vote[aria-pressed="true"] { border-color: #f07b2a; background: #f07b2a; color: #fff; }
+.ignite-forum__vote[aria-pressed="true"]:hover:enabled { background: #d46a20; }
+.ignite-forum__vote[aria-pressed="true"] svg { fill: currentColor; }
+.ignite-forum__vote:disabled { padding-left: 0; border-color: transparent; background: none; color: #4a4a5e; }
+
+/* The prompt of the week is on top, and has an orange border. */
+.ignite-forum__over { display: table; margin: 1.75rem 0 -.9rem 1.25rem !important; padding: .2rem 1rem !important; position: relative; z-index: 1; border-radius: 2rem; background: #f07b2a; color: #fff; font: 700 1.0625rem/1.6 Poppins, system-ui, sans-serif; }
+.ignite-forum__over + .ignite-forum__card { padding-top: 1.75rem; border: 3px solid #f07b2a; }
+
+/* Which posts show, and in which order. */
+.ignite-forum__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; margin: 1.75rem 0 1rem; }
+.ignite-forum__choices { display: flex; flex-wrap: wrap; gap: .5rem; }
+.ignite-forum__choices button { display: inline-flex; align-items: center; gap: .4rem; min-height: 40px; padding: 0 1.1rem; border: 0; border-radius: 2rem; background: #fff; color: #1a1a2e; font-size: 1.0625rem; font-weight: 700; line-height: 1; }
+.ignite-forum__choices button:hover { background: #fff1e4; }
+.ignite-forum__choices button[aria-pressed="true"] { background: #f07b2a; color: #fff; }
+.ignite-forum__choices img { width: auto; height: 1.15rem; }
+
+/* Writing. */
+.ignite-forum__start { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .9rem; width: 100%; padding: .9rem 1.25rem; border: 0; border-radius: 1rem; background: #fff; color: #4a4a5e; font-size: 1.0625rem; text-align: left; }
+.ignite-forum__start b { padding: .55rem 1.4rem; border-radius: 2rem; background: #f07b2a; color: #fff; font-size: 1.125rem; line-height: 1.4; }
+.ignite-forum__start:hover b { background: #d46a20; }
+.ignite-forum a.ignite-forum__go, .ignite-forum__go { display: inline-block; padding: .55rem 1.5rem; border: 2px solid #f07b2a; border-radius: 2rem; background: #f07b2a; color: #fff; font: 700 1.125rem/1.4 Nunito, system-ui, sans-serif; text-align: center; text-decoration: none; }
+.ignite-forum a.ignite-forum__go:hover, .ignite-forum__go:hover:enabled { border-color: #d46a20; background: #d46a20; color: #fff; }
+.ignite-forum__go:disabled { opacity: .6; }
+.ignite-forum__go--quiet { border-color: #1a1a2e; background: #fff; color: #1a1a2e; }
+.ignite-forum__go--quiet:hover:enabled { border-color: #1a1a2e; background: #fff1e4; color: #1a1a2e; }
+.ignite-forum__field { padding: .75rem .75rem .75rem 1.1rem; border: 2px solid #c9b8a8; border-radius: 1rem; background: #fff; }
+.ignite-forum__field:focus-within { border-color: #f07b2a; }
+.ignite-forum__field :is(input[type="text"], textarea) { display: block; width: 100%; margin: 0; padding: .3rem 0; border: 0; border-radius: 0; outline: 0; box-shadow: none; background: none; color: #1a1a2e; font: 400 1.0625rem/1.55 Nunito, system-ui, sans-serif; resize: none; }
+.ignite-forum__field input[type="text"] { font: 700 1.25rem/1.4 Poppins, system-ui, sans-serif; }
+/* The box around both shows which one is being written in; a second ring inside it would only crowd it. */
+.ignite-forum .ignite-forum__field :is(input[type="text"], textarea):focus-visible { outline: 0; }
+.ignite-forum__field :is(input, textarea)::placeholder { color: #6a6a7c; opacity: 1; }
+.ignite-forum__send { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .5rem 1.1rem; margin-top: .35rem; }
+.ignite-forum__left { margin-right: auto; color: #4a4a5e; font-size: .9375rem; }
+.ignite-forum__pin { display: flex; align-items: center; gap: .5rem; margin: 0; font-weight: 700; }
+.ignite-forum input:is([type="checkbox"], [type="radio"]) { flex: none; width: 1.2rem; height: 1.2rem; margin: 0; accent-color: #f07b2a; }
+.ignite-forum__rules { margin-top: .75rem !important; color: #4a4a5e; font-size: 1rem; }
+.ignite-forum__error { margin-top: .75rem !important; padding: .5rem .9rem !important; border-radius: .75rem; background: #ffe5dd; color: #1a1a2e; font-weight: 700; }
+.ignite-forum__by + .ignite-forum__form { margin-top: .75rem; }
+
+/* What a writer is told about a post others cannot see. */
+.ignite-forum__note { display: flex; align-items: flex-start; gap: .75rem; margin-top: .9rem; padding: .75rem 1rem; border-radius: .9rem; background: #fff1e4; }
+.ignite-forum__note img { flex: none; width: 32px; height: 32px; object-fit: contain; }
+.ignite-forum__note p:first-child { font-weight: 700; }
+.ignite-forum__reason { margin-top: .25rem !important; white-space: pre-wrap; }
+.ignite-forum__note a, .ignite-forum__who a { color: #1a1a2e; font-weight: 700; text-decoration: underline; }
+
+/* Reporting. */
+.ignite-forum__report { margin-top: .9rem; padding: 1rem 1.1rem; border-radius: .9rem; background: #fff1e4; }
+.ignite-forum__report legend { float: none; width: auto; margin-bottom: .4rem; font: 700 1.0625rem/1.5 Nunito, system-ui, sans-serif; }
+.ignite-forum__report label { display: flex; align-items: center; gap: .65rem; margin: 0; padding: .4rem 0; }
+.ignite-forum__thanks { font-weight: 700; }
+
+/* Replies sit under the post, in from its edge. */
+.ignite-forum__replies { margin-top: 1rem; padding-top: 1rem; border-top: 2px solid #f3e6da; }
+.ignite-forum__replies ol { display: grid; gap: 1.25rem; }
+.ignite-forum__replies ol:not(:empty) + form { margin-top: 1.25rem; }
+.ignite-forum__reply { padding-left: 1rem; border-left: 4px solid #ffd9b8; }
+.ignite-forum__reply .ignite-forum__actions { margin-top: .4rem; }
+
+.ignite-forum__banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; font-weight: 700; }
+.ignite-forum__banner p { flex: 1 1 18rem; }
+.ignite-forum__empty { text-align: center; font-weight: 700; }
+.ignite-forum__foot { margin-top: 1.25rem; text-align: center; }
+.ignite-forum__door { display: grid; justify-items: start; gap: .75rem; }
+
+/* The page where adults settle what waits. */
+.ignite-forum section { margin-top: 2rem; }
+.ignite-forum section > h2 { margin-bottom: .75rem; color: #fff8f0; font-size: 1.5rem; }
+.ignite-forum section > * + .ignite-forum__card { margin-top: 1rem; }
+.ignite-forum section > h2 + .ignite-forum__card { margin-top: 0; }
+.ignite-forum__tags { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .75rem; }
+.ignite-forum__tags strong { padding: .15rem .85rem; border-radius: 2rem; background: #fff1e4; }
+.ignite-forum__tags strong.ignite-forum__hot { background: #1a1a2e; color: #fff8f0; }
+.ignite-forum__who { margin-top: .6rem !important; }
+.ignite-forum__card > h3 { margin-top: .5rem; }
+.ignite-forum__photo { display: block; width: 100px; height: 100px; margin-top: .75rem; border-radius: 50%; object-fit: cover; }
+.ignite-forum__told { margin-top: .75rem !important; padding: .6rem 1rem !important; border-radius: .9rem; background: #fff1e4; }
+.ignite-forum__buttons { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+.ignite-forum__buttons form { margin: 0; }
+.ignite-forum__card ul { margin-top: .4rem; padding-left: 1.25rem; }
+
+@media (max-width: 40rem) {
+    .ignite-forum__card { padding: 1.1rem 1.1rem; }
+    .ignite-forum__start { padding: .75rem .9rem; }
+    .ignite-forum__start span:not(.ignite-forum__face) { display: none; }
+    .ignite-forum__start b { justify-self: end; }
+    .ignite-forum__start { grid-template-columns: auto 1fr; }
+}

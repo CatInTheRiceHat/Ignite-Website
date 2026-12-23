@@ -45,7 +45,7 @@ $tabs[] = html_writer::link(new moodle_url('/local/ignite_sol/logs.php'), $name(
 echo html_writer::tag('p', implode(' · ', $tabs));
 
 // "Needs a person" also lists the posts Sol kept hidden and anything it flagged as a worry, until a staff member has dealt with them.
-$attention = "(w.state = 'review' OR (w.state = 'done' AND w.decidedby = 0 AND ((w.kind IN ('forum', 'comment') AND w.verdict = 'revise') OR w.concern <> 'none')))";
+$attention = "(w.state = 'review' OR (w.state = 'done' AND w.decidedby = 0 AND w.kind <> 'spark' AND ((w.kind IN ('forum', 'comment') AND w.verdict = 'revise') OR w.concern <> 'none')))";
 $where = $id ? 'w.id = :id' : ($show === 'all' ? '1 = 1' : $attention);
 $params = $id ? ['id' => $id] : [];
 $from = "FROM {local_ignite_sol_work} w LEFT JOIN {user} u ON u.id = w.userid LEFT JOIN {course} c ON c.id = w.courseid WHERE $where";
@@ -74,7 +74,10 @@ if (!$rows) {
         $place = html_writer::tag('strong', $name('kind_' . $row->kind)) . html_writer::empty_tag('br')
             . ($row->coursename === null ? $name('logs_gone') : format_string($row->coursename, true, ['context' => $system]));
         $open = '';
-        if ($row->coursename !== null) {
+        if ($row->kind === 'spark') {
+            // The high school forum's own page is where an adult settles its posts.
+            $open = html_writer::link(new moodle_url('/local/ignite_forum/index.php', ['post' => $row->itemid]), $name('act_open_post'));
+        } else if ($row->coursename !== null) {
             try {
                 $modinfo[$row->courseid] ??= get_fast_modinfo($row->courseid);
                 $cm = $modinfo[$row->courseid]->get_cm($row->cmid);
@@ -123,7 +126,7 @@ if (!$rows) {
             if (in_array($row->kind, ['forum', 'comment'], true) && $row->verdict !== 'approve') {
                 $actions .= $button((int)$row->id, 'show', $name('act_show'), 'btn-primary') . ' '
                     . $button((int)$row->id, 'keep', $name('act_keep'), 'btn-secondary') . ' ';
-            } else if ($row->state === 'review' || (!$row->decidedby && $row->concern !== 'none')) {
+            } else if ($row->kind !== 'spark' && ($row->state === 'review' || (!$row->decidedby && $row->concern !== 'none'))) {
                 $actions .= $button((int)$row->id, 'keep', $name('act_done'), 'btn-secondary') . ' ';
             }
             if ($row->state === 'review') {

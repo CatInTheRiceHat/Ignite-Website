@@ -32,9 +32,9 @@ final class thread {
         return $set === false ? self::SKIPPED : array_values(array_filter(explode(',', (string)$set)));
     }
 
-    /** Whether activities of this type have comments at all. */
-    public static function offered(string $modname): bool {
-        return self::enabled() && !in_array($modname, self::skipped(), true);
+    /** Whether activities of this type have comments at all. Those on the site's front page are Matches, which have none. */
+    public static function offered(string $modname, int $courseid = 0): bool {
+        return self::enabled() && $courseid !== (int)SITEID && !in_array($modname, self::skipped(), true);
     }
 
     /**
@@ -84,8 +84,8 @@ final class thread {
     }
 
     public static function require_view(\context $context): void {
-        if (!$context instanceof \context_module || !self::can_view($context)
-                || !self::offered((string)get_coursemodule_from_id('', $context->instanceid, 0, false, MUST_EXIST)->modname)) {
+        $cm = $context instanceof \context_module ? get_coursemodule_from_id('', $context->instanceid, 0, false, MUST_EXIST) : null;
+        if (!$cm || !self::can_view($context) || !self::offered((string)$cm->modname, (int)$cm->course)) {
             throw new \moodle_exception('notavailable', 'local_ignite_comments');
         }
     }
@@ -101,7 +101,7 @@ final class thread {
         } catch (\Throwable $error) {
             return null;
         }
-        if (!$context instanceof \context_module || !$cm || !self::offered((string)$cm->modname)
+        if (!$context instanceof \context_module || !$cm || !self::offered((string)$cm->modname, (int)$cm->course)
                 || $page->pagetype !== 'mod-' . $cm->modname . '-view' || $page->pagelayout !== 'incourse'
                 // An assignment uses one address for reading the task, writing the work and marking it.
                 || !in_array(optional_param('action', '', PARAM_ALPHA), ['', 'view'], true)
@@ -246,7 +246,7 @@ final class thread {
     public static function post(\context_module $context, int $parentid, string $content): array {
         global $DB, $USER;
         $cm = get_coursemodule_from_id('', $context->instanceid, 0, false, MUST_EXIST);
-        if (!self::offered((string)$cm->modname) || !self::can_post($context)) {
+        if (!self::offered((string)$cm->modname, (int)$cm->course) || !self::can_post($context)) {
             throw new \moodle_exception('notavailable', 'local_ignite_comments');
         }
         $content = self::clean($content);
@@ -303,7 +303,7 @@ final class thread {
         global $DB, $USER;
         $cm = get_coursemodule_from_id('', $context->instanceid, 0, false, MUST_EXIST);
         // A comment Sol is still reading is left alone until Sol is done, so that no words go to classmates unread.
-        if (!self::offered((string)$cm->modname) || !self::can_post($context) || (int)$comment->userid !== (int)$USER->id
+        if (!self::offered((string)$cm->modname, (int)$cm->course) || !self::can_post($context) || (int)$comment->userid !== (int)$USER->id
                 || (int)$comment->cmid !== (int)$cm->id || !in_array($comment->state, ['visible', 'hidden'], true)) {
             throw new \moodle_exception('notavailable', 'local_ignite_comments');
         }

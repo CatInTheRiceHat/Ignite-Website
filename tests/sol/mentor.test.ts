@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createServer, type Server } from 'node:http';
 import { once } from 'node:events';
 import { createMentorHandler, signMentorPayload } from '../../server/sol/mentor-http';
-import { describeProgress, describeRequest, estimateCostMicros, GRADING_INSTRUCTIONS, MENTOR_INSTRUCTIONS, MENTOR_LIMITS, MODERATION_INSTRUCTIONS, parseMentorInput, readMentorConfig } from '../../server/sol/mentor';
+import { describeProgress, describeRequest, estimateCostMicros, GRADING_INSTRUCTIONS, MENTOR_INSTRUCTIONS, MENTOR_LIMITS, COMMUNITY_INSTRUCTIONS, MODERATION_INSTRUCTIONS, parseMentorInput, readMentorConfig } from '../../server/sol/mentor';
 
 const secret = 'test-only-mentor-secret-0123456789abcdef';
 const env = { ANTHROPIC_API_KEY: 'test-key-never-real', SOL_MENTOR_SECRET: secret };
@@ -308,5 +308,28 @@ describe('summaries, handed-in work and forum posts', () => {
       .toMatchObject({ verdict: 'revise', answer: 'Please take out your phone number.' });
     const empty = mockFetch(provider({ verdict: 'revise', reason: '', concern: 'none' }));
     expect((await post(await start(empty), envelope({ mode: 'moderate', work: 'x' }))).status).toBe(502);
+  });
+
+  it('checks a high school forum post with rules of its own', async () => {
+    expect(() => parseMentorInput({ mode: 'community' })).toThrow();
+    expect(parseMentorInput({ mode: 'community', work: 'Hi', progress: 'Finished 2 of 5.' }).progress).toBe('');
+    const board = { ...place, course: 'Ignite Hub', section: '', activity: 'Sparks', activityType: 'forum', content: '' };
+    const upstream = mockFetch(provider({ verdict: 'approve', flag: 'none', reason: 'ignored', concern: 'none' }));
+    const reply = await (await post(await start(upstream), envelope({ mode: 'community', work: 'Anyone else into chess?', selection: 'What are your hobbies?', place: board }))).json();
+    expect(reply).toMatchObject({ status: 'ok', verdict: 'approve', answer: '', flag: 'none', concern: 'none' });
+    const body = sent(upstream);
+    expect(body.system).toBe(COMMUNITY_INSTRUCTIONS);
+    expect(body.system).toContain('does not need to be about a course'); expect(body.system).toContain('keep a secret');
+    expect(body.messages[0].content[0].text).toContain('It belongs to no course');
+    expect(body.messages.at(-1).content).toContain('<replying_to>\nWhat are your hobbies?\n</replying_to>');
+    expect(body.output_config.format.schema.properties.flag.enum).toEqual(['none', 'contact', 'photos', 'sexual']);
+
+    const serious = mockFetch(provider({ verdict: 'revise', flag: 'contact', reason: 'Let us keep the chat here.', concern: 'none' }));
+    expect(await (await post(await start(serious), envelope({ mode: 'community', work: 'Text me instead' }))).json())
+      .toMatchObject({ verdict: 'revise', flag: 'contact', answer: 'Let us keep the chat here.' });
+    for (const bad of [{ verdict: 'approve', flag: 'other', reason: '', concern: 'none' }, { verdict: 'person', flag: 'none', reason: '', concern: 'none' },
+      { verdict: 'complete', flag: 'none', reason: 'x', concern: 'none' }]) {
+      expect((await post(await start(mockFetch(provider(bad))), envelope({ mode: 'community', work: 'x' }))).status).toBe(502);
+    }
   });
 });

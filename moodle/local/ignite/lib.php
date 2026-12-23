@@ -18,7 +18,11 @@ function local_ignite_render_navbar_output(\renderer_base $renderer): string {
 
 /** Native callback runs after required password, profile, and site-policy checks. */
 function local_ignite_after_require_login($courseorid, $autologinguest, $cm, $setwantsurltome, $preventredirect): void {
-    global $SCRIPT, $USER;
+    global $CFG, $SCRIPT, $USER;
+    // A Match has no comments: for assignments on the site's front page Moodle's "Submission comments" are switched off.
+    if ($cm && $cm->modname === 'assign' && (int)$cm->course === (int)SITEID) {
+        $CFG->forced_plugin_settings['assignsubmission_comments']['disabled'] = 1;
+    }
     // Home opens on Ignite's own panels, so Moodle's once-a-visit "Hi, name!" line above them is left out.
     // Moodle's core_user::welcome_message() writes nothing once this is set.
     if (\local_ignite\access::enabled('dashboard') && isloggedin() && !isguestuser()) {

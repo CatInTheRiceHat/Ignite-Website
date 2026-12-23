@@ -196,5 +196,23 @@ function xmldb_local_ignite_upgrade(int $oldversion): bool {
         set_config('hallwinners', 1, 'local_ignite');
         upgrade_plugin_savepoint(true, 2026122300, 'local', 'ignite');
     }
+    if ($oldversion < 2026122301) {
+        // Every Match has a top three: one person to each place. Winners picked before this are in first place.
+        $manager = $DB->get_manager();
+        $table = new xmldb_table('local_ignite_winner');
+        $field = new xmldb_field('place', XMLDB_TYPE_INTEGER, '2', null, XMLDB_NOTNULL, null, '1', 'userid');
+        if (!$manager->field_exists($table, $field)) {
+            $manager->add_field($table, $field);
+        }
+        $index = new xmldb_index('match', XMLDB_INDEX_UNIQUE, ['cmid']);
+        if ($manager->index_exists($table, $index)) {
+            $manager->drop_index($table, $index);
+        }
+        $index = new xmldb_index('matchplace', XMLDB_INDEX_UNIQUE, ['cmid', 'place']);
+        if (!$manager->index_exists($table, $index)) {
+            $manager->add_index($table, $index);
+        }
+        upgrade_plugin_savepoint(true, 2026122301, 'local', 'ignite');
+    }
     return true;
 }

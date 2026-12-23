@@ -8,11 +8,11 @@ defined('MOODLE_INTERNAL') || die();
 /**
  * The board Ignite's challenges are pinned to. Learners see it as the Matches tab. There is nothing of its own to fill in. Every Assignment on
  * the site's front page is a challenge and every Choice there is a vote, because everyone signed in belongs to the front
- * page and only site administrators can add to it. "Restrict access" on one decides which grades it is shown to.
+ * page and only site administrators are given the links to add to it. "Restrict access" on one decides which grades it is shown to.
  */
 final class torchboard {
-    /** What an ordinary account needs on the front page to send in an entry and to vote. */
-    private const PERMISSIONS = ['mod/assign:view', 'mod/assign:submit', 'mod/choice:view', 'mod/choice:choose'];
+    /** What an ordinary account needs on the front page to send in an entry, see it afterwards, and vote. */
+    private const PERMISSIONS = ['mod/assign:view', 'mod/assign:submit', 'mod/assign:viewownsubmissionsummary', 'mod/choice:view', 'mod/choice:choose'];
 
     /** Let every signed-in account enter and vote on the front page, and nowhere else. A choice staff made stays. */
     public static function open_front_page(): void {
@@ -22,10 +22,16 @@ final class torchboard {
         }
     }
 
+    /** Matches on the board at a time. The arrows flip to the others. */
+    private const OPEN_SHOWN = 3;
+    /** Past Matches on show before the button is pressed for the rest. */
+    private const PAST_SHOWN = 3;
+
     /** The page for whoever is signed in: only what they are allowed to open is on it. */
     public static function data(): array {
         $staff = [];
-        if (has_capability('moodle/course:manageactivities', \context_course::instance(SITEID))) {
+        // Site administrators only: a manager may edit the front page too, but posting a Match is for the co-founders.
+        if (is_siteadmin()) {
             foreach (['assign' => 'torchboard_new', 'choice' => 'torchboard_newvote'] as $module => $label) {
                 $staff[] = ['label' => get_string($label, 'local_ignite'), 'url' => (new \moodle_url('/course/modedit.php',
                     ['add' => $module, 'course' => SITEID, 'section' => 0, 'return' => 0]))->out(false)];
@@ -48,7 +54,7 @@ final class torchboard {
     private static function facts(\cm_info $cm): array {
         global $DB, $USER;
         $record = $DB->get_record($cm->modname, ['id' => $cm->instance], '*', MUST_EXIST);
-        $words = format_text((string)$record->intro, $record->introformat, ['context' => $cm->context]);
+        $words = format_module_intro($cm->modname, $record, $cm->id);
         $image = '';
         foreach (get_file_storage()->get_area_files($cm->context->id, 'mod_' . $cm->modname, 'intro', 0, 'filename', false) as $file) {
             if ($file->is_valid_image()) {
@@ -62,7 +68,7 @@ final class torchboard {
             // The template escapes what it prints, so names and words are handed over as plain text.
             'name' => html_entity_decode(strip_tags($cm->get_formatted_name()), ENT_QUOTES),
             'words' => shorten_text(trim(preg_replace('/\s+/u', ' ',
-                html_entity_decode(strip_tags(str_replace('<', ' <', $words)), ENT_QUOTES))), 240),
+                html_entity_decode(strip_tags(str_replace('<', ' <', $words)), ENT_QUOTES))), 280),
             'image' => $image, 'url' => $cm->url->out(false),
             'opens' => (int)($vote ? $record->timeopen : $record->allowsubmissionsfromdate),
             'closes' => (int)($vote ? $record->timeclose : ($record->duedate ?: $record->cutoffdate)),
@@ -92,19 +98,34 @@ final class torchboard {
             $open[] = $fact + ['kind' => get_string('torchboard_kind_' . $kind, 'local_ignite'),
                 'when' => $soon ? self::text('torchboard_opens', $fact['opens']) : ($fact['closes'] ?
                     self::text($fact['vote'] ? 'torchboard_votedue' : 'torchboard_due', $fact['closes']) : get_string('torchboard_always', 'local_ignite')),
+                // Every Match has the same prizes. A vote has none.
+                'prize' => $fact['vote'] ? '' : get_string('torchboard_prize', 'local_ignite', (object)['least' => hall::ENTRY, 'most' => max(hall::PRIZES)]),
                 'status' => $fact['done'] ? get_string($fact['vote'] ? 'torchboard_voted' : 'torchboard_entered', 'local_ignite') : '',
                 'action' => get_string('torchboard_' . $action, 'local_ignite'), 'quiet' => $soon || $fact['done'],
                 'order' => [$fact['vote'] ? 0 : ($soon ? 2 : 1), $soon ? $fact['opens'] : ($fact['closes'] ?: PHP_INT_MAX), $fact['id']]];
         }
         usort($open, static fn(array $a, array $b): int => $a['order'] <=> $b['order']);
         usort($past, static fn(array $a, array $b): int => $b['closes'] <=> $a['closes']);
+        foreach ($open as $index => $fact) {
+            $open[$index]['extra'] = $index >= self::OPEN_SHOWN;
+        }
+        foreach ($past as $index => $fact) {
+            $past[$index]['extra'] = $index >= self::PAST_SHOWN;
+        }
         return ['title' => get_string('torchboard_title', 'local_ignite'), 'lead' => get_string('torchboard_lead', 'local_ignite'),
             'staff' => $staff, 'opentitle' => get_string('torchboard_open', 'local_ignite'), 'open' => $open,
             'empty' => $open ? '' : get_string('torchboard_empty', 'local_ignite'),
-            'haspast' => (bool)$past, 'pasttitle' => get_string('torchboard_past', 'local_ignite'), 'past' => $past];
+            'openmore' => count($open) > self::OPEN_SHOWN, 'previous' => get_string('torchboard_previous', 'local_ignite'),
+            'next' => get_string('torchboard_next', 'local_ignite'),
+            // The script puts the number in place of the #.
+            'pageof' => get_string('torchboard_page', 'local_ignite', (object)['page' => '#', 'pages' => (int)ceil(count($open) / self::OPEN_SHOWN)]),
+            'haspast' => (bool)$past, 'pasttitle' => get_string('torchboard_past', 'local_ignite'), 'past' => $past,
+            'pastmore' => count($past) > self::PAST_SHOWN, 'more' => get_string('torchboard_more', 'local_ignite'),
+            'less' => get_string('torchboard_less', 'local_ignite')];
     }
 
+    /** Dates are in Campfire time for everyone, and say so: many accounts are on another time zone than their own. */
     private static function text(string $id, int $time): string {
-        return get_string($id, 'local_ignite', userdate($time, get_string('torchboard_date', 'local_ignite')));
+        return get_string($id, 'local_ignite', userdate($time, get_string('torchboard_date', 'local_ignite'), campfire::TIMEZONE) . ' PT');
     }
 }

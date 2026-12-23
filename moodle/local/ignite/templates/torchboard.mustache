@@ -5,10 +5,12 @@
     {"title":"The Torchboard","lead":"Pick a challenge and send in your entry.","staff":[{"label":"Pin a New Challenge","url":"#"}],
      "opentitle":"Open Challenges","empty":"",
      "open":[{"id":1,"kind":"Challenge","name":"Design the Next Ignite Hoodie","words":"Draw a design.","image":"","url":"#",
-      "when":"Enter by January 31","status":"","action":"Enter Challenge","quiet":false}],
-     "haspast":true,"pasttitle":"Past Challenges","past":[{"id":2,"name":"Name Our Mascot","url":"#","when":"Ended December 1","pick":false}],
-     "halltitle":"Hall of Flames","halllead":"Here are the people and the works that have previously won Match contests.","tag":"Torchbearer","sol":"#","nobody":"",
-     "winners":[{"name":"Sample","match":"The Hoodie Match","url":"#","month":"January 2027","picture":"","alt":""}]}
+      "when":"Enter by January 31","status":"","prize":"Win 50 to 250 Embers","action":"Enter Challenge","quiet":false,"extra":false}],
+     "openmore":false,"previous":"Previous Matches","next":"Next Matches","pageof":"Page # of 1",
+     "haspast":true,"pasttitle":"Past Challenges","past":[{"id":2,"name":"Name Our Mascot","url":"#","when":"Ended December 1","pick":false,"extra":false}],
+     "pastmore":false,"more":"Show More","less":"Show Less",
+     "halltitle":"Hall of Flames","halllead":"Here are the people and the works that have previously won Match contests.","sol":"#","ember":"#","nobody":"",
+     "winners":[{"name":"Sample","place":1,"tag":"Torchbearer","match":"The Hoodie Match","url":"#","month":"January 2027","picture":"","alt":"","clan":"Forgelings","crest":"#"}]}
 }}
 <div class="ignite-torchboard">
     <div class="ignite-torchboard__inner">
@@ -23,29 +25,41 @@
             </div>
             <div class="ignite-torchboard__notes">
                 {{#open}}
-                <article class="ignite-torchboard__note" aria-labelledby="ignite-torchboard-{{id}}">
-                    {{#image}}<img src="{{image}}" alt="" width="1200" height="675">{{/image}}
-                    {{^image}}<img class="ignite-torchboard__sol" src="{{sol}}" alt="" width="1200" height="675">{{/image}}
-                    <div class="ignite-torchboard__words">
-                        <p class="ignite-torchboard__tags"><span>{{kind}}</span>{{#status}}<strong>{{status}}</strong>{{/status}}</p>
-                        <h3 id="ignite-torchboard-{{id}}">{{name}}</h3>
-                        <p>{{words}}</p>
-                        <p class="ignite-torchboard__when">{{when}}</p>
-                        <a class="ignite-torchboard__go{{#quiet}} ignite-torchboard__go--quiet{{/quiet}}" href="{{url}}" aria-describedby="ignite-torchboard-{{id}}">{{action}}</a>
+                <article class="ignite-torchboard__note" aria-labelledby="ignite-torchboard-{{id}}"{{#extra}} hidden{{/extra}}>
+                    <span class="ignite-torchboard__string" aria-hidden="true"></span>
+                    <div class="ignite-torchboard__sheet">
+                        {{#image}}<img src="{{image}}" alt="" width="1200" height="675">{{/image}}
+                        {{^image}}<img class="ignite-torchboard__sol" src="{{sol}}" alt="" width="1200" height="675">{{/image}}
+                        <div class="ignite-torchboard__words">
+                            <p class="ignite-torchboard__tags"><span>{{kind}}</span>{{#status}}<strong>{{status}}</strong>{{/status}}{{#prize}}<span class="ignite-torchboard__prize"><svg viewBox="0 0 138 160" aria-hidden="true"><image href="{{ember}}" width="138" height="160"/></svg>{{prize}}</span>{{/prize}}</p>
+                            <h3 id="ignite-torchboard-{{id}}">{{name}}</h3>
+                            <p class="ignite-torchboard__about">{{words}}</p>
+                            <p class="ignite-torchboard__when">{{when}}</p>
+                            <a class="ignite-torchboard__go{{#quiet}} ignite-torchboard__go--quiet{{/quiet}}" href="{{url}}" aria-describedby="ignite-torchboard-{{id}}">{{action}}</a>
+                        </div>
                     </div>
+                    <span class="ignite-torchboard__dust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
                 </article>
                 {{/open}}
-                {{#empty}}<p class="ignite-torchboard__note ignite-torchboard__empty">{{empty}}</p>{{/empty}}
+                {{#empty}}<p class="ignite-torchboard__note ignite-torchboard__empty"><span class="ignite-torchboard__string" aria-hidden="true"></span>{{empty}}</p>{{/empty}}
             </div>
+            {{#openmore}}
+            <div class="ignite-torchboard__flip">
+                <button type="button" class="ignite-torchboard__arrow" data-step="-1" aria-label="{{previous}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+                <button type="button" class="ignite-torchboard__arrow" data-step="1" aria-label="{{next}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+                <span class="visually-hidden" role="status" data-page="{{pageof}}"></span>
+            </div>
+            {{/openmore}}
         </section>
         {{#haspast}}
         <section class="ignite-torchboard__past" aria-labelledby="ignite-torchboard-past">
             <h2 id="ignite-torchboard-past">{{pasttitle}}</h2>
-            <ul>
+            <ul id="ignite-torchboard-pastlist">
                 {{#past}}
-                <li><a href="{{url}}">{{name}}</a> <span>{{when}}{{#pick}} <a href="{{url}}">{{label}}</a>{{/pick}}</span></li>
+                <li{{#extra}} hidden{{/extra}}><a href="{{url}}">{{name}}</a> <span>{{when}}{{#pick}} <a href="{{url}}">{{label}}</a>{{/pick}}</span></li>
                 {{/past}}
             </ul>
+            {{#pastmore}}<button type="button" class="ignite-torchboard__go" aria-controls="ignite-torchboard-pastlist" aria-expanded="false" data-less="{{less}}">{{more}}</button>{{/pastmore}}
         </section>
         {{/haspast}}
         <section class="ignite-hall" aria-labelledby="ignite-hall-title">
@@ -53,12 +67,13 @@
             {{#halllead}}<p class="ignite-hall__lead">{{halllead}}</p>{{/halllead}}
             <ul class="ignite-hall__cards">
                 {{#winners}}
-                <li class="ignite-hall__card">
+                <li class="ignite-hall__card" data-place="{{place}}">
                     {{#picture}}<img src="{{picture}}" alt="{{alt}}" loading="lazy">{{/picture}}
                     {{^picture}}<img class="ignite-hall__sol" src="{{sol}}" alt="" loading="lazy">{{/picture}}
                     <div class="ignite-hall__words">
                         <strong class="ignite-hall__tag">{{tag}}</strong>
                         <h3>{{name}}</h3>
+                        {{#clan}}<p class="ignite-hall__clan"><img src="{{crest}}" alt="" width="384" height="384">{{clan}}</p>{{/clan}}
                         <p>{{#url}}<a href="{{url}}">{{match}}</a>{{/url}}{{^url}}{{match}}{{/url}}<br>{{month}}</p>
                     </div>
                 </li>
@@ -68,3 +83,73 @@
         </section>
     </div>
 </div>
+{{#js}}
+// The board holds a few Matches at a time. An arrow pushes them along like clothes on a rack, round and round: they leave on
+// one side, the next ones come in behind them, and all of them swing from their pins.
+document.querySelectorAll('.ignite-torchboard__flip').forEach(flip => {
+    const holder = document.querySelector('.ignite-torchboard__notes');
+    const notes = [...holder.children];
+    const size = notes.filter(note => !note.hidden).length;
+    const pages = Math.ceil(notes.length / size);
+    const status = flip.querySelector('[role="status"]');
+    let page = 0;
+    let moving = false;
+    flip.querySelectorAll('button').forEach(button => button.addEventListener('click', async() => {
+        if (moving) {
+            return;
+        }
+        moving = true;
+        const step = Number(button.dataset.step);
+        page = (page + step + pages) % pages;
+        const next = notes.filter((note, index) => Math.floor(index / size) === page);
+        const box = holder.getBoundingClientRect();
+        const leaving = notes.filter(note => !note.hidden).map(note => ({note, place: note.getBoundingClientRect(),
+            swing: getComputedStyle(note).getPropertyValue('--ignite-swing')}));
+        // The board keeps its height, so the arrows stay where they are when the last few Matches are fewer.
+        holder.style.minHeight = box.height + 'px';
+        holder.style.setProperty('--ignite-way', step);
+        holder.style.setProperty('--ignite-rack', box.width + parseFloat(getComputedStyle(holder).columnGap) + 'px');
+        holder.classList.add('ignite-torchboard__notes--rack');
+        // Those leaving keep their places while the next ones take theirs in the grid.
+        leaving.forEach(({note, place, swing}) => {
+            note.classList.remove('ignite-torchboard__note--in');
+            note.classList.add('ignite-torchboard__note--out');
+            note.style.cssText = `position: absolute; left: ${place.left - box.left}px; top: ${place.top - box.top}px; width: ${place.width}px; height: ${place.height}px;`;
+            note.style.setProperty('--ignite-from', swing || '0deg');
+        });
+        next.forEach(note => {
+            note.hidden = false;
+            note.classList.add('ignite-torchboard__note--in');
+        });
+        // The one at the front goes first and the rest follow, one hanger after another.
+        const out = leaving.map(({note}) => note);
+        const line = step > 0 ? [...out, ...next] : [...next, ...out].reverse();
+        line.forEach((note, index) => { note.style.animationDelay = index * 45 + 'ms'; });
+        status.textContent = status.dataset.page.replace('#', page + 1);
+        // On a phone the notes are taller than the window, so go back up to the first of the new ones.
+        if (box.top < 0 && box.height > window.innerHeight) {
+            holder.parentElement.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+        }
+        await Promise.allSettled(line.flatMap(note => note.getAnimations())
+            .filter(animation => animation.animationName.startsWith('ignite-torchboard-rack')).map(animation => animation.finished));
+        out.forEach(note => {
+            note.hidden = true;
+            note.classList.remove('ignite-torchboard__note--out');
+            note.removeAttribute('style');
+        });
+        moving = false;
+    }));
+    window.addEventListener('resize', () => { holder.style.minHeight = ''; });
+});
+// Past Matches shows the latest few, and the button brings out the rest or puts them away again.
+document.querySelectorAll('.ignite-torchboard__past button').forEach(button => {
+    const extra = document.querySelectorAll('.ignite-torchboard__past li[hidden]');
+    const words = [button.textContent, button.dataset.less];
+    button.addEventListener('click', () => {
+        const open = button.getAttribute('aria-expanded') !== 'true';
+        extra.forEach(row => { row.hidden = !open; });
+        button.setAttribute('aria-expanded', open);
+        button.textContent = words[Number(open)];
+    });
+});
+{{/js}}
