@@ -50,8 +50,8 @@ function softDot() {
   canvas.width = canvas.height = 64;
   const context = canvas.getContext('2d')!;
   const gradient = context.createRadialGradient(32, 32, 4, 32, 32, 32);
-  gradient.addColorStop(0, 'rgba(18,14,34,1)');
-  gradient.addColorStop(1, 'rgba(18,14,34,0)');
+  gradient.addColorStop(0, 'rgba(0,0,0,1)');
+  gradient.addColorStop(1, 'rgba(0,0,0,0)');
   context.fillStyle = gradient;
   context.fillRect(0, 0, 64, 64);
   return new CanvasTexture(canvas);
@@ -182,7 +182,7 @@ export async function loadSol(): Promise<SolModel> {
       }
       body.position.y = up * 0.42;
       shadow.scale.setScalar(1 - up * 0.35);
-      shadow.material.opacity = 0.7 * (1 - up * 0.5);
+      shadow.material.opacity = 0.5 * (1 - up * 0.5);
       const tall = 1 - squash + breath;
       body.scale.set(1 / Math.sqrt(tall), tall, 1 / Math.sqrt(tall));
 
