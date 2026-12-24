@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import BlurFade from '../components/ui/blur-fade';
-import Embers from '../components/ui/embers';
 import CampfireCircle from '../components/resources/CampfireCircle';
 import { RedirectArrow } from '../components/ui/redirect-arrow';
 import { COURSE_LAUNCH_DAY, coursesAreOpen } from '../config/launch';
@@ -63,7 +62,6 @@ const Resources = () => (
     <section className="relative isolate overflow-hidden px-4 py-20 text-center text-white md:py-28" aria-labelledby="resources-heading">
       <img src="/matches/Background.webp" alt="" className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_70%]" fetchPriority="high" />
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgb(26_26_46/0.68),rgb(26_26_46/0.25))]" />
-      <Embers count={60} />
       <div className="relative mx-auto max-w-4xl">
         <h1 id="resources-heading" className="font-rammetto text-4xl/[1.3] text-white md:text-6xl/[1.3]">The Courses Are Just the Start</h1>
         <p className="mx-auto mt-6 max-w-2xl text-xl font-semibold leading-relaxed md:text-2xl/relaxed">Here is what we are building next. We are working very hard on it.</p>
