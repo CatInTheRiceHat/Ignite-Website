@@ -126,9 +126,9 @@ test('a visitor can complete the actual week, revise, resume, download and reset
   await page.getByRole('button', { name: 'Save my case study', exact: true }).click();
   await part(page, 'My Boundaries Map');
   await page.getByRole('button', { name: 'Complete the sample week', exact: true }).click();
-  await expect(page.getByRole('link', { name: 'Explore Ignite Courses', exact: true })).toHaveAttribute('href', '/program#course-catalog');
+  await expect(page.getByRole('link', { name: 'Explore Ignite Courses', exact: true })).toHaveAttribute('href', '/enroll#course-catalog');
   await page.getByRole('link', { name: 'Explore Ignite Courses', exact: true }).click();
-  await expect(page).toHaveURL(/\/program#course-catalog$/);
+  await expect(page).toHaveURL(/\/enroll#course-catalog$/);
   await expect(page.getByRole('button', { name: 'Ask Sol', exact: true })).toBeVisible();
   await page.goBack();
   await expect(page.locator('.demo-progress-heading')).toContainText('8 / 8 complete');
@@ -144,9 +144,9 @@ test('a visitor can complete the actual week, revise, resume, download and reset
   await expect(page.locator('#part-title')).toHaveText('What Are Boundaries?');
 });
 
-test('program link opens the shorter demo URL', async ({ page }) => {
+test('enrollment page link opens the shorter demo URL', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const [path, label] of [['/program', 'Explore a Sample Week']]) {
+  for (const [path, label] of [['/enroll', 'Start the Sample Week']]) {
     await page.goto(path);
     const link = page.getByRole('link', { name: label, exact: true });
     await expect(link).toHaveAttribute('href', '/demo');
@@ -179,8 +179,8 @@ test('direct section links work without storage and the sample is discoverable',
   await expect(page.locator('.demo-save-note')).toContainText('Browser saving is unavailable');
   await page.locator('#note-evidence').fill('A fictional character’s belongings were taken without permission.');
   await expect(page.locator('#note-evidence')).toHaveValue(/fictional/);
-  await page.goto('/program');
-  await page.getByRole('link', { name: 'Explore a Sample Week', exact: true }).click();
+  await page.goto('/enroll');
+  await page.getByRole('link', { name: 'Start the Sample Week', exact: true }).click();
   await expect(page).toHaveURL('/demo');
   await expect(page.locator('#part-title')).toHaveText('What Are Boundaries?');
   const timeline = page.getByRole('navigation', { name: 'Sample week timeline' });

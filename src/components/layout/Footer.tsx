@@ -1,14 +1,15 @@
 import { RedirectArrow } from '../ui/redirect-arrow';
-import { Link } from 'react-router-dom';
-import { ENROLL_PATH, LEARNING_HUB_URL, REFERRAL_PAGE_PATH, REFERRAL_PORTAL_URL } from '../../lib/links';
+import { Link, useLocation } from 'react-router-dom';
+import { ENROLL_PATH, LEARNING_HUB_SIGNUP_URL, LEARNING_HUB_URL, REFERRAL_PAGE_PATH, REFERRAL_PORTAL_URL } from '../../lib/links';
 import { RECORDS_PAGE } from '../../config/records';
 
 const Footer = () => {
+  const onEnrollPage = useLocation().pathname.replace(/\/+$/, '') === ENROLL_PATH;
   const navLinks = [
     { name: 'Home', path: '/' },
     { name: 'About', path: '/about' },
     { name: 'Team', path: '/team' },
-    { name: 'Program', path: '/program' },
+    { name: 'Program', path: ENROLL_PATH },
     { name: 'Meet Sol', path: '/sol' },
     { name: 'Resources', path: '/resources' },
     { name: 'Partnerships', path: '/partnerships' },
@@ -42,8 +43,8 @@ const Footer = () => {
             </p>
 
             <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-4">
-              <Link to={ENROLL_PATH} className="inline-flex items-center justify-center gap-2 bg-white text-[var(--primary-orange)] px-8 py-4 rounded-full hover:scale-105 active:scale-95 transition-all shadow-lg font-sans font-bold text-button">
-                Enroll Now
+              <Link to={onEnrollPage ? LEARNING_HUB_SIGNUP_URL : ENROLL_PATH} className="inline-flex items-center justify-center gap-2 bg-white text-[var(--primary-orange)] px-8 py-4 rounded-full hover:scale-105 active:scale-95 transition-all shadow-lg font-sans font-bold text-button">
+                {onEnrollPage ? 'Create Account' : 'Enroll Now'}
                 <RedirectArrow />
               </Link>
               <a
@@ -80,7 +81,7 @@ const Footer = () => {
                 <p>Live &amp; independent plans</p>
                 <p>Self-paced courses</p>
                 <p>Free learning mission</p>
-                <Link to="/program" className="underline underline-offset-4">For all students</Link>
+                <Link to={ENROLL_PATH} className="underline underline-offset-4">For all students</Link>
               </div>
             </div>
           </div>

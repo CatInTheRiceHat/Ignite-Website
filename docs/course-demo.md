@@ -68,7 +68,7 @@ Validation of this entry-flow change passed lint, build and 138 unit tests (four
 
 Eight navigable parts: lesson, warm-up, friend cards, case study, two practices, final check, and finished map. The source's separate submission step is integrated with the case/workbook workflow. Visitors can explore any part, return to completed content, and use a stable deep link such as `?part=case`. Existing outreach query parameters are retained during navigation; canonical metadata excludes them. Browser Back/Forward follows part changes.
 
-Home and Program provide entry points. The final CTA uses `/program#course-catalog`, the existing course-discovery destination. A direct demo visit bypasses the site's decorative video intro. The floating Sol launcher is hidden while the demo is mounted so it cannot cover reading or controls on small screens; ordinary site behavior returns on leaving the route. No account, additional dependency, backend, enrollment, certificate, grade or Moodle completion record is introduced.
+The enrollment page provides the entry point. The final CTA uses `/enroll#course-catalog`, the existing course-discovery destination. A direct demo visit bypasses the site's decorative video intro. The floating Sol launcher is hidden while the demo is mounted so it cannot cover reading or controls on small screens; ordinary site behavior returns on leaving the route. No account, additional dependency, backend, enrollment, certificate, grade or Moodle completion record is introduced.
 
 `src/data/demo/` contains the curated learner content, IDs, choices and explanations. `src/components/demo/` contains the lesson, writing, question, quiz and persistence components. `CourseDemo.tsx` owns navigation and week completion. `demoProgress.ts` normalizes untrusted storage and produces the workbook. Reusable redirect icons, fonts and existing course artwork are retained. Styles follow `IGNITE_STYLE_GUIDE.md`: the illustrated hero has white Rammetto One display text; white cards sit on cream backgrounds; orange buttons use charcoal labels; headings, controls and body text use the Poppins/Nunito hierarchy; borders, focus states and active navigation use the approved orange palette. No separate brown palette or rotated poster treatment is used.
 
@@ -97,7 +97,7 @@ Changed files:
 - Course creators: `src/components/program/CourseCreators.tsx`, with selection and public sample details in `src/config/courseDemo.ts`.
 - Curriculum data: `src/data/demo/week.ts`, `questions.ts`, `warmupQuestions.ts`, `typesQuestions.ts`, `choicesQuestions.ts`, and `finalQuestions.ts`.
 - Progress/export: `src/lib/demoProgress.ts`.
-- Entry points and metadata: `src/pages/Home.tsx`, `src/pages/Program.tsx`, `src/components/layout/Layout.tsx`, `src/config/pageMetadata.ts`.
+- Entry points and metadata: `src/pages/Enroll.tsx`, `src/components/layout/Layout.tsx`, `src/config/pageMetadata.ts`.
 - Build, routing and public index: `scripts/build-demo-entry.ts`, `scripts/index-sol-site.ts`, generated `server/sol/site-content.ts`, `config/tsconfig.sol-tools.json`, `package.json`, `vercel.json`, `vite.config.ts` (explicit React runtime prebundling for the lazy course route).
 - Validation: `tests/demo-progress.test.ts`, `tests/sol/browser/course-demo.spec.ts`, `tests/sol/site-content.test.ts`.
 - Source mapping and revision record: this file, `docs/course-demo.md`; reusable standard: `docs/course-developer-guide.md`.

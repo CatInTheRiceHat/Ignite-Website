@@ -10,11 +10,13 @@ const { routes } = JSON.parse(readFileSync('vercel.json', 'utf8')) as {
 };
 const firstMatch = (path: string) => routes.find(route => route.src && new RegExp(`^${route.src}$`).test(path));
 
-it('serves the enrollment page and sends the old application link to it', () => {
+it('serves the enrollment page and sends the old application and program links to it', () => {
   expect(firstMatch(ENROLL_PATH)).toMatchObject({ dest: '/index.html' });
   expect(firstMatch(ENROLL_PATH)?.status).toBeUndefined();
   expect(firstMatch('/apply')?.headers?.Location).toBe(ENROLL_PATH);
+  expect(firstMatch('/program')?.headers?.Location).toBe(ENROLL_PATH);
   expect(pageMetadata[ENROLL_PATH]).toBeDefined();
+  expect(pageMetadata['/program']).toBeUndefined();
 });
 
 it('lists the six launch courses, which open at launch', () => {

@@ -11,7 +11,6 @@ const publicPages = [
   { path: '/', source: 'src/pages/Home.tsx' },
   { path: '/about', source: 'src/pages/About.tsx' },
   { path: '/team', source: 'src/pages/Mentors.tsx' },
-  { path: '/program', source: 'src/pages/Program.tsx' },
   { path: '/enroll', source: 'src/pages/Enroll.tsx' },
   { path: DEMO_PATH, source: 'src/pages/CourseDemo.tsx' },
   { path: '/sol', source: 'src/pages/Sol.tsx' },

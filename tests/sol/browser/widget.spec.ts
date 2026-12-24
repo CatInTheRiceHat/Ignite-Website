@@ -27,8 +27,8 @@ test('stays closed until clicked, supports keyboard, and preserves session histo
   await question.fill('Which courses are listed?');
   await question.press('Enter');
   await expect(page.getByText('The program page lists Ignite’s courses.', { exact: true })).toBeVisible();
-  const suggested = page.getByRole('navigation', { name: 'Suggested pages' }).getByRole('link', { name: /Explore the program/ });
-  await expect(suggested).toHaveAttribute('href', `${new URL(page.url()).origin}/program`);
+  const suggested = page.getByRole('navigation', { name: 'Suggested pages' }).getByRole('link', { name: /Explore the courses/ });
+  await expect(suggested).toHaveAttribute('href', `${new URL(page.url()).origin}/enroll#course-catalog`);
   await expect(suggested).toHaveAttribute('rel', 'noopener noreferrer');
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toHaveCount(0);
@@ -45,7 +45,7 @@ test('offline configuration keeps all verified quick links usable', async ({ pag
   await page.goto('/'); await open(page);
   await expect(page.getByText('Conversational replies are unavailable right now.', { exact: false })).toBeVisible();
   await expect(page.getByRole('textbox')).toBeDisabled();
-  for (const [label, path] of [['Explore the program', '/program'], ['Join the team', '/hiring'], ['Enroll free', '/enroll'], ['FAQs', '/faq']]) {
+  for (const [label, path] of [['Explore the courses', '/enroll#course-catalog'], ['Join the team', '/hiring'], ['Enroll free', '/enroll'], ['FAQs', '/faq']]) {
     await expect(page.getByRole('navigation', { name: 'Quick actions' }).getByRole('link', { name: new RegExp(label) })).toHaveAttribute('href', `${new URL(page.url()).origin}${path}`);
   }
   await expect(page.getByRole('link', { name: 'Email Ignite', exact: false })).toHaveAttribute('href', 'mailto:ignitefindyourfire@gmail.com');

@@ -19,7 +19,7 @@ it('indexes every public page in a fresh production process without router or de
   });
   expect(result.error).toBeUndefined();
   expect(result.status, result.stderr).toBe(0);
-  expect(result.stdout).toContain('Indexed 35 public website pages for Sol.');
+  expect(result.stdout).toContain('Indexed 34 public website pages for Sol.');
   expect(result.stderr).not.toMatch(/vite:dep-scan|Cannot destructure|Request is outdated/);
 }, 35000);
 
@@ -35,7 +35,7 @@ it('extracts readable public text while excluding scripts, attributes, icons and
 it('covers indexed public routes, excluding redirects, confirmation, unsubscribe and immersive pages', () => {
   const routes = readFileSync('src/App.tsx', 'utf8');
   const literalPaths = [...routes.matchAll(/<Route path="([^"]+)"/g)].map(match => match[1])
-    .filter(path => !['/mentors', '/statistics', '/apply', '/thank-you', '/confirmation', '/unsubscribe', '/sponsors', '/courses', '/courses/:slug', '*'].includes(path));
+    .filter(path => !['/mentors', '/statistics', '/apply', '/program', '/thank-you', '/confirmation', '/unsubscribe', '/sponsors', '/courses', '/courses/:slug', '*'].includes(path));
   expect(siteContent.map(page => page.path).sort()).toEqual([...literalPaths, ...developmentCourses.map(coursePath), RECORDS_PAGE.path, DEMO_PATH].sort());
   expect(new Set(siteContent.map(page => page.path)).size).toBe(siteContent.length);
   for (const page of siteContent) {

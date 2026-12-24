@@ -28,7 +28,7 @@ async function start(fetcher: typeof fetch, config: Record<string, string | unde
   return `http://127.0.0.1:${address.port}`;
 }
 
-function provider(reply: unknown = { answer: 'Explore the program page for the published course details.', destinationIds: ['program'] }) {
+function provider(reply: unknown = { answer: 'Explore the course list for the published course details.', destinationIds: ['program'] }) {
   return {
     id: 'msg_test', type: 'message', role: 'assistant', model: env.ANTHROPIC_MODEL, stop_reason: 'end_turn', stop_sequence: null,
     content: [{ type: 'text', text: JSON.stringify(reply) }], usage: { input_tokens: 1, output_tokens: 1 },
@@ -50,7 +50,7 @@ describe('public API', () => {
     const upstream = mockFetch(); const url = await start(upstream);
     const response = await post(url, { message: 'What courses are listed?', history: [] });
     expect(response.status).toBe(200);
-    expect((await response.json()).navigation).toEqual([{ id: 'program', label: 'Explore the program', url: `${origin}/program` }]);
+    expect((await response.json()).navigation).toEqual([{ id: 'program', label: 'Explore the courses', url: `${origin}/enroll#course-catalog` }]);
     expect(response.headers.get('access-control-allow-origin')).toBe(origin);
     expect(response.headers.get('cache-control')).toBe('no-store');
     expect(upstream.mock.calls).toHaveLength(2);
@@ -206,7 +206,8 @@ describe('security boundaries and curated facts', () => {
     expect(parseChatInput({ message: ' Hey ' }).message).toBe('Hey');
     expect(() => parseChatInput({ message: 'Hey', history: Array(4).fill({ role: 'assistant', content: 'a'.repeat(1200) }) })).toThrow();
     expect(boundHistory(Array(10).fill({ role: 'user', content: 'a'.repeat(1000) }))).toHaveLength(4);
-    for (const id of ['about', 'team', 'program', 'faq', 'hiring', 'records']) expect(resolveDestination(id, origin).url).toBe(`${origin}/${id}`);
+    for (const id of ['about', 'team', 'faq', 'hiring', 'records']) expect(resolveDestination(id, origin).url).toBe(`${origin}/${id}`);
+    expect(resolveDestination('program', origin).url).toBe(`${origin}/enroll#course-catalog`);
     expect(() => resolveDestination('__proto__', origin)).toThrow();
     expect(() => resolveDestination('program', 'javascript:alert(1)')).toThrow();
     expect(() => parseReply({ answer: 'hello', destinationIds: ['invented'] })).toThrow();

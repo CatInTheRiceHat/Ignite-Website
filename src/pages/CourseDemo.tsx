@@ -116,7 +116,7 @@ const CourseDemo = () => {
           <div className="demo-callout">Review whether your map explains the character’s needs, uses details from the story, respects consent and includes a next step they could actually take. Revise any answer that needs more explanation before finishing the week.</div>
           {partComplete('finish', state) && <div className="demo-completion" role="status"><CheckCircle2 size={32} aria-hidden="true" /><h3>You Finished the Sample Week.</h3><p>Your workbook now contains the examples, case responses and Boundaries Map you completed, along with your practice results. Download a copy if you want to keep it outside this browser.</p></div>}
           <button type="button" className="demo-button demo-button-secondary" onClick={download}><Download size={18} aria-hidden="true" />Download my workbook</button>
-          <div className="demo-next-course"><h3>Explore More Ignite Courses</h3><p>Visit the course catalog to see what else is being developed and find a subject you’d like to explore.</p><Link to="/program#course-catalog" className="demo-button">Explore Ignite Courses<RedirectArrow /></Link></div>
+          <div className="demo-next-course"><h3>Explore More Ignite Courses</h3><p>Visit the course catalog to see what else is being developed and find a subject you’d like to explore.</p><Link to="/enroll#course-catalog" className="demo-button">Explore Ignite Courses<RedirectArrow /></Link></div>
         </div>}
 
         <footer className="demo-part-footer">

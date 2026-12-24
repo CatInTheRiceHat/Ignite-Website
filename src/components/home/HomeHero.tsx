@@ -94,7 +94,7 @@ export default function HomeHero({ play }: { play: boolean }) {
       </div>
       <motion.div variants={{ dark: { opacity: 0, y: 30 }, lit: { opacity: 1, y: 0, transition: { delay: 0.2, duration: 0.4 } } }} className="relative mt-5 grid w-full grid-cols-2 gap-3 md:mt-[min(1.75rem,calc(var(--tall)*.025))] sm:flex sm:justify-center sm:gap-5">
         <Link to={ENROLL_PATH} className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--primary-orange)] px-2 py-4 md:py-[clamp(.65rem,calc(var(--tall)*.0145),1rem)] font-sans text-base min-[380px]:text-lg font-bold text-white shadow-button-depth transition-transform hover:scale-105 hover:bg-[var(--primary-orange-dark)] active:scale-95 sm:px-12 sm:text-xl">Enroll Now<RedirectArrow /></Link>
-        <Link to="/program" className="inline-flex items-center justify-center rounded-full bg-white px-2 py-4 md:py-[clamp(.65rem,calc(var(--tall)*.0145),1rem)] font-sans text-base min-[380px]:text-lg font-bold text-[var(--primary-orange-dark)] transition-transform hover:scale-105 active:scale-95 sm:px-12 sm:text-xl">Explore Courses</Link>
+        <Link to="/enroll#course-catalog" className="inline-flex items-center justify-center rounded-full bg-white px-2 py-4 md:py-[clamp(.65rem,calc(var(--tall)*.0145),1rem)] font-sans text-base min-[380px]:text-lg font-bold text-[var(--primary-orange-dark)] transition-transform hover:scale-105 active:scale-95 sm:px-12 sm:text-xl">Explore Courses</Link>
       </motion.div>
     </motion.section>
   );

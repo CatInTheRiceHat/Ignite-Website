@@ -9,15 +9,18 @@ interface LayoutProps {
 }
 
 const Layout = ({ children }: LayoutProps) => {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
 
   useEffect(() => {
-    if (hash) {
-      const frame = requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView());
-      return () => cancelAnimationFrame(frame);
-    }
-    window.scrollTo(0, 0);
+    if (!hash) window.scrollTo(0, 0);
   }, [pathname, hash]);
+
+  // The key changes on every press, so pressing the same menu link again goes back to its section.
+  useEffect(() => {
+    if (!hash) return;
+    const frame = requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView());
+    return () => cancelAnimationFrame(frame);
+  }, [pathname, hash, key]);
 
   useEffect(() => {
     const canonicalPath = pathname.replace(/\/+$/, '') || '/';
