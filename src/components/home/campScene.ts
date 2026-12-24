@@ -473,11 +473,13 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
   await renderer.compileAsync(scene, camera).catch(() => { /* It compiles while drawing instead. */ });
   stage.start({
     draw,
-    resize: (_width, height, ratio) => {
+    resize: (width, height, ratio) => {
       const tall = camera.aspect < 0.95;
       camera.fov = tall ? 50 : 40;
       to.set(tall ? -0.5 : -0.9, 2.9, tall ? 18.5 : 15.4);
       toLook.set(tall ? -0.5 : -0.9, tall ? 3.5 : 3.35, 0);
+      // Slides the whole picture down, which leaves the sky free for the title and the buttons under it.
+      camera.setViewOffset(width, height, 0, -height * (tall ? 0.14 : 0.125), width, height);
       edge = MathUtils.clamp(to.x + Math.tan(MathUtils.degToRad(camera.fov / 2)) * camera.aspect * (to.z - 1.7) - 1.15, 1.6, 4.2);
       stars.look.uniforms.ratio.value = sparks.look.uniforms.ratio.value = puffs.ratio.value = ratio;
       othersLook.uniforms.scale.value = height * ratio * 0.62;

@@ -62,6 +62,11 @@ final class page {
         return s(get_string($key, 'local_ignite_forum', $a));
     }
 
+    /** The first day of the week a moment is in, such as "December 21". Weeks run Monday to Sunday in Campfire time, as on the Home page. */
+    public static function monday(int $time): string {
+        return (new \DateTimeImmutable('@' . $time))->setTimezone(new \DateTimeZone(\local_ignite\campfire::TIMEZONE))->modify('monday this week')->format('F j');
+    }
+
     /** What the page script starts from. */
     public static function data(int $linked = 0, string $room = ''): array {
         global $OUTPUT, $USER;
@@ -70,6 +75,10 @@ final class page {
         foreach (self::TEXT as $key) {
             $text[$key] = get_string('ui_' . $key, 'local_ignite_forum');
         }
+        // A prompt is named after the Monday of the week it was written in, and the box that pins one after this week's.
+        $prompt = board::prompt($room);
+        $text['prompt'] = get_string('ui_prompt', 'local_ignite_forum', self::monday($prompt['time'] ?? time()));
+        $text['pin'] = get_string('ui_pin', 'local_ignite_forum', self::monday(time()));
         $standing = board::standing();
         $paused = $standing === 'paused' ? guard::paused((int)$USER->id) : '';
         $teams = [];
@@ -97,7 +106,7 @@ final class page {
             'teams' => $teams,
             'topics' => $topics,
             'sol' => $OUTPUT->image_url('sol', 'local_ignite')->out(false),
-            'prompt' => board::prompt($room),
+            'prompt' => $prompt,
             'linked' => $linked ? board::linked($linked) : null,
             'first' => board::load('new', '', 0, $room),
             'text' => $text,

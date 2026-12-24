@@ -29,11 +29,11 @@ function Panel({ p, part, children }: Progress & { part: Part; children: ReactNo
   const opacity = useTransform(p, [from - 0.002, from + 0.01, to - 0.012, to - 0.002], [first ? 1 : 0, 1, 1, last ? 1 : 0]);
   const y = useTransform(p, [from - 0.002, from + 0.01, to - 0.012, to - 0.002], [first ? 0 : 50, 0, 0, last ? 0 : -50]);
   const visibility = useTransform(opacity, (value) => (value > 0.01 ? 'visible' : 'hidden'));
-  return <motion.div style={{ opacity, y, visibility }} className="absolute inset-x-0 top-0 md:top-1/2"><div className="md:-translate-y-1/2">{children}</div></motion.div>;
+  return <motion.div style={{ opacity, y, visibility }} className="absolute inset-x-0 top-0 md:top-1/2"><div className="md:-translate-y-1/2 xl:[&_figure]:max-w-[37.5rem] xl:[&_p]:max-w-[37.5rem]">{children}</div></motion.div>;
 }
 
-const heading = 'text-balance font-rammetto text-3xl/[1.3] text-white [@media(max-width:767px)_and_(max-height:719px)]:text-2xl/[1.3] md:text-5xl/[1.3]';
-const body = 'mt-4 text-lg [@media(max-width:767px)_and_(max-height:719px)]:mt-2 [@media(max-width:767px)_and_(max-height:719px)]:leading-normal font-semibold leading-relaxed text-white md:text-2xl/relaxed';
+const heading = 'text-balance font-rammetto text-3xl/[1.3] text-white [@media(max-width:767px)_and_(max-height:719px)]:text-2xl/[1.3] md:text-5xl/[1.3] [@media(min-width:1280px)_and_(min-height:760px)]:text-6xl/[1.25]';
+const body = 'mt-4 text-lg [@media(max-width:767px)_and_(max-height:719px)]:mt-2 [@media(max-width:767px)_and_(max-height:719px)]:leading-normal font-semibold leading-relaxed text-white md:text-2xl/relaxed [@media(min-width:1280px)_and_(min-height:760px)]:text-[1.75rem]/[1.6]';
 
 function Fact({ fact }: { fact: (typeof whyFacts)[number] }) {
   return <>
@@ -161,7 +161,7 @@ function Scroller({ play, onFail }: { play: boolean; onFail: () => void }) {
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgb(21_16_42/0.94)_22%,rgb(21_16_42/0.72)_40%,transparent_58%)] md:bg-[linear-gradient(to_right,rgb(21_16_42/0.86),rgb(21_16_42/0.66)_34%,transparent_60%)]" />
         <Chapters p={p} go={go} />
         <Skip p={p} skip={skip} />
-        <div className="pointer-events-none relative mx-auto grid h-full max-w-7xl grid-cols-[minmax(0,1fr)] grid-rows-[1fr_auto] px-5 pt-48 [@media(max-width:767px)_and_(max-height:719px)]:pt-36 md:grid-cols-2 md:grid-rows-1 md:gap-10 md:pt-36">
+        <div className="pointer-events-none relative mx-auto grid h-full max-w-7xl grid-cols-[minmax(0,1fr)] grid-rows-[1fr_auto] px-5 pt-48 [@media(max-width:767px)_and_(max-height:719px)]:pt-36 md:grid-cols-2 md:grid-rows-1 md:gap-10 md:pt-36 xl:grid-cols-[3fr_2fr]">
           <div className="relative row-start-2 h-[22.5rem] [@media(max-width:767px)_and_(max-height:719px)]:h-[21.5rem] md:row-start-1 md:h-auto">
             <Panel p={p} part="school">{title('school')}{words.school}<p className={body}>Keep scrolling.</p></Panel>
             <Panel p={p} part="gaps">{title('gaps')}{words.gaps}</Panel>

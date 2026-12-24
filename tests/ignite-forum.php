@@ -974,6 +974,11 @@ namespace {
     be(5);
     check('one prompt at a time, on top and not in the list', board::prompt()['id'] === $second['id'] && board::prompt()['tag'] === 'Ignite Team' && in_array('What are you proud of this week?', titles(call('load', 'new', '', 0)), true)
         && !in_array('New week, new prompt', titles(call('load', 'new', '', 0)), true));
+    check('the prompt carries the Monday of its week, and so does the box that pins one', page::data()['text']['prompt'] === 'Weekly Prompt: ' . page::monday(board::prompt()['time'])
+        && page::data()['text']['pin'] === 'Pin it as Weekly Prompt: ' . page::monday(time()));
+    $moment = static fn(string $when): int => (new DateTimeImmutable($when, new DateTimeZone('America/Los_Angeles')))->getTimestamp();
+    check('a week runs Monday to Sunday in Campfire time', page::monday($moment('2026-12-24 12:00')) === 'December 21' && page::monday($moment('2026-12-21 00:00')) === 'December 21'
+        && page::monday($moment('2026-12-27 23:59')) === 'December 21' && page::monday($moment('2026-12-28 00:00')) === 'December 28' && page::monday($moment('2027-01-02 09:00')) === 'December 28');
     check('a student who asks to pin is not obeyed', (function () { $id = call('post', 0, 'Pin me', '', true)['post']['id']; sol($id); return !(int)row($id)->pinned; })());
     call('report', $second['id'], 'unkind');
     be(21);

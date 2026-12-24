@@ -13,7 +13,7 @@ const words = [['Find', 'Your', 'Fire.'], ['Build', 'Skills', 'for', 'Life.']];
  * The first thing people see: a fire catches in the dark, the view pulls back over the camp, and
  * more fires light up across the hills. The camp is drawn in 3D (campScene.ts). The painted camp
  * stands in for people who turned motion off and for browsers that cannot draw it.
- * The words stay in the sky and the buttons on the ground, so nothing covers Sol.
+ * The words and the buttons stay in the sky, and the camp sits low, so nothing covers Sol.
  * `play` holds the opening back while something else covers the page. The camp takes a lot of work to
  * build, so it also waits until that cover has finished opening, or has faded away.
  */
@@ -64,11 +64,11 @@ export default function HomeHero({ play }: { play: boolean }) {
   }, [still, build]);
   useMotionValueEvent(scrollYProgress, 'change', (amount) => camp.current?.scroll(amount));
   return (
-    <motion.section ref={section} initial={still ? false : 'dark'} animate={state} className="relative isolate flex min-h-[max(38rem,calc(100svh-9rem))] md:min-h-[max(34rem,calc(100svh-9rem))] flex-col items-center justify-between overflow-hidden bg-[#1b1645] px-4 pb-24 pt-16 text-center md:pb-8 md:pt-[min(6.5rem,11svh)]">
+    <motion.section ref={section} initial={still ? false : 'dark'} animate={state} className="relative isolate flex min-h-[max(38rem,calc(100svh-9rem))] md:min-h-[max(34rem,calc(100svh-9rem))] flex-col items-center overflow-hidden bg-[#1b1645] px-4 pb-24 pt-16 text-center md:pb-8 md:pt-[min(6.5rem,11svh)]">
       {scene !== 'painted' && <canvas ref={canvas} aria-hidden="true" className={`absolute inset-0 h-full w-full transition-opacity duration-500 [touch-action:pan-y] ${scene === '3d' ? 'opacity-100' : 'opacity-0'}`} />}
       {scene === 'painted' && <motion.div aria-hidden="true" style={still ? undefined : { y: drift }} className="absolute inset-0 -z-10 [container-type:size]">
         {/* As wide or as tall as it must be to cover the section, so the glow always sits on the painted fire. */}
-        <div className="absolute top-[max(100cqh-160px-.77*max(100cqh,55.8cqw),100cqh-max(100cqh,55.8cqw))] aspect-[2752/1536] w-[max(100cqw,179.2cqh)] left-[calc((100cqw-max(100cqw,179.2cqh))*.34)] md:top-[max(100cqh-96px-.77*max(100cqh,55.8cqw),100cqh-max(100cqh,55.8cqw))] md:left-[calc((100cqw-max(100cqw,179.2cqh))*.5)]">
+        <div className="absolute top-[max(100cqh-72px-.77*max(100cqh,55.8cqw),100cqh-max(100cqh,55.8cqw))] aspect-[2752/1536] w-[max(100cqw,179.2cqh)] left-[calc((100cqw-max(100cqw,179.2cqh))*.34)] md:top-[max(100cqh-24px-.77*max(100cqh,55.8cqw),100cqh-max(100cqh,55.8cqw))] md:left-[calc((100cqw-max(100cqw,179.2cqh))*.5)]">
           <img src="/backgrounds/Hero.webp?v=4ec25f88" alt="" fetchPriority="high" className="h-full w-full object-cover [mask-image:linear-gradient(transparent,black_14%)]" />
           {/* Paints over the moon, which would sit right behind the title. */}
           <div className="absolute left-[70.5%] hidden lg:block top-[12.4%] aspect-square w-[15%] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(circle,#30205f_52%,transparent_70%)]" />
@@ -93,7 +93,7 @@ export default function HomeHero({ play }: { play: boolean }) {
         </h1>
         <motion.p variants={{ dark: { opacity: 0, y: 20 }, lit: { opacity: 1, y: 0, transition: { delay: 2.5, duration: 0.5 } } }} className="mt-3 text-balance md:whitespace-nowrap text-xl/snug font-bold text-white drop-shadow-[0_2px_6px_rgb(26_26_46/0.9)] md:[font-size:min(2.2rem,4.2svh,2.7vw)]">Free life skills courses for any age. Learn what school leaves out.</motion.p>
       </div>
-      <motion.div variants={{ dark: { opacity: 0, y: 30 }, lit: { opacity: 1, y: 0, transition: { delay: 2.7, duration: 0.5 } } }} className="relative grid w-full grid-cols-2 gap-3 sm:flex sm:justify-center sm:gap-5">
+      <motion.div variants={{ dark: { opacity: 0, y: 30 }, lit: { opacity: 1, y: 0, transition: { delay: 2.7, duration: 0.5 } } }} className="relative mt-5 grid w-full grid-cols-2 gap-3 md:mt-[min(1.75rem,3svh)] sm:flex sm:justify-center sm:gap-5">
         <Link to={ENROLL_PATH} className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--primary-orange)] px-2 py-4 font-sans text-base min-[380px]:text-lg font-bold text-white shadow-button-depth transition-transform hover:scale-105 hover:bg-[var(--primary-orange-dark)] active:scale-95 sm:px-12 sm:text-xl">Enroll Now<RedirectArrow /></Link>
         <Link to="/program" className="inline-flex items-center justify-center rounded-full bg-white px-2 py-4 font-sans text-base min-[380px]:text-lg font-bold text-[var(--primary-orange-dark)] transition-transform hover:scale-105 active:scale-95 sm:px-12 sm:text-xl">Explore Courses</Link>
       </motion.div>
