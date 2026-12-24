@@ -17,6 +17,9 @@ defined('MOODLE_INTERNAL') || die();
  *   username and password still work.
  * - It lets in an account whose confirmation email was never answered but leaves it unconfirmed, and Moodle deletes
  *   unconfirmed accounts after a week. The provider has just vouched for the address, so the account is confirmed.
+ *
+ * It also keeps the agreements accepted on the way to the sign-up page. Moodle saves those only for its own sign-up
+ * form, so a person who then picked Google was asked to read and accept every one of them again.
  */
 final class provider_login {
     /** Moodle's page that finishes an outside sign-in. */
@@ -26,6 +29,9 @@ final class provider_login {
     public const NOTICE = 'ignitesharedemail';
 
     private const LINKS = 'auth_oauth2_linked_login';
+
+    /** @var int[] Policy versions this visitor accepted on the way to the sign-up page. */
+    private static array $agreed = [];
 
     /** Hook: a sign-in has just completed. Runs before the launch gate, which may end the request. */
     public static function after_login(\core_user\hook\after_login_completed $hook): void {
@@ -39,6 +45,7 @@ final class provider_login {
             return;
         }
         $id = (int)$USER->id;
+        self::keep_agreements();
         // A join made by this very request. An older one was made while the address had one account, or by the
         // person on their own preferences page, and stays good when a brother or sister signs up later.
         $joined = 'userid = :userid AND timecreated >= :since';
@@ -55,6 +62,40 @@ final class provider_login {
             $DB->set_field('user', 'confirmed', 1, ['id' => $id]);
             $USER->confirmed = 1;
         }
+    }
+
+    /**
+     * Hook: the start of every page. Reads the accepted agreements while the provider's sign-in is starting, because
+     * Moodle empties their session cache the moment the visitor becomes a signed-in person.
+     */
+    public static function remember_agreements(\core\hook\after_config $hook): void {
+        global $CFG, $SCRIPT;
+        self::$agreed = [];
+        if (($SCRIPT ?? '') !== self::SCRIPT || ($CFG->sitepolicyhandler ?? '') !== 'tool_policy' ||
+                (isloggedin() && !isguestuser())) {
+            return;
+        }
+        $cache = \cache::make('core', 'presignup');
+        if ($cache->get('tool_policy_userpolicyagreed')) {
+            self::$agreed = array_map('intval', $cache->get('tool_policy_policyversionidsagreed') ?: []);
+        }
+    }
+
+    /**
+     * Saves those agreements for the account this very request has made. Someone else's older account, signed in to on
+     * the same computer, is still asked. So is a new account if an agreement has changed since.
+     */
+    private static function keep_agreements(): void {
+        global $USER;
+        $agreed = self::$agreed;
+        self::$agreed = [];
+        if (!$agreed || $USER->auth !== 'oauth2' || !empty($USER->policyagreed) ||
+                (int)$USER->timecreated < (int)($_SERVER['REQUEST_TIME'] ?? time())) {
+            return;
+        }
+        $current = array_map(static fn($version): int => (int)$version->id,
+            \tool_policy\api::list_current_versions(\tool_policy\policy_version::AUDIENCE_LOGGEDIN));
+        \tool_policy\api::accept_policies(array_values(array_intersect($agreed, $current)), (int)$USER->id);
     }
 
     /** Hook: the start of every page. On the login page someone was turned back to, say why. */

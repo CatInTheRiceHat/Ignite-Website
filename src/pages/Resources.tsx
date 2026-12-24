@@ -12,7 +12,7 @@ const label = 'inline-block rounded-full bg-[var(--text-charcoal)] px-4 py-1.5 t
 
 const tools = [
   { title: 'Ignite Guides', art: '/mascots/Curious.webp', text: 'Short articles you can read online, for when you need help with something real today.' },
-  { title: 'Printables', art: '/mascots/Finance.webp', text: 'Budget planners, study schedules and checklists to put on the fridge. You will find them in the Ignite shop too.' },
+  { title: 'Printables', art: '/mascots/Finance.webp', text: 'Budget planners, study schedules and checklists to put on the fridge.' },
   { title: 'Short videos', art: '/mascots/Project.webp', text: 'One skill in a couple of minutes, for when you do not have time for a whole lesson.' },
   { title: 'Kits for teachers and clubs', art: '/mascots/Mentor.webp', text: 'Everything you need to run an Ignite session with your own group.' },
 ];
@@ -44,7 +44,6 @@ const merch = [
   { name: 'Carry the Torch Tote', art: 'Tote Bag' },
   { name: 'Burning Questions Notebook', art: 'Notebook' },
   { name: 'Sol-id Gold Pin', art: 'Enamel Pin' },
-  { name: 'Printable Planners', text: 'Budgets, study plans and more' },
   { name: 'Ink-ferno Pen', art: 'Pen' },
   { name: 'Matchbox Pencil Pouch', art: 'Pencil Case' },
   { name: 'Hot Takes Sticky Notes', art: 'Sticky Notes' },
@@ -52,24 +51,6 @@ const merch = [
   { name: 'Stick Around Sol Sticker', art: 'Sticker' },
   { name: 'Fired Up Button Pin', art: 'Button Pin' },
 ];
-
-/** A drawn budget page, for the one item in the shop that is paper and not a photo. */
-const Planner = () => (
-  <svg viewBox="0 0 300 300" aria-hidden="true" className="aspect-square w-full bg-[#FFE6CC]">
-    <g transform="rotate(-5 150 150)">
-      <rect x="66" y="34" width="172" height="232" rx="8" fill="#D46A20" opacity=".25" />
-      <rect x="60" y="28" width="172" height="232" rx="8" fill="#fff" />
-      <text x="76" y="62" fill="#F07B2A" fontFamily="'Rammetto One', sans-serif" fontSize="19">My Budget</text>
-      {['Save', 'Food', 'Travel', 'Fun', 'Give'].map((row, i) => (
-        <g key={row}>
-          <rect x="76" y={84 + i * 33} width="16" height="16" rx="4" fill="none" stroke="#F07B2A" strokeWidth="3" />
-          <text x="101" y={98 + i * 33} fill="#1A1A2E" fontFamily="Poppins, sans-serif" fontSize="14" fontWeight="600">{row}</text>
-          <path d={`M160 ${100 + i * 33}H216`} stroke="#E4D3C2" strokeWidth="3" strokeLinecap="round" />
-        </g>
-      ))}
-    </g>
-  </svg>
-);
 
 function Merch() {
   return (
@@ -79,10 +60,10 @@ function Merch() {
         <h2 id="merch-heading" className={`${headingStyles} mt-4 text-white`}>Ignite Merch</h2>
         <p className="mx-auto mt-4 max-w-2xl text-xl font-bold leading-relaxed">Take a little Sol with you. These are on the way. Start learning now to earn Embers, and save them to trade for your favorites.</p>
       </div>
-      <ul className="mx-auto mt-12 flex max-w-7xl flex-wrap justify-center gap-3 sm:gap-4">
+      <ul className="mx-auto mt-12 flex max-w-6xl flex-wrap justify-center gap-3 sm:gap-4">
         {merch.map((item, i) => (
-          <li key={item.name} className="w-[calc(50%-.375rem)] sm:w-[calc(33.333%-.75rem)] lg:w-[calc(16.666%-.875rem)]"><BlurFade delay={(i % 6) * 0.06} className={`h-full overflow-hidden rounded-3xl bg-white text-center text-[var(--text-charcoal)] transition-transform duration-300 hover:-translate-y-2 hover:rotate-0 ${i % 2 ? 'rotate-1' : '-rotate-1'}`}>
-            {item.art ? <img src={`/shop/${encodeURIComponent(item.art)}.webp`} alt="" width={1024} height={1024} loading="lazy" className="aspect-square w-full object-cover" /> : <Planner />}
+          <li key={item.name} className="w-[calc(50%-.375rem)] sm:w-[calc(33.333%-.75rem)] lg:w-[calc(20%-.8rem)]"><BlurFade delay={(i % 5) * 0.06} className={`h-full overflow-hidden rounded-3xl bg-white text-center text-[var(--text-charcoal)] transition-transform duration-300 hover:-translate-y-2 hover:rotate-0 ${i % 2 ? 'rotate-1' : '-rotate-1'}`}>
+            <img src={`/shop/${encodeURIComponent(item.art)}.webp`} alt="" width={1024} height={1024} loading="lazy" className="aspect-square w-full object-cover" />
             <p className="px-2 pt-3 font-display text-lg font-bold leading-snug">{item.name}</p>
             <p className="px-2 pb-4 pt-1 text-base leading-snug text-[var(--text-light)]">{item.text}</p>
           </BlurFade></li>
