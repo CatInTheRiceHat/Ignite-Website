@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { EyeOff, HeartHandshake, MessageCircleQuestion, ShieldCheck, UserRound, type LucideIcon } from 'lucide-react';
+import PokeSol from '../components/sol/PokeSol';
 import { SolLesson, SolPanel } from '../components/sol/SolChat';
 import { useSolChat } from '../components/sol/useSolChat';
 import BlurFade from '../components/ui/blur-fade';
@@ -120,8 +121,7 @@ function SafetyGame() {
 
 const Sol = () => {
   const [poke, setPoke] = useState(-1);
-  const still = useReducedMotion();
-  const face = poke < 0 ? { mood: 'normal' as Mood, line: 'Hi, I’m Sol. Go on, poke me.' } : pokes[poke % pokes.length];
+  const face = poke < 0 ? { mood: 'normal' as Mood, line: 'Hi, I’m Sol. Tap me or spin me!' } : pokes[poke % pokes.length];
   return (
     <div className="bg-[var(--bg-cream)]">
       <section className="relative isolate overflow-hidden px-4 pb-16 pt-14 text-center text-white md:pb-24 md:pt-20" aria-labelledby="sol-heading">
@@ -131,9 +131,7 @@ const Sol = () => {
         <div className="relative mx-auto max-w-4xl">
           <h1 id="sol-heading" className="font-rammetto text-5xl/[1.25] text-white md:text-7xl/[1.25]">Meet Sol</h1>
           <p className="mx-auto mt-5 max-w-2xl text-xl font-semibold leading-relaxed md:text-2xl/relaxed">Sol is the AI mentor inside every Ignite course. Sol helps you think. Sol doesn’t think for you.</p>
-          <motion.button type="button" aria-label="Poke Sol" onClick={() => setPoke(poke + 1)} animate={still ? undefined : { y: [0, -12, 0] }} transition={{ repeat: Infinity, duration: 2.8, ease: 'easeInOut' }} whileTap={still ? undefined : { scaleX: 1.12, scaleY: 0.85 }} className="mt-4 rounded-full" style={{ transformOrigin: '50% 100%' }}>
-            <SolFace mood={face.mood} className="h-60 w-60 md:h-80 md:w-80" />
-          </motion.button>
+          <PokeSol mood={face.mood} onPoke={() => setPoke(poke + 1)} />
           <p role="status" className="relative mx-auto mt-4 w-fit rounded-2xl bg-[var(--bg-cream)] px-6 py-3 text-xl font-bold text-[var(--text-charcoal)] before:absolute before:-top-2 before:left-1/2 before:h-5 before:w-5 before:-translate-x-1/2 before:rotate-45 before:bg-[var(--bg-cream)]"><span className="relative">{face.line}</span></p>
         </div>
       </section>

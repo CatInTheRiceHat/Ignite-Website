@@ -2,14 +2,16 @@ import {
   AdditiveBlending, AmbientLight, BackSide, BufferAttribute, BufferGeometry, CanvasTexture, CircleGeometry, Color, CylinderGeometry,
   DirectionalLight, DoubleSide, ExtrudeGeometry, FogExp2, Group, InstancedMesh, LatheGeometry, MathUtils, Mesh, MeshBasicMaterial,
   MeshLambertMaterial, NormalBlending, Object3D, PerspectiveCamera, PlaneGeometry, PointLight, Points, Quaternion, Raycaster, Scene, ShaderMaterial, Shape, ShapeGeometry,
-  SphereGeometry, Sprite, SpriteMaterial, SRGBColorSpace, TextureLoader, Vector2, Vector3, WebGLRenderer,
+  Sphere, SphereGeometry, Sprite, SpriteMaterial, SRGBColorSpace, Vector2, Vector3, WebGLRenderer,
 } from 'three';
+import type { Mood } from '../../data/samples';
+import { loadSol, type SolModel } from '../sol/solModel';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 // A camp drawn in 3D, so it stays sharp on every screen. The colors come from the painted camp and the brand kit.
 const color = { skyTop: '#140f38', skyMid: '#33205f', skyLow: '#7d416f', pine: '#24454a', pineTip: '#5a8a6c', earth: '#b98358', fog: '#3a2354', tent: '#e0662d' };
 const FIRE = new Vector3(-2.1, 0, 0);
-const moods = ['normal', 'excited', 'laughing', 'love', 'wink', 'surprised'];
+const moods: Mood[] = ['normal', 'excited', 'laughing', 'love', 'wink', 'surprised'];
 
 /** The same shape every visit: a small seeded random number. */
 const seeded = (seed: number) => () => {
@@ -277,25 +279,18 @@ export function createCamp(canvas: HTMLCanvasElement): Camp {
   otherFires.frustumCulled = false;
   scene.add(otherFires);
 
-  // Sol, on the log. Tap to say hi.
-  const loader = new TextureLoader();
-  const face3d = new MeshBasicMaterial({ transparent: true, alphaTest: 0.03, side: DoubleSide });
-  const sol = new Mesh(new PlaneGeometry(2.9, 2.9).translate(0, 1.3, 0), face3d);
-  sol.position.set(1.15, 0.66, -0.25);
-  sol.renderOrder = 4;
-  sol.visible = false;
-  scene.add(sol);
+  // Sol, next to the fire. Tap to say hi.
+  const seat = new Vector3(1.15, 0.86, -0.25);
+  const reach = new Sphere(seat.clone().setY(seat.y + 0.95), 0.95);
+  let sol: SolModel | null = null;
   let mood = 0;
-  let hop = -10;
-  const wear = (index: number) => loader.load(`/sol/${moods[index]}.webp`, (map) => {
-    if (gone) { map.dispose(); return; }
-    map.colorSpace = SRGBColorSpace;
-    map.anisotropy = 4;
-    face3d.map?.dispose();
-    face3d.map = map;
-    face3d.needsUpdate = true;
-    sol.visible = true;
-  });
+  loadSol().then((model) => {
+    if (gone) { model.dispose(); return; }
+    sol = model;
+    sol.root.position.copy(seat);
+    sol.root.scale.setScalar(0.9);
+    scene.add(sol.root);
+  }).catch(() => { /* The camp still works without Sol. */ });
 
   // Camera
   const target = new Vector3();
@@ -369,12 +364,13 @@ export function createCamp(canvas: HTMLCanvasElement): Camp {
     target.y += scrolled * 13;
     camera.lookAt(target);
 
-    const bounce = clock - hop;
-    const jump = bounce < 0.7 ? Math.sin((bounce / 0.7) * Math.PI) : 0;
-    sol.position.y = 0.66 + jump * 0.9 + Math.sin(clock * 2.1) * 0.03;
-    sol.scale.set(1 - jump * 0.08, 1 + jump * 0.12 + Math.sin(clock * 2.1) * 0.015, 1);
-    sol.rotation.y = Math.atan2(camera.position.x - sol.position.x, camera.position.z - sol.position.z);
-    face3d.color.setScalar(0.16 + 0.84 * catching);
+    if (sol) {
+      // Sol faces you, turned a little toward the fire.
+      sol.root.rotation.y = Math.atan2(camera.position.x - seat.x, camera.position.z - seat.z) - 0.22 + pointer.x * 0.35;
+      sol.look(pointer.x, pointer.y);
+      sol.glow(0.1 + 0.55 * catching, 0.3);
+      sol.update(clock, step);
+    }
     flame.rotation.y = Math.atan2(camera.position.x - flame.position.x, camera.position.z - flame.position.z);
 
     const round = (clock % 9) / 1.1;
@@ -398,7 +394,7 @@ export function createCamp(canvas: HTMLCanvasElement): Camp {
   const overSol = (event: PointerEvent) => {
     const box = canvas.getBoundingClientRect();
     ray.setFromCamera(new Vector2(((event.clientX - box.left) / box.width) * 2 - 1, 1 - ((event.clientY - box.top) / box.height) * 2), camera);
-    return ray.intersectObject(sol).length > 0;
+    return !!sol && ray.ray.intersectsSphere(reach);
   };
   const move = (event: PointerEvent) => {
     if (event.pointerType === 'mouse') pointer.set((event.clientX / window.innerWidth) * 2 - 1, (event.clientY / window.innerHeight) * 2 - 1);
@@ -406,12 +402,11 @@ export function createCamp(canvas: HTMLCanvasElement): Camp {
   };
   const poke = (event: PointerEvent) => {
     if (!overSol(event)) return;
-    hop = clock;
+    sol?.hop();
     mood = (mood + 1) % moods.length;
-    wear(mood);
+    sol?.feel(moods[mood]);
   };
   resize();
-  wear(0);
   watch.observe(canvas);
   measure.observe(canvas);
   window.addEventListener('pointermove', move, { passive: true });
@@ -440,7 +435,7 @@ export function createCamp(canvas: HTMLCanvasElement): Camp {
         for (const material of Array.isArray(item.material) ? item.material : [item.material]) material.dispose();
       });
       glow.dispose();
-      face3d.map?.dispose();
+      sol?.dispose();
       renderer.dispose();
     },
   };
