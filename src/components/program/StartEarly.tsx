@@ -1,4 +1,5 @@
 import BlurFade from '../ui/blur-fade';
+import FounderQuote from './FounderQuote';
 
 const steps = [
   { art: '/mascots/Curious.webp', when: 'Now, while they are young', title: 'There is time to practice', text: 'Running out of allowance is a small mistake. So is forgetting one assignment. Kids can try, get it wrong and try again.' },
@@ -6,7 +7,7 @@ const steps = [
   { art: '/mascots/Productivity.webp', when: 'If they wait until then', title: 'There is no time left to learn', text: 'Planning, resting and asking for help would fix a lot. But a worn out student has no energy left to learn how.' },
 ];
 
-/** Why life skills are worth learning young, told in the order it happens. The quote and the reasons come from Austin's LinkedIn post. */
+/** Why life skills are worth learning young, told in the order it happens. The reasons come from Austin's LinkedIn post. */
 export default function StartEarly() {
   return (
     <section className="bg-white px-4 py-20 md:py-24" aria-labelledby="start-early-heading">
@@ -25,10 +26,7 @@ export default function StartEarly() {
           ))}
         </ol>
         <p className="mx-auto mt-14 max-w-3xl text-balance text-center text-xl font-semibold leading-relaxed md:text-2xl/relaxed">Start young, and the habits are already there when life gets busy. Already in high school or older? Start today. Every course is for any age.</p>
-        <figure className="mx-auto mt-10 max-w-3xl text-center text-lg leading-relaxed text-[var(--text-light)]">
-          <blockquote>“We would never expect an injured athlete to recover by putting them through an increasingly demanding training schedule. Yet in education, we often expect exhausted students to do exactly that.”</blockquote>
-          <figcaption className="mt-2 font-bold">Austin Zhao, Cofounder and CEO</figcaption>
-        </figure>
+        <div className="mt-12"><FounderQuote quote="athlete" /></div>
       </div>
     </section>
   );
