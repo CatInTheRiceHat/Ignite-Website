@@ -1,4 +1,4 @@
-import { MathUtils, Mesh, NeutralToneMapping, PerspectiveCamera, Points, Quaternion, Raycaster, Scene, Sprite, SRGBColorSpace, Vector2, Vector3, WebGLRenderer } from 'three';
+import { MathUtils, Mesh, NeutralToneMapping, PerspectiveCamera, Points, Quaternion, Scene, Sprite, SRGBColorSpace, Vector3, WebGLRenderer } from 'three';
 
 /** Everything is animated on twos, like a drawn film: 12 pictures a second, each held for two film frames. Only the camera moves in between. */
 const HOLD = 1 / 12;
@@ -118,17 +118,8 @@ export function createStage(canvas: HTMLCanvasElement) {
   const watch = new IntersectionObserver((entries) => { onScreen = entries[entries.length - 1].isIntersecting; if (onScreen) wake(); });
   const measure = new ResizeObserver(() => { resize(); if (!gone && hooks) renderer.render(scene, camera); });
 
-  const ray = new Raycaster();
-  const spot = new Vector2();
-  /** The line from the camera through a place on the screen. */
-  const aim = (event: { clientX: number; clientY: number }) => {
-    const box = canvas.getBoundingClientRect();
-    ray.setFromCamera(spot.set(((event.clientX - box.left) / box.width) * 2 - 1, 1 - ((event.clientY - box.top) / box.height) * 2), camera);
-    return ray.ray;
-  };
-
   return {
-    renderer, scene, camera, small, aim,
+    renderer, scene, camera, small,
     clock: () => clock,
     /** Stops drawing after the current picture, for a scene that something else covers. */
     rest: () => { resting = true; },

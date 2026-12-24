@@ -229,7 +229,7 @@ function Scroller({ play, onFail }: { play: boolean; onFail: () => void }) {
   return (
     <section ref={section} className="relative h-[1010vh] bg-[var(--text-charcoal)]" aria-labelledby="why-heading">
       <div className="sticky top-0 h-svh overflow-hidden">
-        <canvas ref={canvas} aria-hidden="true" className={`absolute inset-0 h-full w-full transition-opacity duration-700 [touch-action:pan-y] ${drawn ? 'opacity-100' : 'opacity-0'}`} />
+        <canvas ref={canvas} aria-hidden="true" className={`absolute inset-0 h-full w-full transition-opacity duration-700 ${drawn ? 'opacity-100' : 'opacity-0'}`} />
         <Chapters p={p} go={go} turn={turn} />
         <Skip p={p} skip={skip} />
         <div className="pointer-events-none relative mx-auto grid h-full max-w-7xl grid-cols-[minmax(0,1fr)] grid-rows-[1fr_auto] px-5 pt-48 [@media(max-width:767px)_and_(max-height:719px)]:pt-36 md:grid-cols-2 md:grid-rows-1 md:gap-10 md:pt-36 xl:grid-cols-[3fr_2fr]">

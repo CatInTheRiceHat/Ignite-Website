@@ -1,5 +1,5 @@
 import {
-  AmbientLight, CanvasTexture, CircleGeometry, Color, Euler, FrontSide, Group, MathUtils, Mesh, MeshLambertMaterial, PlaneGeometry, PointLight, Quaternion, Sphere, SpotLight, Sprite, SpriteMaterial, SRGBColorSpace,
+  AmbientLight, CanvasTexture, CircleGeometry, Color, Euler, FrontSide, Group, MathUtils, Mesh, MeshLambertMaterial, PlaneGeometry, PointLight, Quaternion, SpotLight, Sprite, SpriteMaterial, SRGBColorSpace,
   Vector3,
 } from 'three';
 import { whyFacts } from '../../data/why';
@@ -10,7 +10,7 @@ import { createStage } from './camp/stage';
 import { at, busyBooks, schoolBooks, through } from './storyTimeline';
 
 // The story next to the words: Sol and a stack of books under one spotlight, with nothing else around them. Scrolling moves the story along.
-// Everything follows on springs, so books land with weight. Tap a book or Sol, or drag to look around.
+// Everything follows on springs, so books land with weight.
 /** The page's own dark navy (--text-charcoal), so the scene has no edges. */
 const NAVY = '#1a1a2e';
 /** Each kind of book has one main color, in darker and lighter shades: school is red, ours are orange and the busy high school ones are blue. */
@@ -148,7 +148,6 @@ interface Book {
   x: Spring; y: Spring; z: Spring; spin: Spring; tip: Spring; up: number;
   turn: Quaternion;
   shown: boolean;
-  spot: Sphere;
 }
 
 export interface Story {
@@ -223,7 +222,7 @@ export async function createStory(canvas: HTMLCanvasElement): Promise<Story> {
     }
     body.visible = false;
     scene.add(body);
-    return { kind, index, body, tag, skins, x: new Spring(0, 90, 12), y: new Spring(12, 120, 13), z: new Spring(0, 90, 12), spin: new Spring(0, 70, 7), tip: new Spring(0, 90, 6), up: 0, turn: new Quaternion(), shown: false, spot: new Sphere(new Vector3(), 1.15) };
+    return { kind, index, body, tag, skins, x: new Spring(0, 90, 12), y: new Spring(12, 120, 13), z: new Spring(0, 90, 12), spin: new Spring(0, 70, 7), tip: new Spring(0, 90, 6), up: 0, turn: new Quaternion(), shown: false };
   };
   const school = schoolBooks.map((text, i) => makeBook('school', i, text, COVERS.school[i], '#e6dcc6'));
   const ours = whyFacts.map((fact, i) => makeBook('ours', i, fact.book, COVERS.ours[i], '#fff3dc', fact.id));
@@ -263,8 +262,6 @@ export async function createStory(canvas: HTMLCanvasElement): Promise<Story> {
   let sol: SolModel | null = null;
   let gone = false;
   const solPlace = { x: new Spring(SIDE.x, 150, 17), y: new Spring(SIDE.y, 260, 22), z: new Spring(SIDE.z, 150, 17), tall: new Spring(1, 210, 11), turn: 0 };
-  const solSpot = new Sphere(SIDE.clone().setY(1), 0.95);
-  let poked = -10;
   let feeling = '';
   void loadSol().then((one) => {
     if (gone) { one.dispose(); return; }
@@ -299,7 +296,6 @@ export async function createStory(canvas: HTMLCanvasElement): Promise<Story> {
   const flat = new Quaternion();
   const aimAt = new Quaternion();
   const lying = new Euler();
-  const spare = new Vector3();
   const goal = new Vector3();
   const fromDark = (u: number, x: number, y: number, z: number, out: Vector3) => {
     // Out of the dark, over the top and down into its place in the light.
@@ -389,7 +385,6 @@ export async function createStory(canvas: HTMLCanvasElement): Promise<Story> {
     book.skins.forEach((skin) => { skin.knobs.gone.value = burnt; });
     // Seen from the front, the spine label is only a thin line.
     book.tag.visible = facing < 0.8;
-    book.spot.center.copy(body.position);
   };
 
   const crossed = (p: number, mark: number) => before < mark && p >= mark && p - before < 0.06;
@@ -411,9 +406,6 @@ export async function createStory(canvas: HTMLCanvasElement): Promise<Story> {
   // ---- Every frame ----
   const colors = { a: new Color(), b: new Color() };
   const mix = (out: Color, a: string, b: string, t: number) => out.copy(colors.a.set(a)).lerp(colors.b.set(b), t);
-  const look = { held: null as { id: number; x: number; from: number; moved: number } | null, yaw: new Spring(0, 30, 9), to: 0 };
-  const pointer = { x: 0, y: 0 };
-  const eased = { x: 0, y: 0 };
   let back = 13.4;
 
   const draw = (clock: number, step: number) => {
@@ -447,19 +439,18 @@ export async function createStory(canvas: HTMLCanvasElement): Promise<Story> {
     const x = solPlace.x.to(lerp(SIDE.x, 0, ease(joins)), step);
     const y = solPlace.y.to(SIDE.y + height + bounce, step);
     const z = solPlace.z.to(lerp(SIDE.z, 0.1, ease(joins)), step);
-    solSpot.center.set(x, y + 0.95 * tall, z);
     if (sol) {
       // Each book squeezes the eyes shut for a moment.
       const mood = clock < squeezed ? 'laughing' : feelAt(p);
-      if (clock - poked > 2.2 && mood !== feeling) { feeling = mood; sol.feel(mood); }
+      if (mood !== feeling) { feeling = mood; sol.feel(mood); }
       sol.root.position.set(x, y, z);
       const wide = SIZE / Math.sqrt(Math.max(0.26, tall));
       sol.root.scale.set(wide, SIZE * tall, wide);
       const watching = 1 - ease(joins);
       const towardCamera = Math.atan2(camera.position.x - x, camera.position.z - z);
-      sol.root.rotation.y = MathUtils.damp(sol.root.rotation.y, towardCamera + watching * 0.5 + pointer.x * 0.22, 6, step);
+      sol.root.rotation.y = MathUtils.damp(sol.root.rotation.y, towardCamera + watching * 0.5, 6, step);
       if (orb.visible) sol.look(clamp((orb.position.x - x) * 0.25, -1, 1), clamp((y + 1.2 - orb.position.y) * 0.25, -1, 1));
-      else sol.look(watching > 0.5 ? 0.7 : pointer.x, watching > 0.5 ? -0.5 + Math.sin(clock * 0.8) * 0.3 : weight ? -0.9 : pointer.y);
+      else sol.look(watching > 0.5 ? 0.7 : 0, watching > 0.5 ? -0.5 + Math.sin(clock * 0.8) * 0.3 : weight ? -0.9 : 0);
       sol.glow(0.36, 0.42);
       // The arms get pushed out under the books.
       sol.arm(0, weight * 0.16);
@@ -491,60 +482,11 @@ export async function createStory(canvas: HTMLCanvasElement): Promise<Story> {
     const [c, d, s] = between(shots, p);
     const far = back * lerp(c[1], d[1], s);
     const height2 = lerp(c[2], d[2], s);
-    eased.x = MathUtils.damp(eased.x, pointer.x, 3, step);
-    eased.y = MathUtils.damp(eased.y, pointer.y, 3, step);
-    const yaw = look.yaw.to(look.held ? look.to : 0, step) + eased.x * 0.07 + lerp(-0.16, 0.2, p) + Math.sin(clock * 0.2) * 0.015;
+    const yaw = lerp(-0.16, 0.2, p) + Math.sin(clock * 0.2) * 0.015;
     const shake = jolt.to(0, step);
-    camera.position.set(Math.sin(yaw) * far, height2 + lerp(c[3], d[3], s) - eased.y * 0.4 + shake * 0.05, Math.cos(yaw) * far);
+    camera.position.set(Math.sin(yaw) * far, height2 + lerp(c[3], d[3], s) + shake * 0.05, Math.cos(yaw) * far);
     camera.lookAt(0, height2 - shake * 0.03, 0);
   };
-
-  // ---- Touch ----
-  const pick = (event: PointerEvent): Book | 'sol' | null => {
-    const ray = stage.aim(event);
-    if (ray.intersectsSphere(solSpot)) return 'sol';
-    let best: Book | null = null;
-    let closest = Infinity;
-    for (const book of books) {
-      if (!book.shown) continue;
-      // Books are flat, so measure up and down more strictly than sideways.
-      ray.closestPointToPoint(book.spot.center, spare).sub(book.spot.center);
-      const off = Math.hypot(spare.x / 1.5, spare.y / 0.36, spare.z / 1.5);
-      if (off < 1 && off < closest) { closest = off; best = book; }
-    }
-    return best;
-  };
-  const move = (event: PointerEvent) => {
-    if (look.held?.id === event.pointerId) {
-      look.held.moved = Math.max(look.held.moved, Math.abs(event.clientX - look.held.x));
-      look.to = clamp(look.held.from - ((event.clientX - look.held.x) / canvas.clientWidth) * 2.4, -0.7, 0.7);
-      return;
-    }
-    if (event.pointerType !== 'mouse') return;
-    pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
-    pointer.y = (event.clientY / window.innerHeight) * 2 - 1;
-    if (event.target === canvas) canvas.style.cursor = pick(event) ? 'pointer' : '';
-  };
-  const down = (event: PointerEvent) => { if (!event.button) { look.held = { id: event.pointerId, x: event.clientX, from: look.yaw.value, moved: 0 }; look.to = look.yaw.value; } };
-  const up = (event: PointerEvent) => {
-    if (look.held?.id !== event.pointerId) return;
-    const tapped = look.held.moved < 8 && event.type === 'pointerup';
-    look.held = null;
-    if (!tapped || event.target !== canvas) return;
-    const found = pick(event);
-    if (found === 'sol') { sol?.hop(); sol?.feel('laughing'); feeling = ''; poked = stage.clock(); solPlace.tall.speed -= 2.4; }
-    else if (found) {
-      // The book jumps and the ones on top of it feel it.
-      found.y.speed += 5.5;
-      found.spin.speed += random() > 0.5 ? 11 : -11;
-      found.tip.speed += 7;
-      books.forEach((book) => { if (book.shown && book !== found && book.body.position.y > found.body.position.y) { book.y.speed += 4; book.tip.speed += (random() - 0.5) * 8; } });
-    }
-  };
-  window.addEventListener('pointermove', move, { passive: true });
-  canvas.addEventListener('pointerdown', down);
-  window.addEventListener('pointerup', up);
-  window.addEventListener('pointercancel', up);
 
   camera.position.set(0, 3.2, 13);
   camera.lookAt(0, 1.8, 0);
@@ -568,10 +510,6 @@ export async function createStory(canvas: HTMLCanvasElement): Promise<Story> {
     play: (next) => { progress = next; },
     dispose: () => {
       gone = true;
-      window.removeEventListener('pointermove', move);
-      canvas.removeEventListener('pointerdown', down);
-      window.removeEventListener('pointerup', up);
-      window.removeEventListener('pointercancel', up);
       sol?.dispose();
       textures.forEach((texture) => texture.dispose());
       stage.dispose();

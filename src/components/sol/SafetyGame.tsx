@@ -111,7 +111,7 @@ export default function SafetyGame() {
 
   return (
     <section ref={section} id="safety" className={`relative isolate scroll-mt-36 overflow-hidden px-4 text-white ${card ? 'bg-[var(--text-charcoal)] py-16 md:py-24' : 'bg-[#1b1a45] pb-8 pt-16 md:pb-10 md:pt-20'}`} aria-labelledby="safety-heading">
-      {!card && <canvas ref={canvas} aria-hidden="true" className={`absolute inset-0 h-full w-full transition-opacity duration-500 [touch-action:pan-y] ${scene === '3d' ? 'opacity-100' : 'opacity-0'}`} />}
+      {!card && <canvas ref={canvas} aria-hidden="true" className={`absolute inset-0 h-full w-full transition-opacity duration-500 ${scene === '3d' ? 'opacity-100' : 'opacity-0'}`} />}
       <div className={card ? '' : 'pointer-events-none relative'}>
         <h2 id="safety-heading" className="text-balance text-center font-rammetto text-3xl/[1.35] text-white md:text-5xl/[1.35]">What Would Sol Do?</h2>
         <p className="mx-auto mt-4 max-w-2xl text-center text-xl leading-relaxed text-white/90">A game about AI safety. Guess first, then see the real rule.</p>
@@ -150,7 +150,6 @@ export default function SafetyGame() {
             <div className="mx-auto mt-7 grid max-w-6xl gap-x-0 gap-y-9 md:mt-[4.25rem] md:grid-cols-[1fr_20rem_1fr] md:items-start">
               {item.options.map((option, i) => (
                 <button key={i} ref={signs[i]} type="button" disabled={picked !== null || done} onClick={() => guess(i)}
-                  onPointerEnter={() => camp.current?.notice(i as 0 | 1)} onPointerLeave={() => camp.current?.notice(null)} onFocus={() => camp.current?.notice(i as 0 | 1)} onBlur={() => camp.current?.notice(null)}
                   className={`pointer-events-auto mx-3 min-h-[4.5rem] px-5 py-3 text-xl font-bold leading-snug text-[#2a1d2b] focus-visible:outline-offset-8 md:row-start-1 md:mx-5 md:min-h-[7.5rem] md:text-2xl ${i ? 'md:col-start-3' : 'md:col-start-1'} ${done && scene !== '3d' ? 'invisible' : ''} ${scene === '3d' ? '' : 'rounded-xl bg-[#fff0d6]'}`}>{option}</button>
               ))}
               <div ref={spot} aria-hidden="true" className="h-60 md:col-start-2 md:row-start-1 md:h-[17rem]" />

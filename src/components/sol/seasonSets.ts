@@ -9,8 +9,8 @@ import { createContact, createForest, createGrass, ground, model, paint, prop, t
 // Everything is about as big as in the camp on the home page: Sol is 2.5 tall.
 export type Season = 'fall' | 'winter' | 'spring' | 'summer';
 
-/** Something Sol walks around, or that people can tap. */
-export interface Spot { at: Vector3; reach: number; solid?: boolean; tap?: () => void }
+/** Something Sol walks around. */
+export interface Spot { at: Vector3; reach: number }
 export interface Place {
   group: Group;
   sky: { top: string; mid: string; low: string };
@@ -378,13 +378,11 @@ export async function createFall(tools: Tools) {
 
   const air2 = new Flutter(leaf, flatLook(), small ? 60 : 110, ['#ee8a2c', '#d9552a', '#f7b83c', '#c8452a'], random, { fall: 0.95, sway: 0.8, size: 0.3, lies: 4, high: 9 });
   group.add(air2.mesh);
-  const heapSpot: Spot = { at: heap.position, reach: 2.15, solid: true };
   let shake = 0;
   const rustle = (power = 1) => { shake = power; air2.burst(heap.position.clone().setY(1.3), Math.round((small ? 26 : 48) * power), 3.4, 6.2); };
-  heapSpot.tap = () => rustle(0.6);
   const place: Place = {
     group, sky: { top: '#1d5c86', mid: '#3d86a5', low: '#ffdca6' }, sun: { color: '#ffdf9e', power: 3, from: [6, 11, 10] }, soft: { sky: '#cfe6f2', ground: '#c98a50', power: 1.7 }, rim: '#ffd9a0', fog: 0.017,
-    spots: [heapSpot],
+    spots: [{ at: heap.position, reach: 2.15 }],
     fit: (reach, phone) => {
       heap.position.set(reach * (phone ? 0.5 : 0.52), 0, phone ? -1.1 : -0.5);
       heap.scale.setScalar(phone ? 0.86 : 1);
@@ -498,7 +496,7 @@ export async function createWinter(tools: Tools) {
   const shake = () => { wobble = 1; flakes.burst(man.position.clone().setY(1.9), small ? 16 : 30, 2, 3.4); };
   const place: Place = {
     group, sky: { top: '#24407f', mid: '#4f72b4', low: '#f6d3d6' }, sun: { color: '#fff0e0', power: 2.6, from: [7, 10, 9] }, soft: { sky: '#cfdcff', ground: '#b9c6ec', power: 1.75 }, rim: '#dbe8ff', fog: 0.016,
-    spots: [{ at: man.position, reach: 1.25, solid: true, tap: shake }],
+    spots: [{ at: man.position, reach: 1.25 }],
     fit: (reach, phone) => {
       pond.position.set(phone ? -0.1 : -reach * 0.06, 0, phone ? 0.2 : 0.1);
       pond.scale.set(phone ? 0.84 : 1, 1, phone ? 0.9 : 1);
@@ -631,7 +629,7 @@ export function createSpring(tools: Tools) {
   };
   const place: Place = {
     group, sky: { top: '#2377b8', mid: '#3e93cb', low: '#dff3ef' }, sun: { color: '#fff3cf', power: 2.7, from: [5, 12, 10] }, soft: { sky: '#e2f3ff', ground: '#e3b9b4', power: 1.9 }, rim: '#fff6d8', fog: 0.014,
-    spots: [{ at: puddle.position, reach: 1.5, tap: () => splash(puddle.position, 0.8) }], splash,
+    spots: [], splash,
     water: (x, z) => ((x - puddle.position.x) / (1.75 * puddle.scale.x)) ** 2 + ((z - puddle.position.z) / (1.05 * puddle.scale.x)) ** 2 < 1,
     fit: (reach, phone) => {
       puddle.position.set(reach * (phone ? 0.42 : 0.42), 0, phone ? 0.5 : 0.7);
@@ -777,12 +775,12 @@ export function createSummer(tools: Tools) {
   const drops = spray(random);
   group.add(drops.mesh);
   const roll = { home: new Vector3(), speed: new Vector3(), held: false };
-  const bounce = (x = (random() - 0.5) * 1.4, y = 5.4) => { roll.held = false; roll.speed.set(x, y, 0); };
+  const bounce = (x: number, y: number) => { roll.held = false; roll.speed.set(x, y, 0); };
   let surge = 0;
   let coming = 0;
   const place: Place = {
     group, sky: { top: '#0d69ae', mid: '#2389c8', low: '#c9eff0' }, sun: { color: '#fff0c4', power: 3, from: [6, 12, 8] }, soft: { sky: '#d6f0ff', ground: '#f3cf90', power: 1.6 }, rim: '#fff3cc', fog: 0.006,
-    spots: [{ at: ball.position, reach: 0.8, solid: true, tap: () => bounce() }, { at: castle.position, reach: 1.35, solid: true }, { at: parasol.position, reach: 0.5, solid: true }],
+    spots: [{ at: ball.position, reach: 0.8 }, { at: castle.position, reach: 1.35 }, { at: parasol.position, reach: 0.5 }],
     splash: drops.splash, water: (_x, z) => z < -2.4 && level.value > shore(z),
     fit: (reach, phone) => {
       parasol.position.set(-reach * (phone ? 1.05 : 0.98), 0, phone ? -2.6 : -1.9);

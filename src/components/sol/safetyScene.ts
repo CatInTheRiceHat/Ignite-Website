@@ -11,7 +11,6 @@ import { loadSol, SOL_FLOOR } from './solModel';
 // The night camp behind "What Would Sol Do?". The two answers hang on wooden signs, and Sol stands between them.
 // Pick one: the wrong sign drops off its hook, Sol goes to the right one, and an ember lights the next of five lanterns.
 // The words are normal page text. The signs and lanterns are placed behind them, wherever the page puts them.
-// Things to do here: tap Sol or a lantern, and point at a sign to make Sol look.
 const FAR = 15;
 const EYE = 3.1;
 const PAD = 0.16;
@@ -24,8 +23,6 @@ export interface SafetyScene {
   tell: (right: 0 | 1, mood: Mood, lit: number) => void;
   /** All questions are done. */
   finish: () => void;
-  /** Sol looks at this sign, or at the pointer. */
-  notice: (sign: 0 | 1 | null) => void;
   dispose: () => void;
 }
 
@@ -147,10 +144,9 @@ export async function createSafetyScene(canvas: HTMLCanvasElement, parts: Safety
   ember.add(core);
   scene.add(ember);
 
-  const me = { mood: 'thinking' as Mood, x: 0, yaw: 0, spin: 0, hop: Infinity, size: 1, until: -1 };
-  const state = { right: null as 0 | 1 | null, seen: null as 0 | 1 | null, done: false, burning: 0 };
+  const me = { mood: 'thinking' as Mood, x: 0, yaw: 0, spin: 0, hop: Infinity, size: 1 };
+  const state = { right: null as 0 | 1 | null, done: false, burning: 0 };
   const flight = { from: new Vector3(), to: 0, at: Infinity };
-  const pointer = { x: 0, y: 0 };
   const spot = new Vector3();
   const white = new Color('#ffffff');
   const view = { scale: 90, floor: 0, middle: 0, phone: false };
@@ -231,19 +227,18 @@ export async function createSafetyScene(canvas: HTMLCanvasElement, parts: Safety
     const { right } = state;
 
     signs.forEach((sign, i) => {
-      const seen = state.seen === i && right === null;
       const away = sign.drop.to(sign.up ? 11 : 0, step);
-      const turn = sign.tip.to(sign.wrong ? sign.inner * (view.phone ? -0.05 : -0.17) : seen ? 0.012 * Math.sin(clock * 5) : 0, step);
+      const turn = sign.tip.to(sign.wrong ? sign.inner * (view.phone ? -0.05 : -0.17) : 0, step);
       const warmth = Math.max(0, sign.lit.to(right === i ? 1 : 0, step));
       const dip = sign.wrong && !view.phone ? -0.1 : 0;
-      sign.hang.position.set(sign.pivot.x, sign.pivot.y + away + dip, seen ? 0.05 : 0);
+      sign.hang.position.set(sign.pivot.x, sign.pivot.y + away + dip, 0);
       sign.hang.rotation.z = turn;
       sign.hang.visible = away < 10;
       // The rope on the loose side hangs open.
       sign.ropes[sign.inner > 0 ? 1 : 0].visible = !sign.wrong;
       // A little light of its own keeps the paint cream in the blue night. The right answer glows.
       sign.face.emissive.set('#ffe3b0');
-      sign.face.emissiveIntensity = sign.wrong ? 0.16 : 0.46 + warmth * 0.35 + (seen ? 0.12 : 0);
+      sign.face.emissiveIntensity = sign.wrong ? 0.16 : 0.46 + warmth * 0.35;
       sign.element.style.transform = `translateY(${((-away - dip) * view.scale).toFixed(1)}px) rotate(${(-turn).toFixed(4)}rad)`;
       sign.element.style.visibility = sign.hang.visible ? '' : 'hidden';
     });
@@ -282,15 +277,14 @@ export async function createSafetyScene(canvas: HTMLCanvasElement, parts: Safety
     const room = Math.max(0, Math.min(-signs[0].pivot.x, signs[1].pivot.x) - signs[0].size.width - 1.3);
     const goal = right === null ? 0 : (right ? 1 : -1) * MathUtils.clamp(room, 0.12, 0.3);
     me.x = MathUtils.damp(me.x, goal, 5, step);
-    const toward = right === null ? (state.seen === null ? 0 : state.seen ? 1 : -1) : right ? 1 : -1;
+    const toward = right === null ? 0 : right ? 1 : -1;
     me.yaw = MathUtils.damp(me.yaw, toward * 0.3, 6, step);
-    if (me.until > 0 && clock > me.until) { me.until = -1; feel(state.done ? 'excited' : 'thinking'); }
     if (state.done && clock > me.hop) { sol.hop(); me.hop = clock + 1.9; }
     if (right !== null && !state.done) { sol.arm(right, 1.25 + Math.sin(clock * 5) * 0.07, 0.15); sol.arm(right ? 0 : 1, 0.12, 0.2); }
     else if (state.done) { sol.arm(0, 1.35 + Math.sin(clock * 9) * 0.25); sol.arm(1, 1.35 - Math.sin(clock * 9) * 0.25); }
     else { sol.arm(0, 0.12, 0.2); sol.arm(1, 0.12, 0.2); }
-    sol.tilt(-toward * (right === null ? 0.03 : 0.07) + Math.sin(clock * 0.9) * 0.015, 0);
-    sol.look(toward ? toward * 0.9 : pointer.x * 0.8, toward ? -0.4 : pointer.y);
+    sol.tilt(-toward * 0.07 + Math.sin(clock * 0.9) * 0.015, 0);
+    sol.look(toward * 0.9, toward ? -0.4 : 0);
     sol.root.scale.setScalar(me.size);
     sol.root.position.set(me.x, (RISE + 0.025 - SOL_FLOOR) * me.size, 0.1);
     sol.root.rotation.y = me.yaw;
@@ -300,27 +294,6 @@ export async function createSafetyScene(canvas: HTMLCanvasElement, parts: Safety
     warm.intensity = 27 + 2 * Math.sin(clock * 8.7) + 1.5 * Math.sin(clock * 13.1);
   };
 
-  // ---- Pointer ----
-  const found = (event: { clientX: number; clientY: number }) => {
-    const ray = stage.aim(event);
-    if (ray.distanceToPoint(spot.set(me.x, 1.5 * me.size, 0.1)) < 1.15 * me.size) return 'sol' as const;
-    const lamp = lamps.findIndex(({ swing, size }) => ray.distanceToPoint(spot.copy(swing.position).setY(swing.position.y - size * 0.5)) < size * 0.5);
-    return lamp < 0 ? null : lamp;
-  };
-  const move = (event: PointerEvent) => {
-    const area = canvas.getBoundingClientRect();
-    if (event.clientY < area.top - 200 || event.clientY > area.bottom + 200) return;
-    pointer.x = MathUtils.clamp(((event.clientX - area.left - view.middle) / area.width) * 2.4, -1, 1);
-    pointer.y = MathUtils.clamp((event.clientY - area.top - view.floor + 130) / 320, -1, 1);
-    if (event.pointerType === 'mouse' && event.target === canvas) canvas.style.cursor = found(event) === null ? '' : 'pointer';
-  };
-  const tap = (event: MouseEvent) => {
-    const hit = found(event);
-    if (hit === 'sol') { sol.hop(); feel('laughing'); me.until = stage.clock() + 1.6; }
-    else if (hit !== null) lamps[hit].sway.speed += 3.4;
-  };
-  window.addEventListener('pointermove', move, { passive: true });
-  canvas.addEventListener('click', tap);
   const measure = new ResizeObserver(() => { if (started) { place(); camera.updateProjectionMatrix(); } });
   [parts.section, parts.sol, parts.lamps, ...parts.signs].forEach((element) => measure.observe(element));
 
@@ -333,9 +306,8 @@ export async function createSafetyScene(canvas: HTMLCanvasElement, parts: Safety
     ask: (lit) => {
       if (flight.at !== Infinity) flight.at = Infinity;
       burn(lit);
-      Object.assign(state, { right: null, seen: null, done: false });
+      Object.assign(state, { right: null, done: false });
       signs.forEach((sign, i) => { sign.up = sign.wrong = false; sign.drop.value = 7 + i * 1.6; sign.drop.speed = 0; sign.tip.value = sign.inner * 0.05; });
-      me.until = -1;
       feel('thinking');
       place();
     },
@@ -345,22 +317,18 @@ export async function createSafetyScene(canvas: HTMLCanvasElement, parts: Safety
       signs[right ? 0 : 1].tip.speed += signs[right ? 0 : 1].inner * (view.phone ? -0.4 : -1.4);
       sol.hop();
       feel(mood);
-      me.until = -1;
       Object.assign(flight, { to: lit - 1, at: stage.clock() + 0.45 });
       flight.from.set(me.x, 2.6 * me.size, 0.3);
     },
     finish: () => {
-      Object.assign(state, { right: null, seen: null, done: true });
+      Object.assign(state, { right: null, done: true });
       signs.forEach((sign) => { sign.up = true; });
       burn(5);
       feel('excited');
       me.hop = stage.clock() + 0.2;
       lamps.forEach((lamp, i) => { lamp.sway.speed += 2 + i * 0.3; });
     },
-    notice: (sign) => { state.seen = sign; },
     dispose: () => {
-      window.removeEventListener('pointermove', move);
-      canvas.removeEventListener('click', tap);
       measure.disconnect();
       for (const { element } of signs) element.style.transform = element.style.transformOrigin = element.style.visibility = '';
       sol.dispose();

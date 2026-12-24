@@ -2,13 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { HeartHandshake, MessagesSquare, Trophy, Users, type LucideIcon } from 'lucide-react';
 import BlurFade from '../ui/blur-fade';
-import type { Circle, CircleAct } from './circleScene';
+import type { Circle } from './circleScene';
 
-const parts: { icon: LucideIcon; title: string; text: string; act: CircleAct }[] = [
-  { icon: Trophy, title: 'See Every Match', text: 'New competitions are posted here first.', act: 'match' },
-  { icon: Users, title: 'Find Teammates', text: 'Looking for a partner for a Match? Ask here.', act: 'team' },
-  { icon: HeartHandshake, title: 'Ask a Mentor', text: 'Real people will be here to answer your questions.', act: 'mentor' },
-  { icon: MessagesSquare, title: 'Just Talk', text: 'Share a win, ask for advice or say hi.', act: 'talk' },
+const parts: { icon: LucideIcon; title: string; text: string }[] = [
+  { icon: Trophy, title: 'See Every Match', text: 'New competitions are posted here first.' },
+  { icon: Users, title: 'Find Teammates', text: 'Looking for a partner for a Match? Ask here.' },
+  { icon: HeartHandshake, title: 'Ask a Mentor', text: 'Real people will be here to answer your questions.' },
+  { icon: MessagesSquare, title: 'Just Talk', text: 'Share a win, ask for advice or say hi.' },
 ];
 
 const posts = [
@@ -41,7 +41,7 @@ const Plain = () => (
   </div>
 );
 
-/** Three Sols, one from each team, around a fire drawn in 3D (circleScene.ts). They say the example posts, and each of the four parts below gives them something to do. */
+/** Three Sols, one from each team, around a fire drawn in 3D (circleScene.ts). They say the example posts. */
 export default function CampfireCircle() {
   const still = useReducedMotion();
   const [scene, setScene] = useState<'loading' | '3d' | 'plain'>('loading');
@@ -67,7 +67,7 @@ export default function CampfireCircle() {
       void import('./circleScene').then(async ({ createCircle }) => {
         if (left || !canvas.current) return;
         const built = await createCircle(canvas.current, {
-          says: (who) => setSaid((now) => (who === null ? [] : [...now.filter((one) => one !== who), who])),
+          says: (who) => setSaid((now) => [...now.filter((one) => one !== who), who]),
           heads: (spots) => spots.forEach(({ x, y }, i) => {
             const bubble = bubbles.current[i];
             if (!bubble) return;
@@ -96,7 +96,7 @@ export default function CampfireCircle() {
   return (
     <>
       <div ref={frame} className="relative isolate mt-10 h-[34rem] overflow-hidden rounded-[2.5rem] bg-[#2a2050] md:h-[40rem]">
-        <canvas ref={canvas} aria-hidden="true" className={`absolute inset-0 h-full w-full transition-opacity duration-500 [touch-action:pan-y] ${scene === '3d' ? 'opacity-100' : 'opacity-0'}`} />
+        <canvas ref={canvas} aria-hidden="true" className={`absolute inset-0 h-full w-full transition-opacity duration-500 ${scene === '3d' ? 'opacity-100' : 'opacity-0'}`} />
         {/* On phones one bubble at a time sits at the top. From md up a bubble stays over the head of whoever says it, and from lg up there is room for all three. */}
         <ul aria-label="Example posts" className="pointer-events-none absolute inset-0">
           {posts.map((post, i) => (
@@ -111,11 +111,11 @@ export default function CampfireCircle() {
       </div>
       <p className="mt-4 text-center text-base text-[var(--text-light)]">{note}</p>
       <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {parts.map(({ icon, title, text, act }) => (
-          <li key={title} className="relative flex gap-4 rounded-3xl bg-white p-5 transition-colors hover:bg-[#FFE6CC] lg:flex-col">
+        {parts.map(({ icon, title, text }) => (
+          <li key={title} className="flex gap-4 rounded-3xl bg-white p-5 lg:flex-col">
             <Icon icon={icon} />
             <div>
-              <h3 className="text-2xl"><button type="button" onClick={() => circle.current?.act(act)} className="text-left after:absolute after:inset-0 after:rounded-3xl after:content-['']">{title}</button></h3>
+              <h3 className="text-2xl">{title}</h3>
               <p className="mt-1 text-lg leading-relaxed text-[var(--text-light)]">{text}</p>
             </div>
           </li>

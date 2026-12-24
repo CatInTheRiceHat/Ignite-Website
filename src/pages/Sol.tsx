@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { EyeOff, HeartHandshake, MessageCircleQuestion, ShieldCheck, UserRound, type LucideIcon } from 'lucide-react';
 import SafetyGame from '../components/sol/SafetyGame';
@@ -7,17 +6,11 @@ import SolSeasons from '../components/sol/SolSeasons';
 import { useSolChat } from '../components/sol/useSolChat';
 import BlurFade from '../components/ui/blur-fade';
 import { RedirectArrow } from '../components/ui/redirect-arrow';
-import { courseTasters, type Mood } from '../data/samples';
+import { courseTasters } from '../data/samples';
 import { ENROLL_PATH } from '../lib/links';
 
 const headingStyles = 'text-balance font-rammetto text-3xl/[1.35] md:text-5xl/[1.35]';
 const primary = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--primary-orange)] px-8 py-4 text-button font-bold text-white shadow-button-depth transition-colors hover:bg-[var(--primary-orange-dark)]';
-
-const pokes: { mood: Mood; line: string }[] = [
-  { mood: 'surprised', line: 'Oh! You found me.' },
-  { mood: 'laughing', line: 'Hey, that tickles!' },
-  { mood: 'wink', line: 'Okay, one more.' },
-];
 
 const COURSE = 'Relationships, Boundaries & Social Skills';
 const lesson = courseTasters[COURSE];
@@ -55,13 +48,11 @@ function Tryout() {
 }
 
 const Sol = () => {
-  const [poke, setPoke] = useState(-1);
-  const face = poke < 0 ? { mood: 'normal' as Mood, line: '' } : pokes[poke % pokes.length];
   return (
     <div className="bg-[var(--bg-cream)]">
       {/* The words sit halfway between the top and Sol's head. Sol's size follows the height of the scene, or its width on a narrow screen (resize in seasonScene.ts). */}
       <section className="relative isolate min-h-[var(--room)] overflow-hidden px-4 pt-[max(2.5rem,calc(var(--room)*0.345-18.1vw-6rem))] text-center text-white [--room:max(38rem,calc(100svh-9rem))] md:pt-[max(2.5rem,calc(var(--room)*0.4075-min(var(--room)*0.155,11.1vw)-6.75rem))]" aria-labelledby="sol-heading">
-        <SolSeasons mood={face.mood} line={face.line} onPoke={() => setPoke(poke + 1)} />
+        <SolSeasons />
         <div className="pointer-events-none relative mx-auto max-w-6xl">
           <h1 id="sol-heading" className="font-rammetto text-[clamp(3rem,16vw,3.75rem)]/[1.25] text-white drop-shadow-[0_5px_0_rgb(26_26_46/0.55)] md:text-8xl/[1.2]">Meet Sol</h1>
           <p className="mx-auto mt-3 max-w-4xl text-balance text-xl font-bold leading-relaxed drop-shadow-[0_2px_6px_rgb(26_26_46/0.9)] md:text-3xl/snug">Sol is the AI mentor inside every Ignite course. Sol helps you think instead of thinking for you.</p>

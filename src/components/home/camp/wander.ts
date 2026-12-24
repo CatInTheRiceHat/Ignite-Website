@@ -28,9 +28,8 @@ export function createWander(sol: SolModel, { size, log, poke, star, fly, random
   const floor = -SOL_FLOOR * size;
   const at = new Vector3(1.5, floor, NEAR + 0.2);
   const me = { yaw: 0, phase: 0, pace: 0, lift: 0, air: false, walking: false };
-  const other = { until: -1, feel: 'normal' as Mood };
   let pose = { ...still };
-  let [step, right, now] = [0, 4.2, 0];
+  let [step, right] = [0, 4.2];
   let shine = 0;
 
   // ---- Small moves ----
@@ -193,21 +192,12 @@ export function createWander(sol: SolModel, { size, log, poke, star, fly, random
   const story = day();
 
   return {
-    at,
-    /** Someone tapped something: Sol stops and shows a feeling. */
-    react: (feel: Mood, seconds: number) => {
-      if (!me.air) sol.hop();
-      other.feel = feel;
-      other.until = now + seconds;
-    },
     /** `awake` starts the day, `eye` is the camera and `edge` is how far right Sol may walk. */
     update: (clock: number, passed: number, awake: boolean, eye: Vector3, edge: number) => {
-      [now, step, right] = [clock, Math.min(passed, 0.1), edge];
+      [step, right] = [Math.min(passed, 0.1), edge];
       pose = { ...still };
       me.walking = false;
-      const busy = clock < other.until;
-      if (awake && (!busy || me.air)) story.next();
-      if (busy) pose.feel = other.feel;
+      if (awake) story.next();
       const facing = Math.atan2(eye.x - at.x, eye.z - at.z);
       if (!pose.spin) {
         const turn = facing + pose.turn - me.yaw;

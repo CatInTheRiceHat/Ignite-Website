@@ -1,6 +1,6 @@
 import {
   AdditiveBlending, BackSide, BufferAttribute, BufferGeometry, CanvasTexture, CircleGeometry, Color, DoubleSide, Group, InstancedMesh, MathUtils, Mesh,
-  MeshBasicMaterial, MeshStandardMaterial, Object3D, PlaneGeometry, Points, RepeatWrapping, ShaderMaterial, SphereGeometry, Sprite, SpriteMaterial, SRGBColorSpace, Vector2, Vector3,
+  MeshBasicMaterial, MeshStandardMaterial, Object3D, PlaneGeometry, Points, RepeatWrapping, ShaderMaterial, SphereGeometry, Sprite, SpriteMaterial, SRGBColorSpace, Vector3,
   type ColorRepresentation, type Texture,
 } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -102,25 +102,24 @@ export interface PaintOptions {
   fades?: boolean;
   /** Lets the yellow glass of a lantern light up. */
   glass?: boolean;
-  /** Lets a tree sway, and shake when someone taps it. */
+  /** Lets a tree sway. */
   sways?: boolean;
   /** Thin leaves that are lit the same on both sides. */
   leafy?: boolean;
 }
-export interface Paint extends MeshStandardMaterial { knobs: { gone: { value: number }; glow: { value: number }; shaken: { value: Vector2 }; tint: { value: Color } } }
+export interface Paint extends MeshStandardMaterial { knobs: { gone: { value: number }; glow: { value: number }; tint: { value: Color } } }
 
 export function paint(air: Air, options: PaintOptions = {}): Paint {
   const material = new MeshStandardMaterial({ map: options.map ?? null, color: options.color ?? '#ffffff', vertexColors: !!options.vertexColors, roughness: 1, metalness: 0 }) as Paint;
-  const knobs = material.knobs = { gone: { value: 0 }, glow: { value: 1 }, shaken: { value: new Vector2(-1, 0) }, tint: { value: new Color(options.cover ?? '#fff') } };
+  const knobs = material.knobs = { gone: { value: 0 }, glow: { value: 1 }, tint: { value: new Color(options.cover ?? '#fff') } };
   const strength = (options.rim ?? 0.5) * 0.5;
   material.onBeforeCompile = (shader) => {
-    Object.assign(shader.uniforms, { airTime: air.time, rimColor: air.rim, rimFrom: air.rimFrom, gone: knobs.gone, glow: knobs.glow, shaken: knobs.shaken, coverTint: knobs.tint });
+    Object.assign(shader.uniforms, { airTime: air.time, rimColor: air.rim, rimFrom: air.rimFrom, gone: knobs.gone, glow: knobs.glow, coverTint: knobs.tint });
     if (options.sways) {
-      shader.vertexShader = `uniform float airTime; uniform vec2 shaken;\n${shader.vertexShader}`.replace('#include <begin_vertex>', `#include <begin_vertex>
+      shader.vertexShader = `uniform float airTime;\n${shader.vertexShader}`.replace('#include <begin_vertex>', `#include <begin_vertex>
         #ifdef USE_INSTANCING
           float where = instanceMatrix[3].x * .7 + instanceMatrix[3].z;
           float bend = sin(airTime * .9 + where) * .012;
-          if (float(gl_InstanceID) == shaken.x) bend += sin(airTime * 26.) * shaken.y;
           transformed.x += bend * transformed.y * transformed.y;
         #endif`);
     }

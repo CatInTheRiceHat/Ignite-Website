@@ -1,31 +1,27 @@
 import {
   AmbientLight, BoxGeometry, BufferAttribute, Color, CylinderGeometry, DirectionalLight, FogExp2, Group, LatheGeometry, MathUtils, Mesh, MeshBasicMaterial, PlaneGeometry,
-  PointLight, Quaternion, SRGBColorSpace, TextureLoader, Vector2, Vector3, type Object3D,
+  PointLight, SRGBColorSpace, TextureLoader, Vector2, Vector3, type Object3D,
 } from 'three';
 import type { Mood } from '../../data/samples';
 import {
-  brushTexture, createAir, createContact, createFlame, createForest, createGlow, createGrass, createLand, createPuffs, createSky, createSparks, createStars, glowTexture, ground, model, paint, prop,
-  seeded, Spring, type Tree,
+  brushTexture, createAir, createContact, createFlame, createForest, createGlow, createGrass, createLand, createSky, createSparks, createStars, glowTexture, ground, model, paint, prop,
+  seeded, type Tree,
 } from '../home/camp/kit';
 import { createStage } from '../home/camp/stage';
 import { loadSol, SOL_FLOOR, type SolModel } from '../sol/solModel';
 
 // Campfire on the Resources page: a Forgeling, a Candleling and a Lanternling around one fire. The words they say are ordinary text over the picture.
-// Things to do here: tap anyone, the fire, the board and the sky, and drag to look around.
-export type CircleAct = 'match' | 'team' | 'mentor' | 'talk';
 export interface Circle {
   /** The first student walks up and the talking starts. */
   begin: () => void;
-  act: (what: CircleAct) => void;
   dispose: () => void;
 }
 export interface CircleHooks {
-  /** Someone starts to talk: 0 is the first student, 1 the mentor, 2 the second student. With null, everyone is quiet. */
-  says: (who: number | null) => void;
+  /** Someone starts to talk: 0 is the first student, 1 the mentor, 2 the second student. */
+  says: (who: number) => void;
   /** Where the top of each head is, in pixels from the top left of the picture. */
   heads: (spots: Vector2[]) => void;
 }
-interface Thing { spot: Vector3; reach: number; tap: () => void; perk: Spring; object?: Object3D }
 interface Person { sol: SolModel; home: Vector3; at: Vector3; to: Vector3; size: number; yaw: number; phase: number; pace: number; mood: Mood; moodUntil: number; talkUntil: number; face: number }
 
 const UP = new Vector3(0, 1, 0);
@@ -68,8 +64,6 @@ export async function createCircle(canvas: HTMLCanvasElement, hooks: CircleHooks
   scene.add(createGrass(air, small ? 180 : 420, (x, z) => { const away = Math.hypot(x * 0.7, z); return away > 6.4 && away < 15 && !(z > 3 && Math.abs(x) < 8); }, random));
 
   // ---- The clearing ----
-  const things: Thing[] = [];
-  const touch = (spot: Vector3, reach: number, tap: () => void, object?: Object3D) => { const thing: Thing = { spot, reach, tap, object, perk: new Spring(0, 240, 12) }; things.push(thing); return thing; };
   const stand = (object: Object3D, x: number, z: number, turn: number, shade: [number, number]) => {
     const group = new Group();
     group.position.set(x, 0, z);
@@ -104,9 +98,6 @@ export async function createCircle(canvas: HTMLCanvasElement, hooks: CircleHooks
   fire.shadow.autoUpdate = false;
   hearth.add(flame.group, halo, sparks.points, fire);
   scene.add(hearth);
-  const fireSpot = new Vector3();
-  const flare = { value: 0 };
-  touch(fireSpot, 1.15, () => { flare.value = 1; puffs.puff(fireSpot.clone().setY(1.5), '#ffb04a', { wide: 1.6, lift: 4, fall: 1.6, grain: 0.75 }); crowd.slice(0, 3).forEach((person) => { person.sol.hop(); feel(person, 'awe', 1.8); }); });
   const tent = stand(prop(tentModel, skin(tentModel), 4.4), -8.2, -4.6, 0.7, [2.6, 3]);
   const crate = stand(prop(crates, skin(crates), 2.3), 8.6, -2.4, -0.4, [1.6, 1.3]);
   const kettle = stand(prop(pot, skin(pot), 1.2), 0, 0, 0.4, [0.8, 0.8]);
@@ -132,24 +123,18 @@ export async function createCircle(canvas: HTMLCanvasElement, hooks: CircleHooks
   const panel = new Mesh(new BoxGeometry(3, 1.95, 0.14).translate(0, 2.05, 0), paint(air, { map: brush, color: '#9a6540' }));
   const legs = [-1.25, 1.25].map((x) => new Mesh(new CylinderGeometry(0.1, 0.13, 3.1, 8).translate(x, 1.5, -0.06), wood));
   const roof = [-1, 1].map((side) => { const plank = new Mesh(new BoxGeometry(1.85, 0.13, 0.5), wood); plank.position.set(side * 0.82, 3.3, 0.05); plank.rotation.z = -side * 0.34; return plank; });
-  const print = new Mesh(new PlaneGeometry(2.5, 1.4), new MeshBasicMaterial({ map: poster, color: '#c9b6b0' }));
+  const print = new Mesh(new PlaneGeometry(2.5, 1.4), new MeshBasicMaterial({ map: poster, color: '#b3a29f' }));
   print.position.set(0, 2.06, 0.085);
   print.rotation.z = 0.025;
   const mount = new Mesh(new PlaneGeometry(2.68, 1.58), new MeshBasicMaterial({ color: '#d8c6ae' }));
   mount.position.set(0, 2.06, 0.08);
   mount.rotation.z = 0.025;
   const pins = [-1.18, 1.18].map((x) => { const pin = new Mesh(new CylinderGeometry(0.07, 0.07, 0.06, 10).rotateX(Math.PI / 2), new MeshBasicMaterial({ color: '#f07b2a' })); pin.position.set(x, 2.76 + x * 0.025, 0.12); return pin; });
-  const boardGlow = createGlow(glow, '#ffd48a', 6, false);
-  boardGlow.position.set(0, 2.1, 0.5);
-  board.add(panel, ...legs, ...roof, mount, print, ...pins, boardGlow, createContact(glow, 1.8, 0.7));
+  board.add(panel, ...legs, ...roof, mount, print, ...pins, createContact(glow, 1.8, 0.7));
   board.traverse((item) => { if (item instanceof Mesh && item.material !== print.material) item.castShadow = true; });
   scene.add(board);
-  const boardSpot = new Vector3();
-  const boardThing = touch(boardSpot, 1.45, () => play('match'), board);
-  const shown = new Spring(0, 60, 11);
 
   // Paper lanterns that drift up
-  const puffs = createPuffs(scene);
   const paperShape = new LatheGeometry([[0.02, 0], [0.27, 0], [0.33, 0.12], [0.46, 0.5], [0.5, 0.78], [0.42, 1], [0.24, 1.1], [0, 1.13]].map(([x, y]) => new Vector2(x, y)), 18);
   const height = paperShape.getAttribute('position');
   const tones = new Float32Array(height.count * 3);
@@ -164,10 +149,8 @@ export async function createCircle(canvas: HTMLCanvasElement, hooks: CircleHooks
     group.add(new Mesh(paperShape, paperLook), shine);
     scene.add(group);
     const far = i < 4 ? 0 : 1;
-    return { group, seed: random() * 40, x: (random() - 0.5) * (far ? 60 : 22), z: far ? -16 - random() * 34 : -5 - random() * 4, start: random(), speed: 0.016 + random() * 0.014, high: far ? 26 : 14, own: 0, from: null as Vector3 | null };
+    return { group, seed: random() * 40, x: (random() - 0.5) * (far ? 60 : 22), z: far ? -16 - random() * 34 : -5 - random() * 4, start: random(), speed: 0.016 + random() * 0.014, high: far ? 26 : 14 };
   });
-  let nextKite = 0;
-  const release = (from: Vector3) => { const kite = kites[nextKite++ % Math.min(4, kites.length)]; kite.from = from.clone(); kite.own = stage.clock(); };
 
   scene.add(new AmbientLight('#8f82d2', 1.35));
   const moonlight = new DirectionalLight('#b7aeff', 1.25);
@@ -192,7 +175,6 @@ export async function createCircle(canvas: HTMLCanvasElement, hooks: CircleHooks
     hooks.says(who);
   };
   const heads = [0, 1, 2].map(() => new Vector2());
-  const spots = [0, 1, 2].map((who) => { const spot = new Vector3(); touch(spot, 1.05, () => talk(who)); return spot; });
 
   // First the student walks up to the fire, then they talk one after the other.
   let begun = false;
@@ -209,75 +191,22 @@ export async function createCircle(canvas: HTMLCanvasElement, hooks: CircleHooks
     later(3.8, () => talk(1));
     later(6.8, () => talk(2));
   };
-  const act = { now: '' as CircleAct | '', until: -1 };
-  const meet = [new Vector3(), new Vector3()];
-  const play = (what: CircleAct) => {
-    if (act.now === 'team' && stage.clock() < act.until) return;
-    plan.length = 0;
-    act.now = what;
-    if (what === 'match') {
-      act.until = stage.clock() + 4;
-      boardThing.perk.speed += 8;
-      crowd.slice(0, 3).forEach((person, i) => later(0.15 + i * 0.18, () => { person.sol.hop(); feel(person, 'awe', 3); }));
-    } else if (what === 'team') {
-      act.until = stage.clock() + 5.2;
-      hooks.says(null);
-      crowd[0].to.copy(meet[0]);
-      crowd[2].to.copy(meet[1]);
-    } else if (what === 'mentor') {
-      act.until = stage.clock() + 3;
-      crowd[1].sol.wave();
-      talk(1);
-    } else {
-      act.until = stage.clock() + 4.5;
-      crowd.slice(0, 3).forEach((person, i) => { person.talkUntil = act.until - i * 0.3; later(i * 0.35, () => { person.sol.hop(); feel(person, (['laughing', 'happy', 'love'] as Mood[])[i], 3.6); release(person.at.clone().setY(person.at.y + 2.4 * person.size)); }); });
-    }
-  };
-  let clapped = -10;
 
   // ---- Camera ----
   const home = new Vector3();
   const aimAt = new Vector3();
-  const pointer = new Vector2();
-  const lean = new Vector2();
-  const look = { held: null as { id: number; x: number; from: number; moved: number } | null, yaw: new Spring(0, 26, 9), to: 0 };
-  let over: Thing | null = null;
   const spare = new Vector3();
-  const spin = new Quaternion();
   const size = { width: 1, height: 1 };
 
   const draw = (clock: number, step: number) => {
     air.time.value = clock;
-    puffs.update(step);
     for (let i = plan.length - 1; i >= 0; i--) if (clock >= plan[i].at) plan.splice(i, 1)[0].run();
-    flare.value *= Math.exp(-step * 1.7);
     const flicker = 0.92 + 0.05 * Math.sin(clock * 9.1) + 0.05 * Math.sin(clock * 14.7 + 1) + 0.03 * Math.sin(clock * 23.3);
-    fire.intensity = 58 * flicker + flare.value * 55;
+    fire.intensity = 58 * flicker;
     fire.position.y = 2.1 + Math.sin(clock * 11.9) * 0.05;
-    halo.material.opacity = 0.3 * flicker + flare.value * 0.25;
-    flame.group.scale.setScalar(1 + flare.value * 0.4);
+    halo.material.opacity = 0.3 * flicker;
     lampHalo.material.opacity = 0.34 + 0.05 * Math.sin(clock * 3);
     fire.shadow.needsUpdate = true;
-
-    const acting = clock < act.until ? act.now : '';
-    const lit = shown.to(acting === 'match' ? 1 : 0, step);
-    boardGlow.material.opacity = Math.max(0, lit) * 0.4;
-    print.material.color.setScalar(1).lerp(spareColor.set('#a8938f'), 1 - Math.max(0, lit) * 0.9);
-    const sway = boardThing.perk.to(over === boardThing ? 0.4 : 0, step);
-    board.scale.set(1 + sway * 0.02, 1 + sway * 0.03, 1);
-
-    if (acting !== 'team') { crowd[0].to.copy(crowd[0].home); crowd[2].to.copy(crowd[2].home); }
-    const together = acting === 'team' && crowd[0].at.distanceTo(meet[0]) < 0.12 && crowd[2].at.distanceTo(meet[1]) < 0.12;
-    if (together && clock - clapped > 5) {
-      clapped = clock;
-      act.until = clock + 2;
-      later(4.2, () => talk(2));
-      [crowd[0], crowd[2]].forEach((person) => { person.sol.hop(); feel(person, 'excited', 2.4); });
-      crowd[1].sol.hop();
-      feel(crowd[1], 'laughing', 2.4);
-      later(0.3, () => puffs.puff(meet[0].clone().lerp(meet[1], 0.5).setY(1.9), '#ffd23e', { wide: 1.5, lift: 1.8, fall: 2, grain: 1 }));
-    }
-    const clapping = clock - clapped < 1.7;
 
     crowd.forEach((person, i) => {
       const { sol } = person;
@@ -301,14 +230,11 @@ export async function createCircle(canvas: HTMLCanvasElement, hooks: CircleHooks
       if (clock > person.moodUntil && person.mood !== 'normal') { person.mood = 'normal'; sol.feel('normal'); }
       if (i === 0 && begun && !arrived && !walking) arrive();
 
-      // Look where they walk, at the board, at whoever talks, or at you.
-      const watching = acting === 'match' ? boardSpot : null;
+      // Look where they walk, at whoever talks, or at you.
       const front = Math.atan2(camera.position.x - person.at.x, camera.position.z - person.at.z);
       const speaker = crowd.findIndex((one) => clock < one.talkUntil);
       let face = front * 0.75 + person.face;
       if (walking) face = Math.atan2(spare.x, spare.z);
-      else if (watching) face = MathUtils.clamp(Math.atan2(watching.x - person.at.x, watching.z - person.at.z), i === 1 ? -0.7 : -1.25, i === 1 ? 0.7 : 1.25);
-      else if (acting === 'team' && i !== 1 && i < 3) face = i ? -0.95 : 0.95;
       else if (speaker >= 0 && speaker !== i && i < 3) face = MathUtils.clamp((crowd[speaker].at.x - person.at.x) * 0.16, -0.75, 0.75);
       if (i > 2) face = Math.atan2(spare.x, spare.z);
       const turn = Math.atan2(Math.sin(face - person.yaw), Math.cos(face - person.yaw));
@@ -318,36 +244,23 @@ export async function createCircle(canvas: HTMLCanvasElement, hooks: CircleHooks
 
       const talking = clock < person.talkUntil;
       const beat = Math.sin(clock * 6.2 + i);
-      if (clapping && i !== 1 && i < 3) { sol.arm(i ? 0 : 1, 1.75 + Math.sin(clock * 16) * 0.12, 0.7); sol.arm(i ? 1 : 0, 0.9); }
-      else if (i > 2) { sol.arm(0, 1.5 + Math.sin(clock * 9) * 0.3); sol.arm(1, 1.5 - Math.sin(clock * 9) * 0.3); }
+      if (i > 2) { sol.arm(0, 1.5 + Math.sin(clock * 9) * 0.3); sol.arm(1, 1.5 - Math.sin(clock * 9) * 0.3); }
       else if (talking) { sol.arm(1, 0.85 + beat * 0.35, 0.5); sol.arm(0, 0.65 - beat * 0.3, 0.4); }
-      else if (acting === 'match') { sol.arm(1, 1.2, 0.2); sol.arm(0, 1.2, 0.2); }
       else { sol.arm(0, 0.12, 0.2); sol.arm(1, 0.12, 0.2); }
       sol.tilt(talking ? Math.sin(clock * 3.1) * 0.05 : Math.sin(clock * 0.9 + i * 2) * 0.02, talking ? 0.04 : 0);
-      sol.look(pointer.x * 0.8, pointer.y);
+      sol.look(0, 0);
       sol.update(clock + i * 1.7, step);
-      if (i < 3) spots[i].copy(person.at).y += 1.15 * person.size;
     });
 
     for (const kite of kites) {
-      if (kite.from) {
-        const t = (clock - kite.own) / 9;
-        kite.group.position.set(kite.from.x + Math.sin(t * 5 + kite.seed) * 0.6, kite.from.y + t * 13, kite.from.z - t * 5);
-        kite.group.scale.setScalar(Math.min(1, t * 9 + 0.15));
-        if (t > 1) { kite.from = null; kite.start = -clock * kite.speed; }
-      } else {
-        const t = (((clock * kite.speed + kite.start) % 1) + 1) % 1;
-        kite.group.position.set(kite.x + Math.sin(clock * 0.2 + kite.seed) * 1.2, 2.6 + t * kite.high, kite.z);
-        kite.group.scale.setScalar(MathUtils.smoothstep(t, 0, 0.12) * (1 - MathUtils.smoothstep(t, 0.9, 1)) * (kite.z < -15 ? 1.7 : 1) + 0.001);
-      }
+      const t = (((clock * kite.speed + kite.start) % 1) + 1) % 1;
+      kite.group.position.set(kite.x + Math.sin(clock * 0.2 + kite.seed) * 1.2, 2.6 + t * kite.high, kite.z);
+      kite.group.scale.setScalar(MathUtils.smoothstep(t, 0, 0.12) * (1 - MathUtils.smoothstep(t, 0.9, 1)) * (kite.z < -15 ? 1.7 : 1) + 0.001);
       kite.group.rotation.z = Math.sin(clock * 0.8 + kite.seed) * 0.07;
     }
 
-    lean.lerp(pointer, 1 - Math.exp(-step * 3));
-    const yaw = look.yaw.to(look.held ? look.to : 0, step) + lean.x * 0.035 + Math.sin(clock * 0.16) * 0.01;
-    spare.copy(home).sub(aimAt).applyQuaternion(spin.setFromAxisAngle(UP, yaw));
-    camera.position.copy(aimAt).add(spare);
-    camera.position.y -= lean.y * 0.25;
+    // The camera sways a little around what it looks at.
+    camera.position.copy(home).sub(aimAt).applyAxisAngle(UP, Math.sin(clock * 0.16) * 0.01).add(aimAt);
     camera.lookAt(aimAt);
     camera.updateMatrixWorld();
     heads.forEach((head, i) => {
@@ -357,47 +270,6 @@ export async function createCircle(canvas: HTMLCanvasElement, hooks: CircleHooks
     });
     hooks.heads(heads);
   };
-  const spareColor = new Color();
-
-  // ---- Touch ----
-  const pick = (event: PointerEvent) => {
-    const ray = stage.aim(event);
-    let best: Thing | null = null;
-    let closest = Infinity;
-    for (const thing of things) {
-      if (ray.distanceSqToPoint(thing.spot) > thing.reach ** 2) continue;
-      const far = thing.spot.distanceTo(ray.origin);
-      if (far < closest) { closest = far; best = thing; }
-    }
-    return best;
-  };
-  const move = (event: PointerEvent) => {
-    if (look.held?.id === event.pointerId) {
-      look.held.moved = Math.max(look.held.moved, Math.abs(event.clientX - look.held.x));
-      look.to = MathUtils.clamp(look.held.from - ((event.clientX - look.held.x) / canvas.clientWidth) * 1.3, -0.4, 0.4);
-      return;
-    }
-    if (event.pointerType !== 'mouse') return;
-    pointer.set((event.clientX / window.innerWidth) * 2 - 1, (event.clientY / window.innerHeight) * 2 - 1);
-    over = event.target === canvas ? pick(event) : null;
-    canvas.style.cursor = over ? 'pointer' : '';
-  };
-  const down = (event: PointerEvent) => { if (event.button) return; look.held = { id: event.pointerId, x: event.clientX, from: look.yaw.value, moved: 0 }; look.to = look.yaw.value; };
-  const up = (event: PointerEvent) => {
-    if (look.held?.id !== event.pointerId) return;
-    const tapped = look.held.moved < 8 && event.type === 'pointerup';
-    look.held = null;
-    if (!tapped || event.target !== canvas) return;
-    const found = pick(event);
-    if (found) { found.tap(); return; }
-    // A tap on the sky lets a lantern go there.
-    const ray = stage.aim(event);
-    if (ray.direction.y > -0.02) release(ray.at(16, new Vector3()));
-  };
-  window.addEventListener('pointermove', move, { passive: true });
-  canvas.addEventListener('pointerdown', down);
-  window.addEventListener('pointerup', up);
-  window.addEventListener('pointercancel', up);
 
   let placed = false;
   await renderer.compileAsync(scene, camera).catch(() => { /* It compiles while drawing instead. */ });
@@ -421,35 +293,26 @@ export async function createCircle(canvas: HTMLCanvasElement, hooks: CircleHooks
       crowd[2].face = -0.3;
       stump.position.set(crowd[1].home.x, 0, crowd[1].home.z);
       hearth.position.set(phone ? -0.75 : -1.75, 0, phone ? 0.9 : 0.6);
-      fireSpot.copy(hearth.position).setY(1.1);
       kettle.position.set(phone ? 0.85 : 0.3, 0, phone ? 2.4 : 2);
       log.position.set(phone ? 7 : 7.2, 0, 0.4);
       lamp.position.set(phone ? -3.6 : -6.5, 0, phone ? 0 : 1.2);
       board.position.set(phone ? 3.1 : 3.35, 0, phone ? -3.6 : -3.4);
       board.rotation.y = -0.16;
-      boardSpot.copy(board.position).setY(2.1);
       tent.position.x = phone ? -4.8 : -8.2;
       crate.visible = !phone;
-      meet[0].set(-1.16 + (phone ? 0 : 0.2), 0, 2.7);
-      meet[1].set(1.16 + (phone ? 0 : 0.2), 0, 2.7);
       crowd.slice(0, 3).forEach((person, i) => {
         person.to.copy(person.home);
         if (placed || i) person.at.copy(person.home);
         else person.at.set(-wide / 2 - 1.6, 0, 1.6);
       });
       placed = true;
-      stars.look.uniforms.ratio.value = sparks.look.uniforms.ratio.value = puffs.ratio.value = ratio;
+      stars.look.uniforms.ratio.value = sparks.look.uniforms.ratio.value = ratio;
     },
   });
 
   return {
     begin: () => { begun = true; },
-    act: play,
     dispose: () => {
-      window.removeEventListener('pointermove', move);
-      canvas.removeEventListener('pointerdown', down);
-      window.removeEventListener('pointerup', up);
-      window.removeEventListener('pointercancel', up);
       people.forEach((sol) => sol.dispose());
       for (const texture of [glow, brush, poster]) texture.dispose();
       stage.dispose();

@@ -1,6 +1,6 @@
-import { Color, DirectionalLight, DoubleSide, FogExp2, Group, HemisphereLight, MathUtils, Mesh, Plane, Vector2, Vector3, type BufferGeometry, type MeshBasicMaterial } from 'three';
+import { Color, DirectionalLight, DoubleSide, FogExp2, Group, HemisphereLight, MathUtils, Mesh, Vector3, type BufferGeometry, type MeshBasicMaterial } from 'three';
 import type { Mood } from '../../data/samples';
-import { brushTexture, createAir, createPuffs, createSky, glowTexture, paint, seeded } from '../home/camp/kit';
+import { brushTexture, createAir, createSky, glowTexture, paint, seeded } from '../home/camp/kit';
 import { createStage } from '../home/camp/stage';
 import { loadSol, SOL_FLOOR } from './solModel';
 import {
@@ -8,38 +8,21 @@ import {
 } from './seasonSets';
 
 // Sol walks around in the season it is now. There are four places, one for each season (seasonSets.ts builds them). In every place Sol follows a small script, written below like a story: go there, look up, jump in.
-// People can tap Sol, pick Sol up and drop Sol somewhere else, tap the things in the scene, or tap the ground to send Sol there.
 export type { Season };
 export interface Walk {
-  poke: (mood: Mood) => void;
-  /** Someone pressed on Sol. Holding on, or dragging, picks Sol up until they let go. */
-  hold: (event: { pointerId: number; clientX: number; clientY: number }) => void;
-  /** True while Sol is up in the air in someone's hand. */
-  carried: () => boolean;
-  /** True right after Sol was carried, so letting go does not count as a poke. */
-  dropped: () => boolean;
   dispose: () => void;
-}
-export interface WalkHooks {
-  /** Where the top of Sol's head is, in pixels from the top left, and how tall Sol is. */
-  spot: (x: number, y: number, tall: number) => void;
-  /** Someone picked Sol up. */
-  lifted: () => void;
 }
 type Story = Generator<void, void, void>;
 
-const TALL = 2.5;
 const WALK = 2.2;
 const RUN = 4.4;
 /** How high Sol's feet are when they first touch the heap of leaves. */
 const LEAVES = 1.9;
 /** How far Sol goes down to sit. */
 const SEAT = 0.15;
-/** How many seconds a press takes to pick Sol up when the pointer stays still. */
-const PRESS = 0.26;
 
 /** Builds the scene inside `canvas`. Fails when the browser has no WebGL. */
-export async function createWalk(canvas: HTMLCanvasElement, season: Season, hooks: WalkHooks): Promise<Walk> {
+export async function createWalk(canvas: HTMLCanvasElement, season: Season): Promise<Walk> {
   const sol = await loadSol();
   const stage = createStage(canvas);
   const { scene, camera, small, renderer } = stage;
@@ -57,7 +40,6 @@ export async function createWalk(canvas: HTMLCanvasElement, season: Season, hook
   sun.shadow.bias = -0.0005;
   sun.shadow.normalBias = 0.04;
   sun.shadow.radius = 4;
-  const puffs = createPuffs(scene);
   scene.add(sky.mesh, soft, sun, sun.target, sol.root);
   sol.root.traverse((item) => { if (item instanceof Mesh && item.name) item.castShadow = true; });
   sol.glow(0.52, 0.5);
@@ -81,7 +63,7 @@ export async function createWalk(canvas: HTMLCanvasElement, season: Season, hook
 
   // ---- Sol ----
   const at = new Vector3();
-  const me = { yaw: 0, phase: 0, pace: 0, stride: 0, lift: 0, inAir: false, mood: 'normal' as Mood, walking: false, kicking: false, kick: 0, landed: -10, bob: 0, steps: [0, 0], wasUp: false, hopped: false, wet: false, plain: false, sit: 0, sitting: false };
+  const me = { yaw: 0, phase: 0, pace: 0, stride: 0, lift: 0, inAir: false, mood: 'normal' as Mood, walking: false, bob: 0, steps: [0, 0], wasUp: false, hopped: false, wet: false, sit: 0, sitting: false };
   const rest = { left: 0.12, right: 0.12, leftOut: 0.2, rightOut: 0.2, side: 0, fore: 0, face: 0, lookX: null as number | null, lookY: null as number | null };
   let pose = { ...rest };
   let [clock, step, reach, phone] = [0, 0, 5, false];
@@ -99,7 +81,6 @@ export async function createWalk(canvas: HTMLCanvasElement, season: Season, hook
     at.x += (dx / far) * going;
     at.z += (dz / far) * going;
     for (const spot of place?.spots ?? []) {
-      if (!spot.solid) continue;
       const [ox, oz] = [at.x - spot.at.x, at.z - spot.at.z];
       const near = Math.hypot(ox, oz);
       const room = spot.reach + 0.75;
@@ -139,39 +120,6 @@ export async function createWalk(canvas: HTMLCanvasElement, season: Season, hook
     touch?.run();
   }
   const cheer = (t: number) => { pose.left = 1.35 + Math.sin(t * 11) * 0.25; pose.right = 1.35 - Math.sin(t * 11) * 0.25; };
-  /** Arms and legs go everywhere, while Sol hangs in the air. */
-  const flail = () => { me.kicking = true; pose.left = 0.85 + Math.sin(clock * 19) * 1.15; pose.right = 0.85 + Math.sin(clock * 19 + 2.4) * 1.15; };
-  /** Sol falls from someone's hand: into the leaves or the puddle, or onto the ground in front of anything else. */
-  function* drop(set: Place): Story {
-    const soft = season === 'fall' ? (set as Fall).heap : season === 'spring' ? (set as Spring).puddle : null;
-    const into = soft && Math.abs(at.x - soft.x) < 1.7 ? soft : null;
-    const floor = into && season === 'fall' ? 0.66 : 0;
-    const to = into ? { x: into.x + MathUtils.clamp(at.x - into.x, -0.5, 0.5), z: into.z + 0.1 } : { x: at.x, z: at.z };
-    if (!into) for (const spot of set.spots) {
-      const [aside, room] = [at.x - spot.at.x, spot.reach + 0.75];
-      if (spot.solid && Math.abs(aside) < room) to.z = Math.max(to.z, spot.at.z + Math.sqrt(room ** 2 - aside ** 2));
-    }
-    me.inAir = true;
-    let waiting = true;
-    for (let speed = 0; me.lift !== floor || Math.abs(at.z - to.z) > 0.08;) {
-      speed += 26 * step;
-      me.lift = me.lift > floor ? Math.max(floor, me.lift - speed * step) : MathUtils.damp(me.lift, floor + 0.01, 14, step);
-      if (floor && waiting && me.lift < LEAVES) { waiting = false; (set as Fall).rustle(1); }
-      at.x = MathUtils.damp(at.x, to.x, 9, step);
-      at.z = MathUtils.damp(at.z, to.z, 9, step);
-      flail();
-      yield;
-    }
-    me.inAir = false;
-    me.landed = clock;
-    if (!into) puffs.puff(at.clone().setY(0.1), '#ffffff', { wide: 1.2, lift: 0.8, fall: 1.3, grain: 0.7 });
-    yield* stay(1.3, (_k, t) => { pose.side = Math.sin(t * 15) * 0.13 * Math.exp(-t * 2.4); pose.left = pose.right = 0.7 * Math.exp(-t * 2); });
-    if (floor) { feel('excited'); yield* leap(at.x - (phone ? 0.9 : 1.6), at.z + 2.65, 0, 1.6, 0.7); yield* stay(0.5); }
-    feel('normal');
-    yield* stay(0.5);
-    me.plain = false;
-    yield* tell(set);
-  }
   function* hello(): Story { feel('happy'); sol.wave(); yield* stay(2.3, (_k, t) => { pose.side = Math.sin(t * 3) * 0.04; }); feel('normal'); }
 
   // ---- What Sol does in each season ----
@@ -326,7 +274,8 @@ export async function createWalk(canvas: HTMLCanvasElement, season: Season, hook
 
   // ---- The place ----
   const tell = (set: Place): Story => ({ fall: () => fall(set as Fall), winter: () => winter(set as Winter), spring: () => spring(set as Spring), summer: () => summer(set as Summer) })[season]();
-  const size = { width: 1, height: 1, wide: 14, high: 8 };
+  /** How wide the picture is where Sol walks. */
+  let wide = 14;
   /** Lights the place, and lets Sol walk in from the left. */
   const settle = (set: Place) => {
     place = set;
@@ -346,99 +295,27 @@ export async function createWalk(canvas: HTMLCanvasElement, season: Season, hook
     hats.fall.visible = false;
     hats.winter.visible = season === 'winter';
     hats.summer.visible = season === 'summer';
-    at.set(-size.wide / 2 - 1.3, 0, 1.6);
-    hand = null;
-    Object.assign(me, { yaw: 0.6, pace: 1, stride: 0, lift: 0, inAir: false, plain: false, sit: 0, wet: false });
+    at.set(-wide / 2 - 1.3, 0, 1.6);
+    Object.assign(me, { yaw: 0.6, pace: 1, stride: 0, lift: 0, inAir: false, sit: 0, wet: false });
     feel('normal');
     story = tell(set);
   };
 
   // ---- Every frame ----
-  const pointer = new Vector2();
-  const lean = new Vector2();
   const aim = new Vector3();
   const home = new Vector3();
   const spare = new Vector3();
-  /** The pointer that holds Sol. `gripX` and `gripY` go from the pointer to Sol's feet, so Sol hangs where the pointer took hold. */
-  let hand: { id: number; x: number; y: number; since: number; up: boolean; scrolls: boolean; gripX: number; gripY: number } | null = null;
-  let wasCarried = false;
-  const wall = new Plane(new Vector3(0, 0, 1), 0);
-  /** Hanging from a hand, Sol swings like a bell. `from` is how far above the feet the hand is. */
-  const swing = { angle: 0, speed: 0, from: 1.6, x: 0 };
   const feet = ['footL', 'footR'].map((name) => sol.root.getObjectByName(name)!);
   const shade = sol.root.children.find((item) => item instanceof Mesh) as Mesh<BufferGeometry, MeshBasicMaterial>;
-  let pokedUntil = -1;
-
-  const under = () => { wall.constant = -at.z; return hand && stage.aim({ clientX: hand.x, clientY: hand.y }).intersectPlane(wall, new Vector3()); };
-  /** Puts Sol under the pointer. */
-  const carry = () => {
-    const spot = under();
-    if (!spot || !hand) return;
-    const near = (14 - at.z) / 14;
-    const side = (size.wide / 2) * near - 0.9;
-    at.x = MathUtils.clamp(spot.x + hand.gripX, -side, side);
-    me.lift = MathUtils.clamp(spot.y + hand.gripY, 0.15, Math.max(1, aim.y + size.high * 0.5 * near - TALL));
-  };
-  const pickUp = () => {
-    const spot = under();
-    if (!spot || !hand || !place) return;
-    Object.assign(hand, { up: true, gripX: at.x - spot.x, gripY: me.lift - spot.y + 0.3 });
-    swing.from = MathUtils.clamp(spot.y - me.lift, 1, 2.4);
-    swing.x = at.x;
-    wasCarried = true;
-    leave();
-    feel('laughing');
-    me.plain = true;
-    hooks.lifted();
-  };
-  const letGo = () => {
-    if (hand?.up && place) story = drop(place);
-    hand = null;
-  };
-  /** Sol stops in the middle of a story. Nothing may wait for Sol to go on. */
-  const leave = () => {
-    story = null;
-    me.inAir = false;
-    // Only the face, without the yellow marks, from the moment Sol is picked up until Sol walks on.
-    me.plain = false;
-    pokedUntil = -1;
-    if (season === 'summer' && place) (place as Summer).roll.held = false;
-    if (season === 'spring' && place) (place as Spring).flight.still = false;
-  };
-  const put = () => {
-    sol.root.position.set(at.x, -SOL_FLOOR, at.z);
-    // The soft shadow stays on the ground.
-    sol.body.position.set(Math.sin(swing.angle) * swing.from, me.bob + me.lift - me.sit * SEAT + swing.from * (1 - Math.cos(swing.angle)), 0);
-  };
-  const tellSpot = () => {
-    const feet = me.lift + me.bob;
-    spare.set(at.x, feet + TALL, at.z).project(camera);
-    const [left, top] = [(spare.x * 0.5 + 0.5) * size.width, (0.5 - spare.y * 0.5) * size.height];
-    spare.set(at.x, feet, at.z).project(camera);
-    hooks.spot(left, top, (0.5 - spare.y * 0.5) * size.height - top);
-  };
 
   const draw = (now: number, passed: number) => {
     [clock, step] = [now, Math.min(passed, 0.1)];
     air.time.value = clock;
-    puffs.update(step);
     pose = { ...rest };
     me.walking = false;
     me.stride = 0;
-    me.kicking = false;
     me.sitting = false;
-    if (hand && !hand.up && !hand.scrolls && clock - hand.since > PRESS) pickUp();
-    if (hand?.up) {
-      // In front of everything, so Sol never goes through a tree or the snowman.
-      at.z = MathUtils.damp(at.z, phone ? 2.8 : 2.3, 6, step);
-      carry();
-      flail();
-    }
-    const busy = hand || clock < pokedUntil;
-    // A jump always finishes. Everything else waits while someone plays with Sol.
-    if (story && (!busy || me.inAir)) {
-      if (story.next().done && place) story = tell(place);
-    }
+    if (story?.next().done && place) story = tell(place);
     if (season === 'spring' && place) flutter(place as Spring);
     place?.update(clock, step);
 
@@ -450,26 +327,18 @@ export async function createWalk(canvas: HTMLCanvasElement, season: Season, hook
     sol.arm(0, pose.left, pose.leftOut);
     sol.arm(1, pose.right, pose.rightOut);
     sol.tilt(pose.side, pose.fore);
-    sol.look(pose.lookX ?? pointer.x * 0.8, pose.lookY ?? pointer.y);
+    sol.look(pose.lookX ?? 0, pose.lookY ?? 0);
     sol.update(clock, step);
-    if (me.plain) sol.marks.visible = false;
     me.bob = sol.body.position.y;
-    const pull = hand?.up ? MathUtils.clamp(((swing.x - at.x) / Math.max(step, 0.001)) * 0.07, -0.55, 0.55) : 0;
-    swing.x = at.x;
-    swing.speed += ((pull - swing.angle) * 70 - swing.speed * 7) * step;
-    swing.angle += swing.speed * step;
-    sol.body.rotation.z = swing.angle;
-    put();
-    me.kick = MathUtils.damp(me.kick, me.kicking ? 1 : 0, 12, step);
+    sol.root.position.set(at.x, -SOL_FLOOR, at.z);
+    // The soft shadow stays on the ground.
+    sol.body.position.set(0, me.bob + me.lift - me.sit * SEAT, 0);
     me.sit = MathUtils.damp(me.sit, me.sitting ? 1 : 0, 11, step);
-    feet.forEach((foot, i) => {
-      const way = Math.sin(clock * 19 + i * Math.PI) * me.kick;
-      foot.position.y += Math.max(0, way) * 0.1 - me.kick * 0.09;
+    feet.forEach((foot) => {
       // Sitting, both legs point to the front and lie on top of the ground.
       foot.position.y -= me.sit * 0.06;
-      foot.position.z += way * 0.12 + me.sit * 0.44;
-      foot.rotation.x -= way * 0.45 + me.sit * 1.4;
-      foot.rotation.z = Math.sin(clock * 19 + i * 2.2) * 0.42 * me.kick;
+      foot.position.z += me.sit * 0.44;
+      foot.rotation.x -= me.sit * 1.4;
     });
     // Every step leaves a footprint in the snow, and a splash in the water. So does every landing.
     const landed = (me.wasUp && me.lift <= 0) || (me.hopped && me.bob < 0.03);
@@ -485,86 +354,24 @@ export async function createWalk(canvas: HTMLCanvasElement, season: Season, hook
     });
     if (wet && (landed || (!me.wet && !me.walking))) place?.splash?.(at, 1);
     Object.assign(me, { wet, wasUp: me.lift > 0, hopped: me.bob > 0.05 });
-    // A landing: flat first, then a little too tall, then back to normal.
-    const since = clock - me.landed;
-    if (since < 0.9) { const flat = 0.3 * Math.exp(-6 * since) * Math.cos(13 * since); sol.body.scale.multiply(spare.set(1 + flat * 0.6, 1 - flat, 1 + flat * 0.6)); }
     const away = Math.max(0, me.lift);
     shade.scale.multiplyScalar(1 - Math.min(0.45, away * 0.12));
     shade.material.opacity /= 1 + away * 0.6;
 
-    lean.lerp(pointer, 1 - Math.exp(-step * 3));
-    camera.position.set(home.x + lean.x * 0.55 + Math.sin(clock * 0.16) * 0.12, home.y - lean.y * 0.25, home.z);
+    camera.position.set(home.x + Math.sin(clock * 0.16) * 0.12, home.y, home.z);
     camera.lookAt(aim);
-    camera.updateMatrixWorld();
-    tellSpot();
   };
 
-  // ---- Touch ----
-  const flat = new Plane(new Vector3(0, 1, 0), 0);
-  let pressed: { id: number; x: number; y: number } | null = null;
-  const tappable = (event: PointerEvent) => {
-    const ray = stage.aim(event);
-    return place?.spots.find((spot) => spot.tap && ray.distanceSqToPoint(spare.copy(spot.at).setY(Math.max(spot.at.y, 0.7))) < spot.reach ** 2);
-  };
-  const move = (event: PointerEvent) => {
-    if (hand?.id === event.pointerId) {
-      // The button came up somewhere outside of the page.
-      if (event.pointerType === 'mouse' && !event.buttons) { letGo(); return; }
-      if (hand.up) {
-        // Sol follows the pointer right away, not only in the next picture.
-        Object.assign(hand, { x: event.clientX, y: event.clientY });
-        carry();
-        put();
-        tellSpot();
-        return;
-      }
-      const [aside, along] = [Math.abs(event.clientX - hand.x), Math.abs(event.clientY - hand.y)];
-      if (Math.hypot(aside, along) < 7) return;
-      // A quick swipe up or down with a finger scrolls the page.
-      if (event.pointerType === 'touch' && along > aside) { hand.scrolls = true; return; }
-      pickUp();
-      return;
-    }
-    if (event.pointerType !== 'mouse') return;
-    pointer.set((event.clientX / window.innerWidth) * 2 - 1, (event.clientY / window.innerHeight) * 2 - 1);
-    canvas.style.cursor = event.target === canvas && tappable(event) ? 'pointer' : '';
-  };
-  const down = (event: PointerEvent) => { pressed = event.button ? null : { id: event.pointerId, x: event.clientX, y: event.clientY }; };
-  const up = (event: PointerEvent) => {
-    if (hand?.id === event.pointerId) { letGo(); return; }
-    if (pressed?.id !== event.pointerId) return;
-    const tapped = event.type === 'pointerup' && event.target === canvas && Math.hypot(event.clientX - pressed.x, event.clientY - pressed.y) < 8;
-    pressed = null;
-    if (!tapped || !place) return;
-    const found = tappable(event);
-    if (found) { found.tap?.(); return; }
-    const to = stage.aim(event).intersectPlane(flat, new Vector3());
-    if (!to || to.z < -5 || me.inAir || me.lift > 0.1) return;
-    const [toX, toZ] = [MathUtils.clamp(to.x, -reach, reach), MathUtils.clamp(to.z, -2.4, 3)];
-    if (place.spots.some((spot) => spot.solid && Math.hypot(toX - spot.at.x, toZ - spot.at.z) < spot.reach + 0.7)) return;
-    const set = place;
-    leave();
-    me.lift = 0;
-    puffs.puff(new Vector3(toX, 0.1, toZ), '#ffffff', { wide: 0.7, lift: 0.7, fall: 1.2, grain: 0.6 });
-    // Sol goes where you tapped, looks at you, and then starts over.
-    story = (function* (): Story { feel('normal'); yield* go(toX, toZ, 2.9); feel('happy'); sol.hop(); yield* stay(1.6); feel('normal'); yield* tell(set); })();
-  };
-  window.addEventListener('pointermove', move, { passive: true });
-  canvas.addEventListener('pointerdown', down);
-  window.addEventListener('pointerup', up);
-  window.addEventListener('pointercancel', up);
-
-  const resize = (width: number, height: number, ratio: number) => {
+  const resize = (width: number, height: number) => {
     phone = width < 720;
     const high = Math.max(phone ? 0 : 7.9, ((phone ? 6.6 : 11) * height) / width);
-    Object.assign(size, { width, height, high, wide: (high * width) / height });
-    reach = MathUtils.clamp(size.wide / 2 - 1.2, 1.9, 5.8);
+    wide = (high * width) / height;
+    reach = MathUtils.clamp(wide / 2 - 1.2, 1.9, 5.8);
     const far = 14;
     camera.fov = MathUtils.radToDeg(2 * Math.atan(high / 2 / far));
     // The ground stays near the bottom, and everything above it is room for the words.
     aim.set(0, high * (phone ? 0.195 : 0.32), 0);
     home.set(0, aim.y + 1.9, far);
-    puffs.ratio.value = ratio;
     place?.fit(reach, phone);
   };
   camera.position.set(0, 4, 14);
@@ -575,23 +382,7 @@ export async function createWalk(canvas: HTMLCanvasElement, season: Season, hook
   settle(made);
 
   return {
-    poke: (mood) => {
-      if (me.inAir) return;
-      pokedUntil = clock + 1.7;
-      sol.hop();
-      feel(mood);
-    },
-    hold: (event) => {
-      wasCarried = false;
-      hand = { id: event.pointerId, x: event.clientX, y: event.clientY, since: clock, up: false, scrolls: false, gripX: 0, gripY: 0 };
-    },
-    carried: () => !!hand?.up,
-    dropped: () => wasCarried,
     dispose: () => {
-      window.removeEventListener('pointermove', move);
-      canvas.removeEventListener('pointerdown', down);
-      window.removeEventListener('pointerup', up);
-      window.removeEventListener('pointercancel', up);
       sol.dispose();
       for (const texture of [glow, brush]) texture.dispose();
       stage.dispose();

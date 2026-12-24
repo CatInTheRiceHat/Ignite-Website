@@ -13,9 +13,7 @@ import { createStage } from './camp/stage';
 import { createWander } from './camp/wander';
 
 // The camp behind the home title. The props are Tripo models. Sol is the same Sol as everywhere else.
-// Things to do here: tap Sol, the fire, the little Sol who toasts a marshmallow, the lanterns, the tent, the trees and the sky, and drag to look around.
 const FIRE = new Vector3(-1.9, 0, 0);
-const moods: Mood[] = ['excited', 'laughing', 'love', 'wink', 'surprised', 'normal'];
 const UP = new Vector3(0, 1, 0);
 /** The hills, but flat in the clearing, so no bump pokes through Sol's shadow. */
 const land = (x: number, z: number) => ground(x, z) * MathUtils.smoothstep(Math.hypot(x + 1, z - 1), 6.5, 9);
@@ -33,9 +31,6 @@ const signal = () => {
   let keep = () => {};
   return [new Promise<void>((done) => { keep = done; }), () => keep()] as const;
 };
-
-/** Something people can tap. */
-interface Thing { spot: Vector3; reach: number; tap: () => void; grows?: Object3D; perk: Spring }
 
 /** Builds the camp inside `canvas`. The fire stays unlit until `light` is called. Fails when the browser has no WebGL. */
 export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
@@ -84,12 +79,9 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
   await sides;
   const forest = createForest(air, pine, pineFar, trees, closeUp, random);
   scene.add(forest.group);
-  const shake = { tree: -1, power: 0 };
   scene.add(createGrass(air, small ? 260 : 620, (x, z) => { const away = Math.hypot((x + 1) * 0.8, z - 0.5); return away > 6.6 && (away < 15 || random() < 0.3) && !(z > 5 && Math.abs(x) < 6); }, random));
 
   // ---- Camp ----
-  const things: Thing[] = [];
-  const touch = (spot: Vector3, reach: number, tap: () => void, grows?: Object3D) => { const thing = { spot, reach, tap, grows, perk: new Spring(0, 260, 15) }; things.push(thing); return thing; };
   const stand = (object: Object3D, x: number, z: number, turn = 0, shade: [number, number] | null = [1, 1]) => {
     const group = new Group();
     group.position.set(x, 0, z);
@@ -137,8 +129,7 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
   const tentLight = new PointLight('#ffb25e', 0, 7, 1.4);
   tentLight.position.copy(tent.position).addScaledVector(inside, 0.3).setY(1.3);
   scene.add(tentLight);
-  const cosy = { on: 1, level: new Spring(0, 90, 11) };
-  touch(new Vector3(-7.3, 1.6, -1.8), 1.7, () => { cosy.on = cosy.on ? 0 : 1; });
+  const cosy = new Spring(0, 90, 11);
 
   // Lanterns: one on the ground, one on a pole by the crates.
   const lanterns = [[-9.8, 0, 0.55, 1.45], [8.75, 2.35, -0.3, 1.25]].map(([x, y, z, size], i) => {
@@ -153,9 +144,7 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
     swing.add(halo);
     scene.add(swing);
     if (!i) { const shade = createContact(glow, 0.55, 0.55); shade.position.set(x, 0.04, z); scene.add(shade); }
-    const lamp = { material, swing, halo, on: 1, level: new Spring(0, 160, 13), sway: new Spring(0, 40, 2.2), size };
-    touch(new Vector3(x, y + size * 0.5, z), size * 0.62, () => { lamp.on = lamp.on ? 0 : 1; lamp.sway.speed += 3.4; });
-    return lamp;
+    return { material, swing, halo, level: new Spring(0, 160, 13) };
   });
   const lampLights = [[-9.55, 1.1, 1.5], [6.9, 2.7, 3.4]].map(([x, y, z]) => {
     const light = new PointLight('#ffb452', 0, 9, 1.3);
@@ -209,7 +198,7 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
   const mateSize = 0.7;
   const mate = {
     model: null as SolModel | null, sweet: createSweet(2.7), size: new Spring(1, 200, 13), done: 0, eatAt: -1, eaten: false, mood: 'normal' as Mood,
-    spot: new Vector3(), over: new Vector3(), face: new Vector3(),
+    over: new Vector3(), face: new Vector3(),
   };
   mate.sweet.group.scale.setScalar(0.68);
   mate.sweet.group.visible = false;
@@ -236,9 +225,6 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
   const moon = new DirectionalLight('#a7a4ff', 1.05);
   moon.position.set(16, 22, 12);
   scene.add(moon);
-  const flare = { value: 0 };
-  const feed = (power: number) => { flare.value = Math.min(1.6, flare.value + power); puffs.puff(new Vector3(FIRE.x, 1.5, 0.3), '#ffb04a', { wide: 1.7, lift: 4.2, fall: 1.6, grain: 0.75 }); };
-  touch(new Vector3(FIRE.x, 1.3, 0), 1.35, () => { feed(1); wander?.react('awe', 1.8); });
 
   // Every other fire in the hills. They catch from the nearest to the farthest.
   const spots: number[] = [];
@@ -260,7 +246,7 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
   otherFires.frustumCulled = false;
   scene.add(otherFires);
 
-  // Fireflies. They drift over to a mouse that stays near them.
+  // Fireflies
   const flies = Array.from({ length: small ? 12 : 26 }, () => ({ home: new Vector3((random() - 0.5) * 24, 0.8 + random() * 3, 5 - random() * 11), at: new Vector3(), seed: random() * 40 }));
   flies.forEach((fly) => fly.at.copy(fly.home));
   const flyPlace = new BufferAttribute(new Float32Array(flies.length * 3), 3);
@@ -271,7 +257,6 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
 
   // ---- Who lives here ----
   let sol: SolModel | null = null;
-  let mood = 0;
   /** What Sol gets up to on their own. */
   let wander: ReturnType<typeof createWander> | null = null;
   /** How far right Sol can walk and still be in the picture. */
@@ -307,16 +292,6 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
     mate.sweet.group.visible = true;
     stage.stir();
   }).catch(() => { /* An empty stump is fine too. */ });
-  const solSpot = new Vector3();
-  touch(solSpot, 1.1, () => wander?.react(moods[mood++ % moods.length], 3));
-  // No waiting: little Sol eats it right away.
-  touch(mate.spot, 0.95, () => { if (mate.eatAt < 0) mate.eatAt = stage.clock(); else mate.model?.hop(); });
-
-  trees.slice(0, 10).forEach((tree, i) => touch(new Vector3(tree.x, tree.size * 0.5, tree.z), tree.size * 0.36, () => {
-    shake.tree = i;
-    shake.power = 0.09;
-    puffs.puff(new Vector3(tree.x, tree.size * 0.75, tree.z + 1), '#6f9a72', { wide: 2.2, lift: 0.5, fall: 2.4, grain: 1.1 });
-  }));
 
   // ---- Camera ----
   const target = new Vector3();
@@ -324,10 +299,6 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
   const fromLook = new Vector3(FIRE.x + 0.5, 2.3, 0);
   const to = new Vector3();
   const toLook = new Vector3();
-  const pointer = new Vector2();
-  const lean = new Vector2();
-  const look = { held: null as { id: number; x: number; from: number; moved: number } | null, yaw: new Spring(0, 26, 9), to: 0 };
-  const mouse = { ray: null as ReturnType<typeof stage.aim> | null, over: null as Thing | null, x: 0, y: 0 };
   let started: number | null = null;
   let scrolled = 0;
   let cometAt = -10;
@@ -339,34 +310,32 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
     const since = started === null ? 0 : clock - started;
     const catching = started === null ? 0 : ease(since / 0.9);
     const lit = started !== null;
-    flare.value *= Math.exp(-step * 1.7);
     const flicker = 0.92 + 0.05 * Math.sin(clock * 9.1) + 0.05 * Math.sin(clock * 14.7 + 1) + 0.03 * Math.sin(clock * 23.3);
     // A bright burst as the fire catches, then a steady glow.
     const burst = lit ? Math.exp(-((since - 0.65) ** 2) / 0.09) * 0.9 : 0;
-    fire.intensity = catching * (62 * flicker + burst * 60 + flare.value * 60);
+    fire.intensity = catching * (62 * flicker + burst * 60);
     fire.position.x = FIRE.x + Math.sin(clock * 7.3) * 0.05;
-    fire.position.y = 2.1 + Math.sin(clock * 11.9) * 0.05 + flare.value * 0.4;
-    halo.material.opacity = catching * (0.3 * flicker + burst * 0.4 + flare.value * 0.25);
-    halo.scale.setScalar(10 * (0.4 + 0.6 * catching) + burst * 6 + flare.value * 4);
+    fire.position.y = 2.1 + Math.sin(clock * 11.9) * 0.05;
+    halo.material.opacity = catching * (0.3 * flicker + burst * 0.4);
+    halo.scale.setScalar(10 * (0.4 + 0.6 * catching) + burst * 6);
     flame.lit.value = lit ? MathUtils.clamp(ease(since / 0.8) + burst * 0.15, 0, 1.15) : 0;
-    flame.group.scale.setScalar(fit * (1 + flare.value * 0.42));
+    flame.group.scale.setScalar(fit);
     sparks.look.uniforms.lit.value = catching;
     othersLook.uniforms.spread.value = lit ? Math.max(0, (since - 1.3) / 2.1) : 0;
     flyLook.opacity = MathUtils.clamp(since - 2.4, 0, 1) * 0.9;
     puffs.update(step);
-    if (shake.power > 0.001) { shake.power *= Math.exp(-step * 3.2); forest.front.material.knobs.shaken.value.set(shake.tree, shake.power); }
 
     // Lanterns come on after the fire, one by one.
     lanterns.forEach((lamp, i) => {
-      const level = lamp.level.to(lamp.on && since > 1.2 + i * 0.5 ? 1 : 0, step);
+      const level = lamp.level.to(since > 1.2 + i * 0.5 ? 1 : 0, step);
       lamp.material.knobs.glow.value = Math.max(0, level);
       lamp.halo.material.opacity = Math.max(0, level) * 0.42;
-      lamp.swing.rotation.z = lamp.sway.to(0, step) * 0.16 + (i ? Math.sin(clock * 1.1) * 0.035 : 0);
+      if (i) lamp.swing.rotation.z = Math.sin(clock * 1.1) * 0.035;
     });
     lampLights.forEach((light, i) => { light.intensity = Math.max(0, lanterns[i].level.value) * (i ? 22 : 10); });
 
     // Tent
-    tentLight.intensity = Math.max(0, cosy.level.to(cosy.on && since > 2 ? 1 : 0, step)) * 16;
+    tentLight.intensity = Math.max(0, cosy.to(since > 2 ? 1 : 0, step)) * 16;
 
     // Little Sol toasts, eats, and starts again.
     if (mate.model) {
@@ -405,40 +374,28 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
 
     // Camera: it swings around a little as it pulls away from the fire.
     const pull = lit ? ease((since - 0.5) / 2.5) : 0;
-    lean.lerp(pointer, 1 - Math.exp(-step * 3));
     camera.position.lerpVectors(from, to, pull);
     target.lerpVectors(fromLook, toLook, pull);
-    const yaw = look.yaw.to(look.held ? look.to : 0, step) + lean.x * 0.055 * pull + Math.sin(clock * 0.16) * 0.012 * pull + Math.sin(pull * Math.PI) * 0.07;
+    const yaw = Math.sin(clock * 0.16) * 0.012 * pull + Math.sin(pull * Math.PI) * 0.07;
     spare.copy(camera.position).sub(target);
     camera.position.x = target.x + spare.x * Math.cos(yaw) + spare.z * Math.sin(yaw);
     camera.position.z = target.z + spare.z * Math.cos(yaw) - spare.x * Math.sin(yaw);
-    camera.position.y += Math.sin(pull * Math.PI) * 0.5 - lean.y * 0.4 * pull + scrolled * 7;
+    camera.position.y += Math.sin(pull * Math.PI) * 0.5 + scrolled * 7;
     camera.position.z += scrolled * 5;
     target.y += scrolled * 13;
     camera.lookAt(target);
 
     if (sol && wander) {
-      sol.glow(0.16 + 0.42 * catching + flare.value * 0.12, 0.34);
+      sol.glow(0.16 + 0.42 * catching, 0.34);
       catchMe.material.opacity = wander.update(clock, step, since > 3, camera.position, edge);
-      solSpot.copy(wander.at).setY(wander.at.y + 1.15);
     }
     bag.group.rotation.z = -bag.sway.to(0, step) * 0.5;
-
-    for (const thing of things) {
-      const perk = thing.perk.to(mouse.over === thing ? 1 : 0, step);
-      if (thing.grows) thing.grows.scale.setScalar(1 + perk * 0.05);
-    }
 
     flies.forEach((fly, i) => {
       spare.copy(fly.home);
       spare.x += Math.sin(clock * 0.31 + fly.seed) * 1.6;
       spare.y += Math.sin(clock * 0.53 + fly.seed * 2) * 0.5;
       spare.z += Math.cos(clock * 0.27 + fly.seed) * 1.2;
-      if (mouse.ray) {
-        const close = mouse.ray.closestPointToPoint(fly.at, target);
-        const far = close.distanceTo(fly.at);
-        if (far < 2.4) spare.lerp(close, 0.65);
-      }
       fly.at.lerp(spare, 1 - Math.exp(-step * 1.4));
       flyPlace.setXYZ(i, fly.at.x, fly.at.y, fly.at.z);
     });
@@ -458,50 +415,6 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
     // Nothing moves before the fire is lit, so one picture is enough until then.
     if (!lit) stage.rest();
   };
-
-  // ---- Touch ----
-  const pick = (event: PointerEvent) => {
-    const ray = stage.aim(event);
-    let best: Thing | null = null;
-    let closest = Infinity;
-    for (const thing of things) {
-      if (ray.distanceSqToPoint(thing.spot) > thing.reach ** 2) continue;
-      const far = thing.spot.distanceTo(ray.origin);
-      if (far < closest) { closest = far; best = thing; }
-    }
-    return best;
-  };
-  const move = (event: PointerEvent) => {
-    if (look.held?.id === event.pointerId) {
-      look.held.moved = Math.max(look.held.moved, Math.abs(event.clientX - look.held.x));
-      look.to = MathUtils.clamp(look.held.from - ((event.clientX - look.held.x) / canvas.clientWidth) * 1.5, -0.5, 0.5);
-      return;
-    }
-    if (event.pointerType !== 'mouse') return;
-    pointer.set((event.clientX / window.innerWidth) * 2 - 1, (event.clientY / window.innerHeight) * 2 - 1);
-    const here = event.target === canvas;
-    const found = here ? pick(event) : null;
-    mouse.over = found;
-    mouse.ray = here ? stage.aim(event).clone() : null;
-    canvas.style.cursor = found ? 'pointer' : '';
-  };
-  const down = (event: PointerEvent) => {
-    if (event.button) return;
-    look.held = { id: event.pointerId, x: event.clientX, from: look.yaw.value, moved: 0 };
-    look.to = look.yaw.value;
-  };
-  const up = (event: PointerEvent) => {
-    if (look.held?.id !== event.pointerId) return;
-    const tapped = look.held.moved < 8 && event.type === 'pointerup';
-    look.held = null;
-    if (!tapped || event.target !== canvas) return;
-    const found = pick(event);
-    if (found) { found.perk.speed += 7; found.tap(); } else if (stage.aim(event).direction.y > 0.05) cometAt = -99;
-  };
-  window.addEventListener('pointermove', move, { passive: true });
-  canvas.addEventListener('pointerdown', down);
-  window.addEventListener('pointerup', up);
-  window.addEventListener('pointercancel', up);
 
   camera.position.copy(from);
   camera.lookAt(fromLook);
@@ -524,7 +437,6 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
       stars.look.uniforms.ratio.value = sparks.look.uniforms.ratio.value = puffs.ratio.value = ratio;
       othersLook.uniforms.scale.value = height * ratio * 0.62;
       place.position.set(tall ? -3.05 : -4.75, 0, tall ? 2.6 : 1.5);
-      mate.spot.copy(place.position).setY(1.45);
       mate.over.set(tall ? -1.95 : -3.05, tall ? 1.5 : 1.55, tall ? 1.75 : 1.1);
       mate.face.copy(place.position).add(new Vector3(0.5, 1.28, 0.68));
     },
@@ -536,10 +448,6 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
     light: (burning) => { if (started === null) { started = stage.clock() - (burning ? 5 : 0); stage.stir(); } },
     dispose: () => {
       gone = true;
-      window.removeEventListener('pointermove', move);
-      canvas.removeEventListener('pointerdown', down);
-      window.removeEventListener('pointerup', up);
-      window.removeEventListener('pointercancel', up);
       sol?.dispose();
       mate.model?.dispose();
       glow.dispose();
