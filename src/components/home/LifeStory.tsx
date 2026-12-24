@@ -4,6 +4,7 @@ import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, us
 import { ChevronsDown } from 'lucide-react';
 import { whyFacts } from '../../data/why';
 import { ENROLL_PATH } from '../../lib/links';
+import FounderQuote from '../program/FounderQuote';
 import { RedirectArrow } from '../ui/redirect-arrow';
 
 const school = ['MATH', 'SCIENCE', 'HISTORY', 'LANGUAGE'];
@@ -20,7 +21,7 @@ const THICK = 46;
 const APART = 65;
 
 // The story in order, with how much scrolling each part gets. Every movement below is timed from this list.
-const parts = { school: 0.8, gaps: 0.8, fact0: 1, fact1: 1, fact2: 1, fact3: 1, ai: 1.3, left: 1, pair0: 0.85, pair1: 0.85, pair2: 0.85, pair3: 0.85, when: 1, late: 1.5, early: 1.6, end: 1 };
+const parts = { school: 0.8, gaps: 0.8, fact0: 1, fact1: 1, fact2: 1, fact3: 1, ai: 1.3, left: 1, pair0: 0.85, pair1: 0.85, pair2: 0.85, pair3: 0.85, lasting: 1.5, when: 1, late: 1.5, tired: 1.6, early: 1.6, end: 1 };
 type Part = keyof typeof parts;
 const names = Object.keys(parts) as Part[];
 const total = names.reduce((sum, name) => sum + parts[name], 0);
@@ -88,11 +89,20 @@ function Load({ label, i, p }: Progress & { label: string; i: number }) {
   return <motion.div className="absolute left-0 top-0" style={{ y, opacity, rotate, zIndex: 30 + i }}><Book label={label} /></motion.div>;
 }
 
+/** One more book for a Sol who is already worn out, while the words are about the injured athlete. */
+function OneMore({ p }: Progress) {
+  const times = [at('tired', 0.3), at('tired', 0.45), at('early', 0), at('early', 0.12)];
+  const y = useTransform(p, times, [-760, 78 - load.length * THICK, 78 - load.length * THICK, -760]);
+  const opacity = useTransform(p, [at('tired', 0.3), at('tired', 0.34), at('early', 0.06), at('early', 0.12)], [0, 1, 1, 0]);
+  const rotate = useTransform(p, [at('tired', 0.44), at('tired', 0.48)], [0, 5]);
+  return <motion.div className="absolute left-0 top-0" style={{ y, opacity, rotate, zIndex: 30 + load.length }}><Book label="EVEN MORE" /></motion.div>;
+}
+
 function Sol({ p }: Progress) {
   const y = useTransform(p, [at('when', 0.35), at('when', 0.7), at('early', 0.14), at('early', 0.3), at('early', 0.46), at('early', 0.8), at('early', 0.88), at('early', 0.94)], [-620, 85, 85, -330, -330, -330, -330, -288]);
   const opacity = useTransform(p, [at('when', 0.35), at('when', 0.45)], [0, 1]);
   const hits = load.flatMap((_, i) => [at('late', 0.16 + i * 0.13 + 0.08), at('late', 0.16 + i * 0.13 + 0.12)]);
-  const scaleY = useTransform(p, [at('when', 0.68), at('when', 0.76), at('when', 0.86), ...hits, at('early', 0.1), at('early', 0.18), at('early', 0.93), at('early', 0.96), at('early', 1)], [1, 0.8, 1, 1, 0.72, 0.72, 0.62, 0.62, 0.55, 0.55, 0.5, 0.5, 1.1, 1, 0.8, 1]);
+  const scaleY = useTransform(p, [at('when', 0.68), at('when', 0.76), at('when', 0.86), ...hits, at('tired', 0.42), at('tired', 0.48), at('early', 0.1), at('early', 0.18), at('early', 0.93), at('early', 0.96), at('early', 1)], [1, 0.8, 1, 1, 0.72, 0.72, 0.62, 0.62, 0.55, 0.55, 0.5, 0.5, 0.42, 0.42, 1.1, 1, 0.8, 1]);
   const scaleX = useTransform(scaleY, (value) => 1 + (1 - value) * 0.45);
   // Under the pile first, then in front of it, standing on the top cover.
   const zIndex = useTransform(p, (value) => (value > at('early', 0.3) ? 60 : 20));
@@ -188,8 +198,9 @@ function Scroller() {
   const turn = useTransform(p, [0, at('gaps', 1), at('fact3', 1), at('left', 0.5), at('pair3', 1), at('when', 0.4)], [0, -3, 3, 0, 0, 0]);
   // Step back when the pile gets tall, so it always fits on the screen.
   const zoom = useTransform(p, [at('school', 0.6), at('gaps', 0.6), at('ai', 0.75), at('left', 0.4), at('early', 0.2), at('early', 0.45)], [1, 0.8, 0.8, 1, 1, 0.74]);
-  const beam = useTransform(p, [at('ai', 0.1), at('ai', 0.75)], [-330, 330]);
-  const beamShown = useTransform(p, [at('ai', 0.02), at('ai', 0.12), at('ai', 0.7), at('ai', 0.8)], [0, 1, 1, 0]);
+  // The AI light passes twice: it clears the school books, then leaves ours where they are.
+  const beam = useTransform(p, [at('ai', 0.1), at('ai', 0.75), at('lasting', 0.2), at('lasting', 0.21), at('lasting', 0.7)], [-330, 330, 330, -330, 330]);
+  const beamShown = useTransform(p, [at('ai', 0.02), at('ai', 0.12), at('ai', 0.7), at('ai', 0.8), at('lasting', 0.21), at('lasting', 0.28), at('lasting', 0.62), at('lasting', 0.7)], [0, 1, 1, 0, 0, 1, 1, 0]);
   const glow = useTransform(p, [at('ai', 0.8), at('left', 0.4), at('when', 0), at('when', 0.4)], [0, 1, 1, 0]);
   const warm = useTransform(p, [at('early', 0.25), at('early', 0.95)], [0, 1]);
   const floor = useTransform(p, [at('when', 0.5), at('when', 0.7)], [0, 1]);
@@ -207,7 +218,7 @@ function Scroller() {
     ? <h2 id="why-heading" className={heading}>{titles[part]}</h2>
     : <h3 className={heading}>{titles[part]}</h3>);
   return (
-    <section ref={section} className="relative h-[860vh] bg-[var(--text-charcoal)]" aria-labelledby="why-heading">
+    <section ref={section} className="relative h-[1010vh] bg-[var(--text-charcoal)]" aria-labelledby="why-heading">
       <div className="sticky top-0 h-svh overflow-hidden">
         <motion.div aria-hidden="true" style={{ opacity: warm }} className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,#F07B2A,#C25A17_45%,#7a3617_100%)] md:bg-[radial-gradient(circle_at_74%_55%,#F9A050,#D46A20_32%,#a34c14_62%,#7a3617_100%)]" />
         <Chapters p={p} go={go} />
@@ -220,8 +231,10 @@ function Scroller() {
             <Panel p={p} part="ai">{title('ai')}{words.ai}</Panel>
             <Panel p={p} part="left">{title('left')}{words.left}</Panel>
             {pairs.map((pair, i) => <Panel key={pair.ai} p={p} part={`pair${i}` as Part}><Pair pair={pair} /></Panel>)}
+            <Panel p={p} part="lasting"><FounderQuote quote="lasting" onDark /></Panel>
             <Panel p={p} part="when">{title('when')}{words.when}</Panel>
             <Panel p={p} part="late">{title('late')}{words.late}</Panel>
+            <Panel p={p} part="tired"><FounderQuote quote="athlete" onDark /></Panel>
             <Panel p={p} part="early">{title('early')}{words.early}</Panel>
             <Panel p={p} part="end">{title('end')}{words.end}<Buttons /></Panel>
           </div>
@@ -234,6 +247,7 @@ function Scroller() {
                 {whyFacts.map((fact, i) => <OurBook key={fact.id} label={fact.book} i={i} p={p} />)}
                 <Sol p={p} />
                 {load.map((label, i) => <Load key={label} label={label} i={i} p={p} />)}
+                <OneMore p={p} />
                 <motion.div style={{ y: beam, opacity: beamShown, zIndex: 50 }} className="absolute -inset-x-16 top-1/2 flex h-1.5 items-center justify-center rounded-full bg-[#FFF8F0] shadow-[0_0_45px_14px_rgb(255_248_240/0.55)]"><span className="rounded-2xl bg-[#FFF8F0] px-6 py-2 font-rammetto text-4xl text-[var(--text-charcoal)]">AI</span></motion.div>
               </div>
             </motion.div>
@@ -253,8 +267,10 @@ function Still() {
         <div><h3 className={heading}>{titles.ai}</h3>{words.ai}</div>
         <div><h3 className={heading}>{titles.left}</h3>{words.left}</div>
         <ul className="grid gap-10 md:grid-cols-2">{pairs.map((pair) => <li key={pair.ai}><Pair pair={pair} /></li>)}</ul>
+        <div className="max-w-4xl"><FounderQuote quote="lasting" onDark /></div>
         <div><h3 className={heading}>{titles.when}</h3></div>
         <div className="grid gap-10 md:grid-cols-2"><div><h4 className="font-display text-3xl font-bold text-white">{titles.late}</h4>{words.late}</div><div><h4 className="font-display text-3xl font-bold text-[#FFA45F]">{titles.early}</h4>{words.early}</div></div>
+        <div className="max-w-4xl"><FounderQuote quote="athlete" onDark /></div>
         <div><h3 className={heading}>{titles.end}</h3>{words.end}<Buttons /></div>
       </div>
     </section>
