@@ -114,6 +114,7 @@ export const developmentCourses: DevelopmentCourse[] = [
   {
     title: 'Intro to Economics & Financial Literacy',
     field: 'career',
+    instructors: [{ name: 'Nikhil Tadepalli' }],
     format: 'independent',
     commitment: 'About 4 to 5 hours a week.',
     icon: '/mascots/Finance.webp',
@@ -124,7 +125,7 @@ export const developmentCourses: DevelopmentCourse[] = [
   {
     title: 'Marketing, Branding & Digital Design',
     field: 'career',
-    instructors: [{ name: 'Dhruv Agarwal' }],
+    instructors: [{ name: 'Dhruv Agarwal' }, { name: 'Rashell Gutierrez Meza' }],
     format: 'independent',
     icon: '/mascots/Artist.webp',
     headerImage: '/courses/Digital%20Design.webp?v=fce78e31',
