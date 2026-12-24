@@ -4,9 +4,7 @@ import { internCount, teamMembers, type Mentor } from '../data/mentors';
 
 const isCoFounder = (role: string) => role.toLowerCase().startsWith('cofounder');
 const isDirector = (role: string) => role.toLowerCase().startsWith('director');
-const isRecruitmentCoordinator = (role: string) => role === 'Coordinator of Recruitment';
 const currentStaff = teamMembers.filter((member) => member.role !== 'Former Staff');
-const recruitmentDirector = currentStaff.find((member) => member.role === 'Director of Recruitment');
 const staffSections = [
   {
     id: 'cofounders',
@@ -19,15 +17,9 @@ const staffSections = [
     members: currentStaff.filter((member) => isDirector(member.role)),
   },
   {
-    id: 'recruitment-team',
-    title: 'Recruitment Team',
-    lead: recruitmentDirector,
-    members: currentStaff.filter((member) => isRecruitmentCoordinator(member.role)),
-  },
-  {
     id: 'interns',
     title: 'Interns',
-    members: currentStaff.filter((member) => !isCoFounder(member.role) && !isDirector(member.role) && !isRecruitmentCoordinator(member.role)),
+    members: currentStaff.filter((member) => !isCoFounder(member.role) && !isDirector(member.role)),
   },
   {
     id: 'former-staff',
@@ -139,19 +131,10 @@ const Mentors = () => {
       {/* Team Grid */}
       <div className="pb-32">
         <div className="max-w-7xl mx-auto space-y-20 px-4">
-          {staffSections.map(({ id, title, lead, members }) => (
+          {staffSections.map(({ id, title, members }) => (
             <section key={id} aria-labelledby={id}>
               <h2 id={id} className="mb-10 text-3xl font-rammetto text-[var(--primary-orange)] md:text-4xl">{title}</h2>
-              {lead && (
-                <div className="flex flex-col items-center">
-                  <div className="flex items-center gap-4 rounded-full border-2 border-[var(--primary-orange)] bg-white py-2 pl-2 pr-7">
-                    <StaffImage src={lead.image} alt="" className="h-16 w-16 flex-none rounded-full object-cover" />
-                    <p className="leading-snug"><strong className="block font-display text-xl">{lead.name}</strong><span className="font-bold text-[var(--primary-orange)]">{lead.role}</span></p>
-                  </div>
-                  <span aria-hidden="true" className="h-10 w-1 bg-[var(--primary-orange)]" />
-                </div>
-              )}
-              <div className={`grid grid-cols-1 md:grid-cols-2 ${lead ? 'gap-6 rounded-3xl border-2 border-[var(--primary-orange)] bg-[#FFE6CC] p-4 sm:p-8' : 'lg:grid-cols-3 gap-10'}`}>
+              <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3">
                 {members.map((member) => <MemberCard key={member.name} member={member} />)}
               </div>
             </section>

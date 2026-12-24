@@ -6,7 +6,7 @@ import { casePrompts, lessonChecks, parts, responseCheck } from '../../../src/da
 async function answer(page: Page, question: DemoQuestion) {
   const card = page.locator('.demo-question').filter({ has: page.getByRole('group', { name: question.prompt, exact: true }) });
   await card.getByRole('radio', { name: question.options.find(o => o.correct)!.text, exact: true }).check();
-  await card.getByRole('button', { name: 'Check answer', exact: true }).click();
+  await card.getByRole('button', { name: 'Check Answer', exact: true }).click();
   await expect(card.getByRole('status')).toContainText('Correct');
   await expect(card.getByRole('status')).toBeFocused();
 }
@@ -39,15 +39,15 @@ test('a visitor can complete the actual week, revise, resume, download and reset
   await axe(page);
   await expect(page.getByRole('button', { name: 'Start the sample week', exact: true })).toHaveCount(0);
   await expect(page.getByText('Your week at a glance', { exact: true })).toHaveCount(0);
-  await expect(page.locator('#part-title')).toHaveText('What are boundaries?');
+  await expect(page.locator('#part-title')).toHaveText('What Are Boundaries?');
   await expect(page).toHaveURL('/demo?utm_source=outreach');
   expect(await page.evaluate(() => scrollY)).toBe(0);
   const first = page.locator('.demo-question').first();
   await first.getByRole('radio').first().focus();
   await page.keyboard.press('Space');
-  await first.getByRole('button', { name: 'Get a hint' }).click();
+  await first.getByRole('button', { name: 'Get a Hint' }).click();
   await expect(first.locator('.demo-hint')).toBeVisible();
-  await first.getByRole('button', { name: 'Check answer' }).click();
+  await first.getByRole('button', { name: 'Check Answer' }).click();
   await expect(first.getByRole('status')).toContainText('Review this answer');
   await expect(first.getByRole('status')).toBeFocused();
   await expect(first.getByRole('status')).toHaveAttribute('aria-live', 'polite');
@@ -66,12 +66,12 @@ test('a visitor can complete the actual week, revise, resume, download and reset
   };
   for (const [type, text] of Object.entries(examples)) await page.locator(`#note-example-${type}`).fill(text);
   await axe(page);
-  await page.getByRole('button', { name: 'Mark this part complete', exact: true }).click();
+  await page.getByRole('button', { name: 'Mark This Part Complete', exact: true }).click();
   await expect(page.locator('.demo-progress-heading')).toContainText('1 / 8 complete');
   await page.reload();
   await expect(page.locator('.demo-progress-heading')).toContainText('1 / 8 complete');
-  await expect(page.getByRole('navigation', { name: 'Sample week timeline' }).getByRole('button', { name: /What are boundaries/ })).toContainText('Complete');
-  for (const [name, title] of [['warmup', 'Try it out'], ['types', 'Which boundary is it?'], ['choices', 'Limits that protect your needs'], ['final', 'Week 1 assessment']] as const) {
+  await expect(page.getByRole('navigation', { name: 'Sample week timeline' }).getByRole('button', { name: /What Are Boundaries/ })).toContainText('Complete');
+  for (const [name, title] of [['warmup', 'Try It Out'], ['types', 'Which Boundary Is It?'], ['choices', 'Limits That Protect Your Needs'], ['final', 'Week 1 Assessment']] as const) {
     await part(page, title);
     for (const [i, q] of questionSets[name].entries()) {
       await answer(page, q);
@@ -80,10 +80,10 @@ test('a visitor can complete the actual week, revise, resume, download and reset
     await expect(page.locator('.demo-complete-label')).toBeVisible();
     if (name === 'types') await axe(page);
   }
-  await part(page, 'Meet the friend group');
+  await part(page, 'Meet the Friend Group');
   await page.getByText('Inside the hoodie story: Marcus’s perspective', { exact: true }).click();
   await expect(page.getByText(/That hoodie was my older brother’s before/)).toBeVisible();
-  await page.getByRole('button', { name: 'Mark this part complete', exact: true }).click();
+  await page.getByRole('button', { name: 'Mark This Part Complete', exact: true }).click();
   await part(page, 'The Borrowed Hoodie');
   await answer(page, responseCheck);
   for (const prompt of casePrompts.filter(p => p.required)) await page.locator(`#note-${prompt.id}`).fill(`Fictional response for ${prompt.id}: Priya took the hoodie without asking, and Marcus can choose what happens next.`);
@@ -100,7 +100,7 @@ test('a visitor can complete the actual week, revise, resume, download and reset
   for (const [id, text] of Object.entries(fields)) await page.locator(`#note-${id}`).fill(text);
   await page.getByRole('button', { name: 'Complete the sample week', exact: true }).click();
   await expect(page.locator('.demo-progress-heading')).toContainText('8 / 8 complete');
-  await expect(page.getByRole('heading', { name: 'You finished the sample week.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'You Finished the Sample Week.' })).toBeVisible();
   await axe(page);
   const downloadPromise = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Download my workbook', exact: true }).click();
@@ -115,7 +115,7 @@ test('a visitor can complete the actual week, revise, resume, download and reset
   await page.reload();
   await expect(page.locator('.demo-progress-heading')).toContainText('8 / 8 complete');
   await expect(page.locator('#note-map-response')).toHaveValue(fields['map-response']);
-  await part(page, 'Meet the friend group');
+  await part(page, 'Meet the Friend Group');
   await page.locator('#note-perspective').fill('Ella notices Marcus’s concern while Priya assumes he is comfortable.');
   await expect(page.locator('.demo-progress-heading')).toContainText('8 / 8 complete');
   await part(page, 'The Borrowed Hoodie');
@@ -126,27 +126,27 @@ test('a visitor can complete the actual week, revise, resume, download and reset
   await page.getByRole('button', { name: 'Save my case study', exact: true }).click();
   await part(page, 'My Boundaries Map');
   await page.getByRole('button', { name: 'Complete the sample week', exact: true }).click();
-  await expect(page.getByRole('link', { name: 'Explore Ignite courses', exact: true })).toHaveAttribute('href', '/program#course-catalog');
-  await page.getByRole('link', { name: 'Explore Ignite courses', exact: true }).click();
+  await expect(page.getByRole('link', { name: 'Explore Ignite Courses', exact: true })).toHaveAttribute('href', '/program#course-catalog');
+  await page.getByRole('link', { name: 'Explore Ignite Courses', exact: true }).click();
   await expect(page).toHaveURL(/\/program#course-catalog$/);
   await expect(page.getByRole('button', { name: 'Ask Sol', exact: true })).toBeVisible();
   await page.goBack();
   await expect(page.locator('.demo-progress-heading')).toContainText('8 / 8 complete');
   await expect(page.locator('sol-widget')).toHaveCSS('display', 'none');
-  await page.getByRole('button', { name: 'Reset progress', exact: true }).click();
-  await page.getByRole('button', { name: 'Keep my progress', exact: true }).click();
+  await page.getByRole('button', { name: 'Reset Progress', exact: true }).click();
+  await page.getByRole('button', { name: 'Keep My Progress', exact: true }).click();
   await expect(page.locator('.demo-progress-heading')).toContainText('8 / 8 complete');
-  await page.getByRole('button', { name: 'Reset progress', exact: true }).click();
-  await page.getByRole('button', { name: 'Reset everything', exact: true }).click();
+  await page.getByRole('button', { name: 'Reset Progress', exact: true }).click();
+  await page.getByRole('button', { name: 'Reset Everything', exact: true }).click();
   await expect(page.locator('.demo-progress-heading')).toContainText('0 / 8 complete');
   await page.reload();
   await expect(page.locator('.demo-progress-heading')).toContainText('0 / 8 complete');
-  await expect(page.locator('#part-title')).toHaveText('What are boundaries?');
+  await expect(page.locator('#part-title')).toHaveText('What Are Boundaries?');
 });
 
 test('program link opens the shorter demo URL', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const [path, label] of [['/program', 'Explore a sample week']]) {
+  for (const [path, label] of [['/program', 'Explore a Sample Week']]) {
     await page.goto(path);
     const link = page.getByRole('link', { name: label, exact: true });
     await expect(link).toHaveAttribute('href', '/demo');
@@ -180,9 +180,9 @@ test('direct section links work without storage and the sample is discoverable',
   await page.locator('#note-evidence').fill('A fictional character’s belongings were taken without permission.');
   await expect(page.locator('#note-evidence')).toHaveValue(/fictional/);
   await page.goto('/program');
-  await page.getByRole('link', { name: 'Explore a sample week', exact: true }).click();
+  await page.getByRole('link', { name: 'Explore a Sample Week', exact: true }).click();
   await expect(page).toHaveURL('/demo');
-  await expect(page.locator('#part-title')).toHaveText('What are boundaries?');
+  await expect(page.locator('#part-title')).toHaveText('What Are Boundaries?');
   const timeline = page.getByRole('navigation', { name: 'Sample week timeline' });
   await expect(timeline.getByRole('button')).toHaveCount(parts.length);
   for (const [index, item] of parts.entries()) {
@@ -196,7 +196,7 @@ test('direct section links work without storage and the sample is discoverable',
   if (await jump.isVisible()) {
     await jump.selectOption('choices');
     await expect(page.locator('#part-title')).toBeFocused();
-    await expect(page.locator('#part-title')).toHaveText('Limits that protect your needs');
+    await expect(page.locator('#part-title')).toHaveText('Limits That Protect Your Needs');
     await page.reload();
     await expect(jump).toHaveValue('choices');
     await axe(page);
@@ -225,8 +225,8 @@ for (const denyRemoval of [false, true]) {
     }, { denyRemoval });
     await page.goto('/demo?part=case');
     await expect(page.locator('#note-evidence')).toHaveValue('Private fictional draft for storage recovery.');
-    await page.getByRole('button', { name: 'Reset progress', exact: true }).click();
-    await page.getByRole('button', { name: 'Reset everything', exact: true }).click();
+    await page.getByRole('button', { name: 'Reset Progress', exact: true }).click();
+    await page.getByRole('button', { name: 'Reset Everything', exact: true }).click();
     await expect(page.locator('.demo-progress-heading')).toContainText('0 / 8 complete');
     if (denyRemoval) {
       await expect(page.locator('.demo-announcement')).toContainText('saved work could not be cleared');

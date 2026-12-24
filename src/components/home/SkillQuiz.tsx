@@ -34,16 +34,16 @@ export default function SkillQuiz() {
   const next = (change: () => void) => { change(); requestAnimationFrame(() => heading.current?.focus({ preventScroll: true })); };
   const restart = () => next(() => { setWho(null); setPicks([]); });
   const back = () => next(() => { if (picks.length) setPicks(picks.slice(0, -1)); else setWho(null); });
-  const title = step === 0 ? 'Who is this for?' : finished ? '' : question[who!];
+  const title = step === 0 ? 'Who Is This For?' : finished ? '' : question[who!];
   const options: { label: string; art?: string; choose: () => void }[] = step === 0
-    ? [{ label: 'Me', art: '/mascots/Grades.webp', choose: () => setWho('me') }, { label: 'My child', art: '/mascots/Mentors.webp', choose: () => setWho('child') }]
+    ? [{ label: 'Me', art: '/mascots/Grades.webp', choose: () => setWho('me') }, { label: 'My Child', art: '/mascots/Mentors.webp', choose: () => setWho('child') }]
     : finished ? [] : quizPicks.map((pick) => ({ label: question.answers[pick][who!], choose: () => setPicks([...picks, pick]) }));
   const [winner, second] = finished ? ranked.map(({ pick }) => ({ ...quizCourses[pick], course: developmentCourses.find((course) => course.title === quizCourses[pick].title)! })) : [];
 
   return (
     <section id="skill-quiz" className="scroll-mt-32 px-4 py-14 md:py-20" aria-labelledby="skill-quiz-heading">
       <div className="mx-auto max-w-6xl">
-        <h2 id="skill-quiz-heading" className="text-center font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-5xl/[1.35]">What should you learn first?</h2>
+        <h2 id="skill-quiz-heading" className="text-center font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-5xl/[1.35]">What Should You Learn First?</h2>
         <p className="mx-auto mb-10 mt-4 max-w-2xl text-center text-xl leading-relaxed text-[var(--text-light)]">Four quick taps and Sol will find your course. There are no wrong answers.</p>
         <div className="relative grid items-center gap-2 rounded-[2.5rem] border-2 border-orange-100 bg-white p-5 shadow-sm sm:p-8 md:grid-cols-[17rem_1fr] md:gap-10 md:p-10">
           <div className="relative mx-auto">

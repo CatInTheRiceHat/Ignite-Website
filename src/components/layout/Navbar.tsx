@@ -7,25 +7,23 @@ import { RECORDS_PAGE } from '../../config/records';
 import { ENROLL_PATH } from '../../lib/links';
 
 const announcementText = '35,000+ students started signing up. 3,400+ are already in. Join them!';
-const navSections = [
+const navSections: { id: string; name: string; path?: string; links?: { name: string; path: string }[] }[] = [
   {
     id: 'program',
     name: 'Program',
     links: [
       { name: 'Program Overview', path: '/program' },
       { name: 'Meet Sol', path: '/sol' },
+      { name: 'Matches', path: '/resources#matches' },
+      { name: 'Campfire', path: '/resources#campfires' },
+      { name: 'Merch', path: '/resources#merch' },
       { name: 'FAQ', path: '/faq' },
     ],
   },
   {
     id: 'resources',
     name: 'Resources',
-    links: [
-      { name: 'Coming Next', path: '/resources' },
-      { name: 'Ignite Matches', path: '/resources#matches' },
-      { name: 'Campfire', path: '/resources#campfires' },
-      { name: 'Ignite Merch', path: '/resources#merch' },
-    ],
+    path: '/resources',
   },
   {
     id: 'involved',
@@ -160,7 +158,22 @@ const Navbar = () => {
           <ul className="flex flex-col lg:flex-row lg:items-center lg:gap-2">
             {navSections.map((section) => {
               const isExpanded = openSection === section.id;
-              const isActive = section.links.some((link) => location.pathname === link.path);
+              const isActive = section.path === location.pathname || section.links?.some((link) => location.pathname === link.path);
+
+              if (section.path) {
+                return (
+                  <li key={section.id} className="border-b border-orange-100 last:border-0 lg:border-0">
+                    <Link
+                      to={section.path}
+                      onClick={closeMenus}
+                      aria-current={isActive ? 'page' : undefined}
+                      className={`flex min-h-11 w-full items-center rounded-xl px-3 py-2.5 text-xl transition-colors hover:bg-orange-50 hover:text-[var(--primary-orange)] lg:w-auto ${focusStyles} ${isActive ? 'text-[var(--primary-orange)]' : 'text-[var(--text-light)]'}`}
+                    >
+                      {section.name}
+                    </Link>
+                  </li>
+                );
+              }
 
               return (
                 <li
@@ -189,7 +202,7 @@ const Navbar = () => {
                     aria-labelledby={`nav-${section.id}-toggle`}
                     className="space-y-1 pb-3 pl-3 lg:absolute lg:right-0 lg:top-[calc(100%+0.75rem)] lg:z-[60] lg:min-w-56 lg:rounded-2xl lg:border lg:border-orange-100 lg:bg-white lg:p-2 lg:shadow-[0_12px_36px_rgba(26,26,46,0.12)]"
                   >
-                    {section.links.map((link) => (
+                    {section.links?.map((link) => (
                       <li key={link.path}>
                         <NavLink
                           to={link.path}

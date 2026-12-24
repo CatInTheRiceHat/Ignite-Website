@@ -67,14 +67,14 @@ it('finds student-work details from page text even when the summaries have no ma
 
 it('indexes the confirmed partners, partnership possibilities, and the application', () => {
   const partnerships = siteContent.find(page => page.path === '/partnerships')!.text;
-  expect(partnerships).toContain('Bring practical learning to your community.');
+  expect(partnerships).toContain('Bring Practical Learning to Your Community.');
   expect(partnerships).toContain('building free courses in practical life skills.');
   expect(partnerships).toContain('rather than confirmed services or schedules');
   expect(partnerships).toMatch(/^Current Partnerships$/m);
   expect(partnerships).toContain('Doorstop Education');
   expect(partnerships).toContain('Quadron');
   expect(partnerships).not.toContain('Start small. Build together.');
-  expect(partnerships).toContain('Open partnership application');
+  expect(partnerships).toContain('Open Partnership Application');
   expect(partnerships).not.toContain('Our partnership application will be available');
 });
 

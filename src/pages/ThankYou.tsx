@@ -34,13 +34,13 @@ export default function ThankYou() {
     </header>
 
     <section className="thank-you-content" aria-labelledby="thank-you-title">
-      <h1 id="thank-you-title">Your account is ready!</h1>
+      <h1 id="thank-you-title">Your Account Is Ready!</h1>
       <p>Welcome to Ignite! {open ? 'Choose your first course and start with Week 1.' : `Our first six courses open ${COURSE_LAUNCH_DAY}. Come back then to choose one and start with Week 1.`}</p>
       <div className="thank-you-next">
         <p>If you get stuck, ask Sol, the AI mentor inside every course. You can also write to us at <a href="mailto:contact@ignitefindyourfire.org">contact@ignitefindyourfire.org</a>.</p>
       </div>
       {SHOW_REFERRAL_REWARDS && REFERRAL_PORTAL_URL && <div className="thank-you-refer" id="refer">
-        <h2>Want free gift cards?</h2>
+        <h2>Want Free Gift Cards?</h2>
         <p>Share your Ignite link. Every student who joins through it counts toward gift cards worth up to $340.</p>
         <ul className="thank-you-tiers" aria-label="A few of the rewards">
           {REFERRAL_TIERS.map(([students, reward]) => <li key={students}><b>{reward}</b> for {students} students</li>)}

@@ -8,7 +8,7 @@ const PartnershipApplication = () => {
     <section id="partnership-application" tabIndex={-1} className="scroll-mt-44 rounded-t-[4rem] bg-white py-24 focus:outline-none" aria-labelledby="partnership-application-heading">
       <div className="mx-auto max-w-5xl px-4">
         <div className="mx-auto max-w-3xl text-center">
-          <h2 id="partnership-application-heading" className="text-balance font-rammetto text-3xl/[1.4] text-[var(--primary-orange)] sm:text-4xl/[1.4] md:text-5xl/[1.4]">Let’s explore a partnership.</h2>
+          <h2 id="partnership-application-heading" className="text-balance font-rammetto text-3xl/[1.4] text-[var(--primary-orange)] sm:text-4xl/[1.4] md:text-5xl/[1.4]">Let’s Explore a Partnership.</h2>
           <p className="mt-8 text-lg leading-relaxed text-[var(--text-light)] md:text-xl">
             You don’t need a polished proposal or an established organization to reach out. Tell us what you have in mind, who it would help, and how we could work together.
           </p>
@@ -22,7 +22,7 @@ const PartnershipApplication = () => {
               ) : null}
               <div className="flex justify-center">
                 <a href={form.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-[var(--primary-orange)] px-6 py-4 text-white shadow-button-depth transition-all hover:bg-[var(--primary-orange-dark)] motion-safe:hover:scale-105 motion-safe:active:scale-95 sm:px-8 font-sans font-bold text-button">
-                  Open partnership application
+                  Open Partnership Application
                   <RedirectArrow />
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>

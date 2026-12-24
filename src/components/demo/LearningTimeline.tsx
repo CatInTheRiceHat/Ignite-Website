@@ -10,7 +10,7 @@ interface TimelineStep {
 
 export default function LearningTimeline({ weekNumber, steps, currentId }: { weekNumber: number; steps: readonly TimelineStep[]; currentId?: string }) {
   return <section className="demo-timeline" aria-labelledby="demo-timeline-title">
-    <h2 id="demo-timeline-title">Week {weekNumber} timeline</h2>
+    <h2 id="demo-timeline-title">Week {weekNumber} Timeline</h2>
     <p>Explore each part of the week and return whenever you need to.</p>
     <nav aria-label="Sample week timeline"><ol>
       {steps.map((step, index) => <li key={step.id}>

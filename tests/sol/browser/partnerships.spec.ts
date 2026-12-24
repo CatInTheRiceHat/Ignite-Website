@@ -10,7 +10,7 @@ test('partnerships is reachable from header navigation and footer', async ({ pag
   await page.locator('nav').getByRole('link', { name: 'Partnerships', exact: true }).filter({ visible: true }).click();
   await expect(page).toHaveURL(/\/partnerships$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Partnerships');
-  await expect(page.getByRole('heading', { name: 'Bring practical learning to your community.', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Bring Practical Learning to Your Community.', exact: true })).toBeVisible();
   await expect(page).toHaveTitle('Partnerships | Ignite Education');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://ignitefindyourfire.org/partnerships');
   await expect(page.locator('footer').getByRole('link', { name: 'Partnerships', exact: true })).toHaveAttribute('href', '/partnerships');
@@ -29,10 +29,10 @@ test('partnership calls to action link directly to the application form', async 
   await expect(cta).toHaveAttribute('href', 'https://forms.gle/6Zte2NF4fbWj2Y7W9');
   await expect(cta).toHaveAttribute('target', '_blank');
   await expect(cta).toHaveAttribute('rel', 'noopener noreferrer');
-  const application = page.getByRole('region', { name: 'Let’s explore a partnership.' });
+  const application = page.getByRole('region', { name: 'Let’s Explore a Partnership.' });
   await expect(application).not.toContainText('Our partnership application will be available here once it’s ready.');
   await expect(application.locator('iframe')).toHaveCount(0);
-  const alternative = application.getByRole('link', { name: /Open partnership application/ });
+  const alternative = application.getByRole('link', { name: /Open Partnership Application/ });
   await expect(alternative).toHaveAttribute('href', 'https://forms.gle/6Zte2NF4fbWj2Y7W9');
   await expect(alternative).toHaveAttribute('target', '_blank');
   await expect(page.getByRole('heading', { name: 'Current Partnerships', exact: true })).toHaveCount(1);

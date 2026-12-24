@@ -7,7 +7,7 @@ export default function AboutVideo() {
   const [started, setStarted] = useState(false);
   return (
     <section className="px-4 py-16 md:py-24" aria-labelledby="video-heading">
-      <h2 id="video-heading" className="text-balance text-center font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-5xl/[1.35]">Ignite in two and a half minutes</h2>
+      <h2 id="video-heading" className="text-balance text-center font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-5xl/[1.35]">Ignite in Two and a Half Minutes</h2>
       <div className="relative mx-auto mt-10 aspect-video max-w-5xl overflow-hidden rounded-[2rem] bg-[var(--text-charcoal)] shadow-xl">
         <video ref={video} src="/video/ignite.mp4" poster="/video/ignite-poster.webp" controls={started} preload="none" playsInline onPlay={() => setStarted(true)} aria-label="Who we are, how the courses work and how Sol keeps students safe. The captions are part of the video." className="h-full w-full" />
         {!started && (

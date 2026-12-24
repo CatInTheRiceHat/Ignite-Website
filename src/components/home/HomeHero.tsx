@@ -38,9 +38,11 @@ export default function HomeHero({ play }: { play: boolean }) {
     let left = false;
     // Never keep the title waiting for a slow download.
     const late = window.setTimeout(() => setScene((now) => (now === 'loading' ? '3d' : now)), 3500);
-    void import('./campScene').then(({ createCamp }) => {
+    void import('./campScene').then(async ({ createCamp }) => {
       if (left || !canvas.current) return;
-      camp.current = createCamp(canvas.current);
+      const built = await createCamp(canvas.current);
+      if (left) { built.dispose(); return; }
+      camp.current = built;
       if (mayLight.current) camp.current.light();
       setScene('3d');
     }).catch(() => { if (!left) setScene('painted'); });
@@ -53,7 +55,7 @@ export default function HomeHero({ play }: { play: boolean }) {
   }, [still]);
   useMotionValueEvent(scrollYProgress, 'change', (amount) => camp.current?.scroll(amount));
   return (
-    <motion.section ref={section} initial={still ? false : 'dark'} animate={state} className="relative isolate flex min-h-[max(38rem,calc(100svh-9rem))] md:min-h-[max(34rem,calc(100svh-9rem))] flex-col items-center justify-between overflow-hidden bg-[#1b1645] px-4 pb-24 pt-7 text-center md:pb-8 md:pt-7">
+    <motion.section ref={section} initial={still ? false : 'dark'} animate={state} className="relative isolate flex min-h-[max(38rem,calc(100svh-9rem))] md:min-h-[max(34rem,calc(100svh-9rem))] flex-col items-center justify-between overflow-hidden bg-[#1b1645] px-4 pb-24 pt-16 text-center md:pb-8 md:pt-[min(6.5rem,11svh)]">
       {scene !== 'painted' && <canvas ref={canvas} aria-hidden="true" className={`absolute inset-0 h-full w-full transition-opacity duration-500 [touch-action:pan-y] ${scene === '3d' ? 'opacity-100' : 'opacity-0'}`} />}
       {scene === 'painted' && <motion.div aria-hidden="true" style={still ? undefined : { y: drift }} className="absolute inset-0 -z-10 [container-type:size]">
         {/* As wide or as tall as it must be to cover the section, so the glow always sits on the painted fire. */}
@@ -71,11 +73,11 @@ export default function HomeHero({ play }: { play: boolean }) {
         </div>
       </motion.div>}
       <div className="pointer-events-none relative w-full">
-        <h1 aria-label="Find Your Fire. Build Skills for Life." className="font-rammetto md:whitespace-nowrap leading-[1.14] [font-size:min(12.6vw,7.4svh)] text-white drop-shadow-[0_5px_0_rgb(26_26_46/0.55)] md:leading-[1.12] md:[font-size:min(7.5vw,12.6svh)]">
+        <h1 aria-label="Find Your Fire. Build Skills for Life." className="font-rammetto md:whitespace-nowrap leading-[1.14] [font-size:min(12.6vw,6.9svh)] text-white drop-shadow-[0_5px_0_rgb(26_26_46/0.55)] md:leading-[1.12] md:[font-size:min(7.2vw,10.6svh)]">
           {words.map((line, row) => (
             <span key={line[0]} aria-hidden="true" className="block">
               {line.map((word, i) => (
-                <motion.span key={word} variants={{ dark: { opacity: 0, y: 60, scale: 0.8 }, lit: { opacity: 1, y: 0, scale: 1, transition: { type: 'spring', stiffness: 170, damping: 14, delay: 1.5 + (row * 3 + i) * 0.12 } } }} className={`inline-block ${i < line.length - 1 ? 'mr-[0.26em]' : ''} ${word === 'Fire.' ? 'text-[#FFA45F] [text-shadow:0_0_0.5em_rgb(240_123_42/0.9)]' : ''}`}>{word}</motion.span>
+                <motion.span key={word} variants={{ dark: { opacity: 0, y: 60, scale: 0.8 }, lit: { opacity: 1, y: 0, scale: 1, transition: { type: 'spring', stiffness: 170, damping: 14, delay: 1.5 + (row * 3 + i) * 0.12 } } }} className={`inline-block ${i < line.length - 1 ? 'mr-[0.26em]' : ''}`}>{word}</motion.span>
               ))}
             </span>
           ))}

@@ -1,13 +1,13 @@
 import type { DemoQuestion } from './questions';
 
 export const parts = [
-  { id: 'learn', title: 'What are boundaries?', kind: 'Lesson & examples', detail: 'Learn the five types, explore clear limits, and try four worked examples.' },
-  { id: 'warmup', title: 'Try it out', kind: 'Opening practice · 10 questions', detail: 'Work through everyday situations at your own pace, using hints and feedback whenever you need them.' },
-  { id: 'friends', title: 'Meet the friend group', kind: 'Character cards', detail: 'Meet Priya, Marcus, Ella and Dev, and consider their perspectives.' },
+  { id: 'learn', title: 'What Are Boundaries?', kind: 'Lesson & examples', detail: 'Learn the five types, explore clear limits, and try four worked examples.' },
+  { id: 'warmup', title: 'Try It Out', kind: 'Opening practice · 10 questions', detail: 'Work through everyday situations at your own pace, using hints and feedback whenever you need them.' },
+  { id: 'friends', title: 'Meet the Friend Group', kind: 'Character cards', detail: 'Meet Priya, Marcus, Ella and Dev, and consider their perspectives.' },
   { id: 'case', title: 'The Borrowed Hoodie', kind: 'Applied activity', detail: 'Use details from the story to explain what happened, then review your written responses against the criteria.' },
-  { id: 'types', title: 'Which boundary is it?', kind: 'Practice · 5 questions', detail: 'Practice recognizing physical, emotional, time, belongings and digital boundaries.' },
-  { id: 'choices', title: 'Limits that protect your needs', kind: 'Practice · 5 questions', detail: 'Think about context, privacy, clear limits and other people’s choices.' },
-  { id: 'final', title: 'Week 1 assessment', kind: 'Assessment · 10 questions', detail: 'Use what you have learned to answer questions about new situations, then review the explanations for any answers you want to change.' },
+  { id: 'types', title: 'Which Boundary Is It?', kind: 'Practice · 5 questions', detail: 'Practice recognizing physical, emotional, time, belongings and digital boundaries.' },
+  { id: 'choices', title: 'Limits That Protect Your Needs', kind: 'Practice · 5 questions', detail: 'Think about context, privacy, clear limits and other people’s choices.' },
+  { id: 'final', title: 'Week 1 Assessment', kind: 'Assessment · 10 questions', detail: 'Use what you have learned to answer questions about new situations, then review the explanations for any answers you want to change.' },
   { id: 'finish', title: 'My Boundaries Map', kind: 'Your finished work', detail: 'Create a practical response card and download your week’s work.' },
 ] as const;
 export type PartId = typeof parts[number]['id'];
