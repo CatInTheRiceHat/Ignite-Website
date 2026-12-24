@@ -146,7 +146,7 @@ const Resources = () => (
     <section id="campfires" className="scroll-mt-32 px-4 py-16 md:py-24" aria-labelledby="campfires-heading">
       <div className="mx-auto max-w-7xl">
         <h2 id="campfires-heading" className={`${headingStyles} text-center text-[var(--primary-orange)]`}>Find your people at Campfire</h2>
-        <p className="mx-auto mt-4 max-w-2xl text-center text-xl leading-relaxed text-[var(--text-light)]">Campfire is a moderated forum for high school students.</p>
+        <p className="mx-auto mt-4 max-w-2xl text-center text-xl leading-relaxed text-[var(--text-light)]">Campfire has two separate moderated forums: one for high school students, and one for college students and adults.</p>
         <div className="mt-12 grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <ul className="grid gap-7 sm:grid-cols-2">
             {campfireParts.map(({ icon: Icon, title, text }) => (
