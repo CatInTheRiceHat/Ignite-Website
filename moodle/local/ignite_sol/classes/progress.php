@@ -22,10 +22,10 @@ final class progress {
         return (bool)get_config('local_ignite_sol', 'progress');
     }
 
-    /** The student's progress as plain text, or '' when it is switched off or there is nothing to say. */
+    /** The student's progress as plain text, or '' when staff or the student switched it off or there is nothing to say. */
     public static function describe(int $courseid, int $userid, int $cmid = 0): string {
         global $CFG;
-        if (!self::enabled()) {
+        if (!self::enabled() || !memory::on($userid)) {
             return '';
         }
         try {

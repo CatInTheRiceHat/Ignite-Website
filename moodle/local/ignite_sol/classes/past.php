@@ -22,7 +22,7 @@ final class past {
     /** The student's latest chats in a course, newest first. */
     public static function chats(int $courseid, int $userid): array {
         global $DB;
-        if (!self::enabled()) {
+        if (!self::enabled() || !memory::on($userid)) {
             return [];
         }
         $threads = $DB->get_records_sql("SELECT thread, MAX(timecreated) AS latest, MIN(CASE WHEN status = 'ok' THEN id END) AS firstid
@@ -48,7 +48,7 @@ final class past {
     /** One of the student's own chats, oldest first, or [] when it is not theirs to open. */
     public static function open(int $thread, int $courseid, int $userid): array {
         global $DB;
-        if (!self::enabled() || $thread < 1) {
+        if (!self::enabled() || !memory::on($userid) || $thread < 1) {
             return [];
         }
         $messages = [];

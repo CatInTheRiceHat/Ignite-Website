@@ -15,7 +15,7 @@ require_once($CFG->libdir . '/testing/generator/lib.php');
 require_once($CFG->libdir . '/gradelib.php');
 require_once($CFG->libdir . '/completionlib.php');
 
-use local_ignite_sol\{access, chat, client, past, progress};
+use local_ignite_sol\{access, chat, client, memory, past, progress};
 
 $failures = [];
 $checks = 0;
@@ -136,6 +136,28 @@ check('a chat with a worry is not listed and cannot be opened', !in_array($worry
 $opened = $call('local_ignite_sol_open_chat', ['contextid' => $context->id, 'thread' => $first]);
 check('a chat opens in order', array_column($opened, 'text') === ['What is a need?', 'How am I doing?'] && $opened[0]['answer'] === 'Answer 1');
 check('it carries on with what was said', $ask('And a want?', $first)['thread'] === $first && count(end($sent)['history']) === 4);
+
+// The student's own switch.
+$sheetnow = context_module::instance($sheet->cmid);
+$saved = $DB->count_records('local_ignite_sol_msg', ['userid' => $student->id]);
+$alerts = $DB->count_records('notifications', ['useridto' => $lead->id]);
+check('memory starts on', memory::offered() && memory::on($student->id));
+check('a student can turn it off', $call('local_ignite_sol_memory', ['contextid' => $context->id, 'on' => false]) === false
+    && !memory::on($DB->get_record('user', ['id' => $student->id])->id) && memory::on($friend->id));
+check('then the server lists and opens no past chat', $call('local_ignite_sol_chats', ['contextid' => $context->id]) === []
+    && $call('local_ignite_sol_open_chat', ['contextid' => $context->id, 'thread' => $first]) === []);
+$reply = $ask('What is a want?', 0, $sheetnow);
+check('and Sol still answers, without progress', $reply['status'] === 'ok' && end($sent)['progress'] === '' && end($sent)['history'] === []);
+check('the chat that is open carries on', $ask('Why?', $reply['thread'], $sheetnow)['thread'] === $reply['thread'] && count(end($sent)['history']) === 2);
+$concern = 'urgent';
+$ask('Someone hurt me', 0, $sheetnow);
+$concern = 'none';
+check('chats are still saved for staff', $DB->count_records('local_ignite_sol_msg', ['userid' => $student->id]) === $saved + 3);
+check('and an urgent worry still alerts the lead', $DB->count_records('notifications', ['useridto' => $lead->id]) === $alerts + 1);
+check('no notice is asked for again', access::acknowledged());
+check('turning it on brings everything back', $call('local_ignite_sol_memory', ['contextid' => $context->id, 'on' => true]) === true
+    && in_array($first, array_column($call('local_ignite_sol_chats', ['contextid' => $context->id]), 'thread'), true)
+    && $ask('And me?', 0, $sheetnow)['status'] === 'ok' && str_contains(end($sent)['progress'], 'Finished 1 of the 4 activities'));
 $DB->delete_records('local_ignite_sol_msg', ['id' => $first]);
 check('it still carries on when its first message has expired', $ask('More', $first)['thread'] === $first);
 \core\session\manager::set_user($DB->get_record('user', ['id' => $friend->id]));

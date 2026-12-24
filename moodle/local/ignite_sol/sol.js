@@ -13,7 +13,7 @@
     }
     var T = data.text;
     var state = {open: false, busy: false, thread: 0, remaining: data.remaining, acknowledged: data.acknowledged,
-        language: data.language || '', greeted: false, past: 0, pending: null, selection: '', range: null, pressing: false};
+        language: data.language || '', greeted: false, past: 0, reopened: false, pending: null, selection: '', range: null, pressing: false};
 
     // Everything Sol or the student writes goes in as text, never as HTML.
     function el(tag, attributes, children) {
@@ -240,6 +240,12 @@
     var pastTitle = el('h3', {tabindex: '-1', text: T.past_title});
     var pastList = el('ul', {});
     var pastNote = el('p', {role: 'status', text: ''});
+    // The student's own switch for Sol's memory. It is in their Preferences too.
+    var memoryBox = el('input', {type: 'checkbox', id: 'ignite-sol-memory', on: {change: function () {
+        remember(memoryBox.checked);
+    }}});
+    memoryBox.checked = data.memory;
+    var memoryError = el('p', {role: 'alert', hidden: true, text: T.memory_error});
     var pastView = data.pastchats ? el('div', {'class': 'ignite-sol-past', hidden: true}, [
         el('div', {'class': 'ignite-sol-row'}, [
             button(T.past_back, 'ignite-sol-chip', function () {
@@ -253,7 +259,8 @@
                 focusInside();
             })
         ]),
-        pastTitle, pastNote, pastList
+        el('label', {'class': 'ignite-sol-memory', 'for': 'ignite-sol-memory'}, [memoryBox, el('span', {text: T.memory})]),
+        memoryError, pastTitle, pastNote, pastList
     ]) : null;
     if (pastButton) {
         pastButton.hidden = !state.acknowledged;
@@ -270,17 +277,49 @@
         log.textContent = '';
         helpCard.hidden = true;
         state.thread = thread;
+        state.reopened = thread > 0;
+    }
+    function remember(on) {
+        // A list that is still loading was asked for under the old choice.
+        state.past += 1;
+        memoryBox.disabled = true;
+        memoryError.hidden = true;
+        call('local_ignite_sol_memory', {contextid: data.contextid, on: on}).then(function (now) {
+            data.memory = now;
+            if (!now && state.reopened) {
+                // An earlier chat is not carried on with once memory is off.
+                begin(0);
+                say('sol', T.greeting);
+            }
+        }, function () {
+            memoryError.hidden = false;
+        }).then(function () {
+            memoryBox.checked = data.memory;
+            memoryBox.disabled = false;
+            if (!pastView.hidden) {
+                listPast();
+                memoryBox.focus();
+            }
+        });
     }
     function showPast() {
         if (state.busy) {
             return;
         }
-        var turn = state.past += 1;
         pastView.hidden = false;
         log.hidden = controls.hidden = pastButton.hidden = true;
-        pastList.textContent = '';
-        pastNote.textContent = '…';
+        memoryError.hidden = true;
+        listPast();
         pastTitle.focus();
+    }
+    function listPast() {
+        var turn = state.past += 1;
+        pastList.textContent = '';
+        if (!data.memory) {
+            pastNote.textContent = T.memory_hidden;
+            return;
+        }
+        pastNote.textContent = '…';
         call('local_ignite_sol_chats', {contextid: data.contextid}).then(function (chats) {
             if (turn !== state.past) {
                 return;

@@ -10,6 +10,8 @@
     data.acknowledged = params.get('seen') === '1';
     // The two switches staff have for Sol's memory.
     data.pastchats = params.get('past') !== null;
+    // The student's own switch. ?memory=broken makes saving it fail.
+    data.memory = params.get('memory') !== 'off';
     data.progress = params.get('progress') === '1';
     data.notice = data.progress ? 2 : 1;
     if (params.get('dir') === 'rtl') {
@@ -79,6 +81,12 @@
             setTimeout(function () {
                 if (request.methodname === 'local_ignite_sol_ask' && request.args.message.toLowerCase().indexOf('offline') !== -1) {
                     reject(new TypeError('offline'));
+                    return;
+                }
+                if (request.methodname === 'local_ignite_sol_memory') {
+                    resolve({ok: true, json: function () {
+                        return Promise.resolve([params.get('memory') === 'broken' ? {error: true} : {error: false, data: request.args.on}]);
+                    }});
                     return;
                 }
                 var result = {local_ignite_sol_acknowledge: true, local_ignite_sol_chats: chats,

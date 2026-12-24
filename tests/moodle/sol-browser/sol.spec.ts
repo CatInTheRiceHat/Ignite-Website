@@ -335,3 +335,51 @@ test('the memory switches: off shows neither, and progress is in the notice', as
   await expect(dialog.getByRole('button', { name: 'Past Chats' })).toBeVisible();
   expect((await requests(page))[0].args).toMatchObject({ version: 2 });
 });
+
+test('memory: a student turns it off and on beside their past chats', async ({ page }, info) => {
+  await open(page, '?seen=1&past=1');
+  const dialog = page.getByRole('dialog', { name: 'Sol' });
+  const memory = dialog.getByRole('checkbox', { name: 'Let Sol Remember My Chats and Progress' });
+  await dialog.getByRole('button', { name: 'Past Chats' }).click();
+  await expect(memory).toBeChecked();
+  await dialog.getByRole('button', { name: 'How do I say no to a friend?' }).click();
+  await expect(dialog.getByText('Start with how you feel.')).toBeVisible();
+  await dialog.getByRole('button', { name: 'Past Chats' }).click();
+  await memory.click();
+  await expect(dialog.getByText('Sol\'s memory is off, so your past chats are hidden.', { exact: false })).toBeVisible();
+  await expect(memory).not.toBeChecked();
+  await expect(memory).toBeFocused();
+  await expect(dialog.getByRole('button', { name: 'How do I say no to a friend?' })).toHaveCount(0);
+  expect((await requests(page)).at(-1)).toMatchObject({ methodname: 'local_ignite_sol_memory', args: { on: false } });
+  await page.screenshot({ path: 'test-results/sol-panel-' + info.project.name + '-memory-off.png' });
+  expect((await new AxeBuilder({ page }).include('.ignite-sol-past').analyze()).violations).toEqual([]);
+
+  // The reopened chat is put away, and a new question starts a new one.
+  await dialog.getByRole('button', { name: 'Back' }).click();
+  await expect(dialog.getByText('Start with how you feel.')).toHaveCount(0);
+  const box = dialog.getByPlaceholder('Ask about this lesson');
+  await box.fill('New question');
+  await box.press('Enter');
+  await expect(dialog.getByText('Good question!', { exact: false })).toBeVisible();
+  expect((await requests(page)).at(-1)!.args.thread).toBe(0);
+
+  await dialog.getByRole('button', { name: 'Past Chats' }).click();
+  await memory.click();
+  await expect(dialog.getByRole('button', { name: 'How do I say no to a friend?' })).toBeVisible();
+  // A chat begun today stays open when memory goes off.
+  await memory.click();
+  await expect(memory).not.toBeChecked();
+  await dialog.getByRole('button', { name: 'Back' }).click();
+  await expect(dialog.getByText('Good question!', { exact: false })).toBeVisible();
+});
+
+test('memory: a choice that is not saved says so and goes back', async ({ page }) => {
+  await open(page, '?seen=1&past=1&memory=broken');
+  const dialog = page.getByRole('dialog', { name: 'Sol' });
+  const memory = dialog.getByRole('checkbox', { name: 'Let Sol Remember My Chats and Progress' });
+  await dialog.getByRole('button', { name: 'Past Chats' }).click();
+  await memory.click();
+  await expect(dialog.getByText('That was not saved. Please try again.')).toBeVisible();
+  await expect(memory).toBeChecked();
+  await expect(dialog.getByRole('button', { name: 'How do I say no to a friend?' })).toBeVisible();
+});

@@ -14,7 +14,8 @@ final class panel {
         'simpler', 'example', 'translate', 'toolbar', 'strength', 'improve', 'question', 'revise', 'person', 'helpnow',
         'help_title', 'help_fallback', 'help_directory', 'remaining', 'disclaimer', 'error_limited', 'error_paused',
         'error_unavailable', 'error_refused', 'error_toolong', 'error_needslanguage', 'error_nodraft', 'error_nopage',
-        'past', 'past_title', 'past_note', 'past_none', 'past_error', 'past_back', 'past_new', 'past_again'];
+        'past', 'past_title', 'past_note', 'past_none', 'past_error', 'past_back', 'past_new', 'past_again',
+        'memory', 'memory_hidden', 'memory_error'];
 
     public static function footer(\core\hook\output\before_footer_html_generation $hook): void {
         global $OUTPUT, $PAGE, $USER;
@@ -42,6 +43,8 @@ final class panel {
             'notice' => access::notice(),
             'progress' => progress::enabled(),
             'pastchats' => past::enabled(),
+            // The student's own choice. The server keeps to it whatever the page says.
+            'memory' => memory::on((int)$USER->id),
             'language' => (string)get_user_preferences('local_ignite_sol_lang', ''),
             'languages' => chat::LANGUAGES,
             'assignment' => $assignment,
