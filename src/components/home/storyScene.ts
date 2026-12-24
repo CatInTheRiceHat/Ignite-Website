@@ -13,6 +13,12 @@ import { at, busyBooks, schoolBooks, through } from './storyTimeline';
 // Everything follows on springs, so books land with weight. Tap a book or Sol, or drag to look around.
 /** The page's own dark navy (--text-charcoal), so the scene has no edges. */
 const NAVY = '#1a1a2e';
+/** Each kind of book has one main color, in darker and lighter shades: school is red, ours are orange and the busy high school ones are blue. */
+const COVERS = {
+  school: ['#c8323a', '#9c2233', '#dc4a4c', '#b02a35'],
+  ours: ['#f07b2a', '#fba63f', '#e8692a', '#f79433'],
+  busy: ['#2c6bd0', '#5ba3f0', '#1f479c', '#7dbbf7', '#2a59b4'],
+};
 /** Where our books wait in the dark, outside the light. */
 const DARK = new Vector3(6.8, 2.6, -2.4);
 const THICK = 0.6;
@@ -219,9 +225,9 @@ export async function createStory(canvas: HTMLCanvasElement): Promise<Story> {
     scene.add(body);
     return { kind, index, body, tag, skins, x: new Spring(0, 90, 12), y: new Spring(12, 120, 13), z: new Spring(0, 90, 12), spin: new Spring(0, 70, 7), tip: new Spring(0, 90, 6), up: 0, turn: new Quaternion(), shown: false, spot: new Sphere(new Vector3(), 1.15) };
   };
-  const school = schoolBooks.map((text, i) => makeBook('school', i, text, '#5c9a63', '#e6dcc6'));
-  const ours = whyFacts.map((fact, i) => makeBook('ours', i, fact.book, ['#f07b2a', '#f59a3c', '#e8602c', '#f3872f'][i], '#fff3dc', fact.id));
-  const busy = busyBooks.map((text, i) => makeBook('busy', i, text, ['#5f5b80', '#4b5878', '#6b5470', '#46566b', '#57496b'][i], '#cfcad6'));
+  const school = schoolBooks.map((text, i) => makeBook('school', i, text, COVERS.school[i], '#e6dcc6'));
+  const ours = whyFacts.map((fact, i) => makeBook('ours', i, fact.book, COVERS.ours[i], '#fff3dc', fact.id));
+  const busy = busyBooks.map((text, i) => makeBook('busy', i, text, COVERS.busy[i], '#cfcad6'));
   ours.forEach((book) => book.skins[0].emissive.set('#f07b2a'));
   const books = [...school, ...ours, ...busy];
   const leanings = books.map(() => (random() - 0.5) * 0.17);

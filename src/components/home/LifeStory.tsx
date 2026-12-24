@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'framer-motion';
-import { ChevronsDown } from 'lucide-react';
+import { animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'framer-motion';
+import { ArrowLeft, ArrowRight, ChevronsDown } from 'lucide-react';
 import { whyFacts } from '../../data/why';
 import { ENROLL_PATH } from '../../lib/links';
 import FounderQuote from '../program/FounderQuote';
@@ -21,15 +21,18 @@ const chapters: { label: string; from: Part }[] = [{ label: 'School', from: 'sch
 
 type Progress = { p: MotionValue<number> };
 
-function Panel({ p, part, children }: Progress & { part: Part; children: ReactNode }) {
+/** `flip` is 1 while an arrow turns the story, so the words move sideways, and 0 while someone scrolls, so they move up. */
+function Panel({ p, flip, part, children }: Progress & { flip: MotionValue<number>; part: Part; children: ReactNode }) {
   const from = at(part);
   const to = at(part, 1);
   const first = part === names[0];
   const last = part === names[names.length - 1];
   const opacity = useTransform(p, [from - 0.002, from + 0.01, to - 0.012, to - 0.002], [first ? 1 : 0, 1, 1, last ? 1 : 0]);
-  const y = useTransform(p, [from - 0.002, from + 0.01, to - 0.012, to - 0.002], [first ? 0 : 50, 0, 0, last ? 0 : -50]);
+  const shift = useTransform(p, [from - 0.002, from + 0.01, to - 0.012, to - 0.002], [first ? 0 : 50, 0, 0, last ? 0 : -50]);
+  const x = useTransform([shift, flip], ([by, turned]: number[]) => by * turned * 2);
+  const y = useTransform([shift, flip], ([by, turned]: number[]) => by * (1 - turned));
   const visibility = useTransform(opacity, (value) => (value > 0.01 ? 'visible' : 'hidden'));
-  return <motion.div style={{ opacity, y, visibility }} className="absolute inset-x-0 top-0 md:top-1/2"><div className="md:-translate-y-1/2 xl:[&_figure]:max-w-[37.5rem] xl:[&_p]:max-w-[37.5rem]">{children}</div></motion.div>;
+  return <motion.div style={{ opacity, x, y, visibility }} className="absolute inset-x-0 top-0 md:top-1/2"><div className="md:-translate-y-1/2 xl:[&_figure]:max-w-[37.5rem] xl:[&_p]:max-w-[37.5rem]">{children}</div></motion.div>;
 }
 
 const heading = 'text-balance font-rammetto text-3xl/[1.3] text-white [@media(max-width:767px)_and_(max-height:719px)]:text-2xl/[1.3] md:text-5xl/[1.3] [@media(min-width:1280px)_and_(min-height:760px)]:text-6xl/[1.25]';
@@ -70,14 +73,34 @@ const Buttons = () => (
   </div>
 );
 
-function Chapters({ p, go }: Progress & { go: (part: Part) => void }) {
-  const [now, setNow] = useState(0);
-  useMotionValueEvent(p, 'change', (value) => setNow(chapters.reduce((found, chapter, i) => (value >= at(chapter.from) - 0.004 ? i : found), 0)));
+/** The part of the story at a point of the scroll. */
+const partAt = (value: number) => names.reduce((found, part, i) => (value >= at(part) - 0.004 ? i : found), 0);
+/** Where the arrows stop: late enough in a part that its animation has played, and just before its words leave. */
+const rest = (i: number) => (i === 0 ? 0 : at(names[i], 1) - (i === names.length - 1 ? 0.004 : 0.014));
+
+function Arrow({ by, off, turn }: { by: 1 | -1; off: boolean; turn: (by: 1 | -1) => void }) {
+  const Icon = by === 1 ? ArrowRight : ArrowLeft;
   return (
-    <nav aria-label="Parts of this story" className="absolute inset-x-0 top-[9rem] z-40 mx-auto flex max-w-7xl [@media(max-width:767px)_and_(max-height:719px)]:hidden justify-center gap-2 px-3 md:bottom-7 md:top-auto md:justify-start md:px-5">
+    <button type="button" aria-label={by === 1 ? 'Next part of the story' : 'Previous part of the story'} aria-disabled={off} onClick={() => { if (!off) turn(by); }} className={`absolute top-full mt-3 grid h-11 w-11 shrink-0 place-items-center rounded-full border-2 border-white bg-[var(--text-charcoal)] text-white transition-colors md:static md:mt-0 ${by === 1 ? 'right-3' : 'left-3'} ${off ? 'cursor-default opacity-40' : '[@media(hover:hover)]:hover:bg-white [@media(hover:hover)]:hover:text-[var(--text-charcoal)]'}`}>
+      <Icon aria-hidden="true" className="h-5 w-5" />
+    </button>
+  );
+}
+
+function Chapters({ p, go, turn }: Progress & { go: (part: Part) => void; turn: (by: 1 | -1) => void }) {
+  const [now, setNow] = useState(0);
+  const [part, setPart] = useState(0);
+  useMotionValueEvent(p, 'change', (value) => {
+    setNow(chapters.reduce((found, chapter, i) => (value >= at(chapter.from) - 0.004 ? i : found), 0));
+    setPart(partAt(value));
+  });
+  return (
+    <nav aria-label="Parts of this story" className="absolute inset-x-0 top-[9rem] z-40 mx-auto flex max-w-7xl justify-center gap-2 px-3 md:bottom-7 md:top-auto md:justify-start md:px-5">
+      <Arrow by={-1} off={part === 0} turn={turn} />
       {chapters.map((chapter, i) => (
-        <button key={chapter.label} type="button" aria-current={now === i ? 'step' : undefined} onClick={() => go(chapter.from)} className={`min-h-11 whitespace-nowrap rounded-full px-4 text-base font-bold transition-colors sm:px-6 md:text-lg ${now === i ? 'bg-white text-[var(--text-charcoal)]' : 'bg-[rgb(21_16_42/0.6)] text-white hover:bg-[rgb(21_16_42/0.85)]'}`}>{chapter.label}</button>
+        <button key={chapter.label} type="button" aria-current={now === i ? 'step' : undefined} onClick={() => go(chapter.from)} className={`min-h-11 whitespace-nowrap rounded-full px-4 text-base font-bold transition-colors [@media(max-width:767px)_and_(max-height:719px)]:hidden sm:px-6 md:px-4 lg:px-6 lg:text-lg ${now === i ? 'bg-white text-[var(--text-charcoal)]' : 'bg-[rgb(21_16_42/0.6)] text-white hover:bg-[rgb(21_16_42/0.85)]'}`}>{chapter.label}</button>
       ))}
+      <Arrow by={1} off={part === names.length - 1} turn={turn} />
     </nav>
   );
 }
@@ -100,6 +123,54 @@ function Scroller({ play, onFail }: { play: boolean; onFail: () => void }) {
   const [calm, setCalm] = useState(false);
   const { scrollYProgress } = useScroll({ target: section, offset: ['start start', 'end end'] });
   const p = useSpring(scrollYProgress, { stiffness: 260, damping: 42, restDelta: 0.0001 });
+  const flip = useMotionValue(0);
+  /** The part an arrow is on its way to, so quick presses add up. */
+  const aim = useRef<number | null>(null);
+  const glide = useRef<ReturnType<typeof animate> | null>(null);
+
+  /** Ends a turn, also one that is still going. */
+  const halt = useCallback(() => {
+    glide.current?.stop();
+    aim.current = null;
+    flip.set(0);
+  }, [flip]);
+
+  const turn = useCallback((by: 1 | -1) => {
+    const element = section.current;
+    if (!element) return;
+    const next = Math.min(names.length - 1, Math.max(0, (aim.current ?? partAt(scrollYProgress.get())) + by));
+    const top = element.getBoundingClientRect().top + window.scrollY;
+    glide.current?.stop();
+    aim.current = next;
+    flip.set(1);
+    glide.current = animate(window.scrollY, top + (element.offsetHeight - window.innerHeight) * rest(next), {
+      duration: 1.8, ease: [0.25, 0.6, 0.35, 1],
+      onUpdate: (y) => window.scrollTo({ top: y, behavior: 'instant' }),
+      onComplete: halt,
+    });
+  }, [flip, halt, scrollYProgress]);
+
+  // The left and right arrow keys turn the story while it fills the screen. Scrolling by hand always takes over.
+  useEffect(() => {
+    const press = (event: KeyboardEvent) => {
+      const by = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+      const box = section.current?.getBoundingClientRect();
+      if (!by || !box || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (box.top > window.innerHeight * 0.4 || box.bottom < window.innerHeight * 0.8) return;
+      if (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable], [role="dialog"]')) return;
+      event.preventDefault();
+      turn(by);
+    };
+    window.addEventListener('keydown', press);
+    window.addEventListener('wheel', halt, { passive: true });
+    window.addEventListener('touchmove', halt, { passive: true });
+    return () => {
+      halt();
+      window.removeEventListener('keydown', press);
+      window.removeEventListener('wheel', halt);
+      window.removeEventListener('touchmove', halt);
+    };
+  }, [halt, turn]);
 
   // On a tall screen the story is close to the top, and building it would make the home opening stutter.
   // So it waits for the opening to end, or for the first scroll.
@@ -143,10 +214,12 @@ function Scroller({ play, onFail }: { play: boolean; onFail: () => void }) {
   const go = (part: Part) => {
     const element = section.current;
     if (!element) return;
+    halt();
     const top = element.getBoundingClientRect().top + window.scrollY;
     window.scrollTo({ top: top + (element.offsetHeight - window.innerHeight) * (at(part, part === 'school' ? 0 : 0.12)), behavior: 'auto' });
   };
   const skip = () => {
+    halt();
     const element = section.current;
     if (element) window.scrollTo({ top: element.getBoundingClientRect().bottom + window.scrollY - 120, behavior: 'auto' });
   };
@@ -157,22 +230,22 @@ function Scroller({ play, onFail }: { play: boolean; onFail: () => void }) {
     <section ref={section} className="relative h-[1010vh] bg-[var(--text-charcoal)]" aria-labelledby="why-heading">
       <div className="sticky top-0 h-svh overflow-hidden">
         <canvas ref={canvas} aria-hidden="true" className={`absolute inset-0 h-full w-full transition-opacity duration-700 [touch-action:pan-y] ${drawn ? 'opacity-100' : 'opacity-0'}`} />
-        <Chapters p={p} go={go} />
+        <Chapters p={p} go={go} turn={turn} />
         <Skip p={p} skip={skip} />
         <div className="pointer-events-none relative mx-auto grid h-full max-w-7xl grid-cols-[minmax(0,1fr)] grid-rows-[1fr_auto] px-5 pt-48 [@media(max-width:767px)_and_(max-height:719px)]:pt-36 md:grid-cols-2 md:grid-rows-1 md:gap-10 md:pt-36 xl:grid-cols-[3fr_2fr]">
           <div className="relative row-start-2 h-[22.5rem] [@media(max-width:767px)_and_(max-height:719px)]:h-[21.5rem] md:row-start-1 md:h-auto">
-            <Panel p={p} part="school">{title('school')}{words.school}<p className={body}>Keep scrolling.</p></Panel>
-            <Panel p={p} part="gaps">{title('gaps')}{words.gaps}</Panel>
-            {whyFacts.map((fact, i) => <Panel key={fact.id} p={p} part={`fact${i}` as Part}><Fact fact={fact} /></Panel>)}
-            <Panel p={p} part="ai">{title('ai')}{words.ai}</Panel>
-            <Panel p={p} part="left">{title('left')}{words.left}</Panel>
-            {pairs.map((pair, i) => <Panel key={pair.ai} p={p} part={`pair${i}` as Part}><Pair pair={pair} /></Panel>)}
-            <Panel p={p} part="lasting"><FounderQuote quote="lasting" onDark /></Panel>
-            <Panel p={p} part="when">{title('when')}{words.when}</Panel>
-            <Panel p={p} part="late">{title('late')}{words.late}</Panel>
-            <Panel p={p} part="tired"><FounderQuote quote="athlete" onDark /></Panel>
-            <Panel p={p} part="early">{title('early')}{words.early}</Panel>
-            <Panel p={p} part="end">{title('end')}{words.end}<Buttons /></Panel>
+            <Panel p={p} flip={flip} part="school">{title('school')}{words.school}<p className={body}>Keep scrolling, or use the arrows.</p></Panel>
+            <Panel p={p} flip={flip} part="gaps">{title('gaps')}{words.gaps}</Panel>
+            {whyFacts.map((fact, i) => <Panel key={fact.id} p={p} flip={flip} part={`fact${i}` as Part}><Fact fact={fact} /></Panel>)}
+            <Panel p={p} flip={flip} part="ai">{title('ai')}{words.ai}</Panel>
+            <Panel p={p} flip={flip} part="left">{title('left')}{words.left}</Panel>
+            {pairs.map((pair, i) => <Panel key={pair.ai} p={p} flip={flip} part={`pair${i}` as Part}><Pair pair={pair} /></Panel>)}
+            <Panel p={p} flip={flip} part="lasting"><FounderQuote quote="lasting" onDark /></Panel>
+            <Panel p={p} flip={flip} part="when">{title('when')}{words.when}</Panel>
+            <Panel p={p} flip={flip} part="late">{title('late')}{words.late}</Panel>
+            <Panel p={p} flip={flip} part="tired"><FounderQuote quote="athlete" onDark /></Panel>
+            <Panel p={p} flip={flip} part="early">{title('early')}{words.early}</Panel>
+            <Panel p={p} flip={flip} part="end">{title('end')}{words.end}<Buttons /></Panel>
           </div>
         </div>
       </div>
