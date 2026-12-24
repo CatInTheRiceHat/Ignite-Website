@@ -87,6 +87,8 @@ const flameShader = `
 const plainVertex = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }';
 
 export interface Camp {
+  /** Resolves when the first picture is drawn. */
+  ready: Promise<void>;
   /** 0 to 1: how far the page has scrolled past the opening. */
   scroll: (amount: number) => void;
   light: () => void;
@@ -284,12 +286,15 @@ export function createCamp(canvas: HTMLCanvasElement): Camp {
   const reach = new Sphere(seat.clone().setY(seat.y + 0.95), 0.95);
   let sol: SolModel | null = null;
   let mood = 0;
-  loadSol().then((model) => {
+  loadSol().then(async (model) => {
+    model.root.position.copy(seat);
+    model.root.scale.setScalar(0.9);
+    if (!gone) await renderer.compileAsync(model.root, camera, scene);
     if (gone) { model.dispose(); return; }
     sol = model;
-    sol.root.position.copy(seat);
-    sol.root.scale.setScalar(0.9);
     scene.add(sol.root);
+    // Before the fire is lit nothing else draws, so draw Sol once now.
+    if (drawn && started === null) renderer.render(scene, camera);
   }).catch(() => { /* The camp still works without Sol. */ });
 
   // Camera
@@ -327,6 +332,7 @@ export function createCamp(canvas: HTMLCanvasElement): Camp {
   let frame = 0;
   let onScreen = true;
   let gone = false;
+  let drawn = false;
   const ease = (x: number) => { const t = MathUtils.clamp(x, 0, 1); return t * t * t * (t * (t * 6 - 15) + 10); };
   const draw = (now: number) => {
     frame = 0;
@@ -385,11 +391,12 @@ export function createCamp(canvas: HTMLCanvasElement): Camp {
     renderer.render(scene, camera);
     ask();
   };
-  const ask = () => { if (!frame && !gone && onScreen && !document.hidden) frame = requestAnimationFrame(draw); };
+  // Nothing moves before the fire is lit, so nothing is drawn again until then.
+  const ask = () => { if (!frame && !gone && drawn && started !== null && onScreen && !document.hidden) frame = requestAnimationFrame(draw); };
   const wake = () => { last = performance.now(); ask(); };
 
   const watch = new IntersectionObserver((entries) => { onScreen = entries[entries.length - 1].isIntersecting; if (onScreen) wake(); });
-  const measure = new ResizeObserver(() => { resize(); renderer.render(scene, camera); });
+  const measure = new ResizeObserver(() => { resize(); if (drawn) renderer.render(scene, camera); });
   const ray = new Raycaster();
   const overSol = (event: PointerEvent) => {
     const box = canvas.getBoundingClientRect();
@@ -415,12 +422,18 @@ export function createCamp(canvas: HTMLCanvasElement): Camp {
   camera.position.copy(from);
   camera.lookAt(fromLook);
   camera.updateMatrixWorld();
-  renderer.render(scene, camera);
-  wake();
+  // The graphics card gets everything ready in the background, so the page does not freeze.
+  const ready = renderer.compileAsync(scene, camera).then(() => {
+    if (gone) return;
+    drawn = true;
+    renderer.render(scene, camera);
+    wake();
+  });
 
   return {
+    ready,
     scroll: (amount) => { scrolled = amount; },
-    light: () => { if (started === null) started = clock; },
+    light: () => { if (started === null) { started = clock; wake(); } },
     dispose: () => {
       gone = true;
       cancelAnimationFrame(frame);

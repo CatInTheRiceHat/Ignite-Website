@@ -14,7 +14,8 @@ const words = [['Find', 'Your', 'Fire.'], ['Build', 'Skills', 'for', 'Life.']];
  * more fires light up across the hills. The camp is drawn in 3D (campScene.ts). The painted camp
  * stands in for people who turned motion off and for browsers that cannot draw it.
  * The words stay in the sky and the buttons on the ground, so nothing covers Sol.
- * `play` holds the opening back while something else covers the page.
+ * `play` holds the opening back while something else covers the page. The camp takes a lot of work to
+ * build, so it also waits until that cover has finished opening, or has faded away.
  */
 export default function HomeHero({ play }: { play: boolean }) {
   const section = useRef<HTMLElement>(null);
@@ -25,6 +26,7 @@ export default function HomeHero({ play }: { play: boolean }) {
   const camp = useRef<Camp | null>(null);
   const [scene, setScene] = useState<'loading' | '3d' | 'painted'>('loading');
   const mayLight = useRef(false);
+  const [build, setBuild] = useState(play);
   const state = still || (play && scene !== 'loading') ? 'lit' : 'dark';
 
   // The camp can finish loading before or after the title appears, so both of them light the fire.
@@ -34,7 +36,14 @@ export default function HomeHero({ play }: { play: boolean }) {
   }, [state]);
 
   useEffect(() => {
+    if (build) return;
+    const timer = window.setTimeout(() => setBuild(true), play ? 500 : 5000);
+    return () => window.clearTimeout(timer);
+  }, [build, play]);
+
+  useEffect(() => {
     if (still) { setScene('painted'); return; }
+    if (!build) return;
     let left = false;
     // Never keep the title waiting for a slow download.
     const late = window.setTimeout(() => setScene((now) => (now === 'loading' ? '3d' : now)), 3500);
@@ -42,7 +51,7 @@ export default function HomeHero({ play }: { play: boolean }) {
       if (left || !canvas.current) return;
       camp.current = createCamp(canvas.current);
       if (mayLight.current) camp.current.light();
-      setScene('3d');
+      return camp.current.ready.then(() => { if (!left) setScene('3d'); });
     }).catch(() => { if (!left) setScene('painted'); });
     return () => {
       left = true;
@@ -50,7 +59,7 @@ export default function HomeHero({ play }: { play: boolean }) {
       camp.current?.dispose();
       camp.current = null;
     };
-  }, [still]);
+  }, [still, build]);
   useMotionValueEvent(scrollYProgress, 'change', (amount) => camp.current?.scroll(amount));
   return (
     <motion.section ref={section} initial={still ? false : 'dark'} animate={state} className="relative isolate flex min-h-[max(38rem,calc(100svh-9rem))] md:min-h-[max(34rem,calc(100svh-9rem))] flex-col items-center justify-between overflow-hidden bg-[#1b1645] px-4 pb-24 pt-7 text-center md:pb-8 md:pt-7">

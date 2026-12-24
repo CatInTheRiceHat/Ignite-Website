@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -22,6 +22,8 @@ export default function SeasonIntro({ onClose }: { onClose: () => void }) {
   const dialog = useRef<HTMLDivElement>(null);
   const close = useRef(onClose);
   close.current = onClose;
+  // The winter scene covers the first embers for good, so they stop there.
+  const [covered, setCovered] = useState(false);
 
   useEffect(() => {
     rememberSeasonIntro();
@@ -45,9 +47,9 @@ export default function SeasonIntro({ onClose }: { onClose: () => void }) {
   const words = season.name.split(' ');
   return createPortal(
     <motion.div ref={dialog} role="dialog" aria-modal="true" aria-labelledby="season-title" tabIndex={-1} exit={{ opacity: 0, scale: 1.08 }} transition={{ duration: 0.45 }} className="fixed inset-0 z-[2147483000] overflow-hidden bg-[var(--text-charcoal)] text-center text-white outline-none">
-      <Embers count={50} />
+      {!covered && <Embers count={50} />}
       {/* The spark: a burst of orange lights the dark screen. */}
-      <motion.div className="absolute inset-0" initial={{ clipPath: 'circle(0% at 50% 50%)' }} animate={{ clipPath: 'circle(80% at 50% 50%)' }} transition={{ delay: 0.35, duration: 0.7, ease: [0.7, 0, 0.2, 1] }}>
+      <motion.div className="absolute inset-0" initial={{ clipPath: 'circle(0% at 50% 50%)' }} animate={{ clipPath: 'circle(80% at 50% 50%)' }} transition={{ delay: 0.35, duration: 0.7, ease: [0.7, 0, 0.2, 1] }} onAnimationComplete={() => setCovered(true)}>
         <motion.img src={season.art} alt="" className="h-full w-full object-cover" initial={{ scale: 1.5 }} animate={{ scale: 1.04 }} transition={{ delay: 0.35, duration: 3.2, ease: [0.1, 0.7, 0.2, 1] }} />
         <div className="absolute inset-0 bg-gradient-to-b from-[rgb(26_26_46/0.78)] via-[rgb(26_26_46/0.42)] to-[rgb(26_26_46/0.82)]" />
         <Embers kind="snow" count={130} />

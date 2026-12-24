@@ -17,9 +17,10 @@ export default function Embers({ kind = 'embers', count = 40, className = 'absol
       speed: 0.03 + Math.random() * 0.07, sway: Math.random() * 6.3,
     }));
     const resize = () => {
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
       width = canvas.clientWidth;
       height = canvas.clientHeight;
+      // At most 4 million pixels, so a large sharp screen does not slow down for a few soft dots.
+      const ratio = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(4e6 / Math.max(1, width * height)));
       canvas.width = width * ratio;
       canvas.height = height * ratio;
       pen.setTransform(ratio, 0, 0, ratio, 0, 0);
