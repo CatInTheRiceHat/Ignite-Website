@@ -331,13 +331,18 @@ final class board {
         }
         // Saved and queued together, so a post never waits for a check that nobody asked for.
         $transaction = $DB->start_delegated_transaction();
-        $id = (int)$DB->insert_record('local_ignite_forum', (object)['userid' => (int)$USER->id, 'parent' => $parentid, 'room' => $room,
+        $id = (int)$DB->insert_record('local_ignite_forum', $row = (object)['userid' => (int)$USER->id, 'parent' => $parentid, 'room' => $room,
             'title' => $parentid ? null : $title, 'topic' => $topic, 'content' => $content, 'state' => $staff ? 'visible' : 'held', 'reason' => null,
             'staff' => (int)$staff, 'pinned' => 0, 'votes' => 0, 'timecreated' => $now, 'timemodified' => $now, 'timeedited' => 0, 'edits' => 0]);
         if (!$staff) {
             check::queue(self::find($id));
         } else if ($pin && !$parentid) {
             self::pin(self::find($id), true);
+            // Everyone gets the prompt of the week. Each room has a copy of its own, so nobody reads the other room's answers.
+            foreach (array_diff(array_keys(self::ROOMS), [$room]) as $other) {
+                $row->room = $other;
+                self::pin(self::find((int)$DB->insert_record('local_ignite_forum', $row)), true);
+            }
         }
         $transaction->allow_commit();
         if ($staff) {

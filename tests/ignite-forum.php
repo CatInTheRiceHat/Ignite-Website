@@ -727,7 +727,8 @@ namespace {
     // Two rooms that never see each other: high schoolers in one, college students and adults in the other.
     $prompts = [];
     be(20);
-    $prompts['high'] = call('post', 0, 'A prompt for high schoolers', '', true)['post']['id'];
+    $prompts['high'] = call('post', 0, 'A prompt for high schoolers', '', false)['post']['id'];
+    call('pin', $prompts['high'], true);
     be(11);
     check('a college student finds a room of their own, with nothing from the high school one', board::room() === 'adult' && call('load', 'new', '', 0)['posts'] === []
         && page::data()['room'] === 'adult' && page::data()['prompt'] === null && !str_contains(page::section(), 'My first post') && str_contains(page::intro(true), 'Network with college students and adults'));
@@ -749,8 +750,18 @@ namespace {
     be(20);
     check('staff look at one room at a time', titles(call('load', 'new', '', 0, 'adult')) === ['Anyone here work in nursing?'] && !in_array('Anyone here work in nursing?', titles(call('load', 'new', '', 0)), true)
         && in_array('My first post', titles(call('load', 'new', '', 0, 'high')), true) && page::data()['room'] === 'high' && page::data(0, 'nowhere')['room'] === 'high');
-    $prompts['adult'] = call('post', 0, 'A prompt for grown-ups', '', true, '', 'adult')['post']['id'];
-    check('each room has a prompt of its own', board::prompt()['id'] === $prompts['high'] && board::prompt('adult')['id'] === $prompts['adult']);
+    $prompts['adult'] = call('post', 0, 'A prompt for grown-ups', '', false, '', 'adult')['post']['id'];
+    call('pin', $prompts['adult'], true);
+    check('the Pin link pins a post in its own room only', board::prompt()['id'] === $prompts['high'] && board::prompt('adult')['id'] === $prompts['adult']);
+    foreach (['high' => 'adult', 'adult' => 'high'] as $here => $there) {
+        $made = call('post', 0, 'For everyone, from ' . $here, 'Say hi', true, 'wins', $here)['post']['id'];
+        [$one, $two] = [board::prompt($here), board::prompt($there)];
+        check('ticking the box posts the prompt in both rooms, from ' . $here, $one['id'] === $made && $two['id'] !== $made && $two['title'] === $one['title'] && $two['content'] === 'Say hi' && $two['topic'] === 'wins'
+            && row($two['id'])->room === $there && (int)$DB->count_records('local_ignite_forum', ['pinned' => 1]) === 2);
+        $answer = call('post', $two['id'], '', 'An answer', false, '', $there)['post']['id'];
+        check('and an answer stays in its room, from ' . $here, row($answer)->room === $there && board::prompt($here)['replies'] === 0 && board::prompt($there)['replies'] === 1);
+        $DB->exec('DELETE FROM local_ignite_forum WHERE id IN (?, ?, ?)', [$one['id'], $two['id'], $answer]);
+    }
     $from = call('post', $network, '', 'Welcome!', false, '', 'high')['post']['id'];
     check('a staff reply stays with its post', row($from)->room === 'adult');
     $request = ['room' => 'adult'];
@@ -975,7 +986,7 @@ namespace {
     check('one prompt at a time, on top and not in the list', board::prompt()['id'] === $second['id'] && board::prompt()['tag'] === 'Ignite Team' && in_array('What are you proud of this week?', titles(call('load', 'new', '', 0)), true)
         && !in_array('New week, new prompt', titles(call('load', 'new', '', 0)), true));
     check('the prompt carries the Monday of its week, and so does the box that pins one', page::data()['text']['prompt'] === 'Weekly Prompt: ' . page::monday(board::prompt()['time'])
-        && page::data()['text']['pin'] === 'Pin it as Weekly Prompt: ' . page::monday(time()));
+        && page::data()['text']['pin'] === 'Pin it as Weekly Prompt: ' . page::monday(time()) . ' in Both Forums');
     $moment = static fn(string $when): int => (new DateTimeImmutable($when, new DateTimeZone('America/Los_Angeles')))->getTimestamp();
     check('a week runs Monday to Sunday in Campfire time', page::monday($moment('2026-12-24 12:00')) === 'December 21' && page::monday($moment('2026-12-21 00:00')) === 'December 21'
         && page::monday($moment('2026-12-27 23:59')) === 'December 21' && page::monday($moment('2026-12-28 00:00')) === 'December 28' && page::monday($moment('2027-01-02 09:00')) === 'December 28');
