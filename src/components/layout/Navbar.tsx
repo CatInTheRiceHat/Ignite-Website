@@ -108,6 +108,13 @@ const Navbar = () => {
     };
   }, [isOpen, openSection]);
 
+  // The Ask Sol button would sit on top of the phone menu's Enroll button, so it steps aside while the menu is open.
+  useEffect(() => {
+    if (!isOpen) return;
+    document.body.dataset.menuOpen = 'true';
+    return () => { delete document.body.dataset.menuOpen; };
+  }, [isOpen]);
+
   return (
     <nav
       ref={navRef}
