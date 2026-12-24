@@ -55,12 +55,12 @@ export default function SkillQuiz() {
               {[0, 1, 2, 3].map((dot) => <span key={dot} className="h-2.5 flex-1 overflow-hidden rounded-full bg-orange-100"><motion.span className="block h-full rounded-full bg-[var(--primary-orange)]" initial={false} animate={{ width: step > dot ? '100%' : '0%' }} transition={{ duration: 0.35 }} /></span>)}
             </div>
             <AnimatePresence mode="wait" initial={false}>
-              <motion.div key={step} initial={{ opacity: 0, x: still ? 0 : 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: still ? 0 : -40 }} transition={{ duration: 0.2 }} className="md:min-h-[24rem]">
+              <motion.div key={step} initial={{ opacity: 0, x: still ? 0 : 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: still ? 0 : -40 }} transition={{ duration: 0.2 }} className="flex flex-col lg:min-h-[24rem]">
                 {!finished ? (
                   <>
                     <h3 ref={heading} tabIndex={-1} className="text-2xl leading-snug outline-none sm:text-3xl">{title}</h3>
-                    <div className={`mt-5 grid gap-3 ${step === 0 ? 'grid-cols-2 sm:gap-5' : ''}`}>
-                      {options.map((option, i) => <motion.button key={option.label} type="button" initial={still ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }} onClick={() => next(option.choose)} className={`${answerStyles} ${option.art ? 'flex flex-col items-center gap-3 !p-5 !text-center' : ''}`}>{option.art && <img src={option.art} alt="" className="h-24 w-24 object-contain sm:h-40 sm:w-40" />}{option.label}</motion.button>)}
+                    <div className={`mt-5 grid gap-3 ${step === 0 ? 'flex-1 grid-cols-2 sm:gap-5' : ''}`}>
+                      {options.map((option, i) => <motion.button key={option.label} type="button" initial={still ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }} onClick={() => next(option.choose)} className={`${answerStyles} ${option.art ? 'flex flex-col items-center justify-center gap-4 !px-3 !py-5 !text-center !text-xl lg:!text-2xl' : ''}`}>{option.art && <img src={option.art} alt="" className="h-24 w-auto max-w-full object-contain object-bottom sm:h-36 lg:h-56" />}{option.label}</motion.button>)}
                     </div>
                   </>
                 ) : (
