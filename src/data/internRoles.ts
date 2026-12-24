@@ -25,7 +25,7 @@ export const internRoles = [
       title: 'Payout',
       paragraphs: [
         '$100 for each sponsor you originate who completes a sponsorship agreement and provides Ignite with at least $500. Larger sponsorships can lead to significantly larger payouts. Payment is issued after Ignite receives the sponsorship funds.',
-        'Exceptional full-cycle sponsorship results may qualify for payouts of up to $10,000. Exact compensation will be agreed upon in writing before work begins and will depend on the intern’s contribution and final outcome.',
+        'Exceptional sponsorship results from start to finish may qualify for payouts of up to $10,000. Exact compensation will be agreed upon in writing before work begins and will depend on the intern’s contribution and final outcome.',
       ],
     },
   },
@@ -36,7 +36,7 @@ export const internRoles = [
     details: {
       title: 'Payout',
       paragraphs: [
-        'Payouts depend on the assignment’s difficulty, the work required, and the number of verified student registrations generated. For example, a long-form video will generally pay more than a simple Instagram graphic. A campaign that generates more verified registrations will receive a larger performance payout.',
+        'Payouts depend on the assignment’s difficulty, the work required, and the number of verified student registrations generated. For example, a longer video will generally pay more than a simple Instagram graphic. A campaign that generates more verified registrations will receive a larger performance payout.',
         'The deliverables, tracking method, and payout will be agreed upon before work begins.',
       ],
     },

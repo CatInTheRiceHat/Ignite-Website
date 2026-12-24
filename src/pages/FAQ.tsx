@@ -47,7 +47,7 @@ const FAQ = () => {
               Send us an email and we will get back to you as soon as we can.
             </p>
             <a 
-              href="mailto:ignitefindyourfire@gmail.com" 
+              href="mailto:contact@ignitefindyourfire.org" 
               className="inline-block bg-[var(--primary-orange)] text-white px-10 py-5 rounded-full hover:scale-105 transition-transform shadow-button-depth font-sans font-bold text-button"
             >
               Email Us

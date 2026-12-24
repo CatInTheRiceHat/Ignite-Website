@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { RedirectArrow } from '../components/ui/redirect-arrow';
-import { REFERRAL_PORTAL_URL } from '../lib/links';
+import { COURSE_LAUNCH_DAY, coursesAreOpen } from '../config/launch';
+import { LEARNING_HUB_URL, REFERRAL_PORTAL_URL } from '../lib/links';
 import './thank-you.css';
 
 // A taste of the referral prize path. The full path lives in the family referral portal.
@@ -10,7 +11,9 @@ const REFERRAL_TIERS = [['10', '$5'], ['25', '$10'], ['50', '$25'], ['100', '$50
 // Temporarily hidden: the gift card section and the referral button. Set to true to bring them back.
 const SHOW_REFERRAL_REWARDS: boolean = false;
 
+// Google Ads counts a sign-up on each load of /confirmation, so new accounts must keep landing on this address.
 export default function ThankYou() {
+  const open = coursesAreOpen();
   useEffect(() => {
     const existing = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
     const robots = existing ?? document.createElement('meta');
@@ -21,7 +24,7 @@ export default function ThankYou() {
   }, []);
 
   return <div className="thank-you-page">
-    <img className="thank-you-background" src="/backgrounds/Thank%20You.webp" alt="" fetchPriority="high" />
+    <img className="thank-you-background thank-you-background--account" src="/backgrounds/Thank%20You.webp" alt="" fetchPriority="high" />
 
     <header className="thank-you-header">
       <Link className="thank-you-brand" to="/" aria-label="Ignite home">
@@ -31,10 +34,10 @@ export default function ThankYou() {
     </header>
 
     <section className="thank-you-content" aria-labelledby="thank-you-title">
-      <h1 id="thank-you-title">Thank you!</h1>
-      <p>Thank you for your interest in Ignite Education! Your pre-enrollment form has been successfully submitted. We’re excited to help you explore practical life skills through our free educational programs.</p>
+      <h1 id="thank-you-title">Your account is ready</h1>
+      <p>Welcome to Ignite! {open ? 'Choose your first course and start with Week 1.' : `Our first six courses open ${COURSE_LAUNCH_DAY}. Come back then to choose one and start with Week 1.`}</p>
       <div className="thank-you-next">
-        <p>We’ll contact you by email with updates about course availability, enrollment, and next steps. In the meantime, explore more of what Ignite has to offer at <Link to="/">ignitefindyourfire.org</Link>.</p>
+        <p>If you get stuck, ask Sol, the AI mentor inside every course. You can also write to us at <a href="mailto:contact@ignitefindyourfire.org">contact@ignitefindyourfire.org</a>.</p>
       </div>
       {SHOW_REFERRAL_REWARDS && REFERRAL_PORTAL_URL && <div className="thank-you-refer" id="refer">
         <h2>Want free gift cards?</h2>
@@ -48,6 +51,9 @@ export default function ThankYou() {
         {SHOW_REFERRAL_REWARDS && REFERRAL_PORTAL_URL && <a className="thank-you-refer-link" href={REFERRAL_PORTAL_URL} target="_blank" rel="noopener noreferrer">
           Get your referral link <RedirectArrow />
         </a>}
+        <a className="thank-you-refer-link" href={LEARNING_HUB_URL}>
+          {open ? 'Choose my first course' : 'Go to the Learning Hub'} <RedirectArrow />
+        </a>
         <Link className="thank-you-home" to="/">
           Back to home <RedirectArrow />
         </Link>

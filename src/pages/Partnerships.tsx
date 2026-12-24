@@ -9,7 +9,7 @@ import { PARTNERSHIP_FORM_URL } from '../lib/links';
 const collaborationIdeas = [
   { icon: BookOpen, title: 'Bring learning to your community', description: 'Explore Ignite courses or sample lessons for a school, club, or community program.' },
   { icon: Megaphone, title: 'Help students discover Ignite', description: 'Share learning opportunities through newsletters, community channels, or events.' },
-  { icon: Sparkles, title: 'Create something useful together', description: 'Develop or review practical-skills learning resources with us.' },
+  { icon: Sparkles, title: 'Create something useful together', description: 'Develop or review learning resources for practical skills with us.' },
   { icon: Presentation, title: 'Make space for hands-on learning', description: 'Explore hosting a workshop or live learning experience around your community’s interests.' },
   { icon: HandHeart, title: 'Help keep learning accessible', description: 'Support access through sponsorship, resources, or professional expertise.' },
 ];
@@ -66,7 +66,7 @@ const Partnerships = () => (
         </ul>
         <p className="rounded-2xl border-l-8 border-[var(--primary-orange)] bg-white p-6 leading-relaxed text-[var(--text-light)] shadow-sm">
           These are possibilities to discuss, rather than confirmed services or schedules. {programCopy.availability}{' '}
-          <Link to="/program" className="rounded font-bold text-[var(--text-charcoal)] underline decoration-[var(--primary-orange)] decoration-2 underline-offset-4">See current program and eligibility details.</Link>
+          <Link to="/program" className="rounded font-bold text-[var(--text-charcoal)] underline decoration-[var(--primary-orange)] decoration-2 underline-offset-4">See the current program.</Link>
         </p>
       </div>
     </section>

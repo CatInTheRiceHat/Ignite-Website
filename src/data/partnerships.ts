@@ -15,9 +15,10 @@ export const confirmedPartners: Partner[] = [
     website: 'https://doorstopeducation.org/',
   },
   {
-    name: 'Sophie',
-    logo: '/partnerships/Sophie.webp',
-    website: 'https://hello-sophie.com/',
+    // Founded by Dan Pratl. The logo is the one on their own website.
+    name: 'Quadron',
+    logo: '/partnerships/Quadron.svg',
+    website: 'https://www.quadron.work/',
   },
   {
     name: 'Innovate Education',

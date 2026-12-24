@@ -1,17 +1,21 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { featuredCourse } from '../config/courseDemo';
-import { courseCounts, courseFields, courseFormats, developmentCourses, programCopy, type CourseField, type CourseFormat, type DevelopmentCourse } from '../data/program';
+import { sampleWeek } from '../config/courseDemo';
+import { courseFields, courseFormats, developmentCourses, programCopy, type CourseField, type CourseFormat, type DevelopmentCourse } from '../data/program';
+import { COURSE_LAUNCH_DAY, courseStatus, coursesAreOpen, NEXT_COURSES_DAY, nextCoursesAreOpen } from '../config/launch';
 import ProgramNextSteps from '../components/program/ProgramNextSteps';
-import { STUDENT_PREENROLLMENT_URL } from '../lib/links';
+import { courseDetails, coursePath } from '../data/courseDetails';
+import { courseTasters } from '../data/samples';
+import { ENROLL_PATH } from '../lib/links';
 import { RedirectArrow } from '../components/ui/redirect-arrow';
 
 const CourseCard = ({ course }: { course: DevelopmentCourse }) => {
   const summary = course.description?.trim() || 'Course in progress.';
   const instructors = course.instructors ?? [];
+  const detail = courseDetails[course.title];
 
   return (
-    <article className="flex h-full min-w-0 flex-col bg-white rounded-[2rem] overflow-hidden hover:shadow-lg transition-shadow border-2 border-orange-100">
+    <article className="flex h-full min-w-0 flex-col bg-white rounded-[2rem] overflow-hidden relative hover:-translate-y-1 hover:shadow-lg transition border-2 border-orange-100">
       {course.headerImage ? (
         <div className="aspect-[43/24] w-full shrink-0 overflow-hidden bg-orange-50">
           <img src={course.headerImage} alt="" width={2752} height={1536} className="block h-full w-full object-contain" loading="lazy" />
@@ -21,29 +25,27 @@ const CourseCard = ({ course }: { course: DevelopmentCourse }) => {
           <img src={course.icon} alt="" className="h-24 w-24 object-contain" loading="lazy" />
         </div>
       )}
-      <div className="grid min-h-[22rem] min-w-0 flex-1 grid-cols-[minmax(0,1fr)] grid-rows-[1.5rem_3.5rem_minmax(4.5rem,1fr)_auto] gap-4 p-6 sm:p-8">
+      <div className="flex min-w-0 flex-1 flex-col gap-4 p-6 sm:p-8">
         <div className="flex gap-2 whitespace-nowrap text-xs font-bold text-[var(--text-charcoal)]">
           <span className="rounded-full bg-orange-100 px-3 py-1">{courseFormats[course.format].label}</span>
-          <span className="rounded-full bg-[var(--bg-cream)] px-3 py-1">In development</span>
+          <span className="rounded-full bg-[var(--bg-cream)] px-3 py-1">{courseStatus(course)}</span>
         </div>
-        <h4 className="line-clamp-2 text-xl font-bold text-[var(--text-charcoal)] leading-snug" title={course.title}>{course.title}</h4>
-        <div className="min-h-0 overflow-hidden">
-          <p className="line-clamp-3 text-sm leading-relaxed text-[var(--text-light)]" title={summary}>{summary}</p>
-        </div>
-        <footer className={`flex min-w-0 flex-col items-center justify-center rounded-2xl bg-[var(--bg-cream)] px-4 py-4 text-center text-sm text-[var(--text-light)] ${instructors.length > 1 ? 'min-h-[6.5rem]' : 'min-h-[5.5rem]'}`}>
-          <p className="font-bold text-[var(--text-charcoal)]">{instructors.length > 1 ? 'Teachers' : 'Teacher'}</p>
-          {instructors.length > 0 ? (
-            <ul className="mt-1 w-full space-y-1">
+        {/* The title's link covers the whole card. */}
+        <h4 className="text-xl font-bold text-[var(--text-charcoal)] leading-snug"><Link to={coursePath(course)} className="after:absolute after:inset-0 hover:underline">{course.title}</Link></h4>
+        <p className="text-base leading-relaxed text-[var(--text-light)]">{summary}</p>
+        <ul className="list-disc space-y-1 pl-5 text-base leading-relaxed text-[var(--text-charcoal)] marker:text-[var(--primary-orange)]">{detail.learn.slice(0, 3).map((item) => <li key={item}>{item}</li>)}</ul>
+        {detail.make && <p className="text-base leading-relaxed"><strong>You make: </strong>{detail.make}</p>}
+        <p className="mt-auto pt-1 text-lg font-bold underline decoration-[var(--primary-orange)] decoration-2 underline-offset-4">{courseTasters[course.title] ? 'See the course and try a lesson' : 'See the course'}</p>
+        {instructors.length > 0 && <footer className={`flex min-w-0 flex-col items-center justify-center rounded-2xl bg-[var(--bg-cream)] px-4 py-4 text-center text-sm text-[var(--text-light)] ${instructors.length > 1 ? 'min-h-[6.5rem]' : 'min-h-[5.5rem]'}`}>
+          <p className="font-bold text-[var(--text-charcoal)]">{instructors.length > 1 ? 'Developers' : 'Developer'}</p>
+          <ul className="mt-1 w-full space-y-1">
               {instructors.map((instructor) => (
                 <li key={instructor.name} className="break-words leading-5" title={`${instructor.displayName ?? instructor.name}${instructor.grades ? ` · Grades ${instructor.grades}` : ''}`}>
                   {instructor.displayName ?? instructor.name}{instructor.grades ? ` · Grades ${instructor.grades}` : ''}
                 </li>
               ))}
-            </ul>
-          ) : (
-            <p className="mt-1 leading-5">Not yet listed.</p>
-          )}
-        </footer>
+          </ul>
+        </footer>}
       </div>
     </article>
   );
@@ -79,19 +81,19 @@ const Program = () => {
         <div className="container mx-auto px-4 relative z-10">
           <h1 className="text-5xl md:text-7xl font-rammetto text-white">The Program</h1>
           <p className="text-xl md:text-2xl opacity-90 mt-4">Practical life skills. Two ways to learn.</p>
-          <p className="max-w-2xl mx-auto mt-6 text-lg leading-relaxed">Live and independent courses are being developed. Explore what’s planned below.</p>
-          <p className="mt-6 text-lg font-bold">Student pre-enrollment is now open.</p>
-          <a href={STUDENT_PREENROLLMENT_URL} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-4 text-[var(--primary-orange)] shadow-lg transition-transform hover:scale-105 active:scale-95 font-sans font-bold text-button">
+          <p className="max-w-2xl mx-auto mt-6 text-lg leading-relaxed">{nextCoursesAreOpen() ? 'Twelve courses are open now.' : coursesAreOpen() ? 'Our first six courses are open now.' : `Our first six courses open ${COURSE_LAUNCH_DAY}, and six more open ${NEXT_COURSES_DAY}.`} Every course is free and for any age. Learn at your own pace, with Sol, our AI mentor, there when you get stuck.</p>
+          <p className="mt-6 text-lg font-bold">Create your free account now.</p>
+          <Link to={ENROLL_PATH} className="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-4 text-[var(--primary-orange)] shadow-lg transition-transform hover:scale-105 active:scale-95 font-sans font-bold text-button">
             Enroll Now
             <RedirectArrow />
-          </a>
+          </Link>
         </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-12" aria-labelledby="sample-week-heading">
         <div className="flex flex-col gap-6 rounded-[2rem] border-2 border-orange-100 bg-white p-7 md:flex-row md:items-center md:justify-between md:p-10">
-          <div className="max-w-2xl"><p className="text-sm font-bold text-[var(--text-light)]">A complete sample week · No account needed</p><h2 id="sample-week-heading" className="mt-2 text-2xl md:text-3xl">Experience learning on Ignite.</h2><p className="mt-3 text-[var(--text-light)]">Explore Week {featuredCourse.weekNumber} of {featuredCourse.course.title}. {featuredCourse.summary} {featuredCourse.workload}, at your pace.</p></div>
-          <Link to={featuredCourse.path} className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-[var(--primary-orange)] shadow-button-depth px-7 py-4 text-white transition-colors hover:bg-[var(--primary-orange-dark)] font-sans font-bold text-button">Explore a sample week<RedirectArrow /></Link>
+          <div className="max-w-2xl"><p className="text-sm font-bold text-[var(--text-light)]">A complete sample week · No account needed</p><h2 id="sample-week-heading" className="mt-2 text-2xl md:text-3xl">Experience learning on Ignite.</h2><p className="mt-3 text-[var(--text-light)]">Explore Week {sampleWeek.weekNumber} of {sampleWeek.course.title}. {sampleWeek.summary} {sampleWeek.workload}, at your pace.</p></div>
+          <Link to={sampleWeek.path} className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-[var(--primary-orange)] shadow-button-depth px-7 py-4 text-white transition-colors hover:bg-[var(--primary-orange-dark)] font-sans font-bold text-button">Explore a sample week<RedirectArrow /></Link>
         </div>
       </section>
 
@@ -101,14 +103,14 @@ const Program = () => {
         <section className="px-4 pt-20 pb-8 md:pt-24 md:pb-12 relative z-10" aria-labelledby="formats-heading">
           <div className="max-w-7xl mx-auto">
             <div className="mx-auto mb-12 max-w-4xl rounded-3xl bg-white/90 p-6 text-center shadow-xl backdrop-blur-sm md:p-8">
-              <h2 id="formats-heading" className="text-balance text-3xl/[1.4] md:text-5xl/[1.4] font-rammetto text-[var(--primary-orange)]">Two Planned Formats</h2>
+              <h2 id="formats-heading" className="text-balance text-3xl/[1.4] md:text-5xl/[1.4] font-rammetto text-[var(--primary-orange)]">Two Ways to Learn</h2>
               <p className="text-[var(--text-light)] text-lg mt-6 max-w-3xl mx-auto leading-relaxed">{programCopy.direction}</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {Object.entries(courseFormats).map(([key, item]) => (
                 <article key={key} className="bg-white rounded-[2rem] overflow-hidden shadow-md">
                   <div className="bg-[var(--primary-orange)] px-8 py-5">
-                    <p className="text-sm font-bold text-white">Planned · {item.technicalLabel}</p>
+                    <p className="text-sm font-bold text-white">{key === 'live' && 'Planned · '}{item.technicalLabel}</p>
                     <h3 className="text-2xl font-bold text-white mt-1">{item.label} · {item.duration}</h3>
                   </div>
                   <div className="p-8">
@@ -129,8 +131,8 @@ const Program = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {[
                 { icon: '/mascots/Research.webp', title: 'Learn & Practice', desc: 'The independent plans pair weekly lessons with practice and quizzes. Live plans include guided activities and discussion.' },
-                { icon: '/mascots/Mentors.webp', title: 'Feedback & Revision', desc: 'The draft formats include feedback so students can improve their applied work. Support details will vary by course.' },
-                { icon: '/mascots/Project.webp', title: 'A Final Project', desc: 'Both planned formats build toward a final project that shows how students can use what they learn.' },
+                { icon: '/mascots/Mentors.webp', title: 'Feedback & Revision', desc: 'Both formats include feedback so students can improve their applied work. Support details will vary by course.' },
+                { icon: '/mascots/Project.webp', title: 'A Final Project', desc: 'Both formats build toward a final project that shows how students can use what they learn.' },
               ].map((item) => (
                 <div key={item.title} className="bg-[rgba(26,26,46,0.82)] backdrop-blur-md rounded-[2rem] p-8 text-center shadow-lg border border-white/30">
                   <img src={item.icon} alt="" className="h-14 w-14 mx-auto object-contain mb-5" loading="lazy" />
@@ -146,17 +148,17 @@ const Program = () => {
       <section id="course-catalog" className="px-4 py-20 md:py-24 scroll-mt-48" aria-labelledby="catalog-heading">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-10">
-            <h2 id="catalog-heading" className="text-3xl md:text-5xl font-rammetto text-[var(--primary-orange)]">Courses in Development</h2>
-            <p className="text-[var(--text-light)] text-lg mt-6 max-w-2xl mx-auto">{courseCounts.all} course plans: {courseCounts.live} live and {courseCounts.independent} independent. Every course below is in development.</p>
+            <h2 id="catalog-heading" className="text-3xl md:text-5xl font-rammetto text-[var(--primary-orange)]">Our Courses</h2>
+            <p className="text-[var(--text-light)] text-lg mt-6 max-w-2xl mx-auto">{nextCoursesAreOpen() ? 'Twelve courses are open now, and the rest are in development.' : `Six courses ${coursesAreOpen() ? 'are open now' : `open ${COURSE_LAUNCH_DAY}`}. Six more open ${NEXT_COURSES_DAY}, and the rest are in development.`}</p>
           </div>
-          <div role="group" aria-label="Filter courses by field" className="flex flex-wrap justify-center gap-3 mb-4">
-            {[{ id: 'all', label: 'All fields' }, ...courseFields].map((group) => (
+          <div role="group" aria-label="Filter courses by track" className="flex flex-wrap justify-center gap-3 mb-4">
+            {[{ id: 'all', label: 'All tracks' }, ...courseFields].map((group) => (
               <button key={group.id} type="button" aria-pressed={field === group.id} aria-controls="development-courses" onClick={() => setField(group.id as CourseField | 'all')} className={`min-h-12 px-5 py-3 rounded-full font-bold border-2 transition-colors ${field === group.id ? 'bg-orange-100 border-[var(--primary-orange)] text-[var(--text-charcoal)]' : 'bg-white border-orange-200 text-[var(--text-charcoal)] hover:bg-orange-50'}`}>
                 {group.label} ({group.id === 'all' ? coursesForFormat.length : coursesForFormat.filter((course) => course.field === group.id).length})
               </button>
             ))}
           </div>
-          <div role="group" aria-label="Filter courses by planned format" className="flex flex-wrap justify-center gap-3 mb-6">
+          <div role="group" aria-label="Filter courses by format" className="flex flex-wrap justify-center gap-3 mb-6">
             {filters.map((filter) => (
               <button key={filter.value} type="button" aria-pressed={format === filter.value} aria-controls="development-courses" onClick={() => setFormat(filter.value)} className={`min-h-12 px-6 py-3 rounded-full font-bold border-2 transition-colors ${format === filter.value ? 'bg-[var(--text-charcoal)] border-[var(--text-charcoal)] text-white' : 'bg-white border-orange-200 text-[var(--text-charcoal)] hover:bg-orange-50'}`}>
                 {filter.label} ({formatCounts[filter.value]})
@@ -164,7 +166,7 @@ const Program = () => {
             ))}
           </div>
           <p role="status" aria-live="polite" aria-atomic="true" className="text-center text-[var(--text-light)] mb-8">
-            Showing {visibleCourses.length} {format === 'all' ? '' : `${courseFormats[format].label.toLowerCase()} `}{visibleCourses.length === 1 ? 'course' : 'courses'} in development.
+            Showing {visibleCourses.length} {format === 'all' ? '' : `${courseFormats[format].label.toLowerCase()} `}{visibleCourses.length === 1 ? 'course' : 'courses'}.
           </p>
           <div id="development-courses" className="space-y-12">
             {visibleGroups.map((group) => (

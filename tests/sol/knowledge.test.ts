@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { courseCounts, developmentCourses, programCopy } from '../../src/data/program';
 import { teamMembers } from '../../src/data/mentors';
-import { LEARNING_HUB_URL, INTERN_FORM_URL, STUDENT_PREENROLLMENT_URL } from '../../src/lib/links';
+import { LEARNING_HUB_URL, ENROLL_PATH } from '../../src/lib/links';
 import { RECORDS_PAGE } from '../../src/config/records';
 import { destinations, resolveDestination } from '../../src/sol/shared/destinations';
 import { knowledge, relevantKnowledge } from '../../server/sol/knowledge';
@@ -17,7 +17,7 @@ it.each([
   expect(founders!.source).toContain('src/data/mentors.ts');
   expect(founders!.destinationIds).toContain('team');
   for (const name of ['Elaine Che', 'Austin Zhao', 'Michael Zhao']) expect(founders!.facts).toContain(name);
-  for (const member of teamMembers.filter(member => member.role.startsWith('Co-founder'))) {
+  for (const member of teamMembers.filter(member => member.role.startsWith('Cofounder'))) {
     expect(founders!.facts).toContain(`${member.name} (${member.role})`);
   }
 });
@@ -46,15 +46,15 @@ it('prioritizes the new founder question over earlier course questions while ret
 
 it('uses the current developing catalog without turning plans into enrollment promises', () => {
   const courses = knowledge.find(entry => entry.id === 'courses')!.facts;
-  expect(courses).toContain(`${courseCounts.all} courses in development`);
+  expect(courses).toContain(`${courseCounts.all} courses:`);
   for (const course of developmentCourses) expect(courses).toContain(course.title);
   expect(courses).toContain(programCopy.availability);
   const enrollment = knowledge.find(entry => entry.id === 'student-faq')!.facts;
-  expect(enrollment).toContain('Student pre-enrollment is now open');
-  expect(enrollment).toContain(STUDENT_PREENROLLMENT_URL);
+  expect(enrollment).toContain(programCopy.availability);
+  expect(enrollment).toContain(ENROLL_PATH);
   expect(knowledge.find(entry => entry.id === 'student-faq')!.destinationIds).toContain('apply');
   expect(enrollment).toContain(programCopy.eligibility);
-  expect(resolveDestination('apply', 'https://ignitefindyourfire.org').url).toBe(STUDENT_PREENROLLMENT_URL);
+  expect(resolveDestination('apply', 'https://ignitefindyourfire.org').url).toBe(`https://ignitefindyourfire.org${ENROLL_PATH}`);
 });
 
 it('keeps navigation aligned with public routes and verified links', () => {
@@ -65,8 +65,7 @@ it('keeps navigation aligned with public routes and verified links', () => {
     }
   }
   expect(destinations.learning.url).toBe(LEARNING_HUB_URL);
-  expect(destinations.intern.url).toBe(INTERN_FORM_URL);
-  expect(destinations.apply.url).toBe(STUDENT_PREENROLLMENT_URL);
+  expect(destinations.apply.path).toBe(ENROLL_PATH);
   const help = knowledge.find(entry => entry.id === 'help')!;
   expect(help.destinationIds).toContain('learning');
   expect(help.facts).toContain('cannot access Moodle accounts, lessons, grades or student information');

@@ -18,7 +18,7 @@ test('uses Ignite APIs and links and preserves the conversation across website r
   await page.getByRole('button', { name: 'Send message', exact: true }).click();
   await expect(page.getByRole('dialog').getByRole('link', { name: /^Learning Hub/ })).toHaveAttribute('href', 'https://learn.ignitefindyourfire.org');
   await page.keyboard.press('Escape');
-  await page.getByRole('link', { name: 'Explore Course Plans', exact: true }).click();
+  await page.getByRole('link', { name: 'Explore Courses', exact: true }).click();
   await expect(page).toHaveURL(/\/program$/);
   await page.getByRole('button', { name: 'Ask Sol', exact: true }).click();
   await expect(page.locator('.sol-message')).toHaveCount(2);

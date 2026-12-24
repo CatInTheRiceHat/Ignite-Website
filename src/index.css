@@ -149,7 +149,8 @@ body[data-page-loading] sol-widget { visibility: hidden !important; }
   letter-spacing: 0.08em;
 }
 
-body[data-intro-loading] sol-widget {
+body[data-intro-loading] sol-widget,
+body[data-sol-panel] sol-widget {
   visibility: hidden !important;
 }
 

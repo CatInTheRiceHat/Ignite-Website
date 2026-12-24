@@ -4,13 +4,19 @@ import { resolve } from 'node:path';
 import type { ComponentType } from 'react';
 import { createServer } from 'vite';
 import { DEMO_PATH } from '../src/config/courseDemo';
+import { coursePath } from '../src/data/courseDetails';
+import { developmentCourses } from '../src/data/program';
 
 const publicPages = [
   { path: '/', source: 'src/pages/Home.tsx' },
   { path: '/about', source: 'src/pages/About.tsx' },
   { path: '/team', source: 'src/pages/Mentors.tsx' },
   { path: '/program', source: 'src/pages/Program.tsx' },
+  { path: '/enroll', source: 'src/pages/Enroll.tsx' },
   { path: DEMO_PATH, source: 'src/pages/CourseDemo.tsx' },
+  { path: '/sol', source: 'src/pages/Sol.tsx' },
+  { path: '/resources', source: 'src/pages/Resources.tsx' },
+  ...developmentCourses.map((course) => ({ path: coursePath(course), source: 'src/pages/Course.tsx' })),
   { path: '/faq', source: 'src/pages/FAQ.tsx' },
   { path: '/hiring', source: 'src/pages/Hiring.tsx' },
   { path: '/partnerships', source: 'src/pages/Partnerships.tsx' },

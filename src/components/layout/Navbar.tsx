@@ -4,16 +4,27 @@ import { NavLink, Link, useLocation } from 'react-router-dom';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { ChevronDown, Megaphone, Menu, X } from 'lucide-react';
 import { RECORDS_PAGE } from '../../config/records';
-import { STUDENT_PREENROLLMENT_URL } from '../../lib/links';
+import { ENROLL_PATH } from '../../lib/links';
 
-const announcementText = '30,000+ students have started enrolling. Join them!';
+const announcementText = '35,000+ students started signing up. 3,400+ are already in. Join them!';
 const navSections = [
   {
     id: 'program',
     name: 'Program',
     links: [
       { name: 'Program Overview', path: '/program' },
+      { name: 'Meet Sol', path: '/sol' },
       { name: 'FAQ', path: '/faq' },
+    ],
+  },
+  {
+    id: 'resources',
+    name: 'Resources',
+    links: [
+      { name: 'Coming Next', path: '/resources' },
+      { name: 'Ignite Matches', path: '/resources#matches' },
+      { name: 'Campfire', path: '/resources#campfires' },
+      { name: 'Ignite Merch', path: '/resources#merch' },
     ],
   },
   {
@@ -177,7 +188,7 @@ const Navbar = () => {
                           to={link.path}
                           onClick={closeMenus}
                           className={({ isActive: isLinkActive }) =>
-                            `block rounded-xl px-3 py-2.5 text-lg transition-colors hover:bg-orange-50 hover:text-[var(--primary-orange)] ${focusStyles} ${isLinkActive ? 'bg-orange-50 text-[var(--primary-orange)]' : 'text-[var(--text-light)]'}`
+                            `block rounded-xl px-3 py-2.5 text-lg transition-colors hover:bg-orange-50 hover:text-[var(--primary-orange)] ${focusStyles} ${isLinkActive && !link.path.includes('#') ? 'bg-orange-50 text-[var(--primary-orange)]' : 'text-[var(--text-light)]'}`
                           }
                         >
                           {link.name}
@@ -189,16 +200,14 @@ const Navbar = () => {
               );
             })}
           </ul>
-          <a href={STUDENT_PREENROLLMENT_URL} target="_blank" rel="noopener noreferrer" onClick={closeMenus} className={`mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--primary-orange)] shadow-button-depth px-5 py-2 text-white transition-colors hover:bg-[var(--primary-orange-dark)] font-sans font-bold text-xl lg:mt-0 ${focusStyles}`}>
+          <Link to={ENROLL_PATH} onClick={closeMenus} className={`mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--primary-orange)] shadow-button-depth px-5 py-2 text-white transition-colors hover:bg-[var(--primary-orange-dark)] font-sans font-bold text-xl lg:mt-0 ${focusStyles}`}>
             Enroll Now
             <RedirectArrow size={16} />
-          </a>
+          </Link>
         </div>
       </div>
-      <a
-        href={STUDENT_PREENROLLMENT_URL}
-        target="_blank"
-        rel="noopener noreferrer"
+      <Link
+        to={ENROLL_PATH}
         onClick={closeMenus}
         aria-label={announcementText}
         className="group flex min-h-14 items-center justify-center bg-[var(--text-charcoal)] px-4 py-2 text-center text-white transition-colors hover:bg-[var(--primary-orange-dark)] sm:min-h-12"
@@ -210,7 +219,7 @@ const Navbar = () => {
           </span>
           <RedirectArrow size={16} className="hidden transition-transform group-hover:translate-x-1 sm:block" />
         </span>
-      </a>
+      </Link>
     </nav>
   );
 };

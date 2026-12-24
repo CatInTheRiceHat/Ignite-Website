@@ -3,12 +3,11 @@ export const destinations = {
   about: { label: 'About Ignite', path: '/about', source: 'src/pages/About.tsx' },
   team: { label: 'Meet the team', path: '/team', source: 'src/pages/Mentors.tsx' },
   program: { label: 'Explore the program', path: '/program', source: 'src/pages/Program.tsx' },
-  apply: { label: 'Student pre-enrollment', url: 'https://forms.ignitefindyourfire.org/t/oqB8WMKbJ6us', source: 'src/lib/links.ts' },
+  apply: { label: 'Enroll free', path: '/enroll', source: 'src/pages/Enroll.tsx' },
   faq: { label: 'Read FAQs', path: '/faq', source: 'src/pages/FAQ.tsx' },
   hiring: { label: 'Join the team', path: '/hiring', source: 'src/pages/Hiring.tsx' },
   records: { label: 'Explore records & student work', path: '/records', source: 'src/config/records.ts' },
   learning: { label: 'Learning Hub (Moodle sign-in)', url: 'https://learn.ignitefindyourfire.org', source: 'src/lib/links.ts' },
-  intern: { label: 'Intern application', url: 'https://forms.gle/wV8e5edRNVNpUJvt7', source: 'src/lib/links.ts' },
   contact: { label: 'Email Ignite', url: 'mailto:ignitefindyourfire@gmail.com', source: 'src/pages/FAQ.tsx' },
 } as const;
 

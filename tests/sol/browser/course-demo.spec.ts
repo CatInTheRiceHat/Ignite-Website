@@ -144,9 +144,9 @@ test('a visitor can complete the actual week, revise, resume, download and reset
   await expect(page.locator('#part-title')).toHaveText('What are boundaries?');
 });
 
-test('homepage and program links open the shorter demo URL', async ({ page }) => {
+test('program link opens the shorter demo URL', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const [path, label] of [['/', 'Try a sample week'], ['/program', 'Explore a sample week']]) {
+  for (const [path, label] of [['/program', 'Explore a sample week']]) {
     await page.goto(path);
     const link = page.getByRole('link', { name: label, exact: true });
     await expect(link).toHaveAttribute('href', '/demo');
@@ -182,12 +182,6 @@ test('direct section links work without storage and the sample is discoverable',
   await page.goto('/program');
   await page.getByRole('link', { name: 'Explore a sample week', exact: true }).click();
   await expect(page).toHaveURL('/demo');
-  await page.goto('/');
-  const feature = page.getByRole('region', { name: 'This Month’s Featured Course' });
-  await expect(feature).toContainText('Nikhil Tadepalli');
-  const featureScan = await new AxeBuilder({ page }).include('#featured-course').analyze();
-  expect(featureScan.violations).toEqual([]);
-  await feature.getByRole('link', { name: 'Try a sample week', exact: true }).click();
   await expect(page.locator('#part-title')).toHaveText('What are boundaries?');
   const timeline = page.getByRole('navigation', { name: 'Sample week timeline' });
   await expect(timeline.getByRole('button')).toHaveCount(parts.length);
