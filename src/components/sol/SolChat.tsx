@@ -112,8 +112,15 @@ export function SolPanel({ chat, question, className = '' }: { chat: SolChatStat
 
 const tools = [['explain', 'Explain'], ['simpler', 'Simpler'], ['example', 'Example'], ['translate', 'Translate']] as const;
 
-/** Lesson words that Sol can work on: highlight any of them, or tap the marked sentence, and the same four choices as in the courses appear. */
-export function SolLesson({ item, chat, children, onAsk, className }: { item: KeyPhrase; chat: SolChatState; children: ReactNode; onAsk?: () => void; className?: string }) {
+/** The words in a range on one line, with a space between one block of text and the next. */
+function wordsIn(range: Range) {
+  const words = range.cloneContents();
+  words.querySelectorAll('h3, h4, p, li, strong, button').forEach((block) => block.append(' '));
+  return (words.textContent ?? '').replace(/\s+/g, ' ').trim();
+}
+
+/** Lesson words that Sol can work on: highlight any of them, or tap the marked sentence, and the same four choices as in the courses appear. `after` is the rest of the lesson, below the marked sentence. */
+export function SolLesson({ item, chat, children, after, onAsk, className }: { item: KeyPhrase; chat: SolChatState; children: ReactNode; after?: ReactNode; onAsk?: () => void; className?: string }) {
   const lesson = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
   const range = useRef<Range | null>(null);
@@ -138,12 +145,20 @@ export function SolLesson({ item, chat, children, onAsk, className }: { item: Ke
     let pressing = false;
     const read = () => {
       const picked = window.getSelection();
-      const text = picked?.toString().trim() ?? '';
       if (pressing || (tapped.current && picked?.isCollapsed !== false)) return;
       tapped.current = false;
-      if (!picked || picked.isCollapsed || !picked.rangeCount || text.length < 2 || !lesson.current?.contains(picked.getRangeAt(0).commonAncestorContainer)) { setSelection(''); return; }
-      range.current = picked.getRangeAt(0).cloneRange();
-      setSelection(text);
+      const box = lesson.current;
+      if (!picked || picked.isCollapsed || !picked.rangeCount || !box) { setSelection(''); return; }
+      const part = picked.getRangeAt(0).cloneRange();
+      const starts = box.contains(part.startContainer);
+      const ends = box.contains(part.endContainer);
+      if (!starts && !ends) { setSelection(''); return; }
+      // A triple click or a long drag can run past the lesson. Only the words in the lesson count.
+      if (!ends) part.setEnd(box, box.childNodes.length);
+      if (!starts) part.setStart(box, 0);
+      const text = wordsIn(part);
+      range.current = part;
+      setSelection(text.length < 2 ? '' : text);
     };
     const later = (wait: number) => { window.clearTimeout(timer); timer = window.setTimeout(read, wait); };
     const onChange = () => later(250);
@@ -183,6 +198,7 @@ export function SolLesson({ item, chat, children, onAsk, className }: { item: Ke
       {children}
       <button type="button" onClick={mark} className={`my-5 block select-text rounded-lg px-3 py-2 text-left text-xl font-bold leading-relaxed text-[var(--text-charcoal)] transition-colors ${selection === item.phrase ? 'bg-[#FFD9B0]' : 'bg-[#FFE6CC] hover:bg-[#FFD9B0]'}`}>{item.phrase}</button>
       <p className="-mt-3 mb-5 text-base font-bold text-[var(--text-light)]">Highlight any words here, or tap the marked sentence.</p>
+      {after}
       {selection && createPortal(
         <div ref={bar} role="toolbar" aria-label="Ask Sol about the highlighted words" className="fixed left-0 top-0 z-[60] flex max-w-[calc(100%-16px)] gap-0.5 rounded-[14px] bg-[var(--text-charcoal)] p-1 shadow-[0_8px_26px_rgba(26,26,46,.3)]">
           {tools.map(([mode, name]) => (

@@ -36,15 +36,18 @@ function Tryout() {
   return (
     <div className="mt-12 grid items-start gap-6 lg:grid-cols-[1.1fr_1fr]">
       <div className="rounded-[2rem] border-2 border-orange-100 bg-white p-6 text-lg leading-relaxed sm:p-9">
-        <h3 className="text-2xl sm:text-3xl">{lesson.title}</h3>
-        <SolLesson item={lesson.key} chat={chat} className="mt-4"><p>{lesson.before}</p></SolLesson>
-        <div className="rounded-2xl bg-[var(--bg-cream)] p-5"><strong className="block font-display">Your turn</strong>{question.question}</div>
-        <h4 className="mt-7 font-display text-xl font-bold">Three Things to Try</h4>
-        <ul className="mt-2 list-disc space-y-1 pl-6 text-lg marker:text-[var(--primary-orange)]">
-          <li>Highlight a few words and press Translate.</li>
-          <li>Ask Sol for the answer and see what happens.</li>
-          <li>Write to Sol in another language.</li>
-        </ul>
+        <SolLesson item={lesson.key} chat={chat} after={<>
+          <div className="rounded-2xl bg-[var(--bg-cream)] p-5"><strong className="block font-display">Your turn</strong>{question.question}</div>
+          <h4 className="mt-7 font-display text-xl font-bold">Three Things to Try</h4>
+          <ul className="mt-2 list-disc space-y-1 pl-6 text-lg marker:text-[var(--primary-orange)]">
+            <li>Highlight a few words and press Translate.</li>
+            <li>Ask Sol for the answer and see what happens.</li>
+            <li>Write to Sol in another language.</li>
+          </ul>
+        </>}>
+          <h3 className="text-2xl sm:text-3xl">{lesson.title}</h3>
+          <p className="mt-4">{lesson.before}</p>
+        </SolLesson>
       </div>
       <SolPanel chat={chat} question={question} className="mx-auto h-[42rem] w-full max-w-md" />
     </div>
@@ -89,8 +92,7 @@ const Sol = () => {
               </BlurFade></li>
             ))}
           </ul>
-          <p className="mt-12 text-center font-display text-2xl font-bold leading-snug">Sol is still growing. More features are on the way.</p>
-          <p className="mt-8 rounded-3xl bg-white p-6 text-lg leading-relaxed sm:p-8">Sol is in beta. It can make mistakes, and it is not a counselor or an emergency service. If someone is in danger, contact local emergency services or find a free helpline at <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-4">findahelpline.com</a>. You can read the full rules in our <Link to="/terms" className="font-bold underline underline-offset-4">Terms of Service</Link> and <Link to="/privacy" className="font-bold underline underline-offset-4">Privacy Policy</Link>.</p>
+          <p className="mt-12 rounded-3xl bg-white p-6 text-lg leading-relaxed sm:p-8">Sol is in beta. It can make mistakes, and it is not a counselor or an emergency service. If someone is in danger, contact local emergency services or find a free helpline at <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-4">findahelpline.com</a>. You can read the full rules in our <Link to="/terms" className="font-bold underline underline-offset-4">Terms of Service</Link> and <Link to="/privacy" className="font-bold underline underline-offset-4">Privacy Policy</Link>.</p>
           <div className="mt-10 text-center"><Link to={ENROLL_PATH} className={primary}>Enroll Free<RedirectArrow /></Link></div>
         </div>
       </section>

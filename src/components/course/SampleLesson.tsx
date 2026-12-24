@@ -63,8 +63,7 @@ export default function SampleLesson({ sample, course }: { sample: CourseSample;
               </div>
               {step === 0 && (
                 <div className="text-lg leading-relaxed">
-                  <SolLesson item={sample.key} chat={chat} onAsk={() => setShowSol(true)}><p>{sample.before}</p></SolLesson>
-                  {sample.after.map((paragraph) => <p key={paragraph} className="mt-4">{paragraph}</p>)}
+                  <SolLesson item={sample.key} chat={chat} onAsk={() => setShowSol(true)} after={sample.after.map((paragraph) => <p key={paragraph} className="mt-4">{paragraph}</p>)}><p>{sample.before}</p></SolLesson>
                 </div>
               )}
               {step === 1 && <Game game={sample.game} onDone={() => finish(1)} onMood={setMood} />}
