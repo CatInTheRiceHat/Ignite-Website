@@ -95,16 +95,16 @@ export default function LaunchPopup() {
     style={{ width: 'min(100vw - 2rem, 52rem, max(18rem, (100dvh - 26rem) * 2.357))' }}
     className="m-auto max-h-[calc(100dvh-2rem)] max-w-none overflow-x-hidden overflow-y-auto rounded-3xl bg-white p-0 text-center text-[var(--text-charcoal)] shadow-2xl backdrop:bg-[rgb(26_26_46/0.65)]"
   >
-    {/* The whole artwork at its own 3168 × 1344 shape, never cropped. */}
+    {/* The whole artwork at its own 1584 × 672 shape, never cropped. */}
     <img
-      src="/backgrounds/Launch.webp?v=2b5b35a2"
-      alt="Sol bursting through confetti at a snowy holiday market while other flame mascots celebrate under fireworks."
-      width={3168}
-      height={1344}
+      src="/backgrounds/Release.webp?v=80641e4b"
+      alt="Ignite’s flame mascots leaning in to look down at you in a sunny forest campsite hung with bunting."
+      width={1584}
+      height={672}
       className="block h-auto w-full"
     />
     <div className="px-4 pb-7 sm:px-10 sm:pb-9">
-      <span aria-hidden="true" className="relative mx-auto -mt-8 mb-3 flex h-16 w-16 items-center justify-center rounded-full border-4 border-white bg-[var(--primary-orange)] text-white">
+      <span aria-hidden="true" className="mx-auto mb-3 mt-5 flex h-16 w-16 items-center justify-center rounded-full border-4 border-white bg-[var(--primary-orange)] text-white">
         <Badge className="h-7 w-7" strokeWidth={2.2} />
       </span>
       <h2 ref={title} id="launch-popup-title" tabIndex={-1} className="font-display text-2xl font-bold text-[var(--text-charcoal)] outline-none sm:text-3xl md:text-4xl">
