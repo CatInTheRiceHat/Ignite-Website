@@ -1,0 +1,64 @@
+import { createHash } from 'node:crypto';
+import { readdirSync, readFileSync } from 'node:fs';
+import type { Plugin } from 'vite';
+import { campFirst, campSides } from '../src/components/home/camp/files';
+
+const folder = (path: string) => new URL(`../public/${path}/`, import.meta.url);
+
+/** Changes whenever a 3D file changes. It goes behind every 3D address, so browsers can keep the files for good (vercel.json). */
+function fileVersion() {
+  const hash = createHash('sha256');
+  for (const path of ['home3d', 'sol']) {
+    for (const name of readdirSync(folder(path)).filter((file) => /\.glb$|^skin.*\.webp$/.test(file)).sort()) hash.update(name).update(readFileSync(new URL(name, folder(path))));
+  }
+  return hash.digest('hex').slice(0, 10);
+}
+
+/**
+ * Lets the browser fetch the first 3D scene of a page right away. Without this it finds out about each part only
+ * after the one before it: the page's code, then the 3D code, then the models, then Sol.
+ */
+export function earlyScenes(): Plugin {
+  const version = fileVersion();
+  const at = (path: string) => `${path}?v=${version}`;
+  const model = (name: string) => at(`/home3d/${name}.glb`);
+  const sol = [at('/sol/sol.glb'), at('/sol/skin.webp')];
+  return {
+    name: 'early-scenes',
+    config: () => ({ define: { 'import.meta.env.VITE_SCENE_VERSION': JSON.stringify(version) } }),
+    transformIndexHtml: {
+      order: 'post',
+      handler(_html, { bundle }) {
+        if (!bundle) return;
+        const code = (scene: string) => {
+          const chunk = Object.values(bundle).find((item) => item.type === 'chunk' && item.isDynamicEntry && item.name === scene);
+          if (chunk?.type !== 'chunk') throw new Error(`early-scenes: ${scene} is not a chunk of its own any more`);
+          return [chunk.fileName, ...chunk.imports.filter((name) => { const item = bundle[name]; return item?.type === 'chunk' && !item.isEntry; })].map((name) => `/${name}`);
+        };
+        const pages = {
+          '/': { intro: true, code: code('campScene'), first: campFirst.map(model), wide: campSides.map(model), after: sol },
+          '/sol': { intro: false, code: code('seasonScene'), first: sol, wide: [], after: [] },
+        };
+        // It goes first in the head, because a script waits for every stylesheet above it.
+        // One group after the other: the code, the models in the first picture, then Sol. All at once would hold up the page itself on a slow phone.
+        // A first visit opens with the season intro (src/config/season.ts), so there the models also wait for its pictures.
+        // People who turned motion off get a painting instead, so they download nothing extra.
+        const script = `(function(pages){
+var page=pages[location.pathname.replace(/\\/+$/,'')||'/'];
+if(!page||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var asked=window.igniteScenes={};
+function link(href,rel){return new Promise(function(done){var tag=document.createElement('link');tag.rel=rel;if(rel==='preload')tag.as='image';tag.crossOrigin='anonymous';tag.onload=tag.onerror=done;tag.href=href;document.head.appendChild(tag)})}
+function ask(href){
+if(/\\.js$/.test(href))return link(href,'modulepreload');
+if(/webp/.test(href))return link(href,'preload');
+return (asked[href]=asked[href]||fetch(href,{priority:'low'}).then(function(answer){if(!answer.ok)throw new Error(href);return answer.arrayBuffer()})).catch(function(){delete asked[href]})}
+function all(files){return Promise.all(files.map(ask))}
+var intro=false;try{intro=page.intro&&!Object.keys(localStorage).some(function(key){return key.indexOf('ignite:season-')===0})}catch(e){}
+all(page.code).then(function(){return intro&&document.readyState!=='complete'&&new Promise(function(done){addEventListener('load',done)})})
+.then(function(){return all(page.first.concat(innerWidth<768?[]:page.wide))}).then(function(){return all(page.after)});
+})(${JSON.stringify(pages)})`;
+        return [{ tag: 'script', children: script, injectTo: 'head-prepend' }];
+      },
+    },
+  };
+}

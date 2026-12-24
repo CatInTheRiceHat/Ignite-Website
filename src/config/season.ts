@@ -6,7 +6,7 @@ export const season = {
   name: 'The Holiday Season',
   art: '/backgrounds/Winter.webp',
   ends: new Date('2027-02-01T00:00:00-08:00'),
-  line: () => (nextCoursesAreOpen() ? 'Twelve free courses and Ignite Matches are open now' : coursesAreOpen() ? 'Six free courses and Ignite Matches are open now' : `Six free courses and Ignite Matches open ${COURSE_LAUNCH_DAY}`),
+  line: () => (nextCoursesAreOpen() ? 'Twelve free courses are open now' : coursesAreOpen() ? 'Six free courses are open now' : `Six free courses open ${COURSE_LAUNCH_DAY}`),
 };
 
 const SEEN_KEY = `ignite:season-${season.id}`;

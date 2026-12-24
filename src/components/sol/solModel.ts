@@ -6,6 +6,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { Mood } from '../../data/samples';
+import { sceneBytes, sceneFile } from '../home/camp/kit';
 import { createMarks, type Mark } from './solMarks';
 
 // Sol in 3D. The body, legs, arms and colors come from the approved Blender model that the videos use.
@@ -85,11 +86,14 @@ function softDot() {
   return new CanvasTexture(canvas);
 }
 
+// Every Sol comes from the same file, so the face is measured once.
+let faceSlides: { x: number; y: number; z: number }[][][] | null = null;
+
 /** Sol, or one of the Campfire teams: Forgelings are red and Lanternlings are gold. Candlelings look like Sol. */
 export async function loadSol(team?: 'forge' | 'lantern'): Promise<SolModel> {
   const pictures = new TextureLoader();
   const [{ scene }, skin] = await Promise.all([
-    new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('/sol/sol.glb'), pictures.loadAsync(`/sol/skin${team ? `-${team}` : ''}.webp`),
+    sceneBytes('/sol/sol.glb').then((bytes) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(bytes, '')), pictures.loadAsync(sceneFile(`/sol/skin${team ? `-${team}` : ''}.webp`)),
   ]);
   skin.colorSpace = SRGBColorSpace;
   skin.flipY = false;
@@ -212,7 +216,7 @@ ${shader.fragmentShader}`.replace('#include <map_fragment>', `#include <map_frag
       return hit?.normal ? { z: hit.point.z, normal: hit.normal.clone().applyMatrix3(lean).normalize() } : null;
     };
   })();
-  const slides = eyes.map(({ home }) => {
+  const slides = faceSlides ??= eyes.map(({ home }) => {
     const rest = skinAt(home.x, home.y);
     return [-1, 0, 1].map((y) => [-1, 0, 1].map((x) => {
       const spot = skinAt(home.x + x * LOOK.x, home.y - y * LOOK.y);

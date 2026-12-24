@@ -29,6 +29,16 @@
       "src": "/(.*)",
       "status": 404,
       "dest": "/index.html"
+    },
+    {
+      "handle": "hit"
+    },
+    {
+      "src": "/(?:assets/[^/]+-[A-Za-z0-9_-]{8}\\.(?:js|css)|home3d/[^/]+\\.glb|sol/sol\\.glb|sol/skin[^/]*\\.webp)",
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable"
+      },
+      "continue": true
     }
   ],
   "functions": {

@@ -15,7 +15,7 @@ export function mount(options: Partial<WidgetConfig> = {}, container: HTMLElemen
     websiteBaseUrl: safeHttpUrl(options.websiteBaseUrl || DEFAULT_WEBSITE_URL),
     mascotUrl: safeHttpUrl(new URL(options.mascotUrl || '/mascots/Mascot.png', window.location.href).href),
     // Artwork follows the backend origin; the integrated website uses its own origin.
-    launcherMascotUrl: assetUrl(options.launcherMascotUrl, `${backendUrl}/mascots/Idle.gif`),
+    launcherMascotUrl: assetUrl(options.launcherMascotUrl, `${backendUrl}/mascots/Idle.webp`),
     headerMascotUrl: assetUrl(options.headerMascotUrl, `${backendUrl}/mascots/Logo.png`),
     loadFonts: options.loadFonts !== false,
   };

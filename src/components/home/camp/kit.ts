@@ -39,12 +39,26 @@ export class Spring {
 export interface Model { geometry: BufferGeometry; map: Texture | null }
 const files = new Map<string, Promise<Model>>();
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+/** The address of a 3D file. Browsers keep these files for good, so the address changes when a file does (config/earlyScenes.ts). */
+export const sceneFile = (path: string) => `${path}?v=${import.meta.env.VITE_SCENE_VERSION}`;
+
+/** Downloads by address. The page itself starts the first ones, before this code is here (config/earlyScenes.ts). */
+const asked = ((window as { igniteScenes?: Record<string, Promise<ArrayBuffer>> }).igniteScenes ??= {});
+/** One 3D file. However many ask for it, it is downloaded once. */
+export function sceneBytes(path: string) {
+  const url = sceneFile(path);
+  if (!asked[url]) {
+    asked[url] = fetch(url).then((answer) => { if (!answer.ok) throw new Error(`${path}: ${answer.status}`); return answer.arrayBuffer(); });
+    asked[url].catch(() => { delete asked[url]; });
+  }
+  return asked[url];
+}
 
 /** One prop from public/home3d. It stands on y = 0, faces +z and is 1 unit on its longest side. */
 export function model(name: string): Promise<Model> {
   const known = files.get(name);
   if (known) return known;
-  const file = loader.loadAsync(`/home3d/${name}.glb`).then(({ scene }) => {
+  const file = sceneBytes(`/home3d/${name}.glb`).then((bytes) => loader.parseAsync(bytes, '')).then(({ scene }) => {
     scene.updateMatrixWorld(true);
     let found: Mesh | null = null;
     scene.traverse((item) => { if (item instanceof Mesh) found ??= item; });

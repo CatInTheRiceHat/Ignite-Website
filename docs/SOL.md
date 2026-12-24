@@ -8,7 +8,7 @@ Sol now belongs to this repository and the existing Ignite Vercel project. The w
 - `src/sol/shared/`: approved destination IDs, safe URL resolution and bounded request/reply contracts.
 - `server/sol/`: Claude API (Anthropic Messages API through the official SDK), shared website data, generated public page content and shared Redis rate limits.
 - `api/chat.ts`, `api/status.ts`: Vercel entrypoints. Existing `api/apply.ts` remains in place.
-- `public/mascots/Idle.gif`, `Logo.png`, `Mascot.png`: original Ignite artwork. The GIF is about 11 MB; reduced-motion users receive the static logo.
+- `public/mascots/Idle.webp`, `Logo.png`, `Mascot.png`: original Ignite artwork. `Idle.webp` is the 11 MB `Idle.gif` at the size of the button; reduced-motion users receive the static logo.
 - `config/*sol*`, `tests/sol/`, `scripts/dev-sol.ts`: checks, builds and local development.
 
 The launcher stays closed until clicked. Header, greeting, quick-action labels and input text are centered. The header uses primary orange `#F07B2A` with white text and a dark halo for contrast. Sparkle decorations and the trash button are removed. Closing preserves history; reload discards it. Nothing stores transcripts in browser storage or a database.

@@ -4,7 +4,6 @@ import { AnimatePresence } from 'framer-motion';
 import StaffImage from '../components/ui/staff-image';
 import { DEFAULT_STAFF_IMAGE, internCount, teamMembers } from '../data/mentors';
 import AboutVideo from '../components/program/AboutVideo';
-import LaunchPopup from '../components/program/LaunchPopup';
 import SummerResults from '../components/program/SummerResults';
 import HomeHero from '../components/home/HomeHero';
 import LifeStory from '../components/home/LifeStory';
@@ -17,9 +16,7 @@ import { seasonIntroDue } from '../config/season';
 const faces = teamMembers.filter((member) => member.role !== 'Former Staff' && member.image && member.image !== DEFAULT_STAFF_IMAGE).slice(0, 14);
 
 const Home = () => {
-  // The season intro already says what the launch popup says, so a visit shows one or the other.
-  const [introPlays] = useState(seasonIntroDue);
-  const [introOpen, setIntroOpen] = useState(introPlays);
+  const [introOpen, setIntroOpen] = useState(seasonIntroDue);
 
   return (
     <div className="bg-[var(--bg-cream)]">
@@ -48,7 +45,6 @@ const Home = () => {
       </section>
 
       <AnimatePresence>{introOpen && <SeasonIntro onClose={() => setIntroOpen(false)} />}</AnimatePresence>
-      {!introPlays && <LaunchPopup />}
 
     </div>
   );

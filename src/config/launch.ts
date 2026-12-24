@@ -26,9 +26,6 @@ export const courseStatus = (course: CourseWave, now = Date.now()) => {
 /** True for the first six courses, which students can sign up for before they open, and for the next six once they open. */
 export const canEnroll = (course: CourseWave, now = Date.now()) => !!course.launch || (!!course.opensNext && nextCoursesAreOpen(now));
 
-// After launch the home page popup announces the open courses for a week, then stops appearing.
-export const COURSE_LAUNCH_NEWS_ENDS = new Date(COURSE_LAUNCH.getTime() + 7 * 86_400_000);
-
-// The popup covers the page until it is closed. A build or dev server started with
+// The season intro covers the home page until it is closed. A build or dev server started with
 // VITE_LAUNCH_POPUP=off leaves it out, as the browser tests do.
 export const LAUNCH_POPUP_ENABLED = import.meta.env.VITE_LAUNCH_POPUP !== 'off';
