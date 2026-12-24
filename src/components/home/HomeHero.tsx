@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { internCount } from '../../data/mentors';
 import { ENROLL_PATH } from '../../lib/links';
 import { RedirectArrow } from '../ui/redirect-arrow';
 import type { Camp } from './campScene';
@@ -81,7 +80,7 @@ export default function HomeHero({ play }: { play: boolean }) {
             </span>
           ))}
         </h1>
-        <motion.p variants={{ dark: { opacity: 0, y: 20 }, lit: { opacity: 1, y: 0, transition: { delay: 2.5, duration: 0.5 } } }} className="mx-auto mt-3 max-w-5xl text-balance text-xl/snug font-bold text-white drop-shadow-[0_2px_6px_rgb(26_26_46/0.9)] md:[font-size:min(2.2rem,4.2svh)]">Free life skills courses, built by {internCount} interns.</motion.p>
+        <motion.p variants={{ dark: { opacity: 0, y: 20 }, lit: { opacity: 1, y: 0, transition: { delay: 2.5, duration: 0.5 } } }} className="mt-3 text-balance md:whitespace-nowrap text-xl/snug font-bold text-white drop-shadow-[0_2px_6px_rgb(26_26_46/0.9)] md:[font-size:min(2.2rem,4.2svh,2.55vw)]">Free life skills courses for any age, with Sol, your AI mentor, by your side.</motion.p>
       </div>
       <motion.div variants={{ dark: { opacity: 0, y: 30 }, lit: { opacity: 1, y: 0, transition: { delay: 2.7, duration: 0.5 } } }} className="relative grid w-full grid-cols-2 gap-3 sm:flex sm:justify-center sm:gap-5">
         <Link to={ENROLL_PATH} className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--primary-orange)] px-2 py-4 font-sans text-base min-[380px]:text-lg font-bold text-white shadow-button-depth transition-transform hover:scale-105 hover:bg-[var(--primary-orange-dark)] active:scale-95 sm:px-12 sm:text-xl">Enroll Now<RedirectArrow /></Link>

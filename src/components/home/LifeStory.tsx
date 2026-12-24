@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'framer-motion';
+import { ChevronsDown } from 'lucide-react';
 import { whyFacts } from '../../data/why';
 import { ENROLL_PATH } from '../../lib/links';
 import { RedirectArrow } from '../ui/redirect-arrow';
@@ -169,6 +170,17 @@ function Chapters({ p, go }: Progress & { go: (part: Part) => void }) {
   );
 }
 
+/** Jumps past the story. It sits beside the Ask Sol button and leaves once the story is over. */
+function Skip({ p, skip }: Progress & { skip: () => void }) {
+  const opacity = useTransform(p, [at('end'), at('end', 0.2)], [1, 0]);
+  const visibility = useTransform(opacity, (value) => (value > 0.01 ? 'visible' : 'hidden'));
+  return (
+    <motion.button type="button" onClick={skip} style={{ opacity, visibility }} className="absolute bottom-7 left-5 z-40 inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-white bg-[var(--text-charcoal)] px-5 text-base font-bold text-white transition-colors hover:bg-white hover:text-[var(--text-charcoal)] md:left-auto md:right-56 md:text-lg">
+      Skip<ChevronsDown aria-hidden="true" className="h-5 w-5" />
+    </motion.button>
+  );
+}
+
 function Scroller() {
   const section = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: section, offset: ['start start', 'end end'] });
@@ -187,14 +199,19 @@ function Scroller() {
     const top = element.getBoundingClientRect().top + window.scrollY;
     window.scrollTo({ top: top + (element.offsetHeight - window.innerHeight) * (at(part, part === 'school' ? 0 : 0.12)), behavior: 'auto' });
   };
+  const skip = () => {
+    const element = section.current;
+    if (element) window.scrollTo({ top: element.getBoundingClientRect().bottom + window.scrollY - 120, behavior: 'auto' });
+  };
   const title = (part: keyof typeof titles) => (part === 'school'
     ? <h2 id="why-heading" className={heading}>{titles[part]}</h2>
     : <h3 className={heading}>{titles[part]}</h3>);
   return (
-    <section ref={section} className="relative h-[1060vh] bg-[var(--text-charcoal)]" aria-labelledby="why-heading">
+    <section ref={section} className="relative h-[860vh] bg-[var(--text-charcoal)]" aria-labelledby="why-heading">
       <div className="sticky top-0 h-svh overflow-hidden">
         <motion.div aria-hidden="true" style={{ opacity: warm }} className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,#F07B2A,#C25A17_45%,#7a3617_100%)] md:bg-[radial-gradient(circle_at_74%_55%,#F9A050,#D46A20_32%,#a34c14_62%,#7a3617_100%)]" />
         <Chapters p={p} go={go} />
+        <Skip p={p} skip={skip} />
         <div className="relative mx-auto grid h-full max-w-7xl grid-cols-[minmax(0,1fr)] grid-rows-[1fr_auto] px-5 pt-48 [@media(max-width:767px)_and_(max-height:719px)]:pt-36 md:grid-cols-2 md:grid-rows-1 md:gap-10 md:pt-36">
           <div className="relative order-2 h-[20rem] md:order-1 md:h-auto">
             <Panel p={p} part="school">{title('school')}{words.school}<p className={body}>Keep scrolling.</p></Panel>
