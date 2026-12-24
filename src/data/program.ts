@@ -152,6 +152,7 @@ export const developmentCourses: DevelopmentCourse[] = [
   {
     title: 'Introduction to the Stock Market and Investing',
     field: 'career',
+    instructors: [{ name: 'Marcus Chan' }],
     format: 'independent',
     duration: 'Six weeks',
     icon: '/mascots/Finance.webp',
