@@ -62,7 +62,7 @@ export default function MeetSol() {
   const picture = scene === 'picture';
 
   return (
-    <section ref={section} className={`relative isolate overflow-hidden bg-[var(--primary-orange)] ${picture ? 'py-16 md:py-24' : 'pb-16 md:flex md:min-h-[46rem] md:items-center md:py-24'}`} aria-labelledby="meet-sol-heading">
+    <section ref={section} className={`relative isolate overflow-hidden bg-[var(--primary-orange)] ${picture ? 'py-16 md:py-24' : 'pb-16 md:flex md:min-h-[min(44vw+1rem,42rem)] md:items-center md:py-16'}`} aria-labelledby="meet-sol-heading">
       {!picture && <div className="relative h-[23rem] md:absolute md:inset-0 md:h-auto"><canvas ref={canvas} aria-hidden="true" className={`absolute inset-0 h-full w-full transition-opacity duration-500 [touch-action:pan-y] ${scene === '3d' ? 'opacity-100' : 'opacity-0'}`} /></div>}
       <div className={`relative mx-auto grid w-full max-w-6xl items-center gap-8 px-4 md:gap-14 ${picture ? 'md:grid-cols-[1fr_1.3fr]' : 'pointer-events-none pt-8 md:grid-cols-[1.15fr_1.2fr] md:pt-0'}`}>
         {picture ? <div className="text-center">

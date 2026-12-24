@@ -59,7 +59,8 @@ const Sol = () => {
   const face = poke < 0 ? { mood: 'normal' as Mood, line: '' } : pokes[poke % pokes.length];
   return (
     <div className="bg-[var(--bg-cream)]">
-      <section className="relative isolate min-h-[max(38rem,calc(100svh-9rem))] overflow-hidden px-4 pt-[clamp(2.5rem,calc(22svh-8rem),4.5rem)] text-center text-white md:pt-[clamp(2.5rem,calc(22svh-9.5rem),7rem)]" aria-labelledby="sol-heading">
+      {/* The words sit halfway between the top and Sol's head. Sol's size follows the height of the scene, or its width on a narrow screen (resize in seasonScene.ts). */}
+      <section className="relative isolate min-h-[var(--room)] overflow-hidden px-4 pt-[max(2.5rem,calc(var(--room)*0.345-18.1vw-6rem))] text-center text-white [--room:max(38rem,calc(100svh-9rem))] md:pt-[max(2.5rem,calc(var(--room)*0.4075-min(var(--room)*0.155,11.1vw)-6.75rem))]" aria-labelledby="sol-heading">
         <SolSeasons mood={face.mood} line={face.line} onPoke={() => setPoke(poke + 1)} />
         <div className="pointer-events-none relative mx-auto max-w-6xl">
           <h1 id="sol-heading" className="font-rammetto text-[clamp(3rem,16vw,3.75rem)]/[1.25] text-white drop-shadow-[0_5px_0_rgb(26_26_46/0.55)] md:text-8xl/[1.2]">Meet Sol</h1>

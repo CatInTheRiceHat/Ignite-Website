@@ -7,12 +7,10 @@ import {
   beanie, createFall, createSpring, createSummer, createWinter, mapleLeaf, strawHat, type Fall, type Place, type Season, type Spring, type Summer, type Tools, type Winter,
 } from './seasonSets';
 
-// Sol walks around in four places, one for each season (seasonSets.ts builds them). In every place Sol follows a small script, written below like a story: go there, look up, jump in.
+// Sol walks around in the season it is now. There are four places, one for each season (seasonSets.ts builds them). In every place Sol follows a small script, written below like a story: go there, look up, jump in.
 // People can tap Sol, pick Sol up and drop Sol somewhere else, tap the things in the scene, or tap the ground to send Sol there.
 export type { Season };
 export interface Walk {
-  /** Changes the place. Sol walks in from the left. */
-  show: (season: Season) => Promise<void>;
   poke: (mood: Mood) => void;
   /** Someone pressed on Sol. Holding on, or dragging, picks Sol up until they let go. */
   hold: (event: { pointerId: number; clientX: number; clientY: number }) => void;
@@ -25,8 +23,6 @@ export interface Walk {
 export interface WalkHooks {
   /** Where the top of Sol's head is, in pixels from the top left, and how tall Sol is. */
   spot: (x: number, y: number, tall: number) => void;
-  /** Sol did everything there is to do here. Return true to leave for another season, or false to stay. */
-  done: () => boolean;
   /** Someone picked Sol up. */
   lifted: () => void;
 }
@@ -43,7 +39,7 @@ const SEAT = 0.15;
 const PRESS = 0.26;
 
 /** Builds the scene inside `canvas`. Fails when the browser has no WebGL. */
-export async function createWalk(canvas: HTMLCanvasElement, first: Season, hooks: WalkHooks): Promise<Walk> {
+export async function createWalk(canvas: HTMLCanvasElement, season: Season, hooks: WalkHooks): Promise<Walk> {
   const sol = await loadSol();
   const stage = createStage(canvas);
   const { scene, camera, small, renderer } = stage;
@@ -147,9 +143,9 @@ export async function createWalk(canvas: HTMLCanvasElement, first: Season, hooks
   const flail = () => { me.kicking = true; pose.left = 0.85 + Math.sin(clock * 19) * 1.15; pose.right = 0.85 + Math.sin(clock * 19 + 2.4) * 1.15; };
   /** Sol falls from someone's hand: into the leaves or the puddle, or onto the ground in front of anything else. */
   function* drop(set: Place): Story {
-    const soft = current === 'fall' ? (set as Fall).heap : current === 'spring' ? (set as Spring).puddle : null;
+    const soft = season === 'fall' ? (set as Fall).heap : season === 'spring' ? (set as Spring).puddle : null;
     const into = soft && Math.abs(at.x - soft.x) < 1.7 ? soft : null;
-    const floor = into && current === 'fall' ? 0.66 : 0;
+    const floor = into && season === 'fall' ? 0.66 : 0;
     const to = into ? { x: into.x + MathUtils.clamp(at.x - into.x, -0.5, 0.5), z: into.z + 0.1 } : { x: at.x, z: at.z };
     if (!into) for (const spot of set.spots) {
       const [aside, room] = [at.x - spot.at.x, spot.reach + 0.75];
@@ -174,7 +170,7 @@ export async function createWalk(canvas: HTMLCanvasElement, first: Season, hooks
     feel('normal');
     yield* stay(0.5);
     me.plain = false;
-    yield* tell(current, set);
+    yield* tell(set);
   }
   function* hello(): Story { feel('happy'); sol.wave(); yield* stay(2.3, (_k, t) => { pose.side = Math.sin(t * 3) * 0.04; }); feel('normal'); }
 
@@ -328,23 +324,12 @@ export async function createWalk(canvas: HTMLCanvasElement, first: Season, hooks
     yield* hello();
   }
 
-  // ---- The places ----
-  const built: { [key in Season]?: Promise<Place> } = {};
-  const build = (season: Season) => built[season] ??= (async () => {
-    const made: Place = await { fall: createFall, winter: createWinter, spring: createSpring, summer: createSummer }[season](tools);
-    made.group.visible = false;
-    scene.add(made.group);
-    return made;
-  })();
-  const tell = (season: Season, set: Place): Story => ({ fall: () => fall(set as Fall), winter: () => winter(set as Winter), spring: () => spring(set as Spring), summer: () => summer(set as Summer) })[season]();
-  let current: Season = first;
-  let asked = 0;
+  // ---- The place ----
+  const tell = (set: Place): Story => ({ fall: () => fall(set as Fall), winter: () => winter(set as Winter), spring: () => spring(set as Spring), summer: () => summer(set as Summer) })[season]();
   const size = { width: 1, height: 1, wide: 14, high: 8 };
-  const settle = (season: Season, set: Place) => {
-    if (place) place.group.visible = false;
+  /** Lights the place, and lets Sol walk in from the left. */
+  const settle = (set: Place) => {
     place = set;
-    current = season;
-    set.group.visible = true;
     set.fit(reach, phone);
     sky.colors.top.value.set(set.sky.top);
     sky.colors.mid.value.set(set.sky.mid);
@@ -365,7 +350,7 @@ export async function createWalk(canvas: HTMLCanvasElement, first: Season, hooks
     hand = null;
     Object.assign(me, { yaw: 0.6, pace: 1, stride: 0, lift: 0, inAir: false, plain: false, sit: 0, wet: false });
     feel('normal');
-    story = tell(season, set);
+    story = tell(set);
   };
 
   // ---- Every frame ----
@@ -417,8 +402,8 @@ export async function createWalk(canvas: HTMLCanvasElement, first: Season, hooks
     // Only the face, without the yellow marks, from the moment Sol is picked up until Sol walks on.
     me.plain = false;
     pokedUntil = -1;
-    if (current === 'summer' && place) (place as Summer).roll.held = false;
-    if (current === 'spring' && place) (place as Spring).flight.still = false;
+    if (season === 'summer' && place) (place as Summer).roll.held = false;
+    if (season === 'spring' && place) (place as Spring).flight.still = false;
   };
   const put = () => {
     sol.root.position.set(at.x, -SOL_FLOOR, at.z);
@@ -452,9 +437,9 @@ export async function createWalk(canvas: HTMLCanvasElement, first: Season, hooks
     const busy = hand || clock < pokedUntil;
     // A jump always finishes. Everything else waits while someone plays with Sol.
     if (story && (!busy || me.inAir)) {
-      if (story.next().done && place) story = hooks.done() ? (function* (): Story { yield* stay(1.5); })() : tell(current, place);
+      if (story.next().done && place) story = tell(place);
     }
-    if (current === 'spring' && place) flutter(place as Spring);
+    if (season === 'spring' && place) flutter(place as Spring);
     place?.update(clock, step);
 
     me.pace = MathUtils.damp(me.pace, me.walking ? 1 : me.stride, 9, step);
@@ -493,7 +478,7 @@ export async function createWalk(canvas: HTMLCanvasElement, first: Season, hooks
       const count = Math.floor(me.phase + i * 0.5);
       if ((me.walking && count !== me.steps[i]) || landed) {
         foot.getWorldPosition(spare);
-        if (current === 'winter') (place as Winter).print(spare.x, spare.z, me.yaw);
+        if (season === 'winter') (place as Winter).print(spare.x, spare.z, me.yaw);
         else if (wet && !landed) place?.splash?.(spare, 0.35);
       }
       me.steps[i] = count;
@@ -562,23 +547,13 @@ export async function createWalk(canvas: HTMLCanvasElement, first: Season, hooks
     me.lift = 0;
     puffs.puff(new Vector3(toX, 0.1, toZ), '#ffffff', { wide: 0.7, lift: 0.7, fall: 1.2, grain: 0.6 });
     // Sol goes where you tapped, looks at you, and then starts over.
-    story = (function* (): Story { feel('normal'); yield* go(toX, toZ, 2.9); feel('happy'); sol.hop(); yield* stay(1.6); feel('normal'); yield* tell(current, set); })();
+    story = (function* (): Story { feel('normal'); yield* go(toX, toZ, 2.9); feel('happy'); sol.hop(); yield* stay(1.6); feel('normal'); yield* tell(set); })();
   };
   window.addEventListener('pointermove', move, { passive: true });
   canvas.addEventListener('pointerdown', down);
   window.addEventListener('pointerup', up);
   window.addEventListener('pointercancel', up);
 
-  const show = async (season: Season) => {
-    const turn = ++asked;
-    const set = await build(season);
-    if (turn !== asked) return;
-    set.group.visible = true;
-    // The other place stays up until this one is ready to draw.
-    await renderer.compileAsync(set.group, camera, scene).catch(() => { /* It compiles while drawing instead. */ });
-    if (turn === asked) settle(season, set);
-    else if (place !== set) set.group.visible = false;
-  };
   const resize = (width: number, height: number, ratio: number) => {
     phone = width < 720;
     const high = Math.max(phone ? 0 : 7.9, ((phone ? 6.6 : 11) * height) / width);
@@ -587,22 +562,19 @@ export async function createWalk(canvas: HTMLCanvasElement, first: Season, hooks
     const far = 14;
     camera.fov = MathUtils.radToDeg(2 * Math.atan(high / 2 / far));
     // The ground stays near the bottom, and everything above it is room for the words.
-    aim.set(0, high * (phone ? 0.195 : 0.25), 0);
+    aim.set(0, high * (phone ? 0.195 : 0.32), 0);
     home.set(0, aim.y + 1.9, far);
     puffs.ratio.value = ratio;
     place?.fit(reach, phone);
   };
   camera.position.set(0, 4, 14);
-  await show(first);
+  const made: Place = await { fall: createFall, winter: createWinter, spring: createSpring, summer: createSummer }[season](tools);
+  scene.add(made.group);
+  await renderer.compileAsync(scene, camera).catch(() => { /* It compiles while drawing instead. */ });
   stage.start({ draw, resize });
-  if (place) settle(first, place);
-
-  // The other places are built one by one while Sol is busy with the first.
-  let gone = false;
-  void (async () => { for (const season of ['winter', 'spring', 'summer', 'fall'] as Season[]) { await new Promise((next) => setTimeout(next, 1500)); if (gone) return; await build(season).catch(() => { delete built[season]; }); } })();
+  settle(made);
 
   return {
-    show,
     poke: (mood) => {
       if (me.inAir) return;
       pokedUntil = clock + 1.7;
@@ -616,8 +588,6 @@ export async function createWalk(canvas: HTMLCanvasElement, first: Season, hooks
     carried: () => !!hand?.up,
     dropped: () => wasCarried,
     dispose: () => {
-      gone = true;
-      asked++;
       window.removeEventListener('pointermove', move);
       canvas.removeEventListener('pointerdown', down);
       window.removeEventListener('pointerup', up);

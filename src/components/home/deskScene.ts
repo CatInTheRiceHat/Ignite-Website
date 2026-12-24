@@ -1,6 +1,6 @@
 import {
-  AmbientLight, BoxGeometry, CanvasTexture, CatmullRomCurve3, ConeGeometry, CylinderGeometry, DirectionalLight, ExtrudeGeometry, FogExp2, Group, MathUtils, Mesh, MeshBasicMaterial,
-  Path, PlaneGeometry, PointLight, Quaternion, Shape, ShapeGeometry, SphereGeometry, SRGBColorSpace, TorusGeometry, TubeGeometry, Vector2, Vector3, type Object3D,
+  AmbientLight, BoxGeometry, CanvasTexture, ConeGeometry, CylinderGeometry, DirectionalLight, ExtrudeGeometry, FogExp2, Group, MathUtils, Mesh, MeshBasicMaterial,
+  Path, PlaneGeometry, PointLight, Quaternion, Shape, ShapeGeometry, SRGBColorSpace, TorusGeometry, Vector2, Vector3, type Object3D,
 } from 'three';
 import type { Mood } from '../../data/samples';
 import { SOL_LANGUAGES } from '../../sol/shared/try';
@@ -187,19 +187,6 @@ export async function createDesk(canvas: HTMLCanvasElement, wordsFrom: () => num
   frame.castShadow = desk.receiveShadow = true;
   scene.add(new Mesh(plaster, wallPaint), frame, ...bars, desk, front);
 
-  // Little lights over the window
-  const wire = new CatmullRomCurve3([[-7, 5.2], [-5.4, 4.35], [-3.6, 4.95], [-2.2, 4.62], [-0.6, 4.95], [1, 4.3], [2.4, 5.2]].map(([x, y]) => new Vector3(x, y, -2.2)));
-  const bulbs: { bulb: Mesh<SphereGeometry, MeshBasicMaterial>; shine: ReturnType<typeof createGlow>; wait: number }[] = [];
-  scene.add(new Mesh(new TubeGeometry(wire, 60, 0.022, 5), new MeshBasicMaterial({ color: '#5a3a34' })));
-  for (let i = 1; i < 14; i++) {
-    const bulb = new Mesh(new SphereGeometry(0.085, 12, 10).scale(1, 1.3, 1), new MeshBasicMaterial({ color: '#ffe9a8' }));
-    bulb.position.copy(wire.getPointAt(i / 14)).y -= 0.12;
-    const shine = createGlow(glow, '#ffdf8a', 0.9, false);
-    shine.position.copy(bulb.position).z += 0.1;
-    scene.add(bulb, shine);
-    bulbs.push({ bulb, shine, wait: i });
-  }
-
   // ---- Light ----
   const soft = new AmbientLight('#ffe2cc', 1.75);
   const key = new DirectionalLight('#fff0d6', 2.1);
@@ -340,12 +327,6 @@ export async function createDesk(canvas: HTMLCanvasElement, wordsFrom: () => num
     lampLight.intensity = level * 15;
     lampHalo.material.opacity = level * 0.42;
     soft.intensity = 1.35 + level * 0.4;
-    bulbs.forEach(({ bulb, shine, wait }) => {
-      const bright = 0.75 + 0.25 * Math.sin(clock * 1.7 + wait * 2.1);
-      shine.material.opacity = 0.32 * bright;
-      bulb.material.color.setRGB(1, 0.86 * bright + 0.1, 0.5 * bright);
-    });
-
     // The card turns over when another button is pressed, and the new side is written while it faces away.
     const toGo = at.turn.to(at.flips * Math.PI, step) - at.flips * Math.PI;
     if (at.shown < 0 || (at.shown !== at.act && Math.abs(toGo) < Math.PI / 2)) { at.shown = at.act; at.since = clock; }
@@ -446,9 +427,9 @@ export async function createDesk(canvas: HTMLCanvasElement, wordsFrom: () => num
     resize: (width, height, ratio) => {
       // The words start at `edge`, so the desk between LEFT and RIGHT fills the space before them.
       const edge = MathUtils.clamp(wordsFrom(), 200, width);
-      // A phone shows less of the desk, so everything on it is bigger.
+      // The top of the window always fits, with only a little wall above it. A phone shows less of the desk, so everything on it is bigger.
       const phone = edge >= width - 1;
-      const scale = Math.min(edge / (RIGHT - LEFT - (phone ? 0.4 : 0)), 132, height / 5.1);
+      const scale = Math.min(edge / (RIGHT - LEFT - (phone ? 0.4 : 0)), 132, height / 6.05);
       const far = 12;
       const middle = RIGHT + (phone ? 0.24 : 0) - edge / scale + width / scale / 2;
       const high = -1.05 + height / scale / 2;
