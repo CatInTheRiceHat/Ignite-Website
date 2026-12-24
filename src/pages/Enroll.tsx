@@ -5,7 +5,7 @@ import SummerResults from '../components/program/SummerResults';
 import StartEarly from '../components/program/StartEarly';
 import { COURSE_LAUNCH_DAY, coursesAreOpen, NEXT_COURSES_DAY, nextCoursesAreOpen } from '../config/launch';
 import { coursePath } from '../data/courseDetails';
-import { launchCourses } from '../data/program';
+import { developmentCourses, launchCourses, type DevelopmentCourse } from '../data/program';
 import { LEARNING_HUB_SIGNUP_URL, LEARNING_HUB_URL } from '../lib/links';
 
 const headingStyles = 'text-balance font-rammetto text-3xl/[1.35] md:text-5xl/[1.35]';
@@ -15,6 +15,24 @@ const CreateAccount = () => (
     Create free account
     <RedirectArrow />
   </a>
+);
+
+const nextCourses = developmentCourses.filter((course) => course.opensNext);
+const laterCourses = developmentCourses.filter((course) => !course.launch && !course.opensNext);
+
+/** The courses after the first six, as smaller cards under the day they open. */
+const MoreCourses = ({ id, title, courses, columns }: { id: string; title: string; courses: DevelopmentCourse[]; columns: string }) => (
+  <section className="mt-16" aria-labelledby={id}>
+    <h3 id={id} className="text-balance text-center font-display text-2xl font-bold md:text-3xl">{title}</h3>
+    <ul className={`mt-8 grid grid-cols-2 gap-4 md:gap-6 ${columns}`}>
+      {courses.map((course) => (
+        <li key={course.title} className="relative flex flex-col overflow-hidden rounded-3xl border-2 border-orange-100 bg-white transition hover:-translate-y-1 hover:shadow-lg">
+          <img src={course.headerImage} alt="" width={2752} height={1536} loading="lazy" className="aspect-[43/24] h-auto w-full object-cover" />
+          <h4 className="flex flex-1 items-center justify-center p-3 text-center font-display text-base font-bold leading-snug sm:p-5 sm:text-lg"><Link to={coursePath(course)} className="after:absolute after:inset-0 hover:underline">{course.title}</Link></h4>
+        </li>
+      ))}
+    </ul>
+  </section>
 );
 
 const solPoints = [
@@ -90,7 +108,8 @@ const Enroll = () => {
               </li>;
             })}
           </ul>
-          <p className="mx-auto mt-10 max-w-3xl text-center text-xl leading-relaxed"><strong>{nextOpen ? 'Also open now' : `Opening ${NEXT_COURSES_DAY}`}:</strong> Resilience, AI Literacy, Python, Social Impact, Scientific Research and Scratch.</p>
+          <MoreCourses id="enroll-next-heading" title={nextOpen ? 'Six more, also open now' : `Six more open ${NEXT_COURSES_DAY}`} courses={nextCourses} columns="lg:grid-cols-3" />
+          <MoreCourses id="enroll-later-heading" title={nextOpen ? 'More courses coming soon' : 'And more coming soon after that'} courses={laterCourses} columns="md:grid-cols-3" />
         </div>
       </section>
 

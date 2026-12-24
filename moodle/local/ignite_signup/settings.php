@@ -11,5 +11,8 @@ if ($hassiteconfig) {
     $settings->add(new admin_setting_configcheckbox('local_ignite_signup/askdetails',
         get_string('askdetails', 'local_ignite_signup'),
         get_string('askdetails_desc', 'local_ignite_signup'), 1));
+    $settings->add(new admin_setting_configtext('local_ignite_signup/finishedurl',
+        get_string('finishedurl', 'local_ignite_signup'),
+        get_string('finishedurl_desc', 'local_ignite_signup'), \local_ignite_signup\finish::PAGE, PARAM_URL));
     $ADMIN->add('localplugins', $settings);
 }

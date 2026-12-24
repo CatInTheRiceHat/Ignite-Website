@@ -150,7 +150,8 @@ body[data-page-loading] sol-widget { visibility: hidden !important; }
 }
 
 body[data-intro-loading] sol-widget,
-body[data-sol-panel] sol-widget {
+body[data-sol-panel] sol-widget,
+body[data-menu-open] sol-widget {
   visibility: hidden !important;
 }
 

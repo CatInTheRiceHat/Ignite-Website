@@ -14,6 +14,10 @@ defined('MOODLE_INTERNAL') || die();
  * a manager, course developer or teacher role somewhere on the site. Anyone else is signed straight
  * back out and told when student access opens.
  *
+ * One thing a student may still do is finish making the account. Someone who signs up with Google or Microsoft
+ * answers the sign-up questions after signing in, so until those are answered the account may use that page
+ * and nothing else. Ignite Sign-Up signs them out again once they are done.
+ *
  * It fails open: switched off, or with no launch time to read, it refuses nobody.
  */
 final class gate {
@@ -22,6 +26,15 @@ final class gate {
 
     /** Marks the visit to the login page that follows a refusal, so the page can say why. */
     public const NOTICE = 'ignitelaunch';
+
+    /** The only pages open to a student who is still finishing the account: agreements, questions, and signing out. */
+    private const SETUP_PAGES = ['/local/ignite_signup/details.php', '/admin/tool/policy/', '/user/policy.php', '/login/'];
+
+    /** Shows the words of an agreement in a box on the agreements page. */
+    private const AGREEMENT_SERVICE = 'tool_policy_get_policy_version';
+
+    /** Whether this request only reads an agreement for someone finishing the account. */
+    private static bool $agreement = false;
 
     /** How the announcement script on the login page writes the launch time. */
     public const LAUNCH_PATTERN = '/const launch = new Date\(\'([^\']+)\'\);/';
@@ -73,16 +86,36 @@ final class gate {
             $params + ['userid' => $id]);
     }
 
+    /** Whether the student signed in still owes answers to the sign-up questions. */
+    public static function finishing(): bool {
+        global $USER;
+        return class_exists('\local_ignite_signup\details') && method_exists('\local_ignite_signup\details', 'owes') &&
+            \local_ignite_signup\details::owes($USER);
+    }
+
     /**
      * Sign a student back out and say why. Runs right after a sign-in and on every page that needs one.
      *
      * @param bool $noredirect the request cannot follow a redirect, so it gets an error instead
      */
     public static function enforce(bool $noredirect = false): void {
-        if (self::flag('CLI_SCRIPT') || !isloggedin() || !self::applies() || self::allowed()) {
+        global $SCRIPT;
+        if (self::flag('CLI_SCRIPT') || !isloggedin() || self::$agreement || !self::applies() || self::allowed()) {
             return;
         }
         $day = self::day();
+        if (!self::flag('WS_SERVER') && self::finishing()) {
+            foreach (self::SETUP_PAGES as $page) {
+                if (str_starts_with((string)($SCRIPT ?? ''), $page)) {
+                    return;
+                }
+            }
+            // Still signed in, so the questions can be answered, but nothing else opens.
+            if ($noredirect || self::flag('AJAX_SCRIPT')) {
+                throw new \moodle_exception('studentslocked', 'local_ignite_launchgate', '', $day);
+            }
+            redirect(new \moodle_url(\local_ignite_signup\details::PAGE));
+        }
         if (!self::flag('WS_SERVER')) {
             require_logout(); // A web service call has no browser session to end.
         }
@@ -95,6 +128,10 @@ final class gate {
 
     /** Hook: a sign-in has just completed. */
     public static function after_login(\core_user\hook\after_login_completed $hook): void {
+        // Moodle completes the sign-in of someone still finishing the account; their next page is the questions.
+        if (isloggedin() && self::applies() && !self::allowed() && !self::flag('WS_SERVER') && self::finishing()) {
+            return;
+        }
         self::enforce();
     }
 
@@ -112,8 +149,13 @@ final class gate {
     }
 
     /** Web service and app calls: a student's account gets the same answer before launch. */
-    public static function refuse_service(): void {
+    public static function refuse_service(string $function = ''): void {
+        self::$agreement = false;
         if (!isloggedin() || !self::applies() || self::allowed()) {
+            return;
+        }
+        if ($function === self::AGREEMENT_SERVICE && self::finishing()) {
+            self::$agreement = true;
             return;
         }
         throw new \moodle_exception('studentslocked', 'local_ignite_launchgate', '', self::day());

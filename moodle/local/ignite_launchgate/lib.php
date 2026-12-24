@@ -10,6 +10,6 @@ function local_ignite_launchgate_after_require_login($courseorid, $autologingues
 
 /** Native callback before every web service function, which is how the Moodle app uses the site. */
 function local_ignite_launchgate_override_webservice_execution($function, $params) {
-    \local_ignite_launchgate\gate::refuse_service();
+    \local_ignite_launchgate\gate::refuse_service((string)($function->name ?? ''));
     return false; // Nothing is overridden: Moodle goes on to run the real function.
 }

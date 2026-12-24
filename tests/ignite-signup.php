@@ -32,6 +32,15 @@ namespace core\hook\output {
         public function add_html(string $html): void { $this->html .= $html; }
     }
 }
+namespace local_ignite_launchgate {
+    final class gate {
+        public const NOTICE = 'ignitelaunch';
+        public static bool $applies = false;
+        public static function applies(): bool { return self::$applies; }
+        public static function allowed(): bool { global $USER; return !empty($USER->staff); }
+        public static function enforce(): void { \world::$steps[] = 'gate asked'; }
+    }
+}
 namespace core_privacy\local\metadata { interface null_provider { public static function get_reason(): string; } }
 
 namespace {
@@ -178,6 +187,8 @@ namespace {
     function profile_get_user_fields_with_data(int $userid): array { return world::$profilefields; }
     function profile_load_custom_fields(stdClass $user): void { world::$steps[] = "reload $user->id"; }
     const PARAM_BOOL = 'bool';
+    const PARAM_INT = 'int';
+    const PARAM_URL = 'url';
     function optional_param(string $name, $default, string $type) { return $_GET[$name] ?? $default; }
     function is_enabled_auth(string $auth): bool { return $auth === 'oauth2' && world::$providers !== null; }
     function get_auth_plugin(string $auth): object {
@@ -248,6 +259,9 @@ namespace {
     }
     final class admin_setting_configcheckbox {
         public function __construct(public string $name, public string $visiblename, public string $description, public $default) {}
+    }
+    final class admin_setting_configtext {
+        public function __construct(public string $name, public string $visiblename, public string $description, public $default, public $type) {}
     }
     /** A box on the sign-up form, as far as the plugin looks at one. A drop-down keeps its answers the way Moodle's does. */
     final class standin_box {
@@ -597,11 +611,68 @@ namespace {
         (object)((array)$typed('9th Grade') + ['country' => 'GB']));
     check(!preg_grep('/country/', world::$steps), 'a country that is already there is never replaced');
 
+    // The short page stands in for Moodle's long profile form, and checks who is asking by itself.
+    $sent = static function (callable $call): ?string {
+        try { $call(); } catch (redirected $moved) { return $moved->to; }
+        return null;
+    };
+    $form = static function (string $script = '/user/edit.php') use ($details, $sent): ?string {
+        global $SCRIPT;
+        $SCRIPT = $script;
+        return $sent(static fn() => $details::skip_profile_form(new \core\hook\after_config()));
+    };
+    $asking($google);
+    check($form() === $page && $form('/my/index.php') === null, 'an account with questions left is sent from the profile form to the short page');
+    $_GET = ['id' => 9];
+    check($form() === null, 'but not when the form is for somebody else');
+    $asking(['country' => 'US'] + $google);
+    world::$owing = [];
+    check($form() === null, 'and an account that owes nothing keeps its profile form');
+    $admit = static fn(): ?string => $sent(static fn() => $details::admit());
+    $asking($google);
+    check($admit() === null && world::$steps === ['gate asked'], 'the short page lets in someone signed in, after asking the launch gate');
+    world::$preferences['auth_forcepasswordchange'] = 1;
+    check($admit() === '/login/change_password.php', 'a password that must be changed comes before it');
+    $asking(['policyagreed' => 0] + $google);
+    world::$policyurl = '/admin/tool/policy/index.php';
+    check($admit() === '/admin/tool/policy/index.php' && $SESSION->wantsurl === $page, 'so do the agreements, which then lead back to it');
+    $USER = new stdClass();
+    check($admit() === '/login/index.php', 'and a visitor is sent to log in');
+
+    // Where a finished sign-up goes.
+    $finish = \local_ignite_signup\finish::class;
+    $ready = 'https://ignitefindyourfire.org/confirmation';
+    $answered = static fn(): ?string => $sent(static fn() => $finish::answered($GLOBALS['USER']));
+    $confirm = static fn(): ?string => $sent(static function (): void {
+        $GLOBALS['SCRIPT'] = '/login/confirm.php';
+        \local_ignite_signup\provider_login::after_login(new \core_user\hook\after_login_completed());
+    });
+    $asking($google);
+    check($answered() === $ready && isloggedin(), 'after launch a new Google account goes to the ready page, still signed in');
+    $asking();
+    check($answered() === null, 'and an earlier sign-up carries on to the page it wanted');
+    $asking();
+    check($confirm() === $ready && isloggedin(), 'the link in the confirmation email leads to the ready page');
+    \local_ignite_launchgate\gate::$applies = true;
+    foreach ([$answered, $confirm] as $end) {
+        $asking($google);
+        check($end() === $ready && !isloggedin(), 'before launch the student is signed out on the way there');
+    }
+    $asking(['staff' => true]);
+    check($confirm() === $ready && isloggedin(), 'staff are not');
+    $asking($google);
+    world::$config['finishedurl'] = '';
+    check($answered() === '/login/index.php?ignitelaunch=1' && !isloggedin(), 'with no page set, they end at the login page, which says when to come back');
+    $asking();
+    world::$config['finishedurl'] = '';
+    check($confirm() === null && isloggedin(), 'and Moodle\'s own page follows the confirmation link');
+    \local_ignite_launchgate\gate::$applies = false;
+
     // Right after a sign-in with Google.
     $login = \local_ignite_signup\provider_login::class;
     $callbacks = [];
     require PLUGIN . '/db/hooks.php';
-    check(count($callbacks) === 3 && $callbacks[0]['priority'] > 100 &&
+    check(count($callbacks) === 4 && $callbacks[0]['priority'] > 100 &&
         !array_filter($callbacks, static fn(array $one): bool => !is_callable(ltrim($one['callback'], '\\'))),
         'every hook names code that exists, and the one after a sign-in runs before the launch gate');
     /** Finish a sign-in: where the person is sent, or null when they are let through. */
@@ -681,8 +752,10 @@ namespace {
     $switch = $ADMIN->added[0][1]->settings[0] ?? null;
     $ask = $ADMIN->added[0][1]->settings[1] ?? null;
     check($switch?->name === 'local_ignite_signup/enabled' && $switch->default === 1 &&
-        $ask?->name === 'local_ignite_signup/askdetails' && $ask->default === 1 && count($ADMIN->added[0][1]->settings) === 2,
-        'it has two switches, both on by default: the confirmation email and asking earlier sign-ups');
+        $ask?->name === 'local_ignite_signup/askdetails' && $ask->default === 1 && count($ADMIN->added[0][1]->settings) === 3 &&
+        $ADMIN->added[0][1]->settings[2]->name === 'local_ignite_signup/finishedurl' &&
+        $ADMIN->added[0][1]->settings[2]->default === 'https://ignitefindyourfire.org/confirmation',
+        'it has two switches, both on by default, and the page a finished sign-up goes to');
     $plugin = new stdClass();
     require PLUGIN . '/version.php';
     check($plugin->component === 'local_ignite_signup' && $plugin->version >= 2026122200, 'the plugin names itself');

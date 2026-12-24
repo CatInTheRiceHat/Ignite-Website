@@ -12,6 +12,10 @@ $string['askdetails'] = 'Ask Earlier Sign-Ups for Missing Details';
 $string['askdetails_desc'] = 'An account made on the sign-up page that has left a required sign-up question empty, such as Grade '
     . 'or School, is sent to answer the sign-up questions after signing in, before any other page. So is an account made '
     . 'by signing in with Google. Staff-made accounts and site administrators are never asked.';
+$string['finishedurl'] = 'Page After a Finished Sign-Up';
+$string['finishedurl_desc'] = 'Where a person goes once a new account is ready: after the link in the confirmation email, or after '
+    . 'the sign-up questions for an account made with Google or Microsoft. Google Ads counts sign-ups on this page. Leave it '
+    . 'empty to stay on the Learning Hub.';
 $string['details_title'] = 'Finish Your Account';
 $string['details_intro'] = 'We added a few questions to sign-up after you made your account. Please answer them to keep going.';
 $string['details_intro_new'] = 'Please answer a few questions to finish making your account.';
