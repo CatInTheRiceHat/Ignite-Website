@@ -1,6 +1,6 @@
 import {
   AdditiveBlending, AmbientLight, BufferAttribute, BufferGeometry, CatmullRomCurve3, Color, CylinderGeometry, DirectionalLight, DoubleSide, FogExp2, Group, LatheGeometry,
-  MathUtils, Mesh, MeshBasicMaterial, Object3D, PlaneGeometry, PointLight, Points, PointsMaterial, Raycaster, ShaderMaterial, Sphere, TubeGeometry, Vector2, Vector3,
+  MathUtils, Mesh, MeshBasicMaterial, Object3D, PlaneGeometry, PointLight, Points, PointsMaterial, Raycaster, ShaderMaterial, TubeGeometry, Vector2, Vector3,
 } from 'three';
 import type { Mood } from '../../data/samples';
 import { loadSol, SOL_FLOOR, type SolModel } from '../sol/solModel';
@@ -9,12 +9,15 @@ import {
   paint, prop, seeded, Spring, type Tree,
 } from './camp/kit';
 import { createStage } from './camp/stage';
+import { createWander } from './camp/wander';
 
 // The camp behind the home title. The props are Tripo models. Sol is the same Sol as everywhere else.
 // Things to do here: tap Sol, the fire, the little Sol who toasts a marshmallow, the lanterns, the tent, the trees and the sky, and drag to look around.
 const FIRE = new Vector3(-1.9, 0, 0);
 const moods: Mood[] = ['excited', 'laughing', 'love', 'wink', 'surprised', 'normal'];
 const UP = new Vector3(0, 1, 0);
+/** The hills, but flat in the clearing, so no bump pokes through Sol's shadow. */
+const land = (x: number, z: number) => ground(x, z) * MathUtils.smoothstep(Math.hypot(x + 1, z - 1), 6.5, 9);
 
 export interface Camp {
   /** 0 to 1: how far the page has scrolled past the opening. */
@@ -39,7 +42,7 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
   scene.fog = new FogExp2('#38234f', 0.0125);
   const sky = createSky(air);
   const stars = createStars(air, small ? 500 : 1100, random);
-  scene.add(sky.mesh, stars.points, createLand(air, brush, small));
+  scene.add(sky.mesh, stars.points, createLand(air, brush, small, 8.5, land));
 
   const comet = new Mesh(new PlaneGeometry(16, 0.18), new ShaderMaterial({
     transparent: true, depthWrite: false, blending: AdditiveBlending, side: DoubleSide, uniforms: { show: { value: 0 } },
@@ -87,13 +90,13 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
   stand(prop(fireplace, skin(fireplace, { rim: 0.2 }), 2.7), FIRE.x, FIRE.z, 0.4, [2, 2]).children[0].position.y = -0.12;
   const log = prop(bench, skin(bench), [3.7, 2.2, 2.3]);
   stand(log, 2.2, -0.45, -0.3, [2.4, 1.1]).updateMatrixWorld(true);
-  // Sol stands on the log, so find the top of the wood under each foot.
+  // Sol climbs onto the log, so find the top of the wood under each foot.
   const seat = new Vector3(2.15, 1, -0.4);
   const solSize = 1.02;
   const bark = [-0.33, 0.33].flatMap((side) => [-0.08, 0.08].map((deep) => new Raycaster(new Vector3(seat.x + side, 4, seat.z + deep), new Vector3(0, -1, 0)).intersectObject(log)[0]?.point.y ?? 0.8));
   seat.y = Math.max(...bark) - SOL_FLOOR * solSize - 0.03;
   const tent = stand(prop(tentModel, skin(tentModel), 4.5), -7.7, -2.3, 0.62, [2.6, 3]);
-  stand(prop(backpack, skin(backpack), 1.95), 5.95, 0.5, -0.5, [1.1, 0.9]);
+  const bag = { group: stand(prop(backpack, skin(backpack), 1.95), 5.95, 0.5, -0.5, [1.1, 0.9]), sway: new Spring(0, 130, 5) };
   stand(prop(cooler, skin(cooler), 1.9), 5.05, -2.1, -0.35, [1.3, 0.9]);
   stand(prop(crates, skin(crates), 2.7), 7.5, -1.6, -0.45, [1.8, 1.4]);
 
@@ -203,7 +206,7 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
   scene.add(moon);
   const flare = { value: 0 };
   const feed = (power: number) => { flare.value = Math.min(1.6, flare.value + power); puffs.puff(new Vector3(FIRE.x, 1.5, 0.3), '#ffb04a', { wide: 1.7, lift: 4.2, fall: 1.6, grain: 0.75 }); };
-  touch(new Vector3(FIRE.x, 1.3, 0), 1.35, () => { feed(1); sol?.hop(); sol?.feel('awe'); calm(1.8); });
+  touch(new Vector3(FIRE.x, 1.3, 0), 1.35, () => { feed(1); wander?.react('awe', 1.8); });
 
   // Every other fire in the hills. They catch from the nearest to the farthest.
   const spots: number[] = [];
@@ -238,18 +241,22 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
   let sol: SolModel | null = null;
   let gone = false;
   let mood = 0;
-  let calmAt = Infinity;
-  /** Where Sol looks: how far to turn away from you, then where the eyes go. */
-  const views = [[0, 0, 0], [-0.9, -0.9, 0.15], [0.25, 0.4, -1], [0.85, 0.9, -0.1], [-0.45, -0.5, -0.6]];
-  const glance = { now: 0, until: 0 };
-  /** Sol goes back to normal eyes after a while. */
-  const calm = (after: number) => { calmAt = stage.clock() + after; };
+  /** What Sol gets up to on their own. */
+  let wander: ReturnType<typeof createWander> | null = null;
+  /** How far right Sol can walk and still be in the picture. */
+  let edge = 4.2;
+  const catchMe = createGlow(glow, '#ffe08a', 0.85, false);
+  scene.add(catchMe);
   const shades = (one: SolModel) => one.root.traverse((item) => { if (item instanceof Mesh && !(item.material instanceof MeshBasicMaterial)) item.castShadow = true; });
   void loadSol().then((one) => {
     if (gone) { one.dispose(); return; }
     sol = one;
-    one.root.position.copy(seat);
     one.root.scale.setScalar(solSize);
+    wander = createWander(one, {
+      size: solSize, log: seat, fly: catchMe, random: Math.random,
+      poke: () => { bag.sway.speed += 2.6; },
+      star: () => { cometAt = stage.clock(); return (cometSide = -cometSide); },
+    });
     shades(one);
     scene.add(one.root);
   }).catch(() => { /* The camp still works without Sol. */ });
@@ -263,8 +270,8 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
     place.add(one.root);
     mate.sweet.group.visible = true;
   }).catch(() => { /* An empty stump is fine too. */ });
-  const solSpot = new Sphere(seat.clone().setY(seat.y + 1.15), 1.1);
-  touch(solSpot.center, solSpot.radius, () => { sol?.hop(); sol?.feel(moods[mood++ % moods.length]); calm(3); });
+  const solSpot = new Vector3();
+  touch(solSpot, 1.1, () => wander?.react(moods[mood++ % moods.length], 3));
   // No waiting: little Sol eats it right away.
   touch(mate.spot, 0.95, () => { if (mate.eatAt < 0) mate.eatAt = stage.clock(); else mate.model?.hop(); });
 
@@ -373,20 +380,12 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
     target.y += scrolled * 13;
     camera.lookAt(target);
 
-    // Sol stands on the log and looks around: at you, the fire, little Sol, the stars and the lantern.
-    if (sol) {
-      if (clock > calmAt) { sol.feel('normal'); calmAt = Infinity; }
-      if (clock > glance.until) {
-        glance.now = (glance.now + 1 + Math.floor(random() * (views.length - 1))) % views.length;
-        glance.until = clock + 1.6 + random() * 2.2;
-      }
-      const [turn, x, y] = views[glance.now];
-      sol.root.rotation.y = MathUtils.damp(sol.root.rotation.y, Math.atan2(camera.position.x - seat.x, camera.position.z - seat.z) + turn, 6, step);
-      sol.look(x, y);
-      sol.tilt(-turn * 0.12, y * 0.12);
+    if (sol && wander) {
       sol.glow(0.16 + 0.42 * catching + flare.value * 0.12, 0.34);
-      sol.update(clock, step);
+      catchMe.material.opacity = wander.update(clock, step, since > 3, camera.position, edge);
+      solSpot.copy(wander.at).setY(wander.at.y + 1.15);
     }
+    bag.group.rotation.z = -bag.sway.to(0, step) * 0.5;
 
     for (const thing of things) {
       const perk = thing.perk.to(mouse.over === thing ? 1 : 0, step);
@@ -475,6 +474,7 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
       camera.fov = tall ? 50 : 40;
       to.set(tall ? -0.5 : -0.9, 2.9, tall ? 18.5 : 15.4);
       toLook.set(tall ? -0.5 : -0.9, tall ? 3.5 : 3.35, 0);
+      edge = MathUtils.clamp(to.x + Math.tan(MathUtils.degToRad(camera.fov / 2)) * camera.aspect * (to.z - 1.7) - 1.15, 1.6, 4.2);
       stars.look.uniforms.ratio.value = sparks.look.uniforms.ratio.value = puffs.ratio.value = ratio;
       othersLook.uniforms.scale.value = height * ratio * 0.62;
       place.position.set(tall ? -3.05 : -4.75, 0, tall ? 2.6 : 1.5);

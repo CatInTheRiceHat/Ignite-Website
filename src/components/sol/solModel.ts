@@ -1,5 +1,5 @@
 import {
-  CanvasTexture, CatmullRomCurve3, CircleGeometry, Color, ExtrudeGeometry, Group, MathUtils, Mesh, MeshBasicMaterial, MeshStandardMaterial, Quaternion, Shape,
+  CanvasTexture, CatmullRomCurve3, CircleGeometry, Color, ExtrudeGeometry, Group, MathUtils, Matrix3, Mesh, MeshBasicMaterial, MeshStandardMaterial, Quaternion, Raycaster, Shape,
   SphereGeometry, SRGBColorSpace, TextureLoader, TubeGeometry, Vector3, type BufferGeometry, type Object3D,
 } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -14,6 +14,8 @@ const NAVY = '#161b42';
 const side = new Vector3(0, 0, 1);
 const up = new Vector3(0, 1, 0);
 const TURN = Math.PI * 2;
+/** How far the eyes move when Sol looks to the side, up or down. */
+const LOOK = { x: 0.045, y: 0.03 };
 /** Where the soles of the feet are. */
 export const SOL_FLOOR = -0.153;
 
@@ -195,8 +197,36 @@ ${shader.fragmentShader}`.replace('#include <map_fragment>', `#include <map_frag
     draw('heart', [heart(0.115, 0.13), pink, 0.03]);
     draw('sparkle', [oval(0.1, 0.16, 0.036), navy, 0], [star(0.058, 0.05).translate(-0.022, 0.062, 0), white, 0.036], [oval(0.02, 0.02, 0.01).translate(0.034, -0.07, 0), white, 0.032]);
     file.removeFromParent();
-    return { socket, face, looks, home: file.position.clone() };
+    return { socket, face, looks, home: file.position.clone(), rest: file.quaternion.clone() };
   });
+
+  // The face is round. For nine places each eye can look, find where the skin is and how it leans, so the eyes slide over it and never sink in.
+  const skinAt = (() => {
+    const shell = new Mesh(parts.body.geometry, new MeshBasicMaterial());
+    shell.matrixWorld.compose(parts.body.position, parts.body.quaternion, parts.body.scale);
+    const ray = new Raycaster();
+    const lean = new Matrix3().getNormalMatrix(shell.matrixWorld);
+    return (x: number, y: number) => {
+      ray.set(new Vector3(x, y, 3), new Vector3(0, 0, -1));
+      const hit = ray.intersectObject(shell, false)[0];
+      return hit?.normal ? { z: hit.point.z, normal: hit.normal.clone().applyMatrix3(lean).normalize() } : null;
+    };
+  })();
+  const slides = eyes.map(({ home }) => {
+    const rest = skinAt(home.x, home.y);
+    return [-1, 0, 1].map((y) => [-1, 0, 1].map((x) => {
+      const spot = skinAt(home.x + x * LOOK.x, home.y - y * LOOK.y);
+      const tip = rest && spot ? new Quaternion().setFromUnitVectors(rest.normal, spot.normal) : new Quaternion();
+      return { z: rest && spot ? spot.z - rest.z : 0, x: tip.x, y: tip.y };
+    }));
+  });
+  /** Blends the four nearest of the nine places. */
+  const slide = (eye: number, key: 'x' | 'y' | 'z') => {
+    const [x, y] = [MathUtils.clamp(gaze.x, -1, 1) + 1, MathUtils.clamp(gaze.y, -1, 1) + 1];
+    const [i, j] = [Math.min(1, Math.floor(x)), Math.min(1, Math.floor(y))];
+    const row = (at: number) => MathUtils.lerp(slides[eye][at][i][key], slides[eye][at][i + 1][key], x - i);
+    return MathUtils.lerp(row(j), row(j + 1), y - j);
+  };
 
   const marks = createMarks();
   torso.add(marks.group);
@@ -305,8 +335,9 @@ ${shader.fragmentShader}`.replace('#include <map_fragment>', `#include <map_frag
       if (clock > blink + 0.16) blink = clock + 2 + Math.random() * 3.5;
       const shut = clock > blink ? Math.sin(((clock - blink) / 0.16) * Math.PI) : 0;
       const pop = 1 + (since >= 0 ? 0.28 * Math.exp(-10 * since) * Math.cos(TURN * 2.4 * since) : 0);
-      eyes.forEach(({ socket, face, looks, home }) => {
-        socket.position.set(home.x + gaze.x * 0.045, home.y - gaze.y * 0.03, home.z);
+      eyes.forEach(({ socket, face, looks, home, rest }, i) => {
+        socket.position.set(home.x + gaze.x * LOOK.x, home.y - gaze.y * LOOK.y, home.z + slide(i, 'z'));
+        socket.quaternion.set(slide(i, 'x'), slide(i, 'y'), 0, 1).normalize().multiply(rest);
         const canBlink = looks.open.visible || looks.sparkle.visible;
         face.scale.set(pop, pop * (canBlink ? 1 - shut * 0.92 : 1), 1);
       });

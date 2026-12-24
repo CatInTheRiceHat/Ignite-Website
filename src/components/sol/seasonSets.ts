@@ -541,11 +541,11 @@ export function strawHat({ air, brush }: Tools) {
   straw.emissive.set('#d99a45');
   straw.emissiveIntensity = 0.28;
   // Flat where it meets the band, so no gap shows, and wavy at the edge
-  const brim = new RingGeometry(0.55, 1.28, 48, 7).rotateX(-Math.PI / 2);
+  const brim = new RingGeometry(0.6, 1.36, 48, 7).rotateX(-Math.PI / 2);
   const spot = brim.getAttribute('position');
-  for (let i = 0; i < spot.count; i++) { const far = Math.hypot(spot.getX(i), spot.getZ(i)); spot.setY(i, -0.16 * (far - 0.55) ** 2 + 0.06 * MathUtils.smoothstep(far, 0.72, 1.28) * Math.sin(Math.atan2(spot.getZ(i), spot.getX(i)) * 3)); }
+  for (let i = 0; i < spot.count; i++) { const far = Math.hypot(spot.getX(i), spot.getZ(i)); spot.setY(i, -0.16 * (far - 0.55) ** 2 + 0.06 * MathUtils.smoothstep(far, 0.82, 1.36) * Math.sin(Math.atan2(spot.getZ(i), spot.getX(i)) * 3)); }
   brim.computeVertexNormals();
-  hat.add(solid(new Mesh(brim, straw)), solid(new Mesh(new SphereGeometry(0.68, 40, 16, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 1.15, 1), straw)), new Mesh(new CylinderGeometry(0.675, 0.7, 0.22, 48, 1, true).translate(0, 0.075, 0), paint(air, { map: brush, color: '#e8622c' })));
+  hat.add(solid(new Mesh(brim, straw)), solid(new Mesh(new SphereGeometry(0.76, 40, 16, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 1.13, 1), straw)), new Mesh(new CylinderGeometry(0.76, 0.8, 0.22, 48, 1, true).translate(0, 0.075, 0), paint(air, { map: brush, color: '#e8622c' })));
   return hat;
 }
 

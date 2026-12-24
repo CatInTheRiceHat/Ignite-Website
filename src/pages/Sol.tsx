@@ -60,7 +60,7 @@ const Sol = () => {
         <SolSeasons mood={face.mood} line={face.line} onPoke={() => setPoke(poke + 1)} />
         <div className="pointer-events-none relative mx-auto max-w-6xl">
           <h1 id="sol-heading" className="font-rammetto text-[clamp(3rem,16vw,3.75rem)]/[1.25] text-white drop-shadow-[0_5px_0_rgb(26_26_46/0.55)] md:text-8xl/[1.2]">Meet Sol</h1>
-          <p className="mx-auto mt-3 max-w-4xl text-balance text-xl font-bold leading-relaxed drop-shadow-[0_2px_6px_rgb(26_26_46/0.9)] md:text-3xl/snug">Sol is the AI mentor inside every Ignite course. Sol helps you think. Sol doesn’t think for you.</p>
+          <p className="mx-auto mt-3 max-w-4xl text-balance text-xl font-bold leading-relaxed drop-shadow-[0_2px_6px_rgb(26_26_46/0.9)] md:text-3xl/snug">Sol is the AI mentor inside every Ignite course. Sol helps you think instead of thinking for you.</p>
         </div>
       </section>
 

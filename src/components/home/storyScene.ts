@@ -18,6 +18,9 @@ const FIRE = new Vector3(3.9, 0, -2.6);
 const TOP = 0.78;
 const THICK = 0.6;
 const APART = 0.72;
+/** Where a book is held up in front of the stack, and how far out it has to be before it can turn without hitting the others. */
+const FRONT = new Vector3(0.15, 3.25, 4.1);
+const CLEAR = 3.8;
 const SIZE = 0.8;
 const TALL = 1.92;
 const SIDE = new Vector3(-2.75, 0.13, 1.7);
@@ -52,7 +55,8 @@ const land = (x: number, z: number) => ground(x, z) * (z < 0 ? 1 - 0.8 * Math.ex
 const lands = [0.3, 0.37, 0.44, 0.51, 0.6, 0.67, 0.74, 0.81];
 /** When each heavy book lands on Sol. The last one comes while the words are about the injured athlete. */
 const drops = [at('late', 0.16), at('late', 0.29), at('late', 0.42), at('late', 0.55), at('tired', 0.45)];
-const squashes = [1, 0.76, 0.64, 0.55, 0.48, 0.4];
+/** How tall Sol still is under none, one, two, three, four and five books. */
+const squashes = [1, 0.7, 0.57, 0.48, 0.41, 0.35];
 
 // ---- Things drawn on the books ----
 
@@ -149,7 +153,7 @@ interface Book {
   body: Group;
   tag: Mesh;
   skins: Paint[];
-  x: Spring; y: Spring; z: Spring; spin: Spring; tip: Spring;
+  x: Spring; y: Spring; z: Spring; spin: Spring; tip: Spring; up: number;
   turn: Quaternion;
   shown: boolean;
   spot: Sphere;
@@ -300,7 +304,7 @@ export async function createStory(canvas: HTMLCanvasElement): Promise<Story> {
     }
     body.visible = false;
     scene.add(body);
-    return { kind, index, body, tag, skins, x: new Spring(0, 90, 12), y: new Spring(12, 120, 13), z: new Spring(0, 90, 12), spin: new Spring(0, 70, 7), tip: new Spring(0, 90, 6), turn: new Quaternion(), shown: false, spot: new Sphere(new Vector3(), 1.15) };
+    return { kind, index, body, tag, skins, x: new Spring(0, 90, 12), y: new Spring(12, 120, 13), z: new Spring(0, 90, 12), spin: new Spring(0, 70, 7), tip: new Spring(0, 90, 6), up: 0, turn: new Quaternion(), shown: false, spot: new Sphere(new Vector3(), 1.15) };
   };
   const school = schoolBooks.map((text, i) => makeBook('school', i, text, ['#5b7fa6', '#6d8f6b', '#a05a50', '#b08a45'][i], '#e6dcc6'));
   const ours = whyFacts.map((fact, i) => makeBook('ours', i, fact.book, ['#f07b2a', '#f59a3c', '#e8602c', '#f3872f'][i], '#fff3dc', fact.id));
@@ -398,6 +402,7 @@ export async function createStory(canvas: HTMLCanvasElement): Promise<Story> {
   let progress = 0;
   let before = 0;
   const jolt = new Spring(0, 320, 12);
+  let squeezed = -1;
 
   const place = (book: Book, p: number, clock: number, step: number) => {
     const { kind, index: i, body } = book;
@@ -405,7 +410,7 @@ export async function createStory(canvas: HTMLCanvasElement): Promise<Story> {
     let shown = true;
     let size = 1;
     let whirl = 0;
-    let facing = 0;
+    let pulls = 0;
     let burnt = 0;
     goal.set(shifts[order], 0, shifts[(order + 5) % shifts.length]);
     const spread = ease(clamp((p - at('school', 0.6)) / (at('gaps', 0.6) - at('school', 0.6)), 0, 1));
@@ -430,15 +435,16 @@ export async function createStory(canvas: HTMLCanvasElement): Promise<Story> {
       size = p < at('late') ? clamp(show * 3.2, 0.05, 1) : 1;
       whirl = p < at('late') ? (1 - ease(show)) * 5.4 : (1 - ease(returns)) * -1.2;
       const pair = `pair${i}` as 'pair0';
-      facing = p < at('when') ? ease(through(p, pair, 0, 0.26)) * (1 - ease(through(p, pair, 0.84, 1))) : 0;
-      if (facing > 0) goal.lerp(spare.set(0.15, 3.25 + Math.sin(clock * 1.4) * 0.07, 4.1), facing);
+      pulls = p < at('when') ? through(p, pair, 0, 0.3) * (1 - through(p, pair, 0.8, 1)) : 0;
+      // One at a time: the book before this one has to be back first.
+      if (ours.some((other) => other !== book && (other.up > 0 || other.z.value > 0.6))) pulls = 0;
     } else {
       const falls = clamp((p - drops[i]) / (at('late', 0.1) - at('late')) + 1, 0, 1);
       const lifts = through(p, 'early', 0.01 + (4 - i) * 0.025, 0.12 + (4 - i) * 0.025);
       // Everything comes back at the end, except the book that was one too many.
       const returns = i < 4 ? through(p, 'early', lands[4 + i] - 0.1, lands[4 + i]) : 0;
       shown = p < at('early', 0.4) ? falls > 0 && lifts < 1 : returns > 0;
-      const onSol = TOP + TALL * solPlace.tall.value + THICK * (i + 0.5) - 0.08;
+      const onSol = TOP + TALL * Math.max(0.2, solPlace.tall.value) + THICK * (i + 0.5) - 0.08;
       if (p < at('early', 0.4)) goal.y = onSol + (1 - falls * falls) * 9 + ease(lifts) * 11; else goal.set(lerp(9, goal.x, ease(returns)), TOP + THICK * (4 + i + 0.5), goal.z);
       if (p < at('early', 0.4)) goal.x += lifts * (i % 2 ? 2 : -2);
       whirl = p < at('early', 0.4) ? lifts * (i % 2 ? 2 : -2) + (i % 2 ? 0.2 : -0.16) : (1 - ease(returns)) * 1.2;
@@ -448,19 +454,28 @@ export async function createStory(canvas: HTMLCanvasElement): Promise<Story> {
     if (shown && !book.shown && !(kind === 'school' && p < at('school', 0.9))) { book.x.value = goal.x; book.y.value = goal.y; book.z.value = goal.z; }
     book.shown = body.visible = shown;
     if (!shown) return;
-    const tight = kind === 'ours' && facing < 0.02 && p < at('when');
+    // A book slides straight out of the stack, and only then rises and turns to you. It goes back the same way, so it never cuts through the others.
+    const rise = book.z.value > CLEAR ? clamp((pulls - 0.45) / 0.55, 0, 1) : 0;
+    book.up += clamp(rise - book.up, -step * 2.8, step * 2.8);
+    const facing = ease(book.up);
+    if (kind === 'ours' && p < at('when')) goal.z = book.up > 0 ? FRONT.z : lerp(goal.z, FRONT.z, ease(clamp(pulls / 0.5, 0, 1)));
+    const tight = kind === 'ours' && p < at('when');
+    // A falling book is exactly where the scroll puts it, so it lands at the moment Sol gets squashed.
+    if (kind === 'busy' && p < at('early')) { book.y.value = goal.y; book.y.speed = 0; }
     body.position.set(book.x.to(goal.x, step), book.y.to(goal.y, step), book.z.to(goal.z, step));
     if (kind === 'school' && p < at('gaps') && body.position.y < TOP + THICK * (i + 0.5) - 0.02) { book.y.value = body.position.y = TOP + THICK * (i + 0.5) - 0.02; if (book.y.speed < -2) { hit(body.position, 0.5); } book.y.speed *= -0.32; }
+    if (facing > 0) { body.position.x = lerp(body.position.x, FRONT.x, facing); body.position.y = lerp(body.position.y, FRONT.y + Math.sin(clock * 1.4) * 0.07, facing); }
     const twist = book.spin.to(0, step);
-    const tip = book.tip.to(0, step);
+    // In a closed stack there is no room to tip over.
+    const tip = book.tip.to(0, step) * lerp(1, 0.12, Math.max(1 - spread, settle));
     lying.set(tip * 0.16, Math.PI / 2 - 0.42 + leanings[order] + whirl + twist * 0.3 + (spread * (1 - settle) * (kind === 'busy' ? 0 : 1)) * Math.sin(clock * 0.7 + order) * 0.05, tip * 0.1 + (1 - settle) * spread * bob * 0.5);
     flat.setFromEuler(lying);
-    if (facing > 0) {
-      lying.set(Math.PI / 2 - 0.1 + Math.sin(clock * 1.1) * 0.03, 0, -0.18 + Math.sin(clock * 0.8) * 0.05 + twist * 0.4);
-      flat.slerp(aimAt.setFromEuler(lying), facing);
-    }
     book.turn.slerp(flat, 1 - Math.exp(-step * (tight ? 14 : 16)));
     body.quaternion.copy(book.turn);
+    if (facing > 0) {
+      lying.set(Math.PI / 2 - 0.1 + Math.sin(clock * 1.1) * 0.03, 0, -0.18 + Math.sin(clock * 0.8) * 0.05 + twist * 0.4);
+      body.quaternion.slerp(aimAt.setFromEuler(lying), facing);
+    }
     body.scale.setScalar(size);
     book.skins.forEach((skin) => { skin.knobs.gone.value = burnt; });
     // Seen from the front, the spine label is only a thin line.
@@ -486,8 +501,8 @@ export async function createStory(canvas: HTMLCanvasElement): Promise<Story> {
       if (crossed(p, at(`fact${i}` as 'fact0', 0.02))) flare = 1.2;
     });
     if (crossed(p, at('left', 0.2))) { hit(spare.set(0, TOP + 0.3, 0.6), 0.7, '#ffc27a'); sol?.hop(); }
-    drops.forEach((mark) => { if (crossed(p, mark)) { hit(goal.set(0, TOP + 0.3, 0.8), 1.1, '#9aa0b8'); solPlace.tall.speed -= 3.4; } });
-    lands.forEach((mark, i) => { if (crossed(p, at('early', mark))) hit(goal.set(0, TOP + THICK * i + 0.2, 0.8), 0.35, i < 4 ? '#ffc27a' : '#c8b8c8'); });
+    drops.forEach((mark) => { if (crossed(p, mark)) { jolt.speed += 3.3; solPlace.tall.speed -= 3 * solPlace.tall.value; squeezed = stage.clock() + 0.75; } });
+    lands.forEach((mark, i) => { if (crossed(p, at('early', mark))) { if (i < 4) hit(goal.set(0, TOP + THICK * i + 0.2, 0.8), 0.35, '#ffc27a'); else jolt.speed += 1; } });
     if (crossed(p, at('early', 0.9))) { sol?.hop(); sol?.wave(); puffs.puff(spare.set(0, TOP + THICK * 8 + 1.2, 0.5), '#ffd98a', { wide: 3, lift: 3.2, fall: 1.4, grain: 0.9 }); }
   };
 
@@ -542,16 +557,17 @@ export async function createStory(canvas: HTMLCanvasElement): Promise<Story> {
       bounce += Math.sin(hop * Math.PI) * 0.85;
     }
     const weight = p < at('early', 0.06) ? drops.filter((mark) => p >= mark - 0.0008).length : 0;
-    const tall = solPlace.tall.to(squashes[weight], step);
+    const tall = Math.max(0.2, solPlace.tall.to(squashes[weight], step));
     const x = solPlace.x.to(lerp(SIDE.x, 0, ease(joins)), step);
     const y = solPlace.y.to(lerp(SIDE.y, TOP + 0.13, ease(joins)) + height + bounce, step);
     const z = solPlace.z.to(lerp(SIDE.z, 0.1, ease(joins)), step);
     solSpot.center.set(x, y + 0.95 * tall, z);
     if (sol) {
-      const mood = feelAt(p);
+      // Each book squeezes the eyes shut for a moment.
+      const mood = clock < squeezed ? 'laughing' : feelAt(p);
       if (clock - poked > 2.2 && mood !== feeling) { feeling = mood; sol.feel(mood); }
       sol.root.position.set(x, y, z);
-      const wide = SIZE / Math.sqrt(Math.max(0.3, tall));
+      const wide = SIZE / Math.sqrt(Math.max(0.26, tall));
       sol.root.scale.set(wide, SIZE * tall, wide);
       const watching = 1 - ease(joins);
       const towardCamera = Math.atan2(camera.position.x - x, camera.position.z - z);
@@ -559,7 +575,12 @@ export async function createStory(canvas: HTMLCanvasElement): Promise<Story> {
       if (orb.visible) sol.look(clamp((orb.position.x - x) * 0.25, -1, 1), clamp((y + 1.2 - orb.position.y) * 0.25, -1, 1));
       else sol.look(watching > 0.5 ? 0.7 : pointer.x, watching > 0.5 ? -0.5 + Math.sin(clock * 0.8) * 0.3 : weight ? -0.9 : pointer.y);
       sol.glow(0.24 + 0.14 * clamp(burn, 0, 1.2), 0.42);
+      // The arms get pushed out under the books.
+      sol.arm(0, weight * 0.16);
+      sol.arm(1, weight * 0.16);
       sol.update(clock, step);
+      // The signs next to Sol's head would stick out of the books.
+      if (p >= drops[0] && p < at('early', 0.3)) sol.marks.visible = false;
     }
     for (const book of books) place(book, p, clock, step);
     // While the cold light passes the second time, our books glow back at it.
@@ -641,7 +662,7 @@ export async function createStory(canvas: HTMLCanvasElement): Promise<Story> {
       found.spin.speed += random() > 0.5 ? 11 : -11;
       found.tip.speed += 7;
       books.forEach((book) => { if (book.shown && book !== found && book.body.position.y > found.body.position.y) { book.y.speed += 4; book.tip.speed += (random() - 0.5) * 8; } });
-      puffs.puff(found.body.position, found.kind === 'ours' ? '#ffb04a' : '#cfc4d8', { wide: 2, lift: 1, fall: 1, grain: 0.9 });
+      if (found.kind === 'ours') puffs.puff(found.body.position, '#ffb04a', { wide: 2, lift: 1, fall: 1, grain: 0.9 });
     }
   };
   window.addEventListener('pointermove', move, { passive: true });

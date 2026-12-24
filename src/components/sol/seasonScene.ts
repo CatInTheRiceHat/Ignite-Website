@@ -38,7 +38,7 @@ const RUN = 4.4;
 /** How high Sol's feet are when they first touch the heap of leaves. */
 const LEAVES = 1.9;
 /** How far Sol goes down to sit. */
-const SEAT = 0.17;
+const SEAT = 0.15;
 /** How many seconds a press takes to pick Sol up when the pointer stays still. */
 const PRESS = 0.26;
 
@@ -79,7 +79,7 @@ export async function createWalk(canvas: HTMLCanvasElement, first: Season, hooks
   const hats = { fall: leaf, winter: beanie(tools, '#a8324a', '#c9485c'), summer: strawHat(tools) };
   hats.winter.position.set(0.06, 1.62, 0);
   hats.winter.rotation.z = -0.1;
-  hats.summer.position.set(0.05, 1.72, 0);
+  hats.summer.position.set(0.05, 1.62, 0);
   hats.summer.rotation.z = -0.12;
   wear.add(hats.fall, hats.winter, hats.summer);
 
@@ -230,15 +230,11 @@ export async function createWalk(canvas: HTMLCanvasElement, first: Season, hooks
       me.stride = Math.min(0.4, speed * 0.2);
       yield;
     }
-    // A pirouette that goes a little wrong
+    // A pirouette
     const turned = me.yaw;
     yield* stay(1.5, (k) => { pose.left = pose.right = 1.55; me.yaw = turned + Math.PI * 6 * MathUtils.smootherstep(k, 0, 1); pose.face = me.yaw; });
     me.yaw = turned;
-    feel('surprised');
-    yield* stay(1.1, (_k, t) => { pose.side = Math.sin(t * 13) * 0.24; pose.left = 1.2 + Math.sin(t * 13) * 0.5; pose.right = 1.2 - Math.sin(t * 13) * 0.5; });
-    puffs.puff(at.clone().setY(0.2), '#ffffff', { wide: 1.8, lift: 1.4, fall: 1.4, grain: 0.9 });
-    feel('laughing');
-    yield* stay(1.6, (_k, t) => { me.sitting = true; pose.fore = -0.12; pose.left = pose.right = 0.9 + Math.sin(t * 9) * 0.12; });
+    yield* stay(0.8, (_k, t) => cheer(t));
     feel('normal');
     yield* go(set.man.x - (phone ? 1.5 : 2.1), set.man.z + 1.3);
     yield* stay(0.5, () => { pose.face = 0.9; });
@@ -485,9 +481,9 @@ export async function createWalk(canvas: HTMLCanvasElement, first: Season, hooks
       const way = Math.sin(clock * 19 + i * Math.PI) * me.kick;
       foot.position.y += Math.max(0, way) * 0.1 - me.kick * 0.09;
       // Sitting, both legs point to the front and lie on top of the ground.
-      foot.position.y += me.sit * (SEAT + 0.12);
-      foot.position.z += way * 0.12 + me.sit * 0.42;
-      foot.rotation.x -= way * 0.45 + me.sit * 1.2;
+      foot.position.y -= me.sit * 0.06;
+      foot.position.z += way * 0.12 + me.sit * 0.44;
+      foot.rotation.x -= way * 0.45 + me.sit * 1.4;
       foot.rotation.z = Math.sin(clock * 19 + i * 2.2) * 0.42 * me.kick;
     });
     // Every step leaves a footprint in the snow, and a splash in the water. So does every landing.

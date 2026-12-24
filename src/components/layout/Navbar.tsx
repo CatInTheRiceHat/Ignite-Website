@@ -3,10 +3,10 @@ import { useEffect, useRef, useState } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { ChevronDown, Megaphone, Menu, X } from 'lucide-react';
+import { COURSE_LAUNCH_DAY, coursesAreOpen } from '../../config/launch';
 import { RECORDS_PAGE } from '../../config/records';
 import { ENROLL_PATH } from '../../lib/links';
 
-const announcementText = '35,000+ students started signing up. 3,400+ are already in. Join them!';
 const navSections: { id: string; name: string; path?: string; links?: { name: string; path: string }[] }[] = [
   {
     id: 'program',
@@ -56,6 +56,10 @@ const Navbar = () => {
   const location = useLocation();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 40, restDelta: 0.001 });
+
+  const announcementText = coursesAreOpen()
+    ? 'The Learning Hub is open! 3,400+ students are already in. Join now!'
+    : `The Learning Hub opens ${COURSE_LAUNCH_DAY}! 3,400+ students have signed up. Join now!`;
 
   const closeMenus = () => {
     setIsOpen(false);

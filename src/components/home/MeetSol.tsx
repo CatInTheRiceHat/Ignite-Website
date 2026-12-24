@@ -72,7 +72,7 @@ export default function MeetSol() {
           <h2 id="meet-sol-heading" className="text-balance font-rammetto text-3xl/[1.35] text-white md:text-5xl/[1.35]">Meet Sol, Your AI Mentor</h2>
           <p role="status" className="mt-6 min-h-[6.5rem] rounded-3xl bg-[var(--bg-cream)] px-6 py-5 text-xl font-bold leading-relaxed">“{talents[talent].says}”</p>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            {talents.map((item, i) => <button key={item.label} type="button" aria-pressed={talent === i} onClick={() => pick(i)} className={`min-h-14 rounded-2xl px-5 py-3 text-left text-lg font-bold leading-snug transition-colors ${talent === i ? 'bg-[var(--text-charcoal)] text-white' : 'bg-white text-[var(--text-charcoal)] hover:bg-[#FFE6CC]'}`}>{item.label}</button>)}
+            {talents.map((item, i) => <button key={item.label} type="button" aria-pressed={talent === i} onClick={() => pick(i)} className={`min-h-14 rounded-2xl px-5 py-3 text-center text-lg font-bold leading-snug transition-colors ${talent === i ? 'bg-[var(--text-charcoal)] text-white' : 'bg-white text-[var(--text-charcoal)] hover:bg-[#FFE6CC]'}`}>{item.label}</button>)}
           </div>
           <Link to="/sol" className="mt-7 inline-flex min-h-14 items-center rounded-full bg-white px-8 py-4 text-button font-bold text-[var(--text-charcoal)] transition-transform hover:scale-105">Play with Sol and See Our Safety Rules</Link>
         </div>
