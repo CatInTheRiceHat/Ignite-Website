@@ -60,7 +60,7 @@ export default function SkillQuiz() {
                   <>
                     <h3 ref={heading} tabIndex={-1} className="text-2xl leading-snug outline-none sm:text-3xl">{title}</h3>
                     <div className={`mt-5 grid gap-3 ${step === 0 ? 'flex-1 grid-cols-2 sm:gap-5' : ''}`}>
-                      {options.map((option, i) => <motion.button key={option.label} type="button" initial={still ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }} onClick={() => next(option.choose)} className={`${answerStyles} ${option.art ? 'flex flex-col items-center justify-center gap-4 !px-3 !py-5 !text-center !text-xl lg:!text-2xl' : ''}`}>{option.art && <img src={option.art} alt="" className="h-24 w-auto max-w-full object-contain object-bottom sm:h-36 lg:h-56" />}{option.label}</motion.button>)}
+                      {options.map((option, i) => <motion.button key={option.label} type="button" initial={still ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }} onClick={() => next(option.choose)} className={`${answerStyles} ${option.art ? 'flex flex-col items-center justify-center gap-4 !px-3 !py-5 !text-center !text-xl lg:!text-2xl' : ''}`}>{option.art && <img src={option.art} alt="" className="h-24 w-auto max-w-full object-contain object-bottom sm:h-36 lg:h-48" />}{option.label}</motion.button>)}
                     </div>
                   </>
                 ) : (
