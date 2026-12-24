@@ -5,14 +5,14 @@ import { motion, useScroll, useSpring } from 'framer-motion';
 import { ChevronDown, Megaphone, Menu, X } from 'lucide-react';
 import { COURSE_LAUNCH_DAY, coursesAreOpen } from '../../config/launch';
 import { RECORDS_PAGE } from '../../config/records';
-import { ENROLL_PATH } from '../../lib/links';
+import { ENROLL_PATH, LEARNING_HUB_SIGNUP_URL } from '../../lib/links';
 
 const navSections: { id: string; name: string; path?: string; links?: { name: string; path: string }[] }[] = [
   {
     id: 'program',
     name: 'Program',
     links: [
-      { name: 'Program Overview', path: '/program' },
+      { name: 'Program Overview', path: ENROLL_PATH },
       { name: 'Meet Sol', path: '/sol' },
       { name: 'Matches', path: '/resources#matches' },
       { name: 'Campfire', path: '/resources#campfires' },
@@ -60,6 +60,10 @@ const Navbar = () => {
   const announcementText = coursesAreOpen()
     ? 'The Learning Hub is open! Join now!'
     : `The Learning Hub opens ${COURSE_LAUNCH_DAY}! Join now!`;
+
+  // On the enrollment page the buttons go on to the sign-up form, because Enroll Now would lead back to the same page.
+  const onEnrollPage = location.pathname.replace(/\/+$/, '') === ENROLL_PATH;
+  const enrollLink = onEnrollPage ? LEARNING_HUB_SIGNUP_URL : ENROLL_PATH;
 
   const closeMenus = () => {
     setIsOpen(false);
@@ -224,14 +228,14 @@ const Navbar = () => {
               );
             })}
           </ul>
-          <Link to={ENROLL_PATH} onClick={closeMenus} className={`mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--primary-orange)] shadow-button-depth px-5 py-2 text-white transition-colors hover:bg-[var(--primary-orange-dark)] font-sans font-bold text-xl lg:mt-0 ${focusStyles}`}>
-            Enroll Now
+          <Link to={enrollLink} onClick={closeMenus} className={`mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--primary-orange)] shadow-button-depth px-5 py-2 text-white transition-colors hover:bg-[var(--primary-orange-dark)] font-sans font-bold text-xl lg:mt-0 ${focusStyles}`}>
+            {onEnrollPage ? 'Create Account' : 'Enroll Now'}
             <RedirectArrow size={16} />
           </Link>
         </div>
       </div>
       <Link
-        to={ENROLL_PATH}
+        to={enrollLink}
         onClick={closeMenus}
         aria-label={announcementText}
         className="group flex min-h-14 items-center justify-center bg-[var(--text-charcoal)] px-4 py-2 text-center text-white transition-colors hover:bg-[var(--primary-orange-dark)] sm:min-h-12"

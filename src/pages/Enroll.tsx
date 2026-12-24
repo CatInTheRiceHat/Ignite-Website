@@ -2,10 +2,10 @@ import { Link } from 'react-router-dom';
 import { MessagesSquare, ShoppingBag, Trophy, Zap, type LucideIcon } from 'lucide-react';
 import { RedirectArrow } from '../components/ui/redirect-arrow';
 import SummerResults from '../components/program/SummerResults';
-import StartEarly from '../components/program/StartEarly';
+import { sampleWeek } from '../config/courseDemo';
 import { COURSE_LAUNCH_DAY, coursesAreOpen, NEXT_COURSES_DAY, nextCoursesAreOpen } from '../config/launch';
 import { coursePath } from '../data/courseDetails';
-import { developmentCourses, launchCourses, type DevelopmentCourse } from '../data/program';
+import { courseFormats, developmentCourses, launchCourses, type DevelopmentCourse } from '../data/program';
 import { LEARNING_HUB_SIGNUP_URL, LEARNING_HUB_URL } from '../lib/links';
 
 const headingStyles = 'text-balance font-rammetto text-3xl/[1.35] md:text-5xl/[1.35]';
@@ -20,15 +20,18 @@ const CreateAccount = () => (
 const nextCourses = developmentCourses.filter((course) => course.opensNext);
 const laterCourses = developmentCourses.filter((course) => !course.launch && !course.opensNext);
 
-/** The courses after the first six, as smaller cards under the day they open. */
-const MoreCourses = ({ id, title, courses, columns }: { id: string; title: string; courses: DevelopmentCourse[]; columns: string }) => (
+/** The courses after the first six, under the day they open. Courses with no date yet are short rows, so the page stays quick to read. */
+const MoreCourses = ({ id, title, courses, compact }: { id: string; title: string; courses: DevelopmentCourse[]; compact?: boolean }) => (
   <section className="mt-16" aria-labelledby={id}>
     <h3 id={id} className="text-balance text-center font-display text-2xl font-bold md:text-3xl">{title}</h3>
-    <ul className={`mt-8 grid grid-cols-2 gap-4 md:gap-6 ${columns}`}>
+    <ul className={`mt-8 grid gap-4 ${compact ? 'sm:grid-cols-2 lg:grid-cols-3' : 'grid-cols-2 md:gap-6 lg:grid-cols-3'}`}>
       {courses.map((course) => (
-        <li key={course.title} className="relative flex flex-col overflow-hidden rounded-3xl border-2 border-orange-100 bg-white transition hover:-translate-y-1 hover:shadow-lg">
-          <img src={course.headerImage} alt="" width={2752} height={1536} loading="lazy" className="aspect-[43/24] h-auto w-full object-cover" />
-          <h4 className="flex flex-1 items-center justify-center p-3 text-center font-display text-base font-bold leading-snug sm:p-5 sm:text-lg"><Link to={coursePath(course)} className="after:absolute after:inset-0 hover:underline">{course.title}</Link></h4>
+        <li key={course.title} className={`relative flex overflow-hidden rounded-3xl border-2 border-orange-100 bg-white transition hover:-translate-y-1 hover:shadow-lg ${compact ? 'items-center' : 'flex-col'}`}>
+          <img src={course.headerImage} alt="" width={2752} height={1536} loading="lazy" className={compact ? 'h-full min-h-20 w-28 flex-none object-cover' : 'aspect-[43/24] h-auto w-full object-cover'} />
+          <div className={compact ? 'px-4 py-3' : 'flex flex-1 flex-col items-center justify-center p-3 text-center sm:p-5'}>
+            <h4 className="font-display text-base font-bold leading-snug sm:text-lg"><Link to={coursePath(course)} className="after:absolute after:inset-0 hover:underline">{course.title}</Link></h4>
+            {course.format === 'live' && <p className="mt-1 text-base text-[var(--text-light)]">Live classes</p>}
+          </div>
         </li>
       ))}
     </ul>
@@ -57,9 +60,7 @@ const extras: { icon: LucideIcon; title: string; text: string }[] = [
 
 const questions = [
   { question: 'Who Are the Courses For?', answer: 'Anyone. Every course is for any age, and you do not need any experience.' },
-  { question: 'Can I Take More Than One Course?', answer: 'Yes. Take as many as you like, one after another or at the same time.' },
-  { question: 'How Much Time Does a Course Take?', answer: 'Each of the first six courses is six weeks, at about 4 to 5 hours a week. You can go faster or slower.' },
-  { question: 'What Opens After the First Six?', answer: `Six more courses ${nextCoursesAreOpen() ? 'are open now' : `open ${NEXT_COURSES_DAY}`}: Resilience, AI Literacy, Python, Social Impact, Scientific Research and Scratch game development. The same free account works for all of them.` },
+  { question: 'Can I Take More Than One Course?', answer: 'Yes. Take as many as you like, one after another or at the same time. The same free account works for all of them, including the ones that open later.' },
   { question: 'I Filled Out the Pre-Enrollment Form. Do I Need to Do Anything?', answer: 'Yes. Please create your free account to start. The form saved your interest but did not make an account.' },
   { question: 'What If I Have Another Question?', answer: 'Write to contact@ignitefindyourfire.org and our team will answer.' },
 ];
@@ -67,6 +68,10 @@ const questions = [
 const Enroll = () => {
   const open = coursesAreOpen();
   const nextOpen = nextCoursesAreOpen();
+  const ways = [
+    { ...courseFormats.independent, status: open ? 'Open Now' : `Opens ${COURSE_LAUNCH_DAY}` },
+    { ...courseFormats.live, status: 'Planned' },
+  ];
   const steps = [
     { title: 'Create a Free Account', text: 'Read the safety agreements and fill in one short form.' },
     { title: 'Choose Your Courses', text: 'Pick one, or take a few at the same time. You can add more whenever you like.' },
@@ -91,7 +96,45 @@ const Enroll = () => {
         </div>
       </section>
 
-      <section className="px-4 py-20 md:py-24" aria-labelledby="enroll-courses-heading">
+      <section className="relative isolate overflow-hidden px-4 py-20 md:py-24" aria-labelledby="enroll-ways-heading">
+        <img src="/backgrounds/Program.webp" alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" loading="lazy" />
+        <div className="absolute inset-0 -z-10 bg-[rgb(26_26_46/0.55)]" />
+        <div className="mx-auto max-w-6xl">
+          <h2 id="enroll-ways-heading" className={`${headingStyles} text-center text-white`}>Two Ways to Learn</h2>
+          <ul className="mt-10 grid gap-6 md:grid-cols-2 md:gap-8">
+            {ways.map((way) => (
+              <li key={way.label} className="overflow-hidden rounded-[2rem] bg-white">
+                <div className="bg-[var(--primary-orange)] px-6 py-5 sm:px-8">
+                  <p className="text-lg font-bold text-white">{way.status} · {way.technicalLabel}</p>
+                  <h3 className="mt-1 text-2xl text-white">{way.label} · {way.duration}</h3>
+                </div>
+                <div className="flex items-start gap-5 p-6 sm:p-8">
+                  <img src={way.icon} alt="" loading="lazy" className="h-16 w-16 flex-none object-contain sm:h-20 sm:w-20" />
+                  <div>
+                    <p className="text-lg font-bold leading-relaxed">{way.commitment}</p>
+                    <p className="mt-3 text-lg leading-relaxed text-[var(--text-light)]">{way.description}</p>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p className="mx-auto mt-10 max-w-3xl text-balance text-center text-xl font-bold leading-relaxed text-white">Both ways, you practice, get feedback and finish with a project that is yours to keep.</p>
+        </div>
+      </section>
+
+      <section className="px-4 pt-16 md:pt-20" aria-labelledby="enroll-sample-heading">
+        <div className="mx-auto flex max-w-7xl flex-col gap-7 rounded-[2rem] border-2 border-orange-100 bg-white p-7 md:p-10 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+          <div className="max-w-3xl">
+            <h2 id="enroll-sample-heading" className="font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-4xl/[1.35]">Try a Sample Week</h2>
+            <p className="mt-3 text-lg leading-relaxed text-[var(--text-light)]">Open Week {sampleWeek.weekNumber} of {sampleWeek.course.title}. {sampleWeek.summary}</p>
+            <p className="mt-3 text-lg font-bold">No account needed. {sampleWeek.workload}, at your own pace.</p>
+          </div>
+          <Link to={sampleWeek.path} className="inline-flex min-h-14 flex-none items-center justify-center rounded-full border-2 border-[var(--primary-orange)] bg-white px-8 py-4 font-sans text-button font-bold transition-colors hover:bg-orange-50">Start the Sample Week</Link>
+        </div>
+      </section>
+
+      {/* Old links to the course list, such as /program#course-catalog and /courses, land here. */}
+      <section id="course-catalog" className="scroll-mt-32 px-4 py-16 md:py-20" aria-labelledby="enroll-courses-heading">
         <div className="mx-auto max-w-7xl">
           <h2 id="enroll-courses-heading" className={`${headingStyles} text-center text-[var(--primary-orange)]`}>{nextOpen ? 'Start with One of These' : open ? 'Six Courses, Open Now' : `Six Courses, Opening ${COURSE_LAUNCH_DAY}`}</h2>
           <p className="mt-4 text-center text-xl font-bold">{nextOpen ? 'Each of these is' : 'Every course is'} six weeks long, free and for any age.</p>
@@ -108,8 +151,8 @@ const Enroll = () => {
               </li>;
             })}
           </ul>
-          <MoreCourses id="enroll-next-heading" title={nextOpen ? 'Six More, Also Open Now' : `Six More Open ${NEXT_COURSES_DAY}`} courses={nextCourses} columns="lg:grid-cols-3" />
-          <MoreCourses id="enroll-later-heading" title={nextOpen ? 'More Courses Coming Soon' : 'And More Coming Soon After That'} courses={laterCourses} columns="md:grid-cols-3" />
+          <MoreCourses id="enroll-next-heading" title={nextOpen ? 'Six More, Also Open Now' : `Six More Open ${NEXT_COURSES_DAY}`} courses={nextCourses} />
+          <MoreCourses id="enroll-later-heading" title={nextOpen ? 'More Courses Coming Soon' : 'And More Coming Soon After That'} courses={laterCourses} compact />
         </div>
       </section>
 
@@ -136,6 +179,7 @@ const Enroll = () => {
               ))}
             </ul>
           </div>
+          <div className="mt-12 text-center"><CreateAccount /></div>
         </div>
       </section>
 
@@ -154,12 +198,11 @@ const Enroll = () => {
         </div>
       </section>
 
-      <StartEarly />
-
       <section className="px-4 py-20 md:py-24" aria-labelledby="enroll-parents-heading">
         <div className="mx-auto max-w-6xl">
           <h2 id="enroll-parents-heading" className={`${headingStyles} text-center text-[var(--primary-orange)]`}>For Parents</h2>
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <p className="mx-auto mt-4 max-w-3xl text-balance text-center text-xl font-bold leading-relaxed">The best time to learn a life skill is before you need it.</p>
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
             {parentNotes.map((note) => (
               <div key={note.title} className="rounded-[2rem] border-2 border-orange-100 bg-white p-7 md:p-9">
                 <h3 className="text-2xl">{note.title}</h3>
@@ -188,6 +231,7 @@ const Enroll = () => {
               </div>
             ))}
           </dl>
+          <p className="mt-6 text-center text-lg"><Link to="/faq" className="rounded font-bold underline decoration-[var(--primary-orange)] decoration-2 underline-offset-4">Read all our answers</Link></p>
         </div>
       </section>
 
