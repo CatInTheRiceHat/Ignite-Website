@@ -66,7 +66,7 @@ const Partnerships = () => (
         </ul>
         <p className="rounded-2xl border-l-8 border-[var(--primary-orange)] bg-white p-6 leading-relaxed text-[var(--text-light)] shadow-sm">
           These are possibilities to discuss, rather than confirmed services or schedules. {programCopy.availability}{' '}
-          <Link to="/program" className="rounded font-bold text-[var(--text-charcoal)] underline decoration-[var(--primary-orange)] decoration-2 underline-offset-4">See current program and eligibility details.</Link>
+          <Link to="/program" className="rounded font-bold text-[var(--text-charcoal)] underline decoration-[var(--primary-orange)] decoration-2 underline-offset-4">See the current program.</Link>
         </p>
       </div>
     </section>

@@ -25,7 +25,7 @@ const solPoints = [
 
 const parentNotes = [
   { title: 'What does it cost?', text: 'Nothing. There is no trial, no card and nothing to cancel.' },
-  { title: 'How do you keep students safe?', text: 'Every student agrees to our safety rules before joining. Forum posts may be checked before other students see them, and students are told never to share private details like a phone number or address.' },
+  { title: 'How do you keep students safe?', text: 'Every student agrees to our safety rules before joining. Sol checks course forum posts before other students see them, and students are told never to share private details like a phone number or address.' },
   { title: 'What do you ask for, and why?', text: 'Name, email, location, school and grade, plus a parent or guardian’s name and email for students under 18. We use it to run the courses, keep students safe and reach you when needed. Our annual impact report uses totals only.' },
   { title: 'Who runs Ignite?', text: 'Ignite was started by three high school students and is built by a student team. Ignite Education is a California nonprofit public benefit corporation.' },
 ];
@@ -40,7 +40,7 @@ const extras: { icon: LucideIcon; title: string; text: string }[] = [
 const questions = [
   { question: 'Who are the courses for?', answer: 'Anyone. Every course is for any age, and you do not need any experience.' },
   { question: 'Can I take more than one course?', answer: 'Yes. Take as many as you like, one after another or at the same time.' },
-  { question: 'How much time does a course take?', answer: 'Each course is six weeks, at about 4 to 5 hours a week. You can go faster or slower.' },
+  { question: 'How much time does a course take?', answer: 'Each of the first six courses is six weeks, at about 4 to 5 hours a week. You can go faster or slower.' },
   { question: 'What opens after the first six?', answer: `Six more courses open ${NEXT_COURSES_DAY}: Resilience, AI Literacy, Python, Social Impact, Scientific Research and Scratch game development. The same free account works for all of them.` },
   { question: 'I filled out the pre-enrollment form. Do I need to do anything?', answer: 'Yes. Please create your free account to start. The form saved your interest but did not make an account.' },
   { question: 'What if I have another question?', answer: 'Write to contact@ignitefindyourfire.org and our team will answer.' },

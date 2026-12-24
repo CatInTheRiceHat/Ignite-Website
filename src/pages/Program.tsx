@@ -36,20 +36,16 @@ const CourseCard = ({ course }: { course: DevelopmentCourse }) => {
         <ul className="list-disc space-y-1 pl-5 text-base leading-relaxed text-[var(--text-charcoal)] marker:text-[var(--primary-orange)]">{detail.learn.slice(0, 3).map((item) => <li key={item}>{item}</li>)}</ul>
         {detail.make && <p className="text-base leading-relaxed"><strong>You make: </strong>{detail.make}</p>}
         <p className="mt-auto pt-1 text-lg font-bold underline decoration-[var(--primary-orange)] decoration-2 underline-offset-4">{courseTasters[course.title] ? 'See the course and try a lesson' : 'See the course'}</p>
-        <footer className={`flex min-w-0 flex-col items-center justify-center rounded-2xl bg-[var(--bg-cream)] px-4 py-4 text-center text-sm text-[var(--text-light)] ${instructors.length > 1 ? 'min-h-[6.5rem]' : 'min-h-[5.5rem]'}`}>
+        {instructors.length > 0 && <footer className={`flex min-w-0 flex-col items-center justify-center rounded-2xl bg-[var(--bg-cream)] px-4 py-4 text-center text-sm text-[var(--text-light)] ${instructors.length > 1 ? 'min-h-[6.5rem]' : 'min-h-[5.5rem]'}`}>
           <p className="font-bold text-[var(--text-charcoal)]">{instructors.length > 1 ? 'Developers' : 'Developer'}</p>
-          {instructors.length > 0 ? (
-            <ul className="mt-1 w-full space-y-1">
+          <ul className="mt-1 w-full space-y-1">
               {instructors.map((instructor) => (
                 <li key={instructor.name} className="break-words leading-5" title={`${instructor.displayName ?? instructor.name}${instructor.grades ? ` · Grades ${instructor.grades}` : ''}`}>
                   {instructor.displayName ?? instructor.name}{instructor.grades ? ` · Grades ${instructor.grades}` : ''}
                 </li>
               ))}
-            </ul>
-          ) : (
-            <p className="mt-1 leading-5">Not yet listed.</p>
-          )}
-        </footer>
+          </ul>
+        </footer>}
       </div>
     </article>
   );

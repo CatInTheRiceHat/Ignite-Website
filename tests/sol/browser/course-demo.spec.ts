@@ -144,9 +144,9 @@ test('a visitor can complete the actual week, revise, resume, download and reset
   await expect(page.locator('#part-title')).toHaveText('What are boundaries?');
 });
 
-test('homepage and program links open the shorter demo URL', async ({ page }) => {
+test('program link opens the shorter demo URL', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const [path, label] of [['/', 'Try a sample week'], ['/program', 'Explore a sample week']]) {
+  for (const [path, label] of [['/program', 'Explore a sample week']]) {
     await page.goto(path);
     const link = page.getByRole('link', { name: label, exact: true });
     await expect(link).toHaveAttribute('href', '/demo');

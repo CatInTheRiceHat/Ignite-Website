@@ -56,7 +56,7 @@ test('debug report identifies a media failure and the website stays usable', asy
   }));
   expect(report.events).toContainEqual(expect.objectContaining({ event: 'resource:error' }));
   expect(report.scrollLocked).toBe(false);
-  await expect(page.getByRole('link', { name: 'Explore Course Plans', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Explore Courses', exact: true })).toBeVisible();
 });
 
 test('bypassing the intro avoids the video download without marking it seen', async ({ page }) => {
@@ -66,6 +66,6 @@ test('bypassing the intro avoids the video download without marking it seen', as
   await expect(page.locator('.loading-screen')).toHaveCount(0);
   await expect(page.getByRole('complementary', { name: 'Intro diagnostics' })).toHaveCount(0);
   expect(await page.evaluate(() => sessionStorage.getItem('ignite:intro-seen'))).toBeNull();
-  await expect(page.getByRole('link', { name: 'Explore Course Plans', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Explore Courses', exact: true })).toBeVisible();
   expect(videos).toEqual([]);
 });

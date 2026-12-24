@@ -33,7 +33,7 @@ export const courseFormats = {
     label: 'Independent',
     technicalLabel: 'Asynchronous',
     duration: 'Varies by course',
-    commitment: 'Course lengths and workloads vary. Published course plans run five, six or eight weeks, and the economics course takes about 40 hours. See individual descriptions for details.',
+    commitment: 'The first six courses are six weeks each, at about 4 to 5 hours a week. Other courses may be shorter or longer.',
     description: 'Work through weekly lessons, practice, quizzes, and applied work. Use feedback to revise your work and build toward a final project.',
     icon: '/mascots/Laptop.webp',
   },
@@ -96,7 +96,7 @@ export const developmentCourses: DevelopmentCourse[] = [
   {
     title: 'Emergency Preparedness & Safety',
     field: 'personal',
-    instructors: [{ name: 'Alliyah Battad (Lyra)', displayName: 'Alliyah (Lyra) Battad' }],
+    instructors: [{ name: 'Alliyah Battad (Lyra)' }],
     format: 'independent',
     icon: '/mascots/Lightbulb.webp',
     headerImage: '/courses/Emergency%20Preparedness%20&%20Safety.webp',
@@ -115,7 +115,7 @@ export const developmentCourses: DevelopmentCourse[] = [
     title: 'Intro to Economics & Financial Literacy',
     field: 'career',
     format: 'independent',
-    commitment: '40 hours total.',
+    commitment: 'About 4 to 5 hours a week.',
     icon: '/mascots/Finance.webp',
     headerImage: '/courses/Financial%20Literacy%20&%20Economics.webp?v=045e492c',
     description: 'Money decisions show up every day. Learn how spending, saving, and trade work, and how they connect to the wider economy.',
@@ -193,7 +193,7 @@ export const developmentCourses: DevelopmentCourse[] = [
   {
     title: '3D Design & CAD Fundamentals',
     field: 'technology',
-    instructors: [{ name: 'Imoleayo Babatunde', displayName: 'Babatunde Imoleayo' }, { name: 'Achyut Karthikeyan' }, { name: 'Ridwanullah Ashiru' }],
+    instructors: [{ name: 'Imoleayo Babatunde' }, { name: 'Achyut Karthikeyan' }, { name: 'Ridwanullah Ashiru' }],
     format: 'independent',
     duration: 'Six weeks',
     icon: '/mascots/Artist.webp',
@@ -282,7 +282,7 @@ export const launchCourses = developmentCourses.filter((course) => course.launch
 
 export const programCopy = {
   direction: 'Practical skills for everyday life: managing your time, communicating clearly, staying safe online, understanding money, and turning ideas into projects.',
-  availability: 'Our first six courses open on December 25, 2026. Six more open on January 15, 2027. Students can create a free account now and use it to start any of them.',
+  availability: 'Our first six courses are available from December 25, 2026, and six more from January 15, 2027. Students can create a free account now and use it to start any of them.',
   eligibility: 'Every Ignite course is for any age. Bring your curiosity and a willingness to learn.',
   expansion: 'After Summer 2026, Ignite is working toward free online learning that combines live classes with independent courses. The goal is to help more students build useful skills, wherever they learn.',
   proposals: 'Professional curriculum review, new partnerships, and broader reach are proposals. Their launch, approval, and growth targets have not been confirmed.',
@@ -290,14 +290,14 @@ export const programCopy = {
 
 export const programFaqs = [
   { question: 'Is it free?', answer: 'Yes. Every Ignite course is free, and we never ask for a card.' },
-  { question: 'How do I start?', answer: 'Press any Enroll Now button, create a free account, choose a course and begin with Week 1. You can take more than one course at a time. Our first six courses open on December 25, 2026, and you can create your account now.' },
+  { question: 'How do I start?', answer: 'Press any Enroll Now button, create a free account, choose a course and begin with Week 1. You can take more than one course at a time. Our first six courses are available from December 25, 2026, and you can create your account now.' },
   { question: 'Which courses open first?', answer: `${launchCourses.map((course) => course.title).join('; ')}. Six more open on January 15, 2027: ${developmentCourses.filter((course) => course.opensNext).map((course) => course.title).join('; ')}. The rest are in development.` },
   { question: 'How long does a course take?', answer: 'Each of the first six courses is six weeks, at about 4 to 5 hours a week. You can go faster or slower.' },
   { question: 'Who are the courses for?', answer: 'Anyone. Every Ignite course is for any age, and you do not need any experience.' },
   { question: 'Who helps me when I am stuck?', answer: 'Sol, our AI mentor, is inside every course. Sol gives hints, explains things more simply and checks your drafts. Sol is in beta and can make mistakes, so you can also write to our team.' },
   { question: 'Where will learning happen?', answer: 'Online, on the Ignite Learning Hub. Courses include weekly lessons, practice, quizzes, feedback and a final project.' },
   { question: 'I filled out the pre-enrollment form. Do I need to do anything?', answer: 'Yes. Please create your free account to start. The form saved your interest but did not make an account.' },
-  { question: 'How do you keep students safe?', answer: 'Every student agrees to our safety rules before joining. Forum posts may be checked before other students see them, and students are told never to share private details.' },
-  { question: 'How is Ignite expanding?', answer: `${programCopy.expansion} ${programCopy.proposals}` },
+  { question: 'How do you keep students safe?', answer: 'Every student agrees to our safety rules before joining. Sol checks course forum posts before other students see them, and students are told never to share private details.' },
+  { question: 'How is Ignite expanding?', answer: 'We started with live classes on Zoom in Summer 2026. Now we are adding courses you can take at your own pace, with more on the way, so more students can learn wherever they are.' },
   { question: 'How do I contact you?', answer: 'Email contact@ignitefindyourfire.org with questions about the program.' },
 ];
