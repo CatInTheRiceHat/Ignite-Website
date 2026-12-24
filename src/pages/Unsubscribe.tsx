@@ -47,7 +47,7 @@ export default function Unsubscribe() {
     </header>
 
     <section className="thank-you-content" aria-labelledby="unsubscribe-title" aria-live="polite">
-      <h1 id="unsubscribe-title" className="thank-you-long-word">{broken ? 'This link didn’t work' : done ? 'You’re unsubscribed' : 'Unsubscribe?'}</h1>
+      <h1 id="unsubscribe-title" className="thank-you-long-word">{broken ? 'This Link Didn’t Work' : done ? 'You’re Unsubscribed' : 'Unsubscribe?'}</h1>
       {broken && <div className="thank-you-next">
         <p>Open the Unsubscribe link in your Ignite email again, or email us at {contact} and we’ll take you off our list.</p>
       </div>}

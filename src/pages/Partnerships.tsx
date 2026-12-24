@@ -7,11 +7,11 @@ import { programCopy } from '../data/program';
 import { PARTNERSHIP_FORM_URL } from '../lib/links';
 
 const collaborationIdeas = [
-  { icon: BookOpen, title: 'Bring learning to your community', description: 'Explore Ignite courses or sample lessons for a school, club, or community program.' },
-  { icon: Megaphone, title: 'Help students discover Ignite', description: 'Share learning opportunities through newsletters, community channels, or events.' },
-  { icon: Sparkles, title: 'Create something useful together', description: 'Develop or review learning resources for practical skills with us.' },
-  { icon: Presentation, title: 'Make space for hands-on learning', description: 'Explore hosting a workshop or live learning experience around your community’s interests.' },
-  { icon: HandHeart, title: 'Help keep learning accessible', description: 'Support access through sponsorship, resources, or professional expertise.' },
+  { icon: BookOpen, title: 'Bring Learning to Your Community', description: 'Explore Ignite courses or sample lessons for a school, club, or community program.' },
+  { icon: Megaphone, title: 'Help Students Discover Ignite', description: 'Share learning opportunities through newsletters, community channels, or events.' },
+  { icon: Sparkles, title: 'Create Something Useful Together', description: 'Develop or review learning resources for practical skills with us.' },
+  { icon: Presentation, title: 'Make Space for Hands-On Learning', description: 'Explore hosting a workshop or live learning experience around your community’s interests.' },
+  { icon: HandHeart, title: 'Help Keep Learning Accessible', description: 'Support access through sponsorship, resources, or professional expertise.' },
 ];
 
 const Partnerships = () => (
@@ -29,7 +29,7 @@ const Partnerships = () => (
     <section className="relative overflow-hidden px-4 py-32" aria-labelledby="partnership-intro-heading">
       <img src="/backgrounds/Practical%20Learning.webp" alt="" className="absolute inset-0 h-full w-full object-cover object-center" loading="lazy" />
       <div className="relative mx-auto max-w-4xl rounded-3xl bg-white/90 p-8 shadow-xl backdrop-blur-sm sm:p-10 md:p-14">
-          <h2 id="partnership-intro-heading" className="text-balance font-rammetto text-3xl/[1.4] text-[var(--primary-orange)] sm:text-4xl/[1.4]">Bring practical learning to your community.</h2>
+          <h2 id="partnership-intro-heading" className="text-balance font-rammetto text-3xl/[1.4] text-[var(--primary-orange)] sm:text-4xl/[1.4]">Bring Practical Learning to Your Community.</h2>
           <p className="mt-8 text-lg leading-relaxed text-[var(--text-light)] md:text-xl">
             Ignite is a student-led education initiative building free courses in practical life skills. We work with schools, community organizations, nonprofits, educators, and other collaborators to help more students discover learning they can use beyond the classroom.
           </p>
@@ -50,7 +50,7 @@ const Partnerships = () => (
       <img src="/backgrounds/Together.webp" alt="" className="absolute bottom-0 left-0 h-[28rem] w-full object-cover object-right-bottom sm:inset-0 sm:h-full" loading="lazy" />
       <div className="relative mx-auto grid max-w-5xl grid-cols-1 gap-12 px-4 md:gap-16">
         <div className="mx-auto max-w-3xl text-center">
-          <h2 id="collaboration-heading" className="text-balance font-rammetto text-3xl/[1.4] text-[var(--primary-orange)] sm:text-4xl/[1.4] md:text-5xl/[1.4]">What could we build together?</h2>
+          <h2 id="collaboration-heading" className="text-balance font-rammetto text-3xl/[1.4] text-[var(--primary-orange)] sm:text-4xl/[1.4] md:text-5xl/[1.4]">What Could We Build Together?</h2>
           <p className="mt-8 text-pretty text-lg leading-relaxed text-[var(--text-light)] md:text-xl">A few ways to start a conversation. We’ll discuss what’s possible and agree on the format, timing, and responsibilities together.</p>
         </div>
         <ul className="divide-y divide-orange-100 rounded-[2rem] border-2 border-orange-100 bg-white/90 px-6 py-2 shadow-xl backdrop-blur-sm sm:px-8">

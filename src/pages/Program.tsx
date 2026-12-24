@@ -4,7 +4,9 @@ import { sampleWeek } from '../config/courseDemo';
 import { courseFields, courseFormats, developmentCourses, programCopy, type CourseField, type CourseFormat, type DevelopmentCourse } from '../data/program';
 import { COURSE_LAUNCH_DAY, courseStatus, coursesAreOpen, NEXT_COURSES_DAY, nextCoursesAreOpen } from '../config/launch';
 import ProgramNextSteps from '../components/program/ProgramNextSteps';
+import StaffImage from '../components/ui/staff-image';
 import { courseDetails, coursePath } from '../data/courseDetails';
+import { teamMembers } from '../data/mentors';
 import { courseTasters } from '../data/samples';
 import { ENROLL_PATH } from '../lib/links';
 import { RedirectArrow } from '../components/ui/redirect-arrow';
@@ -36,12 +38,13 @@ const CourseCard = ({ course }: { course: DevelopmentCourse }) => {
         <ul className="list-disc space-y-1 pl-5 text-base leading-relaxed text-[var(--text-charcoal)] marker:text-[var(--primary-orange)]">{detail.learn.slice(0, 3).map((item) => <li key={item}>{item}</li>)}</ul>
         {detail.make && <p className="text-base leading-relaxed"><strong>You make: </strong>{detail.make}</p>}
         <p className="mt-auto pt-1 text-lg font-bold underline decoration-[var(--primary-orange)] decoration-2 underline-offset-4">{courseTasters[course.title] ? 'See the course and try a lesson' : 'See the course'}</p>
-        {instructors.length > 0 && <footer className={`flex min-w-0 flex-col items-center justify-center rounded-2xl bg-[var(--bg-cream)] px-4 py-4 text-center text-sm text-[var(--text-light)] ${instructors.length > 1 ? 'min-h-[6.5rem]' : 'min-h-[5.5rem]'}`}>
-          <p className="font-bold text-[var(--text-charcoal)]">{instructors.length > 1 ? 'Developers' : 'Developer'}</p>
-          <ul className="mt-1 w-full space-y-1">
+        {instructors.length > 0 && <footer className="min-w-0 rounded-2xl bg-[var(--bg-cream)] p-4 text-[var(--text-charcoal)]">
+          <p className="text-center text-sm font-bold text-[var(--text-light)]">{instructors.length > 1 ? 'Developers' : 'Developer'}</p>
+          <ul className="mx-auto mt-2 w-fit max-w-full space-y-3">
               {instructors.map((instructor) => (
-                <li key={instructor.name} className="break-words leading-5" title={`${instructor.displayName ?? instructor.name}${instructor.grades ? ` · Grades ${instructor.grades}` : ''}`}>
-                  {instructor.displayName ?? instructor.name}{instructor.grades ? ` · Grades ${instructor.grades}` : ''}
+                <li key={instructor.name} className="flex items-center gap-3" title={`${instructor.displayName ?? instructor.name}${instructor.grades ? ` · Grades ${instructor.grades}` : ''}`}>
+                  <StaffImage src={teamMembers.find((member) => member.name === instructor.name)?.image} alt="" width={56} height={56} loading="lazy" className="h-14 w-14 shrink-0 rounded-full border-2 border-[var(--primary-orange)] object-cover" />
+                  <span className="min-w-0 break-words text-lg font-bold leading-tight">{instructor.displayName ?? instructor.name}{instructor.grades ? ` · Grades ${instructor.grades}` : ''}</span>
                 </li>
               ))}
           </ul>
@@ -67,7 +70,7 @@ const Program = () => {
     independent: coursesForField.filter((course) => course.format === 'independent').length,
   };
   const filters = [
-    { value: 'all', label: 'All formats' },
+    { value: 'all', label: 'All Formats' },
     { value: 'live', label: courseFormats.live.label },
     { value: 'independent', label: courseFormats.independent.label },
   ] as const;
@@ -92,8 +95,8 @@ const Program = () => {
 
       <section className="mx-auto max-w-7xl px-4 py-12" aria-labelledby="sample-week-heading">
         <div className="flex flex-col gap-6 rounded-[2rem] border-2 border-orange-100 bg-white p-7 md:flex-row md:items-center md:justify-between md:p-10">
-          <div className="max-w-2xl"><p className="text-sm font-bold text-[var(--text-light)]">A complete sample week · No account needed</p><h2 id="sample-week-heading" className="mt-2 text-2xl md:text-3xl">Experience learning on Ignite.</h2><p className="mt-3 text-[var(--text-light)]">Explore Week {sampleWeek.weekNumber} of {sampleWeek.course.title}. {sampleWeek.summary} {sampleWeek.workload}, at your pace.</p></div>
-          <Link to={sampleWeek.path} className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-[var(--primary-orange)] shadow-button-depth px-7 py-4 text-white transition-colors hover:bg-[var(--primary-orange-dark)] font-sans font-bold text-button">Explore a sample week<RedirectArrow /></Link>
+          <div className="max-w-2xl"><p className="text-sm font-bold text-[var(--text-light)]">A complete sample week · No account needed</p><h2 id="sample-week-heading" className="mt-2 text-2xl md:text-3xl">Experience Learning on Ignite.</h2><p className="mt-3 text-[var(--text-light)]">Explore Week {sampleWeek.weekNumber} of {sampleWeek.course.title}. {sampleWeek.summary} {sampleWeek.workload}, at your pace.</p></div>
+          <Link to={sampleWeek.path} className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-[var(--primary-orange)] shadow-button-depth px-7 py-4 text-white transition-colors hover:bg-[var(--primary-orange-dark)] font-sans font-bold text-button">Explore a Sample Week<RedirectArrow /></Link>
         </div>
       </section>
 
@@ -152,7 +155,7 @@ const Program = () => {
             <p className="text-[var(--text-light)] text-lg mt-6 max-w-2xl mx-auto">{nextCoursesAreOpen() ? 'Twelve courses are open now, and the rest are in development.' : `Six courses ${coursesAreOpen() ? 'are open now' : `open ${COURSE_LAUNCH_DAY}`}. Six more open ${NEXT_COURSES_DAY}, and the rest are in development.`}</p>
           </div>
           <div role="group" aria-label="Filter courses by track" className="flex flex-wrap justify-center gap-3 mb-4">
-            {[{ id: 'all', label: 'All tracks' }, ...courseFields].map((group) => (
+            {[{ id: 'all', label: 'All Tracks' }, ...courseFields].map((group) => (
               <button key={group.id} type="button" aria-pressed={field === group.id} aria-controls="development-courses" onClick={() => setField(group.id as CourseField | 'all')} className={`min-h-12 px-5 py-3 rounded-full font-bold border-2 transition-colors ${field === group.id ? 'bg-orange-100 border-[var(--primary-orange)] text-[var(--text-charcoal)]' : 'bg-white border-orange-200 text-[var(--text-charcoal)] hover:bg-orange-50'}`}>
                 {group.label} ({group.id === 'all' ? coursesForFormat.length : coursesForFormat.filter((course) => course.field === group.id).length})
               </button>

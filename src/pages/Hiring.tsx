@@ -26,7 +26,7 @@ const Hiring = () => {
       </section>
 
       <section className="px-4 py-16 text-center md:py-20" aria-labelledby="specialists-heading">
-        <h2 id="specialists-heading" className="text-balance font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-5xl/[1.35]">Do you know one subject really well?</h2>
+        <h2 id="specialists-heading" className="text-balance font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-5xl/[1.35]">Do You Know One Subject Really Well?</h2>
         <p className="mx-auto mt-5 max-w-2xl text-xl leading-relaxed text-[var(--text-light)]">Next, we want to work with subject specialists who can check our courses closely and make them even better. The details are not ready yet. We will share them here and on LinkedIn.</p>
         <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-[var(--primary-orange)] px-8 py-4 font-sans text-button font-bold text-white shadow-button-depth transition-colors hover:bg-[var(--primary-orange-dark)]">Follow Us on LinkedIn<RedirectArrow /></a>
       </section>
@@ -38,7 +38,7 @@ const Hiring = () => {
       >
         <div className="absolute inset-0 z-20 flex items-center justify-center bg-[rgb(26_26_46/0.45)] px-4">
           <div className="max-w-xl rounded-[2rem] bg-[var(--bg-cream)] p-8 text-center shadow-2xl sm:p-10">
-            <h2 id="intern-application-heading" className="text-balance font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-4xl/[1.35]">Intern applications are closed</h2>
+            <h2 id="intern-application-heading" className="text-balance font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-4xl/[1.35]">Intern Applications Are Closed</h2>
             <p className="mt-4 text-xl leading-relaxed">Thank you to everyone who applied. We are not taking new interns right now.</p>
             <Link to="/team" className="mt-6 inline-flex min-h-12 items-center rounded-full bg-[var(--primary-orange)] px-8 py-4 text-button font-bold text-white shadow-button-depth transition-colors hover:bg-[var(--primary-orange-dark)]">Meet Our Interns</Link>
           </div>

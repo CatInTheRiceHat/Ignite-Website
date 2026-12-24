@@ -9,7 +9,7 @@ const NotFound = () => {
       
       <div className="mt-12 space-y-6">
         <h1 className="text-4xl md:text-6xl font-rammetto text-[var(--primary-orange)] leading-[1.24]">
-          This page is not here.
+          This Page Is Not Here.
         </h1>
         <p className="text-xl text-[var(--text-light)] max-w-lg mx-auto leading-relaxed">
           The link may be old, or the page may have moved. You can head back home from here.

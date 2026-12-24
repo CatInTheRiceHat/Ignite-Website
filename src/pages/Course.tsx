@@ -61,7 +61,7 @@ const Course = () => {
       <section className="bg-white px-4 py-16 md:py-20" aria-labelledby="learn-heading">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.3fr_1fr]">
           <div>
-            <h2 id="learn-heading" className="font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-4xl/[1.35]">{enrolling ? 'What you will learn' : 'What it will cover'}</h2>
+            <h2 id="learn-heading" className="font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-4xl/[1.35]">{enrolling ? 'What You Will Learn' : 'What It Will Cover'}</h2>
             <ul className="mt-7 grid gap-4">
               {detail.learn.map((item, index) => <li key={item}><BlurFade delay={index * 0.06} className="flex items-start gap-4 text-xl leading-relaxed"><CheckCircle2 aria-hidden="true" className="mt-1 h-6 w-6 flex-none text-[var(--primary-orange)]" />{item}</BlurFade></li>)}
             </ul>
@@ -69,8 +69,8 @@ const Course = () => {
           </div>
           <div className="self-center rounded-[2rem] bg-[var(--text-charcoal)] p-8 text-white">
             <img src={course.icon} alt="" className="h-28 w-28 object-contain" loading="lazy" />
-            {detail.make && <><h3 className="mt-5 text-2xl text-white">What you will make</h3><p className="mt-2 text-xl leading-relaxed">{detail.make}</p></>}
-            <h3 className="mt-5 text-2xl text-white">How you learn</h3>
+            {detail.make && <><h3 className="mt-5 text-2xl text-white">What You Will Make</h3><p className="mt-2 text-xl leading-relaxed">{detail.make}</p></>}
+            <h3 className="mt-5 text-2xl text-white">How You Learn</h3>
             <p className="mt-2 text-xl leading-relaxed">{detail.inside ?? courseFormats[course.format].description}</p>
             {course.prerequisites && <p className="mt-4 text-lg leading-relaxed text-white/90">{course.prerequisites}</p>}
           </div>
@@ -79,7 +79,7 @@ const Course = () => {
 
       <section id="sample" className="scroll-mt-36 px-4 py-16 md:py-20" aria-labelledby="sample-heading">
         <div className="mx-auto max-w-7xl">
-          <h2 id="sample-heading" className="text-center font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-5xl/[1.35]">{sample ? 'Try a lesson' : enrolling ? 'Ready to start?' : 'Sample lesson on the way'}</h2>
+          <h2 id="sample-heading" className="text-center font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-5xl/[1.35]">{sample ? 'Try a Lesson' : enrolling ? 'Ready to Start?' : 'Sample Lesson on the Way'}</h2>
           {sample ? (
             <>
               <p className="mx-auto mb-10 mt-4 max-w-2xl text-center text-xl leading-relaxed text-[var(--text-light)]">No account needed. Read a little, play a little and ask Sol when you get stuck.</p>

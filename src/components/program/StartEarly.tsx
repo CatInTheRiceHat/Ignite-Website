@@ -2,9 +2,9 @@ import BlurFade from '../ui/blur-fade';
 import FounderQuote from './FounderQuote';
 
 const steps = [
-  { art: '/mascots/Curious.webp', when: 'Now, while they are young', title: 'There is time to practice', text: 'Running out of allowance is a small mistake. So is forgetting one assignment. Kids can try, get it wrong and try again.' },
-  { art: '/mascots/Grades.webp', when: 'In high school', title: 'Everything lands at once', text: 'Hard classes, tests, clubs and applications all arrive together. Good grades can hide that a student is struggling.' },
-  { art: '/mascots/Productivity.webp', when: 'If they wait until then', title: 'There is no time left to learn', text: 'Planning, resting and asking for help would fix a lot. But a worn out student has no energy left to learn how.' },
+  { art: '/mascots/Curious.webp', when: 'Now, while they are young', title: 'There Is Time to Practice', text: 'Running out of allowance is a small mistake. So is forgetting one assignment. Kids can try, get it wrong and try again.' },
+  { art: '/mascots/Grades.webp', when: 'In high school', title: 'Everything Lands at Once', text: 'Hard classes, tests, clubs and applications all arrive together. Good grades can hide that a student is struggling.' },
+  { art: '/mascots/Productivity.webp', when: 'If they wait until then', title: 'There Is No Time Left to Learn', text: 'Planning, resting and asking for help would fix a lot. But a worn out student has no energy left to learn how.' },
 ];
 
 /** Why life skills are worth learning young, told in the order it happens. The reasons come from Austin's LinkedIn post. */
@@ -12,7 +12,7 @@ export default function StartEarly() {
   return (
     <section className="bg-white px-4 py-20 md:py-24" aria-labelledby="start-early-heading">
       <div className="mx-auto max-w-6xl">
-        <h2 id="start-early-heading" className="text-balance text-center font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-5xl/[1.35]">Why build these skills younger?</h2>
+        <h2 id="start-early-heading" className="text-balance text-center font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-5xl/[1.35]">Why Build These Skills Younger?</h2>
         <p className="mx-auto mt-5 max-w-3xl text-balance text-center text-xl font-semibold leading-relaxed md:text-2xl/relaxed">Because the best time to learn a life skill is before you need it.</p>
         <ol className="relative mt-14 grid gap-12 md:grid-cols-3 md:gap-10">
           <li aria-hidden="true" role="presentation" className="absolute inset-x-[16.6%] top-[11.35rem] hidden h-1 rounded-full bg-[#FFE6CC] md:block" />

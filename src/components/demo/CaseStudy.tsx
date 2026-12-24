@@ -9,9 +9,9 @@ export function CaseStudy(props: LearningProps) {
     <p>Allow roughly 100 minutes to read the story and Friend Cards, write your responses and revise them against the criteria below. Several answers may be reasonable, so explain your thinking with details from the story rather than trying to guess a particular wording.</p>
     <article className="demo-story" aria-label="The Borrowed Hoodie story"><span className="demo-eyebrow">Cedar Creek · Monday to Thursday</span>{caseStory.map(p => <p key={p}>{p}</p>)}</article>
     <p className="demo-callout">Priya was responsible for asking before taking the hoodie, regardless of whether Marcus locked his locker or found it easy to speak up afterward. His later comment does not change how she took it.</p>
-    <h3>Try supporting a friend</h3>
+    <h3>Try Supporting a Friend</h3>
     <Question question={responseCheck} {...props} />
-    <h3>Your responses to the case</h3>
+    <h3>Your Responses to the Case</h3>
     <p>Base your answers on the fictional story instead of personal experiences. Your writing stays in this browser and is not submitted to a mentor, so download anything you want to keep and reset the demo if you’re using a shared device.</p>
     {casePrompts.slice(0, 4).map(prompt => <div key={prompt.id}>
       <NoteField id={prompt.id} label={prompt.title} description={prompt.prompt} required={prompt.required} minimumLength={20} {...props} />
@@ -24,7 +24,7 @@ export function CaseStudy(props: LearningProps) {
       <p><strong>Example revision:</strong> “The hoodie belonged to Marcus’s brother, so it has personal meaning. His ‘it’s fine’ does not match what he tells his friend later. Priya should have asked before taking it. She could apologize, return it, and ask Marcus how he wants the photo handled. A limit Marcus might choose is, ‘Please ask before borrowing my things.’”</p>
       <p>This example was written to show how a response might develop after feedback; it is not a student submission or feedback from a live mentor. Your answer can use different wording as long as you explain your reasoning with evidence.</p>
     </details>
-    <h3>Review your work</h3>
+    <h3>Review Your Work</h3>
     <p>Compare your responses with the criteria below and revise anything that is not yet covered before marking it as met. If you change a required response later, its matching criterion will need to be checked again. You are reviewing the quality of your own work here; meeting the minimum length does not mean an answer is correct.</p>
     <div className="demo-rubric">{caseRubric.map((criterion, i) => <label key={criterion}><input type="checkbox" checked={state.rubric[i]} onChange={e => {
       const checked = e.target.checked;

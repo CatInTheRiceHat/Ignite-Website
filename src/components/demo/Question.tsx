@@ -37,8 +37,8 @@ export function Question({ question: q, state, setState }: LearningProps & { que
       </div>
     </fieldset>
     <div className="demo-actions">
-      {!checked && <button type="button" className="demo-button" disabled={!answer} onClick={check}>Check answer</button>}
-      {!checked && <button type="button" className="demo-text-button" aria-expanded={hint} aria-controls={`${q.id}-hint`} onClick={() => setHint(v => !v)}><Lightbulb size={17} aria-hidden="true" />{hint ? 'Hide hint' : 'Get a hint'}</button>}
+      {!checked && <button type="button" className="demo-button" disabled={!answer} onClick={check}>Check Answer</button>}
+      {!checked && <button type="button" className="demo-text-button" aria-expanded={hint} aria-controls={`${q.id}-hint`} onClick={() => setHint(v => !v)}><Lightbulb size={17} aria-hidden="true" />{hint ? 'Hide hint' : 'Get a Hint'}</button>}
     </div>
     <p id={`${q.id}-hint`} className="demo-hint" hidden={!hint || checked}>{q.hint}</p>
     <div ref={feedback} role="status" aria-live="polite" aria-atomic="true" tabIndex={-1} className={checked ? `demo-feedback ${correct ? 'is-correct' : ''}` : undefined}>

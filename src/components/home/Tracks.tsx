@@ -22,7 +22,7 @@ export default function Tracks() {
   return (
     <section id="tracks" className="scroll-mt-32 overflow-hidden px-4 py-20 md:py-24" aria-labelledby="tracks-heading">
       <div className="mx-auto max-w-7xl">
-        <h2 id="tracks-heading" className="text-center font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-5xl/[1.35]">Four tracks. Pick your path.</h2>
+        <h2 id="tracks-heading" className="text-center font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-5xl/[1.35]">Four Tracks. Pick Your Path.</h2>
         <p className="mx-auto mt-4 max-w-2xl text-center text-xl leading-relaxed text-[var(--text-light)]">Take one course or follow a whole track. You can switch any time.</p>
         <div role="tablist" aria-label="Tracks" className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5" onKeyDown={(event) => {
           const by = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;

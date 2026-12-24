@@ -24,7 +24,7 @@ export const courseFormats = {
   live: {
     label: 'Live',
     technicalLabel: 'Synchronous',
-    duration: 'Two weeks',
+    duration: 'Two Weeks',
     commitment: 'Five 60-minute sessions per week, Monday through Friday, plus some work outside class.',
     description: 'Learn together through live lessons, guided practice, discussion, and applied tasks that build toward a final project.',
     icon: '/mascots/Zoom.webp',
@@ -32,7 +32,7 @@ export const courseFormats = {
   independent: {
     label: 'Independent',
     technicalLabel: 'Asynchronous',
-    duration: 'Varies by course',
+    duration: 'Varies by Course',
     commitment: 'The first six courses are six weeks each, at about 4 to 5 hours a week. Other courses may be shorter or longer.',
     description: 'Work through weekly lessons, practice, quizzes, and applied work. Use feedback to revise your work and build toward a final project.',
     icon: '/mascots/Laptop.webp',
@@ -291,15 +291,15 @@ export const programCopy = {
 };
 
 export const programFaqs = [
-  { question: 'Is it free?', answer: 'Yes. Every Ignite course is free, and we never ask for a card.' },
-  { question: 'How do I start?', answer: 'Press any Enroll Now button, create a free account, choose a course and begin with Week 1. You can take more than one course at a time. Our first six courses are open now.' },
-  { question: 'Which courses open first?', answer: `${launchCourses.map((course) => course.title).join('; ')}. Six more are available from January 15, 2027: ${developmentCourses.filter((course) => course.opensNext).map((course) => course.title).join('; ')}. The rest are in development.` },
-  { question: 'How long does a course take?', answer: 'Each of the first six courses is six weeks, at about 4 to 5 hours a week. You can go faster or slower.' },
-  { question: 'Who are the courses for?', answer: 'Anyone. Every Ignite course is for any age, and you do not need any experience.' },
-  { question: 'Who helps me when I am stuck?', answer: 'Sol, our AI mentor, is inside every course. Sol gives hints, explains things more simply and checks your drafts. Sol is in beta and can make mistakes, so you can also write to our team.' },
-  { question: 'Where will learning happen?', answer: 'Online, on the Ignite Learning Hub. Courses include weekly lessons, practice, quizzes, feedback and a final project.' },
-  { question: 'I filled out the pre-enrollment form. Do I need to do anything?', answer: 'Yes. Please create your free account to start. The form saved your interest but did not make an account.' },
-  { question: 'How do you keep students safe?', answer: 'Every student agrees to our safety rules before joining. Sol checks course forum posts before other students see them, and students are told never to share private details.' },
-  { question: 'How is Ignite expanding?', answer: 'We started with live classes on Zoom in Summer 2026. Now we are adding courses you can take at your own pace, with more on the way, so more students can learn wherever they are.' },
-  { question: 'How do I contact you?', answer: 'Email contact@ignitefindyourfire.org with questions about the program.' },
+  { question: 'Is It Free?', answer: 'Yes. Every Ignite course is free, and we never ask for a card.' },
+  { question: 'How Do I Start?', answer: 'Press any Enroll Now button, create a free account, choose a course and begin with Week 1. You can take more than one course at a time. Our first six courses are open now.' },
+  { question: 'Which Courses Open First?', answer: `${launchCourses.map((course) => course.title).join('; ')}. Six more are available from January 15, 2027: ${developmentCourses.filter((course) => course.opensNext).map((course) => course.title).join('; ')}. The rest are in development.` },
+  { question: 'How Long Does a Course Take?', answer: 'Each of the first six courses is six weeks, at about 4 to 5 hours a week. You can go faster or slower.' },
+  { question: 'Who Are the Courses For?', answer: 'Anyone. Every Ignite course is for any age, and you do not need any experience.' },
+  { question: 'Who Helps Me When I Am Stuck?', answer: 'Sol, our AI mentor, is inside every course. Sol gives hints, explains things more simply and checks your drafts. Sol is in beta and can make mistakes, so you can also write to our team.' },
+  { question: 'Where Will Learning Happen?', answer: 'Online, on the Ignite Learning Hub. Courses include weekly lessons, practice, quizzes, feedback and a final project.' },
+  { question: 'I Filled Out the Pre-Enrollment Form. Do I Need to Do Anything?', answer: 'Yes. Please create your free account to start. The form saved your interest but did not make an account.' },
+  { question: 'How Do You Keep Students Safe?', answer: 'Every student agrees to our safety rules before joining. Sol checks course forum posts before other students see them, and students are told never to share private details.' },
+  { question: 'How Is Ignite Expanding?', answer: 'We started with live classes on Zoom in Summer 2026. Now we are adding courses you can take at your own pace, with more on the way, so more students can learn wherever they are.' },
+  { question: 'How Do I Contact You?', answer: 'Email contact@ignitefindyourfire.org with questions about the program.' },
 ];

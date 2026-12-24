@@ -11,10 +11,10 @@ const founders: { name: string; does: string; taught: string; note?: string; til
 ];
 
 const story = [
-  { when: 'Before Ignite', title: 'Our first try wasn’t even Ignite.', text: 'It was a school club called Saratoga Synergy. It was there to connect young people with adults and help them form that connection, and it didn’t work out.' },
-  { when: 'January 2026', title: 'So we started over.', text: 'We still wanted to help kids. Three of us started Ignite, with free courses on the things you actually need in life.' },
-  { when: 'June 2026', title: 'We were teaching live classes on Zoom.', text: '110 students came, from 77 schools. Some of them were in Canada, Japan, Thailand and Hong Kong. All three of us taught.' },
-  { when: 'December 2026', title: `Now ${internCount} interns build it with us.`, text: 'Our first six courses are open now, with Sol built in. More are on the way, and they will stay free.' },
+  { when: 'Before Ignite', title: 'Our First Try Wasn’t Even Ignite.', text: 'It was a school club called Saratoga Synergy. It was there to connect young people with adults and help them form that connection, and it didn’t work out.' },
+  { when: 'January 2026', title: 'So We Started Over.', text: 'We still wanted to help kids. Three of us started Ignite, with free courses on the things you actually need in life.' },
+  { when: 'June 2026', title: 'We Were Teaching Live Classes on Zoom.', text: '110 students came, from 77 schools. Some of them were in Canada, Japan, Thailand and Hong Kong. All three of us taught.' },
+  { when: 'December 2026', title: `Now ${internCount} Interns Build It with Us.`, text: 'Our first six courses are open now, with Sol built in. More are on the way, and they will stay free.' },
 ];
 
 export default function Founders() {
@@ -25,7 +25,7 @@ export default function Founders() {
   return (
     <section id="founders" className="scroll-mt-36 overflow-hidden px-4 py-20 md:py-28" aria-labelledby="founders-heading">
       <div className="mx-auto max-w-6xl">
-        <h2 id="founders-heading" className="text-center font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-5xl/[1.35]">Hi, we’re the ones who started this</h2>
+        <h2 id="founders-heading" className="text-center font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-5xl/[1.35]">Hi, We’re the Ones Who Started This!</h2>
         <p className="mx-auto mt-4 max-w-2xl text-center text-xl leading-relaxed text-[var(--text-light)]">We go to high school in California. We do homework, then we do Ignite.</p>
         <ul className="mt-12 grid gap-10 sm:grid-cols-3 sm:gap-6">
           {founders.map((founder, i) => (

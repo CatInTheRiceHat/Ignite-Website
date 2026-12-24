@@ -38,7 +38,7 @@ export interface CourseSample {
 
 export const courseTasters: Record<string, CourseSample> = {
   'Relationships, Boundaries & Social Skills': {
-    title: 'The borrowed hoodie',
+    title: 'The Borrowed Hoodie',
     before: 'Marcus keeps his favorite hoodie in his locker. It used to be his brother’s. On Monday Priya gets cold, takes it without asking and wears it for three days. Marcus says, “It’s fine.” It is not fine.',
     key: {
       phrase: 'A boundary is a limit you set to protect your time, your feelings and your things.',
@@ -72,7 +72,7 @@ export const courseTasters: Record<string, CourseSample> = {
     takeaway: 'You can be kind and clear at the same time.',
   },
   'Intro to Economics & Financial Literacy': {
-    title: 'Where did my money go?',
+    title: 'Where Did My Money Go?',
     before: 'You earn 120 coins this month. You also want a bike, your friends want to go out on Friday and your shoes are getting old. You cannot do everything at once, so you have to choose.',
     key: {
       phrase: 'A budget is a plan for your money that you make before you spend it.',
@@ -95,7 +95,7 @@ export const courseTasters: Record<string, CourseSample> = {
     takeaway: 'Decide first, spend second.',
   },
   'Leadership, Teamwork & Conflict Resolution': {
-    title: 'Two people, one poster',
+    title: 'Two People, One Poster',
     before: 'Your club has a booth at the school fair on Friday. Maya wants a bright, funny poster. Leo wants a serious one. It is Wednesday, nobody has started and both of them are looking at you.',
     key: {
       phrase: 'A good leader makes sure everyone is heard before the group decides.',
@@ -137,7 +137,7 @@ export const courseTasters: Record<string, CourseSample> = {
     takeaway: 'Listen first. Decide together. Share the work.',
   },
   'Introduction to the Stock Market and Investing': {
-    title: 'A tiny slice of a company',
+    title: 'A Tiny Slice of a Company',
     before: 'Imagine a bakery that everyone in town loves. The owner wants to open a second shop, but that costs a lot. So the bakery is split into 1,000 tiny slices, and people can buy one.',
     key: {
       phrase: 'A stock is a small piece of ownership in a company.',
@@ -160,7 +160,7 @@ export const courseTasters: Record<string, CourseSample> = {
     takeaway: 'Owning a slice can be exciting. Nothing is guaranteed.',
   },
   'Marketing, Branding & Digital Design': {
-    title: 'Two lemonade stands',
+    title: 'Two Lemonade Stands',
     before: 'Two lemonade stands open on the same street. The lemonade tastes the same. One has a sign that says “DRINKS”. The other has a big sunny sign that says “Cold lemonade, made this morning.” Guess which one has a line.',
     key: {
       phrase: 'A brand is what people remember and feel when they think of you.',
@@ -183,7 +183,7 @@ export const courseTasters: Record<string, CourseSample> = {
     takeaway: 'Start with the person, not the logo.',
   },
   'Productivity, Time Management & Organization': {
-    title: 'It is 4 PM and everything is due',
+    title: 'It Is 4 PM and Everything Is Due',
     before: 'Math homework is due tomorrow. A project is due in two weeks. Your phone is buzzing and your room looks like a storm hit it. You could start anywhere, so you start nowhere.',
     key: {
       phrase: 'Urgent means it needs you soon. Important means it matters to you.',

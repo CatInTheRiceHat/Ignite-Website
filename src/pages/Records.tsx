@@ -35,14 +35,14 @@ const studentWork = [
   },
   {
     course: 'Marketing & Digital Design',
-    title: 'Nice Tea campaign',
+    title: 'Nice Tea Campaign',
     description: 'A promotional design made by a student featuring products, store details, and a special offer.',
     image: '/assets/StudentDesign.webp',
     alt: 'Student promotional design for Nice Tea with drinks, pastries, store hours, and an offer',
   },
   {
     course: 'Science Research',
-    title: 'Plant light absorption study',
+    title: 'Plant Light Absorption Study',
     description: 'A student research results page comparing basil growth under red, green, blue, and white light.',
     image: '/assets/StudentResearch.webp',
     alt: 'Student science research results comparing basil plant growth under red, green, blue, and white light',
@@ -112,7 +112,7 @@ const Records = () => {
               <div className="relative z-10">
                 <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-white/75">Interest &amp; choice</p>
                 <h3 className="mt-3 max-w-2xl text-2xl font-bold text-white sm:text-3xl">
-                  Students came ready to explore.
+                  Students Came Ready to Explore.
                 </h3>
                 <dl className="mt-8 grid grid-cols-2 gap-3 sm:gap-5">
                   <div className="rounded-3xl bg-white/15 p-5 backdrop-blur-sm sm:p-6">
@@ -140,7 +140,7 @@ const Records = () => {
                 </span>
                 <div>
                   <p className="text-sm font-extrabold uppercase tracking-[0.16em] text-[var(--primary-orange)]">Program reach</p>
-                  <h3 className="mt-1 text-2xl font-bold text-[var(--text-charcoal)]">A wide Ignite community</h3>
+                  <h3 className="mt-1 text-2xl font-bold text-[var(--text-charcoal)]">A Wide Ignite Community</h3>
                 </div>
               </div>
               <dl className="mt-8 space-y-5">
@@ -176,7 +176,7 @@ const Records = () => {
               <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
                 <div>
                   <p className="text-sm font-extrabold uppercase tracking-[0.16em] text-[var(--primary-orange)]">Live learning</p>
-                  <h3 className="mt-2 text-2xl font-bold text-[var(--text-charcoal)] sm:text-3xl">Built around real time connection</h3>
+                  <h3 className="mt-2 text-2xl font-bold text-[var(--text-charcoal)] sm:text-3xl">Built Around Real Time Connection</h3>
                 </div>
                 <CalendarDays className="h-10 w-10 flex-none text-[var(--primary-orange)]" aria-hidden="true" />
               </div>
@@ -249,7 +249,7 @@ const Records = () => {
         aria-labelledby="student-work-heading"
       >
         <div className="mx-auto max-w-7xl px-4">
-          <SectionHeading eyebrow="Summer 2026 projects and capstones" title="Student work" id="student-work-heading">
+          <SectionHeading eyebrow="Summer 2026 projects and capstones" title="Student Work" id="student-work-heading">
             A selection of student projects showing how course skills become meaningful final work.
           </SectionHeading>
 

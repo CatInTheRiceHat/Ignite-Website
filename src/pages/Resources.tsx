@@ -2,32 +2,18 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import BlurFade from '../components/ui/blur-fade';
 import Embers from '../components/ui/embers';
-import { HeartHandshake, MessagesSquare, Trophy, Users, type LucideIcon } from 'lucide-react';
+import CampfireCircle from '../components/resources/CampfireCircle';
 import { RedirectArrow } from '../components/ui/redirect-arrow';
 import { COURSE_LAUNCH_DAY, coursesAreOpen } from '../config/launch';
 import { ENROLL_PATH, PARTNERSHIP_MEETING_URL } from '../lib/links';
 
 const headingStyles = 'text-balance font-rammetto text-3xl/[1.35] md:text-5xl/[1.35]';
-const label = 'inline-block rounded-full bg-[var(--text-charcoal)] px-4 py-1.5 text-base font-bold text-white';
 
 const tools = [
   { title: 'Ignite Guides', art: '/mascots/Curious.webp', text: 'Short articles you can read online, for when you need help with something real today.' },
   { title: 'Printables', art: '/mascots/Finance.webp', text: 'Budget planners, study schedules and checklists to put on the fridge.' },
-  { title: 'Short videos', art: '/mascots/Project.webp', text: 'One skill in a couple of minutes, for when you do not have time for a whole lesson.' },
-  { title: 'Kits for teachers and clubs', art: '/mascots/Mentor.webp', text: 'Everything you need to run an Ignite session with your own group.' },
-];
-
-const campfireParts: { icon: LucideIcon; title: string; text: string }[] = [
-  { icon: Trophy, title: 'See every Match', text: 'New competitions are posted here first.' },
-  { icon: Users, title: 'Find teammates', text: 'Looking for a partner for a Match? Ask here.' },
-  { icon: HeartHandshake, title: 'Ask a mentor', text: 'Real people will be here to answer your questions.' },
-  { icon: MessagesSquare, title: 'Just talk', text: 'Share a win, ask for advice or say hi.' },
-];
-
-const examplePosts = [
-  { who: 'A student', text: 'I have to speak in front of my whole class on Friday. How do you stop shaking?' },
-  { who: 'A mentor', text: 'You don’t have to stop. Practice the first two sentences until they are easy. The rest gets calmer from there.', mentor: true },
-  { who: 'A student', text: 'I can sew but I can’t draw. Anyone want to team up for the hoodie Match?' },
+  { title: 'Short Videos', art: '/mascots/Project.webp', text: 'One skill in a couple of minutes, for when you do not have time for a whole lesson.' },
+  { title: 'Kits for Teachers and Clubs', art: '/mascots/Mentor.webp', text: 'Everything you need to run an Ignite session with your own group.' },
 ];
 
 const campfires = [
@@ -38,27 +24,26 @@ const campfires = [
 
 const matchSeasons = ['Winter', 'Spring', 'Summer', 'Fall'];
 
-// The names from the shop in the Learning Hub.
+// The names from the shop in the Learning Hub, in its order: fewest Embers first.
 const merch = [
+  { name: 'Fired Up Button Pin', art: 'Button Pin', text: 'A glossy Sol for your bag' },
+  { name: 'Hot Takes Sticky Notes', art: 'Sticky Notes', text: 'With Sol in the corner' },
+  { name: 'Stick Around Sol Sticker', art: 'Sticker', text: 'For your laptop or bottle' },
+  { name: 'Sol-id Gold Pin', art: 'Enamel Pin', text: 'Enamel with shiny gold lines' },
+  { name: 'Sol on the Go Keychain', art: 'Keychain', text: 'A clear acrylic Sol charm' },
+  { name: 'Ink-ferno Pen', art: 'Pen', text: 'With a tiny Sol charm' },
+  { name: 'Matchbox Pencil Pouch', art: 'Pencil Case', text: 'Canvas with an orange zipper' },
+  { name: 'Burning Questions Notebook', art: 'Notebook', text: 'For notes and big ideas' },
   { name: 'Sol Mate', art: 'Plush Keychain', text: 'A tiny Sol plush' },
-  { name: 'Carry the Torch Tote', art: 'Tote Bag' },
-  { name: 'Burning Questions Notebook', art: 'Notebook' },
-  { name: 'Sol-id Gold Pin', art: 'Enamel Pin' },
-  { name: 'Ink-ferno Pen', art: 'Pen' },
-  { name: 'Matchbox Pencil Pouch', art: 'Pencil Case' },
-  { name: 'Hot Takes Sticky Notes', art: 'Sticky Notes' },
-  { name: 'Sol on the Go Keychain', art: 'Keychain' },
-  { name: 'Stick Around Sol Sticker', art: 'Sticker' },
-  { name: 'Fired Up Button Pin', art: 'Button Pin' },
+  { name: 'Carry the Torch Tote', art: 'Tote Bag', text: 'A cream canvas bag' },
 ];
 
 function Merch() {
   return (
-    <section id="merch" className="scroll-mt-32 overflow-hidden bg-[var(--primary-orange)] px-4 py-16 text-white md:py-24" aria-labelledby="merch-heading">
+    <section id="merch" className="scroll-mt-32 overflow-hidden bg-[var(--bg-cream)] px-4 py-16 md:py-24" aria-labelledby="merch-heading">
       <div className="text-center">
-        <span className={label}>Coming soon</span>
-        <h2 id="merch-heading" className={`${headingStyles} mt-4 text-white`}>Ignite Merch</h2>
-        <p className="mx-auto mt-4 max-w-2xl text-xl font-bold leading-relaxed">Take a little Sol with you. These are on the way. Start learning now to earn Embers, and save them to trade for your favorites.</p>
+        <h2 id="merch-heading" className={`${headingStyles} text-[var(--primary-orange)]`}>Ignite Merch</h2>
+        <p className="mx-auto mt-4 max-w-2xl text-xl leading-relaxed text-[var(--text-light)]">Take a little Sol with you. These are on the way. Start learning now to earn Embers, and save them to trade for your favorites.</p>
       </div>
       <ul className="mx-auto mt-12 flex max-w-6xl flex-wrap justify-center gap-3 sm:gap-4">
         {merch.map((item, i) => (
@@ -80,14 +65,14 @@ const Resources = () => (
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgb(26_26_46/0.68),rgb(26_26_46/0.25))]" />
       <Embers count={60} />
       <div className="relative mx-auto max-w-4xl">
-        <h1 id="resources-heading" className="font-rammetto text-4xl/[1.3] text-white md:text-6xl/[1.3]">The courses are just the start</h1>
+        <h1 id="resources-heading" className="font-rammetto text-4xl/[1.3] text-white md:text-6xl/[1.3]">The Courses Are Just the Start</h1>
         <p className="mx-auto mt-6 max-w-2xl text-xl font-semibold leading-relaxed md:text-2xl/relaxed">Here is what we are building next. We are working very hard on it.</p>
       </div>
     </section>
 
     <section className="px-4 py-16 md:py-24" aria-labelledby="tools-heading">
       <div className="mx-auto max-w-7xl">
-        <div className="text-center"><span className={label}>Coming next</span><h2 id="tools-heading" className={`${headingStyles} mt-4 text-[var(--primary-orange)]`}>Ignite Resources</h2><p className="mx-auto mt-4 max-w-2xl text-xl leading-relaxed text-[var(--text-light)]">Free tools for students, families and teachers.</p></div>
+        <div className="text-center"><h2 id="tools-heading" className={`${headingStyles} text-[var(--primary-orange)]`}>Ignite Resources</h2><p className="mx-auto mt-4 max-w-2xl text-xl leading-relaxed text-[var(--text-light)]">Free tools for students, families and teachers.</p></div>
         <ul className="mt-12 flex flex-wrap justify-center gap-6">
           {tools.map((tool, i) => (
             <li key={tool.title} className="w-full sm:w-[calc(50%-.75rem)] lg:w-[calc(25%-1.125rem)]"><BlurFade delay={i * 0.08} className="group h-full rounded-[2rem] border-2 border-orange-100 bg-white p-7 text-center transition hover:-translate-y-1 hover:shadow-lg">
@@ -103,8 +88,7 @@ const Resources = () => (
     <section id="matches" className="scroll-mt-32 overflow-x-clip bg-[var(--text-charcoal)] px-4 py-16 text-white md:py-24" aria-labelledby="matches-heading">
       <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <div>
-          <span className="inline-block rounded-full bg-white px-4 py-1.5 text-base font-bold text-[var(--text-charcoal)]">{coursesAreOpen() ? 'Open now' : `Opens ${COURSE_LAUNCH_DAY}`}</span>
-          <h2 id="matches-heading" className={`${headingStyles} mt-4 text-white`}>Ignite Matches</h2>
+          <h2 id="matches-heading" className={`${headingStyles} text-white`}>Ignite Matches</h2>
           <p className="mt-5 text-xl leading-relaxed">Pick a challenge, make something and send it in. Everyone votes, and the top three win Embers and a spot in the Hall of Flames.</p>
           <p className="mt-4 text-xl leading-relaxed">A new season of Matches starts four times a year.</p>
         </div>
@@ -126,30 +110,10 @@ const Resources = () => (
 
     <section id="campfires" className="scroll-mt-32 px-4 py-16 md:py-24" aria-labelledby="campfires-heading">
       <div className="mx-auto max-w-7xl">
-        <h2 id="campfires-heading" className={`${headingStyles} text-center text-[var(--primary-orange)]`}>Find your people at Campfire</h2>
+        <h2 id="campfires-heading" className={`${headingStyles} text-center text-[var(--primary-orange)]`}>Find Your People at Campfire</h2>
         <p className="mx-auto mt-4 max-w-2xl text-center text-xl leading-relaxed text-[var(--text-light)]">Campfire has two separate moderated forums: one for high school students, and one for college students and adults.</p>
-        <div className="mt-12 grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          <ul className="grid gap-7 sm:grid-cols-2">
-            {campfireParts.map(({ icon: Icon, title, text }) => (
-              <li key={title}>
-                <span aria-hidden="true" className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--primary-orange)] text-white"><Icon className="h-7 w-7" /></span>
-                <h3 className="mt-3 text-2xl">{title}</h3>
-                <p className="mt-1 text-lg leading-relaxed text-[var(--text-light)]">{text}</p>
-              </li>
-            ))}
-          </ul>
-          <div>
-            <ul aria-label="Example posts" className="space-y-4">
-              {examplePosts.map((post, i) => (
-                <li key={post.text}><BlurFade delay={i * 0.25} className={`w-[90%] rounded-3xl p-5 text-lg leading-relaxed shadow-sm ${post.mentor ? 'ml-auto rounded-br-md bg-[var(--primary-orange)] font-bold text-white' : 'rounded-bl-md bg-white'}`}>
-                  <span className={`block font-display text-base font-bold ${post.mentor ? 'text-white' : 'text-[var(--text-light)]'}`}>{post.who}</span>{post.text}
-                </BlurFade></li>
-              ))}
-            </ul>
-            <p className="mt-4 text-center text-base text-[var(--text-light)]">Example posts. Every post is checked before anyone else sees it.</p>
-          </div>
-        </div>
-        <h3 className="mt-20 text-center text-3xl">Which team is yours?</h3>
+        <CampfireCircle />
+        <h3 className="mt-20 text-center text-3xl">Which Team Is Yours?</h3>
         <p className="mx-auto mt-3 max-w-2xl text-center text-xl leading-relaxed text-[var(--text-light)]">Students join one of three teams. The things you finish help your team win the monthly Campfire Cup.</p>
         <ul className="mt-10 grid gap-6 md:grid-cols-3">
           {campfires.map((team, i) => <li key={team.name}><BlurFade delay={i * 0.1} className="group h-full overflow-hidden rounded-[2rem] bg-white shadow-sm"><div className="overflow-hidden"><img src={team.art} alt="" width={1200} height={670} loading="lazy" className="aspect-[4/3] h-auto w-full object-cover transition-transform duration-500 group-hover:scale-110" /></div><div className="p-6 text-center"><h4 className="font-display text-2xl font-bold">{team.name}</h4><p className="mt-1 text-lg text-[var(--text-light)]">{team.line}</p></div></BlurFade></li>)}
@@ -161,8 +125,7 @@ const Resources = () => (
     <section id="organizations" className="relative isolate scroll-mt-32 overflow-hidden px-4 py-16 md:py-28" aria-labelledby="organizations-heading">
       <img src="/backgrounds/Practical%20Learning.webp" alt="" loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover" />
       <div className="mx-auto max-w-4xl rounded-[2.5rem] bg-[var(--bg-cream)] p-7 text-center shadow-2xl sm:p-12">
-        <span className={label}>Our next big project</span>
-        <h2 id="organizations-heading" className={`${headingStyles} mt-4 text-[var(--primary-orange)]`}>Ignite for Organizations</h2>
+        <h2 id="organizations-heading" className={`${headingStyles} text-[var(--primary-orange)]`}>Ignite for Organizations</h2>
         <p className="mt-5 font-display text-2xl font-bold leading-snug">Your students know you. Let’s bring life skills to where they already are.</p>
         <p className="mx-auto mt-4 max-w-2xl text-xl leading-relaxed text-[var(--text-light)]">We want to design lessons and activities with schools, clubs and nonprofits, built around your students and the program you already run. This is a huge part of where Ignite is going, and the first groups will shape it with us.</p>
         <a href={PARTNERSHIP_MEETING_URL} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-[var(--primary-orange)] px-8 py-4 text-button font-bold text-white shadow-button-depth transition-colors hover:bg-[var(--primary-orange-dark)]">Talk About Your Program<RedirectArrow /></a>

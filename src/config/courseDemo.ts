@@ -10,7 +10,7 @@ export const courseSamples = {
     path: '/demo',
     course: boundariesCourse,
     weekNumber: 1,
-    weekTitle: 'What are boundaries?',
+    weekTitle: 'What Are Boundaries?',
     workload: 'About 4½ hours',
     summary: 'Explore how boundaries can protect your time, privacy and belongings, and practice responding when someone crosses a limit.',
   },

@@ -108,7 +108,7 @@ function Tier({ index, active, layer, anchor, width, height, progress, reduced }
       </motion.div>
     </div> : <>
     {nova && <motion.div className="sponsor-nova-impact" role="region" aria-label="Nova sponsorship impact" tabIndex={visible ? 0 : -1} animate={{ opacity: visible ? 1 : 0, y: visible || reduced ? 0 : 24 }} transition={{ duration: reduced ? 0 : 0.65, delay: reduced ? 0 : 0.18 }}>
-      <h3>Help build Ignite’s foundation.</h3>
+      <h3>Help Build Ignite’s Foundation.</h3>
       <p>As a Founding Sponsor, you support our free learning mission from the beginning.</p>
       <ul>
         <li>Help fund practical lessons and hands-on learning resources.</li>
@@ -220,7 +220,7 @@ export default function Sponsors() {
       </header>
 
       <motion.div className="sponsors-intro" style={{ opacity: introOpacity, visibility: introVisibility }}>
-        <h1>Help us build<br />free courses.</h1>
+        <h1>Help Us Build<br />Free Courses.</h1>
         <p>We’re a student-led team creating lessons<br />in practical life skills. Your support helps us do it.</p>
         <a className="sponsors-meeting-button" href={PARTNERSHIP_MEETING_URL} target="_blank" rel="noopener noreferrer">
           Schedule a meeting <RedirectArrow size={18} />

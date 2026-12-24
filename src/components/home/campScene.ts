@@ -1,455 +1,507 @@
 import {
-  AdditiveBlending, AmbientLight, BackSide, BufferAttribute, BufferGeometry, CanvasTexture, CircleGeometry, Color, CylinderGeometry,
-  DirectionalLight, DoubleSide, ExtrudeGeometry, FogExp2, Group, InstancedMesh, LatheGeometry, MathUtils, Mesh, MeshBasicMaterial,
-  MeshLambertMaterial, NormalBlending, Object3D, PerspectiveCamera, PlaneGeometry, PointLight, Points, Quaternion, Raycaster, Scene, ShaderMaterial, Shape, ShapeGeometry,
-  Sphere, SphereGeometry, Sprite, SpriteMaterial, SRGBColorSpace, Vector2, Vector3, WebGLRenderer,
+  AdditiveBlending, AmbientLight, BufferAttribute, BufferGeometry, CatmullRomCurve3, Color, CylinderGeometry, DirectionalLight, DoubleSide, FogExp2, Group, LatheGeometry,
+  MathUtils, Mesh, MeshBasicMaterial, Object3D, PlaneGeometry, PointLight, Points, PointsMaterial, Raycaster, ShaderMaterial, TubeGeometry, Vector2, Vector3,
 } from 'three';
 import type { Mood } from '../../data/samples';
-import { loadSol, type SolModel } from '../sol/solModel';
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { loadSol, SOL_FLOOR, type SolModel } from '../sol/solModel';
+import {
+  brushTexture, createAir, createContact, createFlame, createForest, createGlow, createGrass, createLand, createPuffs, createSky, createSparks, createStars, ease, glowTexture, ground, model,
+  paint, prop, seeded, Spring, type Tree,
+} from './camp/kit';
+import { createStage } from './camp/stage';
+import { createWander } from './camp/wander';
 
-// A camp drawn in 3D, so it stays sharp on every screen. The colors come from the painted camp and the brand kit.
-const color = { skyTop: '#140f38', skyMid: '#33205f', skyLow: '#7d416f', pine: '#24454a', pineTip: '#5a8a6c', earth: '#b98358', fog: '#3a2354', tent: '#e0662d' };
-const FIRE = new Vector3(-2.1, 0, 0);
-const moods: Mood[] = ['normal', 'excited', 'laughing', 'love', 'wink', 'surprised'];
-
-/** The same shape every visit: a small seeded random number. */
-const seeded = (seed: number) => () => {
-  seed = (seed * 16807) % 2147483647;
-  return seed / 2147483647;
-};
-
-const ground = (x: number, z: number) => {
-  const away = Math.hypot(x + 1, z - 1);
-  const rise = MathUtils.smoothstep(away, 9, 46);
-  return rise * (4.2 + 2.6 * Math.sin(x * 0.07 + 1.2) + 2.2 * Math.cos(z * 0.085 + x * 0.03)) + (z < -16 ? (-z - 16) * 0.2 : 0) + 0.05 * Math.sin(x * 1.7) * Math.cos(z * 1.3);
-};
-
-function paint(geometry: BufferGeometry, pick: (x: number, y: number, z: number) => Color) {
-  const position = geometry.getAttribute('position');
-  const colors = new Float32Array(position.count * 3);
-  for (let i = 0; i < position.count; i++) pick(position.getX(i), position.getY(i), position.getZ(i)).toArray(colors, i * 3);
-  geometry.setAttribute('color', new BufferAttribute(colors, 3));
-  return geometry;
-}
-
-/** One pine: five soft skirts of branches, light at the edges and dark underneath. */
-function pine(sides: number) {
-  const dark = new Color(color.pine);
-  const light = new Color(color.pineTip);
-  const parts: BufferGeometry[] = [paint(new CylinderGeometry(0.13, 0.2, 1, sides).translate(0, 0.4, 0), () => new Color('#4a2f28'))];
-  for (let i = 0; i < 5; i++) {
-    const radius = 1.45 - i * 0.25;
-    // From under the branches, around a rounded lip, up to a soft tip.
-    const outline = [[0.02, 0.2], [0.7, 0.05], [0.93, 0], [1, 0.05], [0.97, 0.14], [0.78, 0.4], [0.5, 0.8], [0.24, 1.24], [0.1, 1.5], [0.04, 1.57], [0, 1.58]];
-    const skirt = new LatheGeometry(outline.map(([x, y]) => new Vector2(x * radius, y)), sides).translate(0, 0.6 + i * 0.78, 0);
-    parts.push(paint(skirt, (x, _y, z) => dark.clone().lerp(light, Math.min(1, Math.hypot(x, z) / radius) * 0.75)));
-  }
-  return mergeGeometries(parts)!;
-}
-
-function glowTexture() {
-  const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = 128;
-  const context = canvas.getContext('2d')!;
-  const gradient = context.createRadialGradient(64, 64, 0, 64, 64, 64);
-  gradient.addColorStop(0, 'rgba(255,255,255,1)');
-  gradient.addColorStop(0.18, 'rgba(255,255,255,.62)');
-  gradient.addColorStop(0.45, 'rgba(255,255,255,.17)');
-  gradient.addColorStop(1, 'rgba(255,255,255,0)');
-  context.fillStyle = gradient;
-  context.fillRect(0, 0, 128, 128);
-  return new CanvasTexture(canvas);
-}
-
-const flameShader = `
-  varying vec2 vUv; uniform float time; uniform float lit; uniform float seed;
-  float hash(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); }
-  float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y); }
-  float shape(vec2 p, float size){
-    float sway = (noise(vec2(p.y*2.2 - time*1.7, seed)) - .5) * .5 * p.y;
-    float lick = (noise(vec2(p.x*5. + seed, p.y*3. - time*2.6)) - .5) * .34 * smoothstep(.1, .9, p.y);
-    float width = size * (sin(pow(clamp(p.y / size, 0., 1.), .62) * 3.1416)) * .4;
-    return width - abs(p.x + sway + lick * .5);
-  }
-  void main(){
-    vec2 p = vec2(vUv.x - .5, vUv.y - .04);
-    float grow = mix(.05, 1., lit);
-    float a = shape(p, .94*grow), b = shape(p*vec2(1.12,1.), .72*grow), c = shape(p*vec2(1.25,1.), .46*grow);
-    vec3 tint = vec3(.86,.29,.09);
-    tint = mix(tint, vec3(.97,.52,.14), smoothstep(0.,.018,b));
-    tint = mix(tint, vec3(1.,.9,.58), smoothstep(0.,.018,c));
-    float alpha = smoothstep(0.,.014,a) * step(0., p.y) * smoothstep(0., .08, lit);
-    if (alpha < .02) discard;
-    gl_FragColor = vec4(tint, alpha);
-    #include <colorspace_fragment>
-  }`;
-const plainVertex = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }';
+// The camp behind the home title. The props are Tripo models. Sol is the same Sol as everywhere else.
+// Things to do here: tap Sol, the fire, the little Sol who toasts a marshmallow, the lanterns, the tent, the trees and the sky, and drag to look around.
+const FIRE = new Vector3(-1.9, 0, 0);
+const moods: Mood[] = ['excited', 'laughing', 'love', 'wink', 'surprised', 'normal'];
+const UP = new Vector3(0, 1, 0);
+/** The hills, but flat in the clearing, so no bump pokes through Sol's shadow. */
+const land = (x: number, z: number) => ground(x, z) * MathUtils.smoothstep(Math.hypot(x + 1, z - 1), 6.5, 9);
 
 export interface Camp {
-  /** Resolves when the first picture is drawn. */
-  ready: Promise<void>;
   /** 0 to 1: how far the page has scrolled past the opening. */
   scroll: (amount: number) => void;
   light: () => void;
   dispose: () => void;
 }
 
-/** Builds the camp inside `canvas`. The fire stays unlit until `light` is called. Throws when the browser has no WebGL. */
-export function createCamp(canvas: HTMLCanvasElement): Camp {
-  const small = window.innerWidth < 768;
-  const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-  renderer.outputColorSpace = SRGBColorSpace;
-  const scene = new Scene();
-  scene.fog = new FogExp2(color.fog, 0.0105);
-  const camera = new PerspectiveCamera(42, 1, 0.1, 400);
+/** Something people can tap. */
+interface Thing { spot: Vector3; reach: number; tap: () => void; grows?: Object3D; perk: Spring }
+
+/** Builds the camp inside `canvas`. The fire stays unlit until `light` is called. Fails when the browser has no WebGL. */
+export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
+  const [pine, pineFar, tentModel, fireplace, bench, backpack, lanternModel, crates, cooler] = await Promise.all(
+    ['pine', 'pine-far', 'tent', 'campfire', 'bench', 'backpack', 'lantern', 'crates', 'cooler'].map(model));
+  const stage = createStage(canvas);
+  const { scene, camera, small, renderer } = stage;
+  const air = createAir();
   const random = seeded(58);
   const glow = glowTexture();
+  const brush = brushTexture();
+  scene.fog = new FogExp2('#38234f', 0.0125);
+  const sky = createSky(air);
+  const stars = createStars(air, small ? 500 : 1100, random);
+  scene.add(sky.mesh, stars.points, createLand(air, brush, small, 8.5, land));
 
-  // Sky
-  scene.add(new Mesh(new SphereGeometry(200, 32, 24), new ShaderMaterial({
-    side: BackSide, depthWrite: false, fog: false,
-    uniforms: { top: { value: new Color(color.skyTop) }, mid: { value: new Color(color.skyMid) }, low: { value: new Color(color.skyLow) } },
-    vertexShader: 'varying vec3 vPlace; void main(){ vPlace = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
-    fragmentShader: `varying vec3 vPlace; uniform vec3 top; uniform vec3 mid; uniform vec3 low;
-      void main(){ float h = normalize(vPlace).y; vec3 c = mix(low, mid, smoothstep(-.02, .17, h)); c = mix(c, top, smoothstep(.13, .5, h)); gl_FragColor = vec4(c, 1.);
-      #include <colorspace_fragment>
-      }`,
-  })));
-  const starCount = small ? 500 : 1100;
-  const starPlace = new Float32Array(starCount * 3);
-  const starSeed = new Float32Array(starCount);
-  for (let i = 0; i < starCount; i++) {
-    const angle = random() * Math.PI * 2;
-    const height = 0.06 + random() * 0.9;
-    new Vector3(Math.cos(angle), height * 1.4, Math.sin(angle)).normalize().multiplyScalar(180).toArray(starPlace, i * 3);
-    starSeed[i] = random();
-  }
-  const starShape = new BufferGeometry().setAttribute('position', new BufferAttribute(starPlace, 3)).setAttribute('seed', new BufferAttribute(starSeed, 1));
-  const starLook = new ShaderMaterial({
-    transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: { time: { value: 0 }, ratio: { value: 1 } },
-    vertexShader: 'attribute float seed; uniform float time; uniform float ratio; varying float vGlow; void main(){ vGlow = .45 + .55 * sin(time * (.6 + seed * 2.) + seed * 40.); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); gl_PointSize = ratio * (1.6 + pow(seed, 6.) * 5.5); }',
-    fragmentShader: 'varying float vGlow; void main(){ float d = length(gl_PointCoord - .5); gl_FragColor = vec4(1., .95, .84, smoothstep(.5, .12, d) * vGlow); }',
-  });
-  scene.add(new Points(starShape, starLook));
   const comet = new Mesh(new PlaneGeometry(16, 0.18), new ShaderMaterial({
-    transparent: true, depthWrite: false, blending: AdditiveBlending, side: DoubleSide, uniforms: { show: { value: 0 } }, vertexShader: plainVertex,
+    transparent: true, depthWrite: false, blending: AdditiveBlending, side: DoubleSide, uniforms: { show: { value: 0 } },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
     fragmentShader: 'varying vec2 vUv; uniform float show; void main(){ gl_FragColor = vec4(1., .93, .8, pow(vUv.x, 3.) * (1. - abs(vUv.y - .5) * 2.) * show); }',
   }));
+  comet.visible = false;
   scene.add(comet);
 
-  // Hills
-  const land = new PlaneGeometry(220, 170, small ? 90 : 160, small ? 70 : 130).rotateX(-Math.PI / 2).translate(0, 0, -45);
-  const place = land.getAttribute('position');
-  for (let i = 0; i < place.count; i++) place.setY(i, ground(place.getX(i), place.getZ(i)));
-  land.computeVertexNormals();
-  const earth = new Color(color.earth);
-  const grass = new Color('#4c5f52');
-  paint(land, (x, y, z) => earth.clone().lerp(grass, MathUtils.smoothstep(Math.hypot(x + 1, z - 1), 8, 24) * 0.85).offsetHSL(0, 0, 0.012 * Math.sin(x * 2.1 + z) + y * 0.002));
-  scene.add(new Mesh(land, new MeshLambertMaterial({ vertexColors: true })));
-
-  // Forest
-  const treeCount = small ? 220 : 470;
-  const nearCount = 34;
-  const leaves = new MeshLambertMaterial({ vertexColors: true });
-  // Round trees up front. The ones far away can be simpler.
-  const front = new InstancedMesh(pine(small ? 24 : 36), leaves, nearCount);
-  const back = new InstancedMesh(pine(small ? 10 : 14), leaves, treeCount - nearCount);
-  const helper = new Object3D();
-  let planted = 0;
-  for (let tries = 0; planted < treeCount && tries < 9000; tries++) {
-    // The first few frame the clearing. The rest fill the hills behind it.
-    const near = planted < nearCount;
-    const x = near ? (random() - 0.5) * 46 : (random() - 0.5) * 170;
-    const z = near ? 6 - random() * 24 : -8 - random() * 100;
-    const away = Math.hypot(x + 1, z - 1);
-    if (away < 9.5 || (z > -9 && Math.abs(x) < 11) || (z > -24 && Math.abs(x) < 7)) continue;
+  // ---- Forest: a few big pines frame the camp, the rest fill the hills ----
+  const trees: Tree[] = [
+    { x: -12.4, z: -1.2, size: 7.4 }, { x: -15.6, z: 1.6, size: 8.6 }, { x: -10.4, z: -6.4, size: 6.8 }, { x: -14.6, z: -6.8, size: 8 }, { x: -7.4, z: -9.6, size: 6.2 },
+    { x: 12.2, z: -3, size: 7.2 }, { x: 14.4, z: 0.6, size: 8.8 }, { x: 9.2, z: -7.2, size: 6.6 }, { x: 13.4, z: -7.6, size: 7.8 }, { x: 5.4, z: -10.6, size: 5.8 },
+    { x: -3.2, z: -13.6, size: 5.4 }, { x: 1.6, z: -14.8, size: 5.8 }, { x: -18.6, z: -3, size: 9 }, { x: 18, z: -4, size: 9 },
+  ];
+  const closeUp = trees.length;
+  const total = small ? 200 : 460;
+  for (let tries = 0; trees.length < total && tries < 9000; tries++) {
+    const [x, z] = [(random() - 0.5) * 170, -10 - random() * 100];
+    if (z > -26 && Math.abs(x + 1) < 6) continue;
     // Clumps with open slopes between them, where the other fires are.
-    if (!near && Math.sin(x * 0.16) + Math.cos(z * 0.21 + x * 0.05) < random() * 1.5 - 0.35) continue;
-    const size = 0.8 + random() * 0.85;
-    helper.position.set(x, ground(x, z) - 0.1, z);
-    helper.rotation.set((random() - 0.5) * 0.07, random() * Math.PI * 2, (random() - 0.5) * 0.07);
-    helper.scale.set(size * 0.95, size * (1 + random() * 0.35), size * 0.95);
-    helper.updateMatrix();
-    const trees = near ? front : back;
-    const index = near ? planted : planted - nearCount;
-    trees.setMatrixAt(index, helper.matrix);
-    trees.setColorAt(index, new Color().setHSL(0.45 + random() * 0.1, 0.1 + random() * 0.18, 0.72 + random() * 0.25));
-    planted++;
+    if (Math.sin(x * 0.16) + Math.cos(z * 0.21 + x * 0.05) < random() * 1.5 - 0.35) continue;
+    trees.push({ x, z, size: 4.6 + random() * 3.6 });
   }
-  back.count = Math.max(0, planted - nearCount);
-  front.frustumCulled = back.frustumCulled = false;
-  scene.add(front, back);
+  const forest = createForest(air, pine, pineFar, trees, closeUp, random);
+  scene.add(forest.group);
+  const shake = { tree: -1, power: 0 };
+  scene.add(createGrass(air, small ? 260 : 620, (x, z) => { const away = Math.hypot((x + 1) * 0.8, z - 0.5); return away > 6.6 && (away < 15 || random() < 0.3) && !(z > 5 && Math.abs(x) < 6); }, random));
 
-  // Camp
-  const camp = new Group();
-  const bark = new MeshLambertMaterial({ color: '#8a5334' });
-  const cut = new MeshLambertMaterial({ color: '#d79a63' });
-  const log = (from: Vector3, to: Vector3, radius: number) => {
-    const length = from.distanceTo(to);
-    const lip = radius * 0.16;
-    const outline = [[radius - lip, -length / 2], [radius - lip * 0.3, -length / 2 + lip * 0.3], [radius, -length / 2 + lip], [radius, length / 2 - lip], [radius - lip * 0.3, length / 2 - lip * 0.3], [radius - lip, length / 2]];
-    const mesh = new Mesh(new LatheGeometry(outline.map(([x, y]) => new Vector2(x, y)), 40), bark);
-    for (const end of [1, -1]) {
-      const cap = new Mesh(new CircleGeometry(radius - lip, 40).rotateX(-end * Math.PI / 2).translate(0, (end * length) / 2, 0), cut);
-      mesh.add(cap);
-    }
-    mesh.position.copy(from).lerp(to, 0.5);
-    mesh.quaternion.copy(new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), to.clone().sub(from).normalize()));
-    camp.add(mesh);
+  // ---- Camp ----
+  const things: Thing[] = [];
+  const touch = (spot: Vector3, reach: number, tap: () => void, grows?: Object3D) => { const thing = { spot, reach, tap, grows, perk: new Spring(0, 260, 15) }; things.push(thing); return thing; };
+  const stand = (object: Object3D, x: number, z: number, turn = 0, shade: [number, number] | null = [1, 1]) => {
+    const group = new Group();
+    group.position.set(x, 0, z);
+    group.rotation.y = turn;
+    group.add(object);
+    if (shade) group.add(createContact(glow, ...shade));
+    scene.add(group);
+    return group;
   };
-  log(new Vector3(-0.35, 0.36, -1.15), new Vector3(2.75, 0.36, 0.35), 0.37);
-  log(new Vector3(-6.1, 0.34, 0.15), new Vector3(-4.0, 0.34, 1.9), 0.35);
-  for (let i = 0; i < 5; i++) {
-    const angle = (i / 5) * Math.PI * 2 + 0.4;
-    log(new Vector3(FIRE.x + Math.cos(angle) * 0.78, 0.1, Math.sin(angle) * 0.78), new Vector3(FIRE.x - Math.cos(angle) * 0.12, 0.5, -Math.sin(angle) * 0.12), 0.115);
-  }
-  const stone = new MeshLambertMaterial({ color: '#b59a8c' });
-  for (let i = 0; i < 13; i++) {
-    const angle = (i / 13) * Math.PI * 2;
-    const mesh = new Mesh(new SphereGeometry(0.22 + random() * 0.07, 28, 20), stone);
-    mesh.position.set(FIRE.x + Math.cos(angle) * 1.12, 0.13, Math.sin(angle) * 1.12);
-    mesh.rotation.set(0, random() * 3, (random() - 0.5) * 0.3);
-    mesh.scale.set(1 + random() * 0.25, 0.78, 0.9 + random() * 0.15);
-    camp.add(mesh);
-  }
-  // The tent: one thick, rounded piece of cloth with a dark doorway that curves open.
-  const tent = new Group();
-  const cloth = (points: [number, number][], round: number) => {
-    // A shape with its corners rounded off.
-    const shape = new Shape();
-    points.forEach((point, i) => {
-      const corner = new Vector2(...point);
-      const before = new Vector2(...points[(i + points.length - 1) % points.length]).sub(corner).setLength(round).add(corner);
-      const after = new Vector2(...points[(i + 1) % points.length]).sub(corner).setLength(round).add(corner);
-      if (i) shape.lineTo(before.x, before.y); else shape.moveTo(before.x, before.y);
-      shape.quadraticCurveTo(corner.x, corner.y, after.x, after.y);
-    });
-    return shape.closePath();
+  const skin = (from: typeof pine, options = {}) => paint(air, { map: from.map, ...options });
+
+  // The stones stand on a thin disc. It goes under the ground, or its edge shows as a broken dark line.
+  stand(prop(fireplace, skin(fireplace, { rim: 0.2 }), 2.7), FIRE.x, FIRE.z, 0.4, [2, 2]).children[0].position.y = -0.12;
+  const log = prop(bench, skin(bench), [3.7, 2.2, 2.3]);
+  stand(log, 2.2, -0.45, -0.3, [2.4, 1.1]).updateMatrixWorld(true);
+  // Sol climbs onto the log, so find the top of the wood under each foot.
+  const seat = new Vector3(2.15, 1, -0.4);
+  const solSize = 1.02;
+  const bark = [-0.33, 0.33].flatMap((side) => [-0.08, 0.08].map((deep) => new Raycaster(new Vector3(seat.x + side, 4, seat.z + deep), new Vector3(0, -1, 0)).intersectObject(log)[0]?.point.y ?? 0.8));
+  seat.y = Math.max(...bark) - SOL_FLOOR * solSize - 0.03;
+  const tent = stand(prop(tentModel, skin(tentModel), 4.5), -7.7, -2.3, 0.62, [2.6, 3]);
+  const bag = { group: stand(prop(backpack, skin(backpack), 1.95), 5.95, 0.5, -0.5, [1.1, 0.9]), sway: new Spring(0, 130, 5) };
+  stand(prop(cooler, skin(cooler), 1.9), 5.05, -2.1, -0.35, [1.3, 0.9]);
+  stand(prop(crates, skin(crates), 2.7), 7.5, -1.6, -0.45, [1.8, 1.4]);
+
+  // The tent has its own light.
+  const inside = new Vector3(Math.sin(0.62), 0, Math.cos(0.62));
+  const tentLight = new PointLight('#ffb25e', 0, 7, 1.4);
+  tentLight.position.copy(tent.position).addScaledVector(inside, 0.3).setY(1.3);
+  scene.add(tentLight);
+  const cosy = { on: 1, level: new Spring(0, 90, 11) };
+  touch(new Vector3(-7.3, 1.6, -1.8), 1.7, () => { cosy.on = cosy.on ? 0 : 1; });
+
+  // Lanterns: one on the ground, one on a pole by the crates.
+  const lanterns = [[-9.8, 0, 0.55, 1.45], [8.75, 2.35, -0.3, 1.25]].map(([x, y, z, size], i) => {
+    const material = skin(lanternModel, { glass: true });
+    const mesh = prop(lanternModel, material, size);
+    const swing = new Group();
+    swing.position.set(x, y + size, z);
+    mesh.position.y = -size;
+    swing.add(mesh);
+    const halo = createGlow(glow, '#ffb84f', 3.8, false);
+    halo.position.y = -size * 0.58;
+    swing.add(halo);
+    scene.add(swing);
+    if (!i) { const shade = createContact(glow, 0.55, 0.55); shade.position.set(x, 0.04, z); scene.add(shade); }
+    const lamp = { material, swing, halo, on: 1, level: new Spring(0, 160, 13), sway: new Spring(0, 40, 2.2), size };
+    touch(new Vector3(x, y + size * 0.5, z), size * 0.62, () => { lamp.on = lamp.on ? 0 : 1; lamp.sway.speed += 3.4; });
+    return lamp;
+  });
+  const lampLights = [[-9.55, 1.1, 1.5], [6.9, 2.7, 3.4]].map(([x, y, z]) => {
+    const light = new PointLight('#ffb452', 0, 9, 1.3);
+    light.position.set(x, y, z);
+    scene.add(light);
+    return light;
+  });
+  const wood = paint(air, { map: brush, color: '#7d4c31' });
+  const pole = new Mesh(new TubeGeometry(new CatmullRomCurve3([[9.7, -0.2, -0.6], [9.6, 2, -0.5], [9.72, 3.7, -0.45], [9.45, 4.3, -0.4], [8.75, 4.2, -0.3]].map(([x, y, z]) => new Vector3(x, y, z))), 30, 0.13, 10), wood);
+  pole.castShadow = true;
+  const hook = new Mesh(new CylinderGeometry(0.02, 0.02, 0.7, 6).translate(8.75, 3.9, -0.3), wood);
+  scene.add(pole, hook);
+
+  // ---- Marshmallows ----
+  const outline = [[0, -0.24], [0.2, -0.24], [0.265, -0.2], [0.285, -0.12], [0.28, 0.12], [0.26, 0.2], [0.2, 0.24], [0, 0.24]];
+  const tones = [[0, '#fff6ea'], [0.35, '#f6d7a2'], [0.62, '#d9963f'], [0.85, '#8a4c22'], [1, '#2a1712']].map(([at, tone]) => ({ at: at as number, tone: new Color(tone as string) }));
+  const twig = paint(air, { map: brush, color: '#b98555' });
+  twig.emissive.set('#8a5a36');
+  twig.emissiveIntensity = 0.35;
+  /** One marshmallow on a stick. The stick runs up from the candy. */
+  const createSweet = (long: number) => {
+    const look = paint(air, { color: '#fff6ea', rim: 0 });
+    look.emissiveIntensity = 0.62;
+    const candy = new Mesh(new LatheGeometry(outline.map(([x, y]) => new Vector2(x, y)), 28), look);
+    const stick = new Mesh(new CylinderGeometry(0.045, 0.065, long, 8).translate(0, long / 2 - 0.05, 0), twig);
+    candy.castShadow = stick.castShadow = true;
+    const group = new Group();
+    group.add(candy, stick);
+    scene.add(group);
+    return { group, candy, look };
   };
-  const body = new ExtrudeGeometry(cloth([[-1.75, 0], [1.75, 0], [0, 2.75]], 0.24), { depth: 3, bevelEnabled: true, bevelSize: 0.1, bevelThickness: 0.1, bevelSegments: 6, curveSegments: 14 }).translate(0, 0.06, -1.6);
-  tent.add(new Mesh(body, [new MeshLambertMaterial({ color: '#f28b45' }), new MeshLambertMaterial({ color: color.tent })]));
-  const door = new Shape().moveTo(-0.72, 0);
-  door.quadraticCurveTo(-0.22, 0.9, 0, 2.15).quadraticCurveTo(0.22, 0.9, 0.72, 0).closePath();
-  tent.add(new Mesh(new ShapeGeometry(door, 24).translate(0, 0.02, 1.515), new MeshBasicMaterial({ color: '#3a1a22' })));
-  tent.position.set(-6.9, 0, -2.6);
-  tent.rotation.y = 0.55;
-  tent.scale.setScalar(1.12);
-  camp.add(tent);
-  scene.add(camp);
+  /** 0 is raw, 0.6 is golden and 1 is burnt. */
+  const bake = ({ candy, look }: ReturnType<typeof createSweet>, done: number, size: number) => {
+    candy.scale.set(size * (1 + done * 0.12), size * (1 - done * 0.06), size * (1 + done * 0.12));
+    const cooked = Math.min(1, done);
+    const tone = tones.findIndex((item) => item.at >= cooked);
+    if (tone > 0) look.color.lerpColors(tones[tone - 1].tone, tones[tone].tone, (cooked - tones[tone - 1].at) / (tones[tone].at - tones[tone - 1].at)); else look.color.copy(tones[0].tone);
+    // Lit mostly from within, so it stays creamy in the blue night.
+    look.emissive.copy(look.color);
+    look.color.multiplyScalar(0.42);
+  };
+
+  // A little Sol on a stump, who toasts a marshmallow and eats it when it is golden.
+  const place = new Group();
+  const stumpTall = 0.56;
+  const stump = new Mesh(new CylinderGeometry(0.6, 0.72, stumpTall, 14).translate(0, stumpTall / 2, 0), wood);
+  const stumpTop = new Mesh(new CylinderGeometry(0.56, 0.6, 0.05, 14).translate(0, stumpTall + 0.01, 0), paint(air, { map: brush, color: '#d9a56c' }));
+  stump.castShadow = stump.receiveShadow = stumpTop.receiveShadow = true;
+  place.add(stump, stumpTop, createContact(glow, 1, 0.9));
+  scene.add(place);
+  const mateSize = 0.7;
+  const mate = {
+    model: null as SolModel | null, sweet: createSweet(2.7), size: new Spring(1, 200, 13), done: 0, eatAt: -1, eaten: false, mood: 'normal' as Mood,
+    spot: new Vector3(), over: new Vector3(), face: new Vector3(),
+  };
+  mate.sweet.group.scale.setScalar(0.68);
+  mate.sweet.group.visible = false;
 
   // Fire
-  const flame = new Mesh(new PlaneGeometry(2.5, 3), new ShaderMaterial({
-    transparent: true, depthWrite: false, side: DoubleSide, blending: NormalBlending, vertexShader: plainVertex, fragmentShader: flameShader,
-    uniforms: { time: { value: 0 }, lit: { value: 0 }, seed: { value: 3.7 } },
-  }));
-  flame.position.set(FIRE.x, 1.62, 0.1);
-  flame.renderOrder = 3;
-  scene.add(flame);
-  const halo = new Sprite(new SpriteMaterial({ map: glow, color: '#f07b2a', transparent: true, depthWrite: false, depthTest: false, blending: AdditiveBlending, opacity: 0 }));
-  halo.position.set(FIRE.x, 1.3, 0);
-  halo.renderOrder = 2;
-  scene.add(halo);
-  const fire = new PointLight('#ffb368', 0, 60, 1.3);
-  fire.position.set(FIRE.x, 1.9, 0.7);
-  scene.add(fire);
-  scene.add(new AmbientLight('#8e7ccb', 0.8));
-  const moon = new DirectionalLight('#b3a8ff', 0.95);
-  moon.position.set(20, 30, 14);
+  const flame = createFlame(air, 2.75);
+  flame.group.position.set(FIRE.x, 0.42, FIRE.z + 0.05);
+  const halo = createGlow(glow, '#f07b2a', 11);
+  halo.position.set(FIRE.x, 1.5, 0);
+  const sparks = createSparks(air, small ? 34 : 70, 6);
+  sparks.points.position.copy(FIRE);
+  const puffs = createPuffs(scene);
+  const fire = new PointLight('#ffab5c', 0, 60, 1.25);
+  fire.position.set(FIRE.x, 2.1, 0.45);
+  fire.castShadow = true;
+  fire.shadow.mapSize.setScalar(small ? 512 : 1024);
+  fire.shadow.camera.near = 0.3;
+  fire.shadow.camera.far = 24;
+  fire.shadow.bias = -0.004;
+  fire.shadow.normalBias = 0.05;
+  fire.shadow.radius = 5;
+  fire.shadow.autoUpdate = false;
+  scene.add(flame.group, halo, sparks.points, fire, new AmbientLight('#7f74c9', 1.15));
+  const moon = new DirectionalLight('#a7a4ff', 1.05);
+  moon.position.set(16, 22, 12);
   scene.add(moon);
+  const flare = { value: 0 };
+  const feed = (power: number) => { flare.value = Math.min(1.6, flare.value + power); puffs.puff(new Vector3(FIRE.x, 1.5, 0.3), '#ffb04a', { wide: 1.7, lift: 4.2, fall: 1.6, grain: 0.75 }); };
+  touch(new Vector3(FIRE.x, 1.3, 0), 1.35, () => { feed(1); wander?.react('awe', 1.8); });
 
   // Every other fire in the hills. They catch from the nearest to the farthest.
   const spots: number[] = [];
   const delays: number[] = [];
   const sizes: number[] = [];
-  for (let tries = 0; spots.length < (small ? 90 : 210) * 3 && tries < 5000; tries++) {
-    const x = (random() - 0.5) * 150;
-    const z = -14 - random() * 92;
-    const y = ground(x, z);
-    spots.push(x, y + 0.6, z);
+  while (spots.length < (small ? 80 : 190) * 3) {
+    const [x, z] = [(random() - 0.5) * 150, -16 - random() * 92];
+    spots.push(x, ground(x, z) + 0.6, z);
     delays.push(Math.hypot(x, z) / 110);
     sizes.push(0.6 + random() * 0.8);
   }
-  const others = new BufferGeometry().setAttribute('position', new BufferAttribute(new Float32Array(spots), 3)).setAttribute('wait', new BufferAttribute(new Float32Array(delays), 1)).setAttribute('size', new BufferAttribute(new Float32Array(sizes), 1));
   const othersLook = new ShaderMaterial({
     transparent: true, depthWrite: false, blending: AdditiveBlending,
-    uniforms: { time: { value: 0 }, spread: { value: 0 }, scale: { value: 600 }, map: { value: glow } },
+    uniforms: { time: air.time, spread: { value: 0 }, scale: { value: 600 }, map: { value: glow } },
     vertexShader: 'attribute float wait; attribute float size; uniform float time; uniform float spread; uniform float scale; varying float vShow; void main(){ float on = smoothstep(wait, wait + .06, spread); vShow = on * (.82 + .18 * sin(time * 5. + wait * 90.)); vec4 p = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * vec4(p.xyz * (1. - 3.5 / length(p.xyz)), 1.); gl_PointSize = scale * size * (1. + (1. - smoothstep(wait + .06, wait + .2, spread)) * .9) * 3.6 / -p.z; }',
     fragmentShader: 'uniform sampler2D map; varying float vShow; void main(){ float a = texture2D(map, gl_PointCoord).a; vec3 c = mix(vec3(.95,.38,.1), vec3(1.,.88,.58), smoothstep(.45, .95, a)); gl_FragColor = vec4(c, a * vShow); }',
   });
-  const otherFires = new Points(others, othersLook);
+  const otherFires = new Points(new BufferGeometry().setAttribute('position', new BufferAttribute(new Float32Array(spots), 3)).setAttribute('wait', new BufferAttribute(new Float32Array(delays), 1)).setAttribute('size', new BufferAttribute(new Float32Array(sizes), 1)), othersLook);
   otherFires.frustumCulled = false;
   scene.add(otherFires);
 
-  // Sol, next to the fire. Tap to say hi.
-  const seat = new Vector3(1.15, 0.86, -0.25);
-  const reach = new Sphere(seat.clone().setY(seat.y + 0.95), 0.95);
-  let sol: SolModel | null = null;
-  let mood = 0;
-  loadSol().then(async (model) => {
-    model.root.position.copy(seat);
-    model.root.scale.setScalar(0.9);
-    if (!gone) await renderer.compileAsync(model.root, camera, scene);
-    if (gone) { model.dispose(); return; }
-    sol = model;
-    scene.add(sol.root);
-    // Before the fire is lit nothing else draws, so draw Sol once now.
-    if (drawn && started === null) renderer.render(scene, camera);
-  }).catch(() => { /* The camp still works without Sol. */ });
+  // Fireflies. They drift over to a mouse that stays near them.
+  const flies = Array.from({ length: small ? 12 : 26 }, () => ({ home: new Vector3((random() - 0.5) * 24, 0.8 + random() * 3, 5 - random() * 11), at: new Vector3(), seed: random() * 40 }));
+  flies.forEach((fly) => fly.at.copy(fly.home));
+  const flyPlace = new BufferAttribute(new Float32Array(flies.length * 3), 3);
+  const flyLook = new PointsMaterial({ map: glow, color: '#ffe08a', size: 0.36, transparent: true, depthWrite: false, blending: AdditiveBlending, opacity: 0 });
+  const flyPoints = new Points(new BufferGeometry().setAttribute('position', flyPlace), flyLook);
+  flyPoints.frustumCulled = false;
+  scene.add(flyPoints);
 
-  // Camera
+  // ---- Who lives here ----
+  let sol: SolModel | null = null;
+  let gone = false;
+  let mood = 0;
+  /** What Sol gets up to on their own. */
+  let wander: ReturnType<typeof createWander> | null = null;
+  /** How far right Sol can walk and still be in the picture. */
+  let edge = 4.2;
+  const catchMe = createGlow(glow, '#ffe08a', 0.85, false);
+  scene.add(catchMe);
+  const shades = (one: SolModel) => one.root.traverse((item) => { if (item instanceof Mesh && !(item.material instanceof MeshBasicMaterial)) item.castShadow = true; });
+  void loadSol().then((one) => {
+    if (gone) { one.dispose(); return; }
+    sol = one;
+    one.root.scale.setScalar(solSize);
+    wander = createWander(one, {
+      size: solSize, log: seat, fly: catchMe, random: Math.random,
+      poke: () => { bag.sway.speed += 2.6; },
+      star: () => { cometAt = stage.clock(); return (cometSide = -cometSide); },
+    });
+    shades(one);
+    scene.add(one.root);
+    stage.stir();
+  }).catch(() => { /* The camp still works without Sol. */ });
+  void loadSol().then((one) => {
+    if (gone) { one.dispose(); return; }
+    mate.model = one;
+    one.root.scale.setScalar(mateSize);
+    one.root.position.set(0, stumpTall + 0.02 - SOL_FLOOR * mateSize, 0);
+    one.root.rotation.y = 0.6;
+    shades(one);
+    place.add(one.root);
+    mate.sweet.group.visible = true;
+    stage.stir();
+  }).catch(() => { /* An empty stump is fine too. */ });
+  const solSpot = new Vector3();
+  touch(solSpot, 1.1, () => wander?.react(moods[mood++ % moods.length], 3));
+  // No waiting: little Sol eats it right away.
+  touch(mate.spot, 0.95, () => { if (mate.eatAt < 0) mate.eatAt = stage.clock(); else mate.model?.hop(); });
+
+  trees.slice(0, 10).forEach((tree, i) => touch(new Vector3(tree.x, tree.size * 0.5, tree.z), tree.size * 0.36, () => {
+    shake.tree = i;
+    shake.power = 0.09;
+    puffs.puff(new Vector3(tree.x, tree.size * 0.75, tree.z + 1), '#6f9a72', { wide: 2.2, lift: 0.5, fall: 2.4, grain: 1.1 });
+  }));
+
+  // ---- Camera ----
   const target = new Vector3();
-  const from = new Vector3(FIRE.x + 0.5, 1.9, 11.5);
-  const fromLook = new Vector3(FIRE.x + 0.5, 2.2, 0);
+  const from = new Vector3(FIRE.x + 0.5, 1.9, 10.5);
+  const fromLook = new Vector3(FIRE.x + 0.5, 2.3, 0);
   const to = new Vector3();
   const toLook = new Vector3();
   const pointer = new Vector2();
   const lean = new Vector2();
-  let sharpest = 2;
-  let slow = 0;
-  let width = 0;
-  let height = 0;
-  const resize = () => {
-    width = canvas.clientWidth;
-    height = canvas.clientHeight;
-    if (!width || !height) return;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, sharpest));
-    renderer.setSize(width, height, false);
-    camera.aspect = width / height;
-    const tall = camera.aspect < 0.95;
-    camera.fov = tall ? 50 : 40;
-    to.set(tall ? -0.6 : -1.5, 2.7, tall ? 18.5 : 16.2);
-    toLook.set(tall ? -0.6 : -1.5, tall ? 3.3 : 3.0, 0);
-    camera.updateProjectionMatrix();
-    starLook.uniforms.ratio.value = renderer.getPixelRatio();
-    othersLook.uniforms.scale.value = height * renderer.getPixelRatio() * 0.62;
-  };
-
+  const look = { held: null as { id: number; x: number; from: number; moved: number } | null, yaw: new Spring(0, 26, 9), to: 0 };
+  const mouse = { ray: null as ReturnType<typeof stage.aim> | null, over: null as Thing | null, x: 0, y: 0 };
   let started: number | null = null;
   let scrolled = 0;
-  let last = 0;
-  let clock = 0;
-  let frame = 0;
-  let onScreen = true;
-  let gone = false;
-  let drawn = false;
-  const ease = (x: number) => { const t = MathUtils.clamp(x, 0, 1); return t * t * t * (t * (t * 6 - 15) + 10); };
-  const draw = (now: number) => {
-    frame = 0;
-    if (gone) return;
-    // The browser's frame time can be a moment before the time we last noted, so never step backward.
-    const step = MathUtils.clamp((now - last) / 1000, 0, 0.3);
-    last = now;
-    // On a slow computer or phone, draw fewer pixels so it stays smooth.
-    slow = step > 0.032 ? slow + 1 : Math.max(0, slow - 1);
-    // Never so few that the edges look rough.
-    if (slow > 40 && Math.min(sharpest, window.devicePixelRatio) > 1.5) { sharpest = 1.5; slow = 0; resize(); }
-    clock += step;
+  let cometAt = -10;
+  let cometSide = 1;
+  const spare = new Vector3();
+
+  const draw = (clock: number, step: number) => {
+    air.time.value = clock;
     const since = started === null ? 0 : clock - started;
     const catching = started === null ? 0 : ease(since / 0.9);
-    const flicker = 0.9 + 0.07 * Math.sin(clock * 9.1) + 0.06 * Math.sin(clock * 14.7 + 1) + 0.04 * Math.sin(clock * 23.3);
+    const lit = started !== null;
+    flare.value *= Math.exp(-step * 1.7);
+    const flicker = 0.92 + 0.05 * Math.sin(clock * 9.1) + 0.05 * Math.sin(clock * 14.7 + 1) + 0.03 * Math.sin(clock * 23.3);
     // A bright burst as the fire catches, then a steady glow.
-    const burst = started === null ? 0 : Math.exp(-((since - 0.65) ** 2) / 0.09) * 0.9;
-    fire.intensity = catching * (40 * flicker + burst * 55);
-    halo.material.opacity = catching * (0.42 * flicker + burst * 0.4);
-    halo.scale.setScalar(11 * (0.4 + 0.6 * catching) + burst * 6);
-    flame.material.uniforms.time.value = clock;
-    flame.material.uniforms.lit.value = started === null ? 0 : MathUtils.clamp(ease(since / 0.8) + burst * 0.12, 0, 1.12);
-    starLook.uniforms.time.value = clock;
-    othersLook.uniforms.time.value = clock;
-    othersLook.uniforms.spread.value = started === null ? 0 : Math.max(0, (since - 1.3) / 2.1);
+    const burst = lit ? Math.exp(-((since - 0.65) ** 2) / 0.09) * 0.9 : 0;
+    fire.intensity = catching * (62 * flicker + burst * 60 + flare.value * 60);
+    fire.position.x = FIRE.x + Math.sin(clock * 7.3) * 0.05;
+    fire.position.y = 2.1 + Math.sin(clock * 11.9) * 0.05 + flare.value * 0.4;
+    halo.material.opacity = catching * (0.3 * flicker + burst * 0.4 + flare.value * 0.25);
+    halo.scale.setScalar(10 * (0.4 + 0.6 * catching) + burst * 6 + flare.value * 4);
+    flame.lit.value = lit ? MathUtils.clamp(ease(since / 0.8) + burst * 0.15, 0, 1.15) : 0;
+    flame.group.scale.setScalar(1 + flare.value * 0.42);
+    sparks.look.uniforms.lit.value = catching;
+    othersLook.uniforms.spread.value = lit ? Math.max(0, (since - 1.3) / 2.1) : 0;
+    flyLook.opacity = MathUtils.clamp(since - 2.4, 0, 1) * 0.9;
+    puffs.update(step);
+    if (shake.power > 0.001) { shake.power *= Math.exp(-step * 3.2); forest.front.material.knobs.shaken.value.set(shake.tree, shake.power); }
 
-    const pull = started === null ? 0 : ease((since - 0.5) / 2.5);
+    // Lanterns come on after the fire, one by one.
+    lanterns.forEach((lamp, i) => {
+      const level = lamp.level.to(lamp.on && since > 1.2 + i * 0.5 ? 1 : 0, step);
+      lamp.material.knobs.glow.value = Math.max(0, level);
+      lamp.halo.material.opacity = Math.max(0, level) * 0.42;
+      lamp.swing.rotation.z = lamp.sway.to(0, step) * 0.16 + (i ? Math.sin(clock * 1.1) * 0.035 : 0);
+    });
+    lampLights.forEach((light, i) => { light.intensity = Math.max(0, lanterns[i].level.value) * (i ? 22 : 10); });
+
+    // Tent
+    tentLight.intensity = Math.max(0, cosy.level.to(cosy.on && since > 2 ? 1 : 0, step)) * 16;
+
+    // Little Sol toasts, eats, and starts again.
+    if (mate.model) {
+      const one = mate.model;
+      if (mate.eatAt < 0) {
+        mate.done += catching * step * 0.085;
+        if (mate.done > 0.64) mate.eatAt = clock;
+      }
+      const eating = mate.eatAt < 0 ? -1 : clock - mate.eatAt;
+      if (eating > 0.95 && !mate.eaten) {
+        mate.eaten = true;
+        one.hop();
+        puffs.puff(mate.sweet.group.position, '#ffe3ab', { wide: 0.5, lift: 1.1, fall: 1.8, grain: 0.5 });
+      }
+      if (eating > 3) { mate.eatAt = -1; mate.eaten = false; mate.done = 0; }
+      const near = MathUtils.smoothstep(eating, 0, 0.8) * (1 - MathUtils.smoothstep(eating, 1.1, 1.8));
+      const feeling: Mood = eating < 0 ? 'normal' : !mate.eaten ? 'happy' : mate.done > 0.3 ? 'love' : 'laughing';
+      if (feeling !== mate.mood) { mate.mood = feeling; one.feel(feeling); }
+      one.arm(1, 0.55 + near * 0.55, 0.95 + near * 0.15);
+      one.arm(0, 0.3 + near * 0.5, 0.7);
+      one.tilt(0, 0.08 - near * 0.12);
+      one.look(near > 0.2 ? 0.1 : 0.55, near > 0.2 ? 0.2 : 0.15);
+      one.glow(0.16 + 0.36 * catching, 0.4);
+      one.update(clock + 3, step);
+      one.root.updateWorldMatrix(true, true);
+      // Over the fire, or up at the face. The stick always runs through the hand.
+      const stick = mate.sweet.group;
+      stick.position.copy(mate.over);
+      stick.position.y += Math.sin(clock * 1.5) * 0.04;
+      stick.position.lerp(mate.face, near);
+      one.hands[1].getWorldPosition(spare).sub(stick.position).normalize();
+      stick.quaternion.setFromUnitVectors(UP, spare);
+      stick.rotateY(clock * 0.9);
+      bake(mate.sweet, mate.done, Math.max(0.001, mate.size.to(mate.eaten ? 0 : 1, step)));
+    }
+
+    // Camera: it swings around a little as it pulls away from the fire.
+    const pull = lit ? ease((since - 0.5) / 2.5) : 0;
     lean.lerp(pointer, 1 - Math.exp(-step * 3));
     camera.position.lerpVectors(from, to, pull);
     target.lerpVectors(fromLook, toLook, pull);
-    // The camera swings around a little as it pulls away from the fire.
-    camera.position.x += Math.sin(pull * Math.PI) * 1.2 + lean.x * 0.9 * pull + Math.sin(clock * 0.16) * 0.28 * pull;
-    camera.position.y += Math.sin(pull * Math.PI) * 0.5 - lean.y * 0.35 * pull + scrolled * 7;
+    const yaw = look.yaw.to(look.held ? look.to : 0, step) + lean.x * 0.055 * pull + Math.sin(clock * 0.16) * 0.012 * pull + Math.sin(pull * Math.PI) * 0.07;
+    spare.copy(camera.position).sub(target);
+    camera.position.x = target.x + spare.x * Math.cos(yaw) + spare.z * Math.sin(yaw);
+    camera.position.z = target.z + spare.z * Math.cos(yaw) - spare.x * Math.sin(yaw);
+    camera.position.y += Math.sin(pull * Math.PI) * 0.5 - lean.y * 0.4 * pull + scrolled * 7;
     camera.position.z += scrolled * 5;
     target.y += scrolled * 13;
     camera.lookAt(target);
 
-    if (sol) {
-      // Sol faces you, turned a little toward the fire.
-      sol.root.rotation.y = Math.atan2(camera.position.x - seat.x, camera.position.z - seat.z) - 0.22 + pointer.x * 0.35;
-      sol.look(pointer.x, pointer.y);
-      sol.glow(0.1 + 0.55 * catching, 0.3);
-      sol.update(clock, step);
+    if (sol && wander) {
+      sol.glow(0.16 + 0.42 * catching + flare.value * 0.12, 0.34);
+      catchMe.material.opacity = wander.update(clock, step, since > 3, camera.position, edge);
+      solSpot.copy(wander.at).setY(wander.at.y + 1.15);
     }
-    flame.rotation.y = Math.atan2(camera.position.x - flame.position.x, camera.position.z - flame.position.z);
+    bag.group.rotation.z = -bag.sway.to(0, step) * 0.5;
 
-    const round = (clock % 9) / 1.1;
-    comet.visible = round < 1 && since > 5;
+    for (const thing of things) {
+      const perk = thing.perk.to(mouse.over === thing ? 1 : 0, step);
+      if (thing.grows) thing.grows.scale.setScalar(1 + perk * 0.05);
+    }
+
+    flies.forEach((fly, i) => {
+      spare.copy(fly.home);
+      spare.x += Math.sin(clock * 0.31 + fly.seed) * 1.6;
+      spare.y += Math.sin(clock * 0.53 + fly.seed * 2) * 0.5;
+      spare.z += Math.cos(clock * 0.27 + fly.seed) * 1.2;
+      if (mouse.ray) {
+        const close = mouse.ray.closestPointToPoint(fly.at, target);
+        const far = close.distanceTo(fly.at);
+        if (far < 2.4) spare.lerp(close, 0.65);
+      }
+      fly.at.lerp(spare, 1 - Math.exp(-step * 1.4));
+      flyPlace.setXYZ(i, fly.at.x, fly.at.y, fly.at.z);
+    });
+    flyPlace.needsUpdate = true;
+
+    if (since > 5 && clock - cometAt > 11) { cometAt = clock; cometSide = -cometSide; }
+    const round = (clock - cometAt) / 1.1;
+    comet.visible = round < 1;
     if (comet.visible) {
-      const side = Math.floor(clock / 9) % 2 ? 1 : -1;
-      comet.position.set(side * (75 - round * 60), 66 - round * 17, -120);
+      comet.position.set(cometSide * (75 - round * 60), 66 - round * 17, -120);
       comet.quaternion.copy(camera.quaternion);
-      comet.rotateZ(side > 0 ? Math.PI + 0.28 : -0.28);
-      (comet.material as ShaderMaterial).uniforms.show.value = Math.sin(round * Math.PI);
+      comet.rotateZ(cometSide > 0 ? Math.PI + 0.28 : -0.28);
+      comet.material.uniforms.show.value = Math.sin(round * Math.PI);
     }
-    renderer.render(scene, camera);
-    ask();
+    // The shadows move with the flames.
+    fire.shadow.needsUpdate = true;
+    // Nothing moves before the fire is lit, so one picture is enough until then.
+    if (!lit) stage.rest();
   };
-  // Nothing moves before the fire is lit, so nothing is drawn again until then.
-  const ask = () => { if (!frame && !gone && drawn && started !== null && onScreen && !document.hidden) frame = requestAnimationFrame(draw); };
-  const wake = () => { last = performance.now(); ask(); };
 
-  const watch = new IntersectionObserver((entries) => { onScreen = entries[entries.length - 1].isIntersecting; if (onScreen) wake(); });
-  const measure = new ResizeObserver(() => { resize(); if (drawn) renderer.render(scene, camera); });
-  const ray = new Raycaster();
-  const overSol = (event: PointerEvent) => {
-    const box = canvas.getBoundingClientRect();
-    ray.setFromCamera(new Vector2(((event.clientX - box.left) / box.width) * 2 - 1, 1 - ((event.clientY - box.top) / box.height) * 2), camera);
-    return !!sol && ray.ray.intersectsSphere(reach);
+  // ---- Touch ----
+  const pick = (event: PointerEvent) => {
+    const ray = stage.aim(event);
+    let best: Thing | null = null;
+    let closest = Infinity;
+    for (const thing of things) {
+      if (ray.distanceSqToPoint(thing.spot) > thing.reach ** 2) continue;
+      const far = thing.spot.distanceTo(ray.origin);
+      if (far < closest) { closest = far; best = thing; }
+    }
+    return best;
   };
   const move = (event: PointerEvent) => {
-    if (event.pointerType === 'mouse') pointer.set((event.clientX / window.innerWidth) * 2 - 1, (event.clientY / window.innerHeight) * 2 - 1);
-    canvas.style.cursor = event.target === canvas && overSol(event) ? 'pointer' : '';
+    if (look.held?.id === event.pointerId) {
+      look.held.moved = Math.max(look.held.moved, Math.abs(event.clientX - look.held.x));
+      look.to = MathUtils.clamp(look.held.from - ((event.clientX - look.held.x) / canvas.clientWidth) * 1.5, -0.5, 0.5);
+      return;
+    }
+    if (event.pointerType !== 'mouse') return;
+    pointer.set((event.clientX / window.innerWidth) * 2 - 1, (event.clientY / window.innerHeight) * 2 - 1);
+    const here = event.target === canvas;
+    const found = here ? pick(event) : null;
+    mouse.over = found;
+    mouse.ray = here ? stage.aim(event).clone() : null;
+    canvas.style.cursor = found ? 'pointer' : '';
   };
-  const poke = (event: PointerEvent) => {
-    if (!overSol(event)) return;
-    sol?.hop();
-    mood = (mood + 1) % moods.length;
-    sol?.feel(moods[mood]);
+  const down = (event: PointerEvent) => {
+    if (event.button) return;
+    look.held = { id: event.pointerId, x: event.clientX, from: look.yaw.value, moved: 0 };
+    look.to = look.yaw.value;
   };
-  resize();
-  watch.observe(canvas);
-  measure.observe(canvas);
+  const up = (event: PointerEvent) => {
+    if (look.held?.id !== event.pointerId) return;
+    const tapped = look.held.moved < 8 && event.type === 'pointerup';
+    look.held = null;
+    if (!tapped || event.target !== canvas) return;
+    const found = pick(event);
+    if (found) { found.perk.speed += 7; found.tap(); } else if (stage.aim(event).direction.y > 0.05) cometAt = -99;
+  };
   window.addEventListener('pointermove', move, { passive: true });
-  canvas.addEventListener('pointerdown', poke);
-  document.addEventListener('visibilitychange', wake);
+  canvas.addEventListener('pointerdown', down);
+  window.addEventListener('pointerup', up);
+  window.addEventListener('pointercancel', up);
+
   camera.position.copy(from);
   camera.lookAt(fromLook);
-  camera.updateMatrixWorld();
-  // The graphics card gets everything ready in the background, so the page does not freeze.
-  const ready = renderer.compileAsync(scene, camera).then(() => {
-    if (gone) return;
-    drawn = true;
-    renderer.render(scene, camera);
-    wake();
+  await renderer.compileAsync(scene, camera).catch(() => { /* It compiles while drawing instead. */ });
+  stage.start({
+    draw,
+    resize: (_width, height, ratio) => {
+      const tall = camera.aspect < 0.95;
+      camera.fov = tall ? 50 : 40;
+      to.set(tall ? -0.5 : -0.9, 2.9, tall ? 18.5 : 15.4);
+      toLook.set(tall ? -0.5 : -0.9, tall ? 3.5 : 3.35, 0);
+      edge = MathUtils.clamp(to.x + Math.tan(MathUtils.degToRad(camera.fov / 2)) * camera.aspect * (to.z - 1.7) - 1.15, 1.6, 4.2);
+      stars.look.uniforms.ratio.value = sparks.look.uniforms.ratio.value = puffs.ratio.value = ratio;
+      othersLook.uniforms.scale.value = height * ratio * 0.62;
+      place.position.set(tall ? -3.05 : -4.75, 0, tall ? 2.6 : 1.5);
+      mate.spot.copy(place.position).setY(1.45);
+      mate.over.set(tall ? -1.95 : -3.05, tall ? 1.5 : 1.55, tall ? 1.75 : 1.1);
+      mate.face.copy(place.position).add(new Vector3(0.5, 1.28, 0.68));
+    },
   });
 
   return {
-    ready,
     scroll: (amount) => { scrolled = amount; },
-    light: () => { if (started === null) { started = clock; wake(); } },
+    light: () => { if (started === null) { started = stage.clock(); stage.stir(); } },
     dispose: () => {
       gone = true;
-      cancelAnimationFrame(frame);
-      watch.disconnect();
-      measure.disconnect();
       window.removeEventListener('pointermove', move);
-      canvas.removeEventListener('pointerdown', poke);
-      document.removeEventListener('visibilitychange', wake);
-      scene.traverse((item) => {
-        if (!(item instanceof Mesh || item instanceof Points || item instanceof Sprite)) return;
-        item.geometry.dispose();
-        for (const material of Array.isArray(item.material) ? item.material : [item.material]) material.dispose();
-      });
-      glow.dispose();
+      canvas.removeEventListener('pointerdown', down);
+      window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', up);
       sol?.dispose();
-      renderer.dispose();
+      mate.model?.dispose();
+      glow.dispose();
+      brush.dispose();
+      stage.dispose();
     },
   };
 }
