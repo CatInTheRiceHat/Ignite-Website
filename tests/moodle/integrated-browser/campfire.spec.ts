@@ -92,12 +92,28 @@ test('choose a Campfire and support it through an eligible activity', async ({ p
   const intro = page.getByRole('region', { name: 'Who Will You Represent?' });
   await expect(intro.getByRole('button', { name: /^Join / })).toHaveText('Join Forgelings');
   await expect(intro.getByRole('link', { name: /choose later/i })).toHaveCount(0);
+  // Joining asks once more: Go Back and Escape leave the student without a team.
+  const sure = page.getByRole('dialog', { name: 'Are You Sure?' });
   await intro.getByRole('button', { name: 'Join Forgelings' }).click();
+  await expect(sure).toContainText('You’re about to join the Forgelings. You can’t change your Campfire team after this.');
+  await sure.getByRole('button', { name: 'Go Back' }).click();
+  await expect(sure).toBeHidden();
+  await intro.getByRole('button', { name: 'Join Forgelings' }).click();
+  await page.keyboard.press('Escape');
+  await expect(sure).toBeHidden();
+  await page.reload();
+  await expect(intro).toBeVisible();
+  await intro.getByRole('button', { name: 'Join Forgelings' }).click();
+  await sure.getByRole('button', { name: 'Join Forgelings' }).click();
   await expect(page).toHaveURL(/\/local\/ignite\/passport\.php$/);
   await expect(intro).toHaveCount(0);
   const home = page.locator('.camp-home');
   await expect(home.getByRole('heading', { level: 1 })).toHaveText('Forgelings');
   await expect(home.locator('.fire--yours')).toContainText('Forgelings');
+  // The team is final: the chooser sends a member back to their own Campfire.
+  await page.goto('/local/ignite/choosehearth.php');
+  await expect(page).toHaveURL(/\/local\/ignite\/passport\.php$/);
+  await expect(page.getByText('You’re one of the Forgelings. Campfire teams can’t be changed.')).toBeVisible();
   await expect(home.locator('.camp-heat')).toContainText(/The \w+ Heat ends in \d+ (day|hour|minute)/);
   await expect(home.locator('.camp-yours')).toContainText(/(You haven’t added Team XP yet|No fires are lit yet) this month\./);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(361);

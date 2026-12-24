@@ -32,8 +32,8 @@
     {{#next}}<p><a class="ignite-hearths__button" href="{{url}}">{{#str}}nextmilestone, local_ignite{{/str}}: {{{name}}}</a></p>{{/next}}
     {{^next}}<p>{{#str}}noeligiblemilestone, local_ignite{{/str}}</p>{{/next}}
     {{#learningcourse}}<p><a href="{{url}}">{{#str}}continuelearning, local_ignite{{/str}}: {{{name}}}</a></p>{{/learningcourse}}
-    <p><a href="{{chooseurl}}">{{#str}}switchhearth, local_ignite{{/str}}</a></p>
-    <p>{{#str}}switchhelp, local_ignite{{/str}}</p>
+    {{#canswitch}}<p><a href="{{chooseurl}}">{{#str}}switchhearth, local_ignite{{/str}}</a></p>
+    <p>{{#str}}switchhelp, local_ignite{{/str}}</p>{{/canswitch}}
     {{/house}}
     {{^house}}<p>{{#str}}nohouse, local_ignite{{/str}}</p><p><a class="ignite-hearths__button" href="{{chooseurl}}">{{#str}}choosehearth, local_ignite{{/str}}</a></p>{{/house}}
     {{#hascups}}<section class="ignite-passport mt-3" aria-labelledby="my-cups-heading">

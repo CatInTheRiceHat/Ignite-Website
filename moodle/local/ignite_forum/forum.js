@@ -1,4 +1,4 @@
-// The high school forum on the Campfire page. Plain script, no build step, small on slow data.
+// The forum on the Campfire page. Plain script, no build step, small on slow data.
 (function () {
     'use strict';
     const source = document.getElementById('ignite-forum-data');
@@ -444,7 +444,7 @@
             send.disabled = true;
             const words = {title: title ? title.value : '', content: box.value, topic: topic};
             (editing ? call('edit', Object.assign({id: editing.id}, words))
-                : call('post', Object.assign({parent: options.parent || 0, pin: !!pin && pin.checked}, words))).then(result => {
+                : call('post', Object.assign({parent: options.parent || 0, pin: !!pin && pin.checked, room: data.room}, words))).then(result => {
                 send.disabled = false;
                 if (result.status !== 'ok' || !result.post) {
                     complain(form, T['error_' + result.status] || T.error_failed);
@@ -578,7 +578,7 @@
         const turn = ++state.turn;
         more.disabled = true;
         complain(foot, '');
-        call('load', {sort: state.sort, topic: state.topic, offset: offset}).then(result => {
+        call('load', {sort: state.sort, topic: state.topic, offset: offset, room: data.room}).then(result => {
             if (turn === state.turn) {
                 more.disabled = false;
                 show(result, offset === 0);

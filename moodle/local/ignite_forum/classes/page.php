@@ -16,8 +16,13 @@ final class page {
         'error_empty', 'error_notitle', 'error_notopic', 'error_toolong', 'error_limited', 'error_gone', 'error_locked', 'error_paused', 'error_team', 'error_failed', 'error_choose'];
 
     /** Where the forum is: on the Campfire page, at one post when a link names it. */
-    public static function url(int $post = 0): \moodle_url {
-        return new \moodle_url('/local/ignite/passport.php', $post ? ['post' => $post] : [], 'forum');
+    public static function url(int $post = 0, string $room = ''): \moodle_url {
+        return new \moodle_url('/local/ignite/passport.php', $post ? ['post' => $post] : ($room === '' ? [] : ['room' => $room]), 'forum');
+    }
+
+    /** The room to show: the signed-in person's own. For staff it is that of the post a link names, or the one they picked. */
+    private static function room(int $linked = 0): string {
+        return board::room(board::room_of($linked) ?: optional_param('room', '', PARAM_ALPHA));
     }
 
     /** The forum for the Campfire page, or nothing for someone it is not for. */
@@ -27,7 +32,7 @@ final class page {
             if (!board::can_enter()) {
                 return '';
             }
-            $html = self::board($linked);
+            $html = self::board($linked, self::room($linked));
             $PAGE->requires->css(self::styles());
             return $html;
         } catch (\Throwable $error) {
@@ -58,8 +63,9 @@ final class page {
     }
 
     /** What the page script starts from. */
-    public static function data(int $linked = 0): array {
+    public static function data(int $linked = 0, string $room = ''): array {
         global $OUTPUT, $USER;
+        $room = board::room($room);
         $text = [];
         foreach (self::TEXT as $key) {
             $text[$key] = get_string('ui_' . $key, 'local_ignite_forum');
@@ -77,6 +83,7 @@ final class page {
         return [
             'sesskey' => sesskey(),
             'service' => (new \moodle_url('/lib/ajax/service.php'))->out(false),
+            'room' => $room,
             'standing' => $standing,
             'why' => $standing === '' ? '' : get_string('standing_' . $standing . ($paused === '' ? '' : '_' . $paused), 'local_ignite_forum'),
             'joinurl' => (new \moodle_url('/local/ignite/passport.php'))->out(false),
@@ -90,9 +97,9 @@ final class page {
             'teams' => $teams,
             'topics' => $topics,
             'sol' => $OUTPUT->image_url('sol', 'local_ignite')->out(false),
-            'prompt' => board::prompt(),
+            'prompt' => board::prompt($room),
             'linked' => $linked ? board::linked($linked) : null,
-            'first' => board::load(),
+            'first' => board::load('new', '', 0, $room),
             'text' => $text,
         ];
     }
@@ -107,20 +114,29 @@ final class page {
             return '';
         }
         $PAGE->requires->css(self::styles());
-        return '<header class="ignite-forum-intro"><h2>' . self::text('title') . '</h2><p>' . self::text($forum ? 'lead' : 'lead_teams') . '</p></header>';
+        $lead = !$forum ? 'lead_teams' : (self::room() === 'adult' ? 'lead_adult' : 'lead');
+        return '<header class="ignite-forum-intro"><h2>' . self::text('title') . '</h2><p>' . self::text($lead) . '</p></header>';
+    }
+
+    /** For staff: which room they are looking at, the way to the other one, and the way to the staff page. */
+    private static function staffbar(string $room): string {
+        $links = '';
+        foreach (array_keys(board::ROOMS) as $one) {
+            $links .= '<a class="ignite-forum__room" href="' . s(self::url(0, $one)->out(false)) . '"' . ($one === $room ? ' aria-current="true"' : '') . '>' . self::text('room_' . $one) . '</a>';
+        }
+        return '<div class="ignite-forum__staff"><nav class="ignite-forum__rooms" aria-label="' . self::text('rooms') . '">' . $links . '</nav>'
+            . '<a class="ignite-forum__desk" href="' . s((new \moodle_url('/local/ignite_forum/desk.php'))->out(false)) . '">' . self::text('desk_link', count(guard::waiting())) . '</a></div>';
     }
 
     /** The forum itself. */
-    private static function board(int $linked): string {
-        $waiting = board::staff() ? count(guard::waiting()) : 0;
+    private static function board(int $linked, string $room): string {
         $rev = (int)@filemtime(dirname(__DIR__) . '/forum.js');
         $flags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE;
         return '<section class="ignite-forum ignite-forum--campfire" id="forum" aria-labelledby="forum-title"><div class="ignite-forum__inner">'
             . '<h2 class="ignite-forum__sr" id="forum-title">' . self::text('title') . '</h2>'
-            . (board::staff() ? '<p class="ignite-forum__staff"><a class="ignite-forum__desk" href="' . s((new \moodle_url('/local/ignite_forum/desk.php'))->out(false)) . '">'
-                . self::text('desk_link', $waiting) . '</a></p>' : '')
+            . (board::staff() ? self::staffbar($room) : '')
             . '<div id="ignite-forum"></div></div></section>'
-            . '<script type="application/json" id="ignite-forum-data">' . json_encode(self::data($linked), $flags) . '</script>'
+            . '<script type="application/json" id="ignite-forum-data">' . json_encode(self::data($linked, $room), $flags) . '</script>'
             . '<script src="' . s((new \moodle_url('/local/ignite_forum/forum.js', ['v' => $rev]))->out(false)) . '" defer></script>';
     }
 
@@ -165,6 +181,7 @@ final class page {
                 . ($about ? ' <span class="ignite-forum__soft">' . s(implode(' · ', $about)) . '</span>' : '') . '</p>';
         };
         $when = static fn(int $time): string => '<span class="ignite-forum__soft">' . s(userdate($time, get_string('strftimedatetimeshort', 'langconfig'))) . '</span>';
+        $where = static fn(?\stdClass $post): string => $post ? ' <span class="ignite-forum__soft">' . self::text('room_' . $post->room) . '</span>' : '';
         $html = '<header class="ignite-forum__head"><div><h1>' . self::text('desk_title') . '</h1><p>' . self::text('desk_lead') . '</p></div>'
             . '<a class="ignite-forum__desk" href="' . s(self::url()->out(false)) . '">' . self::text('desk_back') . '</a></header>';
         if (guard::locked()) {
@@ -196,7 +213,7 @@ final class page {
             $photo = $flag->kind === 'photo' && isset($users[$userid]) && (int)$users[$userid]->picture > 0
                 ? '<img class="ignite-forum__photo" src="' . s(board::picture($users[$userid])) . '" alt="" width="100" height="100">' : '';
             $html .= '<article class="ignite-forum__card"><p class="ignite-forum__tags"><strong' . (in_array($flag->kind, guard::CLOCK, true) ? ' class="ignite-forum__hot"' : '') . '>'
-                . self::text('kind_' . $flag->kind) . '</strong> ' . $when((int)$flag->timecreated) . '</p>' . $who($userid) . $photo
+                . self::text('kind_' . $flag->kind) . '</strong> ' . $when((int)$flag->timecreated) . $where($post) . '</p>' . $who($userid) . $photo
                 . self::words($post, $post && $post->parent ? ($parents[$post->parent] ?? null) : null)
                 . ($byid ? '<p class="ignite-forum__told"><b>' . self::text('desk_reported', $name($byid)) . '</b> ' . s((string)$flag->note) . '</p>'
                     : ((string)$flag->note === '' ? '' : '<p class="ignite-forum__told"><b>' . self::text($flag->kind === 'unsure' ? 'desk_why' : 'desk_told') . '</b> ' . nl2br(s((string)$flag->note)) . '</p>'))
@@ -207,7 +224,7 @@ final class page {
         if ($sentback) {
             $html .= '<section aria-labelledby="ignite-forum-sentback"><h2 id="ignite-forum-sentback">' . self::text('desk_sentback') . '</h2>';
             foreach ($sentback as $post) {
-                $html .= '<article class="ignite-forum__card"><p class="ignite-forum__tags">' . $when((int)$post->timemodified) . '</p>' . $who((int)$post->userid)
+                $html .= '<article class="ignite-forum__card"><p class="ignite-forum__tags">' . $when((int)$post->timemodified) . $where($post) . '</p>' . $who((int)$post->userid)
                     . self::words($post, $post->parent ? ($parents[$post->parent] ?? null) : null)
                     . ((string)$post->reason === '' ? '' : '<p class="ignite-forum__told"><b>' . self::text('desk_told') . '</b> ' . nl2br(s((string)$post->reason)) . '</p>')
                     . ((int)$post->userid === (int)$USER->id ? '' : '<div class="ignite-forum__buttons">' . self::button('show', (int)$post->id, self::text('act_show')) . '</div>') . '</article>';

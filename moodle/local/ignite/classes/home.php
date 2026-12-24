@@ -60,7 +60,7 @@ final class home {
             'onboarding' => access::enabled('onboarding'),
             'onboardingstatus' => get_string('status_' . $prefs->status, 'local_ignite'),
             'choosehearthurl' => (new \moodle_url('/local/ignite/choosehearth.php'))->out(false),
-            'houses' => access::enabled('houses'), 'hashouse' => (bool)$house,
+            'houses' => access::enabled('houses'), 'hashouse' => (bool)$house, 'canchoose' => !houses::settled($house),
             'housename' => $house ? $house->name : '',
             'housedescription' => $house ? $house->description : '',
             'houseaccent' => $house && houses::valid_accent($house->accent) ? $house->accent : '#934214',

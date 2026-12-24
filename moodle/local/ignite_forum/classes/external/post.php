@@ -21,14 +21,15 @@ final class post extends external_api {
             'content' => new external_value(PARAM_RAW, 'The words, as plain text'),
             'pin' => new external_value(PARAM_BOOL, 'Staff only: pin it as the prompt of the week'),
             'topic' => new external_value(PARAM_ALPHA, 'Its tag; a reply has none', VALUE_DEFAULT, ''),
+            'room' => new external_value(PARAM_ALPHA, 'Staff only: which room, high or adult', VALUE_DEFAULT, ''),
         ]);
     }
 
-    public static function execute(int $parent, string $title, string $content, bool $pin, string $topic = ''): array {
-        $params = self::validate_parameters(self::execute_parameters(), compact('parent', 'title', 'content', 'pin', 'topic'));
+    public static function execute(int $parent, string $title, string $content, bool $pin, string $topic = '', string $room = ''): array {
+        $params = self::validate_parameters(self::execute_parameters(), compact('parent', 'title', 'content', 'pin', 'topic', 'room'));
         self::validate_context(\context_system::instance());
         board::require_enter();
-        return board::post($params['parent'], $params['title'], $params['content'], $params['pin'], $params['topic']);
+        return board::post($params['parent'], $params['title'], $params['content'], $params['pin'], $params['topic'], $params['room']);
     }
 
     public static function execute_returns(): external_single_structure {

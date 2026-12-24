@@ -22,7 +22,7 @@ final class provider implements \core_privacy\local\metadata\provider,
         'local_ignite_forum_member' => 'userid'];
 
     public static function get_metadata(collection $collection): collection {
-        $collection->add_database_table('local_ignite_forum', ['userid' => 'privacy:userid', 'title' => 'privacy:title', 'topic' => 'privacy:topic', 'content' => 'privacy:content',
+        $collection->add_database_table('local_ignite_forum', ['userid' => 'privacy:userid', 'title' => 'privacy:title', 'topic' => 'privacy:topic', 'room' => 'privacy:room', 'content' => 'privacy:content',
             'state' => 'privacy:state', 'reason' => 'privacy:reason', 'timecreated' => 'privacy:timecreated'], 'privacy:posts');
         $collection->add_database_table('local_ignite_forum_vote', ['userid' => 'privacy:userid', 'postid' => 'privacy:postid',
             'timecreated' => 'privacy:timecreated'], 'privacy:votes');
@@ -62,7 +62,7 @@ final class provider implements \core_privacy\local\metadata\provider,
             }
             // Who reported a post is left out: that is about someone else.
             writer::with_context($context)->export_data([get_string('pluginname', 'local_ignite_forum')], (object)[
-                'posts' => array_values($DB->get_records('local_ignite_forum', ['userid' => $userid], 'id', 'id, parent, title, topic, content, state, reason, votes, timecreated, timeedited')),
+                'posts' => array_values($DB->get_records('local_ignite_forum', ['userid' => $userid], 'id', 'id, parent, room, title, topic, content, state, reason, votes, timecreated, timeedited')),
                 'upvoted' => array_values($DB->get_records('local_ignite_forum_vote', ['userid' => $userid], 'id', 'id, postid, timecreated')),
                 'notes' => array_values($DB->get_records('local_ignite_forum_flag', ['userid' => $userid], 'id', 'id, postid, kind, timecreated, timesettled')),
                 'switchedoff' => array_values($DB->get_records('local_ignite_forum_member', ['userid' => $userid], 'id', 'id, paused, noreport, nophoto')),

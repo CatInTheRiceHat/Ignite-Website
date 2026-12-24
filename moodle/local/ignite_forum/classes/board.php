@@ -14,8 +14,14 @@ final class board {
     public const PAGE = 20;
     /** Posts and replies one student may write or change in an hour. Each one is a check by Sol. */
     public const HOURLY = 15;
-    /** The answers to the Grade question on the account that open the forum. */
-    public const GRADES = ['9th Grade', '10th Grade', '11th Grade', '12th Grade'];
+    /**
+     * The forum has two rooms that never see each other: high schoolers in one, college students and adults in the other.
+     * The answer to the Grade question on the account decides, and any other answer opens neither.
+     */
+    public const ROOMS = [
+        'high' => ['9th Grade', '10th Grade', '11th Grade', '12th Grade'],
+        'adult' => ['College Freshman', 'College Sophomore', 'College Junior', 'College Senior', 'Adult (not in school)'],
+    ];
     /** The tags a post can carry, in the order the page shows them. Each has its name in the language file, as topic_ and the code. */
     public const TOPICS = ['lms', 'homework', 'wins', 'advice', 'random'];
     /** The orders the list can come in. */
@@ -38,11 +44,30 @@ final class board {
              WHERE f.shortname = :field AND d.userid = :userid", ['field' => 'grade', 'userid' => $userid]));
     }
 
-    /** High schoolers come in by the grade on their account. Staff come in too. */
-    public static function can_enter(): bool {
+    /** The room the signed-in person is in, or '' for none. Staff are in both: they get the one they ask for, or else the high school one. */
+    public static function room(string $asked = ''): string {
         global $USER;
-        return self::enabled() && isloggedin() && !isguestuser()
-            && (self::staff() || in_array(self::grade((int)$USER->id), self::GRADES, true));
+        if (self::staff()) {
+            return isset(self::ROOMS[$asked]) ? $asked : 'high';
+        }
+        $grade = self::grade((int)$USER->id);
+        foreach (self::ROOMS as $room => $grades) {
+            if (in_array($grade, $grades, true)) {
+                return $room;
+            }
+        }
+        return '';
+    }
+
+    /** The room a post is in, or '' when there is no such post. */
+    public static function room_of(int $id): string {
+        global $DB;
+        return $id ? (string)$DB->get_field('local_ignite_forum', 'room', ['id' => $id]) : '';
+    }
+
+    /** People come in by the grade on their account. Staff come in too. */
+    public static function can_enter(): bool {
+        return self::enabled() && isloggedin() && !isguestuser() && self::room() !== '';
     }
 
     public static function require_enter(): void {
@@ -98,24 +123,25 @@ final class board {
     }
 
     /**
-     * The condition for "this person may see the post". Everyone sees what is visible. The writer also sees their own
-     * while it waits or after it was sent back. Staff see everything.
+     * The condition for "this person may see the post". Everyone in its room sees what is visible. The writer also sees
+     * their own while it waits or after it was sent back. Staff see everything.
      */
     private static function seen(string $alias, array &$params): string {
         global $USER;
         if (self::staff()) {
             return '1 = 1';
         }
-        $name = 'me' . count($params);
-        $params[$name] = (int)$USER->id;
-        return "($alias.state IN ('visible', 'deleted') OR $alias.userid = :$name)";
+        $n = count($params);
+        $params["me$n"] = (int)$USER->id;
+        $params["in$n"] = self::room();
+        return "($alias.room = :in$n AND ($alias.state IN ('visible', 'deleted') OR $alias.userid = :me$n))";
     }
 
-    /** One page of posts, newest or most upvoted first, all of them or those with one tag. The pinned prompt is not among them. */
-    public static function load(string $sort = 'new', string $topic = '', int $offset = 0): array {
+    /** One page of a room's posts, newest or most upvoted first, all of them or those with one tag. The pinned prompt is not among them. */
+    public static function load(string $sort = 'new', string $topic = '', int $offset = 0, string $room = ''): array {
         global $DB;
-        $params = [];
-        $where = 'p.parent = 0 AND p.pinned = 0 AND ' . self::seen('p', $params);
+        $params = ['room' => self::room($room)];
+        $where = 'p.parent = 0 AND p.pinned = 0 AND p.room = :room AND ' . self::seen('p', $params);
         if (in_array($topic, self::TOPICS, true)) {
             $where .= ' AND p.topic = :topic';
             $params['topic'] = $topic;
@@ -129,12 +155,12 @@ final class board {
         return ['posts' => array_values(self::dress(array_slice($rows, 0, self::PAGE, true))), 'more' => $more];
     }
 
-    /** The week's prompt, or null when none is pinned. */
-    public static function prompt(): ?array {
+    /** A room's prompt of the week, or null when none is pinned. */
+    public static function prompt(string $room = ''): ?array {
         global $DB;
-        $params = [];
+        $params = ['room' => self::room($room)];
         $rows = $DB->get_records_sql("SELECT p.* FROM {local_ignite_forum} p
-             WHERE p.parent = 0 AND p.pinned = 1 AND p.state <> 'deleted' AND " . self::seen('p', $params) . ' ORDER BY p.id DESC', $params, 0, 1);
+             WHERE p.parent = 0 AND p.pinned = 1 AND p.room = :room AND p.state <> 'deleted' AND " . self::seen('p', $params) . ' ORDER BY p.id DESC', $params, 0, 1);
         return $rows ? array_values(self::dress($rows))[0] : null;
     }
 
@@ -252,10 +278,11 @@ final class board {
         return [$status, $title, $content];
     }
 
+    /** One post, for something the signed-in person is about to do with it. A post in the other room is not there for them. */
     public static function find(int $id): \stdClass {
         global $DB;
         $post = $DB->get_record('local_ignite_forum', ['id' => $id]);
-        if (!$post) {
+        if (!$post || (!self::staff() && $post->room !== self::room())) {
             throw new \moodle_exception('gone', 'local_ignite_forum');
         }
         return $post;
@@ -271,9 +298,9 @@ final class board {
 
     /**
      * Write a post, or a reply when $parentid names a post. The answer carries a status the page has words for: ok (with
-     * the new post), notitle, notopic, empty, toolong, limited, gone, locked, paused or team.
+     * the new post), notitle, notopic, empty, toolong, limited, gone, locked, paused or team. Only staff choose the $room.
      */
-    public static function post(int $parentid, string $title, string $content, bool $pin = false, string $topic = ''): array {
+    public static function post(int $parentid, string $title, string $content, bool $pin = false, string $topic = '', string $room = ''): array {
         global $DB, $USER;
         self::require_enter();
         if (($standing = self::standing()) !== '') {
@@ -288,18 +315,23 @@ final class board {
         if (!$parentid && $topic === null && !self::staff()) {
             return ['status' => 'notopic'];
         }
-        // Replies go one level deep, under a post everyone can see.
-        if ($parentid && !$DB->record_exists('local_ignite_forum', ['id' => $parentid, 'parent' => 0, 'state' => 'visible'])) {
-            return ['status' => 'gone'];
-        }
         $now = time();
         $staff = self::staff();
+        $room = self::room($room);
+        // Replies go one level deep, under a post everyone in the room can see, and stay in that post's room.
+        if ($parentid) {
+            $parent = $DB->get_record('local_ignite_forum', ['id' => $parentid, 'parent' => 0, 'state' => 'visible'], 'id, room');
+            if (!$parent || (!$staff && $parent->room !== $room)) {
+                return ['status' => 'gone'];
+            }
+            $room = $parent->room;
+        }
         if (!$staff && self::written((int)$USER->id, $now) >= self::HOURLY) {
             return ['status' => 'limited'];
         }
         // Saved and queued together, so a post never waits for a check that nobody asked for.
         $transaction = $DB->start_delegated_transaction();
-        $id = (int)$DB->insert_record('local_ignite_forum', (object)['userid' => (int)$USER->id, 'parent' => $parentid,
+        $id = (int)$DB->insert_record('local_ignite_forum', (object)['userid' => (int)$USER->id, 'parent' => $parentid, 'room' => $room,
             'title' => $parentid ? null : $title, 'topic' => $topic, 'content' => $content, 'state' => $staff ? 'visible' : 'held', 'reason' => null,
             'staff' => (int)$staff, 'pinned' => 0, 'votes' => 0, 'timecreated' => $now, 'timemodified' => $now, 'timeedited' => 0, 'edits' => 0]);
         if (!$staff) {
@@ -357,13 +389,13 @@ final class board {
         return ['status' => 'ok', 'post' => self::dress([$id => self::find($id)])[$id]];
     }
 
-    /** Pin a post as the week's prompt, in place of the one before, or unpin it. */
+    /** Pin a post as its room's prompt of the week, in place of the one before, or unpin it. */
     public static function pin(\stdClass $post, bool $on): void {
         global $DB;
         if (!self::staff() || (int)$post->parent || $post->state !== 'visible') {
             throw new \moodle_exception('notavailable', 'local_ignite_forum');
         }
-        $DB->set_field('local_ignite_forum', 'pinned', 0, ['pinned' => 1]);
+        $DB->set_field('local_ignite_forum', 'pinned', 0, ['pinned' => 1, 'room' => $post->room]);
         if ($on) {
             $DB->set_field('local_ignite_forum', 'pinned', 1, ['id' => $post->id]);
         }

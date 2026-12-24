@@ -6,7 +6,8 @@
     {{#confirmation}}
     <section class="ignite-hearths__card">
         <h2>{{#str}}confirmhearth, local_ignite, {{selectedname}}{{/str}}</h2>
-        <p>{{#str}}switchhelp, local_ignite{{/str}}</p>
+        {{#switching}}<p>{{#str}}switchhelp, local_ignite{{/str}}</p>{{/switching}}
+        {{^switching}}<p>{{#str}}joinsure, local_ignite, {{selectedname}}{{/str}} <u>{{#str}}joinfinal, local_ignite{{/str}}</u></p>{{/switching}}
         <form method="post" action="{{action}}">
             <input type="hidden" name="sesskey" value="{{sesskey}}">
             <input type="hidden" name="hearthid" value="{{selected}}">

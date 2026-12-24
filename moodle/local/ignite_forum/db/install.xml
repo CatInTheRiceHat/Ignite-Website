@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<XMLDB PATH="local/ignite_forum/db" VERSION="20261223" COMMENT="The high school forum: posts, replies, upvotes, and what waits for an adult."
+<XMLDB PATH="local/ignite_forum/db" VERSION="20261223" COMMENT="The Campfire forum: posts, replies, upvotes, and what waits for an adult."
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:noNamespaceSchemaLocation="../../../lib/xmldb/xmldb.xsd"
 >
@@ -9,6 +9,7 @@
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Who wrote it; 0 once it has been deleted."/>
         <FIELD NAME="parent" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="The post this replies to, or 0."/>
+        <FIELD NAME="room" TYPE="char" LENGTH="10" NOTNULL="true" DEFAULT="high" SEQUENCE="false" COMMENT="Who it is for: high (high schoolers) or adult (college students and adults). A reply is in the room of its post."/>
         <FIELD NAME="title" TYPE="char" LENGTH="160" NOTNULL="false" SEQUENCE="false" COMMENT="Plain text. Replies have none."/>
         <FIELD NAME="topic" TYPE="char" LENGTH="20" NOTNULL="false" SEQUENCE="false" COMMENT="The tag its writer picked, such as homework. Replies have none."/>
         <FIELD NAME="content" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="Plain text, never HTML."/>

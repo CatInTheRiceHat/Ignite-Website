@@ -517,7 +517,7 @@ namespace {
     }
 
     // The pretend site. Maya, Theo and Priya are high schoolers in a team, Sam is one without a team, Kit is in 7th grade,
-    // Nova has no grade, Robin is a co-founder, Jo is staff, and 90 is the account that Sol's safety alerts go to.
+    // Jordan is in college, Alex is an adult, Quinn chose Other, Nova has no grade, Robin is a co-founder, Jo is staff, and 90 is the account that Sol's safety alerts go to.
     defined('WWWROOT') || define('WWWROOT', 'https://learn.example');
     $fresh = !defined('IGNITE_FORUM_PREVIEW') || !is_file(IGNITE_FORUM_PREVIEW) || !filesize(IGNITE_FORUM_PREVIEW);
     $DB = new sqlite_db(defined('IGNITE_FORUM_PREVIEW') ? IGNITE_FORUM_PREVIEW : ':memory:');
@@ -531,7 +531,8 @@ namespace {
         $DB->exec('INSERT INTO user_info_field (id, shortname) VALUES (?, ?)', [7, 'grade']);
         foreach ([[1, 'Guest', 'User', 0, 'guest', '', 0], [5, 'Maya', 'Rodriguez', 501, 'maya', '10th Grade', 2], [6, 'Theo', 'Park', 0, 'theo', '11th Grade', 3],
                 [7, 'Priya', 'Nair', 507, 'priya', '9th Grade', 1], [8, 'Sam', 'Okafor', 0, 'sam', '12th Grade', 0], [9, 'Kit', 'Young', 0, 'kit', '7th Grade', 1],
-                [10, 'Nova', 'Blank', 0, 'nova', '', 2], [20, 'Robin', 'Founder', 0, 'cofounder', '', 0], [21, 'Jo', 'Helper', 0, 'jo', '', 0],
+                [10, 'Nova', 'Blank', 0, 'nova', '', 2], [11, 'Jordan', 'Lee', 0, 'jordan', 'College Sophomore', 2],
+                [12, 'Alex', 'Stone', 0, 'alex', 'Adult (not in school)', 3], [13, 'Quinn', 'Reed', 0, 'quinn', 'Other', 1], [20, 'Robin', 'Founder', 0, 'cofounder', '', 0], [21, 'Jo', 'Helper', 0, 'jo', '', 0],
                 [90, 'Ignite', 'Safety', 0, 'ignite_safety', '', 0]] as [$id, $first, $last, $picture, $username, $grade, $house]) {
             $DB->exec('INSERT INTO user (id, firstname, lastname, picture, username) VALUES (?, ?, ?, ?, ?)', [$id, $first, $last, $picture, $username]);
             if ($grade !== '') {
@@ -594,7 +595,8 @@ namespace {
         }
     }
     function row(int $id): stdClass {
-        return board::find($id);
+        global $DB;
+        return $DB->get_record('local_ignite_forum', ['id' => $id], '*', MUST_EXIST);
     }
     /** A post by someone, as it stands after Sol approved it. Returns its ID. */
     function up(int $userid, string $title, string $content = '', int $parent = 0): int {
@@ -627,7 +629,7 @@ namespace {
     }
 
     // Who may come in.
-    foreach ([[5, true, 'a 10th grader'], [8, true, 'a 12th grader with no team'], [9, false, 'a 7th grader'], [10, false, 'someone with no grade'], [1, false, 'a guest'],
+    foreach ([[5, true, 'a 10th grader'], [8, true, 'a 12th grader with no team'], [9, false, 'a 7th grader'], [10, false, 'someone with no grade'], [11, true, 'a college student'], [12, true, 'an adult'], [13, false, 'someone who chose Other'], [1, false, 'a guest'],
             [0, false, 'someone signed out'], [20, true, 'a co-founder']] as [$id, $may, $who]) {
         be($id);
         check(($may ? 'lets in ' : 'keeps out ') . $who, board::can_enter() === $may);
@@ -721,6 +723,51 @@ namespace {
     $tagged = call('post', $first, '', 'Tagged?', false, 'wins')['post']['id'];
     check('a reply has no tag', row($tagged)->topic === null);
     $DB->exec('DELETE FROM local_ignite_forum WHERE id = ?', [$tagged]);
+
+    // Two rooms that never see each other: high schoolers in one, college students and adults in the other.
+    $prompts = [];
+    be(20);
+    $prompts['high'] = call('post', 0, 'A prompt for high schoolers', '', true)['post']['id'];
+    be(11);
+    check('a college student finds a room of their own, with nothing from the high school one', board::room() === 'adult' && call('load', 'new', '', 0)['posts'] === []
+        && page::data()['room'] === 'adult' && page::data()['prompt'] === null && !str_contains(page::section(), 'My first post') && str_contains(page::intro(true), 'Network with college students and adults'));
+    check('a link, a reply, an upvote, a report, a change and a deletion do not reach across either', board::linked($first) === null && call('replies', $first)['posts'] === []
+        && call('post', $first, '', 'Hi', false)['status'] === 'gone' && refused(fn() => call('vote', $first, true)) && refused(fn() => call('report', $first, 'unkind'))
+        && refused(fn() => call('edit', $first, 'x', 'y')) && refused(fn() => call('remove', $first)) && row($first)->state === 'visible');
+    check('and asking for the other room changes nothing', call('load', 'new', '', 0, 'high')['posts'] === [] && page::data(0, 'high')['room'] === 'adult');
+    $sent = [];
+    $network = up(11, 'Anyone here work in nursing?');
+    $answered = up(12, '', 'I do! Ask me anything.', $network);
+    check('college students and adults talk in one room', row($network)->room === 'adult' && row($answered)->room === 'adult' && titles(call('load', 'new', '', 0)) === ['Anyone here work in nursing?']
+        && array_column(call('replies', $network)['posts'], 'author') === ['Alex Stone'] && notices() === ['reply:11']);
+    be(5);
+    check('a high schooler sees none of it', !in_array('Anyone here work in nursing?', titles(call('load', 'new', '', 0, 'adult')), true) && board::linked($network) === null && board::linked($answered) === null
+        && call('replies', $network)['posts'] === [] && refused(fn() => call('vote', $network, true)) && refused(fn() => call('report', $network, 'unkind')) && call('post', $network, '', 'Hi', false)['status'] === 'gone');
+    $id = call('post', 0, 'Let me in', '', false, 'random', 'adult')['post']['id'];
+    check('and cannot post into it', row($id)->room === 'high');
+    $DB->exec('DELETE FROM local_ignite_forum WHERE id = ?', [$id]);
+    be(20);
+    check('staff look at one room at a time', titles(call('load', 'new', '', 0, 'adult')) === ['Anyone here work in nursing?'] && !in_array('Anyone here work in nursing?', titles(call('load', 'new', '', 0)), true)
+        && in_array('My first post', titles(call('load', 'new', '', 0, 'high')), true) && page::data()['room'] === 'high' && page::data(0, 'nowhere')['room'] === 'high');
+    $prompts['adult'] = call('post', 0, 'A prompt for grown-ups', '', true, '', 'adult')['post']['id'];
+    check('each room has a prompt of its own', board::prompt()['id'] === $prompts['high'] && board::prompt('adult')['id'] === $prompts['adult']);
+    $from = call('post', $network, '', 'Welcome!', false, '', 'high')['post']['id'];
+    check('a staff reply stays with its post', row($from)->room === 'adult');
+    $request = ['room' => 'adult'];
+    $html = page::section();
+    check('staff can move between the two', str_contains($html, 'room=adult#forum" aria-current="true">College and Adults</a>') && str_contains($html, 'room=high#forum">High School</a>') && str_contains($html, '"room":"adult"'));
+    check('a link to a post opens its own room', str_contains(page::section($first), '"room":"high"'));
+    $request = [];
+    check('and so does one to the other room', str_contains(page::section($answered), '"room":"adult"'));
+    be(5);
+    check('a student has no such buttons', !str_contains(page::section(), 'ignite-forum__room'));
+    guard::unsure(row($network), 'Not sure.');
+    be(20);
+    check('Needs a Look says which room a post is in', str_contains(page::desk(), 'College and Adults</span>'));
+    $DB->exec("DELETE FROM local_ignite_forum WHERE room = 'adult' OR id = ?", [$prompts['high']]);
+    $DB->exec('DELETE FROM local_ignite_forum_flag');
+    $sent = [];
+    be(5);
     be(8);
     foreach (board::TOPICS as $topic) {
         get_string('topic_' . $topic, 'local_ignite_forum');

@@ -6,8 +6,9 @@ defined('MOODLE_INTERNAL') || die();
 $string['pluginname'] = 'Ignite Forum';
 $string['title'] = 'Campfire';
 $string['lead'] = 'Talk with high schoolers from every team. Share a win, ask a question or just say hi.';
+$string['lead_adult'] = 'Network with college students and adults from every team. Share a win, ask a question or just say hi.';
 $string['lead_teams'] = 'Pick your team and earn Team XP together.';
-$string['ignite_forum:manage'] = 'Settle reports, see hidden posts and pin the prompt in the high school forum';
+$string['ignite_forum:manage'] = 'Settle reports, see hidden posts and pin the prompt in the Campfire forum';
 $string['notavailable'] = 'That is not available here.';
 $string['notyourown'] = 'Someone else has to look at this one, because it is about you.';
 $string['gone'] = 'That post is no longer there.';
@@ -18,7 +19,7 @@ $string['task_remind'] = 'Remind adults about serious forum posts that are waiti
 
 // Settings.
 $string['enabled'] = 'Switch the Campfire Forum On';
-$string['enabled_desc'] = 'Adds a forum to the bottom of the Campfire page, for accounts whose Grade is 9th to 12th. Sol reads each post before anyone else sees it. While Sol is off or away, posts wait for an adult.';
+$string['enabled_desc'] = 'Adds a forum to the bottom of the Campfire page. Accounts whose Grade is 9th to 12th share one, college students and adults share another, and neither can see the other. Sol reads each post before anyone else sees it. While Sol is off or away, posts wait for an adult.';
 $string['emails'] = 'Emails to Adults';
 $string['emails_desc'] = 'With this on, the person who handles Sol\'s safety alerts and the people below get an email when something serious is posted, reminders after 6 and 12 hours, and one more when the forum locks itself after 24 hours. With this off, they only get the bell.';
 $string['adults'] = 'Other Adults to Email';
@@ -53,6 +54,9 @@ $string['why_unkind'] = 'It is unkind or hurtful.';
 $string['why_private'] = 'It shares or asks for something private.';
 $string['why_unsafe'] = 'It feels unsafe or makes me uncomfortable.';
 $string['why_photo'] = 'The person\'s photo is not okay.';
+$string['rooms'] = 'Choose a Forum';
+$string['room_high'] = 'High School';
+$string['room_adult'] = 'College and Adults';
 $string['desk_title'] = 'Needs a Look';
 $string['desk_lead'] = 'Posts that wait for an adult. Something marked Serious or May Need Help Now locks the Campfire forum if it waits 24 hours.';
 $string['desk_link'] = 'Needs a Look ({$a})';
@@ -195,10 +199,11 @@ $string['ui_error_failed'] = 'That did not go through. Check your connection and
 $string['ui_error_choose'] = 'Choose what is wrong first.';
 
 // Privacy.
-$string['privacy:posts'] = 'Posts and replies in the high school forum.';
+$string['privacy:posts'] = 'Posts and replies in the Campfire forum.';
 $string['privacy:userid'] = 'Who it is about.';
 $string['privacy:title'] = 'The title of the post.';
 $string['privacy:topic'] = 'The tag on the post';
+$string['privacy:room'] = 'Whether it is in the high school forum or the one for college students and adults.';
 $string['privacy:content'] = 'The words of the post.';
 $string['privacy:state'] = 'Whether others can see the post.';
 $string['privacy:reason'] = 'What the writer was told when a post was kept from others.';

@@ -32,7 +32,7 @@ if (!$browse && $month === '' && $data['standings']['chooseurl']) {
         } else {
             $slides = \local_ignite\hearth_ui::preview_slides($available);
             if ($slides) {
-                $PAGE->requires->js('/local/ignite/hearth-carousel.js');
+                $PAGE->requires->js(new moodle_url('/local/ignite/hearth-carousel.js', ['rev' => filemtime(__DIR__ . '/hearth-carousel.js')]));
                 $PAGE->add_body_class('ignite-campfire-choosing');
                 $template = 'local_ignite/campfire_chooser';
                 $data = $choice + ['slides' => $slides];

@@ -25,6 +25,11 @@ final class houses {
             array_flip(campfire::ids()));
     }
 
+    /** A learner's Campfire team is final. Staff still move their own account on the View As page. */
+    public static function settled(?\stdClass $current): bool {
+        return $current && in_array((int)$current->id, campfire::ids(), true);
+    }
+
     /** Idempotent assignment; the unique user key is a second line of concurrency protection. */
     public static function set_current(?int $houseid): void {
         global $DB;

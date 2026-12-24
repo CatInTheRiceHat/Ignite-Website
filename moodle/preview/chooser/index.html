@@ -34,6 +34,14 @@
                 </div>
                 <span class="sr-only visually-hidden" role="status"></span>
             </div>
+            <dialog class="hearth-sure" aria-labelledby="hearth-sure-title" aria-describedby="hearth-sure-words">
+                <h2 id="hearth-sure-title">Are You Sure?</h2>
+                <p id="hearth-sure-words"><span></span> <u>You can’t change your Campfire team after this.</u></p>
+                <form method="dialog">
+                    <button value="" class="hearth-sure__back">Go Back</button>
+                    <button value="yes"></button>
+                </form>
+            </dialog>
         </section>
     </div></div></div></div>
     <script>
@@ -46,7 +54,7 @@
         const art = '../../local/ignite/pix/campfire/';
         document.querySelector('.hearth-carousel__viewport').innerHTML = teams.map(([team, name, description]) => `
             <article class="hearth-slide hearth-slide--${team}" aria-labelledby="hearth-preview-${team}"
-                    data-previous="Previous: ${name}" data-next="Next: ${name}">
+                    data-previous="Previous: ${name}" data-next="Next: ${name}" data-sure="You’re about to join the ${name}.">
                 <div class="hearth-slide__content">
                     <div class="hearth-slide__top-border">
                         <img class="hearth-slide__crest hearth-slide__crest--top" src="${art}${team}-top.png" alt="">
@@ -59,8 +67,8 @@
                         <h3 id="hearth-preview-${team}">${name}</h3>
                         <p>${description}</p>
                     </div>
-                    <form onsubmit="return false">
-                        <button type="submit" class="hearth-slide__join">Join ${name}</button>
+                    <form>
+                        <button type="submit" class="hearth-slide__join" name="hearthid" value="${team}">Join ${name}</button>
                     </form>
                 </div>
             </article>`).join('');

@@ -68,8 +68,7 @@ final class torchboard {
         return ['id' => (int)$cm->id, 'vote' => $vote,
             // The template escapes what it prints, so names and words are handed over as plain text.
             'name' => html_entity_decode(strip_tags($cm->get_formatted_name()), ENT_QUOTES),
-            'words' => shorten_text(trim(preg_replace('/\s+/u', ' ',
-                html_entity_decode(strip_tags(str_replace('<', ' <', $words)), ENT_QUOTES))), 280),
+            ...self::words($words),
             'image' => $image, 'url' => $cm->url->out(false),
             'opens' => (int)($vote ? $record->timeopen : $record->allowsubmissionsfromdate),
             'closes' => (int)($vote ? $record->timeclose : ($record->duedate ?: $record->cutoffdate)),
@@ -78,6 +77,19 @@ final class torchboard {
             'done' => $vote ? $DB->record_exists('choice_answers', ['choiceid' => $cm->instance, 'userid' => $USER->id]) :
                 $DB->record_exists('assign_submission', ['assignment' => $cm->instance, 'userid' => $USER->id,
                     'latest' => 1, 'status' => 'submitted'])];
+    }
+
+    /**
+     * A description as plain text for its card. What is underlined at the start of it, such as the season's theme, is handed over
+     * on its own, so the card can underline it too.
+     */
+    public static function words(string $html): array {
+        $plain = static fn(string $part): string => trim(preg_replace('/\s+/u', ' ',
+            html_entity_decode(strip_tags(str_replace('<', ' <', $part)), ENT_QUOTES)));
+        $words = shorten_text($plain($html), 280);
+        $theme = preg_match('~<u>(.*?)</u>~isu', $html, $found) ? $plain($found[1]) : '';
+        return $theme !== '' && str_starts_with($words, $theme) ? ['theme' => $theme, 'words' => ltrim(substr($words, strlen($theme)))] :
+            ['theme' => '', 'words' => $words];
     }
 
     /**
@@ -135,7 +147,7 @@ final class torchboard {
     /** The card of a Match that has ended: the same card, now the vote on its entries, or saying that the vote or the winners are on their way. */
     private static function ballot(array $fact): array {
         $on = $fact['stage'] === 'vote';
-        return ['vote' => true, 'kind' => get_string('torchboard_kind_vote', 'local_ignite'),
+        return ['vote' => true, 'kind' => get_string('torchboard_kind_vote', 'local_ignite'), 'theme' => '',
             'words' => get_string(['vote' => 'ballot_words', 'soon' => 'ballot_soonwords', 'count' => 'ballot_countwords'][$fact['stage']], 'local_ignite'),
             'when' => $on ? self::text('torchboard_votedue', $fact['votecloses']) :
                 get_string($fact['stage'] === 'soon' ? 'ballot_soon' : 'ballot_counting', 'local_ignite'), 'prize' => '',

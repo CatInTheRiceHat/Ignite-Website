@@ -1,4 +1,4 @@
-/* The high school forum on the Campfire page. Three teams, one fire. */
+/* The forum on the Campfire page. Three teams, one fire. */
 /* The staff page fills the window, as the Shop and Matches do: no side padding, no page heading, nothing under it. */
 /* Each rule is written to outrank the theme rule it replaces, whichever stylesheet loads first. */
 html body.ignite-forum-page #page.drawers { padding-inline: 0; background: none; }
@@ -75,8 +75,12 @@ body.ignite-forum-page { overscroll-behavior: none; }
 /* A card that is a single line of words is a paragraph, which has no padding above. */
 .ignite-forum p.ignite-forum__card { padding: 1.25rem 1.5rem; }
 .ignite-forum__list { display: grid; gap: 1rem; }
-/* The way to the staff page, for staff only. */
-.ignite-forum__staff { display: flex; justify-content: flex-end; margin-bottom: 1rem !important; }
+/* For staff only: which of the two rooms they are in, and the way to the staff page. */
+.ignite-forum__staff { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; margin-bottom: 1rem; }
+.ignite-forum__rooms { display: flex; flex-wrap: wrap; gap: .5rem; }
+.ignite-forum a.ignite-forum__room { padding: .4rem 1.1rem; border-radius: 2rem; background: #fff; color: #1a1a2e; font-weight: 700; text-decoration: none; }
+.ignite-forum a.ignite-forum__room:hover { background: #fff1e4; }
+.ignite-forum a.ignite-forum__room[aria-current] { background: #f07b2a; color: #fff; }
 .ignite-forum :is(h2, h3) { color: #1a1a2e; font: 700 1.25rem/1.35 Poppins, system-ui, sans-serif; overflow-wrap: anywhere; }
 #ignite-forum .ignite-forum__card > h3 { margin-top: .75rem; }
 .ignite-forum__by { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .75rem; }

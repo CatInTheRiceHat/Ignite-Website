@@ -265,6 +265,19 @@
 .hearth-carousel button:focus-visible { outline: 3px solid #214f9b; outline-offset: 2px; }
 /* The arrow keys put focus on the cards as a whole; the card in front already shows where you are, so it gets no ring. */
 .hearth-carousel .hearth-carousel__viewport:is(:focus, :focus-visible) { outline: 0; box-shadow: none; }
+/* Joining is asked about once more, in a box like the one on the Matches vote. */
+.hearth-sure { width: min(26rem, calc(100vw - 2rem)); margin: auto; padding: 2rem 1.5rem; border: 0; border-radius: 1.25rem; background: #fff; color: #352b29; font: 400 1rem/1.5 Nunito, system-ui, sans-serif; text-align: center; }
+.hearth-sure::backdrop { background: rgb(0 0 0 / .55); }
+.hearth-sure h2 { margin: 0; color: inherit; font: 700 1.5rem/1.3 Poppins, system-ui, sans-serif; }
+.hearth-sure p { margin: .5rem 0 0; text-wrap: balance; }
+/* The underlined sentence starts on a line of its own, so its first word is never left behind. */
+.hearth-sure u { display: inline-block; }
+.hearth-sure form { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 1.5rem; }
+.hearth-sure button { min-height: 3.25rem; padding: .6rem 1.5rem; border: 2px solid var(--button); border-radius: .7rem; background: var(--button); color: inherit; font: 700 1.25rem/1.4 Nunito, sans-serif; cursor: pointer; }
+.hearth-sure button:hover { filter: brightness(1.06); }
+.hearth-sure .hearth-sure__back { border-color: #352b29; background: #fff; }
+.hearth-sure .hearth-sure__back:hover { background: #fff8f0; filter: none; }
+.hearth-sure button:focus-visible { outline: 3px solid #214f9b; outline-offset: 2px; }
 @media (min-width: 601px) {
     /* Fit the landscape illustration while leaving room for the description and Join action. */
     .hearth-carousel { --hearth-width: clamp(46rem, calc(155svh - 18rem), 85rem); column-gap: .5rem; max-width: var(--hearth-width); }

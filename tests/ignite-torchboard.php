@@ -110,6 +110,10 @@ namespace {
         }
     };
 
+    function shorten_text(string $text, int $ideal): string {
+        return mb_strlen($text) <= $ideal ? $text : mb_substr($text, 0, $ideal - 3) . '...';
+    }
+
     function userdate(int $time, string $format): string {
         return date(strtr($format, ['%B' => 'F', '%d' => 'j', ' at ' => ' \\a\\t ', '%I' => 'g', '%M' => 'i', '%p' => 'A', '%Y' => 'Y']), $time);
     }
@@ -128,11 +132,11 @@ namespace {
 
     $now = strtotime('2026-12-26 10:00');
     $make = static function(int $id, string $name, string $opens, string $closes, array $more = []): array {
-        return $more + ['pick' => false, 'id' => $id, 'vote' => false, 'name' => $name, 'words' => '', 'image' => '', 'url' => "#$id",
+        return $more + ['pick' => false, 'id' => $id, 'vote' => false, 'name' => $name, 'theme' => '', 'words' => '', 'image' => '', 'url' => "#$id",
             'opens' => $opens ? strtotime($opens) : 0, 'closes' => $closes ? strtotime($closes) : 0, 'done' => false];
     };
     $hoodie = $make(1, 'The Hoodie Match', '2026-12-25', '2027-02-28 23:59', ['image' => 'hoodie',
-        'words' => 'Draw your best idea for the next Ignite hoodie, on paper or on a screen, and send us a picture of it. Votes are counted from students and staff. 1st place gets the hoodie and 250 Embers, 2nd gets 150, 3rd gets 100, and everyone else who enters gets 50.']);
+        ...\local_ignite\torchboard::words('<div><p><u>This winter’s theme is Northern Lights.</u> Draw your best hoodie idea for it, on paper or on a screen, and send us a picture. Votes are counted from students and staff. 1st place gets the hoodie and 250 Embers, 2nd gets 150, 3rd gets 100, and everyone else who enters gets 50.</p><p><img src="x" alt=""></p></div>')]);
     $sticker = $make(2, 'Draw a Sol Sticker', '', '2027-01-10 23:59', ['words' => 'What is Sol up to today? Draw it and we’ll turn the winner into a sticker.']);
     $soon = $make(3, 'Weekend Hackathon', '2027-02-05 17:00', '2027-02-07 17:00', ['words' => 'Build something in one weekend, on your own or with friends.']);
     $always = $make(4, 'Teach Us Something', '', '');
@@ -215,6 +219,11 @@ namespace {
     $by = array_map(static fn(array $match): array => ['when' => str_replace("\u{A0}", ' ', $match['when'])] + $match, $by);
     check($by[1]['when'] === 'Enter by February 28 at 11:59 PM PT' && $by[1]['action'] === 'Enter Match' && !$by[1]['quiet'], 'An open challenge gives its deadline and asks for an entry');
     check($by[3]['when'] === 'Opens February 5 at 5:00 PM PT' && $by[3]['action'] === 'See Match' && $by[3]['quiet'], 'One still to open says when, and does not ask for an entry');
+    check($by[1]['theme'] === 'This winter’s theme is Northern Lights.' && str_starts_with($by[1]['words'], 'Draw your best') && str_ends_with($by[1]['words'], 'enters gets 50.'),
+        'What is underlined at the start of a description is handed over on its own, and the rest is all there');
+    $words = \local_ignite\torchboard::words(...);
+    check($words('<p>Draw a <u>big</u> hoodie &amp; send it.</p>') === ['theme' => '', 'words' => 'Draw a big hoodie & send it.'] &&
+        $words('<p>Draw.</p>') === ['theme' => '', 'words' => 'Draw.'] && $words('') === ['theme' => '', 'words' => ''], 'Any other description is plain words, as before');
     check($by[4]['when'] === 'Open Now', 'A challenge with no dates is open');
     check($by[7]['when'] === 'Vote by December 31 at 11:59 PM PT' && $by[7]['action'] === 'Cast Vote', 'A vote asks for a vote');
     check($by[1]['prize'] === 'Win 50 to 250 Embers' && $by[3]['prize'] === 'Win 50 to 250 Embers' && $by[7]['prize'] === '',
@@ -230,6 +239,8 @@ namespace {
     check(array_column($ballots['open'], 'id') === [13, 11, 12, 1] && array_column($ballots['past'], 'id') === [5],
         'A Match that has ended stays on the board as a vote until first place is given');
     [$over, $on, $before] = $ballots['open'];
+    check(\local_ignite\torchboard::board([['stage' => 'vote', 'voted' => false, 'votecloses' => $now] + $hoodie], [], $hoodie['closes'])['open'][0]['theme'] === '',
+        'Once a Match is up for the vote its card no longer gives the theme');
     check([$on['vote'], $on['kind'], $on['name'], str_replace("\u{A0}", ' ', $on['when']), $on['action'], $on['quiet'], $on['prize'], $on['url']] ===
         [true, 'Vote', 'The Tote Match', 'Vote by January 8 at 11:59 PM PT', 'Cast Vote', false, '', '/local/ignite/ballot.php'], 'Its card asks for a vote and leads to the entries');
     check([$before['vote'], $before['when'], $before['action'], $before['quiet'], $before['url']] === [true, 'Voting Opens Soon', 'See Match', true, '#12'],

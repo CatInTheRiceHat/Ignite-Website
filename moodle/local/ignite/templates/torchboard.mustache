@@ -4,7 +4,7 @@
     Example context (json):
     {"title":"The Torchboard","lead":"Pick a challenge and send in your entry.","staff":[{"label":"Pin a New Challenge","url":"#"}],
      "opentitle":"Open Challenges","empty":"",
-     "open":[{"id":1,"vote":false,"kind":"Challenge","name":"Design the Next Ignite Hoodie","words":"Draw a design.","image":"","url":"#",
+     "open":[{"id":1,"vote":false,"kind":"Challenge","name":"Design the Next Ignite Hoodie","theme":"This winter’s theme is Northern Lights.","words":"Draw a design.","image":"","url":"#",
       "when":"Enter by January 31","status":"","prize":"Win 50 to 250 Embers","action":"Enter Challenge","quiet":false,"extra":false}],
      "openmore":false,"previous":"Previous Matches","next":"Next Matches","pageof":"Page # of 1",
      "haspast":true,"pasttitle":"Past Challenges","past":[{"id":2,"name":"Name Our Mascot","url":"#","when":"Ended December 1","pick":false,"extra":false}],
@@ -34,7 +34,7 @@
                         <div class="ignite-torchboard__words">
                             <p class="ignite-torchboard__tags"><span>{{kind}}</span>{{#status}}<strong>{{status}}</strong>{{/status}}{{#prize}}<span class="ignite-torchboard__prize"><svg viewBox="0 0 138 160" aria-hidden="true"><image href="{{ember}}" width="138" height="160"/></svg>{{prize}}</span>{{/prize}}</p>
                             <h3 id="ignite-torchboard-{{id}}">{{name}}</h3>
-                            <p class="ignite-torchboard__about">{{words}}</p>
+                            <p class="ignite-torchboard__about">{{#theme}}<u>{{theme}}</u> {{/theme}}{{words}}</p>
                             <p class="ignite-torchboard__when">{{when}}</p>
                             <a class="ignite-torchboard__go{{#quiet}} ignite-torchboard__go--quiet{{/quiet}}" href="{{url}}" aria-describedby="ignite-torchboard-{{id}}">{{action}}</a>
                             {{#staffpick}}<a class="ignite-torchboard__pick" href="{{url}}">{{label}}</a>{{/staffpick}}

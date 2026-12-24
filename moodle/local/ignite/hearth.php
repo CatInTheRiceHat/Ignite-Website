@@ -13,6 +13,7 @@ $PAGE->requires->css('/local/ignite/passport.css');
 $house = \local_ignite\houses::get_current();
 $challenge = \local_ignite\challenges::current();
 $data = ['house' => $house ? \local_ignite\hearth_ui::identity($house) : null,
+    'canswitch' => !\local_ignite\houses::settled($house),
     'chooseurl' => (new moodle_url('/local/ignite/choosehearth.php', ['returnurl' => '/local/ignite/hearth.php']))->out(false),
     'homeurl' => (new moodle_url('/local/ignite/index.php'))->out(false),
     'coursesurl' => (new moodle_url('/course/index.php'))->out(false)];

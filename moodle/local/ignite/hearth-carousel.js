@@ -106,6 +106,31 @@ for (const carousel of document.querySelectorAll('.hearth-carousel')) {
         touchStart = null;
     });
     viewport.addEventListener('touchcancel', () => { touchStart = null; });
+    // Joining is asked about once more, and sent only after a yes.
+    const sure = carousel.parentElement.querySelector('.hearth-sure');
+    let joining;
+    viewport.addEventListener('submit', event => {
+        event.preventDefault();
+        joining = event.target.querySelector('.hearth-slide__join');
+        const slide = joining.closest('.hearth-slide');
+        // The box's Join button wears the team's own color, like the one on its card.
+        sure.style.setProperty('--button', getComputedStyle(slide).getPropertyValue('--button'));
+        sure.querySelector('p span').textContent = slide.dataset.sure;
+        sure.querySelector('[value="yes"]').textContent = joining.textContent;
+        sure.returnValue = '';
+        sure.showModal();
+    });
+    sure.addEventListener('close', () => {
+        if (sure.returnValue !== 'yes') {
+            return;
+        }
+        const fields = Object.entries({ firstjoin: 1, [joining.name]: joining.value }).map(([name, value]) =>
+            Object.assign(document.createElement('input'), { type: 'hidden', name, value }));
+        joining.form.append(...fields);
+        joining.form.submit();
+        // Coming back to this page must ask again.
+        fields.forEach(field => field.remove());
+    });
     window.addEventListener('pageshow', () => show(0));
     carousel.classList.add('hearth-carousel--coverflow');
     show(0);
