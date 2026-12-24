@@ -1355,7 +1355,17 @@ namespace {
     $DB->put('local_ignite_sol_msg', ['id' => 71, 'thread' => 70, 'courseid' => 11, 'userid' => 5, 'mode' => 'ask', 'question' => 'I feel sad',
         'selection' => null, 'answer' => 'I am sorry.', 'concern' => 'support', 'status' => 'ok']);
     check('a chat with a worry in it stays closed on a phone others may use', \local_ignite_sol\past::open(70, 11, 5) === []);
-    unset($config['pastchats'], $config['progress']);
+    unset($DB->tables['local_ignite_sol_msg'][71]);
+    \local_ignite_sol\memory::choose(false);
+    check('a student who turns Sol\'s memory off has their past chats closed', \local_ignite_sol\past::open(70, 11, 5) === []
+        && \local_ignite_sol\past::chats(11, 5) === []);
+    \local_ignite_sol\memory::choose(true);
+    check('and open again when they turn it on', count(\local_ignite_sol\past::open(70, 11, 5)) === 1);
+    $config['pastchats'] = 0;
+    check('there is no switch when staff have both parts off', !\local_ignite_sol\memory::offered());
+    $config['progress'] = 1;
+    check('and there is with either on', \local_ignite_sol\memory::offered());
+    unset($config['pastchats'], $config['progress'], $preferences['local_ignite_sol_memory']);
     $USER = $before;
 
     // Labels that pages build from a name: a missing one shows as a warning on a staff page.

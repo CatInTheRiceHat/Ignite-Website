@@ -36,4 +36,12 @@ $functions = [
         'ajax' => true,
         'capabilities' => 'local/ignite_sol:use',
     ],
+    'local_ignite_sol_memory' => [
+        'classname' => 'local_ignite_sol\external\memory',
+        'methodname' => 'execute',
+        'description' => 'Turn Sol\'s memory on or off for the signed-in student.',
+        'type' => 'write',
+        'ajax' => true,
+        'capabilities' => 'local/ignite_sol:use',
+    ],
 ];
