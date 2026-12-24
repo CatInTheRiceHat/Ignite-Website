@@ -78,7 +78,7 @@ describe('starter templates', () => {
     expect(first.html).toContain('https://ignitefindyourfire.org/email/Launch.jpg');
     const second = renderEmail(starter('course-opening'), { audience: 'student', tokens: 'merge', values: elaine.values });
     expect(second.subject).toBe('Ignite is live! Your first course is waiting');
-    expect(second.text).toContain('Open Week 1, flip through the slideshow, and play the Kahoot.');
+    expect(second.text).toContain('Open Week 1 and try the first activity.');
     expect(second.html).toContain('https://ignitefindyourfire.org/email/Release.jpg');
     const welcome = renderEmail(starter('student-onboarding'), { audience: 'student', tokens: 'merge', values: elaine.values });
     expect(welcome.html).toContain('https://ignitefindyourfire.org/email/Student%20Welcome.jpg');

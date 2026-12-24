@@ -228,10 +228,10 @@ const starters: Starter[] = [
       button('Create my free account', '{{account_setup_link}}', { variant: 'outline' }),
       callout({
         title: 'Not sure where to begin?',
-        html: paragraphs('Open Week 1, flip through the slideshow, and play the Kahoot. It’s the fastest way to get hooked.'),
+        html: paragraphs('Open Week 1 and try the first activity. It’s the fastest way to get hooked.'),
       }),
       text('<strong>Meet Sol:</strong> Ignite’s flame mascot is also your AI learning helper. Hand in your work and Sol gives you feedback on it.'),
-      text('This is just the beginning. More courses are coming in the new year, and your feedback will shape every one of them. Tell us what you love and what we can do better!'),
+      text('This is just the beginning. Six more courses open on January 15, and your feedback will shape every one of them. Tell us what you love and what we can do better!'),
       text(`Happy holidays, and welcome to Ignite!<br>${SIGN_OFF}`),
       end(),
       footer(REASON.preEnrolled),
