@@ -34,7 +34,7 @@ export default function ThankYou() {
     </header>
 
     <section className="thank-you-content" aria-labelledby="thank-you-title">
-      <h1 id="thank-you-title">Your account is ready</h1>
+      <h1 id="thank-you-title">Your account is ready!</h1>
       <p>Welcome to Ignite! {open ? 'Choose your first course and start with Week 1.' : `Our first six courses open ${COURSE_LAUNCH_DAY}. Come back then to choose one and start with Week 1.`}</p>
       <div className="thank-you-next">
         <p>If you get stuck, ask Sol, the AI mentor inside every course. You can also write to us at <a href="mailto:contact@ignitefindyourfire.org">contact@ignitefindyourfire.org</a>.</p>
