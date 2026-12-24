@@ -25,7 +25,14 @@ export default function HomeHero({ play }: { play: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const camp = useRef<Camp | null>(null);
   const [scene, setScene] = useState<'loading' | '3d' | 'painted'>('loading');
+  const mayLight = useRef(false);
   const state = still || (play && scene !== 'loading') ? 'lit' : 'dark';
+
+  // The camp can finish loading before or after the title appears, so both of them light the fire.
+  useEffect(() => {
+    mayLight.current = state === 'lit';
+    if (mayLight.current) camp.current?.light();
+  }, [state]);
 
   useEffect(() => {
     if (still) { setScene('painted'); return; }
@@ -34,7 +41,9 @@ export default function HomeHero({ play }: { play: boolean }) {
     const late = window.setTimeout(() => setScene((now) => (now === 'loading' ? '3d' : now)), 3500);
     void import('./campScene').then(({ createCamp }) => {
       if (left || !canvas.current) return;
-      camp.current = createCamp(canvas.current, () => setScene('3d'));
+      camp.current = createCamp(canvas.current);
+      if (mayLight.current) camp.current.light();
+      setScene('3d');
     }).catch(() => { if (!left) setScene('painted'); });
     return () => {
       left = true;
@@ -43,7 +52,6 @@ export default function HomeHero({ play }: { play: boolean }) {
       camp.current = null;
     };
   }, [still]);
-  useEffect(() => { if (state === 'lit' && scene === '3d') camp.current?.light(); });
   useMotionValueEvent(scrollYProgress, 'change', (amount) => camp.current?.scroll(amount));
   return (
     <motion.section ref={section} initial={still ? false : 'dark'} animate={state} className="relative isolate flex min-h-[max(38rem,calc(100svh-9rem))] md:min-h-[max(34rem,calc(100svh-9rem))] flex-col items-center justify-between overflow-hidden bg-[#1b1645] px-4 pb-24 pt-7 text-center md:pb-8 md:pt-7">

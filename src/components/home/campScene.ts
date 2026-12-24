@@ -1,7 +1,7 @@
 import {
-  AdditiveBlending, AmbientLight, BackSide, BufferAttribute, BufferGeometry, CanvasTexture, Color, ConeGeometry, CylinderGeometry,
-  DirectionalLight, DodecahedronGeometry, DoubleSide, FogExp2, Group, InstancedMesh, MathUtils, Mesh, MeshBasicMaterial,
-  MeshLambertMaterial, NormalBlending, Object3D, PerspectiveCamera, PlaneGeometry, PointLight, Points, Quaternion, Raycaster, Scene, ShaderMaterial,
+  AdditiveBlending, AmbientLight, BackSide, BufferAttribute, BufferGeometry, CanvasTexture, CircleGeometry, Color, CylinderGeometry,
+  DirectionalLight, DoubleSide, ExtrudeGeometry, FogExp2, Group, InstancedMesh, LatheGeometry, MathUtils, Mesh, MeshBasicMaterial,
+  MeshLambertMaterial, NormalBlending, Object3D, PerspectiveCamera, PlaneGeometry, PointLight, Points, Quaternion, Raycaster, Scene, ShaderMaterial, Shape, ShapeGeometry,
   SphereGeometry, Sprite, SpriteMaterial, SRGBColorSpace, TextureLoader, Vector2, Vector3, WebGLRenderer,
 } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -31,25 +31,19 @@ function paint(geometry: BufferGeometry, pick: (x: number, y: number, z: number)
   return geometry;
 }
 
-/** One pine: five skirts of branches, light at the edges and dark underneath. */
-function pine() {
+/** One pine: five soft skirts of branches, light at the edges and dark underneath. */
+function pine(sides: number) {
   const dark = new Color(color.pine);
   const light = new Color(color.pineTip);
-  const parts: BufferGeometry[] = [paint(new CylinderGeometry(0.13, 0.2, 1, 7).translate(0, 0.4, 0), () => new Color('#4a2f28'))];
+  const parts: BufferGeometry[] = [paint(new CylinderGeometry(0.13, 0.2, 1, sides).translate(0, 0.4, 0), () => new Color('#4a2f28'))];
   for (let i = 0; i < 5; i++) {
-    const radius = 1.45 - i * 0.26;
-    const cone = new ConeGeometry(radius, 1.55, 11, 2, false).translate(0, 1.35 + i * 0.78, 0);
-    const position = cone.getAttribute('position');
-    for (let v = 0; v < position.count; v++) {
-      const angle = Math.atan2(position.getZ(v), position.getX(v));
-      const reach = Math.hypot(position.getX(v), position.getZ(v)) / radius;
-      const ragged = 1 + 0.16 * reach * Math.sin(angle * 5 + i * 1.9);
-      position.setXYZ(v, position.getX(v) * ragged, position.getY(v) - reach * 0.12 * Math.cos(angle * 5 + i), position.getZ(v) * ragged);
-    }
-    cone.computeVertexNormals();
-    parts.push(paint(cone, (x, _y, z) => dark.clone().lerp(light, Math.min(1, Math.hypot(x, z) / radius) * 0.75)));
+    const radius = 1.45 - i * 0.25;
+    // From under the branches, around a rounded lip, up to a soft tip.
+    const outline = [[0.02, 0.2], [0.7, 0.05], [0.93, 0], [1, 0.05], [0.97, 0.14], [0.78, 0.4], [0.5, 0.8], [0.24, 1.24], [0.1, 1.5], [0.04, 1.57], [0, 1.58]];
+    const skirt = new LatheGeometry(outline.map(([x, y]) => new Vector2(x * radius, y)), sides).translate(0, 0.6 + i * 0.78, 0);
+    parts.push(paint(skirt, (x, _y, z) => dark.clone().lerp(light, Math.min(1, Math.hypot(x, z) / radius) * 0.75)));
   }
-  return mergeGeometries(parts.map((part) => (part.index ? part.toNonIndexed() : part)))!;
+  return mergeGeometries(parts)!;
 }
 
 function glowTexture() {
@@ -98,7 +92,7 @@ export interface Camp {
 }
 
 /** Builds the camp inside `canvas`. The fire stays unlit until `light` is called. Throws when the browser has no WebGL. */
-export function createCamp(canvas: HTMLCanvasElement, onReady: () => void): Camp {
+export function createCamp(canvas: HTMLCanvasElement): Camp {
   const small = window.innerWidth < 768;
   const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.outputColorSpace = SRGBColorSpace;
@@ -152,12 +146,16 @@ export function createCamp(canvas: HTMLCanvasElement, onReady: () => void): Camp
 
   // Forest
   const treeCount = small ? 220 : 470;
-  const trees = new InstancedMesh(pine(), new MeshLambertMaterial({ vertexColors: true }), treeCount);
+  const nearCount = 34;
+  const leaves = new MeshLambertMaterial({ vertexColors: true });
+  // Round trees up front. The ones far away can be simpler.
+  const front = new InstancedMesh(pine(small ? 24 : 36), leaves, nearCount);
+  const back = new InstancedMesh(pine(small ? 10 : 14), leaves, treeCount - nearCount);
   const helper = new Object3D();
   let planted = 0;
   for (let tries = 0; planted < treeCount && tries < 9000; tries++) {
     // The first few frame the clearing. The rest fill the hills behind it.
-    const near = planted < 34;
+    const near = planted < nearCount;
     const x = near ? (random() - 0.5) * 46 : (random() - 0.5) * 170;
     const z = near ? 6 - random() * 24 : -8 - random() * 100;
     const away = Math.hypot(x + 1, z - 1);
@@ -169,13 +167,15 @@ export function createCamp(canvas: HTMLCanvasElement, onReady: () => void): Camp
     helper.rotation.set((random() - 0.5) * 0.07, random() * Math.PI * 2, (random() - 0.5) * 0.07);
     helper.scale.set(size * 0.95, size * (1 + random() * 0.35), size * 0.95);
     helper.updateMatrix();
-    trees.setMatrixAt(planted, helper.matrix);
-    trees.setColorAt(planted, new Color().setHSL(0.45 + random() * 0.1, 0.1 + random() * 0.18, 0.72 + random() * 0.25));
+    const trees = near ? front : back;
+    const index = near ? planted : planted - nearCount;
+    trees.setMatrixAt(index, helper.matrix);
+    trees.setColorAt(index, new Color().setHSL(0.45 + random() * 0.1, 0.1 + random() * 0.18, 0.72 + random() * 0.25));
     planted++;
   }
-  trees.count = planted;
-  trees.frustumCulled = false;
-  scene.add(trees);
+  back.count = Math.max(0, planted - nearCount);
+  front.frustumCulled = back.frustumCulled = false;
+  scene.add(front, back);
 
   // Camp
   const camp = new Group();
@@ -183,7 +183,13 @@ export function createCamp(canvas: HTMLCanvasElement, onReady: () => void): Camp
   const cut = new MeshLambertMaterial({ color: '#d79a63' });
   const log = (from: Vector3, to: Vector3, radius: number) => {
     const length = from.distanceTo(to);
-    const mesh = new Mesh(new CylinderGeometry(radius, radius * 1.06, length, 18), [bark, cut, cut]);
+    const lip = radius * 0.16;
+    const outline = [[radius - lip, -length / 2], [radius - lip * 0.3, -length / 2 + lip * 0.3], [radius, -length / 2 + lip], [radius, length / 2 - lip], [radius - lip * 0.3, length / 2 - lip * 0.3], [radius - lip, length / 2]];
+    const mesh = new Mesh(new LatheGeometry(outline.map(([x, y]) => new Vector2(x, y)), 40), bark);
+    for (const end of [1, -1]) {
+      const cap = new Mesh(new CircleGeometry(radius - lip, 40).rotateX(-end * Math.PI / 2).translate(0, (end * length) / 2, 0), cut);
+      mesh.add(cap);
+    }
     mesh.position.copy(from).lerp(to, 0.5);
     mesh.quaternion.copy(new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), to.clone().sub(from).normalize()));
     camp.add(mesh);
@@ -194,29 +200,34 @@ export function createCamp(canvas: HTMLCanvasElement, onReady: () => void): Camp
     const angle = (i / 5) * Math.PI * 2 + 0.4;
     log(new Vector3(FIRE.x + Math.cos(angle) * 0.78, 0.1, Math.sin(angle) * 0.78), new Vector3(FIRE.x - Math.cos(angle) * 0.12, 0.5, -Math.sin(angle) * 0.12), 0.115);
   }
-  const stone = new MeshLambertMaterial({ color: '#b59a8c', flatShading: true });
+  const stone = new MeshLambertMaterial({ color: '#b59a8c' });
   for (let i = 0; i < 13; i++) {
     const angle = (i / 13) * Math.PI * 2;
-    const mesh = new Mesh(new DodecahedronGeometry(0.21 + random() * 0.08, 0), stone);
+    const mesh = new Mesh(new SphereGeometry(0.22 + random() * 0.07, 28, 20), stone);
     mesh.position.set(FIRE.x + Math.cos(angle) * 1.12, 0.13, Math.sin(angle) * 1.12);
-    mesh.rotation.set(random() * 3, random() * 3, 0);
-    mesh.scale.y = 0.8;
+    mesh.rotation.set(0, random() * 3, (random() - 0.5) * 0.3);
+    mesh.scale.set(1 + random() * 0.25, 0.78, 0.9 + random() * 0.15);
     camp.add(mesh);
   }
-  // The tent: two sloping sides, a back and a dark doorway.
+  // The tent: one thick, rounded piece of cloth with a dark doorway that curves open.
   const tent = new Group();
-  const face = (points: number[][], tint: string, basic = false) => {
-    const flat = points.length === 4 ? [points[0], points[1], points[2], points[0], points[2], points[3]] : points;
-    const shape = new BufferGeometry().setAttribute('position', new BufferAttribute(new Float32Array(flat.flat()), 3));
-    shape.computeVertexNormals();
-    tent.add(new Mesh(shape, basic ? new MeshBasicMaterial({ color: tint, side: DoubleSide }) : new MeshLambertMaterial({ color: tint, side: DoubleSide })));
+  const cloth = (points: [number, number][], round: number) => {
+    // A shape with its corners rounded off.
+    const shape = new Shape();
+    points.forEach((point, i) => {
+      const corner = new Vector2(...point);
+      const before = new Vector2(...points[(i + points.length - 1) % points.length]).sub(corner).setLength(round).add(corner);
+      const after = new Vector2(...points[(i + 1) % points.length]).sub(corner).setLength(round).add(corner);
+      if (i) shape.lineTo(before.x, before.y); else shape.moveTo(before.x, before.y);
+      shape.quadraticCurveTo(corner.x, corner.y, after.x, after.y);
+    });
+    return shape.closePath();
   };
-  face([[-1.75, 0, 1.6], [0, 2.7, 1.45], [0, 2.7, -1.7], [-1.75, 0, -1.85]], color.tent);
-  face([[1.75, 0, 1.6], [0, 2.7, 1.45], [0, 2.7, -1.7], [1.75, 0, -1.85]], color.tent);
-  face([[-1.75, 0, 1.6], [0, 2.7, 1.45], [-0.62, 0, 1.62]], '#f28b45');
-  face([[1.75, 0, 1.6], [0, 2.7, 1.45], [0.62, 0, 1.62]], '#f28b45');
-  face([[-1.75, 0, -1.85], [0, 2.7, -1.7], [1.75, 0, -1.85]], '#8f3d20');
-  face([[-0.7, 0.01, 1.35], [0, 2.5, 1.35], [0.7, 0.01, 1.35]], '#3a1a22', true);
+  const body = new ExtrudeGeometry(cloth([[-1.75, 0], [1.75, 0], [0, 2.75]], 0.24), { depth: 3, bevelEnabled: true, bevelSize: 0.1, bevelThickness: 0.1, bevelSegments: 6, curveSegments: 14 }).translate(0, 0.06, -1.6);
+  tent.add(new Mesh(body, [new MeshLambertMaterial({ color: '#f28b45' }), new MeshLambertMaterial({ color: color.tent })]));
+  const door = new Shape().moveTo(-0.72, 0);
+  door.quadraticCurveTo(-0.22, 0.9, 0, 2.15).quadraticCurveTo(0.22, 0.9, 0.72, 0).closePath();
+  tent.add(new Mesh(new ShapeGeometry(door, 24).translate(0, 0.02, 1.515), new MeshBasicMaterial({ color: '#3a1a22' })));
   tent.position.set(-6.9, 0, -2.6);
   tent.rotation.y = 0.55;
   tent.scale.setScalar(1.12);
@@ -259,7 +270,7 @@ export function createCamp(canvas: HTMLCanvasElement, onReady: () => void): Camp
   const othersLook = new ShaderMaterial({
     transparent: true, depthWrite: false, blending: AdditiveBlending,
     uniforms: { time: { value: 0 }, spread: { value: 0 }, scale: { value: 600 }, map: { value: glow } },
-    vertexShader: 'attribute float wait; attribute float size; uniform float time; uniform float spread; uniform float scale; varying float vShow; void main(){ float on = smoothstep(wait, wait + .06, spread); vShow = on * (.82 + .18 * sin(time * 5. + wait * 90.)); vec4 p = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * p; gl_PointSize = scale * size * (1. + (1. - smoothstep(wait + .06, wait + .2, spread)) * .9) * 3.6 / -p.z; }',
+    vertexShader: 'attribute float wait; attribute float size; uniform float time; uniform float spread; uniform float scale; varying float vShow; void main(){ float on = smoothstep(wait, wait + .06, spread); vShow = on * (.82 + .18 * sin(time * 5. + wait * 90.)); vec4 p = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * vec4(p.xyz * (1. - 3.5 / length(p.xyz)), 1.); gl_PointSize = scale * size * (1. + (1. - smoothstep(wait + .06, wait + .2, spread)) * .9) * 3.6 / -p.z; }',
     fragmentShader: 'uniform sampler2D map; varying float vShow; void main(){ float a = texture2D(map, gl_PointCoord).a; vec3 c = mix(vec3(.95,.38,.1), vec3(1.,.88,.58), smoothstep(.45, .95, a)); gl_FragColor = vec4(c, a * vShow); }',
   });
   const otherFires = new Points(others, othersLook);
@@ -288,8 +299,8 @@ export function createCamp(canvas: HTMLCanvasElement, onReady: () => void): Camp
 
   // Camera
   const target = new Vector3();
-  const from = new Vector3(FIRE.x + 0.4, 0.75, 3.4);
-  const fromLook = new Vector3(FIRE.x, 0.95, 0);
+  const from = new Vector3(FIRE.x + 0.5, 1.9, 11.5);
+  const fromLook = new Vector3(FIRE.x + 0.5, 2.2, 0);
   const to = new Vector3();
   const toLook = new Vector3();
   const pointer = new Vector2();
@@ -314,7 +325,7 @@ export function createCamp(canvas: HTMLCanvasElement, onReady: () => void): Camp
     othersLook.uniforms.scale.value = height * renderer.getPixelRatio() * 0.62;
   };
 
-  let started = -1;
+  let started: number | null = null;
   let scrolled = 0;
   let last = 0;
   let clock = 0;
@@ -325,33 +336,35 @@ export function createCamp(canvas: HTMLCanvasElement, onReady: () => void): Camp
   const draw = (now: number) => {
     frame = 0;
     if (gone) return;
-    const step = Math.min((now - last) / 1000, 0.3);
+    // The browser's frame time can be a moment before the time we last noted, so never step backward.
+    const step = MathUtils.clamp((now - last) / 1000, 0, 0.3);
     last = now;
     // On a slow computer or phone, draw fewer pixels so it stays smooth.
     slow = step > 0.032 ? slow + 1 : Math.max(0, slow - 1);
-    if (slow > 24 && sharpest > 0.75) { sharpest = Math.max(0.75, Math.min(sharpest, window.devicePixelRatio) - 0.5); slow = 0; resize(); }
+    // Never so few that the edges look rough.
+    if (slow > 40 && Math.min(sharpest, window.devicePixelRatio) > 1.5) { sharpest = 1.5; slow = 0; resize(); }
     clock += step;
-    const since = started < 0 ? 0 : clock - started;
-    const catching = started < 0 ? 0 : ease(since / 0.9);
+    const since = started === null ? 0 : clock - started;
+    const catching = started === null ? 0 : ease(since / 0.9);
     const flicker = 0.9 + 0.07 * Math.sin(clock * 9.1) + 0.06 * Math.sin(clock * 14.7 + 1) + 0.04 * Math.sin(clock * 23.3);
     // A bright burst as the fire catches, then a steady glow.
-    const burst = started < 0 ? 0 : Math.exp(-((since - 0.65) ** 2) / 0.09) * 0.9;
+    const burst = started === null ? 0 : Math.exp(-((since - 0.65) ** 2) / 0.09) * 0.9;
     fire.intensity = catching * (40 * flicker + burst * 55);
     halo.material.opacity = catching * (0.42 * flicker + burst * 0.4);
     halo.scale.setScalar(11 * (0.4 + 0.6 * catching) + burst * 6);
     flame.material.uniforms.time.value = clock;
-    flame.material.uniforms.lit.value = started < 0 ? 0 : MathUtils.clamp(ease(since / 0.8) + burst * 0.12, 0, 1.12);
+    flame.material.uniforms.lit.value = started === null ? 0 : MathUtils.clamp(ease(since / 0.8) + burst * 0.12, 0, 1.12);
     starLook.uniforms.time.value = clock;
     othersLook.uniforms.time.value = clock;
-    othersLook.uniforms.spread.value = started < 0 ? 0 : Math.max(0, (since - 1.3) / 2.1);
+    othersLook.uniforms.spread.value = started === null ? 0 : Math.max(0, (since - 1.3) / 2.1);
 
-    const pull = started < 0 ? 0 : ease((since - 0.5) / 2.5);
+    const pull = started === null ? 0 : ease((since - 0.5) / 2.5);
     lean.lerp(pointer, 1 - Math.exp(-step * 3));
     camera.position.lerpVectors(from, to, pull);
     target.lerpVectors(fromLook, toLook, pull);
     // The camera swings around a little as it pulls away from the fire.
-    camera.position.x += Math.sin(pull * Math.PI) * 3.2 + lean.x * 0.9 * pull + Math.sin(clock * 0.16) * 0.28 * pull;
-    camera.position.y += Math.sin(pull * Math.PI) * 1.4 - lean.y * 0.35 * pull + scrolled * 7;
+    camera.position.x += Math.sin(pull * Math.PI) * 1.2 + lean.x * 0.9 * pull + Math.sin(clock * 0.16) * 0.28 * pull;
+    camera.position.y += Math.sin(pull * Math.PI) * 0.5 - lean.y * 0.35 * pull + scrolled * 7;
     camera.position.z += scrolled * 5;
     target.y += scrolled * 13;
     camera.lookAt(target);
@@ -379,7 +392,7 @@ export function createCamp(canvas: HTMLCanvasElement, onReady: () => void): Camp
   const ask = () => { if (!frame && !gone && onScreen && !document.hidden) frame = requestAnimationFrame(draw); };
   const wake = () => { last = performance.now(); ask(); };
 
-  const watch = new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; if (onScreen) wake(); });
+  const watch = new IntersectionObserver((entries) => { onScreen = entries[entries.length - 1].isIntersecting; if (onScreen) wake(); });
   const measure = new ResizeObserver(() => { resize(); renderer.render(scene, camera); });
   const ray = new Raycaster();
   const overSol = (event: PointerEvent) => {
@@ -408,12 +421,11 @@ export function createCamp(canvas: HTMLCanvasElement, onReady: () => void): Camp
   camera.lookAt(fromLook);
   camera.updateMatrixWorld();
   renderer.render(scene, camera);
-  onReady();
   wake();
 
   return {
     scroll: (amount) => { scrolled = amount; },
-    light: () => { if (started < 0) started = clock; },
+    light: () => { if (started === null) started = clock; },
     dispose: () => {
       gone = true;
       cancelAnimationFrame(frame);
