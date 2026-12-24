@@ -3,7 +3,7 @@ import { MessagesSquare, ShoppingBag, Trophy, Zap, type LucideIcon } from 'lucid
 import { RedirectArrow } from '../components/ui/redirect-arrow';
 import SummerResults from '../components/program/SummerResults';
 import StartEarly from '../components/program/StartEarly';
-import { COURSE_LAUNCH_DAY, coursesAreOpen, NEXT_COURSES_DAY } from '../config/launch';
+import { COURSE_LAUNCH_DAY, coursesAreOpen, NEXT_COURSES_DAY, nextCoursesAreOpen } from '../config/launch';
 import { coursePath } from '../data/courseDetails';
 import { launchCourses } from '../data/program';
 import { LEARNING_HUB_SIGNUP_URL, LEARNING_HUB_URL } from '../lib/links';
@@ -32,7 +32,7 @@ const parentNotes = [
 
 const extras: { icon: LucideIcon; title: string; text: string }[] = [
   { icon: Zap, title: 'Compete by learning', text: 'What you finish earns Embers and helps your team win the monthly Campfire Cup.' },
-  { icon: ShoppingBag, title: 'Visit the shop', text: 'Trade your Embers for things like pins, stickers and a tiny plush Sol.' },
+  { icon: ShoppingBag, title: 'Save up for merch', text: 'Pins, stickers and a tiny plush Sol are coming soon. Save your Embers to trade for them.' },
   { icon: Trophy, title: 'Take on a Match', text: 'Make something for a challenge and send it in. The top three join the Hall of Flames.' },
   { icon: MessagesSquare, title: 'Sit by the Campfire', text: 'High school students can talk, ask questions and find teammates in our moderated forum.' },
 ];
@@ -41,13 +41,14 @@ const questions = [
   { question: 'Who are the courses for?', answer: 'Anyone. Every course is for any age, and you do not need any experience.' },
   { question: 'Can I take more than one course?', answer: 'Yes. Take as many as you like, one after another or at the same time.' },
   { question: 'How much time does a course take?', answer: 'Each of the first six courses is six weeks, at about 4 to 5 hours a week. You can go faster or slower.' },
-  { question: 'What opens after the first six?', answer: `Six more courses open ${NEXT_COURSES_DAY}: Resilience, AI Literacy, Python, Social Impact, Scientific Research and Scratch game development. The same free account works for all of them.` },
+  { question: 'What opens after the first six?', answer: `Six more courses ${nextCoursesAreOpen() ? 'are open now' : `open ${NEXT_COURSES_DAY}`}: Resilience, AI Literacy, Python, Social Impact, Scientific Research and Scratch game development. The same free account works for all of them.` },
   { question: 'I filled out the pre-enrollment form. Do I need to do anything?', answer: 'Yes. Please create your free account to start. The form saved your interest but did not make an account.' },
   { question: 'What if I have another question?', answer: 'Write to contact@ignitefindyourfire.org and our team will answer.' },
 ];
 
 const Enroll = () => {
   const open = coursesAreOpen();
+  const nextOpen = nextCoursesAreOpen();
   const steps = [
     { title: 'Create a free account', text: 'Read the safety agreements and fill in one short form.' },
     { title: 'Choose your courses', text: 'Pick one, or take a few at the same time. You can add more whenever you like.' },
@@ -68,14 +69,14 @@ const Enroll = () => {
               Already have an account? <a href={LEARNING_HUB_URL} className="rounded font-bold underline underline-offset-4">Log in</a>
             </p>
           </div>
-          <p className="mt-8 text-lg font-bold">{open ? `Six courses are open now. Six more open ${NEXT_COURSES_DAY}.` : `Six courses open ${COURSE_LAUNCH_DAY}, and six more open ${NEXT_COURSES_DAY}. Create your account now so you are ready.`}</p>
+          <p className="mt-8 text-lg font-bold">{nextOpen ? 'Twelve courses are open now.' : open ? `Six courses are open now. Six more open ${NEXT_COURSES_DAY}.` : `Six courses open ${COURSE_LAUNCH_DAY}, and six more open ${NEXT_COURSES_DAY}. Create your account now so you are ready.`}</p>
         </div>
       </section>
 
       <section className="px-4 py-20 md:py-24" aria-labelledby="enroll-courses-heading">
         <div className="mx-auto max-w-7xl">
-          <h2 id="enroll-courses-heading" className={`${headingStyles} text-center text-[var(--primary-orange)]`}>{open ? 'Six courses, open now' : `Six courses, opening ${COURSE_LAUNCH_DAY}`}</h2>
-          <p className="mt-4 text-center text-xl font-bold">Every course is six weeks long, free and for any age.</p>
+          <h2 id="enroll-courses-heading" className={`${headingStyles} text-center text-[var(--primary-orange)]`}>{nextOpen ? 'Start with one of these' : open ? 'Six courses, open now' : `Six courses, opening ${COURSE_LAUNCH_DAY}`}</h2>
+          <p className="mt-4 text-center text-xl font-bold">{nextOpen ? 'Each of these is' : 'Every course is'} six weeks long, free and for any age.</p>
           <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {launchCourses.map((course) => {
               const { title, headerImage, launch } = course;
@@ -89,7 +90,7 @@ const Enroll = () => {
               </li>;
             })}
           </ul>
-          <p className="mx-auto mt-10 max-w-3xl text-center text-xl leading-relaxed"><strong>Opening {NEXT_COURSES_DAY}:</strong> Resilience, AI Literacy, Python, Social Impact, Scientific Research and Scratch.</p>
+          <p className="mx-auto mt-10 max-w-3xl text-center text-xl leading-relaxed"><strong>{nextOpen ? 'Also open now' : `Opening ${NEXT_COURSES_DAY}`}:</strong> Resilience, AI Literacy, Python, Social Impact, Scientific Research and Scratch.</p>
         </div>
       </section>
 

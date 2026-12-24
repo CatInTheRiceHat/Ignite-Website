@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Flame } from 'lucide-react';
-import { courseStatus } from '../../config/launch';
+import { canEnroll, courseStatus } from '../../config/launch';
 import { coursePath } from '../../data/courseDetails';
 import { courseFields, developmentCourses } from '../../data/program';
 
@@ -44,8 +44,8 @@ export default function Tracks() {
                     <motion.li key={course.title} className={`min-w-0 lg:flex-1 ${i % 2 ? 'lg:pt-10' : ''}`} initial={still ? false : { opacity: 0, y: 40, scale: 0.7 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true }} transition={{ type: 'spring', stiffness: 180, damping: 14, delay: i * 0.09 }}>
                       <Link to={coursePath(course)} className="group flex items-center gap-4 rounded-3xl bg-white p-3 lg:flex-col lg:bg-transparent lg:p-0 lg:text-center">
                         <span className="relative flex-none">
-                          <img src={course.headerImage} alt="" width={2752} height={1536} loading="lazy" className={`h-20 w-20 rounded-full border-4 object-cover shadow-md transition-transform duration-300 group-hover:scale-110 lg:h-32 lg:w-32 ${course.launch ? 'border-[var(--primary-orange)]' : 'border-white'}`} />
-                          {course.launch && <span aria-hidden="true" className="absolute -bottom-1 -right-1 flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-[var(--primary-orange)] text-white"><Flame className="h-5 w-5" /></span>}
+                          <img src={course.headerImage} alt="" width={2752} height={1536} loading="lazy" className={`h-20 w-20 rounded-full border-4 object-cover shadow-md transition-transform duration-300 group-hover:scale-110 lg:h-32 lg:w-32 ${canEnroll(course) ? 'border-[var(--primary-orange)]' : 'border-white'}`} />
+                          {canEnroll(course) && <span aria-hidden="true" className="absolute -bottom-1 -right-1 flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-[var(--primary-orange)] text-white"><Flame className="h-5 w-5" /></span>}
                         </span>
                         <span className="min-w-0">
                           <span className="block font-display text-lg font-bold leading-snug group-hover:underline">{course.title.split(':')[0]}</span>

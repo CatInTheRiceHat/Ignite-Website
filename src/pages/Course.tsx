@@ -6,7 +6,7 @@ import CourseCreators from '../components/program/CourseCreators';
 import BlurFade from '../components/ui/blur-fade';
 import { RedirectArrow } from '../components/ui/redirect-arrow';
 import { DEMO_PATH, sampleWeek } from '../config/courseDemo';
-import { courseStatus } from '../config/launch';
+import { canEnroll, courseStatus } from '../config/launch';
 import { courseBySlug, courseDetails, coursePath } from '../data/courseDetails';
 import { courseFields, courseFormats, developmentCourses } from '../data/program';
 import { courseTasters } from '../data/samples';
@@ -20,14 +20,15 @@ const Course = () => {
   const { pathname } = useLocation();
   const course = courseBySlug(pathname.replace(/\/+$/, '').split('/').pop());
   if (!course) return <NotFound />;
+  const enrolling = canEnroll(course);
   const detail = courseDetails[course.title];
   const sample = courseTasters[course.title];
   const field = courseFields.find((item) => item.id === course.field)!;
   const neighbors = developmentCourses.filter((item) => item.field === course.field && item !== course)
-    .sort((a, b) => Number(!!b.launch) - Number(!!a.launch)).slice(0, 3);
+    .sort((a, b) => Number(canEnroll(b)) - Number(canEnroll(a))).slice(0, 3);
   const facts = [
     { label: 'Who it is for', value: 'Any age' },
-    { label: 'How long', value: course.launch ? 'Six weeks, 4 to 5 hours a week' : course.duration ?? 'To be announced' },
+    { label: 'How long', value: course.launch ? 'Six weeks, 4 to 5 hours a week' : course.duration ?? (enrolling ? 'At your own pace' : 'To be announced') },
     { label: 'Cost', value: 'Free' },
     { label: 'Status', value: courseStatus(course) },
   ];
@@ -46,7 +47,7 @@ const Course = () => {
               <h1 className="mt-2 text-balance font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-5xl/[1.3]">{course.title}</h1>
               <p className="mt-5 text-xl leading-relaxed">{course.description}</p>
               <div className="mt-7 flex flex-wrap gap-4">
-                {course.launch ? <Link to={ENROLL_PATH} className={primary}>Enroll Free<RedirectArrow /></Link> : <Link to="/#skill-quiz" className={primary}>Find a Course Opening Now<RedirectArrow /></Link>}
+                {enrolling ? <Link to={ENROLL_PATH} className={primary}>Enroll Free<RedirectArrow /></Link> : <Link to="/#skill-quiz" className={primary}>Find a Course Opening Now<RedirectArrow /></Link>}
                 {sample && <a href="#sample" onClick={(event) => { event.preventDefault(); document.getElementById('sample')?.scrollIntoView({ behavior: 'smooth' }); }} className={secondary}>Try a Lesson</a>}
               </div>
             </div>
@@ -60,7 +61,7 @@ const Course = () => {
       <section className="bg-white px-4 py-16 md:py-20" aria-labelledby="learn-heading">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.3fr_1fr]">
           <div>
-            <h2 id="learn-heading" className="font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-4xl/[1.35]">{course.launch ? 'What you will learn' : 'What it will cover'}</h2>
+            <h2 id="learn-heading" className="font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-4xl/[1.35]">{enrolling ? 'What you will learn' : 'What it will cover'}</h2>
             <ul className="mt-7 grid gap-4">
               {detail.learn.map((item, index) => <li key={item}><BlurFade delay={index * 0.06} className="flex items-start gap-4 text-xl leading-relaxed"><CheckCircle2 aria-hidden="true" className="mt-1 h-6 w-6 flex-none text-[var(--primary-orange)]" />{item}</BlurFade></li>)}
             </ul>
@@ -78,14 +79,14 @@ const Course = () => {
 
       <section id="sample" className="scroll-mt-36 px-4 py-16 md:py-20" aria-labelledby="sample-heading">
         <div className="mx-auto max-w-7xl">
-          <h2 id="sample-heading" className="text-center font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-5xl/[1.35]">{sample ? 'Try a lesson' : 'Sample lesson on the way'}</h2>
+          <h2 id="sample-heading" className="text-center font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-5xl/[1.35]">{sample ? 'Try a lesson' : enrolling ? 'Ready to start?' : 'Sample lesson on the way'}</h2>
           {sample ? (
             <>
               <p className="mx-auto mb-10 mt-4 max-w-2xl text-center text-xl leading-relaxed text-[var(--text-light)]">No account needed. Read a little, play a little and ask Sol when you get stuck.</p>
               <SampleLesson sample={sample} course={course.title} />
               {course === sampleWeek.course && <p className="mt-8 text-center text-lg">Want more? <Link to={DEMO_PATH} className="font-bold underline decoration-[var(--primary-orange)] decoration-2 underline-offset-4">Try the whole first week</Link>.</p>}
             </>
-          ) : <p className="mx-auto mt-4 max-w-2xl text-center text-xl leading-relaxed text-[var(--text-light)]">We are still building this course. You will be able to try a lesson here before it opens.</p>}
+          ) : <p className="mx-auto mt-4 max-w-2xl text-center text-xl leading-relaxed text-[var(--text-light)]">{enrolling ? 'Create a free account to start the first lesson on the Learning Hub.' : 'We are still building this course. You will be able to try a lesson here before it opens.'}</p>}
         </div>
       </section>
 

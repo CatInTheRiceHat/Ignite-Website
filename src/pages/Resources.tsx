@@ -75,9 +75,9 @@ function Merch() {
   return (
     <section id="merch" className="scroll-mt-32 overflow-hidden bg-[var(--primary-orange)] px-4 py-16 text-white md:py-24" aria-labelledby="merch-heading">
       <div className="text-center">
-        <span className={label}>Shop open</span>
+        <span className={label}>Coming soon</span>
         <h2 id="merch-heading" className={`${headingStyles} mt-4 text-white`}>Ignite Merch</h2>
-        <p className="mx-auto mt-4 max-w-2xl text-xl font-bold leading-relaxed">Take a little Sol with you. Learn to earn Embers, then trade them for these in the shop on the Learning Hub.</p>
+        <p className="mx-auto mt-4 max-w-2xl text-xl font-bold leading-relaxed">Take a little Sol with you. These are on the way. Start learning now to earn Embers, and save them to trade for your favorites.</p>
       </div>
       <ul className="mx-auto mt-12 flex max-w-7xl flex-wrap justify-center gap-3 sm:gap-4">
         {merch.map((item, i) => (

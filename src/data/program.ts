@@ -292,7 +292,7 @@ export const programCopy = {
 export const programFaqs = [
   { question: 'Is it free?', answer: 'Yes. Every Ignite course is free, and we never ask for a card.' },
   { question: 'How do I start?', answer: 'Press any Enroll Now button, create a free account, choose a course and begin with Week 1. You can take more than one course at a time. Our first six courses are available from December 25, 2026, and you can create your account now.' },
-  { question: 'Which courses open first?', answer: `${launchCourses.map((course) => course.title).join('; ')}. Six more open on January 15, 2027: ${developmentCourses.filter((course) => course.opensNext).map((course) => course.title).join('; ')}. The rest are in development.` },
+  { question: 'Which courses open first?', answer: `${launchCourses.map((course) => course.title).join('; ')}. Six more are available from January 15, 2027: ${developmentCourses.filter((course) => course.opensNext).map((course) => course.title).join('; ')}. The rest are in development.` },
   { question: 'How long does a course take?', answer: 'Each of the first six courses is six weeks, at about 4 to 5 hours a week. You can go faster or slower.' },
   { question: 'Who are the courses for?', answer: 'Anyone. Every Ignite course is for any age, and you do not need any experience.' },
   { question: 'Who helps me when I am stuck?', answer: 'Sol, our AI mentor, is inside every course. Sol gives hints, explains things more simply and checks your drafts. Sol is in beta and can make mistakes, so you can also write to our team.' },

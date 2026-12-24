@@ -2,12 +2,13 @@ import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { canEnroll } from '../../config/launch';
 import { rememberSeasonIntro, season } from '../../config/season';
 import { developmentCourses, launchCourses } from '../../data/program';
 import { ENROLL_PATH } from '../../lib/links';
 import Embers from '../ui/embers';
 
-const later = developmentCourses.filter((course) => !course.launch && course.headerImage);
+const later = developmentCourses.filter((course) => !canEnroll(course) && course.headerImage);
 // Tiny copies of the course art, so the strip stays light on slow phones.
 const thumb = (image: string) => image.replace('/courses/', '/courses/thumbs/').replace(/\.\w+(\?.*)?$/, '.webp');
 // The short name on each card. Everyday skills first, so nobody thinks Ignite is mostly about investing.

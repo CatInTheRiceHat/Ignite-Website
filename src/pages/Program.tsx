@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { sampleWeek } from '../config/courseDemo';
 import { courseFields, courseFormats, developmentCourses, programCopy, type CourseField, type CourseFormat, type DevelopmentCourse } from '../data/program';
-import { COURSE_LAUNCH_DAY, courseStatus, coursesAreOpen, NEXT_COURSES_DAY } from '../config/launch';
+import { COURSE_LAUNCH_DAY, courseStatus, coursesAreOpen, NEXT_COURSES_DAY, nextCoursesAreOpen } from '../config/launch';
 import ProgramNextSteps from '../components/program/ProgramNextSteps';
 import { courseDetails, coursePath } from '../data/courseDetails';
 import { courseTasters } from '../data/samples';
@@ -81,7 +81,7 @@ const Program = () => {
         <div className="container mx-auto px-4 relative z-10">
           <h1 className="text-5xl md:text-7xl font-rammetto text-white">The Program</h1>
           <p className="text-xl md:text-2xl opacity-90 mt-4">Practical life skills. Two ways to learn.</p>
-          <p className="max-w-2xl mx-auto mt-6 text-lg leading-relaxed">{coursesAreOpen() ? 'Our first six courses are open now.' : `Our first six courses open ${COURSE_LAUNCH_DAY}, and six more open ${NEXT_COURSES_DAY}.`} Every course is free and for any age. Learn at your own pace, with Sol, our AI mentor, there when you get stuck.</p>
+          <p className="max-w-2xl mx-auto mt-6 text-lg leading-relaxed">{nextCoursesAreOpen() ? 'Twelve courses are open now.' : coursesAreOpen() ? 'Our first six courses are open now.' : `Our first six courses open ${COURSE_LAUNCH_DAY}, and six more open ${NEXT_COURSES_DAY}.`} Every course is free and for any age. Learn at your own pace, with Sol, our AI mentor, there when you get stuck.</p>
           <p className="mt-6 text-lg font-bold">Create your free account now.</p>
           <Link to={ENROLL_PATH} className="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-4 text-[var(--primary-orange)] shadow-lg transition-transform hover:scale-105 active:scale-95 font-sans font-bold text-button">
             Enroll Now
@@ -149,7 +149,7 @@ const Program = () => {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-10">
             <h2 id="catalog-heading" className="text-3xl md:text-5xl font-rammetto text-[var(--primary-orange)]">Our Courses</h2>
-            <p className="text-[var(--text-light)] text-lg mt-6 max-w-2xl mx-auto">Six courses {coursesAreOpen() ? 'are open now' : `open ${COURSE_LAUNCH_DAY}`}. Six more open {NEXT_COURSES_DAY}, and the rest are in development.</p>
+            <p className="text-[var(--text-light)] text-lg mt-6 max-w-2xl mx-auto">{nextCoursesAreOpen() ? 'Twelve courses are open now, and the rest are in development.' : `Six courses ${coursesAreOpen() ? 'are open now' : `open ${COURSE_LAUNCH_DAY}`}. Six more open ${NEXT_COURSES_DAY}, and the rest are in development.`}</p>
           </div>
           <div role="group" aria-label="Filter courses by track" className="flex flex-wrap justify-center gap-3 mb-4">
             {[{ id: 'all', label: 'All tracks' }, ...courseFields].map((group) => (

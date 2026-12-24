@@ -92,7 +92,7 @@ const Footer = () => {
             <Link to="/privacy" className="underline underline-offset-4 hover:text-white">Privacy Policy</Link>
             <Link to="/terms" className="underline underline-offset-4 hover:text-white">Terms of Service</Link>
           </p>
-          <p>Student-led. Sol powered. Free for every student, forever.</p>
+          <p>Student-led. Free for every student, forever.</p>
         </div>
       </div>
     </footer>
