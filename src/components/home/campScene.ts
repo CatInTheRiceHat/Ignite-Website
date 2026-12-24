@@ -23,7 +23,8 @@ const land = (x: number, z: number) => ground(x, z) * MathUtils.smoothstep(Math.
 export interface Camp {
   /** 0 to 1: how far the page has scrolled past the opening. */
   scroll: (amount: number) => void;
-  light: () => void;
+  /** Lights the fire. `burning` skips the opening and shows the camp as it looks a few seconds later. */
+  light: (burning?: boolean) => void;
   dispose: () => void;
 }
 
@@ -513,11 +514,12 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
       camera.fov = tall ? 50 : 40;
       to.set(tall ? -0.5 : -0.9, 2.9, tall ? 18.5 : 15.4);
       toLook.set(tall ? -0.5 : -0.9, tall ? 3.5 : 3.35, 0);
-      // Slides the whole picture down, which leaves the sky free for the title and the buttons under it. A tall window has more
-      // room, so there the camp sits higher. In a short one the fire is also smaller, so its tip stays under the buttons.
-      const down = tall ? MathUtils.clamp(0.075 + (700 - height) * 0.0003, -0.02, 0.11) : MathUtils.clamp(0.045 + (756 - height) * 0.00021, -0.005, 0.09);
+      // Slides the whole picture down, which leaves the sky free for the title and the buttons under it. On a wide window the
+      // words shrink with the height, so the camp can stay in the same place. On a phone a tall window has more room, so there the
+      // camp sits higher. In a short window the fire is also smaller, so its tip stays under the buttons.
+      const down = tall ? MathUtils.clamp(0.075 + (700 - height) * 0.0003, -0.02, 0.11) : MathUtils.clamp((640 - height) * 0.0003 - 0.005, -0.005, 0.03);
       camera.setViewOffset(width, height, 0, -height * down, width, height);
-      fit = tall ? MathUtils.clamp(0.87 + (height - 700) * 0.0006, 0.86, 1) : MathUtils.clamp(0.86 + (height - 756) * 0.0005, 0.77, 1);
+      fit = tall ? MathUtils.clamp(0.87 + (height - 700) * 0.0006, 0.86, 1) : MathUtils.clamp(0.95 + (height - 640) * 0.0005, 0.86, 1);
       edge = MathUtils.clamp(to.x + Math.tan(MathUtils.degToRad(camera.fov / 2)) * camera.aspect * (to.z - 1.7) - 1.15, 1.6, 4.2);
       stars.look.uniforms.ratio.value = sparks.look.uniforms.ratio.value = puffs.ratio.value = ratio;
       othersLook.uniforms.scale.value = height * ratio * 0.62;
@@ -531,7 +533,7 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
 
   return {
     scroll: (amount) => { scrolled = amount; },
-    light: () => { if (started === null) { started = stage.clock(); stage.stir(); } },
+    light: (burning) => { if (started === null) { started = stage.clock() - (burning ? 5 : 0); stage.stir(); } },
     dispose: () => {
       gone = true;
       window.removeEventListener('pointermove', move);

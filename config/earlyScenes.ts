@@ -15,8 +15,9 @@ function fileVersion() {
 }
 
 /**
- * Lets the browser fetch the first 3D scene of a page right away. Without this it finds out about each part only
- * after the one before it: the page's code, then the 3D code, then the models, then Sol.
+ * Lets the browser fetch the first 3D scene of a page as soon as the page itself is there. Without this it finds out
+ * about each part only after the one before it: the 3D code, then the models, then Sol. The painting that shows until
+ * then comes first of all.
  */
 export function earlyScenes(): Plugin {
   const version = fileVersion();
@@ -36,8 +37,8 @@ export function earlyScenes(): Plugin {
           return [chunk.fileName, ...chunk.imports.filter((name) => { const item = bundle[name]; return item?.type === 'chunk' && !item.isEntry; })].map((name) => `/${name}`);
         };
         const pages = {
-          '/': { intro: true, code: code('campScene'), first: campFirst.map(model), wide: campSides.map(model), after: sol },
-          '/sol': { intro: false, code: code('seasonScene'), first: sol, wide: [], after: [] },
+          '/': { intro: true, painting: '/backgrounds/Hero.webp?v=4ec25f88', code: code('campScene'), first: campFirst.map(model), wide: campSides.map(model), after: sol },
+          '/sol': { intro: false, painting: '', code: code('seasonScene'), first: sol, wide: [], after: [] },
         };
         // It goes first in the head, because a script waits for every stylesheet above it.
         // One group after the other: the code, the models in the first picture, then Sol. All at once would hold up the page itself on a slow phone.
@@ -45,7 +46,10 @@ export function earlyScenes(): Plugin {
         // People who turned motion off get a painting instead, so they download nothing extra.
         const script = `(function(pages){
 var page=pages[location.pathname.replace(/\\/+$/,'')||'/'];
-if(!page||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+if(!page)return;
+var intro=false;try{intro=page.intro&&!Object.keys(localStorage).some(function(key){return key.indexOf('ignite:season-')===0})}catch(e){}
+if(page.painting&&!intro){var art=document.createElement('link');art.rel='preload';art.as='image';art.fetchPriority='high';art.href=page.painting;document.head.appendChild(art)}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var asked=window.igniteScenes={};
 function link(href,rel){return new Promise(function(done){var tag=document.createElement('link');tag.rel=rel;if(rel==='preload')tag.as='image';tag.crossOrigin='anonymous';tag.onload=tag.onerror=done;tag.href=href;document.head.appendChild(tag)})}
 function ask(href){
@@ -53,8 +57,7 @@ if(/\\.js$/.test(href))return link(href,'modulepreload');
 if(/webp/.test(href))return link(href,'preload');
 return (asked[href]=asked[href]||fetch(href,{priority:'low'}).then(function(answer){if(!answer.ok)throw new Error(href);return answer.arrayBuffer()})).catch(function(){delete asked[href]})}
 function all(files){return Promise.all(files.map(ask))}
-var intro=false;try{intro=page.intro&&!Object.keys(localStorage).some(function(key){return key.indexOf('ignite:season-')===0})}catch(e){}
-all(page.code).then(function(){return intro&&document.readyState!=='complete'&&new Promise(function(done){addEventListener('load',done)})})
+new Promise(function(done){page.painting&&document.readyState==='loading'?addEventListener('DOMContentLoaded',done):done()}).then(function(){return all(page.code)}).then(function(){return intro&&document.readyState!=='complete'&&new Promise(function(done){addEventListener('load',done)})})
 .then(function(){return all(page.first.concat(innerWidth<768?[]:page.wide))}).then(function(){return all(page.after)});
 })(${JSON.stringify(pages)})`;
         return [{ tag: 'script', children: script, injectTo: 'head-prepend' }];
