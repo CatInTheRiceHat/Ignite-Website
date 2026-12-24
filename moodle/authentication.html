@@ -34,9 +34,9 @@
     }
 
     // Pre-launch lock: until launch, students see the announcement and its countdown, and can
-    // create an account but not log in, while staff continue to the usual form. Launch is
-    // midnight Pacific on December 25, 2026.
-    const launch = new Date('2026-12-25T00:00:00-08:00');
+    // create an account but not log in, while staff continue to the usual form. Launch was
+    // 11:30 AM Pacific on December 24, 2026.
+    const launch = new Date('2026-12-24T11:30:00-08:00');
     const form = !isSignup && Date.now() < launch ? document.querySelector('.login-container .loginform') : null;
     const staffKey = 'ignite-staff-login';
     const isStaff = () => {

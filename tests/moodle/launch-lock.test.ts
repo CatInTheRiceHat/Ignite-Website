@@ -7,7 +7,7 @@ const backgrounds = Object.fromEntries(['spring', 'summer', 'fall', 'winter', 'l
 const source = readFileSync(new URL('../../moodle/authentication.html', import.meta.url), 'utf8')
   .match(/<script>([\s\S]*?)<\/script>/)![1]
   .replace('__IGNITE_SEASONAL_BACKGROUNDS__', JSON.stringify(backgrounds));
-const launch = new Date('2026-12-25T08:00:00Z'); // Midnight Pacific.
+const launch = new Date('2026-12-24T19:30:00Z'); // 11:30 AM Pacific.
 
 type Node = Record<string, any>;
 
@@ -65,9 +65,9 @@ it('replaces the login form with the launch announcement', () => {
   expect(state.lock?.id).toBe('ignite-launch-lock');
   expect(bodyClasses.has('ignite-launch-locked')).toBe(true);
   expect(find('img')?.src).toBe(backgrounds.launch);
-  expect(find('h1')?.textContent).toBe('Launching December 25');
+  expect(find('h1')?.textContent).toBe('Launching December 24');
   expect(find('button')?.textContent).toBe('I am part of Ignite staff');
-  expect(countdown()).toEqual(['4 days', '10 hours', '00 minutes', '00 seconds']);
+  expect(countdown()).toEqual(['3 days', '21 hours', '30 minutes', '00 seconds']);
   expect(colons().map(colon => [colon.textContent, colon.attributes['aria-hidden']])).toEqual(Array(3).fill([':', 'true']));
 });
 
@@ -87,7 +87,7 @@ it('offers no account button while Moodle has sign-ups switched off', () => {
 });
 
 it('counts down every second, with singular units', () => {
-  vi.setSystemTime(new Date('2026-12-24T06:58:57Z'));
+  vi.setSystemTime(new Date('2026-12-23T18:28:57Z'));
   const { countdown } = mount();
   expect(countdown()).toEqual(['1 day', '01 hour', '01 minute', '03 seconds']);
   vi.advanceTimersByTime(2000);

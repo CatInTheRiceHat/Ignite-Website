@@ -1,6 +1,6 @@
-// The first courses open on the Learning Hub at midnight Pacific on December 25, 2026.
-// The Learning Hub's login announcement counts down to the same moment (moodle/authentication.html).
-export const COURSE_LAUNCH = new Date('2026-12-25T00:00:00-08:00');
+// The first courses opened on the Learning Hub at 11:30 AM Pacific on December 24, 2026, half a day earlier than planned.
+// The Learning Hub's login announcement holds the same moment (moodle/authentication.html).
+export const COURSE_LAUNCH = new Date('2026-12-24T11:30:00-08:00');
 
 // The next six courses open at midnight Pacific on January 15, 2027. Austin confirmed the date on December 21, 2026.
 // Every "Opens January 15" on the site turns into "Open now" at this moment. Opening the courses
