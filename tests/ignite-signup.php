@@ -41,6 +41,17 @@ namespace local_ignite_launchgate {
         public static function enforce(): void { \world::$steps[] = 'gate asked'; }
     }
 }
+namespace tool_policy {
+    final class policy_version { public const AUDIENCE_LOGGEDIN = 1; }
+    final class api {
+        public static function list_current_versions(int $audience): array {
+            return array_map(static fn(int $id): \stdClass => (object)['id' => $id], \world::$policies);
+        }
+        public static function accept_policies(array $versions, int $userid): void {
+            \world::$steps[] = 'agreed ' . implode(',', $versions) . " for $userid";
+        }
+    }
+}
 namespace core_privacy\local\metadata { interface null_provider { public static function get_reason(): string; } }
 
 namespace {
@@ -74,6 +85,9 @@ namespace {
         public static int $sameaddress = 1;
         /** @var int[] accounts whose email was never confirmed */
         public static array $unconfirmed = [];
+        /** @var int[] policy versions in force, and what the visitor's session holds before signing up */
+        public static array $policies = [];
+        public static array $presignup = [];
         /** what was saved, by profile field short name */
         public static array $saved = [];
         public static function reset(): void {
@@ -89,6 +103,9 @@ namespace {
             self::$links = [];
             self::$sameaddress = 1;
             self::$unconfirmed = [];
+            self::$policies = [];
+            self::$presignup = [];
+            $CFG->sitepolicyhandler = 'tool_policy';
             $_SERVER['REQUEST_TIME'] = 1000;
             $_GET = [];
             $CFG->mnet_localhost_id = 1;
@@ -104,6 +121,10 @@ namespace {
             $PAGE = new standin_page();
             $OUTPUT = new standin_output();
         }
+    }
+    final class cache {
+        public static function make(string $component, string $area): self { return new self(); }
+        public function get(string $key): mixed { return world::$presignup[$key] ?? false; }
     }
     final class page_ended extends Exception {
         public function __construct(public string $words) { parent::__construct($words); }
@@ -672,7 +693,7 @@ namespace {
     $login = \local_ignite_signup\provider_login::class;
     $callbacks = [];
     require PLUGIN . '/db/hooks.php';
-    check(count($callbacks) === 4 && $callbacks[0]['priority'] > 100 &&
+    check(count($callbacks) === 5 && $callbacks[0]['priority'] > 100 &&
         !array_filter($callbacks, static fn(array $one): bool => !is_callable(ltrim($one['callback'], '\\'))),
         'every hook names code that exists, and the one after a sign-in runs before the launch gate');
     /** Finish a sign-in: where the person is sent, or null when they are let through. */
@@ -708,6 +729,28 @@ namespace {
     world::$unconfirmed = [7];
     $signin(['auth' => 'email'], '/login/index.php');
     check(world::$steps === [], 'only a sign-in through the provider confirms an account');
+
+    // Agreements accepted on the way to the sign-up page.
+    $agreeing = static function (array $account, array $policies = [1, 2], string $start = '/auth/oauth2/login.php', bool $all = true) use ($login, $signin): array {
+        global $SCRIPT;
+        world::reset();
+        world::$policies = $policies;
+        world::$presignup = ['tool_policy_userpolicyagreed' => $all, 'tool_policy_policyversionidsagreed' => [1, 2]];
+        $SCRIPT = $start;
+        $login::remember_agreements(new \core\hook\after_config());
+        // Moodle empties that cache as the person is signed in.
+        world::$presignup = [];
+        $signin($account + ['auth' => 'oauth2', 'confirmed' => 1, 'policyagreed' => 0, 'timecreated' => 1000]);
+        return array_values(array_filter(world::$steps, static fn(string $step): bool => str_starts_with($step, 'agreed')));
+    };
+    check($agreeing([]) === ['agreed 1,2 for 7'], 'a new Google account keeps the agreements accepted before the sign-up page');
+    check($agreeing([], [1, 3]) === ['agreed 1 for 7'], 'only versions still in force are kept, so a changed one is asked again');
+    check($agreeing(['timecreated' => 900]) === [], 'an older account signed in to on the same computer is still asked');
+    check($agreeing(['auth' => 'email']) === [], 'so is an account that was not made with the provider');
+    check($agreeing(['policyagreed' => 1]) === [], 'an account that has agreed is left alone');
+    check($agreeing([], [1, 2], '/login/index.php') === [] && $agreeing([], [1, 2], '/auth/oauth2/login.php', false) === [],
+        'nothing is kept from another page or from a visitor who had not accepted them all');
+    check($signin(['auth' => 'oauth2', 'timecreated' => 1000]) === null && world::$steps === [], 'someone who starts at the login page is asked as before');
 
     world::reset();
     $SCRIPT = '/login/index.php';
