@@ -183,7 +183,7 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
   mate.sweet.group.visible = false;
 
   // Fire
-  const flame = createFlame(air, 2.75);
+  const flame = createFlame(air, 2.25);
   flame.group.position.set(FIRE.x, 0.42, FIRE.z + 0.05);
   const halo = createGlow(glow, '#f07b2a', 11);
   halo.position.set(FIRE.x, 1.5, 0);
@@ -245,6 +245,8 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
   let wander: ReturnType<typeof createWander> | null = null;
   /** How far right Sol can walk and still be in the picture. */
   let edge = 4.2;
+  /** How big the fire is next to its normal size. */
+  let fit = 1;
   const catchMe = createGlow(glow, '#ffe08a', 0.85, false);
   scene.add(catchMe);
   const shades = (one: SolModel) => one.root.traverse((item) => { if (item instanceof Mesh && !(item.material instanceof MeshBasicMaterial)) item.castShadow = true; });
@@ -314,7 +316,7 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
     halo.material.opacity = catching * (0.3 * flicker + burst * 0.4 + flare.value * 0.25);
     halo.scale.setScalar(10 * (0.4 + 0.6 * catching) + burst * 6 + flare.value * 4);
     flame.lit.value = lit ? MathUtils.clamp(ease(since / 0.8) + burst * 0.15, 0, 1.15) : 0;
-    flame.group.scale.setScalar(1 + flare.value * 0.42);
+    flame.group.scale.setScalar(fit * (1 + flare.value * 0.42));
     sparks.look.uniforms.lit.value = catching;
     othersLook.uniforms.spread.value = lit ? Math.max(0, (since - 1.3) / 2.1) : 0;
     flyLook.opacity = MathUtils.clamp(since - 2.4, 0, 1) * 0.9;
@@ -478,8 +480,11 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
       camera.fov = tall ? 50 : 40;
       to.set(tall ? -0.5 : -0.9, 2.9, tall ? 18.5 : 15.4);
       toLook.set(tall ? -0.5 : -0.9, tall ? 3.5 : 3.35, 0);
-      // Slides the whole picture down, which leaves the sky free for the title and the buttons under it.
-      camera.setViewOffset(width, height, 0, -height * (tall ? 0.14 : 0.125), width, height);
+      // Slides the whole picture down, which leaves the sky free for the title and the buttons under it. A tall window has more
+      // room, so there the camp sits higher. In a short one the fire is also smaller, so its tip stays under the buttons.
+      const down = tall ? MathUtils.clamp(0.075 + (700 - height) * 0.0003, -0.02, 0.11) : MathUtils.clamp(0.045 + (756 - height) * 0.00021, -0.005, 0.09);
+      camera.setViewOffset(width, height, 0, -height * down, width, height);
+      fit = tall ? MathUtils.clamp(0.87 + (height - 700) * 0.0006, 0.86, 1) : MathUtils.clamp(0.86 + (height - 756) * 0.0005, 0.77, 1);
       edge = MathUtils.clamp(to.x + Math.tan(MathUtils.degToRad(camera.fov / 2)) * camera.aspect * (to.z - 1.7) - 1.15, 1.6, 4.2);
       stars.look.uniforms.ratio.value = sparks.look.uniforms.ratio.value = puffs.ratio.value = ratio;
       othersLook.uniforms.scale.value = height * ratio * 0.62;
