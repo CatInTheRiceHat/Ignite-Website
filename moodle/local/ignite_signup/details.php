@@ -17,8 +17,8 @@ use local_ignite_signup\details;
 
 $url = new moodle_url(details::PAGE);
 $PAGE->set_url($url);
-require_login(null, false);
 $PAGE->set_context(context_system::instance());
+details::admit(); // Not require_login(), which sends an account with unanswered questions to Moodle's long profile form.
 
 if (!details::owes($USER)) {
     // Nothing to answer: staff, an account that has answered already, or the switch is off.
@@ -36,6 +36,7 @@ $form = new \local_ignite_signup\form\details_form($url, ['fields' => $fields, '
     'country' => details::needs_country($USER)]);
 if ($data = $form->get_data()) {
     details::save($USER, $fields, $data);
+    \local_ignite_signup\finish::answered($USER);
     redirect(core_login_get_return_url());
 }
 $answers = (object)['id' => (int)$USER->id];

@@ -12,6 +12,9 @@ $callbacks = [
     // The login page someone was turned back to says why.
     ['hook' => \core\hook\after_config::class,
         'callback' => '\local_ignite_signup\provider_login::login_notice'],
+    // Moodle's own profile form gives way to the short page with the sign-up questions.
+    ['hook' => \core\hook\after_config::class,
+        'callback' => '\local_ignite_signup\details::skip_profile_form'],
     // The login page's button goes above its form.
     ['hook' => \core\hook\output\before_footer_html_generation::class,
         'callback' => '\local_ignite_signup\provider_login::login_page'],

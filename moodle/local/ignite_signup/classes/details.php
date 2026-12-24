@@ -120,6 +120,44 @@ final class details {
     }
 
     /**
+     * Who may see the questions: the checks of require_login() that matter here, in the same order. Moodle's own
+     * would turn away anyone whose required profile questions are unanswered, which is everyone this page is for.
+     */
+    public static function admit(): void {
+        global $USER, $SESSION;
+        if (!isloggedin() || isguestuser()) {
+            redirect(new \moodle_url('/login/index.php'));
+        }
+        $loggedinas = \core\session\manager::is_loggedinas();
+        if (!$loggedinas && get_user_preferences('auth_forcepasswordchange', false)) {
+            redirect(new \moodle_url('/login/change_password.php'));
+        }
+        if (class_exists('\local_ignite_launchgate\gate')) {
+            \local_ignite_launchgate\gate::enforce();
+        }
+        if (!$loggedinas && empty($USER->policyagreed)) {
+            $policies = (new \core_privacy\local\sitepolicy\manager())->get_redirect_url(false);
+            if ($policies) {
+                $SESSION->wantsurl = (new \moodle_url(self::PAGE))->out(false);
+                redirect($policies);
+            }
+        }
+    }
+
+    /**
+     * Hook: the start of every page. Moodle sends an account with unanswered required questions to its own long
+     * profile form, which also misses the parent or guardian rule. Such an account gets the short page instead.
+     */
+    public static function skip_profile_form(\core\hook\after_config $hook): void {
+        global $SCRIPT, $USER;
+        if (($SCRIPT ?? '') !== '/user/edit.php' || !isloggedin() || isguestuser() || \core\session\manager::is_loggedinas() ||
+                !in_array(optional_param('id', (int)$USER->id, PARAM_INT), [0, (int)$USER->id], true) || !self::owes($USER)) {
+            return;
+        }
+        redirect(new \moodle_url(self::PAGE));
+    }
+
+    /**
      * The questions of the sign-up page that are profile fields, with this account's answers, in the
      * order of the sign-up page.
      *

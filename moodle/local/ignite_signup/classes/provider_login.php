@@ -30,6 +30,11 @@ final class provider_login {
     /** Hook: a sign-in has just completed. Runs before the launch gate, which may end the request. */
     public static function after_login(\core_user\hook\after_login_completed $hook): void {
         global $DB, $SCRIPT, $USER;
+        // Moodle signs people in here only the first time the link in the confirmation email is used.
+        if (($SCRIPT ?? '') === '/login/confirm.php' && isloggedin() && !isguestuser()) {
+            finish::confirmed();
+            return;
+        }
         if (($SCRIPT ?? '') !== self::SCRIPT || !isloggedin() || isguestuser()) {
             return;
         }

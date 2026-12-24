@@ -7,6 +7,12 @@ namespace core\session {
         public static function is_loggedinas(): bool { return self::$loginas; }
     }
 }
+namespace local_ignite_signup {
+    final class details {
+        public const PAGE = '/local/ignite_signup/details.php';
+        public static function owes(\stdClass $user): bool { return in_array((int)$user->id, \world::$owing, true); }
+    }
+}
 namespace core\hook { final class after_config {} }
 namespace core_user\hook { final class after_login_completed {} }
 namespace core_privacy\local\metadata { interface null_provider { public static function get_reason(): string; } }
@@ -29,12 +35,15 @@ namespace {
         public static int $signedout = 0;
         public static ?string $sentto = null;
         public static array $query = [];
+        /** @var int[] accounts that still have to answer the sign-up questions */
+        public static array $owing = [];
         public static function reset(): void {
             global $USER, $SESSION, $SCRIPT;
             self::$config = ['enabled' => 1];
             self::$signedout = 0;
             self::$sentto = null;
             self::$query = [];
+            self::$owing = [];
             \core\session\manager::$loginas = false;
             $USER = (object)['id' => 0];
             $SESSION = new stdClass();
@@ -236,6 +245,32 @@ namespace {
     check(true, 'teachers, mentors, course developers, managers and administrators sign in and browse untouched');
     world::reset();
     check(outcome(static fn() => gate::enforce()) === 'nothing' && world::$signedout === 0, 'a visitor who is not signed in is left alone');
+
+    // ---- a student who still has to finish the account, such as one who signed up with Google ----
+    signin(20);
+    world::$owing = [20];
+    check(outcome(static fn() => gate::after_login(new core_user\hook\after_login_completed())) === 'nothing' && isloggedin(),
+        'a student with sign-up questions left to answer stays signed in for them');
+    check(outcome(static fn() => gate::enforce()) === 'sent to /local/ignite_signup/details.php' && world::$signedout === 0,
+        'and every other page sends them to the questions');
+    foreach (['/local/ignite_signup/details.php', '/admin/tool/policy/index.php', '/login/logout.php'] as $page) {
+        $SCRIPT = $page;
+        if (outcome(static fn() => gate::enforce()) !== 'nothing') {
+            throw new RuntimeException("FAILED: $page is closed to someone finishing the account");
+        }
+    }
+    check(true, 'the questions, the agreements and signing out are open to them');
+    $SCRIPT = '/pluginfile.php';
+    check(outcome(static fn() => gate::enforce(true)) === 'refused: studentslocked' && isloggedin(),
+        'a request that cannot be redirected is refused without signing them out');
+    check(outcome(static fn() => local_ignite_launchgate_override_webservice_execution((object)['name' => 'core_course_get_contents'], [])) === 'refused: studentslocked'
+        && outcome(static fn() => local_ignite_launchgate_override_webservice_execution((object)['name' => 'tool_policy_get_policy_version'], [])) === 'nothing',
+        'of the web services they may only read an agreement');
+    local_ignite_launchgate_override_webservice_execution((object)['name' => 'tool_policy_get_policy_version'], []);
+    check(outcome(static fn() => gate::enforce(true)) === 'nothing', 'which also passes the check Moodle makes inside that service');
+    world::$owing = [];
+    outcome(static fn() => gate::refuse_service('core_course_get_contents'));
+    check(outcome(static fn() => gate::enforce()) === "sent to $loginpage" && !isloggedin(), 'once they have answered they are signed out like any student');
 
     // ---- at launch, or switched off, students come in ----
     launching(-60);
