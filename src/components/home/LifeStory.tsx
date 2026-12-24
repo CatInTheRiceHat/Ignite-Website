@@ -40,15 +40,15 @@ const body = 'mt-4 text-lg [@media(max-width:767px)_and_(max-height:719px)]:mt-2
 
 function Fact({ fact }: { fact: (typeof whyFacts)[number] }) {
   return <>
-    <p className="font-rammetto text-4xl text-[#FFA45F] md:text-7xl">{fact.figure}</p>
+    <p className="font-rammetto text-4xl text-[var(--primary-orange)] md:text-7xl">{fact.figure}</p>
     <p className={body}>{fact.text}</p>
-    <a href={fact.url} target="_blank" rel="noopener noreferrer" className="pointer-events-auto mt-3 inline-block rounded py-2 text-base text-white/90 underline underline-offset-4">{fact.source}</a>
+    <a href={fact.url} target="_blank" rel="noopener noreferrer" className="pointer-events-auto mt-3 inline-block rounded py-2 text-base text-white underline underline-offset-4">{fact.source}</a>
   </>;
 }
 
 const Pair = ({ pair }: { pair: (typeof pairs)[number] }) => <>
-  <p className="font-display text-2xl font-bold leading-snug text-white/75 md:text-3xl/snug">{pair.ai}</p>
-  <p className="mt-3 text-balance font-rammetto text-3xl/[1.3] text-[#FFA45F] md:text-5xl/[1.3]">{pair.you}</p>
+  <p className="font-display text-2xl font-bold leading-snug text-white md:text-3xl/snug">{pair.ai}</p>
+  <p className="mt-3 text-balance font-rammetto text-3xl/[1.3] text-[var(--primary-orange)] md:text-5xl/[1.3]">{pair.you}</p>
 </>;
 
 const words = {
@@ -264,7 +264,7 @@ function Still() {
         <ul className="grid gap-10 md:grid-cols-2">{pairs.map((pair) => <li key={pair.ai}><Pair pair={pair} /></li>)}</ul>
         <div className="max-w-4xl"><FounderQuote quote="lasting" onDark /></div>
         <div><h3 className={heading}>{titles.when}</h3></div>
-        <div className="grid gap-10 md:grid-cols-2"><div><h4 className="font-display text-3xl font-bold text-white">{titles.late}</h4>{words.late}</div><div><h4 className="font-display text-3xl font-bold text-[#FFA45F]">{titles.early}</h4>{words.early}</div></div>
+        <div className="grid gap-10 md:grid-cols-2"><div><h4 className="font-display text-3xl font-bold text-white">{titles.late}</h4>{words.late}</div><div><h4 className="font-display text-3xl font-bold text-[var(--primary-orange)]">{titles.early}</h4>{words.early}</div></div>
         <div className="max-w-4xl"><FounderQuote quote="athlete" onDark /></div>
         <div><h3 className={heading}>{titles.end}</h3>{words.end}<Buttons /></div>
       </div>

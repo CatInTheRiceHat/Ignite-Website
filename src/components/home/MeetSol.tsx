@@ -115,7 +115,7 @@ export default function MeetSol() {
           <h2 id="meet-sol-heading" className="text-balance font-rammetto text-3xl/[1.35] text-white md:text-5xl/[1.35] md:max-xl:col-span-2">Meet Sol, Your AI Mentor</h2>
           <p role="status" className="mt-6 min-h-[6.5rem] text-balance rounded-3xl bg-[var(--bg-cream)] px-6 py-5 text-xl font-bold leading-relaxed">“{talents[talent].says}”</p>
           {/* The board stands between Sol and the words on a wide screen, and under Sol's words on a small one. */}
-          {!picture && <div className="mt-4 flex min-h-[25rem] flex-col rounded-3xl bg-white p-6 md:max-xl:col-start-2 md:max-xl:row-span-3 md:max-xl:row-start-2 md:max-xl:mt-6 xl:absolute xl:bottom-10 xl:right-full xl:top-0 xl:mr-6 xl:mt-0 xl:w-[clamp(22rem,27.5vw,28rem)] xl:p-7">
+          {!picture && <div className="mt-4 flex min-h-[27rem] flex-col rounded-3xl bg-white p-6 md:max-xl:col-start-2 md:max-xl:row-span-3 md:max-xl:row-start-2 md:max-xl:mt-6 md:max-lg:min-h-[30.5rem] xl:absolute xl:bottom-10 xl:right-full xl:top-0 xl:mr-6 xl:mt-0 xl:w-[clamp(22rem,27.5vw,28rem)] xl:p-7">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div key={talent} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} className="flex flex-1 flex-col">
                 <h3 className="mb-4 font-rammetto text-2xl leading-snug text-[var(--primary-orange)]">{boards[talent].title}</h3>
