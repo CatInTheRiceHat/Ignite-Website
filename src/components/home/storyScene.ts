@@ -10,7 +10,8 @@ import { createAir, createGlow, drawn, ease, glowTexture, paint, seeded, Spring,
 import { createStage } from './camp/stage';
 import { at, busyBooks, schoolBooks, through } from './storyTimeline';
 
-// The story next to the words: Sol and a stack of books under one spotlight, with nothing else around them. Scrolling moves the story along.
+// The story next to the words: a stack of books under one spotlight, with nothing else around it. Sol walks in for the last part, about
+// starting younger. Scrolling moves the story along.
 // Everything follows on springs, so books land with weight.
 /** The page's own dark navy (--text-charcoal), so the scene has no edges. */
 const NAVY = '#1a1a2e';
@@ -29,7 +30,10 @@ const FRONT = new Vector3(0.15, 2.47, 4.1);
 const CLEAR = 3.8;
 const SIZE = 0.8;
 const TALL = 1.92;
-const SIDE = new Vector3(-2.75, 0.13, 1.7);
+/** The middle of the light, where the books and later Sol stand. */
+const SPOT = new Vector3(0, 0, 0.1);
+/** Sol's height with both feet on the ground. */
+const FEET = 0.13;
 const { clamp, lerp } = MathUtils;
 
 /** The spotlight at each point of the story, and the little light that reaches everything. Everything between two rows is mixed. */
@@ -136,7 +140,7 @@ interface Book {
   body: Group;
   tag: Mesh;
   skins: Paint[];
-  x: Spring; y: Spring; z: Spring; spin: Spring; tip: Spring; up: number;
+  x: Spring; y: Spring; z: Spring; spin: Spring; up: number;
   turn: Quaternion;
   shown: boolean;
 }
@@ -166,7 +170,7 @@ export async function createStory(canvas: HTMLCanvasElement): Promise<Story> {
   const floor = new Mesh(new CircleGeometry(60, 48).rotateX(-Math.PI / 2), boards);
   floor.receiveShadow = true;
   const soft = new AmbientLight(plain.soft, plain.softness);
-  const key = new SpotLight(plain.key, plain.strength, 0, 0.2, 0.4, 0);
+  const key = new SpotLight(plain.key, plain.strength, 0, 0.2, 0.28, 0);
   key.castShadow = true;
   key.shadow.mapSize.setScalar(small ? 1024 : 2048);
   key.shadow.camera.near = 6;
@@ -174,6 +178,9 @@ export async function createStory(canvas: HTMLCanvasElement): Promise<Story> {
   key.shadow.bias = -0.0006;
   key.shadow.normalBias = 0.035;
   key.shadow.radius = 4;
+  // Right on the books.
+  key.target.position.copy(SPOT);
+  key.position.set(SPOT.x - 4, 21, SPOT.z + 8);
   scene.add(floor, soft, key, key.target);
 
   // ---- Books ----
@@ -215,7 +222,7 @@ export async function createStory(canvas: HTMLCanvasElement): Promise<Story> {
     }
     body.visible = false;
     scene.add(body);
-    return { kind, index, body, tag, skins, x: new Spring(0, 90, 12), y: new Spring(12, 120, 13), z: new Spring(0, 90, 12), spin: new Spring(0, 70, 7), tip: new Spring(0, 90, 6), up: 0, turn: new Quaternion(), shown: false };
+    return { kind, index, body, tag, skins, x: new Spring(0, 90, 12), y: new Spring(12, 120, 13), z: new Spring(0, 90, 12), spin: new Spring(0, 70, 7), up: 0, turn: new Quaternion(), shown: false };
   };
   const school = schoolBooks.map((text, i) => makeBook('school', i, text, COVERS.school[i], '#e6dcc6'));
   const ours = whyFacts.map((fact, i) => makeBook('ours', i, fact.book, COVERS.ours[i], '#fff3dc', fact.id));
@@ -254,36 +261,21 @@ export async function createStory(canvas: HTMLCanvasElement): Promise<Story> {
   // ---- Sol ----
   let sol: SolModel | null = null;
   let gone = false;
-  const solPlace = { x: new Spring(SIDE.x, 150, 17), y: new Spring(SIDE.y, 260, 22), z: new Spring(SIDE.z, 150, 17), tall: new Spring(1, 210, 11), turn: 0 };
+  const solPlace = { x: Infinity, y: new Spring(FEET, 260, 22), tall: new Spring(1, 210, 11), steps: 0, pace: 0 };
+  /** How far to the right Sol is out of the picture. */
+  let edge = 6;
   let feeling = '';
-  void loadSol().then((one) => {
+  void loadSol().then(async (one) => {
+    one.root.traverse((item) => { if (item instanceof Mesh && item.name) item.castShadow = true; });
+    // Sol comes in late, so this gets the graphics ready before the walk instead of during it.
+    if (!gone) await renderer.compileAsync(one.root, camera, scene).catch(() => { /* It compiles while drawing instead. */ });
     if (gone) { one.dispose(); return; }
     sol = one;
     feeling = '';
-    one.root.traverse((item) => { if (item instanceof Mesh && item.name) item.castShadow = true; });
     scene.add(one.root);
   }).catch(() => { /* The books still tell the story. */ });
-  const feelAt = (p: number): Mood => {
-    if (p < at('gaps', 0.1)) return 'normal';
-    if (p < at('fact0', 0.3)) return 'surprised';
-    if (p < at('ai', 0.05)) return through(p, 'fact3', 0.3, 0.4) >= 1 ? 'happy' : 'awe';
-    if (p < at('ai', 0.85)) return 'surprised';
-    if (p < at('left', 0.9)) return 'excited';
-    if (p < at('pair0', 0.98)) return 'awe';
-    if (p < at('pair1', 0.98)) return 'love';
-    if (p < at('pair2', 0.98)) return 'awe';
-    if (p < at('pair3', 0.98)) return 'happy';
-    if (p < at('lasting', 0.12)) return 'normal';
-    if (p < at('lasting', 0.7)) return 'surprised';
-    if (p < at('when')) return 'excited';
-    if (p < drops[0]) return 'normal';
-    if (p < drops[2]) return 'surprised';
-    if (p > at('tired', 0.05) && p < at('tired', 0.4)) return 'worried';
-    if (p < at('early', 0.08)) return 'laughing';
-    if (p < at('early', 0.3)) return 'surprised';
-    if (p < at('early', 0.8)) return 'happy';
-    return 'excited';
-  };
+  /** Sol stays calm: a new face only where the story turns. */
+  const feelAt = (p: number): Mood => (p < drops[2] ? 'normal' : p < at('early', 0.08) ? 'laughing' : 'happy');
 
   // ---- Where everything belongs at a point in the story ----
   const flat = new Quaternion();
@@ -364,9 +356,7 @@ export async function createStory(canvas: HTMLCanvasElement): Promise<Story> {
     if (kind === 'school' && p < at('gaps') && body.position.y < THICK * (i + 0.5) - 0.02) { book.y.value = body.position.y = THICK * (i + 0.5) - 0.02; if (book.y.speed < -2) jolt.speed += 1.5; book.y.speed *= -0.32; }
     if (facing > 0) { body.position.x = lerp(body.position.x, FRONT.x, facing); body.position.y = lerp(body.position.y, FRONT.y + Math.sin(clock * 1.4) * 0.07, facing); }
     const twist = book.spin.to(0, step);
-    // In a closed stack there is no room to tip over.
-    const tip = book.tip.to(0, step) * lerp(1, 0.12, Math.max(1 - spread, settle));
-    lying.set(tip * 0.16, Math.PI / 2 - 0.42 + leanings[order] + whirl + twist * 0.3 + (spread * (1 - settle) * (kind === 'busy' ? 0 : 1)) * Math.sin(clock * 0.7 + order) * 0.05, tip * 0.1 + (1 - settle) * spread * bob * 0.5);
+    lying.set(0, Math.PI / 2 - 0.42 + leanings[order] + whirl + twist * 0.3 + (spread * (1 - settle) * (kind === 'busy' ? 0 : 1)) * Math.sin(clock * 0.7 + order) * 0.05, (1 - settle) * spread * bob * 0.5);
     flat.setFromEuler(lying);
     book.turn.slerp(flat, 1 - Math.exp(-step * (tight ? 14 : 16)));
     body.quaternion.copy(book.turn);
@@ -387,13 +377,12 @@ export async function createStory(canvas: HTMLCanvasElement): Promise<Story> {
         // It pushes the books above and below it.
         school.forEach((other) => { other.y.speed += (other.index > i ? 1 : -1) * 1.5; other.spin.speed += (random() - 0.5) * 5; });
         book.spin.speed += 4;
-        sol?.hop();
       }
     });
-    if (crossed(p, at('left', 0.2))) { jolt.speed += 2.1; sol?.hop(); }
+    if (crossed(p, at('left', 0.2))) jolt.speed += 2.1;
     drops.forEach((mark) => { if (crossed(p, mark)) { jolt.speed += 3.3; solPlace.tall.speed -= 3 * solPlace.tall.value; squeezed = stage.clock() + 0.75; } });
     lands.forEach((mark) => { if (crossed(p, at('early', mark))) jolt.speed += 1; });
-    if (crossed(p, at('early', 0.9))) { sol?.hop(); sol?.wave(); }
+    if (crossed(p, at('early', 0.9))) sol?.wave();
   };
 
   // ---- Every frame ----
@@ -414,36 +403,40 @@ export async function createStory(canvas: HTMLCanvasElement): Promise<Story> {
     soft.intensity = lerp(a[1].softness, b[1].softness, t);
     key.intensity = lerp(a[1].strength, b[1].strength, t);
 
-    // Sol: beside the books, then where they stood, then on top of everything.
-    const joins = through(p, 'when', 0.36, 0.62);
+    // Sol: out of the dark to where the books stood, then under the heavy ones, then on top of everything.
+    const walked = through(p, 'when', 0.16, 0.7);
     const climb = p < at('early', 0.1) ? 0 : (p - at('early')) / (at('early', 1) - at('early'));
     let height = 0;
-    let bounce = Math.sin(joins * Math.PI) * 2.1;
+    let bounce = 0;
     for (const land of lands) {
       const hop = clamp((climb - (land - 0.055)) / 0.062, 0, 1);
       height += ease(hop) * THICK;
       bounce += Math.sin(hop * Math.PI) * 0.85;
     }
-    // The spotlight keeps both of them in the middle.
-    key.target.position.set(lerp(-1.05, 0, ease(joins)), 0, lerp(0.8, 0.1, ease(joins)));
-    key.position.set(key.target.position.x - 4, 21, key.target.position.z + 8);
     const weight = p < at('early', 0.06) ? drops.filter((mark) => p >= mark - 0.0008).length : 0;
     const tall = Math.max(0.2, solPlace.tall.to(squashes[weight], step));
-    const x = solPlace.x.to(lerp(SIDE.x, 0, ease(joins)), step);
-    const y = solPlace.y.to(SIDE.y + height + bounce, step);
-    const z = solPlace.z.to(lerp(SIDE.z, 0.1, ease(joins)), step);
-    if (sol) {
+    // A quick scroll does not make Sol slide: the walk keeps its own pace. It only hurries when the first heavy book is about to land, or
+    // on the way back, when our books need the place.
+    const from = Math.min(solPlace.x, edge);
+    const most = step * (2.6 + 40 * through(p, 'late', 0, 0.12) + 12 * (1 - through(p, 'when', 0.1, 0.35)));
+    const x = solPlace.x = from + clamp(lerp(edge, 0, walked) - from, -most, most);
+    const way = Math.abs(x - from) > step * 0.3 ? Math.sign(x - from) : 0;
+    solPlace.steps += Math.abs(x - from) / (0.76 * SIZE);
+    solPlace.pace = MathUtils.damp(solPlace.pace, Math.abs(way), 10, step);
+    const y = solPlace.y.to(FEET + height + bounce, step);
+    if (sol) sol.root.visible = x < edge;
+    if (sol?.root.visible) {
       // Each book squeezes the eyes shut for a moment.
       const mood = clock < squeezed ? 'laughing' : feelAt(p);
       if (mood !== feeling) { feeling = mood; sol.feel(mood); }
-      sol.root.position.set(x, y, z);
+      sol.root.position.set(x, y, SPOT.z);
       const wide = SIZE / Math.sqrt(Math.max(0.26, tall));
       sol.root.scale.set(wide, SIZE * tall, wide);
-      const watching = 1 - ease(joins);
-      const towardCamera = Math.atan2(camera.position.x - x, camera.position.z - z);
-      sol.root.rotation.y = MathUtils.damp(sol.root.rotation.y, towardCamera + watching * 0.5, 6, step);
-      if (orb.visible) sol.look(clamp((orb.position.x - x) * 0.25, -1, 1), clamp((y + 1.2 - orb.position.y) * 0.25, -1, 1));
-      else sol.look(watching > 0.5 ? 0.7 : 0, watching > 0.5 ? -0.5 + Math.sin(clock * 0.8) * 0.3 : weight ? -0.9 : 0);
+      // Never fully from the side, so the face still shows.
+      const towardCamera = Math.atan2(camera.position.x - x, camera.position.z - SPOT.z);
+      sol.root.rotation.y = MathUtils.damp(sol.root.rotation.y, towardCamera + way * 0.85, 7, step);
+      sol.stride(solPlace.steps, solPlace.pace);
+      sol.look(way * 0.5, weight ? -0.9 : 0);
       sol.glow(0.36, 0.42);
       // The arms get pushed out under the books.
       sol.arm(0, weight * 0.16);
@@ -495,7 +488,9 @@ export async function createStory(canvas: HTMLCanvasElement): Promise<Story> {
       const room = Math.max(120, height - (short ? 344 : 360) - top);
       camera.fov = 36;
       back = tall ? clamp(Math.max((10.4 * height) / room, 13.4 / camera.aspect), 21, 46) : clamp(13.4 * (1.5 / camera.aspect), 13.4, 20);
-      camera.setViewOffset(width, height, tall ? 0 : -width * clamp(0.235 + (1280 - width) * 0.0002, 0.235, 0.3), tall ? height / 2 - top - room * 0.4 : -height * 0.075, width, height);
+      const aside = tall ? 0 : clamp(0.235 + (1280 - width) * 0.0002, 0.235, 0.3);
+      edge = Math.tan(MathUtils.degToRad(camera.fov / 2)) * camera.aspect * back * (1 - 2 * aside) + 1.3;
+      camera.setViewOffset(width, height, -width * aside, tall ? height / 2 - top - room * 0.4 : -height * 0.075, width, height);
     },
   });
 
