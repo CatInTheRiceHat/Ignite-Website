@@ -9,14 +9,14 @@ const About = () => {
     <div className="bg-[var(--bg-cream)]">
       {/* Page Header */}
       <section className="relative min-h-96 text-center text-white lg:aspect-[2064/512] lg:min-h-0">
-        <div className="relative z-10 px-4 pt-8 lg:absolute lg:left-[58%] lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:p-0 [text-shadow:0_2px_8px_rgb(0_0_0/0.6)]">
+        <div className="relative z-10 px-4 pt-8 lg:absolute lg:left-[60%] lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:p-0 [text-shadow:0_2px_8px_rgb(0_0_0/0.6)]">
           <h1 className="font-rammetto text-4xl sm:text-5xl lg:text-[3.2vw]">About Ignite</h1>
           <p className="mt-4 text-xl font-semibold md:text-2xl lg:mt-[0.8vw] lg:text-[1.6vw]">Why we started and what we do.</p>
         </div>
         <img
-          src="/backgrounds/AboutH.webp?v=135384b7"
+          src="/backgrounds/AboutH.webp?v=4300807c"
           alt=""
-          className="absolute inset-0 h-full w-full object-cover object-[31%_50%]"
+          className="absolute inset-0 h-full w-full object-cover object-[33%_50%]"
           width={2064}
           height={512}
           fetchPriority="high"
