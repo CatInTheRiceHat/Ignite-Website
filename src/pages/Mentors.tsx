@@ -102,19 +102,20 @@ const Mentors = () => {
   return (
     <div className="bg-[var(--bg-cream)] min-h-screen">
       {/* Page Header */}
-      <section className="bg-[var(--primary-orange)] py-20 text-white text-center shadow-lg relative overflow-hidden">
-        <div className="absolute inset-y-0 right-0 w-full md:w-[46%] pointer-events-none opacity-20 sm:opacity-25 md:opacity-30">
-          <img
-            src="/mascots/Mentors.webp"
-            alt=""
-            className="h-full w-full object-contain object-right-bottom"
-            loading="lazy"
-          />
+      <section className="relative text-center lg:aspect-[2064/512] lg:text-white">
+        <div className="px-4 py-12 lg:absolute lg:left-[34%] lg:top-1/2 lg:z-10 lg:w-[34%] lg:-translate-y-1/2 lg:p-0 lg:[text-shadow:0_2px_8px_rgb(0_0_0/0.6)]">
+          <h1 className="font-rammetto text-5xl text-[var(--primary-orange)] lg:text-[4.5vw]/[1.2] lg:text-white">Our Team</h1>
+          <p className="mt-4 text-balance text-xl font-semibold md:text-2xl lg:mt-[0.8vw] lg:text-[1.6vw]/[1.4]">{internCount} interns helping students find their fire.</p>
         </div>
-        <div className="container mx-auto px-4 relative z-10">
-          <h1 className="text-5xl md:text-7xl font-rammetto text-white">Our Team</h1>
-          <p className="text-xl md:text-2xl opacity-90 mt-4 leading-relaxed">{internCount} interns helping students find their fire.</p>
-        </div>
+        <img
+          src="/backgrounds/TeamH.webp"
+          alt=""
+          className="h-60 w-full object-cover object-left sm:h-72 lg:absolute lg:inset-0 lg:h-full"
+          width={2064}
+          height={512}
+          fetchPriority="high"
+        />
+        <div className="absolute inset-0 hidden bg-black/25 lg:block" />
       </section>
 
       {/* Intro Section */}
