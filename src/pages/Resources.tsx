@@ -80,12 +80,14 @@ const Resources = () => (
       </div>
     </section>
 
-    <section id="matches" className="scroll-mt-32 overflow-x-clip bg-[var(--text-charcoal)] px-4 py-16 text-white md:py-24" aria-labelledby="matches-heading">
-      <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
-        <div>
+    <section id="matches" className="relative isolate flex scroll-mt-32 flex-col justify-center overflow-x-clip bg-[var(--text-charcoal)] px-4 py-16 text-white md:py-24 lg:aspect-[2752/1536] lg:py-12" aria-labelledby="matches-heading">
+      <img src="/backgrounds/Matches.webp" alt="" width={1920} height={1072} loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+      <div className="absolute inset-0 -z-10 hidden bg-black/25 lg:block" />
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <div className="[text-shadow:0_2px_8px_rgb(0_0_0/0.6)]">
           <h2 id="matches-heading" className={`${headingStyles} text-white`}>Ignite Matches</h2>
-          <p className="mt-5 text-xl leading-relaxed">Pick a challenge, make something and send it in. Everyone votes, and the top three win Embers and a spot in the Hall of Flames.</p>
-          <p className="mt-4 text-xl leading-relaxed">A new season of Matches starts four times a year.</p>
+          <p className="mt-5 text-xl font-semibold leading-relaxed">Pick a challenge, make something and send it in. Everyone votes, and the top three win Embers and a spot in the Hall of Flames.</p>
+          <p className="mt-4 text-xl font-semibold leading-relaxed">A new season of Matches starts four times a year.</p>
         </div>
         <motion.div initial={{ rotate: 6, y: -30, opacity: 0 }} whileInView={{ rotate: -2, y: 0, opacity: 1 }} viewport={{ once: true, margin: '-80px' }} transition={{ type: 'spring', stiffness: 90, damping: 7 }} style={{ transformOrigin: '50% 0' }} className="rounded-lg bg-[var(--bg-cream)] p-4 pb-6 text-[var(--text-charcoal)] shadow-2xl">
           <img src="/matches/Hoodie1.webp" alt="Three flame mascots sewing a hoodie in a cozy workshop" width={1376} height={768} loading="lazy" className="h-auto w-full rounded" />
