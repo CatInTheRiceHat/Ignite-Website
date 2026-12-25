@@ -34,7 +34,9 @@ export async function inSteps<Item, Made>(items: readonly Item[], make: (item: I
 // ---- When to build ----
 
 let listening = false;
-let building = 0;
+let underway = 0;
+/** True while a scene that `whenNear` started is being built. */
+export const building = () => underway > 0;
 const touch = () => { touched = performance.now(); };
 
 /**
@@ -51,14 +53,14 @@ export function whenNear(element: Element, margin: string, start: () => Promise<
   const stop = () => { watch.disconnect(); clearInterval(timer); };
   const begin = () => {
     stop();
-    building++;
-    void start().finally(() => { building--; });
+    underway++;
+    void start().finally(() => { underway--; });
   };
   const watch = new IntersectionObserver((entries) => { if (entries.some((entry) => entry.isIntersecting)) begin(); }, { rootMargin: margin });
   const timer = window.setInterval(() => {
     const now = performance.now();
     const saving = window.innerWidth < 768 || (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
-    if (saving || building || document.hidden || document.readyState !== 'complete' || element.closest('[inert]') || document.querySelector('[aria-modal="true"]')) return;
+    if (saving || underway || document.hidden || document.readyState !== 'complete' || element.closest('[inert]') || document.querySelector('[aria-modal="true"]')) return;
     if (now - Math.max(touched, asked) > 900 && now - began > 1500 && (leads || began > 0)) begin();
   }, 300);
   watch.observe(element);

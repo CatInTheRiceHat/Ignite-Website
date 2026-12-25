@@ -809,7 +809,15 @@ export function createSummer(tools: Tools) {
       if (!roll.held) {
         roll.speed.y -= 11 * step;
         ball.position.addScaledVector(roll.speed, step);
-        if (ball.position.y < BALL) { ball.position.y = BALL; roll.speed.y = Math.abs(roll.speed.y) > 1 ? Math.abs(roll.speed.y) * 0.62 : 0; roll.speed.x *= 0.82; roll.speed.z *= 0.82; }
+        if (ball.position.y < BALL) {
+          const fall = Math.abs(roll.speed.y);
+          // A bounce slows the ball at once. Rolling slows it over time, however often a picture is drawn.
+          const rub = fall > 1 ? 0.82 : 0.82 ** (step * 12);
+          ball.position.y = BALL;
+          roll.speed.y = fall > 1 ? fall * 0.62 : 0;
+          roll.speed.x *= rub;
+          roll.speed.z *= rub;
+        }
         // On the ground it slowly rolls back to its place.
         if (roll.speed.y === 0) { roll.speed.x = MathUtils.damp(roll.speed.x, (roll.home.x - ball.position.x) * 0.7, 2, step); roll.speed.z = MathUtils.damp(roll.speed.z, (roll.home.z - ball.position.z) * 0.7, 2, step); }
       }
