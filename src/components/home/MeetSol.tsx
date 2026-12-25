@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import type { Mood } from '../../data/samples';
 import SolFace from '../ui/sol-face';
+import { whenNear } from './camp/pace';
 import type { Desk } from './deskScene';
 
 const talents: { label: string; mood: Mood; says: string }[] = [
@@ -33,10 +34,7 @@ export default function MeetSol() {
     const element = section.current;
     if (!element) return;
     let left = false;
-    const watch = new IntersectionObserver((entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      watch.disconnect();
-      void import('./deskScene').then(async ({ createDesk }) => {
+    const stop = whenNear(element, '100% 0px', () => import('./deskScene').then(async ({ createDesk }) => {
         if (left || !canvas.current) return;
         const wordsFrom = () => {
           const [side, all] = [words.current?.getBoundingClientRect(), canvas.current?.getBoundingClientRect()];
@@ -48,12 +46,10 @@ export default function MeetSol() {
         desk.current = built;
         built.act(picked.current);
         setScene('3d');
-      }).catch(() => { if (!left) setScene('picture'); });
-    }, { rootMargin: '100% 0px' });
-    watch.observe(element);
+      }).catch(() => { if (!left) setScene('picture'); }));
     return () => {
       left = true;
-      watch.disconnect();
+      stop();
       desk.current?.dispose();
       desk.current = null;
     };

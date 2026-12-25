@@ -1,4 +1,7 @@
-import { MathUtils, Mesh, NeutralToneMapping, PerspectiveCamera, Points, Quaternion, Scene, Sprite, SRGBColorSpace, Vector3, WebGLRenderer } from 'three';
+import {
+  Light, MathUtils, Mesh, NeutralToneMapping, PerspectiveCamera, Points, Quaternion, Scene, Sprite, SRGBColorSpace, Texture, Vector3, WebGLRenderer, type DirectionalLight, type Material, type Object3D,
+} from 'three';
+import { breathe, moving } from './pace';
 
 /** Everything is animated on twos, like a drawn film: 12 pictures a second, each held for two film frames. Only the camera moves in between. */
 const HOLD = 1 / 12;
@@ -6,6 +9,15 @@ const HOLD = 1 / 12;
 const PIXELS = 3_500_000;
 /** How much of that sharpness this computer can keep up with. Every scene shares it, so the next one starts where the last one ended up. */
 const pace = { share: 1, settled: false };
+
+type Part = Mesh | Points | Sprite;
+/** Everything in `from` that is drawn. */
+const partsOf = (from: Object3D) => { const parts: Part[] = []; from.traverse((item) => { if (item instanceof Mesh || item instanceof Points || item instanceof Sprite) parts.push(item); }); return parts; };
+const looksOf = (part: Part): Material[] => [part.material].flat();
+/** How many things with a look that is ready are drawn in one step. */
+const BATCH = 12;
+/** How many new looks or pictures the graphics chip gets at a time while nobody scrolls. */
+const SEVERAL = 3;
 
 export interface StageHooks {
   /** One new picture, 12 times a second. `clock` is the seconds this scene has been running, `step` the seconds since the last picture. */
@@ -25,6 +37,8 @@ export function createStage(canvas: HTMLCanvasElement) {
   renderer.shadowMap.enabled = true;
   // Shadows only change with a new picture, not while the camera moves in between.
   renderer.shadowMap.autoUpdate = false;
+  // Asking the graphics chip for shader errors makes the page wait for it, so only development does.
+  renderer.debug.checkShaderErrors = import.meta.env.DEV;
   const scene = new Scene();
   const camera = new PerspectiveCamera(40, 1, 0.1, 420);
 
@@ -44,12 +58,20 @@ export function createStage(canvas: HTMLCanvasElement) {
   const pose = () => ({ spot: new Vector3(), turn: new Quaternion() });
   const [before, after] = [pose(), pose()];
 
-  const resize = () => {
+  const size = { width: 0, height: 0, ratio: 0 };
+  /** Gives the canvas the pixels it needs. A canvas of a new size is slow to make, so only when something changed. */
+  const measured = () => {
     const [width, height] = [canvas.clientWidth, canvas.clientHeight];
-    if (!width || !height) return;
+    if (!width || !height) return false;
     share = pace.share;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2, Math.max(1, Math.sqrt(PIXELS / (width * height)))) * share);
-    renderer.setSize(width, height, false);
+    const ratio = Math.min(window.devicePixelRatio, 2, Math.max(1, Math.sqrt(PIXELS / (width * height)))) * share;
+    if (width !== size.width || height !== size.height || ratio !== size.ratio) renderer.setDrawingBufferSize(width, height, ratio);
+    Object.assign(size, { width, height, ratio });
+    return true;
+  };
+  const resize = () => {
+    if (!measured()) return;
+    const { width, height } = size;
     camera.aspect = width / height;
     hooks?.resize(width, height, renderer.getPixelRatio());
     camera.updateProjectionMatrix();
@@ -118,8 +140,82 @@ export function createStage(canvas: HTMLCanvasElement) {
   const watch = new IntersectionObserver((entries) => { onScreen = entries[entries.length - 1].isIntersecting; if (onScreen) wake(); });
   const measure = new ResizeObserver(() => { resize(); if (!gone && hooks) renderer.render(scene, camera); });
 
+  /** Waits until the graphics chip is done with what it was asked so far. */
+  const finished = async () => {
+    const gl = renderer.getContext() as WebGL2RenderingContext;
+    const mark = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    gl.flush();
+    if (mark) while (!gone && gl.clientWaitSync(mark, 0, 0) === gl.TIMEOUT_EXPIRED) await new Promise((go) => { setTimeout(go, 4); });
+    gl.deleteSync(mark);
+    await breathe();
+  };
+  /** While someone scrolls the graphics chip gets one new thing at a time, because the page needs it too. */
+  let given = 0;
+  const handed = async () => { if (++given < SEVERAL && !moving()) { await breathe(); return; } given = 0; await finished(); };
+  /** The shadows are drawn again with the next picture. */
+  const shade = () => {
+    renderer.shadowMap.needsUpdate = true;
+    scene.traverse((item) => { if (item instanceof Light && item.castShadow) (item as DirectionalLight).shadow.needsUpdate = true; });
+  };
+  /** Draws only `parts`, into one pixel, so the graphics chip has seen them before anyone does. */
+  const rehearse = (parts: Part[], guest: Object3D | null) => {
+    const undo: (() => void)[] = [];
+    const set = <T extends object, K extends keyof T>(on: T, key: K, value: T[K]) => { const was = on[key]; on[key] = value; undo.push(() => { on[key] = was; }); };
+    if (guest) scene.add(guest);
+    for (const part of partsOf(scene)) set(part.layers, 'mask', 0);
+    for (const part of parts) {
+      set(part.layers, 'mask', 1);
+      set(part, 'frustumCulled', false);
+      for (let up: Object3D | null = part; up; up = up.parent) set(up, 'visible', true);
+    }
+    renderer.setScissor(0, 0, 1, 1);
+    renderer.setScissorTest(true);
+    shade();
+    renderer.render(scene, camera);
+    renderer.setScissorTest(false);
+    undo.reverse().forEach((back) => back());
+    if (guest) scene.remove(guest);
+    // Someone may be looking at this canvas already, so the real picture goes back over it right away.
+    if (hooks) { shade(); renderer.render(scene, camera); }
+  };
+  /**
+   * Gets everything in `object` ready to draw, a little at a time: first the shaders, then the pictures, then the shapes. Without this the first
+   * picture makes all of it at once, and the whole page stands still. Something that joins the scene later goes through here before it is added.
+   */
+  const ready = async (object: Object3D = scene) => {
+    const parts = partsOf(object);
+    const seen = new Set<unknown>();
+    const fresh = (thing: unknown) => !seen.has(thing) && !!seen.add(thing);
+    for (const part of parts) {
+      if (!looksOf(part).filter(fresh).length) continue;
+      renderer.compile(part, camera, scene);
+      await breathe();
+      if (gone) return;
+    }
+    await renderer.compileAsync(object, camera, scene);
+    for (const program of renderer.info.programs ?? []) { program.getUniforms(); await breathe(); }
+    for (const look of parts.flatMap(looksOf)) {
+      for (const picture of Object.values(look)) {
+        if (gone) return;
+        if (picture instanceof Texture && fresh(picture)) { renderer.initTexture(picture); await handed(); }
+      }
+    }
+    seen.clear();
+    const guest = object === scene || object.parent ? null : object;
+    for (let i = 0; i < parts.length;) {
+      const batch: Part[] = [];
+      // One new look at a time
+      do batch.push(parts[i++]); while (i < parts.length && batch.length < BATCH && looksOf(parts[i]).every((look) => seen.has(look)));
+      batch.flatMap(looksOf).forEach((look) => seen.add(look));
+      rehearse(batch, guest);
+      await handed();
+      if (gone) return;
+    }
+    if (!hooks) { measured(); await finished(); }
+  };
+
   return {
-    renderer, scene, camera, small,
+    renderer, scene, camera, small, ready,
     clock: () => clock,
     /** Stops drawing after the current picture, for a scene that something else covers. */
     rest: () => { resting = true; },

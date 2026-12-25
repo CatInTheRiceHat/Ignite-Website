@@ -6,6 +6,7 @@ import {
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { breathe } from './pace';
 
 // Everything the hero and the story share, so both take place at the same camp.
 // The props in public/home3d were made with Tripo, then simplified and compressed (meshopt geometry, WebP textures). Each one stands on y = 0, faces +z and is 1 unit long on its longest side.
@@ -58,7 +59,8 @@ export function sceneBytes(path: string) {
 export function model(name: string): Promise<Model> {
   const known = files.get(name);
   if (known) return known;
-  const file = sceneBytes(`/home3d/${name}.glb`).then((bytes) => loader.parseAsync(bytes, '')).then(({ scene }) => {
+  const file = sceneBytes(`/home3d/${name}.glb`).then(async (bytes) => { await breathe(); return loader.parseAsync(bytes, ''); }).then(async ({ scene }) => {
+    await breathe();
     scene.updateMatrixWorld(true);
     let found: Mesh | null = null;
     scene.traverse((item) => { if (item instanceof Mesh) found ??= item; });
@@ -112,9 +114,9 @@ export interface Paint extends MeshStandardMaterial { knobs: { gone: { value: nu
 export function paint(air: Air, options: PaintOptions = {}): Paint {
   const material = new MeshStandardMaterial({ map: options.map ?? null, color: options.color ?? '#ffffff', vertexColors: !!options.vertexColors, roughness: 1, metalness: 0 }) as Paint;
   const knobs = material.knobs = { gone: { value: 0 }, glow: { value: 1 }, tint: { value: new Color(options.cover ?? '#fff') } };
-  const strength = (options.rim ?? 0.5) * 0.5;
+  const strength = { value: (options.rim ?? 0.5) * 0.5 };
   material.onBeforeCompile = (shader) => {
-    Object.assign(shader.uniforms, { airTime: air.time, rimColor: air.rim, rimFrom: air.rimFrom, gone: knobs.gone, glow: knobs.glow, coverTint: knobs.tint });
+    Object.assign(shader.uniforms, { airTime: air.time, rimColor: air.rim, rimFrom: air.rimFrom, rimPower: strength, gone: knobs.gone, glow: knobs.glow, coverTint: knobs.tint });
     if (options.sways) {
       shader.vertexShader = `uniform float airTime;\n${shader.vertexShader}`.replace('#include <begin_vertex>', `#include <begin_vertex>
         #ifdef USE_INSTANCING
@@ -124,7 +126,7 @@ export function paint(air: Air, options: PaintOptions = {}): Paint {
         #endif`);
     }
     if (options.fades) shader.vertexShader = `varying vec3 vSpot;\n${shader.vertexShader}`.replace('#include <begin_vertex>', '#include <begin_vertex>\n vSpot = position;');
-    let body = `uniform vec3 rimColor; uniform vec3 rimFrom; uniform float gone; uniform float glow; uniform vec3 coverTint;
+    let body = `uniform vec3 rimColor; uniform vec3 rimFrom; uniform float rimPower; uniform float gone; uniform float glow; uniform vec3 coverTint;
       ${options.fades ? `varying vec3 vSpot;
       float hash3(vec3 p){ return fract(sin(dot(p, vec3(41.3, 289.1, 97.7))) * 43758.5); }
       float noise3(vec3 p){ vec3 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(mix(hash3(i),hash3(i+vec3(1,0,0)),f.x),mix(hash3(i+vec3(0,1,0)),hash3(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash3(i+vec3(0,0,1)),hash3(i+vec3(1,0,1)),f.x),mix(hash3(i+vec3(0,1,1)),hash3(i+vec3(1,1,1)),f.x),f.y),f.z); }` : ''}
@@ -139,13 +141,13 @@ export function paint(air: Air, options: PaintOptions = {}): Paint {
       // Everything is matte: no shiny spots.
       outgoingLight -= totalSpecular;
       float edge = pow(1. - saturate(dot(normal, normalize(vViewPosition))), 2.6);
-      outgoingLight += rimColor * edge * saturate(dot(normal, normalize((viewMatrix * vec4(rimFrom, 0.)).xyz)) + .25) * ${strength.toFixed(2)};
+      outgoingLight += rimColor * edge * saturate(dot(normal, normalize((viewMatrix * vec4(rimFrom, 0.)).xyz)) + .25) * rimPower;
       ${options.glass ? 'float lamp = smoothstep(.18, .5, diffuseColor.r - diffuseColor.b) * smoothstep(.35, .7, diffuseColor.g); outgoingLight += diffuseColor.rgb * lamp * glow * 1.6;' : ''}
       ${options.fades ? `if (gone > 0.) { float crumb = noise3(vSpot * 9.) * .7 + noise3(vSpot * 26.) * .3; if (crumb < gone * 1.08 - .04) discard; outgoingLight += vec3(.45, .85, 1.) * smoothstep(.13, 0., crumb - gone * 1.08 + .04) * 2.2; }` : ''}
       #include <opaque_fragment>`);
     shader.fragmentShader = body;
   };
-  material.customProgramCacheKey = () => JSON.stringify([options.cover ? 1 : 0, !!options.fades, !!options.glass, !!options.sways, !!options.leafy, strength]);
+  material.customProgramCacheKey = () => JSON.stringify([options.cover ? 1 : 0, !!options.fades, !!options.glass, !!options.sways, !!options.leafy]);
   return material;
 }
 
@@ -196,6 +198,25 @@ export const brushTexture = () => {
 
 export { drawn };
 
+/** What `computeVertexNormals` does, several times faster. For shapes with an index. */
+export function smooth(geometry: BufferGeometry) {
+  const spot = geometry.getAttribute('position').array;
+  const index = geometry.getIndex()!.array;
+  const normal = new Float32Array(spot.length);
+  for (let i = 0; i < index.length; i += 3) {
+    const [a, b, c] = [index[i] * 3, index[i + 1] * 3, index[i + 2] * 3];
+    const [ax, ay, az] = [spot[a] - spot[b], spot[a + 1] - spot[b + 1], spot[a + 2] - spot[b + 2]];
+    const [cx, cy, cz] = [spot[c] - spot[b], spot[c + 1] - spot[b + 1], spot[c + 2] - spot[b + 2]];
+    const [x, y, z] = [cy * az - cz * ay, cz * ax - cx * az, cx * ay - cy * ax];
+    for (const at of [a, b, c]) { normal[at] += x; normal[at + 1] += y; normal[at + 2] += z; }
+  }
+  for (let i = 0; i < normal.length; i += 3) {
+    const long = Math.hypot(normal[i], normal[i + 1], normal[i + 2]) || 1;
+    normal[i] /= long; normal[i + 1] /= long; normal[i + 2] /= long;
+  }
+  return geometry.setAttribute('normal', new BufferAttribute(normal, 3));
+}
+
 // ---- The set ----
 
 /** How high the ground is. Flat around the camp, with hills behind it. */
@@ -208,22 +229,24 @@ export const ground = (x: number, z: number) => {
 };
 
 export function createLand(air: Air, brush: Texture, small: boolean, clearing = 8.5, height = ground) {
-  const land = new PlaneGeometry(220, 200, small ? 100 : 170, small ? 90 : 160).rotateX(-Math.PI / 2).translate(0, 0, -30);
-  const place = land.getAttribute('position');
-  const colors = new Float32Array(place.count * 3);
-  const uv = land.getAttribute('uv');
+  const land = new PlaneGeometry(220, 200, small ? 100 : 170, small ? 90 : 160);
+  const place = land.getAttribute('position').array;
+  const colors = new Float32Array(place.length);
+  const uv = land.getAttribute('uv').array;
   const [earth, trodden, grass, moss, mix] = [new Color('#a8714a'), new Color('#c48f5f'), new Color('#46614f'), new Color('#5d7a50'), new Color()];
-  for (let i = 0; i < place.count; i++) {
-    const [x, z] = [place.getX(i), place.getZ(i)];
-    place.setY(i, height(x, z));
+  for (let i = 0; i < place.length; i += 3) {
+    // The plane comes standing up. Here it is laid down and moved back.
+    const [x, z] = [place[i], -place[i + 1] - 30];
+    place[i + 1] = height(x, z);
+    place[i + 2] = z;
     const away = Math.hypot((x + 1) * 0.8, z - 0.5) + Math.sin(x * 0.9) * 0.8 + Math.cos(z * 1.1 + x * 0.4) * 0.7;
     mix.copy(trodden).lerp(earth, MathUtils.smoothstep(away, 1.5, 6)).lerp(moss, MathUtils.smoothstep(away, clearing - 2.5, clearing + 1)).lerp(grass, MathUtils.smoothstep(away, clearing, clearing + 10));
-    mix.toArray(colors, i * 3);
-    uv.setXY(i, x * 0.11, z * 0.11);
+    mix.toArray(colors, i);
+    uv[(i / 3) * 2] = x * 0.11;
+    uv[(i / 3) * 2 + 1] = z * 0.11;
   }
   land.setAttribute('color', new BufferAttribute(colors, 3));
-  land.computeVertexNormals();
-  const mesh = new Mesh(land, paint(air, { map: brush, vertexColors: true, rim: 0 }));
+  const mesh = new Mesh(smooth(land), paint(air, { map: brush, vertexColors: true, rim: 0 }));
   mesh.receiveShadow = true;
   return mesh;
 }

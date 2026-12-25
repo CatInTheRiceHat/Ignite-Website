@@ -9,6 +9,7 @@ import {
   brushTexture, createAir, createContact, createFlame, createForest, createGlow, createGrass, createLand, createPuffs, createSky, createSparks, createStars, ease, glowTexture, ground, model,
   paint, prop, seeded, Spring, type Tree,
 } from './camp/kit';
+import { breathe } from './camp/pace';
 import { createStage } from './camp/stage';
 import { createWander } from './camp/wander';
 
@@ -34,7 +35,7 @@ const signal = () => {
 /** Builds the camp inside `canvas`. The fire stays unlit until `light` is called. Fails when the browser has no WebGL. */
 export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
   const stage = createStage(canvas);
-  const { scene, camera, small, renderer } = stage;
+  const { scene, camera, small } = stage;
   let gone = false;
   // Sol moves in right after the first picture, so the picture does not wait for that. On a phone the props at the sides come after Sol.
   const [opened, open] = signal();
@@ -42,6 +43,7 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
   // The sky and the hills need no files, so they are built while the models come in.
   const first = Promise.all(campFirst.map(model));
   const sides = small ? null : Promise.allSettled(campSides.map(model));
+  await breathe();
   const air = createAir();
   const random = seeded(58);
   const glow = glowTexture();
@@ -49,7 +51,10 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
   scene.fog = new FogExp2('#38234f', 0.0125);
   const sky = createSky(air);
   const stars = createStars(air, small ? 500 : 1100, random);
-  scene.add(sky.mesh, stars.points, createLand(air, brush, small, 8.5, land));
+  scene.add(sky.mesh, stars.points);
+  await breathe();
+  scene.add(createLand(air, brush, small, 8.5, land));
+  await breathe();
 
   const comet = new Mesh(new PlaneGeometry(16, 0.18), new ShaderMaterial({
     transparent: true, depthWrite: false, blending: AdditiveBlending, side: DoubleSide, uniforms: { show: { value: 0 } },
@@ -78,7 +83,10 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
   await sides;
   const forest = createForest(air, pine, pineFar, trees, closeUp, random);
   scene.add(forest.group);
+  await breathe();
   scene.add(createGrass(air, small ? 260 : 620, (x, z) => { const away = Math.hypot((x + 1) * 0.8, z - 0.5); return away > 6.6 && (away < 15 || random() < 0.3) && !(z > 5 && Math.abs(x) < 6); }, random));
+
+  await breathe();
 
   // ---- Camp ----
   const stand = (object: Object3D, x: number, z: number, turn = 0, shade: [number, number] | null = [1, 1]) => {
@@ -91,8 +99,6 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
     return group;
   };
   const skin = (from: typeof pine, options = {}) => paint(air, { map: from.map, ...options });
-  /** Gets something ready to draw before it goes into the picture, so the picture does not freeze when it does. */
-  const ready = (object: Object3D) => renderer.compileAsync(object, camera, scene).catch(() => { /* It compiles while drawing instead. */ });
   /** A prop at the side of the camp. On a phone it joins the picture later. Its light and shadow are already there. */
   const waiting: Promise<void>[] = [];
   const side = (name: (typeof campSides)[number], size: number, material = paint(air)) => {
@@ -101,7 +107,7 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
       material.map = from.map;
       material.needsUpdate = true;
       const mesh = prop(from, material, size);
-      if (small) await ready(mesh);
+      if (small) await stage.ready(mesh);
       if (gone) return;
       place.add(mesh);
       stage.stir();
@@ -118,6 +124,7 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
   const solSize = 1.02;
   const bark = [-0.33, 0.33].flatMap((side) => [-0.08, 0.08].map((deep) => new Raycaster(new Vector3(seat.x + side, 4, seat.z + deep), new Vector3(0, -1, 0)).intersectObject(log)[0]?.point.y ?? 0.8));
   seat.y = Math.max(...bark) - SOL_FLOOR * solSize - 0.03;
+  await breathe();
   const tent = stand(side('tent', 4.5), -7.7, -2.3, 0.62, [2.6, 3]);
   const bag = { group: stand(side('backpack', 1.95), 5.95, 0.5, -0.5, [1.1, 0.9]), sway: new Spring(0, 130, 5) };
   stand(side('cooler', 1.9), 5.05, -2.1, -0.35, [1.3, 0.9]);
@@ -202,6 +209,8 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
   mate.sweet.group.scale.setScalar(0.68);
   mate.sweet.group.visible = false;
 
+  await breathe();
+
   // Fire
   const flame = createFlame(air, 2.25);
   flame.group.position.set(FIRE.x, 0.42, FIRE.z + 0.05);
@@ -267,7 +276,7 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
   const shades = (one: SolModel) => one.root.traverse((item) => { if (item instanceof Mesh && !(item.material instanceof MeshBasicMaterial)) item.castShadow = true; });
   void opened.then(() => loadSol()).then(async (one) => {
     shades(one);
-    await ready(one.root);
+    await stage.ready(one.root);
     if (gone) { one.dispose(); return; }
     sol = one;
     one.root.scale.setScalar(solSize);
@@ -281,7 +290,7 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
   }).catch(() => { /* The camp still works without Sol. */ }).finally(settle);
   void opened.then(() => loadSol()).then(async (one) => {
     shades(one);
-    await ready(one.root);
+    await stage.ready(one.root);
     if (gone) { one.dispose(); return; }
     mate.model = one;
     one.root.scale.setScalar(mateSize);
@@ -418,7 +427,7 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
   camera.position.copy(from);
   camera.lookAt(fromLook);
   if (!small) await Promise.all(waiting);
-  await renderer.compileAsync(scene, camera).catch(() => { /* It compiles while drawing instead. */ });
+  await stage.ready();
   stage.start({
     draw,
     resize: (width, height, ratio) => {

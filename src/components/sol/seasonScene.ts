@@ -25,7 +25,7 @@ const SEAT = 0.15;
 export async function createWalk(canvas: HTMLCanvasElement, season: Season): Promise<Walk> {
   const sol = await loadSol();
   const stage = createStage(canvas);
-  const { scene, camera, small, renderer } = stage;
+  const { scene, camera, small } = stage;
   const air = createAir();
   const [glow, brush] = [glowTexture(), brushTexture()];
   const tools: Tools = { air, brush, glow, small, random: seeded(77) };
@@ -377,7 +377,7 @@ export async function createWalk(canvas: HTMLCanvasElement, season: Season): Pro
   camera.position.set(0, 4, 14);
   const made: Place = await { fall: createFall, winter: createWinter, spring: createSpring, summer: createSummer }[season](tools);
   scene.add(made.group);
-  await renderer.compileAsync(scene, camera).catch(() => { /* It compiles while drawing instead. */ });
+  await stage.ready();
   stage.start({ draw, resize });
   settle(made);
 

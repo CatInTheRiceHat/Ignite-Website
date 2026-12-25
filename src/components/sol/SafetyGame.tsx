@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import type { Mood } from '../../data/samples';
+import { whenNear } from '../home/camp/pace';
 import SolFace from '../ui/sol-face';
 import type { SafetyScene } from './safetyScene';
 
@@ -62,10 +63,7 @@ export default function SafetyGame() {
     const element = section.current;
     if (!element) return;
     let left = false;
-    const watch = new IntersectionObserver((entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      watch.disconnect();
-      void import('./safetyScene').then(async ({ createSafetyScene }) => {
+    const stop = whenNear(element, '100% 0px', () => import('./safetyScene').then(async ({ createSafetyScene }) => {
         if (left || !canvas.current || !lamps.current || !spot.current || !first.current || !second.current) return;
         const built = await createSafetyScene(canvas.current, { section: element, lamps: lamps.current, sol: spot.current, signs: [first.current, second.current] });
         if (left) { built.dispose(); return; }
@@ -75,12 +73,10 @@ export default function SafetyGame() {
         if (at === situations.length) built.finish();
         else { built.ask(at); if (guess !== null) built.tell(situations[at].answer, situations[at].mood, at + 1); }
         setScene('3d');
-      }).catch(() => { if (!left) setScene('card'); });
-    }, { rootMargin: '100% 0px' });
-    watch.observe(element);
+      }).catch(() => { if (!left) setScene('card'); }));
     return () => {
       left = true;
-      watch.disconnect();
+      stop();
       camp.current?.dispose();
       camp.current = null;
     };

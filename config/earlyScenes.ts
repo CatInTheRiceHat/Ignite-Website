@@ -52,7 +52,6 @@ var asked=window.igniteScenes={};
 function link(href,rel){return new Promise(function(done){var tag=document.createElement('link');tag.rel=rel;if(rel==='preload')tag.as='image';tag.crossOrigin='anonymous';tag.onload=tag.onerror=done;tag.href=href;document.head.appendChild(tag)})}
 function ask(href){
 if(/\\.js$/.test(href))return link(href,'modulepreload');
-if(/webp/.test(href))return link(href,'preload');
 return (asked[href]=asked[href]||fetch(href,{priority:'low'}).then(function(answer){if(!answer.ok)throw new Error(href);return answer.arrayBuffer()})).catch(function(){delete asked[href]})}
 function all(files){return Promise.all(files.map(ask))}
 new Promise(function(done){page.painting&&document.readyState==='loading'?addEventListener('DOMContentLoaded',done):done()}).then(function(){return all(page.code)}).then(function(){return intro&&document.readyState!=='complete'&&new Promise(function(done){addEventListener('load',done)})})

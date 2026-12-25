@@ -6,6 +6,7 @@ import { whyFacts } from '../../data/why';
 import { ENROLL_PATH } from '../../lib/links';
 import FounderQuote from '../program/FounderQuote';
 import { RedirectArrow } from '../ui/redirect-arrow';
+import { whenNear } from './camp/pace';
 import type { Story } from './storyScene';
 import { at, names, type Part } from './storyTimeline';
 
@@ -167,10 +168,7 @@ function Scroller({ play, onFail }: { play: boolean; onFail: () => void }) {
     let left = false;
     let story: Story | null = null;
     let stop = () => {};
-    const watch = new IntersectionObserver((entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      watch.disconnect();
-      void import('./storyScene').then(async ({ createStory }) => {
+    const leave = whenNear(element, '120% 0px', () => import('./storyScene').then(async ({ createStory }) => {
         if (left || !canvas.current) return;
         const built = await createStory(canvas.current);
         if (left) { built.dispose(); return; }
@@ -178,12 +176,10 @@ function Scroller({ play, onFail }: { play: boolean; onFail: () => void }) {
         story.play(p.get());
         stop = p.on('change', built.play);
         setDrawn(true);
-      }).catch(() => { if (!left) onFail(); });
-    }, { rootMargin: '120% 0px' });
-    watch.observe(element);
+      }).catch(() => { if (!left) onFail(); }));
     return () => {
       left = true;
-      watch.disconnect();
+      leave();
       stop();
       story?.dispose();
     };

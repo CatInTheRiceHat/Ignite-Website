@@ -3,6 +3,8 @@ import {
   Vector2, Vector3, type Material,
 } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { smooth } from '../home/camp/kit';
+import { breathe } from '../home/camp/pace';
 
 // The signs that float next to Sol, like the light bulb for an idea. Their shapes, places and movement come from the
 // approved Blender model behind public/assets/Expressions.png, so they match that sheet. All are solid, with a dark edge.
@@ -13,6 +15,10 @@ const TURN = Math.PI * 2;
 const M = 2.469 * 1.4;
 const EDGE = 0.019;
 type Part = [solid: BufferGeometry, edge: BufferGeometry | null, material: Material];
+
+// Every Sol has the same signs, so each shape is made only once.
+const kept = new Map<string, [BufferGeometry, BufferGeometry]>();
+const once = (name: string, make: () => [BufferGeometry, BufferGeometry]) => { const shape = kept.get(name) ?? make(); kept.set(name, shape); return shape; };
 
 /** Where something sits around Sol: 1 across is Sol's side, 1 up is the tip of the flame. */
 const spot = (across: number, up: number) => new Vector3(across, up * 2.325, 0.45);
@@ -59,7 +65,7 @@ function star(radius: number): [BufferGeometry, BufferGeometry] {
     faces.push(here, side, side + line.length, here, side + line.length, here + line.length);
   }
   const solid = new BufferGeometry().setAttribute('position', new BufferAttribute(new Float32Array(spots), 3)).setIndex(faces);
-  solid.computeVertexNormals();
+  smooth(solid);
   // The edge material only draws back sides, so the plate is turned around.
   return [solid, new ShapeGeometry(new Shape(wider)).rotateY(Math.PI).translate(0, 0, -0.01)];
 }
@@ -72,7 +78,7 @@ function dash(angle: number, from: number, to: number) {
   return [solid.rotateZ(angle), edge.rotateZ(angle)] as [BufferGeometry, BufferGeometry];
 }
 
-export function createMarks() {
+export async function createMarks() {
   const lit = (color: string, own = 0.7) => new MeshStandardMaterial({ color, emissive: new Color(color), emissiveIntensity: own, roughness: 1 });
   const [yellow, navy, grey, white] = [lit('#ffd124'), lit('#262a4a', 0.35), lit('#7a7d94', 0.25), lit('#fffaf0')];
   const edge = new MeshBasicMaterial({ color: '#262a4a', side: BackSide });
@@ -88,21 +94,23 @@ export function createMarks() {
     marks.push({ kind, item, home, order: marks.filter((mark) => mark.kind === kind).length });
   };
 
-  for (const [x, y, radius] of [[-1.14, 1, 0.11], [1.19, 0.9, 0.085], [-1.3, 0.52, 0.068], [1.3, 0.45, 0.098], [-0.6, 1.21, 0.058], [0.7, 1.22, 0.072]]) add('stars', spot(x, y), [[...star(radius), yellow]]);
+  for (const [x, y, radius] of [[-1.14, 1, 0.11], [1.19, 0.9, 0.085], [-1.3, 0.52, 0.068], [1.3, 0.45, 0.098], [-0.6, 1.21, 0.058], [0.7, 1.22, 0.072]]) { add('stars', spot(x, y), [[...once(`star ${radius}`, () => star(radius)), yellow]]); await breathe(); }
   for (const way of [-1, 1]) {
     add('burst', spot(0.62 * way, 0.8), ([[110, 0.03, 0.115], [135, 0.036, 0.165], [160, 0.03, 0.115]] as const)
-      .map(([angle, from, to]) => [...dash(MathUtils.degToRad(way < 0 ? angle : 180 - angle), from, to), yellow]));
+      .map(([angle, from, to]) => [...once(`dash ${way} ${angle}`, () => dash(MathUtils.degToRad(way < 0 ? angle : 180 - angle), from, to)), yellow]));
+    await breathe();
   }
   const base = new Shape().moveTo(-0.024 * M, -0.09 * M).lineTo(0.024 * M, -0.09 * M).lineTo(0.043 * M, -0.03 * M).lineTo(-0.043 * M, -0.03 * M).closePath();
   add('bulb', spot(0.74, 0.97), [
-    [...pillow(base, 0.16, 0.012), grey],
-    [...ball(0.062, 0, 0.022), yellow],
+    [...once('base', () => pillow(base, 0.16, 0.012)), grey],
+    [...once('bulb', () => ball(0.062, 0, 0.022)), yellow],
     [new SphereGeometry(1, 16, 12).scale(0.014 * M, 0.022 * M, 0.02).translate(-0.024 * M, 0.04 * M, 0.115), null, white],
-    ...([[[0, 0.112], [0, 0.15]], [[-0.074, 0.082], [-0.102, 0.108]], [[0.074, 0.082], [0.102, 0.108]]] as [number, number][][]).map((line): Part => [...rope(line, 0.01), yellow]),
+    ...([[[0, 0.112], [0, 0.15]], [[-0.074, 0.082], [-0.102, 0.108]], [[0.074, 0.082], [0.102, 0.108]]] as [number, number][][]).map((line, i): Part => [...once(`ray ${i}`, () => rope(line, 0.01)), yellow]),
   ]);
-  for (const i of [0, 1, 2]) add('dots', spot(0.7 + 0.27 * i, 1.1 + 0.045 * i), [[...ball(0.017 + 0.004 * i), navy]]);
+  await breathe();
+  for (const i of [0, 1, 2]) add('dots', spot(0.7 + 0.27 * i, 1.1 + 0.045 * i), [[...once(`dot ${i}`, () => ball(0.017 + 0.004 * i)), navy]]);
   const hook = Array.from({ length: 13 }, (_, i): [number, number] => { const angle = MathUtils.degToRad(165 - (235 * i) / 12); return [0.045 * Math.cos(angle), 0.06 + 0.045 * Math.sin(angle)]; });
-  add('question', spot(0.98, 1.13), [[...rope([...hook, [0.002, -0.022]], 0.015), navy], [...ball(0.021, 0, -0.07), navy]]);
+  add('question', spot(0.98, 1.13), [[...once('hook', () => rope([...hook, [0.002, -0.022]], 0.015)), navy], [...once('point', () => ball(0.021, 0, -0.07)), navy]]);
 
   // The signs always face the person looking, also when Sol turns away. The camera is known once something was drawn.
   const toward = new Quaternion();

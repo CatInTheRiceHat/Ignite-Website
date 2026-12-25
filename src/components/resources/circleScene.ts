@@ -7,6 +7,7 @@ import {
   brushTexture, createAir, createContact, createFlame, createForest, createGlow, createGrass, createLand, createSky, createSparks, createStars, glowTexture, ground, model, paint, prop,
   seeded, type Tree,
 } from '../home/camp/kit';
+import { breathe } from '../home/camp/pace';
 import { createStage } from '../home/camp/stage';
 import { loadSol, SOL_FLOOR, type SolModel } from '../sol/solModel';
 
@@ -36,7 +37,8 @@ export async function createCircle(canvas: HTMLCanvasElement, hooks: CircleHooks
     new TextureLoader().loadAsync('/matches/Hoodie1.webp'),
   ]);
   const stage = createStage(canvas);
-  const { scene, camera, small, renderer } = stage;
+  const { scene, camera, small } = stage;
+  await breathe();
   const air = createAir();
   const random = seeded(77);
   const glow = glowTexture();
@@ -48,6 +50,7 @@ export async function createCircle(canvas: HTMLCanvasElement, hooks: CircleHooks
   sky.colors.low.value.set('#b9607a');
   const stars = createStars(air, small ? 400 : 900, random);
   scene.add(sky.mesh, stars.points, createLand(air, brush, small, 9.5, land));
+  await breathe();
 
   const trees: Tree[] = [
     { x: -12.6, z: -4, size: 7.6 }, { x: -9.6, z: -8, size: 6.6 }, { x: -15.4, z: -8.4, size: 8.4 }, { x: 12.4, z: -4.6, size: 7.8 }, { x: 9.4, z: -8.6, size: 6.8 }, { x: 15.6, z: -7, size: 8.6 },
@@ -61,7 +64,10 @@ export async function createCircle(canvas: HTMLCanvasElement, hooks: CircleHooks
     trees.push({ x, z, size: 4.4 + random() * 3.4 });
   }
   scene.add(createForest(air, pine, pineFar, trees, closeUp, random, land).group);
+  await breathe();
   scene.add(createGrass(air, small ? 180 : 420, (x, z) => { const away = Math.hypot(x * 0.7, z); return away > 6.4 && away < 15 && !(z > 3 && Math.abs(x) < 8); }, random));
+
+  await breathe();
 
   // ---- The clearing ----
   const stand = (object: Object3D, x: number, z: number, turn: number, shade: [number, number]) => {
@@ -116,6 +122,8 @@ export async function createCircle(canvas: HTMLCanvasElement, hooks: CircleHooks
   trunk.castShadow = trunk.receiveShadow = cut.receiveShadow = true;
   stump.add(trunk, cut, createContact(glow, 1.8, 1.6));
   scene.add(stump);
+
+  await breathe();
 
   // The board where new Matches go up
   poster.colorSpace = SRGBColorSpace;
@@ -272,7 +280,7 @@ export async function createCircle(canvas: HTMLCanvasElement, hooks: CircleHooks
   };
 
   let placed = false;
-  await renderer.compileAsync(scene, camera).catch(() => { /* It compiles while drawing instead. */ });
+  await stage.ready();
   stage.start({
     draw,
     resize: (width, tall, ratio) => {
