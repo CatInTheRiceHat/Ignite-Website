@@ -61,7 +61,7 @@ export default function HomeHero({ play }: { play: boolean }) {
   }, [still, build]);
   useMotionValueEvent(scrollYProgress, 'change', (amount) => camp.current?.scroll(amount));
   return (
-    <motion.section ref={section} initial={still ? false : 'dark'} animate={state} className="relative isolate flex min-h-[max(38rem,calc(100svh-9rem))] md:min-h-[var(--tall)] flex-col [--tall:max(34rem,calc(100svh-9rem))] items-center overflow-hidden bg-[var(--text-charcoal)] px-4 pb-24 pt-16 text-center md:pb-8 md:pt-[min(10rem,calc(var(--tall)*.126))]">
+    <motion.section ref={section} initial={still ? false : 'dark'} animate={state} className="relative isolate flex min-h-[max(38rem,calc(100svh-9rem))] md:min-h-[var(--tall)] flex-col [--tall:max(34rem,calc(100svh-9rem))] items-center overflow-hidden bg-[var(--text-charcoal)] px-4 pb-24 pt-16 text-center md:pb-8 md:pt-[min(11.5rem,calc(var(--tall)*.148))]">
       {scene !== 'painted' && <canvas ref={canvas} aria-hidden="true" className={`absolute inset-0 h-full w-full transition-opacity duration-700 ${scene === '3d' ? 'opacity-100' : 'opacity-0'}`} />}
       {scene === 'painted' && <motion.div aria-hidden="true" style={still ? undefined : { y: drift }} className="absolute inset-0 -z-10 bg-[#1b1645] [container-type:size]">
         {/* As wide or as tall as it must be to cover the section, so the glow always sits on the painted fire. */}
