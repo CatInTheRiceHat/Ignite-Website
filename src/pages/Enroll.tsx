@@ -109,7 +109,7 @@ const Enroll = () => {
                   <h3 className="mt-1 text-2xl text-white">{way.label} · {way.duration}</h3>
                 </div>
                 <div className="flex items-start gap-5 p-6 sm:p-8">
-                  <img src={way.icon} alt="" loading="lazy" className="h-16 w-16 flex-none object-contain sm:h-20 sm:w-20" />
+                  <img src={way.icon} alt="" loading="lazy" className="hidden h-20 w-20 flex-none object-contain sm:block" />
                   <div>
                     <p className="text-lg font-bold leading-relaxed">{way.commitment}</p>
                     <p className="mt-3 text-lg leading-relaxed text-[var(--text-light)]">{way.description}</p>
@@ -129,7 +129,7 @@ const Enroll = () => {
             <p className="mt-3 text-lg leading-relaxed text-[var(--text-light)]">Open Week {sampleWeek.weekNumber} of {sampleWeek.course.title}. {sampleWeek.summary}</p>
             <p className="mt-3 text-lg font-bold">No account needed. {sampleWeek.workload}, at your own pace.</p>
           </div>
-          <Link to={sampleWeek.path} className="inline-flex min-h-14 flex-none items-center justify-center rounded-full border-2 border-[var(--primary-orange)] bg-white px-8 py-4 font-sans text-button font-bold transition-colors hover:bg-orange-50">Start the Sample Week</Link>
+          <Link to={sampleWeek.path} className="inline-flex min-h-14 flex-none items-center justify-center rounded-full border-2 border-[var(--primary-orange)] bg-white px-5 py-4 font-sans text-button font-bold transition-colors hover:bg-orange-50 sm:px-8">Start the Sample Week</Link>
         </div>
       </section>
 
@@ -137,13 +137,13 @@ const Enroll = () => {
       <section id="course-catalog" className="scroll-mt-32 px-4 py-16 md:py-20" aria-labelledby="enroll-courses-heading">
         <div className="mx-auto max-w-7xl">
           <h2 id="enroll-courses-heading" className={`${headingStyles} text-center text-[var(--primary-orange)]`}>{nextOpen ? 'Start with One of These' : open ? 'Six Courses, Open Now' : `Six Courses, Opening ${COURSE_LAUNCH_DAY}`}</h2>
-          <p className="mt-4 text-center text-xl font-bold">{nextOpen ? 'Each of these is' : 'Every course is'} six weeks long, free and for any age.</p>
-          <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <p className="mt-4 text-center text-xl font-bold">Each of these is six weeks long, free and for any age.</p>
+          <ul className="mt-10 grid gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
             {launchCourses.map((course) => {
               const { title, headerImage, launch } = course;
-              return <li key={title} className="relative transition hover:-translate-y-1 hover:shadow-lg flex flex-col overflow-hidden rounded-[2rem] border-2 border-orange-100 bg-white">
-                <img src={headerImage} alt="" width={2752} height={1536} loading="lazy" className="aspect-[43/24] h-auto w-full object-cover" />
-                <div className="flex flex-1 flex-col gap-3 p-6 sm:p-7">
+              return <li key={title} className="relative transition hover:-translate-y-1 hover:shadow-lg flex overflow-hidden rounded-[2rem] border-2 sm:flex-col border-orange-100 bg-white">
+                <img src={headerImage} alt="" width={2752} height={1536} loading="lazy" className="w-28 flex-none object-cover sm:aspect-[43/24] sm:h-auto sm:w-full" />
+                <div className="flex flex-1 flex-col gap-2 p-4 sm:gap-3 sm:p-7">
                   <h3 className="text-xl leading-snug">{title}</h3>
                   <p className="leading-relaxed text-[var(--text-light)]">{launch!.summary}</p>
                   <Link to={coursePath(course)} aria-label={`Try a lesson from ${title}`} className="mt-auto pt-2 text-lg font-bold underline decoration-[var(--primary-orange)] decoration-2 underline-offset-4 after:absolute after:inset-0">Try a Lesson</Link>
