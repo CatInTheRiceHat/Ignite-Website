@@ -96,9 +96,9 @@ const Enroll = () => {
         </div>
       </section>
 
-      <section className="bg-[var(--text-charcoal)] px-4 py-20 md:py-24" aria-labelledby="enroll-ways-heading">
+      <section className="px-4 py-20 md:py-24" aria-labelledby="enroll-ways-heading">
         <div className="mx-auto max-w-6xl">
-          <h2 id="enroll-ways-heading" className={`${headingStyles} text-center text-white`}>Two Ways to Learn</h2>
+          <h2 id="enroll-ways-heading" className={`${headingStyles} text-center text-[var(--primary-orange)]`}>Two Ways to Learn</h2>
           <ul className="mt-10 grid gap-6 md:grid-cols-2 md:gap-8">
             {ways.map((way) => (
               <li key={way.label} className="overflow-hidden rounded-[2rem] bg-white">
@@ -116,7 +116,7 @@ const Enroll = () => {
               </li>
             ))}
           </ul>
-          <p className="mx-auto mt-10 max-w-3xl text-balance text-center text-xl font-bold leading-relaxed text-white">Both ways, you practice, get feedback and finish with a project that is yours to keep.</p>
+          <p className="mx-auto mt-10 max-w-3xl text-balance text-center text-xl font-bold leading-relaxed">Both ways, you practice, get feedback and finish with a project that is yours to keep.</p>
         </div>
       </section>
 
@@ -128,7 +128,7 @@ const Enroll = () => {
           <h2 id="enroll-sample-heading" className="font-rammetto text-3xl/[1.35] text-white md:text-4xl/[1.35]">Try a Sample Week</h2>
           <p className="mt-3 text-balance text-lg font-semibold leading-relaxed">Open Week {sampleWeek.weekNumber} of {sampleWeek.course.title}. {sampleWeek.summary}</p>
           <p className="mt-3 text-balance text-lg font-bold">No account needed. {sampleWeek.workload}, at your own pace.</p>
-          <Link to={sampleWeek.path} className="mt-7 inline-flex min-h-14 items-center justify-center rounded-full border-2 border-[var(--primary-orange)] bg-white px-5 py-4 font-sans text-button font-bold text-[var(--text-charcoal)] transition-colors hover:bg-orange-50 sm:px-8">Start the Sample Week</Link>
+          <Link to={sampleWeek.path} className="mt-7 inline-flex min-h-14 items-center justify-center rounded-full bg-[var(--primary-orange)] px-8 py-4 font-sans text-button font-bold text-white shadow-button-depth transition-colors hover:bg-[var(--primary-orange-dark)]">Start the Sample Week</Link>
         </div>
       </section>
 

@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import BlurFade from '../components/ui/blur-fade';
 import CampfireCircle from '../components/resources/CampfireCircle';
 import { RedirectArrow } from '../components/ui/redirect-arrow';
-import { COURSE_LAUNCH_DAY, coursesAreOpen } from '../config/launch';
 import { ENROLL_PATH, PARTNERSHIP_MEETING_URL } from '../lib/links';
 
 const headingStyles = 'text-balance font-rammetto text-3xl/[1.35] md:text-5xl/[1.35]';
@@ -20,8 +19,6 @@ const campfires = [
   { name: 'Candlelings', line: 'The curious minds of Ignite.', art: '/campfire/Candlelings.webp' },
   { name: 'Lanternlings', line: 'The ones who bring people together.', art: '/campfire/Lanternlings.webp' },
 ];
-
-const matchSeasons = ['Winter', 'Spring', 'Summer', 'Fall'];
 
 // The names from the shop in the Learning Hub, in its order: fewest Embers first.
 const merch = [
@@ -95,15 +92,6 @@ const Resources = () => (
           <h3 className="mt-4 px-2 text-2xl">Design the Next Ignite Hoodie</h3>
         </motion.div>
       </div>
-      <ul aria-label="Match seasons" className="mx-auto mt-14 grid max-w-7xl grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
-        {matchSeasons.map((name, i) => (
-          <li key={name}><BlurFade delay={i * 0.08} className="group relative isolate flex aspect-[4/3] items-end overflow-hidden rounded-3xl p-4 sm:p-6">
-            <img src={`/backgrounds/${name}.webp`} alt="" loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />
-            <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[rgb(26_26_46/0.9)] to-transparent" />
-            <p className="text-xl font-bold sm:text-2xl">{name}{i === 0 && <span className="block text-base sm:text-lg">{coursesAreOpen() ? 'Season one, on now' : `Season one, ${COURSE_LAUNCH_DAY}`}</span>}</p>
-          </BlurFade></li>
-        ))}
-      </ul>
     </section>
 
     <section id="campfires" className="scroll-mt-32 px-4 py-16 md:py-24" aria-labelledby="campfires-heading">

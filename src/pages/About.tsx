@@ -14,7 +14,7 @@ const About = () => {
           <p className="mt-4 text-xl font-semibold md:text-2xl lg:mt-[0.8vw] lg:text-[1.6vw]">Why we started and what we do.</p>
         </div>
         <img
-          src="/backgrounds/AboutH.webp"
+          src="/backgrounds/AboutH.webp?v=135384b7"
           alt=""
           className="h-60 w-full object-cover object-[40%_50%] sm:h-72 lg:absolute lg:inset-0 lg:h-full"
           width={2064}
