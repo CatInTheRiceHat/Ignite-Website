@@ -8,21 +8,22 @@ const Hiring = () => {
   return (
     <div className="bg-[var(--bg-cream)]">
       {/* Page Header */}
-      <section className="relative overflow-hidden bg-[var(--primary-orange)] py-20 text-center text-white shadow-lg">
-        <div className="absolute inset-y-0 right-0 w-full md:w-[46%] pointer-events-none opacity-20 sm:opacity-25 md:opacity-30">
-          <img
-            src="/mascots/Laptop.webp"
-            alt=""
-            className="h-full w-full object-contain object-right-bottom"
-            loading="lazy"
-          />
-        </div>
-        <div className="container mx-auto px-4 relative z-10">
-          <h1 className="text-5xl md:text-7xl font-rammetto text-white">Hiring</h1>
-          <p className="mt-4 text-xl opacity-90 md:text-2xl">
+      <section className="relative text-center lg:aspect-[2064/512] lg:text-white">
+        <div className="px-4 py-12 lg:absolute lg:inset-x-0 lg:top-[7%] lg:z-10 lg:p-0 lg:[text-shadow:0_2px_8px_rgb(0_0_0/0.6)]">
+          <h1 className="font-rammetto text-5xl text-[var(--primary-orange)] lg:text-[4.5vw]/[1.2] lg:text-white">Hiring</h1>
+          <p className="mt-4 text-balance text-xl font-semibold md:text-2xl lg:mt-[0.4vw] lg:text-[1.6vw]/[1.4]">
             We are getting ready to look for subject specialists.
           </p>
         </div>
+        <img
+          src="/backgrounds/HiringH.webp"
+          alt=""
+          className="h-60 w-full object-cover object-right sm:h-72 lg:absolute lg:inset-0 lg:h-full"
+          width={2064}
+          height={512}
+          fetchPriority="high"
+        />
+        <div className="absolute inset-0 hidden bg-black/50 lg:block" />
       </section>
 
       <section className="px-4 py-16 text-center md:py-20" aria-labelledby="specialists-heading">
