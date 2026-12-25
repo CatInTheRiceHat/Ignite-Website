@@ -7,7 +7,7 @@ import { quizCourses, quizPicks, quizQuestions, type QuizPick } from '../../data
 import { RedirectArrow } from '../ui/redirect-arrow';
 
 type Who = 'me' | 'child';
-const answerStyles = 'rounded-2xl border-2 border-[#FFE6CC] bg-[var(--bg-cream)] text-[var(--text-charcoal)] transition-colors hover:border-[var(--primary-orange)] hover:bg-[#FFE6CC]';
+const answerStyles = 'rounded-2xl border-2 border-[#FFE6CC] bg-white text-[var(--text-charcoal)] transition-colors hover:border-[var(--primary-orange)] hover:bg-[#FFE6CC]';
 
 function Burst() {
   return <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 z-20">{Array.from({ length: 26 }, (_, i) => {
@@ -24,7 +24,6 @@ export default function SkillQuiz() {
   const card = useRef<HTMLDivElement>(null);
   const moved = useRef(false);
   const seen = useInView(card, { once: true });
-  const near = useInView(card, { once: true, margin: '200px' });
   const still = useReducedMotion();
   const step = !who ? 0 : 1 + picks.length;
   const finished = picks.length === quizQuestions.length;
@@ -44,13 +43,11 @@ export default function SkillQuiz() {
   const [winner, second] = finished ? ranked.map(({ pick }) => ({ ...quizCourses[pick], course: developmentCourses.find((course) => course.title === quizCourses[pick].title)! })) : [];
 
   return (
-    <section id="skill-quiz" className="relative isolate scroll-mt-32 overflow-x-clip bg-[#5C4636] px-4 py-14 md:py-20" aria-labelledby="skill-quiz-heading">
-      {/* The brown shows until the picture has loaded, so the white words can always be read. */}
-      {near && <img src="/backgrounds/Quiz.webp?v=2c32e489" alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" />}
+    <section id="skill-quiz" className="scroll-mt-32 overflow-x-clip bg-[var(--bg-cream)] px-4 py-14 md:py-20" aria-labelledby="skill-quiz-heading">
       <div className="mx-auto max-w-6xl">
-        <h2 id="skill-quiz-heading" className="text-center font-rammetto text-3xl/[1.35] text-white drop-shadow-[0_3px_10px_rgba(0,0,0,0.4)] md:text-5xl/[1.35]">What Should You Learn First?</h2>
-        <p className="mx-auto mb-10 mt-4 max-w-3xl text-balance text-center text-xl font-bold leading-relaxed text-white drop-shadow-[0_2px_6px_rgb(26_26_46/0.9)]">Four quick taps and Sol will find your course. There are no wrong answers.</p>
-        <div ref={card} className="relative scroll-mt-36 rounded-[2.5rem] border-2 border-orange-100 bg-white p-5 shadow-sm sm:p-6 md:px-10">
+        <h2 id="skill-quiz-heading" className="text-center font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-5xl/[1.35]">What Should You Learn First?</h2>
+        <p className="mx-auto mb-10 mt-4 max-w-3xl text-balance text-center text-xl leading-relaxed text-[var(--text-charcoal)]">Four quick taps and Sol will find your course. There are no wrong answers.</p>
+        <div ref={card} className="relative mx-auto max-w-5xl scroll-mt-40">
           <div role="progressbar" aria-label="Quiz progress" aria-valuemin={0} aria-valuemax={3} aria-valuenow={Math.min(step, 3)} className={`flex gap-2 ${finished ? 'invisible' : ''}`}>
             {[0, 1, 2].map((dot) => <span key={dot} className="h-2.5 flex-1 overflow-hidden rounded-full bg-[#FFE6CC]"><motion.span className="block h-full rounded-full bg-[var(--primary-orange)]" initial={false} animate={{ width: step > dot ? '100%' : '0%' }} transition={{ duration: 0.35 }} /></span>)}
           </div>
@@ -86,7 +83,7 @@ export default function SkillQuiz() {
               </div>}
             </motion.div>
           </AnimatePresence>
-          {step > 0 && <button type="button" onClick={finished ? restart : back} className="mt-4 min-h-11 text-lg font-bold underline underline-offset-4 md:absolute md:bottom-6 md:left-10 md:mt-0">{finished ? 'Play again' : 'Back'}</button>}
+          {step > 0 && <button type="button" onClick={finished ? restart : back} className="mt-4 min-h-11 text-lg font-bold underline underline-offset-4 md:absolute md:bottom-0 md:left-0 md:mt-0">{finished ? 'Play again' : 'Back'}</button>}
         </div>
       </div>
     </section>
