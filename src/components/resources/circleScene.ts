@@ -20,7 +20,7 @@ export interface Circle {
 export interface CircleHooks {
   /** Someone starts to talk: 0 is the first student, 1 the mentor, 2 the second student. */
   says: (who: number) => void;
-  /** Where the top of each head is, in pixels from the top left of the picture. */
+  /** Where the top of each head is, in pixels from the top left of `frame`. */
   heads: (spots: Vector2[]) => void;
 }
 interface Person { sol: SolModel; home: Vector3; at: Vector3; to: Vector3; size: number; yaw: number; phase: number; pace: number; mood: Mood; moodUntil: number; talkUntil: number; face: number }
@@ -29,8 +29,8 @@ const UP = new Vector3(0, 1, 0);
 /** Hills with a wide valley between them, so the sky and its lanterns show behind the fire. */
 const land = (x: number, z: number) => ground(x, z) * (z < 0 ? 1 - 0.85 * Math.exp(-((x / (9 - z * 0.2)) ** 2)) : 1);
 
-/** Builds the circle inside `canvas`. Fails when the browser has no WebGL. */
-export async function createCircle(canvas: HTMLCanvasElement, hooks: CircleHooks): Promise<Circle> {
+/** Builds the circle inside `canvas`. The camp stands where `frame` is, and the sky and the ground go on to the edges of the canvas. Fails when the browser has no WebGL. */
+export async function createCircle(canvas: HTMLCanvasElement, frame: HTMLElement, hooks: CircleHooks): Promise<Circle> {
   const [[pine, pineFar, fireplace, bench, tentModel, lanternModel, crates, pot], people, poster] = await Promise.all([
     Promise.all(['pine', 'pine-far', 'campfire', 'bench', 'tent', 'lantern', 'crates', 'pot'].map(model)),
     Promise.all([loadSol('forge'), loadSol(), loadSol('lantern'), ...(window.innerWidth < 768 ? [] : [loadSol('lantern'), loadSol('forge')])]),
@@ -187,6 +187,8 @@ export async function createCircle(canvas: HTMLCanvasElement, hooks: CircleHooks
   // First the student walks up to the fire, then they talk one after the other.
   let begun = false;
   let arrived = false;
+  /** How fast the student walks up. Faster on a wide screen, so nobody waits long for the first words. */
+  let stroll = 2.7;
   const plan: { at: number; run: () => void }[] = [];
   const later = (seconds: number, run: () => void) => plan.push({ at: stage.clock() + seconds, run });
   const arrive = () => {
@@ -204,7 +206,8 @@ export async function createCircle(canvas: HTMLCanvasElement, hooks: CircleHooks
   const home = new Vector3();
   const aimAt = new Vector3();
   const spare = new Vector3();
-  const size = { width: 1, height: 1 };
+  /** The canvas, and where the frame starts in it. */
+  const size = { width: 1, height: 1, left: 0, top: 0 };
 
   const draw = (clock: number, step: number) => {
     air.time.value = clock;
@@ -228,7 +231,7 @@ export async function createCircle(canvas: HTMLCanvasElement, hooks: CircleHooks
       spare.copy(person.to).sub(person.at);
       if (i === 0 && !begun) spare.set(0, 0, 0);
       const far = Math.hypot(spare.x, spare.z);
-      const going = Math.min(far, step * (i > 2 ? 3.2 : 2.7));
+      const going = Math.min(far, step * (i > 2 ? 3.2 : i ? 2.7 : stroll));
       const walking = far > 0.03;
       if (walking) { person.at.x += (spare.x / far) * going; person.at.z += (spare.z / far) * going; }
       person.at.y = MathUtils.damp(person.at.y, person.to.y, 12, step);
@@ -274,7 +277,7 @@ export async function createCircle(canvas: HTMLCanvasElement, hooks: CircleHooks
     heads.forEach((head, i) => {
       spare.copy(crowd[i].at).y += 2.42 * crowd[i].size;
       spare.project(camera);
-      head.set((spare.x * 0.5 + 0.5) * size.width, (0.5 - spare.y * 0.5) * size.height);
+      head.set((spare.x * 0.5 + 0.5) * size.width - size.left, (0.5 - spare.y * 0.5) * size.height - size.top);
     });
     hooks.heads(heads);
   };
@@ -283,13 +286,17 @@ export async function createCircle(canvas: HTMLCanvasElement, hooks: CircleHooks
   await stage.ready();
   stage.start({
     draw,
-    resize: (width, tall, ratio) => {
-      Object.assign(size, { width, height: tall });
+    resize: (across, down, ratio) => {
+      const [whole, part] = [canvas.getBoundingClientRect(), frame.getBoundingClientRect()];
+      const { width, height: tall } = part;
+      Object.assign(size, { width: across, height: down, left: part.left - whole.left, top: part.top - whole.top });
       const phone = width < 720;
       const wide = phone ? 8.4 : Math.max(14.2, (width / tall) * 7.1);
       const far = 14;
       const high = (wide * tall) / width;
       camera.fov = MathUtils.radToDeg(2 * Math.atan(high / 2 / far));
+      // The frame is what the camera is aimed at. The canvas shows more on every side of it.
+      camera.setViewOffset(width, tall, -size.left, -size.top, across, down);
       // The ground stays near the bottom, and everything above it is room for the words.
       aimAt.set(0, high * (phone ? 0.36 : 0.32), 0);
       home.set(0, aimAt.y + 1.6, far);
@@ -311,8 +318,9 @@ export async function createCircle(canvas: HTMLCanvasElement, hooks: CircleHooks
       crowd.slice(0, 3).forEach((person, i) => {
         person.to.copy(person.home);
         if (placed || i) person.at.copy(person.home);
-        else person.at.set(-wide / 2 - 1.6, 0, 1.6);
+        else person.at.set(-wide * (0.5 + size.left / width) - 1.6, 0, 1.6);
       });
+      if (!placed) stroll = Math.max(2.7, crowd[0].at.distanceTo(crowd[0].home) / 2.5);
       placed = true;
       stars.look.uniforms.ratio.value = sparks.look.uniforms.ratio.value = ratio;
     },

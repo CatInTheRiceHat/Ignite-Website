@@ -18,7 +18,7 @@ export default function StartEarly() {
       <ol className="mt-8 grid gap-8 md:grid-cols-3 md:gap-4 lg:mt-[2vw] lg:gap-[2vw]">
         {steps.map((step, i) => (
           <li key={step.title}><BlurFade delay={i * 0.12}>
-            <img src={step.art} alt="" loading="lazy" className="mx-auto h-36 w-36 object-contain drop-shadow-[0_6px_10px_rgb(0_0_0/0.5)] lg:h-[15vw] lg:w-[15vw]" />
+            <img src={step.art} alt="" loading="lazy" className="mx-auto h-36 w-36 object-contain drop-shadow-[0_6px_10px_rgb(0_0_0/0.5)] -translate-y-2 lg:h-[15vw] lg:w-[15vw] lg:-translate-y-[1vw]" />
             <div className="relative mt-3 lg:mt-[0.8vw]">
               {i < steps.length - 1 && <span aria-hidden="true" className="absolute left-1/2 top-1/2 hidden h-1 w-[calc(100%+1rem)] -translate-y-1/2 bg-[#FFE6CC] md:block lg:w-[calc(100%+2vw)]" />}
               <p className="relative mx-auto w-fit whitespace-nowrap rounded-full bg-[#FFE6CC] px-5 py-2 text-lg font-bold text-[var(--text-charcoal)] [text-shadow:none] md:px-3 md:text-base lg:px-[1.5vw] lg:py-[0.5vw] lg:text-[max(1.125rem,1.45vw)]/[1.4]">{step.when}</p>

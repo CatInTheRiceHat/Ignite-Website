@@ -39,9 +39,10 @@ export default function Founders() {
             </motion.li>
           ))}
         </ul>
-        <ol ref={line} className="relative mx-auto mt-20 max-w-3xl space-y-12 pl-14 sm:pl-20">
-          <span aria-hidden="true" className="absolute bottom-0 left-[17px] top-2 w-1.5 rounded-full bg-orange-100 sm:left-[25px]" />
-          <motion.span aria-hidden="true" style={{ scaleY: still ? 1 : grow }} className="absolute bottom-0 left-[17px] top-2 w-1.5 origin-top rounded-full bg-[var(--primary-orange)] sm:left-[25px]" />
+        <ol ref={line} style={{ gridTemplateRows: `repeat(${story.length}, auto)` }} className="relative mx-auto mt-20 grid max-w-3xl grid-cols-1 gap-y-12 pl-14 sm:pl-20">
+          {/* The line spans every step but the last, then crosses the gap and ends behind the last Sol. */}
+          <span aria-hidden="true" style={{ gridRow: `1 / ${story.length}` }} className="absolute -bottom-[68px] left-[17px] top-2 w-1.5 rounded-full bg-orange-100 sm:-bottom-[76px] sm:left-[25px]" />
+          <motion.span aria-hidden="true" style={{ gridRow: `1 / ${story.length}`, scaleY: still ? 1 : grow }} className="absolute -bottom-[68px] left-[17px] top-2 w-1.5 origin-top rounded-full bg-[var(--primary-orange)] sm:-bottom-[76px] sm:left-[25px]" />
           {story.map((step) => (
             <motion.li key={step.when} className="relative" initial={still ? false : { opacity: 0, x: 50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: '-100px' }} transition={{ duration: 0.45 }}>
               <img src="/mascots/Logo.webp" alt="" className="absolute -left-14 top-0 h-10 w-10 object-contain sm:-left-20 sm:h-14 sm:w-14" />

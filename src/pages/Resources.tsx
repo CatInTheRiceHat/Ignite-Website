@@ -96,22 +96,29 @@ const Resources = () => (
       </div>
     </section>
 
-    <section id="campfires" className="scroll-mt-32 px-4 py-16 md:py-24" aria-labelledby="campfires-heading">
+    <section id="campfires" className="scroll-mt-32" aria-labelledby="campfires-heading">
+      <div className="px-4 py-16 text-center md:py-20">
+        <h2 id="campfires-heading" className={`${headingStyles} text-[var(--primary-orange)]`}>Find Your People at Campfire</h2>
+        <p className="mx-auto mt-4 max-w-2xl text-xl leading-relaxed text-[var(--text-light)]">Campfire has two separate moderated forums: one for high school students, and one for college students and adults.</p>
+      </div>
+      <div className="relative isolate overflow-hidden bg-[#2a2050] px-4 py-10 text-white md:py-16">
+        <div className="mx-auto max-w-7xl"><CampfireCircle /></div>
+      </div>
+    </section>
+
+    <section className="px-4 py-16 md:py-24" aria-labelledby="teams-heading">
       <div className="mx-auto max-w-7xl">
-        <h2 id="campfires-heading" className={`${headingStyles} text-center text-[var(--primary-orange)]`}>Find Your People at Campfire</h2>
-        <p className="mx-auto mt-4 max-w-2xl text-center text-xl leading-relaxed text-[var(--text-light)]">Campfire has two separate moderated forums: one for high school students, and one for college students and adults.</p>
-        <CampfireCircle />
-        <h3 className="mt-20 text-center text-3xl">Which Team Is Yours?</h3>
-        <p className="mx-auto mt-3 max-w-2xl text-center text-xl leading-relaxed text-[var(--text-light)]">Students join one of three teams. The things you finish help your team win the monthly Campfire Cup.</p>
+        <h2 id="teams-heading" className={`${headingStyles} text-center text-[var(--primary-orange)]`}>Which Team Is Yours?</h2>
+        <p className="mx-auto mt-4 max-w-2xl text-center text-xl leading-relaxed text-[var(--text-light)]">Students join one of three teams. The things you finish help your team win the monthly Campfire Cup.</p>
         <ul className="mt-10 grid gap-6 md:grid-cols-3">
-          {campfires.map((team, i) => <li key={team.name}><BlurFade delay={i * 0.1} className="group h-full overflow-hidden rounded-[2rem] bg-white shadow-sm"><div className="overflow-hidden"><img src={team.art} alt="" width={1200} height={670} loading="lazy" className="aspect-[4/3] h-auto w-full object-cover transition-transform duration-500 group-hover:scale-110" /></div><div className="p-6 text-center"><h4 className="font-display text-2xl font-bold">{team.name}</h4><p className="mt-1 text-lg text-[var(--text-light)]">{team.line}</p></div></BlurFade></li>)}
+          {campfires.map((team, i) => <li key={team.name}><BlurFade delay={i * 0.1} className="group h-full overflow-hidden rounded-[2rem] bg-white shadow-sm"><div className="overflow-hidden"><img src={team.art} alt="" width={1200} height={670} loading="lazy" className="aspect-[4/3] h-auto w-full object-cover transition-transform duration-500 group-hover:scale-110" /></div><div className="p-6 text-center"><h3 className="text-2xl">{team.name}</h3><p className="mt-1 text-lg text-[var(--text-light)]">{team.line}</p></div></BlurFade></li>)}
         </ul>
         <div className="mt-10 text-center"><Link to={ENROLL_PATH} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--primary-orange)] px-8 py-4 text-button font-bold text-white shadow-button-depth transition-colors hover:bg-[var(--primary-orange-dark)]">Enroll Free<RedirectArrow /></Link></div>
       </div>
     </section>
 
     <section id="organizations" className="relative isolate scroll-mt-32 overflow-hidden px-4 py-16 md:py-28" aria-labelledby="organizations-heading">
-      <img src="/backgrounds/Practical%20Learning.webp" alt="" loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover" />
+      <img src="/backgrounds/Organizations.webp" alt="" width={1920} height={1072} loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover" />
       <div className="mx-auto max-w-4xl rounded-[2.5rem] bg-[var(--bg-cream)] p-7 text-center shadow-2xl sm:p-12">
         <h2 id="organizations-heading" className={`${headingStyles} text-[var(--primary-orange)]`}>Ignite for Organizations</h2>
         <p className="mt-5 font-display text-2xl font-bold leading-snug">Your students know you. Let’s bring life skills to where they already are.</p>

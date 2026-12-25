@@ -21,28 +21,39 @@ const note = 'Example posts. Every post is checked before anyone else sees it.';
 
 const Icon = ({ icon: Shape }: { icon: LucideIcon }) => <span aria-hidden="true" className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[var(--primary-orange)] text-white"><Shape className="h-7 w-7" /></span>;
 
+/** What people can do there, in white on the picture. */
+const Parts = ({ className }: { className: string }) => (
+  <ul className={className}>
+    {parts.map(({ icon, title, text }) => (
+      <li key={title} className="flex gap-4 lg:flex-col">
+        <Icon icon={icon} />
+        <div>
+          <h3 className="text-2xl">{title}</h3>
+          <p className="mt-1 text-lg leading-relaxed">{text}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+);
+
 /** The same words without the scene, for people who turned motion off and for browsers that cannot draw it. */
 const Plain = () => (
-  <div className="mt-12 grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-    <ul className="grid gap-7 sm:grid-cols-2">
-      {parts.map(({ icon, title, text }) => (
-        <li key={title}><Icon icon={icon} /><h3 className="mt-3 text-2xl">{title}</h3><p className="mt-1 text-lg leading-relaxed text-[var(--text-light)]">{text}</p></li>
-      ))}
-    </ul>
+  <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+    <Parts className="grid gap-7 sm:grid-cols-2" />
     <div>
       <ul aria-label="Example posts" className="space-y-4">
         {posts.map((post, i) => (
-          <li key={post.text}><BlurFade delay={i * 0.25} className={`w-[90%] rounded-3xl p-5 text-lg leading-relaxed shadow-sm ${post.mentor ? 'ml-auto rounded-br-md bg-[var(--primary-orange)] font-bold text-white' : 'rounded-bl-md bg-white'}`}>
+          <li key={post.text}><BlurFade delay={i * 0.25} className={`w-[90%] rounded-3xl p-5 text-lg leading-relaxed shadow-sm ${post.mentor ? 'ml-auto rounded-br-md bg-[var(--primary-orange)] font-bold text-white' : 'rounded-bl-md bg-white text-[var(--text-charcoal)]'}`}>
             <span className={`block font-display text-base font-bold ${post.mentor ? 'text-white' : 'text-[var(--text-light)]'}`}>{post.who}</span>{post.text}
           </BlurFade></li>
         ))}
       </ul>
-      <p className="mt-4 text-center text-base text-[var(--text-light)]">{note}</p>
+      <p className="mt-4 text-center text-base">{note}</p>
     </div>
   </div>
 );
 
-/** Three Sols, one from each team, around a fire drawn in 3D (circleScene.ts). They say the example posts. */
+/** Three Sols, one from each team, around a fire drawn in 3D (circleScene.ts). They say the example posts. The picture fills the block this stands in (CampfireCircle's nearest positioned parent), behind all the words. */
 export default function CampfireCircle() {
   const still = useReducedMotion();
   const [scene, setScene] = useState<'loading' | '3d' | 'plain'>('loading');
@@ -64,7 +75,7 @@ export default function CampfireCircle() {
     const see = new IntersectionObserver((entries) => { inView = entries[entries.length - 1].isIntersecting; if (inView) circle.current?.begin(); }, { threshold: 0.4 });
     const stop = whenNear(element, '80% 0px', () => import('./circleScene').then(async ({ createCircle }) => {
         if (left || !canvas.current) return;
-        const built = await createCircle(canvas.current, {
+        const built = await createCircle(canvas.current, element, {
           says: (who) => setSaid((now) => [...now.filter((one) => one !== who), who]),
           heads: (spots) => spots.forEach(({ x, y }, i) => {
             const bubble = bubbles.current[i];
@@ -91,8 +102,8 @@ export default function CampfireCircle() {
   if (scene === 'plain') return <Plain />;
   return (
     <>
-      <div ref={frame} className="relative isolate mt-10 h-[34rem] overflow-hidden rounded-[2.5rem] bg-[#2a2050] md:h-[40rem]">
-        <canvas ref={canvas} aria-hidden="true" className={`absolute inset-0 h-full w-full transition-opacity duration-500 ${scene === '3d' ? 'opacity-100' : 'opacity-0'}`} />
+      <canvas ref={canvas} aria-hidden="true" className={`absolute inset-0 -z-10 h-full w-full transition-opacity duration-500 ${scene === '3d' ? 'opacity-100' : 'opacity-0'}`} />
+      <div ref={frame} className="relative h-[34rem] md:h-[40rem]">
         {/* On phones one bubble at a time sits at the top. From md up a bubble stays over the head of whoever says it, and from lg up there is room for all three. */}
         <ul aria-label="Example posts" className="pointer-events-none absolute inset-0">
           {posts.map((post, i) => (
@@ -105,18 +116,8 @@ export default function CampfireCircle() {
           ))}
         </ul>
       </div>
-      <p className="mt-4 text-center text-base text-[var(--text-light)]">{note}</p>
-      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {parts.map(({ icon, title, text }) => (
-          <li key={title} className="flex gap-4 rounded-3xl bg-white p-5 lg:flex-col">
-            <Icon icon={icon} />
-            <div>
-              <h3 className="text-2xl">{title}</h3>
-              <p className="mt-1 text-lg leading-relaxed text-[var(--text-light)]">{text}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
+      <p className="mt-2 text-balance text-center text-xl font-bold leading-snug md:mt-0">{note}</p>
+      <Parts className="mt-10 grid gap-7 sm:grid-cols-2 md:mt-12 lg:grid-cols-4" />
     </>
   );
 }
