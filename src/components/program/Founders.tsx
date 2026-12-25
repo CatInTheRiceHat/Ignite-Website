@@ -23,7 +23,7 @@ export default function Founders() {
   const { scrollYProgress } = useScroll({ target: line, offset: ['start 70%', 'end 60%'] });
   const grow = useSpring(scrollYProgress, { stiffness: 120, damping: 26 });
   return (
-    <section id="founders" className="relative isolate scroll-mt-36 overflow-hidden bg-[#faf4e2] px-4 pb-[56vw] pt-20 md:pb-[38vw] md:pt-28" aria-labelledby="founders-heading">
+    <section id="founders" className="relative isolate scroll-mt-36 overflow-hidden bg-[#faf4e2] px-4 pb-[62vw] pt-20 md:pb-[38vw] md:pt-28" aria-labelledby="founders-heading">
       {/* The section is the color of the picture's top edge, so the picture runs straight into it. */}
       <img src="/backgrounds/CoFounders.webp" alt="" width={1920} height={1072} loading="lazy" className="absolute bottom-0 left-1/2 -z-10 h-auto w-[150%] max-w-none -translate-x-1/2 md:w-full" />
       <div className="mx-auto max-w-6xl">

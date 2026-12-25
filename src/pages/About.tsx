@@ -71,7 +71,7 @@ const About = () => {
             {whyFacts.map((fact, i) => (
               <BlurFade key={fact.id} delay={i * 0.08}>
                 <div className="flex flex-col gap-2 rounded-2xl bg-white p-6 shadow-sm transition-transform hover:translate-x-2 sm:flex-row sm:items-center sm:gap-6">
-                  <p className="font-rammetto text-3xl text-[var(--primary-orange)] sm:w-60 sm:flex-none">{fact.figure}</p>
+                  <p className="font-rammetto text-3xl text-[var(--primary-orange)] sm:w-60 sm:flex-none sm:text-center">{fact.figure}</p>
                   <div>
                     <p className="text-lg font-semibold text-[var(--text-charcoal)]">{fact.text}</p>
                     <a href={fact.url} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-base text-[var(--text-light)] underline underline-offset-4">{fact.source}</a>
