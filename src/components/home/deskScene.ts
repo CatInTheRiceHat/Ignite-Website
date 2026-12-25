@@ -13,7 +13,7 @@ import { createStage } from './camp/stage';
 
 // Sol's desk, behind the words of "Meet Sol". Each of the four buttons changes what is written on the big card and gives Sol something else to do.
 // The card itself stays still, and is only drawn when a button is pressed, to keep the page fast.
-const SOL = new Vector3(-1.99, 0, 0.6);
+const SOL = new Vector3(-1.79, 0, 0.6);
 /** The card always stands behind Sol, never in front. */
 const CARD = new Vector3(1.2, 0, -0.55);
 const [WIDE, TALL] = [4.7, 3.82];
