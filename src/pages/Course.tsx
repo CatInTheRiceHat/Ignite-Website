@@ -29,7 +29,6 @@ const Course = () => {
   const facts = [
     { label: 'Who it is for', value: 'Any age' },
     { label: 'How long', value: course.launch ? 'Six weeks, 4 to 5 hours a week' : course.duration ?? (enrolling ? 'At your own pace' : 'To be announced') },
-    { label: 'Cost', value: 'Free' },
     { label: 'Status', value: courseStatus(course) },
   ];
 
@@ -52,7 +51,7 @@ const Course = () => {
               </div>
             </div>
           </div>
-          <dl className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <dl className="mt-10 grid gap-4 sm:grid-cols-3">
             {facts.map((fact) => <div key={fact.label} className="rounded-3xl border-2 border-orange-100 bg-white p-5"><dt className="text-base font-bold text-[var(--text-light)]">{fact.label}</dt><dd className="mt-1 font-display text-lg font-bold leading-snug sm:text-xl">{fact.value}</dd></div>)}
           </dl>
         </div>
