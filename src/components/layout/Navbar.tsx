@@ -14,16 +14,18 @@ const navSections: { id: string; name: string; path?: string; links?: { name: st
     links: [
       { name: 'Overview', path: ENROLL_PATH },
       { name: 'Sol', path: '/sol' },
-      { name: 'Matches', path: '/resources#matches' },
-      { name: 'Campfire', path: '/resources#campfires' },
-      { name: 'Merch', path: '/resources#merch' },
       { name: 'FAQ', path: '/faq' },
     ],
   },
   {
     id: 'resources',
     name: 'Resources',
-    path: '/resources',
+    links: [
+      { name: 'All Resources', path: '/resources' },
+      { name: 'Matches', path: '/resources#matches' },
+      { name: 'Campfire', path: '/resources#campfires' },
+      { name: 'Merch', path: '/resources#merch' },
+    ],
   },
   {
     id: 'involved',
