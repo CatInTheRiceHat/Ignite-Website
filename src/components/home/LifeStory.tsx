@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useTransform, type MotionValue } from 'framer-motion';
+import { animate, motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ChevronsDown } from 'lucide-react';
 import { whyFacts } from '../../data/why';
 import { ENROLL_PATH } from '../../lib/links';
@@ -19,6 +19,9 @@ const pairs = [
 ];
 
 const chapters: { label: string; from: Part }[] = [{ label: 'School', from: 'school' }, { label: 'AI', from: 'ai' }, { label: 'Start Younger', from: 'when' }];
+
+/** How many screens tall the story is. The scene stays in place while someone scrolls through them, so a bigger number makes the story slower. */
+const SCREENS = { computer: 6, phone: 5 };
 
 type Progress = { p: MotionValue<number> };
 
@@ -103,51 +106,71 @@ function Chapters({ p, go, turn }: Progress & { go: (part: Part) => void; turn: 
   );
 }
 
-/** Jumps past the story. It sits beside the Ask Sol button and leaves once the story is over. */
-function Skip({ p, skip }: Progress & { skip: () => void }) {
-  const opacity = useTransform(p, [at('end'), at('end', 0.2)], [1, 0]);
-  const visibility = useTransform(opacity, (value) => (value > 0.01 ? 'visible' : 'hidden'));
+/** Jumps past the story, to the next section. It sits beside the Ask Sol button the whole time. */
+function Skip({ skip }: { skip: () => void }) {
   return (
-    <motion.button type="button" onClick={skip} style={{ opacity, visibility }} className="absolute bottom-7 left-5 z-40 inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-white bg-[var(--text-charcoal)] px-5 text-base font-bold text-white transition-colors hover:bg-white hover:text-[var(--text-charcoal)] md:left-auto md:right-56 md:text-lg">
+    <button type="button" onClick={skip} className="absolute bottom-7 left-5 z-40 inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-white bg-[var(--text-charcoal)] px-5 text-base font-bold text-white transition-colors hover:bg-white hover:text-[var(--text-charcoal)] md:left-auto md:right-56 md:text-lg">
       Skip<ChevronsDown aria-hidden="true" className="h-5 w-5" />
-    </motion.button>
+    </button>
   );
 }
 
 function Scroller({ play, onFail }: { play: boolean; onFail: () => void }) {
   const section = useRef<HTMLElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [drawn, setDrawn] = useState(false);
   const [calm, setCalm] = useState(false);
-  const p = useMotionValue(0);
-  /** The part on screen, or the one an arrow is on its way to, so quick presses add up. */
-  const aim = useRef(0);
+  const { scrollYProgress } = useScroll({ target: section, offset: ['start start', 'end end'] });
+  /** How far the story has come, from 0 to 1. It follows the scrolling, and the spring evens out the steps of a mouse wheel. */
+  const p = useSpring(scrollYProgress, { stiffness: 260, damping: 42, restDelta: 0.0001 });
+  /** The part an arrow is on its way to, so quick presses add up. */
+  const aim = useRef<number | null>(null);
   const glide = useRef<ReturnType<typeof animate> | null>(null);
 
+  const halt = useCallback(() => {
+    glide.current?.stop();
+    aim.current = null;
+  }, []);
+  /** How far down the page a point of the story is. */
+  const spot = useCallback((value: number) => {
+    const element = section.current;
+    return element ? element.getBoundingClientRect().top + window.scrollY + (element.offsetHeight - document.documentElement.clientHeight) * value : window.scrollY;
+  }, []);
+  /** Scrolls the page to a part, so the page and the story always match. */
   const show = useCallback((next: number) => {
     glide.current?.stop();
     aim.current = next;
-    glide.current = animate(p, rest(next), { duration: 1.8, ease: [0.25, 0.6, 0.35, 1] });
-    // The story needs the whole screen. On a phone that is the space under the menu bar, which its scroll margin leaves free.
-    section.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
-  }, [p]);
-  const turn = useCallback((by: 1 | -1) => show(Math.min(names.length - 1, Math.max(0, aim.current + by))), [show]);
-  useEffect(() => () => glide.current?.stop(), []);
+    glide.current = animate(window.scrollY, spot(rest(next)), {
+      duration: 1.8, ease: [0.25, 0.6, 0.35, 1],
+      onUpdate: (y) => window.scrollTo({ top: y, behavior: 'instant' }),
+      onComplete: halt,
+    });
+  }, [halt, spot]);
+  const turn = useCallback((by: 1 | -1) => show(Math.min(names.length - 1, Math.max(0, (aim.current ?? partAt(scrollYProgress.get())) + by))), [show, scrollYProgress]);
 
-  // The left and right arrow keys turn the story while it fills the screen. Scrolling only moves the page.
+  // The left and right arrow keys turn the story while it fills the screen. Scrolling by hand always takes over from them.
   useEffect(() => {
     const press = (event: KeyboardEvent) => {
       const by = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
-      const box = section.current?.getBoundingClientRect();
-      if (!by || !box || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (!by) { halt(); return; }
+      const box = stage.current?.getBoundingClientRect();
+      if (!box || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       if (box.top > window.innerHeight * 0.4 || box.bottom < window.innerHeight * 0.8) return;
       if (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable], [role="dialog"]')) return;
       event.preventDefault();
       turn(by);
     };
     window.addEventListener('keydown', press);
-    return () => window.removeEventListener('keydown', press);
-  }, [turn]);
+    window.addEventListener('wheel', halt, { passive: true });
+    window.addEventListener('touchmove', halt, { passive: true });
+    return () => {
+      halt();
+      window.removeEventListener('keydown', press);
+      window.removeEventListener('wheel', halt);
+      window.removeEventListener('touchmove', halt);
+    };
+  }, [halt, turn]);
 
   // On a tall screen the story is close to the top, and building it would make the home opening stutter.
   // So it waits for the opening to end, or for the first scroll.
@@ -184,8 +207,13 @@ function Scroller({ play, onFail }: { play: boolean; onFail: () => void }) {
     };
   }, [p, onFail, calm]);
   /** Starts a chapter from its beginning. */
-  const go = (part: Part) => { p.set(at(part)); show(names.indexOf(part)); };
+  const go = (part: Part) => {
+    window.scrollTo({ top: spot(at(part)), behavior: 'instant' });
+    p.jump(at(part));
+    show(names.indexOf(part));
+  };
   const skip = () => {
+    halt();
     const element = section.current;
     if (element) window.scrollTo({ top: element.getBoundingClientRect().bottom + window.scrollY - 120, behavior: 'auto' });
   };
@@ -193,24 +221,27 @@ function Scroller({ play, onFail }: { play: boolean; onFail: () => void }) {
     ? <h2 id="why-heading" className={heading}>{titles[part]}</h2>
     : <h3 className={heading}>{titles[part]}</h3>);
   return (
-    <section ref={section} className="relative h-[calc(100svh-var(--bar))] scroll-mt-[var(--bar)] overflow-hidden bg-[var(--text-charcoal)] [--bar:8.5rem] sm:[--bar:8rem] md:[--bar:0px]" aria-labelledby="why-heading">
-      <canvas ref={canvas} aria-hidden="true" className={`absolute inset-0 h-full w-full transition-opacity duration-700 ${drawn ? 'opacity-100' : 'opacity-0'}`} />
-      <Chapters p={p} go={go} turn={turn} />
-      <Skip p={p} skip={skip} />
-      <div className="pointer-events-none relative mx-auto grid h-full max-w-7xl grid-cols-[minmax(0,1fr)] grid-rows-[1fr_auto] px-5 pt-14 [@media(max-width:767px)_and_(max-height:719px)]:pt-2 md:grid-cols-2 md:grid-rows-1 md:gap-10 md:pt-36 xl:grid-cols-[3fr_2fr]">
-        <div className="relative row-start-2 h-[22.5rem] [@media(max-width:767px)_and_(max-height:719px)]:h-[21.5rem] md:row-start-1 md:h-auto">
-          <Panel p={p} part="school">{title('school')}{words.school}<p className={body}>Use the arrows to keep going.</p></Panel>
-          <Panel p={p} part="gaps">{title('gaps')}{words.gaps}</Panel>
-          {whyFacts.map((fact, i) => <Panel key={fact.id} p={p} part={`fact${i}` as Part}><Fact fact={fact} /></Panel>)}
-          <Panel p={p} part="ai">{title('ai')}{words.ai}</Panel>
-          <Panel p={p} part="left">{title('left')}{words.left}</Panel>
-          {pairs.map((pair, i) => <Panel key={pair.ai} p={p} part={`pair${i}` as Part}><Pair pair={pair} /></Panel>)}
-          <Panel p={p} part="lasting"><FounderQuote quote="lasting" onDark /></Panel>
-          <Panel p={p} part="when">{title('when')}{words.when}</Panel>
-          <Panel p={p} part="late">{title('late')}{words.late}</Panel>
-          <Panel p={p} part="tired"><FounderQuote quote="athlete" onDark /></Panel>
-          <Panel p={p} part="early">{title('early')}{words.early}</Panel>
-          <Panel p={p} part="end">{title('end')}{words.end}<Buttons /></Panel>
+    <section ref={section} style={{ '--computer': SCREENS.computer, '--phone': SCREENS.phone } as CSSProperties} className="relative h-[calc(var(--phone)*100svh)] bg-[var(--text-charcoal)] [--bar:8.5rem] sm:[--bar:8rem] md:h-[calc(var(--computer)*100svh)] md:[--bar:0px]" aria-labelledby="why-heading">
+      {/* Stays in place while the section scrolls by. On a phone that is the space under the menu bar. No parent may hide its overflow, or it stops sticking. */}
+      <div ref={stage} className="sticky top-[var(--bar)] h-[calc(100svh-var(--bar))] overflow-hidden">
+        <canvas ref={canvas} aria-hidden="true" className={`absolute inset-0 h-full w-full transition-opacity duration-700 ${drawn ? 'opacity-100' : 'opacity-0'}`} />
+        <Chapters p={p} go={go} turn={turn} />
+        <Skip skip={skip} />
+        <div className="pointer-events-none relative mx-auto grid h-full max-w-7xl grid-cols-[minmax(0,1fr)] grid-rows-[1fr_auto] px-5 pt-14 [@media(max-width:767px)_and_(max-height:719px)]:pt-2 md:grid-cols-2 md:grid-rows-1 md:gap-10 md:pt-36 xl:grid-cols-[3fr_2fr]">
+          <div className="relative row-start-2 h-[22.5rem] [@media(max-width:767px)_and_(max-height:719px)]:h-[21.5rem] md:row-start-1 md:h-auto">
+            <Panel p={p} part="school">{title('school')}{words.school}<p className={body}>Scroll to keep going.</p></Panel>
+            <Panel p={p} part="gaps">{title('gaps')}{words.gaps}</Panel>
+            {whyFacts.map((fact, i) => <Panel key={fact.id} p={p} part={`fact${i}` as Part}><Fact fact={fact} /></Panel>)}
+            <Panel p={p} part="ai">{title('ai')}{words.ai}</Panel>
+            <Panel p={p} part="left">{title('left')}{words.left}</Panel>
+            {pairs.map((pair, i) => <Panel key={pair.ai} p={p} part={`pair${i}` as Part}><Pair pair={pair} /></Panel>)}
+            <Panel p={p} part="lasting"><FounderQuote quote="lasting" onDark /></Panel>
+            <Panel p={p} part="when">{title('when')}{words.when}</Panel>
+            <Panel p={p} part="late">{title('late')}{words.late}</Panel>
+            <Panel p={p} part="tired"><FounderQuote quote="athlete" onDark /></Panel>
+            <Panel p={p} part="early">{title('early')}{words.early}</Panel>
+            <Panel p={p} part="end">{title('end')}{words.end}<Buttons /></Panel>
+          </div>
         </div>
       </div>
     </section>
@@ -236,7 +267,7 @@ function Still() {
   );
 }
 
-/** Why Ignite exists, one part at a time with the arrows: what school leaves out, what AI changes, and why to start young. `play` holds the 3D scene back while something else covers the page. */
+/** Why Ignite exists, told as people scroll: what school leaves out, what AI changes, and why to start young. `play` holds the 3D scene back while something else covers the page. */
 export default function LifeStory({ play }: { play: boolean }) {
   const reduce = useReducedMotion();
   const [still, setStill] = useState(false);
