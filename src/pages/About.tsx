@@ -24,6 +24,8 @@ const About = () => {
         <div className="absolute inset-0 bg-black/40 lg:bg-black/25" />
       </section>
 
+      <Founders />
+
       {/* Our Story */}
       <section className="py-24 relative overflow-hidden">
         <img
@@ -84,8 +86,6 @@ const About = () => {
       </section>
 
       <StartEarly />
-
-      <Founders />
 
       <AboutVideo />
 
