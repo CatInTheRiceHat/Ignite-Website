@@ -42,7 +42,7 @@ function Tryout() {
           <p className="mt-4">{lesson.before}</p>
         </SolLesson>
       </div>
-      <SolPanel chat={chat} question={question} className="mx-auto h-[42rem] w-full max-w-md" />
+      <SolPanel chat={chat} question={question} className="mx-auto h-[42rem] w-full max-w-md lg:mr-0" />
     </div>
   );
 }

@@ -26,7 +26,7 @@ const DARK = new Vector3(6.8, 2.6, -2.4);
 const THICK = 0.6;
 const APART = 0.72;
 /** Where a book is held up in front of the stack, and how far out it has to be before it can turn without hitting the others. */
-const FRONT = new Vector3(0.15, 2.47, 4.1);
+const FRONT = new Vector3(0.15, 1.82, 4.1);
 const CLEAR = 3.8;
 const SIZE = 0.8;
 const TALL = 1.92;
@@ -146,7 +146,7 @@ interface Book {
 }
 
 export interface Story {
-  /** 0 to 1: how far the story has been scrolled. */
+  /** 0 to 1: how far the story has come. */
   play: (progress: number) => void;
   dispose: () => void;
 }
@@ -350,11 +350,15 @@ export async function createStory(canvas: HTMLCanvasElement): Promise<Story> {
     const facing = ease(book.up);
     if (kind === 'ours' && p < at('when')) goal.z = book.up > 0 ? FRONT.z : lerp(goal.z, FRONT.z, ease(clamp(pulls / 0.5, 0, 1)));
     const tight = kind === 'ours' && p < at('when');
-    // A falling book is exactly where the scroll puts it, so it lands at the moment Sol gets squashed.
+    // A falling book is exactly where the story puts it, so it lands at the moment Sol gets squashed.
     if (kind === 'busy' && p < at('early')) { book.y.value = goal.y; book.y.speed = 0; }
     body.position.set(book.x.to(goal.x, step), book.y.to(goal.y, step), book.z.to(goal.z, step));
     if (kind === 'school' && p < at('gaps') && body.position.y < THICK * (i + 0.5) - 0.02) { book.y.value = body.position.y = THICK * (i + 0.5) - 0.02; if (book.y.speed < -2) jolt.speed += 1.5; book.y.speed *= -0.32; }
-    if (facing > 0) { body.position.x = lerp(body.position.x, FRONT.x, facing); body.position.y = lerp(body.position.y, FRONT.y + Math.sin(clock * 1.4) * 0.07, facing); }
+    if (facing > 0) {
+      body.position.x = lerp(body.position.x, FRONT.x, facing);
+      // It lifts a little ahead of its turn, so its lower edge stays above the floor.
+      body.position.y = lerp(body.position.y, FRONT.y + Math.sin(clock * 1.4) * 0.07, Math.sin(facing * Math.PI / 2));
+    }
     const twist = book.spin.to(0, step);
     lying.set(0, Math.PI / 2 - 0.42 + leanings[order] + whirl + twist * 0.3 + (spread * (1 - settle) * (kind === 'busy' ? 0 : 1)) * Math.sin(clock * 0.7 + order) * 0.05, (1 - settle) * spread * bob * 0.5);
     flat.setFromEuler(lying);
@@ -415,7 +419,7 @@ export async function createStory(canvas: HTMLCanvasElement): Promise<Story> {
     }
     const weight = p < at('early', 0.06) ? drops.filter((mark) => p >= mark - 0.0008).length : 0;
     const tall = Math.max(0.2, solPlace.tall.to(squashes[weight], step));
-    // A quick scroll does not make Sol slide: the walk keeps its own pace. It only hurries when the first heavy book is about to land, or
+    // A quick turn does not make Sol slide: the walk keeps its own pace. It only hurries when the first heavy book is about to land, or
     // on the way back, when our books need the place.
     const from = Math.min(solPlace.x, edge);
     const most = step * (2.6 + 40 * through(p, 'late', 0, 0.12) + 12 * (1 - through(p, 'when', 0.1, 0.35)));

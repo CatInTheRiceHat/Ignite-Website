@@ -12,8 +12,8 @@ const navSections: { id: string; name: string; path?: string; links?: { name: st
     id: 'program',
     name: 'Program',
     links: [
-      { name: 'Program Overview', path: ENROLL_PATH },
-      { name: 'Meet Sol', path: '/sol' },
+      { name: 'Overview', path: ENROLL_PATH },
+      { name: 'Sol', path: '/sol' },
       { name: 'Matches', path: '/resources#matches' },
       { name: 'Campfire', path: '/resources#campfires' },
       { name: 'Merch', path: '/resources#merch' },

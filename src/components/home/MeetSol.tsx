@@ -14,7 +14,7 @@ const talents: { label: string; mood: Mood; says: string }[] = [
 
 /**
  * A short hello from Sol on the home page. The full story is on /sol.
- * Sol stands at a desk drawn in 3D (deskScene.ts), and each button turns the big card over and gives Sol something else to do there.
+ * Sol stands at a desk drawn in 3D (deskScene.ts), and each button changes the big card and gives Sol something else to do there.
  * The picture of Sol stands in for people who turned motion off and for browsers that cannot draw the desk.
  */
 export default function MeetSol() {
