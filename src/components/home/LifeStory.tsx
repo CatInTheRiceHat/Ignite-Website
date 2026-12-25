@@ -36,20 +36,20 @@ function Panel({ p, part, children }: Progress & { part: Part; children: ReactNo
   return <motion.div style={{ opacity, x, visibility }} className="absolute inset-x-0 top-0 md:top-1/2"><div className="md:-translate-y-1/2 xl:[&_figure]:max-w-[37.5rem] xl:[&_p]:max-w-[37.5rem]">{children}</div></motion.div>;
 }
 
-const heading = 'text-balance font-rammetto text-3xl/[1.3] text-white [@media(max-width:767px)_and_(max-height:719px)]:text-2xl/[1.3] md:text-5xl/[1.3] [@media(min-width:1280px)_and_(min-height:760px)]:text-6xl/[1.25]';
-const body = 'mt-4 text-lg [@media(max-width:767px)_and_(max-height:719px)]:mt-2 [@media(max-width:767px)_and_(max-height:719px)]:leading-normal font-semibold leading-relaxed text-white md:text-2xl/relaxed [@media(min-width:1280px)_and_(min-height:760px)]:text-[1.75rem]/[1.6]';
+const heading = 'text-balance font-rammetto text-2xl/[1.3] text-white md:text-5xl/[1.3] [@media(min-width:1280px)_and_(min-height:760px)]:text-6xl/[1.25]';
+const body = 'mt-2 text-base font-semibold text-white md:mt-4 md:text-2xl/relaxed [@media(min-width:1280px)_and_(min-height:760px)]:text-[1.75rem]/[1.6]';
 
 function Fact({ fact }: { fact: (typeof whyFacts)[number] }) {
   return <>
     <p className="font-rammetto text-4xl text-[var(--primary-orange)] md:text-7xl">{fact.figure}</p>
     <p className={body}>{fact.text}</p>
-    <a href={fact.url} target="_blank" rel="noopener noreferrer" className="pointer-events-auto mt-3 inline-block rounded py-2 text-base text-white underline underline-offset-4">{fact.source}</a>
+    <a href={fact.url} target="_blank" rel="noopener noreferrer" className="pointer-events-auto mt-1 inline-block rounded py-2 text-base md:mt-3 text-white underline underline-offset-4">{fact.source}</a>
   </>;
 }
 
 const Pair = ({ pair }: { pair: (typeof pairs)[number] }) => <>
-  <p className="font-display text-2xl font-bold leading-snug text-white md:text-3xl/snug">{pair.ai}</p>
-  <p className="mt-3 text-balance font-rammetto text-3xl/[1.3] text-[var(--primary-orange)] md:text-5xl/[1.3]">{pair.you}</p>
+  <p className="font-display text-xl/snug font-bold text-white md:text-3xl/snug">{pair.ai}</p>
+  <p className="mt-2 text-balance font-rammetto text-2xl/[1.3] text-[var(--primary-orange)] md:mt-3 md:text-5xl/[1.3]">{pair.you}</p>
 </>;
 
 const words = {
@@ -68,7 +68,7 @@ const titles = {
 };
 
 const Buttons = () => (
-  <div className="pointer-events-auto mt-6 flex flex-wrap gap-3 [@media(max-width:767px)_and_(max-height:719px)]:mt-3">
+  <div className="pointer-events-auto mt-3 flex flex-wrap gap-3 md:mt-6">
     <Link to={ENROLL_PATH} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-7 py-4 text-button font-bold text-[var(--text-charcoal)] transition-transform hover:scale-105">Start Free<RedirectArrow /></Link>
     <Link to="/about#founders" className="hidden min-h-12 items-center justify-center rounded-full border-2 border-white md:inline-flex px-7 py-4 text-button font-bold text-white transition-colors hover:bg-white hover:text-[var(--text-charcoal)]">Meet the Founders</Link>
   </div>
@@ -228,7 +228,7 @@ function Scroller({ play, onFail }: { play: boolean; onFail: () => void }) {
         <Chapters p={p} go={go} turn={turn} />
         <Skip skip={skip} />
         <div className="pointer-events-none relative mx-auto grid h-full max-w-7xl grid-cols-[minmax(0,1fr)] grid-rows-[1fr_auto] px-5 pt-14 [@media(max-width:767px)_and_(max-height:719px)]:pt-2 md:grid-cols-2 md:grid-rows-1 md:gap-10 md:pt-36 xl:grid-cols-[3fr_2fr]">
-          <div className="relative row-start-2 h-[22.5rem] [@media(max-width:767px)_and_(max-height:719px)]:h-[21.5rem] md:row-start-1 md:h-auto">
+          <div className="relative row-start-2 h-[17.5rem] [@media(max-width:374px)]:h-[20rem] md:row-start-1 md:h-auto">
             <Panel p={p} part="school">{title('school')}{words.school}<p className={body}>Scroll to keep going.</p></Panel>
             <Panel p={p} part="gaps">{title('gaps')}{words.gaps}</Panel>
             {whyFacts.map((fact, i) => <Panel key={fact.id} p={p} part={`fact${i}` as Part}><Fact fact={fact} /></Panel>)}

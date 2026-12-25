@@ -13,7 +13,7 @@ const austin = mentors.find((mentor) => mentor.name === 'Austin Zhao');
 export default function FounderQuote({ quote, onDark }: { quote: keyof typeof quotes; onDark?: boolean }) {
   return (
     <figure className={onDark ? 'text-white' : 'mx-auto max-w-3xl text-center'}>
-      <blockquote className={onDark ? 'text-pretty font-display text-lg/snug font-bold md:text-2xl/snug lg:text-3xl/snug' : 'text-balance font-display text-2xl/relaxed font-bold md:text-3xl/relaxed'}>“{quotes[quote]}”</blockquote>
+      <blockquote className={onDark ? 'text-pretty font-display text-base/snug font-bold md:text-2xl/snug lg:text-3xl/snug' : 'text-balance font-display text-2xl/relaxed font-bold md:text-3xl/relaxed'}>“{quotes[quote]}”</blockquote>
       <figcaption className={`flex items-center gap-4 text-left ${onDark ? 'mt-3 md:mt-7' : 'mt-6 justify-center'}`}>
         <StaffImage src={austin?.image} alt="" loading="lazy" className={`flex-none rounded-full border-4 object-cover ${onDark ? 'h-14 w-14 border-white md:h-24 md:w-24' : 'h-20 w-20 border-[#FFE6CC]'}`} />
         <span className="text-lg leading-snug md:text-xl/snug"><span className="block font-bold">Austin Zhao</span>Cofounder and CEO</span>
