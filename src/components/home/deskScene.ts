@@ -14,6 +14,8 @@ import { createStage } from './camp/stage';
 // Sol's desk, behind the words of "Meet Sol". Each of the four buttons changes what is written on the big card and gives Sol something else to do.
 // The card itself stays still, and is only drawn when a button is pressed, to keep the page fast.
 const SOL = new Vector3(-1.79, 0, 0.6);
+/** Where Sol stands from left to right when the words are below the desk. The camera is further right then, and any closer Sol would cover the card's words. */
+const SOL_ALONE = -1.99;
 /** The card always stands behind Sol, never in front. */
 const CARD = new Vector3(1.2, 0, -0.55);
 const [WIDE, TALL] = [4.7, 3.82];
@@ -305,10 +307,12 @@ export async function createDesk(canvas: HTMLCanvasElement, wordsFrom: () => num
       // The words start at `edge`, so this part of the desk fills the space before them.
       const edge = MathUtils.clamp(wordsFrom(), 200, width);
       // The top of the window always fits, with only a little wall above it. When the words are below the desk, Sol and the card stand in the middle.
-      const [left, right] = edge >= width - 1 ? ALONE : BESIDE;
+      const alone = edge >= width - 1;
+      const [left, right] = alone ? ALONE : BESIDE;
+      if (sol) sol.root.position.x = alone ? SOL_ALONE : SOL.x;
       const scale = Math.min(edge / (right - left), 132, height / 6.05);
       const far = 12;
-      const middle = right === ALONE[1] ? (left + right) / 2 : right - edge / scale + width / scale / 2;
+      const middle = alone ? (left + right) / 2 : right - edge / scale + width / scale / 2;
       const high = -1.05 + height / scale / 2;
       camera.fov = MathUtils.radToDeg(2 * Math.atan(height / scale / 2 / far));
       aimAt.set(middle, high, 0);
