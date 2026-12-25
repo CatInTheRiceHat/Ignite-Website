@@ -1,19 +1,26 @@
 import {
-  AmbientLight, BoxGeometry, ConeGeometry, CylinderGeometry, DirectionalLight, FogExp2, Group, MathUtils, Mesh, MeshBasicMaterial,
-  Path, PlaneGeometry, PointLight, Shape, ShapeGeometry, TorusGeometry, Vector2, Vector3,
+  AmbientLight, BoxGeometry, ConeGeometry, CylinderGeometry, DirectionalLight, ExtrudeGeometry, FogExp2, Group, MathUtils, Mesh, MeshBasicMaterial,
+  Path, PlaneGeometry, PointLight, Shape, ShapeGeometry, SRGBColorSpace, TorusGeometry, Vector2, Vector3,
 } from 'three';
 import type { Mood } from '../../data/samples';
+import { SOL_LANGUAGES } from '../../sol/shared/try';
 import { loadSol, SOL_FLOOR, type SolModel } from '../sol/solModel';
 import {
-  brushTexture, createAir, createContact, createForest, createGlow, createSky, createStars, glowTexture, model, paint, prop, seeded, type Tree,
+  brushTexture, createAir, createContact, createForest, createGlow, createPuffs, createSky, createStars, drawn, glowTexture, model, paint, prop, seeded, Spring, type Tree,
 } from './camp/kit';
 import { createStage } from './camp/stage';
 
-// Sol's desk, behind the words of "Meet Sol". Each of the four buttons gives Sol something else to do. The board beside Sol is
-// ordinary page content (MeetSol.tsx), so its words stay flat and sharp.
-const SOL = new Vector3(-2.2, 0, 0.1);
-/** The part of the desk that must always be in the picture, from left to right. The board covers the right end of it. */
-const [LEFT, RIGHT] = [-4.7, 3.4];
+// Sol's desk, behind the words of "Meet Sol". Each of the four buttons turns the big card over and gives Sol something else to do.
+const SOL = new Vector3(-2.2, 0, 0.6);
+/** The card always stands behind Sol, never in front. */
+const CARD = new Vector3(1.2, 0, -0.55);
+const [WIDE, TALL] = [4.7, 3.82];
+/** The part of the desk that must always be in the picture, from left to right. When the words are below the desk, it is only Sol and the card. */
+const BESIDE = [-4.7, 3.58];
+const ALONE = [-3.4, 3.8];
+const languages = Object.values(SOL_LANGUAGES);
+const ink = '#2a1d2b';
+const orange = '#f07b2a';
 
 export interface Desk {
   /** Which of the four buttons is pressed. */
@@ -21,10 +28,122 @@ export interface Desk {
   dispose: () => void;
 }
 
+// ---- What is written on the card ----
+
+const [PAGE_WIDE, PAGE_TALL] = [1024, 833];
+/** The card is drawn finer than its own measures, so the words stay sharp. */
+const FINE = 1.75;
+const font = (size: number, name = 'Nunito', weight = 800) => `${weight} ${size}px ${name}, sans-serif`;
+const pill = (c: CanvasRenderingContext2D, x: number, y: number, width: number, height: number, color: string) => { c.fillStyle = color; c.beginPath(); c.roundRect(x, y, width, height, Math.min(34, height / 2)); c.fill(); };
+function page(c: CanvasRenderingContext2D, title: string) {
+  c.clearRect(0, 0, PAGE_WIDE, PAGE_TALL);
+  pill(c, 0, 0, PAGE_WIDE, PAGE_TALL, '#fff8ea');
+  c.textAlign = 'left';
+  c.textBaseline = 'alphabetic';
+  c.fillStyle = orange;
+  c.font = "400 64px 'Rammetto One', sans-serif";
+  c.fillText(title, 64, 122);
+}
+function drawQuestion(c: CanvasRenderingContext2D) {
+  page(c, 'Question 4');
+  c.fillStyle = ink;
+  c.font = font(96, 'Poppins', 700);
+  c.fillText('3x + 5 = 20', 64, 258);
+  c.font = font(50);
+  ['What can you take off both sides?', 'Hint 2', 'Hint 3'].forEach((hint, i) => {
+    const y = 312 + i * 160;
+    pill(c, 64, y, 896, 138, i ? '#f3e8d8' : '#ffe1b8');
+    c.fillStyle = i ? '#7d6a66' : ink;
+    c.fillText(hint, 98, y + 87);
+  });
+}
+function drawLanguage(c: CanvasRenderingContext2D, which: number) {
+  page(c, 'Explain a Word');
+  c.font = font(59);
+  const [before, word, after] = ['She was ', 'curious', ' about the sky.'];
+  const x = 64 + c.measureText(before).width;
+  const wide = c.measureText(word).width;
+  pill(c, x - 10, 192, wide + 20, 86, '#ffd98a');
+  c.fillStyle = ink;
+  c.fillText(before, 64, 256);
+  c.fillText(word, x, 256);
+  c.fillText(after, x + wide, 256);
+  pill(c, 64, 356, 896, 320, orange);
+  c.beginPath();
+  c.moveTo(x + wide / 2 - 38, 362); c.lineTo(x + wide / 2, 304); c.lineTo(x + wide / 2 + 38, 362);
+  c.fill();
+  c.fillStyle = '#7d6a66';
+  c.font = font(50);
+  c.fillText(`${languages.length} languages`, 64, 768);
+  c.fillStyle = '#fff';
+  c.textAlign = 'center';
+  c.textBaseline = 'middle';
+  c.font = font(150, 'Poppins', 700);
+  c.fillText(languages[which % languages.length], 512, 524);
+}
+/** Sol marks one good line and one to work on. `t` goes from 0 to 1. */
+function drawDraft(c: CanvasRenderingContext2D, t: number) {
+  page(c, 'My Draft');
+  const random = seeded(40);
+  const [good, next] = [1, 4];
+  const rows = Array.from({ length: 6 }, (_, i) => ({ y: 210 + i * 104, wide: i === 5 ? 420 : 760 + random() * 120 }));
+  c.lineCap = c.lineJoin = 'round';
+  rows.forEach(({ y, wide }, i) => {
+    if (i === good && t > 0.25) pill(c, 48, y - 44, (wide + 40) * MathUtils.clamp((t - 0.25) / 0.2, 0, 1), 84, '#ffe08f');
+    c.strokeStyle = '#8d7f86';
+    c.lineWidth = 11;
+    c.beginPath();
+    for (let x = 64; x < 64 + wide;) {
+      // One scribbled word after another.
+      const end = Math.min(64 + wide, x + 50 + random() * 90);
+      c.moveTo(x, y);
+      for (let k = x; k < end; k += 9) c.lineTo(k, y + Math.sin(k * 0.45) * 11 * (0.5 + random() * 0.5));
+      x = end + 26;
+    }
+    c.stroke();
+  });
+  const stamp = MathUtils.clamp((t - 0.42) / 0.08, 0, 1);
+  if (stamp > 0) {
+    const size = 72 * (2 - stamp);
+    c.save();
+    c.translate(925, rows[good].y - 2);
+    c.rotate(0.2);
+    c.fillStyle = '#f5a623';
+    c.beginPath();
+    for (let i = 0; i < 10; i++) c.lineTo(Math.sin((i * Math.PI) / 5) * size * (i % 2 ? 0.5 : 1), -Math.cos((i * Math.PI) / 5) * size * (i % 2 ? 0.5 : 1));
+    c.closePath();
+    c.fill();
+    c.restore();
+  }
+  const round = MathUtils.clamp((t - 0.6) / 0.35, 0, 1);
+  if (round > 0) {
+    c.strokeStyle = orange;
+    c.lineWidth = 14;
+    c.beginPath();
+    for (let a = 0; a <= round * 6.7; a += 0.08) c.lineTo(340 + Math.cos(a - 2) * (260 + a * 3), rows[next].y + Math.sin(a - 2) * (54 + a * 1.4));
+    c.stroke();
+  }
+}
+function drawAnswer(c: CanvasRenderingContext2D, ran: boolean) {
+  page(c, 'The Answer');
+  pill(c, 64, 174, 896, 494, '#ffe1b8');
+  if (ran) {
+    c.fillStyle = ink;
+    c.font = font(64);
+    c.fillText('Nice try!', 64, 764);
+  }
+  c.fillStyle = orange;
+  c.font = "400 350px 'Rammetto One', sans-serif";
+  // Centered by the shape of the letter itself. The font leaves uneven room around it.
+  const box = c.measureText('?');
+  c.fillText('?', 512 + (box.actualBoundingBoxLeft - box.actualBoundingBoxRight) / 2, 421 + (box.actualBoundingBoxAscent - box.actualBoundingBoxDescent) / 2);
+}
+
 /** Builds the desk inside `canvas`. `wordsFrom` says where the words start, in pixels from the left. Fails when the browser has no WebGL. */
 export async function createDesk(canvas: HTMLCanvasElement, wordsFrom: () => number): Promise<Desk> {
   const [lampModel, clockModel, bookModel, pine, pineFar] = await Promise.all(
     ['desk-lamp', 'clock', 'book', 'pine', 'pine-far'].map(model));
+  await Promise.all(["48px 'Rammetto One'", '800 48px Nunito', '700 48px Poppins'].map((name) => document.fonts.load(name).catch(() => [])));
   const stage = createStage(canvas);
   const { scene, camera, small, renderer } = stage;
   const air = createAir();
@@ -103,7 +222,47 @@ export async function createDesk(canvas: HTMLCanvasElement, wordsFrom: () => num
   stand(bookModel, 1.3, -3.98, 0.42, 0.58, -0.12, { cover: '#6d8f6b' });
   stand(clockModel, 0.95, -3.96, 0.8, 0.56, 0.3);
 
-  const at = { act: 0, since: 0 };
+  // ---- The card ----
+  const round = 0.24;
+  const outline = new Shape();
+  const [w, h] = [WIDE / 2 - round, TALL / 2 - round];
+  outline.moveTo(-w, -h - round).lineTo(w, -h - round).absarc(w, -h, round, -Math.PI / 2, 0).lineTo(w + round, h).absarc(w, h, round, 0, Math.PI / 2).lineTo(-w, h + round).absarc(-w, h, round, Math.PI / 2, Math.PI).lineTo(-w - round, -h).absarc(-w, -h, round, Math.PI, Math.PI * 1.5);
+  const slab = new Mesh(new ExtrudeGeometry(outline, { depth: 0.12, bevelSize: 0.04, bevelThickness: 0.04, bevelSegments: 3, curveSegments: 8 }).translate(0, 0, -0.16), paint(air, { color: '#f0dcc0', rim: 0.2 }));
+  slab.castShadow = true;
+  const sheet = drawn(PAGE_WIDE * FINE, PAGE_TALL * FINE, () => {});
+  sheet.colorSpace = SRGBColorSpace;
+  sheet.anisotropy = 8;
+  const pen = (sheet.image as HTMLCanvasElement).getContext('2d')!;
+  pen.scale(FINE, FINE);
+  const face = new Mesh(new PlaneGeometry(WIDE - 0.02, TALL - 0.02), new MeshBasicMaterial({ map: sheet, transparent: true, toneMapped: false, fog: false }));
+  face.position.z = 0.012;
+  const card = new Group();
+  const foot = new Mesh(new BoxGeometry(2.4, 0.16, 0.6), wood);
+  foot.position.y = -TALL / 2 - 0.05;
+  foot.castShadow = true;
+  card.add(slab, face, foot);
+  const cardShade = createContact(glow, 2.5, 0.7, 0.4);
+  scene.add(card, cardShade);
+  const puffs = createPuffs(scene);
+  /** Where the card runs to when someone just wants the answer: behind Sol, over Sol's head and back. It never goes under the words on the right. */
+  const hideouts = [CARD, new Vector3(-0.1, 0, -1.7), new Vector3(-0.75, 1.15, -1.75), new Vector3(0.95, 0.9, -1.1)];
+  const at = {
+    act: 0, since: 0, turn: new Spring(0, 90, 13), flips: 0, shown: -1, drawn: '', runs: 0, next: 0,
+    x: new Spring(CARD.x, 130, 15), y: new Spring(CARD.y, 130, 13), z: new Spring(CARD.z, 130, 15), hop: new Spring(0, 220, 11),
+  };
+  /** Writes the card again, but only when something on it changed. */
+  const write = (clock: number) => {
+    const time = Math.max(0, clock - at.since);
+    const step = [0, Math.floor(time / 1.7), Math.min(80, Math.floor(time * 28)), Math.min(1, at.runs)][at.shown];
+    const now = `${at.shown}:${step}`;
+    if (now === at.drawn) return;
+    at.drawn = now;
+    if (at.shown === 0) drawQuestion(pen);
+    else if (at.shown === 1) drawLanguage(pen, step);
+    else if (at.shown === 2) drawDraft(pen, Math.min(1, time / 2.8));
+    else drawAnswer(pen, at.runs > 0);
+    sheet.needsUpdate = true;
+  };
 
   // ---- Sol ----
   let sol: SolModel | null = null;
@@ -132,8 +291,28 @@ export async function createDesk(canvas: HTMLCanvasElement, wordsFrom: () => num
 
   const draw = (clock: number, step: number) => {
     air.time.value = clock;
+    puffs.update(step);
+    // The card turns over when another button is pressed, and the new side is written while it faces away.
+    const toGo = at.turn.to(at.flips * Math.PI, step) - at.flips * Math.PI;
+    if (at.shown < 0 || (at.shown !== at.act && Math.abs(toGo) < Math.PI / 2)) { at.shown = at.act; at.since = clock; at.next = clock + 0.8; }
+    if (at.act === 3 && at.shown === 3 && at.runs < hideouts.length && clock > at.next) {
+      at.runs++;
+      at.next = clock + 1.2;
+      at.hop.speed = 5;
+      puffs.puff(new Vector3(at.x.value, 0.15, at.z.value + 0.3), '#f3cfa2', { wide: 1.8, lift: 0.7, fall: 0.5, grain: 0.9 });
+    }
+    write(clock);
+    const goal = at.act === 3 ? hideouts[at.runs % hideouts.length] : CARD;
+    const hop = at.hop.to(0, step);
+    card.position.set(at.x.to(goal.x, step), TALL / 2 + 0.13 + Math.max(0, at.y.to(goal.y, step)) + Math.max(0, hop) * 0.5, at.z.to(goal.z, step));
+    // Both sides are the same card, so half a turn is enough.
+    card.rotation.y = -0.16 + toGo - Math.round(toGo / Math.PI) * Math.PI;
+    card.rotation.z = Math.sin(clock * 1.1) * 0.008 + hop * 0.05;
+    cardShade.position.set(card.position.x, 0.02, card.position.z);
+    cardShade.material.opacity = 0.4 * MathUtils.clamp(1 - (card.position.y - TALL / 2 - 0.17) * 0.7, 0, 1);
+
     if (sol) {
-      const writing = at.act === 2 && clock - at.since < 3;
+      const writing = at.act === 2 && clock - at.since < 3 && at.shown === 2;
       const beat = Math.sin(clock * 2.4);
       const feeling: Mood = at.act === 0 ? 'idea' : at.act === 1 ? 'sparkle' : at.act === 2 ? (writing ? 'normal' : 'love') : 'wink';
       if (feeling !== mood) { mood = feeling; sol.feel(feeling); }
@@ -145,7 +324,7 @@ export async function createDesk(canvas: HTMLCanvasElement, wordsFrom: () => num
       else if (at.act === 2) { sol.arm(1, writing ? 0.95 + Math.sin(clock * 15) * 0.13 : 1.5, writing ? 0.55 + Math.sin(clock * 11) * 0.12 : 0.2); sol.arm(0, writing ? 0.2 : 0.9, 0.3); sol.tilt(writing ? -0.09 : 0, 0.03); }
       // Hands on hips, and a slow "no".
       else { sol.arm(1, -0.35, 0.5); sol.arm(0, -0.35, 0.5); sol.tilt(Math.sin(clock * 2.2) * 0.07, -0.05); }
-      const toCard = at.act === 3 ? 0.12 : writing ? 0.62 : 0.34;
+      const toCard = at.act === 3 ? 0.12 + (at.x.value - CARD.x) * 0.2 : writing ? 0.62 : 0.34;
       sol.root.rotation.y = MathUtils.damp(sol.root.rotation.y, toCard, 6, step);
       sol.look(writing ? 0.9 : 0.3, writing ? Math.sin(clock * 3) * 0.3 : 0);
       sol.update(clock, step);
@@ -159,13 +338,13 @@ export async function createDesk(canvas: HTMLCanvasElement, wordsFrom: () => num
   stage.start({
     draw,
     resize: (width, height, ratio) => {
-      // The words start at `edge`, so the desk between LEFT and RIGHT fills the space before them.
+      // The words start at `edge`, so this part of the desk fills the space before them.
       const edge = MathUtils.clamp(wordsFrom(), 200, width);
-      // The top of the window always fits, with only a little wall above it. When the words are below the desk, Sol stands in the middle.
-      const alone = edge >= width - 1;
-      const scale = Math.min(edge / (alone ? 5.3 : RIGHT - LEFT), 132, height / 6.05);
+      // The top of the window always fits, with only a little wall above it. When the words are below the desk, Sol and the card stand in the middle.
+      const [left, right] = edge >= width - 1 ? ALONE : BESIDE;
+      const scale = Math.min(edge / (right - left), 132, height / 6.05);
       const far = 12;
-      const middle = alone ? SOL.x - 0.1 : RIGHT - edge / scale + width / scale / 2;
+      const middle = right === ALONE[1] ? (left + right) / 2 : right - edge / scale + width / scale / 2;
       const high = -1.05 + height / scale / 2;
       camera.fov = MathUtils.radToDeg(2 * Math.atan(height / scale / 2 / far));
       aimAt.set(middle, high, 0);
@@ -173,17 +352,23 @@ export async function createDesk(canvas: HTMLCanvasElement, wordsFrom: () => num
       // The moon hangs in the top left of the window, wherever the camera stands.
       moon.position.set(eye.x - 0.85, eye.y + 1.12, -2.5).sub(home).multiplyScalar(4.6).add(home);
       moonGlow.position.copy(moon.position).z -= 0.5;
-      stars.look.uniforms.ratio.value = ratio;
+      stars.look.uniforms.ratio.value = puffs.ratio.value = ratio;
     },
   });
 
   return {
-    act: (index) => { if (index === at.act) return; at.act = index; at.since = stage.clock(); sol?.hop(); },
+    act: (index) => {
+      // Asking for the answer once more makes the card run again.
+      if (index === at.act) { if (index === 3 && at.runs >= hideouts.length) at.runs = 0; return; }
+      at.act = index;
+      at.flips++;
+      at.runs = 0;
+      sol?.hop();
+    },
     dispose: () => {
       gone = true;
       sol?.dispose();
-      glow.dispose();
-      brush.dispose();
+      for (const texture of [glow, brush, sheet]) texture.dispose();
       stage.dispose();
     },
   };
