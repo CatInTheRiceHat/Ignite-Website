@@ -34,7 +34,10 @@ const Course = () => {
 
   return (
     <div className="bg-[var(--bg-cream)]">
-      <section className="px-4 pb-14 pt-8 md:pb-20 md:pt-12">
+      <section className="relative isolate overflow-hidden bg-[var(--text-charcoal)] px-4 pb-14 pt-8 text-white md:pb-20 md:pt-12">
+        {/* Drawn a little larger than the section, so the blur has no pale edge. */}
+        <img src={course.headerImage ?? course.icon} alt="" className="absolute inset-0 -z-20 h-full w-full scale-110 object-cover blur-lg" />
+        <div className="absolute inset-0 -z-10 bg-black/60" />
         <div className="mx-auto max-w-7xl">
           <Link to="/overview#course-catalog" className="inline-flex min-h-11 items-center text-lg font-bold underline decoration-[var(--primary-orange)] decoration-2 underline-offset-4">All courses</Link>
           <div className="mt-4 grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
@@ -42,8 +45,8 @@ const Course = () => {
               <img src={course.headerImage ?? course.icon} alt="" width={2752} height={1536} className="aspect-[43/24] h-auto w-full object-cover" />
             </motion.div>
             <div>
-              <p className="text-lg font-bold text-[var(--text-light)]">{field.label}</p>
-              <h1 className="mt-2 text-balance font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-5xl/[1.3]">{course.title}</h1>
+              <p className="text-lg font-bold">{field.label}</p>
+              <h1 className="mt-2 text-balance font-rammetto text-3xl/[1.35] text-white md:text-5xl/[1.3]">{course.title}</h1>
               <p className="mt-5 text-xl leading-relaxed">{course.description}</p>
               <div className="mt-7 flex flex-wrap gap-4">
                 {enrolling ? <Link to={ENROLL_PATH} className={primary}>Enroll Free<RedirectArrow /></Link> : <Link to="/#skill-quiz" className={primary}>Find a Course Opening Now<RedirectArrow /></Link>}
@@ -52,7 +55,7 @@ const Course = () => {
             </div>
           </div>
           <dl className="mt-10 grid gap-4 sm:grid-cols-3">
-            {facts.map((fact) => <div key={fact.label} className="rounded-3xl border-2 border-orange-100 bg-white p-5"><dt className="text-base font-bold text-[var(--text-light)]">{fact.label}</dt><dd className="mt-1 font-display text-lg font-bold leading-snug sm:text-xl">{fact.value}</dd></div>)}
+            {facts.map((fact) => <div key={fact.label} className="rounded-3xl border-2 border-orange-100 bg-white p-5 text-[var(--text-charcoal)]"><dt className="text-base font-bold text-[var(--text-light)]">{fact.label}</dt><dd className="mt-1 font-display text-lg font-bold leading-snug sm:text-xl">{fact.value}</dd></div>)}
           </dl>
         </div>
       </section>
