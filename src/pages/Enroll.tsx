@@ -161,14 +161,14 @@ const Enroll = () => {
           <ol className="mt-12 grid gap-10 md:grid-cols-3">
             {steps.map((step, index) => (
               <li key={step.title} className="text-center">
-                <span aria-hidden="true" className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-orange-100 font-rammetto text-2xl text-[var(--text-charcoal)]">{index + 1}</span>
+                <span aria-hidden="true" className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[var(--primary-orange)] font-rammetto text-2xl text-white">{index + 1}</span>
                 <h3 className="mt-5 text-2xl">{step.title}</h3>
                 <p className="mx-auto mt-3 max-w-xs text-lg leading-relaxed text-[var(--text-light)]">{step.text}</p>
               </li>
             ))}
           </ol>
           <div className="mt-14 rounded-[2.5rem] bg-[#FFE6CC] p-6 sm:p-10">
-            <h3 className="text-center text-2xl sm:text-3xl"><span className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-white font-rammetto text-2xl mx-auto" aria-hidden="true">4</span>Then Keep Your Fire Going</h3>
+            <h3 className="text-center text-2xl sm:text-3xl"><span className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[var(--primary-orange)] font-rammetto text-2xl font-normal text-white mx-auto" aria-hidden="true">4</span>Then Keep Your Fire Going</h3>
             <ul className="mt-8 grid gap-x-8 gap-y-7 sm:grid-cols-2">
               {extras.map(({ icon: Icon, title, text }) => (
                 <li key={title} className="flex items-start gap-4">
