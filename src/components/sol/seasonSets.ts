@@ -3,7 +3,7 @@ import {
   PlaneGeometry, Quaternion, RingGeometry, ShaderMaterial, Shape, ShapeGeometry, SphereGeometry, TorusGeometry, Vector3, type Material, type Texture,
 } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { createContact, createForest, createGrass, ground, model, paint, prop, type Air, type Paint, type Tree } from '../home/camp/kit';
+import { createContact, createForest, createGrass, ground, model, paint, prop, smooth, type Air, type Paint, type Tree } from '../home/camp/kit';
 
 // The four places Sol walks through on the Meet Sol page, after the season paintings in public/backgrounds: a forest in the fall, a frozen pond, a meadow with blossom and a beach.
 // Everything is about as big as in the camp on the home page: Sol is 2.5 tall.
@@ -99,7 +99,7 @@ function land({ air, brush, small }: Tools, height: (x: number, z: number) => nu
     mix.toArray(colors, i * 3);
   }
   plane.setAttribute('color', new BufferAttribute(colors, 3));
-  plane.computeVertexNormals();
+  smooth(plane);
   const mesh = new Mesh(plane, bright(paint(air, { map: brush, vertexColors: true, rim: 0 }), glare));
   mesh.receiveShadow = true;
   return mesh;

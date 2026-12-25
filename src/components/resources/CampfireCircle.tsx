@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { HeartHandshake, MessagesSquare, Trophy, Users, type LucideIcon } from 'lucide-react';
+import { whenNear } from '../home/camp/pace';
 import BlurFade from '../ui/blur-fade';
 import type { Circle } from './circleScene';
 
@@ -61,10 +62,7 @@ export default function CampfireCircle() {
     let inView = false;
     // The scene is a big download, so it starts when it is about to come into view. The talking waits until people can see it.
     const see = new IntersectionObserver((entries) => { inView = entries[entries.length - 1].isIntersecting; if (inView) circle.current?.begin(); }, { threshold: 0.4 });
-    const watch = new IntersectionObserver((entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      watch.disconnect();
-      void import('./circleScene').then(async ({ createCircle }) => {
+    const stop = whenNear(element, '80% 0px', () => import('./circleScene').then(async ({ createCircle }) => {
         if (left || !canvas.current) return;
         const built = await createCircle(canvas.current, {
           says: (who) => setSaid((now) => [...now.filter((one) => one !== who), who]),
@@ -79,13 +77,11 @@ export default function CampfireCircle() {
         circle.current = built;
         if (inView) built.begin();
         setScene('3d');
-      }).catch(() => { if (!left) setScene('plain'); });
-    }, { rootMargin: '80% 0px' });
-    watch.observe(element);
+      }).catch(() => { if (!left) setScene('plain'); }), true);
     see.observe(element);
     return () => {
       left = true;
-      watch.disconnect();
+      stop();
       see.disconnect();
       circle.current?.dispose();
       circle.current = null;

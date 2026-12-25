@@ -8,6 +8,7 @@ import { loadSol, SOL_FLOOR, type SolModel } from '../sol/solModel';
 import {
   brushTexture, createAir, createContact, createForest, createGlow, createSky, createStars, drawn, glowTexture, model, paint, prop, seeded, type Tree,
 } from './camp/kit';
+import { breathe } from './camp/pace';
 import { createStage } from './camp/stage';
 
 // Sol's desk, behind the words of "Meet Sol". Each of the four buttons changes what is written on the big card and gives Sol something else to do.
@@ -136,7 +137,8 @@ export async function createDesk(canvas: HTMLCanvasElement, wordsFrom: () => num
     ['desk-lamp', 'clock', 'book', 'pine', 'pine-far'].map(model));
   await Promise.all(["48px 'Rammetto One'", '800 48px Nunito', '700 48px Poppins'].map((name) => document.fonts.load(name).catch(() => [])));
   const stage = createStage(canvas);
-  const { scene, camera, small, renderer } = stage;
+  const { scene, camera, small } = stage;
+  await breathe();
   const air = createAir();
   air.rim.value.set('#ffd9a0');
   const random = seeded(306);
@@ -160,6 +162,8 @@ export async function createDesk(canvas: HTMLCanvasElement, wordsFrom: () => num
   const moonGlow = createGlow(glow, '#ffcf9a', 9, false);
   moonGlow.material.opacity = 0.4;
   scene.add(moon, moonGlow);
+
+  await breathe();
 
   // ---- The room ----
   const eye = { x: -2.2, y: 2.42, wide: 2.12 };
@@ -198,6 +202,8 @@ export async function createDesk(canvas: HTMLCanvasElement, wordsFrom: () => num
   lampHalo.position.set(-3.9, 1.95, -0.5);
   lampHalo.material.opacity = 0.42;
   scene.add(soft, key, key.target, lampLight, lampHalo);
+
+  await breathe();
 
   // ---- Things on the desk ----
   const stand = (from: Awaited<ReturnType<typeof model>>, size: number, x: number, y: number, z: number, turn: number, options = {}) => {
@@ -252,7 +258,7 @@ export async function createDesk(canvas: HTMLCanvasElement, wordsFrom: () => num
     new Mesh(new CylinderGeometry(0.062, 0.062, 0.12, 7).translate(0, 0.6, 0), paint(air, { color: '#e8798a', rim: 0 })),
   );
   pencil.scale.setScalar(0);
-  void loadSol().then((one) => {
+  const arrived = loadSol().then((one) => {
     if (gone) { one.dispose(); return; }
     sol = one;
     one.root.position.set(SOL.x, -SOL_FLOOR, SOL.z);
@@ -291,7 +297,8 @@ export async function createDesk(canvas: HTMLCanvasElement, wordsFrom: () => num
     camera.lookAt(aimAt);
   };
 
-  await renderer.compileAsync(scene, camera).catch(() => { /* It compiles while drawing instead. */ });
+  await arrived;
+  await stage.ready();
   stage.start({
     draw,
     resize: (width, height, ratio) => {

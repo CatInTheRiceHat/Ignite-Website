@@ -7,6 +7,7 @@ import { whyFacts } from '../../data/why';
 import type { Mood } from '../../data/samples';
 import { loadSol, type SolModel } from '../sol/solModel';
 import { createAir, createGlow, drawn, ease, glowTexture, paint, seeded, Spring, type Paint } from './camp/kit';
+import { breathe, inSteps } from './camp/pace';
 import { createStage } from './camp/stage';
 import { at, busyBooks, schoolBooks, through } from './storyTimeline';
 
@@ -156,7 +157,7 @@ export async function createStory(canvas: HTMLCanvasElement): Promise<Story> {
   // The titles are drawn with the site's own font, so it has to be here first.
   await document.fonts.load("48px 'Rammetto One'").catch(() => []);
   const stage = createStage(canvas);
-  const { scene, camera, small, renderer } = stage;
+  const { scene, camera, small } = stage;
   const air = createAir();
   const random = seeded(211);
   const glow = glowTexture();
@@ -184,7 +185,9 @@ export async function createStory(canvas: HTMLCanvasElement): Promise<Story> {
   scene.add(floor, soft, key, key.target);
 
   // ---- Books ----
+  await breathe();
   const { cover: shell, pages } = bookShapes();
+  await breathe();
   const paper = new PlaneGeometry(1.98, 0.402);
   const front = new PlaneGeometry(1.5, 2.156);
   /** Printed parts carry some light of their own, so they stay readable at night. */
@@ -224,9 +227,9 @@ export async function createStory(canvas: HTMLCanvasElement): Promise<Story> {
     scene.add(body);
     return { kind, index, body, tag, skins, x: new Spring(0, 90, 12), y: new Spring(12, 120, 13), z: new Spring(0, 90, 12), spin: new Spring(0, 70, 7), up: 0, turn: new Quaternion(), shown: false };
   };
-  const school = schoolBooks.map((text, i) => makeBook('school', i, text, COVERS.school[i], '#e6dcc6'));
-  const ours = whyFacts.map((fact, i) => makeBook('ours', i, fact.book, COVERS.ours[i], '#fff3dc', fact.id));
-  const busy = busyBooks.map((text, i) => makeBook('busy', i, text, COVERS.busy[i], '#cfcad6'));
+  const school = await inSteps(schoolBooks, (text, i) => makeBook('school', i, text, COVERS.school[i], '#e6dcc6'));
+  const ours = await inSteps(whyFacts, (fact, i) => makeBook('ours', i, fact.book, COVERS.ours[i], '#fff3dc', fact.id));
+  const busy = await inSteps(busyBooks, (text, i) => makeBook('busy', i, text, COVERS.busy[i], '#cfcad6'));
   ours.forEach((book) => book.skins[0].emissive.set('#f07b2a'));
   const books = [...school, ...ours, ...busy];
   const leanings = books.map(() => (random() - 0.5) * 0.17);
@@ -249,8 +252,9 @@ export async function createStory(canvas: HTMLCanvasElement): Promise<Story> {
   orbCore.renderOrder = 7;
   const orbHalo = createGlow(glow, '#7fdcff', 6.5, false);
   const orbLight = new PointLight('#8fe3ff', 0, 14, 1.2);
-  orb.add(orbCore, orbHalo, orbLight);
-  scene.add(orb);
+  orb.add(orbCore, orbHalo);
+  // The light itself always stays in the scene, only dark. A scene with one light less needs all of its shaders again, which stops the page.
+  scene.add(orb, orbLight);
   /** The way the light comes in, circles down around the books and leaves. */
   const path = (u: number, out: Vector3) => {
     const wide = 2.5 + Math.max(0, 0.12 - u) * 50 + Math.max(0, u - 0.94) * 90;
@@ -268,7 +272,7 @@ export async function createStory(canvas: HTMLCanvasElement): Promise<Story> {
   void loadSol().then(async (one) => {
     one.root.traverse((item) => { if (item instanceof Mesh && item.name) item.castShadow = true; });
     // Sol comes in late, so this gets the graphics ready before the walk instead of during it.
-    if (!gone) await renderer.compileAsync(one.root, camera, scene).catch(() => { /* It compiles while drawing instead. */ });
+    if (!gone) await stage.ready(one.root);
     if (gone) { one.dispose(); return; }
     sol = one;
     feeling = '';
@@ -465,8 +469,9 @@ export async function createStory(canvas: HTMLCanvasElement): Promise<Story> {
       orb.position.y += Math.sin(clock * 2.6) * 0.08;
       orbHalo.material.opacity = 0.75 * shine;
       orbCore.material.opacity = shine;
-      orbLight.intensity = 34 * shine;
+      orbLight.position.copy(orb.position);
     }
+    orbLight.intensity = 34 * Math.max(0, shine);
 
     // Camera
     const [c, d, s] = between(shots, p);
@@ -481,7 +486,7 @@ export async function createStory(canvas: HTMLCanvasElement): Promise<Story> {
   camera.position.set(0, 3.2, 13);
   camera.lookAt(0, 1.8, 0);
   books.forEach((book) => { book.body.visible = true; });
-  await renderer.compileAsync(scene, camera).catch(() => { /* It compiles while drawing instead. */ });
+  await stage.ready();
   stage.start({
     draw,
     resize: (width, height) => {

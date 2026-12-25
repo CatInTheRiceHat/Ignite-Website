@@ -5,6 +5,7 @@ import type { Mood } from '../../data/samples';
 import {
   brushTexture, createAir, createContact, createForest, createGlow, createGrass, createLand, createPuffs, createSky, createStars, ease, glowTexture, model, paint, prop, seeded, Spring, type Tree,
 } from '../home/camp/kit';
+import { breathe } from '../home/camp/pace';
 import { createStage } from '../home/camp/stage';
 import { loadSol, SOL_FLOOR } from './solModel';
 
@@ -38,7 +39,8 @@ export async function createSafetyScene(canvas: HTMLCanvasElement, parts: Safety
     Promise.all(['pine', 'pine-far', 'lantern', 'bench', 'backpack', 'crates', 'cooler'].map(model)), loadSol(),
   ]);
   const stage = createStage(canvas);
-  const { scene, camera, small, renderer } = stage;
+  const { scene, camera, small } = stage;
+  await breathe();
   const air = createAir();
   const random = seeded(31);
   const glow = glowTexture();
@@ -50,6 +52,7 @@ export async function createSafetyScene(canvas: HTMLCanvasElement, parts: Safety
   sky.colors.low.value.set('#7c4a86');
   const stars = createStars(air, small ? 400 : 900, random);
   scene.add(sky.mesh, stars.points, createLand(air, brush, small, 9));
+  await breathe();
 
   const trees: Tree[] = [
     { x: -9.4, z: -4.6, size: 7.6 }, { x: 9.6, z: -5, size: 7.8 }, { x: -12.6, z: -1.6, size: 8.8 }, { x: 12.8, z: -2, size: 9 }, { x: -6, z: -9.6, size: 6.4 }, { x: 6.4, z: -10.4, size: 6.6 },
@@ -62,6 +65,7 @@ export async function createSafetyScene(canvas: HTMLCanvasElement, parts: Safety
     trees.push({ x, z, size: 4.6 + random() * 3.4 });
   }
   scene.add(createForest(air, pine, pineFar, trees, closeUp, random).group);
+  await breathe();
   scene.add(createGrass(air, small ? 160 : 380, (x, z) => { const away = Math.hypot(x * 0.72, z); return away > 5.6 && away < 15 && !(z > 3 && Math.abs(x) < 7); }, random));
 
   const skin = (from: typeof pine, options = {}) => paint(air, { map: from.map, ...options });
@@ -74,6 +78,8 @@ export async function createSafetyScene(canvas: HTMLCanvasElement, parts: Safety
     return group;
   };
   const sides = [stand(bench, [2.9, 1.8, 1.8], 0, -1.5, 0.22, [1.9, 0.9]), stand(crates, 2.1, 0, -1.7, -0.35, [1.5, 1.2]), stand(backpack, 1.5, 0, -0.9, 0.45, [0.9, 0.7]), stand(cooler, 1.5, 0, -0.8, -0.3, [1, 0.7])];
+
+  await breathe();
 
   // ---- The two signs ----
   // A box shows only a small part of the painted texture, so its strokes stay wide.
@@ -298,7 +304,7 @@ export async function createSafetyScene(canvas: HTMLCanvasElement, parts: Safety
   [parts.section, parts.sol, parts.lamps, ...parts.signs].forEach((element) => measure.observe(element));
 
   place();
-  await renderer.compileAsync(scene, camera).catch(() => { /* It compiles while drawing instead. */ });
+  await stage.ready();
   stage.start({ draw, resize: (_width, _height, ratio) => { place(); stars.look.uniforms.ratio.value = puffs.ratio.value = ratio; } });
   started = true;
 

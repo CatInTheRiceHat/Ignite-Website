@@ -1,12 +1,13 @@
 import {
-  CanvasTexture, CatmullRomCurve3, CircleGeometry, Color, ExtrudeGeometry, Group, MathUtils, Matrix3, Mesh, MeshBasicMaterial, MeshStandardMaterial, Quaternion, Raycaster, Shape,
-  SphereGeometry, SRGBColorSpace, TextureLoader, TubeGeometry, Vector3, type BufferGeometry, type Object3D,
+  CanvasTexture, CatmullRomCurve3, CircleGeometry, Color, ExtrudeGeometry, Group, MathUtils, Matrix3, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, Quaternion, Shape,
+  SphereGeometry, SRGBColorSpace, Texture, TextureLoader, TubeGeometry, Vector3, type BufferGeometry, type Object3D,
 } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { Mood } from '../../data/samples';
 import { sceneBytes, sceneFile } from '../home/camp/kit';
+import { breathe, inSteps } from '../home/camp/pace';
 import { createMarks, type Mark } from './solMarks';
 
 // Sol in 3D. The body, legs, arms and colors come from the approved Blender model that the videos use.
@@ -86,18 +87,70 @@ function softDot() {
   return new CanvasTexture(canvas);
 }
 
-// Every Sol comes from the same file, so the face is measured once.
+// Every Sol is made from the same file, so it is opened once. All of them share its shapes, their colors and the measured face.
+const kept = new Map<string, Promise<unknown>>();
+const once = <T>(name: string, get: () => Promise<T>) => {
+  const known = kept.get(name) as Promise<T> | undefined;
+  if (known) return known;
+  const got = get();
+  kept.set(name, got);
+  got.catch(() => kept.delete(name));
+  return got;
+};
+const openSol = () => once('sol', async () => (await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(await sceneBytes('/sol/sol.glb'), '')).scene);
+/** The colors of Sol. The browser unpacks the picture on the side, so the page does not wait for it. */
+const openSkin = (path: string) => once(path, async () => {
+  const bytes = await sceneBytes(path);
+  const skin = await createImageBitmap(new Blob([bytes], { type: 'image/webp' }), { colorSpaceConversion: 'none' }).then((picture) => new Texture(picture), () => new TextureLoader().loadAsync(sceneFile(path)));
+  skin.colorSpace = SRGBColorSpace;
+  skin.flipY = false;
+  skin.anisotropy = 8;
+  skin.needsUpdate = true;
+  return skin;
+});
+const shapes = new Map<string, BufferGeometry>();
+const shape = (name: string, make: () => BufferGeometry) => { const known = shapes.get(name) ?? make(); shapes.set(name, known); return known; };
+
+/** Where the skin of `body` is at each spot, seen from the front, and which way it faces there. */
+function skinAt(body: Mesh, spots: [number, number][]) {
+  const place = new Matrix4().compose(body.position, body.quaternion, body.scale);
+  const lean = new Matrix3().getNormalMatrix(place);
+  const [spot, normal, index] = [body.geometry.getAttribute('position'), body.geometry.getAttribute('normal'), body.geometry.getIndex()!];
+  const flat = new Float32Array(spot.count * 3);
+  const at = new Vector3();
+  for (let i = 0; i < spot.count; i++) at.fromBufferAttribute(spot, i).applyMatrix4(place).toArray(flat, i * 3);
+  const hits = spots.map(() => ({ z: -Infinity, corners: [0, 0, 0], parts: [0, 0, 0] }));
+  const [left, right, low, high] = [Math.min(...spots.map(([x]) => x)), Math.max(...spots.map(([x]) => x)), Math.min(...spots.map(([, y]) => y)), Math.max(...spots.map(([, y]) => y))];
+  for (let i = 0; i < index.count; i += 3) {
+    const corners = [index.getX(i), index.getX(i + 1), index.getX(i + 2)];
+    const [a, b, c] = corners.map((corner) => corner * 3);
+    const [ax, ay, bx, by, cx, cy] = [flat[a], flat[a + 1], flat[b], flat[b + 1], flat[c], flat[c + 1]];
+    if (Math.max(ax, bx, cx) < left || Math.min(ax, bx, cx) > right || Math.max(ay, by, cy) < low || Math.min(ay, by, cy) > high) continue;
+    const area = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay);
+    // Turned away from the front
+    if (area <= 0) continue;
+    spots.forEach(([x, y], k) => {
+      const u = ((bx - x) * (cy - y) - (cx - x) * (by - y)) / area;
+      const v = ((cx - x) * (ay - y) - (ax - x) * (cy - y)) / area;
+      const w = 1 - u - v;
+      if (u < 0 || v < 0 || w < 0) return;
+      const z = u * flat[a + 2] + v * flat[b + 2] + w * flat[c + 2];
+      if (z > hits[k].z) hits[k] = { z, corners, parts: [u, v, w] };
+    });
+  }
+  return hits.map(({ z, corners, parts }) => {
+    if (z === -Infinity) return null;
+    const facing = new Vector3();
+    corners.forEach((corner, i) => facing.addScaledVector(at.fromBufferAttribute(normal, corner), parts[i]));
+    return { z, normal: facing.applyMatrix3(lean).normalize() };
+  });
+}
 let faceSlides: { x: number; y: number; z: number }[][][] | null = null;
 
 /** Sol, or one of the Campfire teams: Forgelings are red and Lanternlings are gold. Candlelings look like Sol. */
 export async function loadSol(team?: 'forge' | 'lantern'): Promise<SolModel> {
-  const pictures = new TextureLoader();
-  const [{ scene }, skin] = await Promise.all([
-    sceneBytes('/sol/sol.glb').then((bytes) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(bytes, '')), pictures.loadAsync(sceneFile(`/sol/skin${team ? `-${team}` : ''}.webp`)),
-  ]);
-  skin.colorSpace = SRGBColorSpace;
-  skin.flipY = false;
-  skin.anisotropy = 8;
+  const [scene, skin] = await Promise.all([openSol(), openSkin(`/sol/skin${team ? `-${team}` : ''}.webp`)]);
+  await breathe();
 
   const time = { value: 0 };
   const gloom = { value: 0 };
@@ -151,7 +204,7 @@ ${shader.fragmentShader}`.replace('#include <map_fragment>', `#include <map_frag
   const shadow = new Mesh(new CircleGeometry(1.15, 40).rotateX(-Math.PI / 2), new MeshBasicMaterial({ map: softDot(), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -8 }));
   shadow.position.y = SOL_FLOOR + 0.02;
   root.add(shadow);
-  const parts = Object.fromEntries(['body', 'footL', 'footR', 'armL', 'armR', 'eyeL', 'eyeR'].map((name) => [name, scene.getObjectByName(name) as Mesh]));
+  const parts = Object.fromEntries(['body', 'footL', 'footR', 'armL', 'armR', 'eyeL', 'eyeR'].map((name) => [name, scene.getObjectByName(name)!.clone() as Mesh]));
   for (const name of ['body', 'footL', 'footR', 'armL', 'armR']) {
     const part = parts[name];
     part.material = name === 'body' ? flame : skinOnly;
@@ -170,7 +223,7 @@ ${shader.fragmentShader}`.replace('#include <map_fragment>', `#include <map_frag
 
   // Eyes: every feeling is a small set of shapes that sit on the face.
   const arc: [number, number][] = [[-0.1, -0.03], [-0.055, 0.035], [0, 0.055], [0.055, 0.035], [0.1, -0.03]];
-  const eyes = ['eyeL', 'eyeR'].map((name, i) => {
+  const eyes = await inSteps(['eyeL', 'eyeR'], (name, i) => {
     const file = parts[name];
     const socket = new Group();
     socket.position.copy(file.position);
@@ -188,38 +241,28 @@ ${shader.fragmentShader}`.replace('#include <map_fragment>', `#include <map_frag
       face.add(look);
     };
     draw('open', [file.geometry, navy, 0]);
-    draw('smile', [stroke(arc), navy, 0.02]);
-    draw('closed', [stroke(arc.map(([x, y]) => [x, -y])), navy, 0.02]);
-    draw('squeeze', [stroke([[-0.09 * inward, 0.085], [0.0, 0.043], [0.09 * inward, 0]]), navy, 0.025], [stroke([[-0.09 * inward, -0.085], [0, -0.043], [0.09 * inward, 0]]), navy, 0.025]);
-    draw('round', [oval(0.13, 0.13, 0.03), navy, 0], [oval(0.081, 0.081, 0.03), white, 0.012]);
+    draw('smile', [shape('smile', () => stroke(arc)), navy, 0.02]);
+    draw('closed', [shape('closed', () => stroke(arc.map(([x, y]) => [x, -y]))), navy, 0.02]);
+    draw('squeeze', ...[1, -1].map((half): [BufferGeometry, MeshStandardMaterial, number] => [shape(`squeeze ${inward} ${half}`, () => stroke([[-0.09 * inward, 0.085 * half], [0, 0.043 * half], [0.09 * inward, 0]])), navy, 0.025]));
+    draw('round', [shape('round', () => oval(0.13, 0.13, 0.03)), navy, 0], [shape('pupil', () => oval(0.081, 0.081, 0.03)), white, 0.012]);
     // Determined: the round eyes, cut in half and tipped down toward the middle.
     draw('stern', ...([[0.13, 0.12, navy, 0], [0.081, -0.14, white, 0.026]] as const).map(([radius, cut, material, z]): [BufferGeometry, MeshBasicMaterial | MeshStandardMaterial, number] => {
       const start = Math.asin(cut);
-      const shape = new Shape().absarc(0, 0, 0.13 * (radius / 0.13), start, Math.PI - start, true).closePath();
-      return [new ExtrudeGeometry(shape, { depth: 0.012, bevelSize: 0.008, bevelOffset: -0.008, bevelThickness: 0.01, bevelSegments: 3, curveSegments: 20 }).rotateZ(-0.42 * inward).translate(0, 0.039, 0), material, z];
+      const half = () => new ExtrudeGeometry(new Shape().absarc(0, 0, 0.13 * (radius / 0.13), start, Math.PI - start, true).closePath(), { depth: 0.012, bevelSize: 0.008, bevelOffset: -0.008, bevelThickness: 0.01, bevelSegments: 3, curveSegments: 20 });
+      return [shape(`stern ${inward} ${radius}`, () => half().rotateZ(-0.42 * inward).translate(0, 0.039, 0)), material, z];
     }));
-    draw('heart', [heart(0.115, 0.13), pink, 0.03]);
-    draw('sparkle', [oval(0.1, 0.16, 0.036), navy, 0], [star(0.058, 0.05).translate(-0.022, 0.062, 0), white, 0.036], [oval(0.02, 0.02, 0.01).translate(0.034, -0.07, 0), white, 0.032]);
+    draw('heart', [shape('heart', () => heart(0.115, 0.13)), pink, 0.03]);
+    draw('sparkle', [shape('sparkle', () => oval(0.1, 0.16, 0.036)), navy, 0], [shape('star', () => star(0.058, 0.05).translate(-0.022, 0.062, 0)), white, 0.036], [shape('dot', () => oval(0.02, 0.02, 0.01).translate(0.034, -0.07, 0)), white, 0.032]);
     file.removeFromParent();
     return { socket, face, looks, home: file.position.clone(), rest: file.quaternion.clone() };
   });
 
   // The face is round. For nine places each eye can look, find where the skin is and how it leans, so the eyes slide over it and never sink in.
-  const skinAt = (() => {
-    const shell = new Mesh(parts.body.geometry, new MeshBasicMaterial());
-    shell.matrixWorld.compose(parts.body.position, parts.body.quaternion, parts.body.scale);
-    const ray = new Raycaster();
-    const lean = new Matrix3().getNormalMatrix(shell.matrixWorld);
-    return (x: number, y: number) => {
-      ray.set(new Vector3(x, y, 3), new Vector3(0, 0, -1));
-      const hit = ray.intersectObject(shell, false)[0];
-      return hit?.normal ? { z: hit.point.z, normal: hit.normal.clone().applyMatrix3(lean).normalize() } : null;
-    };
-  })();
   const slides = faceSlides ??= eyes.map(({ home }) => {
-    const rest = skinAt(home.x, home.y);
+    const found = skinAt(parts.body, [-1, 0, 1].flatMap((y) => [-1, 0, 1].map((x): [number, number] => [home.x + x * LOOK.x, home.y - y * LOOK.y])));
+    const rest = found[4];
     return [-1, 0, 1].map((y) => [-1, 0, 1].map((x) => {
-      const spot = skinAt(home.x + x * LOOK.x, home.y - y * LOOK.y);
+      const spot = found[(y + 1) * 3 + x + 1];
       const tip = rest && spot ? new Quaternion().setFromUnitVectors(rest.normal, spot.normal) : new Quaternion();
       return { z: rest && spot ? spot.z - rest.z : 0, x: tip.x, y: tip.y };
     }));
@@ -232,7 +275,8 @@ ${shader.fragmentShader}`.replace('#include <map_fragment>', `#include <map_frag
     return MathUtils.lerp(row(j), row(j + 1), y - j);
   };
 
-  const marks = createMarks();
+  await breathe();
+  const marks = await createMarks();
   torso.add(marks.group);
 
   // What each feeling looks like. It follows public/assets/Expressions.png: two eyes, and maybe a sign, a blush or the worried shade.
