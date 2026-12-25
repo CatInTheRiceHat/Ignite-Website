@@ -44,24 +44,24 @@ export default function SkillQuiz() {
   const [winner, second] = finished ? ranked.map(({ pick }) => ({ ...quizCourses[pick], course: developmentCourses.find((course) => course.title === quizCourses[pick].title)! })) : [];
 
   return (
-    <section id="skill-quiz" className="scroll-mt-32 overflow-x-clip px-4 py-14 md:py-20" aria-labelledby="skill-quiz-heading">
+    <section id="skill-quiz" className="relative isolate scroll-mt-32 overflow-x-clip bg-[#5C4636] px-4 py-14 md:py-20" aria-labelledby="skill-quiz-heading">
+      {/* The brown shows until the picture has loaded, so the white words can always be read. */}
+      {near && <img src="/backgrounds/Quiz.webp?v=2c32e489" alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" />}
       <div className="mx-auto max-w-6xl">
-        <h2 id="skill-quiz-heading" className="text-center font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-5xl/[1.35]">What Should You Learn First?</h2>
-        <p className="mx-auto mb-10 mt-4 max-w-2xl text-center text-xl leading-relaxed text-[var(--text-light)]">Four quick taps and Sol will find your course. There are no wrong answers.</p>
-        <div ref={card} className="relative isolate scroll-mt-36 rounded-[2.5rem] border-2 border-orange-100 bg-white p-5 shadow-sm sm:p-6 md:px-10">
-          {/* The mushroom house fills the card on the first step. The brown shows until the picture has loaded, so the white words can always be read. */}
-          <motion.div aria-hidden="true" initial={false} animate={{ opacity: step ? 0 : 1 }} transition={{ duration: 0.2 }} className="absolute inset-0 -z-10 overflow-hidden rounded-[2.35rem] bg-[#5C4636]">{near && <img src="/backgrounds/Quiz.webp?v=2c32e489" alt="" className="h-full w-full object-cover object-[42%_100%]" />}</motion.div>
+        <h2 id="skill-quiz-heading" className="text-center font-rammetto text-3xl/[1.35] text-white drop-shadow-[0_3px_10px_rgba(0,0,0,0.4)] md:text-5xl/[1.35]">What Should You Learn First?</h2>
+        <p className="mx-auto mb-10 mt-4 max-w-3xl text-balance text-center text-xl font-bold leading-relaxed text-white drop-shadow-[0_2px_6px_rgb(26_26_46/0.9)]">Four quick taps and Sol will find your course. There are no wrong answers.</p>
+        <div ref={card} className="relative scroll-mt-36 rounded-[2.5rem] border-2 border-orange-100 bg-white p-5 shadow-sm sm:p-6 md:px-10">
           <div role="progressbar" aria-label="Quiz progress" aria-valuemin={0} aria-valuemax={3} aria-valuenow={Math.min(step, 3)} className={`flex gap-2 ${finished ? 'invisible' : ''}`}>
             {[0, 1, 2].map((dot) => <span key={dot} className="h-2.5 flex-1 overflow-hidden rounded-full bg-[#FFE6CC]"><motion.span className="block h-full rounded-full bg-[var(--primary-orange)]" initial={false} animate={{ width: step > dot ? '100%' : '0%' }} transition={{ duration: 0.35 }} /></span>)}
           </div>
           {/* The pictures for the questions come in once the quiz is on the screen, so they never hold up the 3D camp at the top. */}
           {step === 0 && seen && <div aria-hidden="true" className="absolute h-px w-px overflow-hidden opacity-0">{quizQuestions.map(({ art }) => <img key={art} src={art} alt="" loading="lazy" />)}</div>}
           <AnimatePresence mode="wait" initial={false}>
-            <motion.div key={step} initial={{ opacity: 0, x: still ? 0 : 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: still ? 0 : -40 }} transition={{ duration: 0.2 }} className={`flex flex-col pt-5 md:min-h-[26rem] ${step ? 'justify-center' : 'min-h-[20rem] justify-between'} ${finished ? 'md:pb-[1.875rem]' : ''}`}>
+            <motion.div key={step} initial={{ opacity: 0, x: still ? 0 : 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: still ? 0 : -40 }} transition={{ duration: 0.2 }} className={`flex flex-col justify-center pt-5 md:min-h-[26rem] ${finished ? 'md:pb-[1.875rem]' : ''}`}>
               {step === 0 ? <>
-                <h3 ref={arrive} tabIndex={-1} className="text-center text-2xl leading-snug text-white outline-none drop-shadow-[0_2px_6px_rgb(26_26_46/0.9)] sm:text-4xl">Who Is This For?</h3>
-                <div className="flex items-end justify-center gap-4 lg:gap-8">
-                  {([['me', 'Me', '/mascots/Grades.webp'], ['child', 'My Child', '/mascots/Mentors.webp']] as const).map(([value, label, art]) => <button key={value} type="button" onClick={() => next(() => setWho(value))} className="flex flex-col items-center gap-1 rounded-2xl px-2 pt-2 text-xl font-bold text-white underline-offset-4 hover:underline sm:px-4 sm:text-2xl"><img src={art} alt="" className="h-20 w-auto sm:h-28 lg:h-36" /><span className="drop-shadow-[0_2px_6px_rgb(26_26_46/0.9)]">{label}</span></button>)}
+                <h3 ref={arrive} tabIndex={-1} className="text-center text-2xl leading-snug outline-none sm:text-3xl">Who Is This For?</h3>
+                <div className="mt-5 flex justify-center gap-3 sm:gap-6">
+                  {([['me', 'Me', '/mascots/Grades.webp'], ['child', 'My Child', '/mascots/Mentors.webp']] as const).map(([value, label, art]) => <button key={value} type="button" onClick={() => next(() => setWho(value))} className="flex aspect-square max-w-80 flex-1 flex-col items-center justify-center gap-2 rounded-2xl text-xl font-bold text-[var(--text-charcoal)] transition-colors hover:text-[var(--primary-orange)] sm:gap-3 sm:text-2xl"><img src={art} alt="" className="h-24 w-auto max-w-full object-contain object-bottom sm:h-48 md:h-56" />{label}</button>)}
                 </div>
               </> : !finished ? <div className="grid items-center gap-4 md:grid-cols-[5fr_6fr] md:gap-10">
                 <img src={question.art} alt="" width={1080} height={806} className="mx-auto h-36 w-auto sm:h-56 md:h-auto md:w-full" />
