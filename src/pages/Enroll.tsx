@@ -184,7 +184,7 @@ const Enroll = () => {
 
       <section className="bg-[var(--text-charcoal)] px-4 py-20 text-white md:py-24" aria-labelledby="enroll-sol-heading">
         <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[2fr_3fr]">
-          <img src="/mascots/Laptop.webp" alt="Sol, a small orange flame, using a laptop" loading="lazy" className="mx-auto h-56 w-56 object-contain md:h-80 md:w-80" />
+          <img src="/mascots/Laptop.webp" alt="Sol, a small orange flame, using a laptop" loading="lazy" width={740} height={843} className="mx-auto h-auto w-72 md:w-full" />
           <div>
             <h2 id="enroll-sol-heading" className={`${headingStyles} text-white`}>Stuck? Ask Sol.</h2>
             <p className="mt-6 text-xl leading-relaxed">Sol is the AI mentor inside every Ignite course. Sol gives hints and examples, checks your drafts and explains any sentence more simply.</p>

@@ -1,5 +1,6 @@
 // Every Enroll Now button leads here. The page explains Ignite, then hands over to LEARNING_HUB_SIGNUP_URL.
-export const ENROLL_PATH = '/enroll';
+// It was /enroll until December 2026. Google Ads and old links still use that address, so vercel.json forwards it here.
+export const ENROLL_PATH = '/overview';
 export const LEARNING_HUB_URL = 'https://learn.ignitefindyourfire.org';
 // Where someone new makes their Learning Hub account.
 export const LEARNING_HUB_SIGNUP_URL = `${LEARNING_HUB_URL}/login/signup.php`;

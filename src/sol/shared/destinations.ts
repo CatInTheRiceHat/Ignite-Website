@@ -2,8 +2,8 @@
 export const destinations = {
   about: { label: 'About Ignite', path: '/about', source: 'src/pages/About.tsx' },
   team: { label: 'Meet the team', path: '/team', source: 'src/pages/Mentors.tsx' },
-  program: { label: 'Explore the courses', path: '/enroll#course-catalog', source: 'src/pages/Enroll.tsx' },
-  apply: { label: 'Enroll free', path: '/enroll', source: 'src/pages/Enroll.tsx' },
+  program: { label: 'Explore the courses', path: '/overview#course-catalog', source: 'src/pages/Enroll.tsx' },
+  apply: { label: 'Enroll free', path: '/overview', source: 'src/pages/Enroll.tsx' },
   faq: { label: 'Read FAQs', path: '/faq', source: 'src/pages/FAQ.tsx' },
   hiring: { label: 'Join the team', path: '/hiring', source: 'src/pages/Hiring.tsx' },
   records: { label: 'Explore records & student work', path: '/records', source: 'src/config/records.ts' },

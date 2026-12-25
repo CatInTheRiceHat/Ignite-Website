@@ -4,10 +4,10 @@
   "outputDirectory": "dist",
   "routes": [
     {
-      "src": "/(?:apply|program)/?",
+      "src": "/(?:apply|program|enroll)/?",
       "status": 307,
       "headers": {
-        "Location": "/enroll"
+        "Location": "/overview"
       }
     },
     {
@@ -22,7 +22,7 @@
       "dest": "/demo/index.html"
     },
     {
-      "src": "/(about|team|mentors|enroll|sol|resources|courses|courses/[a-z0-9-]+|faq|statistics|hiring|records|partnerships|sponsors|confirmation|thank-you|unsubscribe|privacy|terms)/?",
+      "src": "/(about|team|mentors|overview|sol|resources|courses|courses/[a-z0-9-]+|faq|statistics|hiring|records|partnerships|sponsors|confirmation|thank-you|unsubscribe|privacy|terms)/?",
       "dest": "/index.html"
     },
     {

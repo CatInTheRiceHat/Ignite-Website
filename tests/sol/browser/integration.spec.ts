@@ -13,13 +13,13 @@ test('uses Ignite APIs and links and preserves the conversation across website r
   await page.goto('/');
   await expect(page.locator('sol-widget')).toHaveCount(1);
   await page.getByRole('button', { name: 'Ask Sol', exact: true }).click();
-  await expect(page.getByRole('link', { name: /^Explore the courses/ })).toHaveAttribute('href', `${baseURL}/enroll#course-catalog`);
+  await expect(page.getByRole('link', { name: /^Explore the courses/ })).toHaveAttribute('href', `${baseURL}/overview#course-catalog`);
   await page.getByRole('textbox').fill('Where is the learning hub?');
   await page.getByRole('button', { name: 'Send message', exact: true }).click();
   await expect(page.getByRole('dialog').getByRole('link', { name: /^Learning Hub/ })).toHaveAttribute('href', 'https://learn.ignitefindyourfire.org');
   await page.keyboard.press('Escape');
   await page.getByRole('link', { name: 'Explore Courses', exact: true }).click();
-  await expect(page).toHaveURL(/\/enroll#course-catalog$/);
+  await expect(page).toHaveURL(/\/overview#course-catalog$/);
   await page.getByRole('button', { name: 'Ask Sol', exact: true }).click();
   await expect(page.locator('.sol-message')).toHaveCount(2);
   await expect(page.locator('sol-widget')).toHaveCount(1);

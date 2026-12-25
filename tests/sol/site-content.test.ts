@@ -35,7 +35,7 @@ it('extracts readable public text while excluding scripts, attributes, icons and
 it('covers indexed public routes, excluding redirects, confirmation, unsubscribe and immersive pages', () => {
   const routes = readFileSync('src/App.tsx', 'utf8');
   const literalPaths = [...routes.matchAll(/<Route path="([^"]+)"/g)].map(match => match[1])
-    .filter(path => !['/mentors', '/statistics', '/apply', '/program', '/thank-you', '/confirmation', '/unsubscribe', '/sponsors', '/courses', '/courses/:slug', '*'].includes(path));
+    .filter(path => !['/mentors', '/statistics', '/apply', '/program', '/enroll', '/thank-you', '/confirmation', '/unsubscribe', '/sponsors', '/courses', '/courses/:slug', '*'].includes(path));
   expect(siteContent.map(page => page.path).sort()).toEqual([...literalPaths, ...developmentCourses.map(coursePath), RECORDS_PAGE.path, DEMO_PATH].sort());
   expect(new Set(siteContent.map(page => page.path)).size).toBe(siteContent.length);
   for (const page of siteContent) {

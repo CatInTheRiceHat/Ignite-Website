@@ -37,7 +37,7 @@ const Course = () => {
     <div className="bg-[var(--bg-cream)]">
       <section className="px-4 pb-14 pt-8 md:pb-20 md:pt-12">
         <div className="mx-auto max-w-7xl">
-          <Link to="/enroll#course-catalog" className="inline-flex min-h-11 items-center text-lg font-bold underline decoration-[var(--primary-orange)] decoration-2 underline-offset-4">All courses</Link>
+          <Link to="/overview#course-catalog" className="inline-flex min-h-11 items-center text-lg font-bold underline decoration-[var(--primary-orange)] decoration-2 underline-offset-4">All courses</Link>
           <div className="mt-4 grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
             <motion.div initial={{ opacity: 0, rotate: -3, y: 24 }} animate={{ opacity: 1, rotate: 0, y: 0 }} transition={{ type: 'spring', stiffness: 110, damping: 13 }} className="overflow-hidden rounded-[2rem] shadow-xl lg:order-2">
               <img src={course.headerImage ?? course.icon} alt="" width={2752} height={1536} className="aspect-[43/24] h-auto w-full object-cover" />
