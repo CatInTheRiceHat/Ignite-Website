@@ -1001,9 +1001,11 @@ namespace {
     // Deleting.
     be(5);
     check('a post with replies leaves an empty place', call('remove', $first) === ['kept' => true] && (int)row($first)->userid === 0 && row($first)->title === null && row($first)->content === null);
-    be(7);
-    $gone = board::linked($first);
-    check('with no name and no words', $gone['state'] === 'deleted' && $gone['author'] === '' && $gone['replies'] === 3 && !$gone['canreport']);
+    foreach ([7 => 'a student', 20 => 'staff'] as $who => $name) {
+        be($who);
+        check("which $name no longer sees, nor its replies", board::linked($first) === null && board::linked($reply['id']) === null && call('replies', $first)['posts'] === []
+            && !in_array($first, array_column(board::load()['posts'], 'id'), true));
+    }
     board::user_deleted((function () { $event = new \core\event\user_deleted(); $event->objectid = 6; return $event; })());
     board::user_deleted((function () { $event = new \core\event\user_deleted(); $event->objectid = 5; return $event; })());
     check('someone\'s posts, upvotes and notes go with their account', !$DB->record_exists('local_ignite_forum', ['userid' => 6]) && !$DB->record_exists('local_ignite_forum_vote', ['userid' => 6])

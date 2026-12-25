@@ -150,7 +150,7 @@
         return vote;
     }
 
-    // Take a post off the page. The last reply under a deleted post takes that empty place with it.
+    // Take a post off the page, and its replies with it.
     function drop(node, p) {
         delete state.waiting[p.id];
         const item = node.parentNode.tagName === 'LI' ? node.parentNode : node;
@@ -158,9 +158,6 @@
         item.remove();
         if (thread) {
             thread.count(-1);
-            if (thread.post.state === 'deleted' && !thread.post.replies) {
-                (thread.closest('li') || thread).remove();
-            }
         }
         tidy();
     }
@@ -179,15 +176,7 @@
     function askDelete(node, p, row) {
         const yes = button(T.delete_yes, 'link', () => {
             yes.disabled = true;
-            call('remove', {id: p.id}).then(result => {
-                if (result.kept) {
-                    p.state = 'deleted';
-                    delete state.waiting[p.id];
-                    fill(node, p);
-                } else {
-                    drop(node, p);
-                }
-            }, () => {
+            call('remove', {id: p.id}).then(() => drop(node, p), () => {
                 yes.disabled = false;
                 complain(node, T.error_failed);
             });

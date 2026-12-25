@@ -146,9 +146,8 @@ final class board {
             $where .= ' AND p.topic = :topic';
             $params['topic'] = $topic;
         }
-        // A deleted post keeps its place only while it has a reply this person can see.
-        $where .= " AND (p.state <> 'deleted' OR EXISTS (SELECT 1 FROM {local_ignite_forum} r
-            WHERE r.parent = p.id AND " . self::seen('r', $params) . '))';
+        // A deleted post is gone for everyone, and its replies with it.
+        $where .= " AND p.state <> 'deleted'";
         $rows = $DB->get_records_sql("SELECT p.* FROM {local_ignite_forum} p WHERE $where ORDER BY "
             . (self::SORTS[$sort] ?? self::SORTS['new']), $params, max(0, $offset), self::PAGE + 1);
         $more = count($rows) > self::PAGE;
@@ -170,7 +169,7 @@ final class board {
         $row = $id ? $DB->get_record('local_ignite_forum', ['id' => $id]) : false;
         $top = $row && $row->parent ? (int)$row->parent : $id;
         $params = ['id' => $top];
-        $rows = $row ? $DB->get_records_sql('SELECT p.* FROM {local_ignite_forum} p WHERE p.id = :id AND '
+        $rows = $row ? $DB->get_records_sql("SELECT p.* FROM {local_ignite_forum} p WHERE p.id = :id AND p.state <> 'deleted' AND "
             . self::seen('p', $params), $params) : [];
         return $rows ? array_values(self::dress($rows))[0] : null;
     }
@@ -434,7 +433,7 @@ final class board {
         return $votes;
     }
 
-    /** Delete your own post, or anyone's for staff. 'kept' says an empty place stays because others replied. */
+    /** Delete your own post, or anyone's for staff. 'kept' says an empty row stays in the database because others replied. Nobody sees it. */
     public static function remove(\stdClass $post): array {
         global $USER;
         self::require_enter();

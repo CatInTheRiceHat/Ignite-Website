@@ -168,7 +168,7 @@ const Enroll = () => {
               </li>
             ))}
           </ol>
-          <div className="mt-14 rounded-[2.5rem] bg-[#FFE6CC] p-6 sm:p-10">
+          <div className="mt-14 rounded-[2.5rem] bg-white p-6 sm:p-10">
             <h3 className="text-center text-2xl sm:text-3xl"><span className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[var(--primary-orange)] font-rammetto text-2xl font-normal text-white mx-auto" aria-hidden="true">4</span>Then Keep Your Fire Going</h3>
             <ul className="mt-8 grid gap-x-8 gap-y-7 sm:grid-cols-2">
               {extras.map(({ icon: Icon, title, text }) => (
