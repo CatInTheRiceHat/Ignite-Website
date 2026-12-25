@@ -81,21 +81,22 @@ const SectionHeading = ({
 const Records = () => {
   return (
     <div className="overflow-hidden bg-[var(--bg-cream)]">
-      <section className="relative overflow-hidden bg-[var(--primary-orange)] py-20 text-white shadow-lg">
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-full opacity-20 sm:opacity-25 md:w-[46%] md:opacity-30">
-          <img
-            src="/mascots/Trophy.webp"
-            alt=""
-            className="h-full w-full object-contain object-right-bottom"
-            loading="eager"
-          />
-        </div>
-        <div className="relative z-10 mx-auto max-w-7xl px-4 text-center">
-          <h1 className="font-rammetto text-5xl text-white md:text-7xl">{RECORDS_PAGE.label}</h1>
-          <p className="mx-auto mt-5 max-w-3xl text-xl font-semibold leading-relaxed text-white/90 md:text-2xl">
-            A look inside Ignite&apos;s student-led learning environment.
+      <section className="relative text-center lg:aspect-[2064/512] lg:text-white">
+        <div className="px-4 py-12 lg:absolute lg:left-[33%] lg:top-1/2 lg:z-10 lg:w-[34%] lg:-translate-y-1/2 lg:p-0 lg:[text-shadow:0_2px_8px_rgb(0_0_0/0.6)]">
+          <h1 className="font-rammetto text-5xl text-[var(--primary-orange)] lg:text-[4.5vw]/[1.2] lg:text-white">{RECORDS_PAGE.label}</h1>
+          <p className="mt-4 text-balance text-xl font-semibold md:text-2xl lg:mt-[0.8vw] lg:text-[1.6vw]/[1.4]">
+            A look inside Ignite&apos;s <span className="whitespace-nowrap">student-led</span> learning environment.
           </p>
         </div>
+        <img
+          src="/backgrounds/RecordsH.webp"
+          alt=""
+          className="h-60 w-full object-cover object-right sm:h-72 lg:absolute lg:inset-0 lg:h-full"
+          width={2064}
+          height={512}
+          fetchPriority="high"
+        />
+        <div className="absolute inset-0 hidden bg-black/25 lg:block" />
       </section>
 
       <section
