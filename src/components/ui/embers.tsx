@@ -26,6 +26,8 @@ export default function Embers({ kind = 'embers', count = 40, className = 'absol
       pen.setTransform(ratio, 0, 0, ratio, 0, 0);
     };
     const draw = (now: number) => {
+      // Measured on every picture: in Safari the first one can come before the page's styles, which left the flakes stretched.
+      if (canvas.clientWidth !== width || canvas.clientHeight !== height) resize();
       const step = Math.min((now - last) / 1000, 0.05);
       last = now;
       pen.clearRect(0, 0, width, height);
@@ -46,10 +48,8 @@ export default function Embers({ kind = 'embers', count = 40, className = 'absol
       cancelAnimationFrame(frame);
       if (entry.isIntersecting) { last = performance.now(); frame = requestAnimationFrame(draw); }
     });
-    resize();
-    window.addEventListener('resize', resize);
     observer.observe(canvas);
-    return () => { cancelAnimationFrame(frame); observer.disconnect(); window.removeEventListener('resize', resize); };
+    return () => { cancelAnimationFrame(frame); observer.disconnect(); };
   }, [kind, count]);
   return <canvas ref={ref} aria-hidden="true" className={`pointer-events-none ${className}`} />;
 }
