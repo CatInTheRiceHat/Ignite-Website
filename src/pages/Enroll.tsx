@@ -80,10 +80,11 @@ const Enroll = () => {
 
   return (
     <div className="bg-[var(--bg-cream)]">
-      <section className="relative isolate overflow-hidden px-4 py-20 text-center md:py-28" aria-labelledby="enroll-heading">
+      {/* The picture reaches the bottom of the screen: the screen's height less the menu bar (Layout.tsx's top padding). */}
+      <section className="relative isolate flex min-h-[calc(100svh-8.5rem)] flex-col justify-center overflow-hidden px-4 py-20 text-center sm:min-h-[calc(100svh-8rem)] md:min-h-[calc(100svh-9rem)] md:py-28" aria-labelledby="enroll-heading">
         <img src="/backgrounds/Hero.webp?v=4ec25f88" alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" fetchPriority="high" />
         <div className="absolute inset-0 -z-10 bg-[rgb(26_26_46/0.45)]" />
-        <div className="mx-auto max-w-4xl text-white">
+        <div className="mx-auto w-full max-w-4xl text-white">
           <h1 id="enroll-heading" className="text-balance font-rammetto text-4xl/[1.3] text-white md:text-6xl/[1.3]">Free Online Courses in the Skills You Use Every Day</h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg font-semibold leading-relaxed md:text-2xl/relaxed">Manage your money. Set boundaries. Beat procrastination. Handle stress. Settle an argument. Spot a scam. All at your own pace.</p>
           <div className="mt-9 flex flex-col items-center gap-5">
