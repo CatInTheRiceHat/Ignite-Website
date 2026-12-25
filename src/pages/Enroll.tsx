@@ -155,12 +155,13 @@ const Enroll = () => {
         </div>
       </section>
 
-      <section className="bg-white px-4 py-20 md:py-24" aria-labelledby="enroll-steps-heading">
+      <section className="relative isolate px-4 py-20 md:py-24" aria-labelledby="enroll-steps-heading">
+        <img src="/backgrounds/How%20It%20Works.webp" alt="" width={1920} height={1434} loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover" />
         <div className="mx-auto max-w-6xl">
           <h2 id="enroll-steps-heading" className={`${headingStyles} text-center text-[var(--primary-orange)]`}>How It Works</h2>
           <ol className="mt-12 grid gap-10 md:grid-cols-3">
             {steps.map((step, index) => (
-              <li key={step.title} className="text-center">
+              <li key={step.title} className="rounded-[2rem] bg-white px-6 py-8 text-center">
                 <span aria-hidden="true" className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[var(--primary-orange)] font-rammetto text-2xl text-white">{index + 1}</span>
                 <h3 className="mt-5 text-2xl">{step.title}</h3>
                 <p className="mx-auto mt-3 max-w-xs text-lg leading-relaxed text-[var(--text-light)]">{step.text}</p>

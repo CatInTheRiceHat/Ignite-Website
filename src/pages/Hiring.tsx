@@ -9,9 +9,9 @@ const Hiring = () => {
     <div className="bg-[var(--bg-cream)]">
       {/* Page Header */}
       <section className="relative text-center lg:aspect-[2064/512] lg:text-white">
-        <div className="px-4 py-12 lg:absolute lg:inset-x-0 lg:top-[7%] lg:z-10 lg:p-0 lg:[text-shadow:0_2px_8px_rgb(0_0_0/0.6)]">
+        <div className="px-4 py-12 lg:absolute lg:left-[39%] lg:top-1/2 lg:z-10 lg:w-[22%] lg:-translate-y-1/2 lg:p-0 lg:[text-shadow:0_2px_8px_rgb(0_0_0/0.6)]">
           <h1 className="font-rammetto text-5xl text-[var(--primary-orange)] lg:text-[4.5vw]/[1.2] lg:text-white">Hiring</h1>
-          <p className="mt-4 text-balance text-xl font-semibold md:text-2xl lg:mt-[0.4vw] lg:text-[1.6vw]/[1.4]">
+          <p className="mt-4 text-balance text-xl font-semibold md:text-2xl lg:mt-[0.4vw] lg:text-wrap lg:text-[1.6vw]/[1.4]">
             We are getting ready to look for subject specialists.
           </p>
         </div>
