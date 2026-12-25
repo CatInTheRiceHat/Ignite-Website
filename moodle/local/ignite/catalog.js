@@ -116,8 +116,13 @@
     none.hidden = true;
 
     function group(label, key, values) {
+        // Only what the courses on this page have. A row with nothing to choose between is not drawn.
+        values = values.filter(function (value) {
+            return boxes.some(function (box) { return (data.facts[box.getAttribute('data-courseid')] || {})[key] === value; });
+        });
+        if (values.length < 2) { return; }
         var set = el('fieldset', 'ignite-cat__group');
-        set.appendChild(el('legend', '', label));
+        set.setAttribute('aria-label', label);
         [''].concat(values).forEach(function (value) {
             var pill = el('button', 'ignite-cat__pill', value || data.text.all);
             pill.type = 'button';
@@ -131,7 +136,7 @@
             });
             set.appendChild(pill);
         });
-        return set;
+        bar.appendChild(set);
     }
 
     function apply() {
@@ -162,8 +167,8 @@
     var titleside = document.querySelector('#page-header [data-region="header-actions-container"]');
     if (menu && titleside) { titleside.appendChild(menu); }
     if (actions && (search || menu)) { actions.hidden = !actions.querySelector('a, button, input, select'); }
-    bar.appendChild(group(data.text.audience, 'audience', data.audiences));
-    bar.appendChild(group(data.text.topic, 'topic', data.topics));
+    group(data.text.audience, 'audience', data.audiences);
+    group(data.text.topic, 'topic', data.topics);
     bar.appendChild(count);
     holder.parentNode.insertBefore(bar, holder);
     holder.parentNode.insertBefore(none, holder);

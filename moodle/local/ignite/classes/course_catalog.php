@@ -153,7 +153,8 @@ final class course_catalog {
         if ($overview && my_courses::$handed && !$PAGE->user_is_editing()) {
             return;
         }
-        $version = get_config('local_ignite', 'version');
+        // The file's own time is in its address, so browsers fetch a changed file straight away.
+        $address = fn(string $file): string => (new \moodle_url('/local/ignite/' . $file, ['v' => filemtime(__DIR__ . '/../' . $file)]))->out();
         // On the Course overview each card shows what the catalog shows, in place of the category line.
         $json = $overview ? json_encode(['cards' => self::cards(), 'text' => [
             'weeks' => get_string('catalog_weeks', 'local_ignite'),
@@ -170,9 +171,8 @@ final class course_catalog {
                 'enrol' => get_string('catalog_enrol', 'local_ignite'),
                 'continue' => get_string('catalog_continue', 'local_ignite'),
                 'view' => get_string('catalog_view', 'local_ignite')]], JSON_HEX_TAG | JSON_HEX_AMP);
-        $base = (new \moodle_url('/local/ignite/'))->out(false);
-        $hook->add_html('<link rel="stylesheet" href="' . $base . 'catalog.css?v=' . $version . '">' .
+        $hook->add_html('<link rel="stylesheet" href="' . $address('catalog.css') . '">' .
             '<script type="application/json" id="ignite-catalog-data">' . $json . '</script>' .
-            '<script src="' . $base . 'catalog.js?v=' . $version . '" defer></script>');
+            '<script src="' . $address('catalog.js') . '" defer></script>');
     }
 }

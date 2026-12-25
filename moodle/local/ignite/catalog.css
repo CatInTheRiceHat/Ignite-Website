@@ -11,10 +11,6 @@
     font-family: Nunito, system-ui, sans-serif;
 }
 .ignite-cat__group { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .6rem; margin: 0; padding: 0; border: 0; }
-.ignite-cat__group legend {
-    float: none; width: auto; margin: 0 .35rem 0 0; padding: 0;
-    color: #1a1a2e; font: 700 .95rem/1.4 Poppins, sans-serif;
-}
 .ignite-cat__pill {
     min-height: 2.5rem; padding: .35rem 1rem;
     border: 0; border-radius: 2rem; background: #ffe9d6;
@@ -83,14 +79,15 @@
 :is(#page-course-index, #page-course-index-category, #page-course-search) :is(#region-main, .secondary-navigation .navigation, .secondary-navigation .nav-tabs) { background: transparent; }
 .ignite-cat__foot > form { justify-self: center; }
 
-/* Moodle's search box sits inside the filter bar: top right on a wide window, on its own line above the filters otherwise. */
+/* Moodle's search box sits inside the filter bar: on a wide window at the right of the first row, on its own line above the filters otherwise. */
 .ignite-cat__filters--search > * { grid-column: 1 / -1; }
 :is(#page-course-index, #page-course-index-category, #page-course-search) #region-main .ignite-cat__filters > .simplesearchform.ignite-cat__search { width: 18rem; max-width: 100%; margin: 0; }
 .ignite-cat__search form.simplesearchform { padding: 0; }
-@media (min-width: 75rem) {
+/* From this width all the topics fit on one line beside the search. */
+@media (min-width: 82rem) {
     .ignite-cat__filters--search { grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.5rem; }
     .ignite-cat__filters--search > .ignite-cat__search { grid-column: 2; grid-row: 1; align-self: center; }
-    .ignite-cat__filters--search > .ignite-cat__search + .ignite-cat__group { grid-column: 1; grid-row: 1; }
+    .ignite-cat__filters--search > .ignite-cat__search + * { grid-column: 1; grid-row: 1; align-self: center; }
 }
 @media (max-width: 575.98px) {
     :is(#page-course-index, #page-course-index-category, #page-course-search) #region-main .ignite-cat__filters > .simplesearchform.ignite-cat__search { width: 100%; }
