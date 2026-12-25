@@ -14,7 +14,7 @@ import { ENROLL_PATH } from '../lib/links';
 import NotFound from './NotFound';
 
 const primary = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--primary-orange)] px-8 py-4 text-button font-bold text-white shadow-button-depth transition-colors hover:bg-[var(--primary-orange-dark)]';
-const secondary = 'inline-flex min-h-12 items-center justify-center rounded-full border-2 border-[var(--primary-orange)] bg-white px-8 py-4 text-button font-bold text-[var(--text-charcoal)] transition-colors hover:bg-orange-50';
+const secondary = 'inline-flex min-h-12 items-center justify-center rounded-full border-2 border-[var(--primary-orange)] bg-white px-8 py-4 text-button font-bold text-[var(--primary-orange)] transition-colors hover:bg-orange-50';
 
 const Course = () => {
   const { pathname } = useLocation();
