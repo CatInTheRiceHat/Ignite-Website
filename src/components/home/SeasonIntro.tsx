@@ -33,7 +33,8 @@ export default function SeasonIntro({ onClose }: { onClose: () => void }) {
     // Hides the Ask Sol button and holds back anything else that opens by itself.
     document.body.dataset.introLoading = 'true';
     app?.setAttribute('inert', '');
-    dialog.current?.focus();
+    // Without this Safari can scroll the page down to the footer, because it may get here before the page's styles do.
+    dialog.current?.focus({ preventScroll: true });
     const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') close.current(); };
     window.addEventListener('keydown', onKey);
     return () => {
