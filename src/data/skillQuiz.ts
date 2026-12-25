@@ -1,5 +1,3 @@
-import type { Mood } from './samples';
-
 type Pick = 'relationships' | 'economics' | 'leadership' | 'investing' | 'marketing' | 'productivity';
 export const quizCourses: Record<Pick, { title: string; me: string; child: string }> = {
   relationships: { title: 'Relationships, Boundaries & Social Skills', me: 'You care about people. Now learn how to be kind and still say no.', child: 'Your child cares about people. This course helps them stay kind and still say no.' },
@@ -13,9 +11,9 @@ export type QuizPick = Pick;
 
 export const quizPicks = Object.keys(quizCourses) as Pick[];
 
-export const quizQuestions: { me: string; child: string; mood: Mood; answers: Record<Pick, { me: string; child: string }> }[] = [
+export const quizQuestions: { me: string; child: string; art: string; answers: Record<Pick, { me: string; child: string }> }[] = [
   {
-    me: 'It’s Saturday and you have nothing planned. What happens?', child: 'It’s Saturday and nothing is planned. What does your child do?', mood: 'sparkle',
+    me: 'It’s Saturday and you have nothing planned. What happens?', child: 'It’s Saturday and nothing is planned. What does your child do?', art: '/assets/Morning.webp',
     answers: {
       relationships: { me: 'I text a friend, then rewrite the text four times', child: 'Texts a friend, then worries about the text' },
       economics: { me: 'I count my savings. Again.', child: 'Counts their savings. Again.' },
@@ -26,7 +24,7 @@ export const quizQuestions: { me: string; child: string; mood: Mood; answers: Re
     },
   },
   {
-    me: 'Sol offers you one superpower. Quick, pick!', child: 'Sol offers your child one superpower. Which one do they grab?', mood: 'awe',
+    me: 'Sol offers you one superpower. Quick, pick!', child: 'Sol offers your child one superpower. Which one do they grab?', art: '/assets/Superpower.webp',
     answers: {
       relationships: { me: 'Knowing what people really mean', child: 'Knowing what people really mean' },
       economics: { me: 'Money that never runs out before Friday', child: 'Pocket money that lasts the whole week' },
@@ -37,7 +35,7 @@ export const quizQuestions: { me: string; child: string; mood: Mood; answers: Re
     },
   },
   {
-    me: 'Last one. What makes you groan the loudest?', child: 'Last one. What do you hear about the most at home?', mood: 'laughing',
+    me: 'Last one. What makes you groan the loudest?', child: 'Last one. What do you hear about the most at home?', art: '/assets/Groan.webp',
     answers: {
       relationships: { me: 'Saying yes when I meant no', child: '“I said yes, but I didn’t want to”' },
       economics: { me: 'Where did all my money go?', child: '“Can I have some money? Mine’s gone”' },
