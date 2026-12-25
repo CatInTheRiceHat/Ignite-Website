@@ -5,16 +5,16 @@ import { internCount, teamMembers } from '../../data/mentors';
 
 // Plain words for what each founder does. Add a `note` with something in their own words when they have written one.
 const founders: { name: string; does: string; taught: string; note?: string; tilt: number }[] = [
-  { name: 'Austin Zhao', does: 'Runs the big picture', taught: 'Taught marketing and productivity in our first summer', tilt: -4 },
-  { name: 'Elaine Che', does: 'Builds the website and the Learning Hub', taught: 'Taught project and nonprofit building in our first summer', tilt: 2.5 },
-  { name: 'Michael Zhao', does: 'Keeps everything moving', taught: 'Taught science research in our first summer', tilt: -2 },
+  { name: 'Austin Zhao', does: 'Runs the big picture', taught: 'Taught marketing and productivity', tilt: -4 },
+  { name: 'Elaine Che', does: 'Builds the website and the Learning Hub', taught: 'Taught project and nonprofit building', tilt: 2.5 },
+  { name: 'Michael Zhao', does: 'Keeps everything moving', taught: 'Taught science research', tilt: -2 },
 ];
 
 const story = [
   { when: 'Before Ignite', title: 'Our First Try Wasn’t Even Ignite.', text: 'It was a school club called Saratoga Synergy. It was there to connect young people with adults and help them form that connection, and it didn’t work out.' },
-  { when: 'January 2026', title: 'So We Started Over.', text: 'We still wanted to help kids. Three of us started Ignite, with free courses on the things you actually need in life.' },
-  { when: 'June 2026', title: 'We Were Teaching Live Classes on Zoom.', text: '110 students came, from 77 schools. Some of them were in Canada, Japan, Thailand and Hong Kong. All three of us taught.' },
-  { when: 'December 2026', title: `Now ${internCount} Interns Build It with Us.`, text: 'Our first six courses are open now, with Sol built in. More are on the way, and they will stay free.' },
+  { when: 'January 2026', title: 'So We Started Over.', text: 'We still wanted to help kids, so the three of us started Ignite.' },
+  { when: 'June 2026', title: 'We Were Teaching Live Classes on Zoom.', text: '110 students came, from 77 schools. Some of them were in Canada, Japan, Thailand and Hong Kong.' },
+  { when: 'December 2026', title: `Now ${internCount} Interns Build It with Us.`, text: 'Our first six courses are open now, with Sol built in. More are on the way.' },
 ];
 
 export default function Founders() {

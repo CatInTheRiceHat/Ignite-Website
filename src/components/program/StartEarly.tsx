@@ -1,5 +1,4 @@
 import BlurFade from '../ui/blur-fade';
-import FounderQuote from './FounderQuote';
 
 const steps = [
   { art: '/mascots/Curious.webp', when: 'Now, while they are young', title: 'There Is Time to Practice', text: 'Running out of allowance is a small mistake. So is forgetting one assignment. Kids can try, get it wrong and try again.' },
@@ -25,8 +24,7 @@ export default function StartEarly() {
             </BlurFade></li>
           ))}
         </ol>
-        <p className="mx-auto mt-14 max-w-3xl text-balance text-center text-xl font-semibold leading-relaxed md:text-2xl/relaxed">Start young, and the habits are already there when life gets busy. Already in high school or older? Start today. Every course is for any age.</p>
-        <div className="mt-12"><FounderQuote quote="athlete" /></div>
+        <p className="mx-auto mt-14 max-w-5xl text-balance text-center text-xl font-semibold leading-relaxed md:text-2xl/relaxed">Already in high school or older? Start today. Every course is for any age.</p>
       </div>
     </section>
   );
