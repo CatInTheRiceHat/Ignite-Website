@@ -10,10 +10,9 @@ const stars = [[4, 9, 3], [12, 20, 4], [19, 5, 3], [27, 15, 5], [34, 26, 3], [41
 const words = [['Find', 'Your', 'Fire.'], ['Build', 'Skills', 'for', 'Life.']];
 
 /**
- * The first thing people see. The painted camp, the words and the buttons show right away, and the 3D camp
- * (campScene.ts) fades in over the painting once it is ready. When something else covers the page until then,
- * the 3D camp opens with its fire catching in the dark instead. People who turned motion off and browsers
- * that cannot draw 3D keep the painting.
+ * The first thing people see. The words and the buttons show right away on plain navy. Once the 3D camp
+ * (campScene.ts) is ready it fades in behind them: a fire catches in the dark and the view pulls back over the camp.
+ * People who turned motion off and browsers that cannot draw 3D get the painted camp instead.
  * The words and the buttons stay in the sky, and the camp sits low, so nothing covers Sol. From a tablet up they
  * grow and shrink with the height of the section (--tall), so a laptop shows the same picture as a big monitor.
  * `play` holds the opening back while something else covers the page. The camp takes a lot of work to
@@ -26,14 +25,13 @@ export default function HomeHero({ play }: { play: boolean }) {
   const drift = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
   const canvas = useRef<HTMLCanvasElement>(null);
   const camp = useRef<Camp | null>(null);
-  const [scene, setScene] = useState<'loading' | '3d' | 'painted'>('loading');
-  const [covered, setCovered] = useState(false);
-  const seen = useRef(play);
+  const [scene, setScene] = useState<'loading' | '3d' | 'painted'>(still ? 'painted' : 'loading');
+  const mayLight = useRef(play);
   const [build, setBuild] = useState(play);
   const state = still || play ? 'lit' : 'dark';
 
   useEffect(() => {
-    seen.current = play;
+    mayLight.current = play;
     if (play) camp.current?.light();
   }, [play]);
 
@@ -52,8 +50,7 @@ export default function HomeHero({ play }: { play: boolean }) {
       const built = await createCamp(canvas.current);
       if (left) { built.dispose(); return; }
       camp.current = built;
-      // Someone is already looking at the painting, where the fire burns. So the 3D fire burns from the start too.
-      if (seen.current) built.light(true);
+      if (mayLight.current) built.light();
       setScene('3d');
     }).catch(() => { if (!left) setScene('painted'); });
     return () => {
@@ -64,9 +61,9 @@ export default function HomeHero({ play }: { play: boolean }) {
   }, [still, build]);
   useMotionValueEvent(scrollYProgress, 'change', (amount) => camp.current?.scroll(amount));
   return (
-    <motion.section ref={section} initial={still ? false : 'dark'} animate={state} className="relative isolate flex min-h-[max(38rem,calc(100svh-9rem))] md:min-h-[var(--tall)] flex-col [--tall:max(34rem,calc(100svh-9rem))] items-center overflow-hidden bg-[#1b1645] px-4 pb-24 pt-16 text-center md:pb-8 md:pt-[min(10rem,calc(var(--tall)*.126))]">
-      {scene !== 'painted' && <canvas ref={canvas} aria-hidden="true" onTransitionEnd={() => setCovered(true)} className={`absolute inset-0 h-full w-full transition-opacity delay-200 duration-700 ${scene === '3d' ? 'opacity-100' : 'opacity-0'}`} />}
-      {!(covered && scene === '3d') && <motion.div aria-hidden="true" style={still ? undefined : { y: drift }} className="absolute inset-0 -z-10 [container-type:size]">
+    <motion.section ref={section} initial={still ? false : 'dark'} animate={state} className="relative isolate flex min-h-[max(38rem,calc(100svh-9rem))] md:min-h-[var(--tall)] flex-col [--tall:max(34rem,calc(100svh-9rem))] items-center overflow-hidden bg-[var(--text-charcoal)] px-4 pb-24 pt-16 text-center md:pb-8 md:pt-[min(10rem,calc(var(--tall)*.126))]">
+      {scene !== 'painted' && <canvas ref={canvas} aria-hidden="true" className={`absolute inset-0 h-full w-full transition-opacity duration-700 ${scene === '3d' ? 'opacity-100' : 'opacity-0'}`} />}
+      {scene === 'painted' && <motion.div aria-hidden="true" style={still ? undefined : { y: drift }} className="absolute inset-0 -z-10 bg-[#1b1645] [container-type:size]">
         {/* As wide or as tall as it must be to cover the section, so the glow always sits on the painted fire. */}
         <div className="absolute top-[max(100cqh-72px-.77*max(100cqh,55.8cqw),100cqh-max(100cqh,55.8cqw))] aspect-[2752/1536] w-[max(100cqw,179.2cqh)] left-[calc((100cqw-max(100cqw,179.2cqh))*.34)] md:top-[max(100cqh-24px-.77*max(100cqh,55.8cqw),100cqh-max(100cqh,55.8cqw))] md:left-[calc((100cqw-max(100cqw,179.2cqh))*.5)]">
           <img src="/backgrounds/Hero.webp?v=4ec25f88" alt="" fetchPriority="high" className="h-full w-full object-cover [mask-image:linear-gradient(transparent,black_14%)]" />

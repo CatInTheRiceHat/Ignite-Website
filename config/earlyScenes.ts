@@ -16,8 +16,7 @@ function fileVersion() {
 
 /**
  * Lets the browser fetch the first 3D scene of a page as soon as the page itself is there. Without this it finds out
- * about each part only after the one before it: the 3D code, then the models, then Sol. The painting that shows until
- * then comes first of all.
+ * about each part only after the one before it: the 3D code, then the models, then Sol.
  */
 export function earlyScenes(): Plugin {
   const version = fileVersion();
@@ -43,13 +42,12 @@ export function earlyScenes(): Plugin {
         // It goes first in the head, because a script waits for every stylesheet above it.
         // One group after the other: the code, the models in the first picture, then Sol. All at once would hold up the page itself on a slow phone.
         // A first visit opens with the season intro (src/config/season.ts), so there the models also wait for its pictures.
-        // People who turned motion off get a painting instead, so they download nothing extra.
+        // People who turned motion off get a painting instead, so they download only that.
         const script = `(function(pages){
 var page=pages[location.pathname.replace(/\\/+$/,'')||'/'];
 if(!page)return;
 var intro=false;try{intro=page.intro&&!Object.keys(localStorage).some(function(key){return key.indexOf('ignite:season-')===0})}catch(e){}
-if(page.painting&&!intro){var art=document.createElement('link');art.rel='preload';art.as='image';art.fetchPriority='high';art.href=page.painting;document.head.appendChild(art)}
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){if(page.painting){var art=document.createElement('link');art.rel='preload';art.as='image';art.fetchPriority='high';art.href=page.painting;document.head.appendChild(art)}return}
 var asked=window.igniteScenes={};
 function link(href,rel){return new Promise(function(done){var tag=document.createElement('link');tag.rel=rel;if(rel==='preload')tag.as='image';tag.crossOrigin='anonymous';tag.onload=tag.onerror=done;tag.href=href;document.head.appendChild(tag)})}
 function ask(href){

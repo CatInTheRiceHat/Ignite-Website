@@ -21,8 +21,7 @@ const land = (x: number, z: number) => ground(x, z) * MathUtils.smoothstep(Math.
 export interface Camp {
   /** 0 to 1: how far the page has scrolled past the opening. */
   scroll: (amount: number) => void;
-  /** Lights the fire. `burning` skips the opening and shows the camp as it looks a few seconds later. */
-  light: (burning?: boolean) => void;
+  light: () => void;
   dispose: () => void;
 }
 
@@ -445,7 +444,7 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
 
   return {
     scroll: (amount) => { scrolled = amount; },
-    light: (burning) => { if (started === null) { started = stage.clock() - (burning ? 5 : 0); stage.stir(); } },
+    light: () => { if (started === null) { started = stage.clock(); stage.stir(); } },
     dispose: () => {
       gone = true;
       sol?.dispose();
