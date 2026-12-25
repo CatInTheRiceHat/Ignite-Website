@@ -1,11 +1,12 @@
 import {
-  AmbientLight, CanvasTexture, CircleGeometry, Color, Euler, FrontSide, Group, MathUtils, Mesh, MeshLambertMaterial, PlaneGeometry, PointLight, Quaternion, SpotLight, Sprite, SpriteMaterial, SRGBColorSpace,
-  Vector3,
+  AmbientLight, BoxGeometry, CanvasTexture, CircleGeometry, Color, Euler, ExtrudeGeometry, FrontSide, Group, MathUtils, Mesh, MeshLambertMaterial, PlaneGeometry, PointLight, Quaternion, Shape, SpotLight, Sprite,
+  SpriteMaterial, SRGBColorSpace, Vector3,
 } from 'three';
+import { mergeGeometries, toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { whyFacts } from '../../data/why';
 import type { Mood } from '../../data/samples';
 import { loadSol, type SolModel } from '../sol/solModel';
-import { createAir, createGlow, drawn, ease, glowTexture, model, paint, prop, seeded, Spring, type Paint } from './camp/kit';
+import { createAir, createGlow, drawn, ease, glowTexture, paint, seeded, Spring, type Paint } from './camp/kit';
 import { createStage } from './camp/stage';
 import { at, busyBooks, schoolBooks, through } from './storyTimeline';
 
@@ -59,34 +60,28 @@ const drops = [at('late', 0.16), at('late', 0.29), at('late', 0.42), at('late', 
 /** How tall Sol still is under none, one, two, three, four and five books. */
 const squashes = [1, 0.7, 0.57, 0.48, 0.41, 0.35];
 
+// ---- A plain book ----
+
+/** Two boards and a rounded spine in one piece, and the pages between them. The book lies flat with its spine to the left. */
+function bookShapes() {
+  const edge = { bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.015, bevelOffset: -0.015, bevelSegments: 2, curveSegments: 8 };
+  const board = new Shape().moveTo(-0.92, -1.4).lineTo(0.86, -1.4).quadraticCurveTo(1, -1.4, 1, -1.26).lineTo(1, 1.26).quadraticCurveTo(1, 1.4, 0.86, 1.4).lineTo(-0.92, 1.4).closePath();
+  const slab = (y: number) => new ExtrudeGeometry(board, { ...edge, depth: 0.05 }).rotateX(-Math.PI / 2).translate(0, y + 0.015, 0);
+  const half = THICK / 2;
+  const round = new Shape().moveTo(-0.84, half).quadraticCurveTo(-1.01, half, -1.01, half - 0.15).lineTo(-1.01, 0.15 - half).quadraticCurveTo(-1.01, -half, -0.84, -half).closePath();
+  const spine = new ExtrudeGeometry(round, { ...edge, depth: 2.77 }).translate(0, 0, -1.385);
+  return { cover: toCreasedNormals(mergeGeometries([slab(half - 0.08), slab(-half), spine]), 0.7), pages: new BoxGeometry(1.8, THICK - 0.14, 2.66).translate(0.02, 0, 0) };
+}
+
 // ---- Things drawn on the books ----
 
 const ink = '#2a1d2b';
-function rough(context: CanvasRenderingContext2D, x: number, y: number, width: number, height: number, round: number, seed: number) {
-  const random = seeded(seed);
-  const off = () => (random() - 0.5) * 9;
-  const start = y + off() * 0.5;
-  context.beginPath();
-  context.moveTo(x + round, start);
-  context.quadraticCurveTo(x + width / 2, y + off(), x + width - round, y + off());
-  context.quadraticCurveTo(x + width, y, x + width + off() * 0.5, y + round);
-  context.quadraticCurveTo(x + width + off() * 0.5, y + height / 2, x + width, y + height - round);
-  context.quadraticCurveTo(x + width, y + height, x + width - round, y + height + off() * 0.6);
-  context.quadraticCurveTo(x + width / 2, y + height + off(), x + round, y + height);
-  context.quadraticCurveTo(x, y + height, x + off() * 0.5, y + height - round);
-  context.quadraticCurveTo(x + off() * 0.5, y + height / 2, x, y + round);
-  context.quadraticCurveTo(x, y, x + round, start);
-  context.closePath();
-}
 /** A paper label for the spine. */
-const labelTexture = (text: string, paper: string, seed: number) => drawn(1024, 208, (context) => {
-  rough(context, 14, 14, 996, 180, 34, seed);
+const labelTexture = (text: string, paper: string) => drawn(1024, 208, (context) => {
   context.fillStyle = paper;
+  context.beginPath();
+  context.roundRect(6, 6, 1012, 196, 40);
   context.fill();
-  context.lineWidth = 5;
-  context.strokeStyle = 'rgba(80, 50, 40, .3)';
-  rough(context, 32, 32, 960, 144, 22, seed + 5);
-  context.stroke();
   context.fillStyle = ink;
   context.textAlign = 'center';
   context.textBaseline = 'middle';
@@ -127,10 +122,6 @@ const emblems: Record<string, (context: CanvasRenderingContext2D) => void> = {
   },
 };
 const coverTexture = (id: string, text: string) => drawn(512, 736, (context) => {
-  context.lineWidth = 12;
-  context.strokeStyle = '#ffe3ae';
-  rough(context, 14, 14, 484, 708, 46, 31);
-  context.stroke();
   emblems[id]?.(context);
   context.fillStyle = '#fff8ea';
   context.textAlign = 'center';
@@ -158,11 +149,8 @@ export interface Story {
 
 /** Builds the story inside `canvas`. Fails when the browser has no WebGL. */
 export async function createStory(canvas: HTMLCanvasElement): Promise<Story> {
-  const [bookModel] = await Promise.all([
-    model('book'),
-    // The titles are drawn with the site's own font, so it has to be here first.
-    document.fonts.load("48px 'Rammetto One'").catch(() => []),
-  ]);
+  // The titles are drawn with the site's own font, so it has to be here first.
+  await document.fonts.load("48px 'Rammetto One'").catch(() => []);
   const stage = createStage(canvas);
   const { scene, camera, small, renderer } = stage;
   const air = createAir();
@@ -189,27 +177,32 @@ export async function createStory(canvas: HTMLCanvasElement): Promise<Story> {
   scene.add(floor, soft, key, key.target);
 
   // ---- Books ----
+  const { cover: shell, pages } = bookShapes();
   const paper = new PlaneGeometry(1.98, 0.402);
   const front = new PlaneGeometry(1.5, 2.156);
   /** Printed parts carry some light of their own, so they stay readable at night. */
   const lift = (skin: Paint, amount: number) => { skin.emissiveMap = skin.map; skin.emissive.set('#ffe9c8'); skin.emissiveIntensity = amount; };
   const makeBook = (kind: Book['kind'], index: number, text: string, cover: string, page: string, id?: string): Book => {
     const fades = kind === 'school';
-    const skin = paint(air, { map: bookModel.map, cover, fades, rim: 0.45 });
+    const skin = paint(air, { color: cover, fades, rim: 0 });
+    const leaf = paint(air, { color: page, fades, rim: 0 });
+    // The pages face away from the spotlight, so they carry a little light of their own to look like paper.
+    leaf.emissive.set('#ffe0b0');
+    leaf.emissiveIntensity = 0.2;
+    const parts = [new Mesh(shell, skin), new Mesh(pages, leaf)];
     // The top of the book throws the shadow. The bottom lies on the floor, too close to it to darken the floor.
-    skin.shadowSide = FrontSide;
-    const mesh = prop(bookModel, skin, [2.7, THICK / 0.31, 2.85]);
-    mesh.position.y = -THICK / 2;
-    const label = paint(air, { map: keep(labelTexture(text, page, 100 + index * 7 + kind.length)), rim: 0, fades });
+    skin.shadowSide = leaf.shadowSide = FrontSide;
+    parts.forEach((part) => { part.castShadow = part.receiveShadow = true; });
+    const label = paint(air, { map: keep(labelTexture(text, page)), rim: 0, fades });
     label.alphaTest = 0.5;
     lift(label, 0.3);
     const tag = new Mesh(paper, label);
-    tag.position.x = -1.1;
+    tag.position.x = -1.025;
     tag.rotation.set(0, -Math.PI / 2, 0);
     tag.receiveShadow = true;
     const body = new Group();
-    body.add(mesh, tag);
-    const skins = [skin, label];
+    body.add(...parts, tag);
+    const skins = [skin, leaf, label];
     if (id) {
       const art = paint(air, { map: keep(coverTexture(id, text)), rim: 0 });
       art.transparent = true;
