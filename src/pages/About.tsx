@@ -9,7 +9,7 @@ const About = () => {
     <div className="bg-[var(--bg-cream)]">
       {/* Page Header */}
       <section className="relative text-center lg:aspect-[2064/512] lg:text-white">
-        <div className="px-4 py-12 lg:absolute lg:left-[57%] lg:top-1/2 lg:z-10 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:p-0 lg:[text-shadow:0_2px_8px_rgb(0_0_0/0.6)]">
+        <div className="px-4 py-12 lg:absolute lg:left-[58%] lg:top-1/2 lg:z-10 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:p-0 lg:[text-shadow:0_2px_8px_rgb(0_0_0/0.6)]">
           <h1 className="font-rammetto text-5xl text-[var(--primary-orange)] lg:text-[3.2vw] lg:text-white">About Ignite</h1>
           <p className="mt-4 text-xl font-semibold md:text-2xl lg:mt-[0.8vw] lg:text-[1.6vw]">Why we started and what we do.</p>
         </div>
