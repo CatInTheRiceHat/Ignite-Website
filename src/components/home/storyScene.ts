@@ -492,8 +492,9 @@ export async function createStory(canvas: HTMLCanvasElement): Promise<Story> {
     resize: (width, height) => {
       // The words sit on the left of a wide screen and at the bottom of a tall one. The books go where they are not.
       const tall = width < 768;
-      const short = height < 720;
-      const top = short ? 137 : 190;
+      // On a phone the story starts under the menu bar, so it is 136 pixels shorter than the screen.
+      const short = height < 584;
+      const top = short ? 1 : 54;
       const room = Math.max(120, height - (short ? 344 : 360) - top);
       camera.fov = 36;
       back = tall ? clamp(Math.max((10.4 * height) / room, 13.4 / camera.aspect), 21, 46) : clamp(13.4 * (1.5 / camera.aspect), 13.4, 20);

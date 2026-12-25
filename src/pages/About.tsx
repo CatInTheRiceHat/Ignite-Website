@@ -8,20 +8,20 @@ const About = () => {
   return (
     <div className="bg-[var(--bg-cream)]">
       {/* Page Header */}
-      <section className="relative text-center lg:aspect-[2064/512] lg:text-white">
-        <div className="px-4 py-12 lg:absolute lg:left-[58%] lg:top-1/2 lg:z-10 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:p-0 lg:[text-shadow:0_2px_8px_rgb(0_0_0/0.6)]">
-          <h1 className="font-rammetto text-5xl text-[var(--primary-orange)] lg:text-[3.2vw] lg:text-white">About Ignite</h1>
+      <section className="relative min-h-96 text-center text-white lg:aspect-[2064/512] lg:min-h-0">
+        <div className="relative z-10 px-4 pt-8 lg:absolute lg:left-[58%] lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:p-0 [text-shadow:0_2px_8px_rgb(0_0_0/0.6)]">
+          <h1 className="font-rammetto text-4xl sm:text-5xl lg:text-[3.2vw]">About Ignite</h1>
           <p className="mt-4 text-xl font-semibold md:text-2xl lg:mt-[0.8vw] lg:text-[1.6vw]">Why we started and what we do.</p>
         </div>
         <img
           src="/backgrounds/AboutH.webp?v=135384b7"
           alt=""
-          className="h-60 w-full object-cover object-[40%_50%] sm:h-72 lg:absolute lg:inset-0 lg:h-full"
+          className="absolute inset-0 h-full w-full object-cover object-[31%_50%]"
           width={2064}
           height={512}
           fetchPriority="high"
         />
-        <div className="absolute inset-0 hidden bg-black/25 lg:block" />
+        <div className="absolute inset-0 bg-black/40 lg:bg-black/25" />
       </section>
 
       {/* Our Story */}

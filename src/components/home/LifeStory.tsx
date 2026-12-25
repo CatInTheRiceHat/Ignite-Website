@@ -93,7 +93,7 @@ function Chapters({ p, go, turn }: Progress & { go: (part: Part) => void; turn: 
     setPart(partAt(value));
   });
   return (
-    <nav aria-label="Parts of this story" className="absolute inset-x-0 top-[9rem] z-40 mx-auto flex max-w-7xl justify-center gap-2 px-3 md:bottom-7 md:top-auto md:justify-start md:px-5">
+    <nav aria-label="Parts of this story" className="absolute inset-x-0 top-2 z-40 mx-auto flex max-w-7xl justify-center gap-2 px-3 md:bottom-7 md:top-auto md:justify-start md:px-5">
       <Arrow by={-1} off={part === 0} turn={turn} />
       {chapters.map((chapter, i) => (
         <button key={chapter.label} type="button" aria-current={now === i ? 'step' : undefined} onClick={() => go(chapter.from)} className={`min-h-11 whitespace-nowrap rounded-full px-4 text-base font-bold transition-colors [@media(max-width:767px)_and_(max-height:719px)]:hidden sm:px-6 md:px-4 lg:px-6 lg:text-lg ${now === i ? 'bg-white text-[var(--text-charcoal)]' : 'bg-[rgb(21_16_42/0.6)] text-white hover:bg-[rgb(21_16_42/0.85)]'}`}>{chapter.label}</button>
@@ -128,9 +128,8 @@ function Scroller({ play, onFail }: { play: boolean; onFail: () => void }) {
     glide.current?.stop();
     aim.current = next;
     glide.current = animate(p, rest(next), { duration: 1.8, ease: [0.25, 0.6, 0.35, 1] });
-    // The story needs the whole screen.
-    const top = section.current?.getBoundingClientRect().top ?? 0;
-    if (Math.abs(top) > 1) window.scrollTo({ top: top + window.scrollY, behavior: 'smooth' });
+    // The story needs the whole screen. On a phone that is the space under the menu bar, which its scroll margin leaves free.
+    section.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }, [p]);
   const turn = useCallback((by: 1 | -1) => show(Math.min(names.length - 1, Math.max(0, aim.current + by))), [show]);
   useEffect(() => () => glide.current?.stop(), []);
@@ -194,11 +193,11 @@ function Scroller({ play, onFail }: { play: boolean; onFail: () => void }) {
     ? <h2 id="why-heading" className={heading}>{titles[part]}</h2>
     : <h3 className={heading}>{titles[part]}</h3>);
   return (
-    <section ref={section} className="relative h-svh overflow-hidden bg-[var(--text-charcoal)]" aria-labelledby="why-heading">
+    <section ref={section} className="relative h-[calc(100svh-var(--bar))] scroll-mt-[var(--bar)] overflow-hidden bg-[var(--text-charcoal)] [--bar:8.5rem] sm:[--bar:8rem] md:[--bar:0px]" aria-labelledby="why-heading">
       <canvas ref={canvas} aria-hidden="true" className={`absolute inset-0 h-full w-full transition-opacity duration-700 ${drawn ? 'opacity-100' : 'opacity-0'}`} />
       <Chapters p={p} go={go} turn={turn} />
       <Skip p={p} skip={skip} />
-      <div className="pointer-events-none relative mx-auto grid h-full max-w-7xl grid-cols-[minmax(0,1fr)] grid-rows-[1fr_auto] px-5 pt-48 [@media(max-width:767px)_and_(max-height:719px)]:pt-36 md:grid-cols-2 md:grid-rows-1 md:gap-10 md:pt-36 xl:grid-cols-[3fr_2fr]">
+      <div className="pointer-events-none relative mx-auto grid h-full max-w-7xl grid-cols-[minmax(0,1fr)] grid-rows-[1fr_auto] px-5 pt-14 [@media(max-width:767px)_and_(max-height:719px)]:pt-2 md:grid-cols-2 md:grid-rows-1 md:gap-10 md:pt-36 xl:grid-cols-[3fr_2fr]">
         <div className="relative row-start-2 h-[22.5rem] [@media(max-width:767px)_and_(max-height:719px)]:h-[21.5rem] md:row-start-1 md:h-auto">
           <Panel p={p} part="school">{title('school')}{words.school}<p className={body}>Use the arrows to keep going.</p></Panel>
           <Panel p={p} part="gaps">{title('gaps')}{words.gaps}</Panel>

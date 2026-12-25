@@ -8,9 +8,9 @@ const Hiring = () => {
   return (
     <div className="bg-[var(--bg-cream)]">
       {/* Page Header */}
-      <section className="relative text-center lg:aspect-[2064/512] lg:text-white">
-        <div className="px-4 py-12 lg:absolute lg:left-[35%] lg:top-1/2 lg:z-10 lg:w-[22%] lg:-translate-y-1/2 lg:p-0 lg:[text-shadow:0_2px_8px_rgb(0_0_0/0.6)]">
-          <h1 className="font-rammetto text-5xl text-[var(--primary-orange)] lg:text-[4.5vw]/[1.2] lg:text-white">Hiring</h1>
+      <section className="relative min-h-96 text-center text-white lg:aspect-[2064/512] lg:min-h-0">
+        <div className="relative z-10 px-4 pt-8 lg:absolute lg:left-[35%] lg:top-1/2 lg:w-[22%] lg:-translate-y-1/2 lg:p-0 [text-shadow:0_2px_8px_rgb(0_0_0/0.6)]">
+          <h1 className="font-rammetto text-5xl lg:text-[4.5vw]/[1.2]">Hiring</h1>
           <p className="mt-4 text-balance text-xl font-semibold md:text-2xl lg:mt-[0.4vw] lg:text-wrap lg:text-[1.6vw]/[1.4]">
             We are getting ready to look for subject specialists.
           </p>
@@ -18,12 +18,12 @@ const Hiring = () => {
         <img
           src="/backgrounds/HiringH.webp"
           alt=""
-          className="h-60 w-full object-cover object-right sm:h-72 lg:absolute lg:inset-0 lg:h-full"
+          className="absolute inset-0 h-full w-full object-cover object-[69%_50%]"
           width={2064}
           height={512}
           fetchPriority="high"
         />
-        <div className="absolute inset-0 hidden bg-black/50 lg:block" />
+        <div className="absolute inset-0 bg-black/50" />
       </section>
 
       <section className="px-4 py-16 text-center md:py-20" aria-labelledby="specialists-heading">

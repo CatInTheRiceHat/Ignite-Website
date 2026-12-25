@@ -81,9 +81,9 @@ const SectionHeading = ({
 const Records = () => {
   return (
     <div className="overflow-hidden bg-[var(--bg-cream)]">
-      <section className="relative text-center lg:aspect-[2064/512] lg:text-white">
-        <div className="px-4 py-12 lg:absolute lg:left-[33%] lg:top-1/2 lg:z-10 lg:w-[34%] lg:-translate-y-1/2 lg:p-0 lg:[text-shadow:0_2px_8px_rgb(0_0_0/0.6)]">
-          <h1 className="font-rammetto text-5xl text-[var(--primary-orange)] lg:text-[4.5vw]/[1.2] lg:text-white">{RECORDS_PAGE.label}</h1>
+      <section className="relative min-h-96 text-center text-white lg:aspect-[2064/512] lg:min-h-0">
+        <div className="relative z-10 px-4 pt-8 lg:absolute lg:left-[33%] lg:top-1/2 lg:w-[34%] lg:-translate-y-1/2 lg:p-0 [text-shadow:0_2px_8px_rgb(0_0_0/0.6)]">
+          <h1 className="font-rammetto text-5xl lg:text-[4.5vw]/[1.2]">{RECORDS_PAGE.label}</h1>
           <p className="mt-4 text-balance text-xl font-semibold md:text-2xl lg:mt-[0.8vw] lg:text-[1.6vw]/[1.4]">
             A look inside Ignite&apos;s <span className="whitespace-nowrap">student-led</span> learning environment.
           </p>
@@ -91,12 +91,12 @@ const Records = () => {
         <img
           src="/backgrounds/RecordsH.webp"
           alt=""
-          className="h-60 w-full object-cover object-right sm:h-72 lg:absolute lg:inset-0 lg:h-full"
+          className="absolute inset-0 h-full w-full object-cover object-[5%_50%]"
           width={2064}
           height={512}
           fetchPriority="high"
         />
-        <div className="absolute inset-0 hidden bg-black/25 lg:block" />
+        <div className="absolute inset-0 bg-black/40 lg:bg-black/25" />
       </section>
 
       <section

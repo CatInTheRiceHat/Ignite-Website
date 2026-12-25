@@ -16,13 +16,13 @@ const collaborationIdeas = [
 
 const Partnerships = () => (
   <div className="bg-[var(--bg-cream)]">
-    <section className="relative text-center lg:aspect-[2064/512] lg:text-white" aria-labelledby="partnerships-heading">
-      <div className="px-4 py-12 lg:absolute lg:left-0 lg:top-1/2 lg:z-10 lg:w-[66%] lg:-translate-y-1/2 lg:p-0 lg:[text-shadow:0_2px_8px_rgb(0_0_0/0.6)]">
-        <h1 id="partnerships-heading" className="font-rammetto text-4xl/[1.4] text-[var(--primary-orange)] sm:text-5xl/[1.4] lg:text-[4.5vw]/[1.3] lg:text-white">Partnerships</h1>
+    <section className="relative min-h-96 text-center text-white lg:aspect-[2064/512] lg:min-h-0" aria-labelledby="partnerships-heading">
+      <div className="relative z-10 px-4 pt-8 lg:absolute lg:left-0 lg:top-1/2 lg:w-[66%] lg:-translate-y-1/2 lg:p-0 [text-shadow:0_2px_8px_rgb(0_0_0/0.6)]">
+        <h1 id="partnerships-heading" className="font-rammetto text-4xl/[1.4] sm:text-5xl/[1.4] lg:text-[4.5vw]/[1.3]">Partnerships</h1>
         <p className="mt-4 text-xl font-semibold md:text-2xl lg:mt-[0.8vw] lg:text-[1.6vw]">Practical learning. Shared possibilities.</p>
       </div>
-      <img src="/backgrounds/PartnershipsH.webp?v=735ddaf6" alt="" width={2064} height={512} className="h-60 w-full object-cover object-right sm:h-72 lg:absolute lg:inset-0 lg:h-full" fetchPriority="high" />
-      <div className="absolute inset-0 hidden bg-black/25 lg:block" />
+      <img src="/backgrounds/PartnershipsH.webp?v=735ddaf6" alt="" width={2064} height={512} className="absolute inset-0 h-full w-full object-cover object-[92%_50%]" fetchPriority="high" />
+      <div className="absolute inset-0 bg-black/40 lg:bg-black/25" />
     </section>
 
     <Partners />

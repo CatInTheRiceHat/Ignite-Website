@@ -56,13 +56,13 @@ function Merch() {
 
 const Resources = () => (
   <div className="bg-[var(--bg-cream)]">
-    <section className="relative text-center lg:aspect-[2064/512] lg:text-white" aria-labelledby="resources-heading">
-      <div className="mx-auto max-w-3xl px-4 py-12 lg:absolute lg:left-0 lg:top-1/2 lg:z-10 lg:w-[39%] lg:-translate-y-1/2 lg:px-[2.5vw] lg:py-0 lg:[text-shadow:0_2px_8px_rgb(0_0_0/0.6)]">
-        <h1 id="resources-heading" className="text-balance font-rammetto text-4xl/[1.3] text-[var(--primary-orange)] md:text-5xl/[1.3] lg:text-[3vw]/[1.3] lg:text-white">The Courses Are Just the Start</h1>
-        <p className="mt-4 text-balance text-xl font-semibold leading-relaxed lg:mt-[1vw] lg:font-bold lg:text-[1.55vw]/[1.5]">Here is what we are building next. We are working very hard on it.</p>
+    <section className="relative min-h-96 text-center text-white lg:aspect-[2064/512] lg:min-h-0" aria-labelledby="resources-heading">
+      <div className="relative z-10 mx-auto max-w-3xl px-4 pt-8 lg:absolute lg:left-0 lg:top-1/2 lg:w-[39%] lg:-translate-y-1/2 lg:px-[2.5vw] lg:py-0 [text-shadow:0_2px_8px_rgb(0_0_0/0.6)]">
+        <h1 id="resources-heading" className="text-balance font-rammetto text-3xl/[1.3] sm:text-4xl/[1.3] md:text-5xl/[1.3] lg:text-[3vw]/[1.3]">The Courses Are Just the Start</h1>
+        <p className="mx-auto mt-2 max-w-md text-balance text-xl font-semibold leading-relaxed lg:mt-[1vw] lg:max-w-none lg:font-bold lg:text-[1.55vw]/[1.5]">Here is what we are building next. We are working very hard on it.</p>
       </div>
-      <img src="/backgrounds/ComingH.webp" alt="" width={2064} height={512} className="h-60 w-full object-cover object-[52%_50%] sm:h-72 lg:absolute lg:inset-0 lg:h-full" fetchPriority="high" />
-      <div className="absolute inset-0 hidden bg-black/25 lg:block" />
+      <img src="/backgrounds/ComingH.webp" alt="" width={2064} height={512} className="absolute inset-0 h-full w-full object-cover object-[45%_50%] md:object-[10%_50%]" fetchPriority="high" />
+      <div className="absolute inset-0 bg-black/40 lg:bg-black/25" />
     </section>
 
     <section className="px-4 py-16 md:py-24" aria-labelledby="tools-heading">
