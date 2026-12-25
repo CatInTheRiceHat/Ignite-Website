@@ -15,6 +15,9 @@ $callbacks = [
     // The agreements accepted before the sign-up page go with a new account made through the provider.
     ['hook' => \core\hook\after_config::class,
         'callback' => '\local_ignite_signup\provider_login::remember_agreements'],
+    // The agreements are all on one page, each with its check box.
+    ['hook' => \core\hook\after_config::class,
+        'callback' => '\local_ignite_signup\agreements::one_page'],
     // Moodle's own profile form gives way to the short page with the sign-up questions.
     ['hook' => \core\hook\after_config::class,
         'callback' => '\local_ignite_signup\details::skip_profile_form'],

@@ -27,3 +27,12 @@
 @media (max-width: 767.98px) {
     #ignite-signup-providers { margin-inline: 15px; }
 }
+/* The agreements page opens without its red warning. It shows once Next is pressed with a box left unchecked. */
+#page-admin-tool-policy-index.ignite-agreements-fresh [role="main"] > .alert-danger { display: none; }
+/* The full text opens in the middle of the screen. A long one still scrolls inside its box. */
+#page-admin-tool-policy-index .modal-dialog {
+    display: flex;
+    align-items: center;
+    min-height: calc(100% - 2 * var(--bs-modal-margin));
+}
+#page-admin-tool-policy-index .modal-dialog > .modal-content { width: 100%; }
