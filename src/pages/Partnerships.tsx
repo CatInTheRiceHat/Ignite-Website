@@ -16,15 +16,16 @@ const collaborationIdeas = [
 
 const Partnerships = () => (
   <div className="bg-[var(--bg-cream)]">
-    <section className="bg-[var(--primary-orange)] py-20 text-white text-center shadow-lg relative overflow-hidden" aria-labelledby="partnerships-heading">
-      <div className="absolute inset-y-0 right-0 w-full md:w-[46%] pointer-events-none opacity-20 sm:opacity-25 md:opacity-30">
-        <img src="/mascots/Partnerships.webp" alt="" className="h-full w-full object-contain object-right-bottom" loading="lazy" />
+    <section className="relative text-center lg:aspect-[2064/512] lg:text-white" aria-labelledby="partnerships-heading">
+      <div className="px-4 py-12 lg:absolute lg:left-0 lg:top-1/2 lg:z-10 lg:w-[66%] lg:-translate-y-1/2 lg:p-0 lg:[text-shadow:0_2px_8px_rgb(0_0_0/0.6)]">
+        <h1 id="partnerships-heading" className="font-rammetto text-4xl/[1.4] text-[var(--primary-orange)] sm:text-5xl/[1.4] lg:text-[4.5vw]/[1.3] lg:text-white">Partnerships</h1>
+        <p className="mt-4 text-xl font-semibold md:text-2xl lg:mt-[0.8vw] lg:text-[1.6vw]">Practical learning. Shared possibilities.</p>
       </div>
-      <div className="container relative z-10 mx-auto px-4">
-        <h1 id="partnerships-heading" className="text-4xl/[1.4] sm:text-5xl/[1.4] md:text-7xl/[1.4] font-rammetto text-white">Partnerships</h1>
-        <p className="text-xl md:text-2xl opacity-90 mt-6">Practical learning. Shared possibilities.</p>
-      </div>
+      <img src="/backgrounds/PartnershipsH.webp" alt="" width={2064} height={512} className="h-60 w-full object-cover object-right sm:h-72 lg:absolute lg:inset-0 lg:h-full" fetchPriority="high" />
+      <div className="absolute inset-0 hidden bg-black/25 lg:block" />
     </section>
+
+    <Partners />
 
     <section className="relative overflow-hidden px-4 py-32" aria-labelledby="partnership-intro-heading">
       <img src="/backgrounds/Practical%20Learning.webp" alt="" className="absolute inset-0 h-full w-full object-cover object-center" loading="lazy" />
@@ -43,8 +44,6 @@ const Partnerships = () => (
           </a>
       </div>
     </section>
-
-    <Partners />
 
     <section className="relative overflow-hidden pt-24 pb-52 md:pb-64" aria-labelledby="collaboration-heading">
       <img src="/backgrounds/Together.webp" alt="" className="absolute bottom-0 left-0 h-[28rem] w-full object-cover object-right-bottom sm:inset-0 sm:h-full" loading="lazy" />

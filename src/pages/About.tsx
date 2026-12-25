@@ -8,19 +8,20 @@ const About = () => {
   return (
     <div className="bg-[var(--bg-cream)]">
       {/* Page Header */}
-      <section className="bg-[var(--primary-orange)] py-20 text-white text-center shadow-lg relative overflow-hidden">
-        <div className="absolute inset-y-0 right-0 w-full md:w-[46%] pointer-events-none opacity-20 sm:opacity-25 md:opacity-30">
-          <img
-            src="/mascots/Curious.webp"
-            alt=""
-            className="h-full w-full object-contain object-right-bottom"
-            loading="lazy"
-          />
+      <section className="relative text-center lg:aspect-[2064/512] lg:text-white">
+        <div className="px-4 py-12 lg:absolute lg:left-[56%] lg:top-[13%] lg:z-10 lg:p-0 lg:[text-shadow:0_2px_8px_rgb(0_0_0/0.6)]">
+          <h1 className="font-rammetto text-5xl text-[var(--primary-orange)] lg:text-[3.2vw] lg:text-white">About Ignite</h1>
+          <p className="mt-4 text-xl font-semibold md:text-2xl lg:mt-[0.8vw] lg:text-[1.6vw]">Why we started and what we do.</p>
         </div>
-        <div className="container mx-auto px-4 relative z-10">
-          <h1 className="text-5xl md:text-7xl font-rammetto text-white">About Ignite</h1>
-          <p className="text-xl md:text-2xl opacity-90 mt-4">Why we started and what we do.</p>
-        </div>
+        <img
+          src="/backgrounds/AboutH.webp"
+          alt=""
+          className="h-60 w-full object-cover object-[40%_50%] sm:h-72 lg:absolute lg:inset-0 lg:h-full"
+          width={2064}
+          height={512}
+          fetchPriority="high"
+        />
+        <div className="absolute inset-0 hidden bg-black/25 lg:block" />
       </section>
 
       {/* Our Story */}
@@ -62,43 +63,31 @@ const About = () => {
         </div>
       </section>
 
-      <AboutVideo />
-
-      <Founders />
-
-      <StartEarly />
-
       {/* Why It Matters */}
-      <section className="relative grid overflow-hidden bg-[var(--bg-cream)]" aria-labelledby="why-matters-heading">
-        <img
-          src="/backgrounds/Matters.webp?v=426bc722"
-          alt=""
-          className="col-start-1 row-start-2 block h-auto w-full self-end xl:row-start-1"
-          width={2752}
-          height={1536}
-          loading="lazy"
-        />
-        <div className="relative z-10 col-start-1 row-start-1 mx-auto w-full max-w-5xl self-center px-4 py-12 xl:py-8">
-          <div className="bg-white/85 backdrop-blur-sm rounded-3xl p-10 md:p-14 shadow-xl">
-            <div className="text-center mb-12">
-              <h2 id="why-matters-heading" className="text-4xl md:text-5xl font-rammetto text-[var(--primary-orange)]">Why This Matters</h2>
-            </div>
-            <div className="grid gap-6">
-              {whyFacts.map((fact, i) => (
-                <BlurFade key={fact.id} delay={i * 0.08}>
-                  <div className="flex flex-col gap-2 rounded-2xl bg-white p-6 shadow-sm transition-transform hover:translate-x-2 sm:flex-row sm:items-center sm:gap-6">
-                    <p className="font-rammetto text-3xl text-[var(--primary-orange)] sm:w-60 sm:flex-none">{fact.figure}</p>
-                    <div>
-                      <p className="text-lg font-semibold text-[var(--text-charcoal)]">{fact.text}</p>
-                      <a href={fact.url} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-base text-[var(--text-light)] underline underline-offset-4">{fact.source}</a>
-                    </div>
+      <section className="px-4 py-20 md:py-24" aria-labelledby="why-matters-heading">
+        <div className="mx-auto max-w-5xl">
+          <h2 id="why-matters-heading" className="mb-12 text-center text-4xl md:text-5xl font-rammetto text-[var(--primary-orange)]">Why This Matters</h2>
+          <div className="grid gap-6">
+            {whyFacts.map((fact, i) => (
+              <BlurFade key={fact.id} delay={i * 0.08}>
+                <div className="flex flex-col gap-2 rounded-2xl bg-white p-6 shadow-sm transition-transform hover:translate-x-2 sm:flex-row sm:items-center sm:gap-6">
+                  <p className="font-rammetto text-3xl text-[var(--primary-orange)] sm:w-60 sm:flex-none">{fact.figure}</p>
+                  <div>
+                    <p className="text-lg font-semibold text-[var(--text-charcoal)]">{fact.text}</p>
+                    <a href={fact.url} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-base text-[var(--text-light)] underline underline-offset-4">{fact.source}</a>
                   </div>
-                </BlurFade>
-              ))}
-            </div>
+                </div>
+              </BlurFade>
+            ))}
           </div>
         </div>
       </section>
+
+      <StartEarly />
+
+      <Founders />
+
+      <AboutVideo />
 
     </div>
   );

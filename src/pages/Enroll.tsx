@@ -120,14 +120,15 @@ const Enroll = () => {
         </div>
       </section>
 
-      <section className="px-4 pt-16 md:pt-20" aria-labelledby="enroll-sample-heading">
-        <div className="mx-auto flex max-w-7xl flex-col gap-7 rounded-[2rem] border-2 border-orange-100 bg-white p-7 md:p-10 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
-          <div className="max-w-3xl">
-            <h2 id="enroll-sample-heading" className="font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-4xl/[1.35]">Try a Sample Week</h2>
-            <p className="mt-3 text-lg leading-relaxed text-[var(--text-light)]">Open Week {sampleWeek.weekNumber} of {sampleWeek.course.title}. {sampleWeek.summary}</p>
-            <p className="mt-3 text-lg font-bold">No account needed. {sampleWeek.workload}, at your own pace.</p>
-          </div>
-          <Link to={sampleWeek.path} className="inline-flex min-h-14 flex-none items-center justify-center rounded-full border-2 border-[var(--primary-orange)] bg-white px-5 py-4 font-sans text-button font-bold transition-colors hover:bg-orange-50 sm:px-8">Start the Sample Week</Link>
+      {/* On a wide screen the words sit between the window and the armchair, so they never cover a Sol in the picture. */}
+      <section className="relative isolate overflow-hidden bg-[var(--text-charcoal)] px-4 py-16 text-center text-white sm:pb-64 xl:py-20" aria-labelledby="enroll-sample-heading">
+        <img src="/backgrounds/Quiz.webp?v=2c32e489" alt="" width={1920} height={1072} loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover object-[60%_100%] xl:object-[50%_75%]" />
+        <div className="absolute inset-0 -z-10 bg-[rgb(26_26_46/0.55)]" />
+        <div className="mx-auto max-w-2xl xl:ml-[27vw] xl:mr-0 xl:w-[35vw] xl:max-w-none">
+          <h2 id="enroll-sample-heading" className="font-rammetto text-3xl/[1.35] text-white md:text-4xl/[1.35]">Try a Sample Week</h2>
+          <p className="mt-3 text-balance text-lg font-semibold leading-relaxed">Open Week {sampleWeek.weekNumber} of {sampleWeek.course.title}. {sampleWeek.summary}</p>
+          <p className="mt-3 text-balance text-lg font-bold">No account needed. {sampleWeek.workload}, at your own pace.</p>
+          <Link to={sampleWeek.path} className="mt-7 inline-flex min-h-14 items-center justify-center rounded-full border-2 border-[var(--primary-orange)] bg-white px-5 py-4 font-sans text-button font-bold text-[var(--text-charcoal)] transition-colors hover:bg-orange-50 sm:px-8">Start the Sample Week</Link>
         </div>
       </section>
 
