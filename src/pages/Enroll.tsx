@@ -96,9 +96,7 @@ const Enroll = () => {
         </div>
       </section>
 
-      <section className="relative isolate overflow-hidden px-4 py-20 md:py-24" aria-labelledby="enroll-ways-heading">
-        <img src="/backgrounds/Program.webp" alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" loading="lazy" />
-        <div className="absolute inset-0 -z-10 bg-[rgb(26_26_46/0.55)]" />
+      <section className="bg-[var(--text-charcoal)] px-4 py-20 md:py-24" aria-labelledby="enroll-ways-heading">
         <div className="mx-auto max-w-6xl">
           <h2 id="enroll-ways-heading" className={`${headingStyles} text-center text-white`}>Two Ways to Learn</h2>
           <ul className="mt-10 grid gap-6 md:grid-cols-2 md:gap-8">
