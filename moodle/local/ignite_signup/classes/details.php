@@ -38,6 +38,16 @@ final class details {
     /** Every parent or guardian box. A college student or an adult is not shown them and saves them empty. */
     public const PARENT_ALL = ['parentname', 'parentrelationship', 'parentemail', 'parentphone'];
 
+    /**
+     * Questions of the sign-up page that this page leaves out, by profile field short name, so that it stays short:
+     * most people who opened the full list on a phone left without answering. They stay unanswered, and nobody is
+     * held up over them.
+     */
+    public const LATER = ['parentphone', 'heardabout', 'referredby'];
+
+    /** The media permission, by profile field short name. A long drop-down on the sign-up page, two buttons here. */
+    public const MEDIA = 'mediapermission';
+
     /** Pages that have their own job to finish first, or that hand out files: nobody is sent away from them. */
     private const LEFT_ALONE = ['/login/', '/admin/tool/policy/', '/admin/tool/mfa/', '/user/policy.php',
         '/pluginfile.php', '/tokenpluginfile.php', '/draftfile.php', '/webservice/'];
@@ -52,7 +62,7 @@ final class details {
         return ($user->auth ?? '') === self::PROVIDER_AUTH && trim((string)($user->country ?? '')) === '';
     }
 
-    /** Whether someone made their own account and has left a required sign-up question empty. */
+    /** Whether someone made their own account and has left a required question of this page empty. */
     public static function owes(\stdClass $user): bool {
         global $DB;
         $id = (int)($user->id ?? 0);
@@ -66,12 +76,13 @@ final class details {
             return true;
         }
         $empty = $DB->sql_isempty('user_info_data', 'd.data', true, true);
+        $later = "'" . implode("', '", self::LATER) . "'";
         return $DB->record_exists_sql(
             "SELECT 'x'
                FROM {user_info_field} f
                JOIN {user_info_category} c ON c.id = f.categoryid
           LEFT JOIN {user_info_data} d ON d.fieldid = f.id AND d.userid = :userid
-              WHERE f.signup = 1 AND f.required = 1 AND f.visible <> 0
+              WHERE f.signup = 1 AND f.required = 1 AND f.visible <> 0 AND f.shortname NOT IN ($later)
                     AND (d.id IS NULL OR d.data IS NULL OR $empty)",
             ['userid' => $id]);
     }
@@ -159,7 +170,7 @@ final class details {
 
     /**
      * The questions of the sign-up page that are profile fields, with this account's answers, in the
-     * order of the sign-up page.
+     * order of the sign-up page and without the ones left for later.
      *
      * @return \profile_field_base[] by profile field short name
      */
@@ -168,11 +179,29 @@ final class details {
         require_once($CFG->dirroot . '/user/profile/lib.php');
         $fields = [];
         foreach (profile_get_user_fields_with_data($userid) as $field) {
-            if ($field->is_signup_field() && (int)$field->field->visible !== 0 && $field->get_category_name() !== null) {
+            if ($field->is_signup_field() && (int)$field->field->visible !== 0 && $field->get_category_name() !== null &&
+                    !in_array($field->get_shortname(), self::LATER, true)) {
                 $fields[$field->get_shortname()] = $field;
             }
         }
         return $fields;
+    }
+
+    /**
+     * The media permission's own two answers, yes first, as the Yes and No buttons save them.
+     *
+     * @param string[] $options the answers of that question
+     * @return string[]|null null when it is not a plain Yes or No question any more, so it is drawn as it is
+     */
+    public static function media_answers(array $options): ?array {
+        $found = [];
+        foreach ($options as $answer) {
+            $answer = (string)$answer;
+            if (preg_match('/^(yes|no)\b/i', $answer, $word)) {
+                $found[strtolower($word[1])] = $answer;
+            }
+        }
+        return isset($found['yes'], $found['no']) ? [$found['yes'], $found['no']] : null;
     }
 
     /**

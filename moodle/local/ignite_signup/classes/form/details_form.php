@@ -20,6 +20,9 @@ final class details_form extends \moodleform {
     /** A question this long gets a whole row to itself. */
     private const WIDE = 60;
 
+    /** The Yes and No buttons of the media permission, together. */
+    private const MEDIA_GROUP = 'ignitemedia';
+
     protected function definition() {
         $mform = $this->_form;
         if (!empty($this->_customdata['country'])) {
@@ -36,6 +39,17 @@ final class details_form extends \moodleform {
                     \html_writer::tag('h2', get_string('details_parent', 'local_ignite_signup')) .
                     \html_writer::tag('p', get_string('details_parent_desc', 'local_ignite_signup')),
                     'ignite-details-group', ['id' => 'ignite-details-parent']));
+            }
+            $media = $shortname === details::MEDIA ? details::media_answers(array_keys($field->options ?? [])) : null;
+            if ($media) {
+                // Yes and No buttons with neither one chosen: a yes counts only when the person picked it.
+                $mform->addGroup([
+                    $mform->createElement('radio', $field->inputname, '', get_string('yes'), $media[0]),
+                    $mform->createElement('radio', $field->inputname, '', get_string('no'), $media[1]),
+                ], self::MEDIA_GROUP, get_string('details_media', 'local_ignite_signup') .
+                    \html_writer::span(get_string('details_media_about', 'local_ignite_signup'), 'ignite-details-about'), '', false);
+                $mform->addRule(self::MEDIA_GROUP, get_string('required'), 'required', null, 'client');
+                continue;
             }
             $field->edit_field_add($mform);
             $field->edit_field_set_default($mform);
@@ -75,8 +89,16 @@ final class details_form extends \moodleform {
                 $errors[$field->inputname] = get_string('required');
             }
         }
-        foreach (details::parent_problems($answers) as $shortname => $message) {
+        // The parent or guardian boxes show once a grade that needs them is chosen, so until then they are not marked.
+        $problems = isset($fields['grade'], $errors[$fields['grade']->inputname]) ? [] : details::parent_problems($answers);
+        foreach ($problems as $shortname => $message) {
             $errors[$fields[$shortname]->inputname] = get_string($message, 'local_ignite_signup');
+        }
+        // The buttons show their message on the pair, not on one of the two.
+        $media = isset($fields[details::MEDIA]) ? $fields[details::MEDIA]->inputname : '';
+        if (isset($errors[$media]) && $this->_form->elementExists(self::MEDIA_GROUP)) {
+            $errors[self::MEDIA_GROUP] = $errors[$media];
+            unset($errors[$media]);
         }
         return $errors;
     }

@@ -517,6 +517,8 @@ namespace {
     check(str_contains(world::$sql, 'f.signup = 1') && str_contains(world::$sql, 'f.required = 1') &&
         str_contains(world::$sql, 'f.visible <> 0') && str_contains(world::$sql, 'd.id IS NULL'),
         'what is owed is a required, visible sign-up question with no answer');
+    check(str_contains(world::$sql, "f.shortname NOT IN ('parentphone', 'heardabout', 'referredby')"),
+        'a question the page leaves out holds nobody up');
     $SESSION->wantsurl = 'https://hub.test/course/view.php?id=4';
     check(visit('/my/index.php') === $page && $SESSION->wantsurl === 'https://hub.test/course/view.php?id=4',
         'a page that was already remembered is kept');
@@ -587,9 +589,18 @@ namespace {
 
     world::reset();
     world::$profilefields = [new standin_field('grade'), new standin_field('staffonly', true, 0), new standin_field('later', false),
-        new standin_field('orphan', true, 1, null), new standin_field('school')];
-    check(array_keys($details::fields(251)) === ['grade', 'school'],
-        'the questions are the sign-up page\'s visible profile fields, in the site\'s order');
+        new standin_field('orphan', true, 1, null), new standin_field('school'), new standin_field('parentphone'),
+        new standin_field('mediapermission'), new standin_field('heardabout'), new standin_field('referredby')];
+    check(array_keys($details::fields(251)) === ['grade', 'school', 'mediapermission'],
+        'the questions are the sign-up page\'s visible profile fields, in the site\'s order, without the ones left for later');
+    check(array_intersect($details::LATER, [...$details::PARENT_NEEDED, 'grade', 'school']) === [],
+        'Grade, School and the parent or guardian answers that are needed are never left for later');
+    check($details::media_answers(['Yes, I give permission', 'No, I do not give permission']) ===
+        ['Yes, I give permission', 'No, I do not give permission'] &&
+        $details::media_answers(['No, thanks', 'Yes, please']) === ['Yes, please', 'No, thanks'],
+        'the Yes and No buttons save the media question\'s own two answers');
+    check($details::media_answers(['Yes', 'Ask me first']) === null && $details::media_answers(['Yes', 'Not sure', 'Nothing']) === null &&
+        $details::media_answers([]) === null, 'a question that is no longer a plain Yes or No is drawn as it is');
 
     $names = ['grade', 'school', 'parentname', 'parentrelationship', 'parentemail', 'parentphone', 'mediapermission'];
     $fields = array_combine($names, array_map(static fn(string $name): standin_field => new standin_field($name), $names));
@@ -693,7 +704,7 @@ namespace {
     $login = \local_ignite_signup\provider_login::class;
     $callbacks = [];
     require PLUGIN . '/db/hooks.php';
-    check(count($callbacks) === 5 && $callbacks[0]['priority'] > 100 &&
+    check(count($callbacks) === 6 && $callbacks[0]['priority'] > 100 &&
         !array_filter($callbacks, static fn(array $one): bool => !is_callable(ltrim($one['callback'], '\\'))),
         'every hook names code that exists, and the one after a sign-in runs before the launch gate');
     /** Finish a sign-in: where the person is sent, or null when they are let through. */
