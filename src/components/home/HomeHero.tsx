@@ -10,9 +10,9 @@ const stars = [[4, 9, 3], [12, 20, 4], [19, 5, 3], [27, 15, 5], [34, 26, 3], [41
 const words = [['Find', 'Your', 'Fire.'], ['Build', 'Skills', 'for', 'Life.']];
 
 /**
- * The first thing people see. The words and the buttons show right away on plain navy. Once the 3D camp
- * (campScene.ts) is ready it fades in behind them: a fire catches in the dark and the view pulls back over the camp.
- * People who turned motion off and browsers that cannot draw 3D get the painted camp instead.
+ * The first thing people see. The words and the buttons show right away over the painted camp at night. Once the 3D camp
+ * (campScene.ts) is ready it fades in over the painting: a fire catches in the dark and the view pulls back over the camp.
+ * People who turned motion off and browsers that cannot draw 3D keep the painted camp, with its fire lit.
  * The words and the buttons stay in the sky, and the camp sits low, so nothing covers Sol. From a tablet up they
  * grow and shrink with the height of the section (--tall), so a laptop shows the same picture as a big monitor.
  * `play` holds the opening back while something else covers the page. The camp takes a lot of work to
@@ -62,21 +62,23 @@ export default function HomeHero({ play }: { play: boolean }) {
   useMotionValueEvent(scrollYProgress, 'change', (amount) => camp.current?.scroll(amount));
   return (
     <motion.section ref={section} initial={still ? false : 'dark'} animate={state} className="relative isolate flex min-h-[max(32rem,calc(100svh-8.5rem))] md:min-h-[var(--tall)] flex-col [--tall:max(34rem,calc(100svh-9rem))] items-center overflow-hidden bg-[var(--text-charcoal)] px-4 pb-24 pt-6 text-center md:pb-8 md:pt-[min(11.5rem,calc(var(--tall)*.148))]">
-      {scene !== 'painted' && <canvas ref={canvas} aria-hidden="true" className={`absolute inset-0 h-full w-full transition-opacity duration-700 ${scene === '3d' ? 'opacity-100' : 'opacity-0'}`} />}
-      {scene === 'painted' && <motion.div aria-hidden="true" style={still ? undefined : { y: drift }} className="absolute inset-0 -z-10 bg-[#1b1645] [container-type:size]">
+      <motion.div aria-hidden="true" style={still ? undefined : { y: drift }} className="absolute inset-0 -z-10 bg-[#1b1645] [container-type:size]">
         {/* As wide or as tall as it must be to cover the section, so the glow always sits on the painted fire. */}
         <div className="absolute top-[max(100cqh-72px-.77*max(100cqh,55.8cqw),100cqh-max(100cqh,55.8cqw))] aspect-[2752/1536] w-[max(100cqw,179.2cqh)] left-[calc((100cqw-max(100cqw,179.2cqh))*.34)] md:top-[max(100cqh-24px-.77*max(100cqh,55.8cqw),100cqh-max(100cqh,55.8cqw))] md:left-[calc((100cqw-max(100cqw,179.2cqh))*.5)]">
-          <img src="/backgrounds/Hero.webp?v=4ec25f88" alt="" fetchPriority="high" className="h-full w-full object-cover [mask-image:linear-gradient(transparent,black_14%)]" />
+          <img src="/backgrounds/Hero.webp?v=4ec25f88" alt="" fetchPriority="high" className={`h-full w-full object-cover transition-[filter] duration-700 ${scene === 'painted' ? '' : 'brightness-[.45]'} [mask-image:linear-gradient(transparent,black_14%)]`} />
           {/* Paints over the moon, which would sit right behind the title. */}
           <div className="absolute left-[70.5%] hidden lg:block top-[12.4%] aspect-square w-[15%] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(circle,#30205f_52%,transparent_70%)]" />
+          {scene === 'painted' && <>
           {stars.map(([left, top, size], i) => (
             <motion.span key={left} style={{ left: `${left}%`, top: `${top}%`, width: size, height: size }} className="absolute rounded-full bg-[#FFF8F0]" animate={still ? undefined : { opacity: [0.15, 1, 0.15], scale: [0.8, 1.3, 0.8] }} transition={{ duration: 2.4 + (i % 4) * 0.8, delay: i * 0.35, repeat: Infinity, ease: 'easeInOut' }} />
           ))}
           <motion.div variants={{ dark: { opacity: 0, scale: 0.1 }, lit: { opacity: 1, scale: 1, transition: { delay: 0.25, duration: 0.9, ease: [0.2, 1.3, 0.4, 1] } } }} className="absolute left-[33%] top-[66%] aspect-square w-[62%] -translate-x-1/2 -translate-y-1/2">
             <motion.div animate={still ? undefined : { opacity: [0.75, 1, 0.8, 0.95, 0.75], scale: [1, 1.05, 0.98, 1.03, 1] }} transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }} className="h-full w-full bg-[radial-gradient(circle,rgb(255_170_90/0.55),rgb(240_123_42/0.22)_38%,transparent_68%)] mix-blend-screen" />
           </motion.div>
+          </>}
         </div>
-      </motion.div>}
+      </motion.div>
+      {scene !== 'painted' && <canvas ref={canvas} aria-hidden="true" className={`absolute inset-0 h-full w-full transition-opacity duration-700 ${scene === '3d' ? 'opacity-100' : 'opacity-0'}`} />}
       <div className="pointer-events-none relative w-full">
         <h1 aria-label="Find Your Fire. Build Skills for Life." className="font-rammetto md:whitespace-nowrap leading-[1.14] [font-size:min(10.2vw,6.9svh)] text-white drop-shadow-[0_5px_0_rgb(26_26_46/0.55)] md:leading-[1.12] md:[font-size:min(7.2vw,calc(var(--tall)*.119))]">
           {words.map((line, row) => (

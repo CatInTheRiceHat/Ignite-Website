@@ -12,8 +12,8 @@ const seasons: { id: Season; sky: string; picture: string }[] = [
 const thisSeason = () => seasons[(Math.floor(((new Date().getMonth() + 1) % 12) / 3) + 1) % 4];
 
 /**
- * Sol walks around in the season it is now, drawn in 3D (seasonScene.ts). The season painting stands in for people who
- * turned motion off and for browsers that cannot draw it.
+ * Sol walks around in the season it is now, drawn in 3D (seasonScene.ts). The season painting shows until that is ready,
+ * and stays for people who turned motion off and for browsers that cannot draw it.
  */
 export default function SolSeasons() {
   const still = useReducedMotion();
@@ -41,14 +41,9 @@ export default function SolSeasons() {
   return (
     <>
       <div aria-hidden="true" style={{ backgroundColor: sky }} className="absolute inset-0 -z-20" />
-      {scene === 'painted' ? (
-        <>
-          <img src={picture} alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[rgb(26_26_46/0.8)] via-[rgb(26_26_46/0.45)] to-transparent" />
-        </>
-      ) : (
-        <canvas ref={canvas} aria-hidden="true" className={`absolute inset-0 h-full w-full transition-opacity duration-300 ${scene === '3d' ? 'opacity-100' : 'opacity-0'}`} />
-      )}
+      <img src={picture} alt="" fetchPriority="high" className="absolute inset-0 -z-10 h-full w-full object-cover" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[rgb(26_26_46/0.8)] via-[rgb(26_26_46/0.45)] to-transparent" />
+      {scene !== 'painted' && <canvas ref={canvas} aria-hidden="true" className={`absolute inset-0 h-full w-full transition-opacity duration-700 ${scene === '3d' ? 'opacity-100' : 'opacity-0'}`} />}
     </>
   );
 }
