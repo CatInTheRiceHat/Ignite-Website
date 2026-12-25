@@ -21,7 +21,7 @@ const Partnerships = () => (
         <h1 id="partnerships-heading" className="font-rammetto text-4xl/[1.4] text-[var(--primary-orange)] sm:text-5xl/[1.4] lg:text-[4.5vw]/[1.3] lg:text-white">Partnerships</h1>
         <p className="mt-4 text-xl font-semibold md:text-2xl lg:mt-[0.8vw] lg:text-[1.6vw]">Practical learning. Shared possibilities.</p>
       </div>
-      <img src="/backgrounds/PartnershipsH.webp" alt="" width={2064} height={512} className="h-60 w-full object-cover object-right sm:h-72 lg:absolute lg:inset-0 lg:h-full" fetchPriority="high" />
+      <img src="/backgrounds/PartnershipsH.webp?v=735ddaf6" alt="" width={2064} height={512} className="h-60 w-full object-cover object-right sm:h-72 lg:absolute lg:inset-0 lg:h-full" fetchPriority="high" />
       <div className="absolute inset-0 hidden bg-black/25 lg:block" />
     </section>
 
