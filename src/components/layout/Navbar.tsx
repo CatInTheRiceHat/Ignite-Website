@@ -3,54 +3,12 @@ import { useEffect, useRef, useState } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { ChevronDown, Megaphone, Menu, X } from 'lucide-react';
-import { RECORDS_PAGE } from '../../config/records';
+import { navSections } from '../../config/navigation';
 import { ENROLL_PATH, LEARNING_HUB_SIGNUP_URL } from '../../lib/links';
 
 /** The numbers in the dark bar under the menu. Change them here. */
 const ENROLLMENT = { enrolled: '3,400', enrolling: '35K' };
 
-const navSections: { id: string; name: string; path?: string; links?: { name: string; path: string }[] }[] = [
-  {
-    id: 'program',
-    name: 'Program',
-    links: [
-      { name: 'Overview', path: ENROLL_PATH },
-      { name: 'Sol', path: '/sol' },
-      { name: 'FAQ', path: '/faq' },
-    ],
-  },
-  {
-    id: 'resources',
-    name: 'Resources',
-    links: [
-      { name: 'All Resources', path: '/resources' },
-      { name: 'Matches', path: '/resources#matches' },
-      { name: 'Campfire', path: '/resources#campfires' },
-      { name: 'Merch', path: '/resources#merch' },
-      { name: 'For Organizations', path: '/resources#organizations' },
-    ],
-  },
-  {
-    id: 'involved',
-    name: 'Get Involved',
-    links: [
-      { name: 'Partnerships', path: '/partnerships' },
-      { name: 'Sponsors', path: '/sponsors' },
-      { name: 'Hiring', path: '/hiring' },
-    ],
-  },
-  {
-    id: 'about',
-    name: 'About',
-    links: [
-      { name: 'About Ignite', path: '/about' },
-      { name: 'Our Team', path: '/team' },
-      { name: RECORDS_PAGE.label, path: RECORDS_PAGE.path },
-      { name: 'Privacy Policy', path: '/privacy' },
-      { name: 'Terms of Service', path: '/terms' },
-    ],
-  },
-];
 const focusStyles = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-orange)] focus-visible:ring-offset-2';
 
 const Navbar = () => {
