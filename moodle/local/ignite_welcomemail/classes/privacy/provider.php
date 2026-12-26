@@ -9,10 +9,12 @@ use core_privacy\local\metadata\collection;
 use core_privacy\local\request\transform;
 use core_privacy\local\request\writer;
 use local_ignite_welcomemail\mail;
+use local_ignite_welcomemail\reminder;
 
 final class provider implements \core_privacy\local\metadata\provider, \core_privacy\local\request\user_preference_provider {
     private const NAMES = [mail::QUEUED => 'privacy:queued', mail::SENT['student'] => 'privacy:student',
-        mail::SENT['parent'] => 'privacy:parent'];
+        mail::SENT['parent'] => 'privacy:parent',
+        reminder::SENT => 'privacy:finish'];
 
     public static function get_metadata(collection $collection): collection {
         foreach (self::NAMES as $name => $about) {

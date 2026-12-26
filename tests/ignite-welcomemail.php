@@ -4,6 +4,7 @@
 // To look at the two emails as well: php tests/ignite-welcomemail.php --preview <folder>
 namespace core\session { final class manager { public static bool $as = false; public static function is_loggedinas(): bool { return self::$as; } } }
 namespace core\task {
+    abstract class scheduled_task {}
     abstract class adhoc_task {
         private $data;
         public function set_component(string $name): void {}
@@ -40,10 +41,12 @@ namespace {
     final class world {
         public static bool $enabled, $queuefails, $locked, $owes, $refuse;
         public static ?DateTimeImmutable $launch;
-        public static array $queue, $sent, $preferences, $users, $profiles, $staff;
+        public static array $queue, $sent, $preferences, $users, $profiles, $staff, $refusefor, $asked;
+        public static bool $finish = false;
         public static function reset(): void {
             global $USER, $SESSION, $DB, $CFG;
             [self::$enabled, self::$queuefails, self::$locked, self::$owes, self::$refuse] = [true, false, false, false, false];
+            [self::$finish, self::$refusefor, self::$asked] = [false, [], []];
             self::$launch = new DateTimeImmutable('-1 hour');
             [self::$queue, self::$sent, self::$preferences, self::$staff] = [[], [], [], []];
             \core\session\manager::$as = false;
@@ -55,6 +58,15 @@ namespace {
             $CFG = (object)['dirroot' => sys_get_temp_dir() . '/ignite-welcomemail-standin', 'wwwroot' => 'https://hub.test'];
             $DB = new class {
                 public function get_in_or_equal(array $all, int $type, string $prefix): array { return ['IN (:arch)', ['arch' => $all]]; }
+                public function sql_isnotempty(string $table, string $field, bool $nullable, bool $text): string { return "$field <> ''"; }
+                /** The database's part of the reminder query is checked on a real Moodle. Here it only hands out who is left, in order. */
+                public function get_records_sql(string $sql, array $params, int $from, int $limit): array {
+                    world::$asked = $params;
+                    foreach (world::$users as $id => $user) {
+                        if ($id > $params['after'] && empty(world::$preferences[$id][$params['sent']])) { return [$id => $user]; }
+                    }
+                    return [];
+                }
                 public function record_exists_sql(string $sql, array $params): bool { return in_array($params['userid'], world::$staff, true); }
             };
         }
@@ -71,7 +83,12 @@ namespace {
         public static function get_user(int $id) { return world::$users[$id] ?? false; }
         public static function get_support_user(): stdClass { return (object)['id' => -20, 'firstname' => 'The Ignite Team']; }
     }
-    function get_config(string $component, string $name) { return $component === 'local_ignite_welcomemail' && $name === 'enabled' && world::$enabled ? '1' : '0'; }
+    function mtrace(string $line): void {}
+    function get_config(string $component, string $name) {
+        if ($name === 'finish') { return world::$finish ? '1' : '0'; }
+        if ($name === 'finishsince') { return false; }
+        return $component === 'local_ignite_welcomemail' && $name === 'enabled' && world::$enabled ? '1' : '0';
+    }
     function isloggedin(): bool { global $USER; return !empty($USER->id); }
     function isguestuser(): bool { global $USER; return $USER->username === 'guest'; }
     function is_siteadmin($user): bool { return !empty($user->admin); }
@@ -82,16 +99,20 @@ namespace {
     function profile_user_record(int $id, bool $only = true): stdClass { return world::$profiles[$id] ?? new stdClass(); }
     function get_string(string $name, string $component): string { return $name; }
     function email_to_user($user, $from, $subject, $text, $html = '', $file = '', $filename = '', $true = true, $reply = '', $replyname = ''): bool {
-        if (world::$refuse) { return false; }
-        world::$sent[] = ['to' => $user->email, 'subject' => $subject, 'text' => $text, 'html' => $html, 'reply' => $reply];
+        if (world::$refuse || in_array($user->email, world::$refusefor, true)) { return false; }
+        world::$sent[] = ['to' => $user->email, 'subject' => $subject, 'text' => $text, 'html' => $html, 'reply' => $reply,
+            'headers' => $from->customheaders ?? []];
         return true;
     }
     @mkdir(sys_get_temp_dir() . '/ignite-welcomemail-standin/user/profile', 0700, true);
     file_put_contents(sys_get_temp_dir() . '/ignite-welcomemail-standin/user/profile/lib.php', '<?php');
     require PLUGIN . '/classes/mail.php';
+    require PLUGIN . '/classes/reminder.php';
     require PLUGIN . '/classes/task/send.php';
+    require PLUGIN . '/classes/task/finish.php';
     require PLUGIN . '/lib.php';
     use local_ignite_welcomemail\mail;
+    use local_ignite_welcomemail\reminder;
 
     $checks = 0;
     function check(bool $ok, string $message): void {
@@ -161,6 +182,38 @@ namespace {
     $blank = mail::compose('student', []);
     check($blank['subject'] === 'Welcome to Ignite, friend!' && !str_contains($blank['html'], '{{'), 'with no usable name the email says friend');
     check(str_contains(mail::compose('parent', ['first_name' => "D'Arcy <x>"])['html'], 'D&#039;Arcy &lt;x&gt;'), 'what someone typed is escaped in the page');
+
+    // The reminder to finish signing up.
+    $stopped = static function(int $people): void {
+        world::reset(); world::$finish = world::$owes = true; world::$users = [];
+        for ($id = 11; $id < 11 + $people; $id++) {
+            world::$users[$id] = (object)['id' => $id, 'firstname' => 'Ada', 'email' => "p$id@example.test"];
+        }
+    };
+    $remind = static function(): void { (new \local_ignite_welcomemail\task\finish())->execute(); };
+    $stopped(2); world::$finish = false; $remind();
+    check(world::$sent === [] && world::$preferences === [], 'the reminder: switched off, nobody gets one');
+    $stopped(2); $remind(); $remind();
+    check(world::to() === ['p11@example.test', 'p12@example.test'], 'the reminder: each person gets one, and a second run sends nothing more');
+    $mail = world::$sent[0];
+    check($mail['subject'] === 'You’re almost in! Finish your Ignite account' && str_contains($mail['text'], 'Hi Ada,')
+        && str_contains($mail['html'], 'href="https://hub.test/my/"') && !str_contains($mail['html'] . $mail['text'], '{{')
+        && $mail['reply'] === 'contact@ignitefindyourfire.org', 'the reminder: greets by name, leads to the Hub and leaves nothing unfilled');
+    check(str_contains($mail['html'], 'href="mailto:contact@ignitefindyourfire.org?subject=Unsubscribe"')
+        && $mail['headers'] === ['List-Unsubscribe: <mailto:contact@ignitefindyourfire.org?subject=Unsubscribe>'], 'the reminder: unsubscribing writes to contact@');
+    check(abs(world::$asked['made'] - (time() - 86400)) <= 2 && world::$asked['since'] === reminder::SINCE
+        && abs(world::$asked['seen'] - (time() - 3600)) <= 2 && world::$asked['auth'] === 'oauth2', 'the reminder: a day after signing up, not while someone is on the Hub, and not for the accounts before it began');
+    $stopped(2); world::$owes = false; $remind();
+    check(world::$sent === [], 'the reminder: someone with nothing left to answer gets none');
+    $stopped(2); world::$users[11]->email = 'not-an-address'; $remind();
+    check(world::to() === ['p12@example.test'], 'the reminder: a broken address is passed over');
+    $stopped(3); world::$refusefor = ['p11@example.test']; $remind();
+    $first = world::to(); world::$refusefor = []; $remind();
+    check($first === ['p12@example.test', 'p13@example.test'] && count(world::$sent) === 3, 'the reminder: one refused address holds up nobody and is tried again later');
+    $stopped(9); world::$refuse = true; $remind();
+    check(array_filter(world::$preferences) === [], 'the reminder: while the mail server is down nobody is marked as reminded');
+    $stopped(30); $remind();
+    check(count(world::$sent) === 25, 'the reminder: at most 25 go out in one run');
 
     if (($argv[1] ?? '') === '--preview' && is_dir($argv[2] ?? '')) {
         file_put_contents($argv[2] . '/student-welcome.html', mail::compose('student', ['first_name' => 'Elaine', 'dashboard_link' => 'https://learn.ignitefindyourfire.org/my/'])['html']);

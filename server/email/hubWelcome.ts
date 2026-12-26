@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { findTokens, mergeField } from '../../src/lib/email/mergeFields';
 import { renderEmail } from '../../src/lib/email/render';
 import { STARTER_TEMPLATES } from '../../src/lib/email/templates';
@@ -13,6 +15,12 @@ export const HUB_WELCOME: { starter: string; audience: Audience; file: string }[
   { starter: 'parent-onboarding', audience: 'parent', file: 'moodle/local/ignite_welcomemail/mail/parent.json' },
 ];
 
+/**
+ * The reminder the Hub sends a day after someone stopped halfway through signing up. It is no starter: finish-account.json is a
+ * copy of the "Finish your account reminder" saved in the Hub's Email Studio, so a change made there has to be copied here.
+ */
+export const HUB_REMINDER: { audience: Audience; file: string } = { audience: 'student', file: 'moodle/local/ignite_welcomemail/mail/finish.json' };
+
 export interface HubEmail { starter: string; subject: string; fallbacks: Record<string, string>; html: string; text: string }
 
 // The renderer writes the year itself. A year no email mentions marks the spot, so the footer never shows an old one.
@@ -27,6 +35,15 @@ export function buildHubEmail(starter: string, audience: Audience): HubEmail {
     ...found,
     blocks: found.blocks.map((block) => (block.type === 'footer' ? { ...block, showUnsubscribe: false } : block)),
   };
+  return drawHubEmail(starter, template, audience);
+}
+
+export function buildHubReminder(): HubEmail {
+  const saved = readFileSync(fileURLToPath(new URL('./finish-account.json', import.meta.url)), 'utf8');
+  return drawHubEmail('finish-account', JSON.parse(saved) as EmailTemplate, HUB_REMINDER.audience);
+}
+
+function drawHubEmail(starter: string, template: EmailTemplate, audience: Audience): HubEmail {
   const drawn = renderEmail(template, { audience, tokens: 'raw', colorScheme: 'auto', now: new Date(`${YEAR}-06-15T12:00:00Z`) });
   const email = { subject: drawn.subject, html: markYear(drawn.html), text: markYear(drawn.text) };
   const fallbacks: Record<string, string> = {};

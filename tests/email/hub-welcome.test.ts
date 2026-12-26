@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { buildHubEmail, HUB_WELCOME, hubEmailFile } from '../../server/email/hubWelcome';
+import { buildHubEmail, buildHubReminder, HUB_REMINDER, HUB_WELCOME, hubEmailFile } from '../../server/email/hubWelcome';
 
 describe('the welcome emails the Learning Hub sends', () => {
   it.each(HUB_WELCOME)('$file is the current $starter email (if not: npm run build:welcome-emails)', ({ starter, audience, file }) => {
@@ -18,6 +18,19 @@ describe('the welcome emails the Learning Hub sends', () => {
 
   it('does not tell a student who has just signed in to sign in, or to pick interests on a page Home does not link to', () => {
     expect(buildHubEmail('student-onboarding', 'student').text).not.toMatch(/sign in to the learning hub|up to three interests/i);
+  });
+
+  it('the reminder file is the current finish-account.json (if not: npm run build:welcome-emails)', () => {
+    expect(readFileSync(resolve(__dirname, '../..', HUB_REMINDER.file), 'utf8')).toBe(hubEmailFile(buildHubReminder()));
+  });
+
+  it('the reminder leaves only fields the Hub fills in, keeps its unsubscribe link and shows only hosted pictures', () => {
+    const email = buildHubReminder();
+    expect(Object.keys(email.fallbacks).sort()).toEqual(['dashboard_link', 'first_name', 'unsubscribe_link']);
+    expect(email.html).toContain('href="{{unsubscribe_link}}"');
+    expect(email.html).toContain('© {{current_year}} Ignite');
+    expect(`${email.html}${email.text}`).not.toMatch(/2999|upload:/);
+    expect(email.html).toContain('1401 21st St');
   });
 
   it('tells students and parents about safety', () => {
