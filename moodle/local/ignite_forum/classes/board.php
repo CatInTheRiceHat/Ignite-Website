@@ -222,9 +222,27 @@ final class board {
         $polls = self::polls(array_keys($rows));
         $picked = $picks = [];
         if ($polls) {
-            [$in, $params] = $DB->get_in_or_equal(array_keys($polls), SQL_PARAMS_NAMED, 'p');
+            $copies = array_map(static fn(int $id): array => self::copies($rows[$id]), array_combine(array_keys($polls), array_keys($polls)));
+            $all = self::polls(array_values(array_unique(array_merge(...array_values($copies)))));
+            [$in, $params] = $DB->get_in_or_equal(array_keys($all), SQL_PARAMS_NAMED, 'p');
             $picked = $DB->get_records_select_menu('local_ignite_forum_choice', "userid = :me AND postid $in", $params + ['me' => $me], '', 'postid, optionid');
             $picks = $DB->get_records_sql_menu("SELECT c.optionid, COUNT(1) FROM {local_ignite_forum_choice} c WHERE c.postid $in GROUP BY c.optionid", $params);
+            // The poll of the week is one poll for everyone: a vote in another room counts here too, for the choice with the same words.
+            $pool = $mine = [];
+            foreach ($copies as $id => $ids) {
+                $own = array_flip($polls[$id]);
+                foreach ($ids as $copy) {
+                    foreach ($all[$copy] ?? [] as $option => $words) {
+                        if (isset($own[$words])) {
+                            $pool[$own[$words]] = ($pool[$own[$words]] ?? 0) + (int)($picks[$option] ?? 0);
+                            if ((int)($picked[$copy] ?? 0) === $option) {
+                                $mine[$id] = $own[$words];
+                            }
+                        }
+                    }
+                }
+            }
+            [$picks, $picked] = [$pool, $mine];
         }
         $dressed = [];
         foreach ($rows as $id => $row) {
@@ -278,6 +296,24 @@ final class board {
             $polls[(int)$option->postid][(int)$option->id] = (string)$option->words;
         }
         return $polls;
+    }
+
+    /**
+     * The IDs of a post and its copies. Only the poll of the week has copies, one in each room: written by the same person
+     * in the same moment, with the same title.
+     */
+    private static function copies(\stdClass $post): array {
+        global $DB;
+        $ids = [(int)$post->id];
+        if (!(int)$post->parent && (int)$post->staff && (int)$post->userid) {
+            $same = $DB->get_records('local_ignite_forum', ['userid' => (int)$post->userid, 'timecreated' => (int)$post->timecreated, 'parent' => 0, 'staff' => 1], 'id', 'id, room, title');
+            foreach ($same as $one) {
+                if ($one->room !== $post->room && $one->title === $post->title) {
+                    $ids[] = (int)$one->id;
+                }
+            }
+        }
+        return $ids;
     }
 
     /**
@@ -429,7 +465,7 @@ final class board {
             check::queue(self::find($id));
         } else if ($pin && !$parentid) {
             self::pin(self::find($id), true);
-            // Everyone gets the poll of the week. Each room has a copy of its own, so nobody reads the other room's answers.
+            // Everyone gets the poll of the week. Each room has a copy of its own, so nobody reads the other room's replies, but the votes are counted as one.
             foreach (array_diff([...array_keys(self::ROOMS), self::YOUNG], [$room]) as $other) {
                 $row->room = $other;
                 $copy = (int)$DB->insert_record('local_ignite_forum', $row);
@@ -448,6 +484,7 @@ final class board {
      * Change the words of your own post. Sol reads a student's new words before anyone else sees them, so the post waits
      * again, and from then on it says that it was edited. Upvotes and replies stay. With no tag given, the post keeps its own.
      * $options are the choices its poll has from now on, or none for no poll. New choices start the poll's votes over.
+     * A change to the poll of the week changes it in every room.
      */
     public static function edit(\stdClass $post, string $title, string $content, string $topic = '', array $options = []): array {
         global $DB, $USER;
@@ -469,13 +506,16 @@ final class board {
         }
         $id = (int)$post->id;
         $samepoll = $options === array_values(self::polls([$id])[$id] ?? []);
-        if ((int)$post->pinned && !$options && !$samepoll) {
+        $copies = self::staff() ? self::copies($post) : [$id];
+        if (!$options && !$samepoll && array_filter($copies, static fn(int $one): bool => (bool)$DB->get_field('local_ignite_forum', 'pinned', ['id' => $one]))) {
             return ['status' => 'pollfew'];
         }
         $topic = !(int)$post->parent && in_array($topic, self::TOPICS, true) ? $topic : $post->topic;
         // Saved with the same words: nothing is checked again and nothing says "Edited". A tag is not the writer's own words, so it changes at once.
         if ($samepoll && $title === (string)$post->title && $content === (string)$post->content) {
-            $DB->set_field('local_ignite_forum', 'topic', $topic, ['id' => $id]);
+            foreach ($copies as $one) {
+                $DB->set_field('local_ignite_forum', 'topic', $topic, ['id' => $one]);
+            }
             $post->topic = $topic;
             return ['status' => 'ok', 'post' => self::dress([$id => $post])[$id]];
         }
@@ -489,8 +529,11 @@ final class board {
         $transaction = $DB->start_delegated_transaction();
         $DB->update_record('local_ignite_forum', (object)['id' => $id, 'title' => $post->parent ? null : $title, 'topic' => $topic, 'content' => $content,
             'state' => $staff ? 'visible' : 'held', 'reason' => null, 'timemodified' => $now, 'timeedited' => $now, 'edits' => $run + 1]);
-        if (!$samepoll) {
-            self::set_poll($id, $options);
+        foreach (array_diff($copies, [$id]) as $one) {
+            $DB->update_record('local_ignite_forum', (object)['id' => $one, 'title' => $title, 'topic' => $topic, 'content' => $content, 'timemodified' => $now, 'timeedited' => $now]);
+        }
+        foreach ($samepoll ? [] : $copies as $one) {
+            self::set_poll($one, $options);
         }
         if (!$staff) {
             check::queue(self::find($id));
@@ -538,6 +581,10 @@ final class board {
         if (!self::can_poll() || $post->state !== 'visible' || !in_array(self::standing(), ['', 'team'], true)
                 || !$DB->record_exists('local_ignite_forum_option', ['id' => $optionid, 'postid' => (int)$post->id])) {
             throw new \moodle_exception('notavailable', 'local_ignite_forum');
+        }
+        // One vote each, also for someone who can see the poll in more than one room.
+        foreach (array_diff(self::copies($post), [(int)$post->id]) as $copy) {
+            $DB->delete_records('local_ignite_forum_choice', ['postid' => $copy, 'userid' => (int)$USER->id]);
         }
         $mine = ['postid' => (int)$post->id, 'userid' => (int)$USER->id];
         if (!$DB->record_exists('local_ignite_forum_choice', $mine)) {

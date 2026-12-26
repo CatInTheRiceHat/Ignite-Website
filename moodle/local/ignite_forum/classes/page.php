@@ -9,7 +9,7 @@ defined('MOODLE_INTERNAL') || die();
 final class page {
     /** Words the page script shows, kept in the language file under these names with a ui_ prefix. */
     public const TEXT = ['start', 'title_label', 'title_hint', 'words_label', 'words_hint', 'post', 'pin', 'checked', 'reply_label', 'reply_post',
-        'cancel', 'upvote', 'sort', 'sort_new', 'sort_top', 'topics', 'topic_label', 'all', 'prompt', 'empty_poll', 'answer', 'replies_none', 'replies_one', 'replies_many',
+        'cancel', 'upvote', 'sort', 'sort_new', 'sort_top', 'topics', 'topic_label', 'all', 'prompt', 'empty_poll', 'replies_none', 'replies_one', 'replies_many',
         'readmore', 'readless', 'poll', 'poll_add', 'poll_title', 'poll_choice', 'poll_more', 'poll_remove', 'poll_restart', 'poll_one', 'poll_many', 'poll_yours',
         'poll_change', 'poll_vote', 'poll_results', 'poll_saved', 'more', 'empty', 'empty_topic', 'edit', 'save', 'edited', 'saved', 'delete', 'delete_ask', 'delete_reply_ask', 'delete_yes', 'delete_no',
         'deleted', 'report', 'report_ask', 'report_unkind', 'report_private', 'report_unsafe', 'report_photo', 'report_send', 'reported', 'reported_photo',
@@ -77,9 +77,8 @@ final class page {
             $text[$key] = get_string('ui_' . $key, 'local_ignite_forum');
         }
         // The poll is named after the Monday of the week it was written in, and the box that pins one after this week's.
-        // What was pinned before there were polls is still called a prompt.
         $prompt = board::prompt($room);
-        $text['prompt'] = get_string($prompt && !$prompt['poll'] ? 'ui_prompt' : 'ui_weekly', 'local_ignite_forum', self::monday($prompt['time'] ?? time()));
+        $text['prompt'] = get_string('ui_prompt', 'local_ignite_forum', self::monday($prompt['time'] ?? time()));
         $text['pin'] = get_string('ui_pin', 'local_ignite_forum', self::monday(time()));
         $pollonly = $room === board::YOUNG;
         $standing = board::standing();
@@ -136,7 +135,7 @@ final class page {
     /** For staff: which room they are looking at, the way to the others, and the way to the staff page. */
     private static function staffbar(string $room): string {
         $links = '';
-        foreach ([...array_keys(board::ROOMS), board::YOUNG] as $one) {
+        foreach ([board::YOUNG, ...array_keys(board::ROOMS)] as $one) {
             $links .= '<a class="ignite-forum__room" href="' . s(self::url(0, $one)->out(false)) . '"' . ($one === $room ? ' aria-current="true"' : '') . '>' . self::text('room_' . $one) . '</a>';
         }
         return '<div class="ignite-forum__staff"><nav class="ignite-forum__rooms" aria-label="' . self::text('rooms') . '">' . $links . '</nav>'

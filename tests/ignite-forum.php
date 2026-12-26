@@ -1031,6 +1031,15 @@ namespace {
     }
     be(5);
     check('a high schooler cannot vote in the copy for everyone else', refused(fn() => call('pick', $young['id'], $young['poll'][0]['id'])) && board::linked($young['id']) === null);
+    $all = call('pick', $second['id'], $second['poll'][0]['id']);
+    be(11);
+    $college = board::prompt();
+    $more = call('pick', $college['id'], $college['poll'][1]['id']);
+    be(9);
+    $now = page::data()['prompt'];
+    check('everyone\'s votes are one total, whatever the grade', $all['pollvotes'] === 4 && $more['pollvotes'] === 5 && $now['pollvotes'] === 5 && $now['counted']
+        && array_column($now['poll'], 'votes') === array_column($more['poll'], 'votes') && array_sum(array_column($now['poll'], 'votes')) === 5);
+    $DB->exec('DELETE FROM local_ignite_forum_choice WHERE userid IN (5, 11)');
     be(21);
     $request = ['room' => 'young'];
     check('staff can look at that poll too', str_contains(page::section(), 'room=young#forum" aria-current="true">Everyone Else</a>') && page::data(0, 'young')['prompt']['pollvotes'] === 3);
@@ -1038,11 +1047,6 @@ namespace {
     check('nobody replies to it, staff neither', call('post', $young['id'], '', 'Hi', false)['status'] === 'gone');
     check('a pinned poll keeps its choices', call('edit', $young['id'], 'New week, new prompt', '')['status'] === 'pollfew');
     be(5);
-    $DB->exec('UPDATE local_ignite_forum SET pinned = 0 WHERE id = ?', [$second['id']]);
-    $DB->exec('UPDATE local_ignite_forum SET pinned = 1 WHERE id = ?', [$first]);
-    check('a prompt from before keeps its name', page::data()['text']['prompt'] === 'Weekly Prompt: ' . page::monday(time()));
-    $DB->exec('UPDATE local_ignite_forum SET pinned = 0 WHERE id = ?', [$first]);
-    $DB->exec('UPDATE local_ignite_forum SET pinned = 1 WHERE id = ?', [$second['id']]);
     $moment = static fn(string $when): int => (new DateTimeImmutable($when, new DateTimeZone('America/Los_Angeles')))->getTimestamp();
     check('a week runs Monday to Sunday in Campfire time', page::monday($moment('2026-12-24 12:00')) === 'December 21' && page::monday($moment('2026-12-21 00:00')) === 'December 21'
         && page::monday($moment('2026-12-27 23:59')) === 'December 21' && page::monday($moment('2026-12-28 00:00')) === 'December 28' && page::monday($moment('2027-01-02 09:00')) === 'December 28');
@@ -1129,6 +1133,14 @@ namespace {
     $prompt = $ask(['Yes', 'No'], 'Ready for the week?', true)['post'];
     $copy = board::prompt('adult');
     check('a poll pinned as the prompt has choices of its own in each room', array_column($copy['poll'], 'words') === ['Yes', 'No'] && $copy['id'] !== $prompt['id'] && !array_intersect(array_column($copy['poll'], 'id'), array_column($prompt['poll'], 'id')));
+    call('pick', $prompt['id'], $prompt['poll'][0]['id']);
+    check('someone who sees more than one copy still has one vote', call('pick', $copy['id'], $copy['poll'][1]['id'])['pollvotes'] === 1 && board::prompt('high')['picked'] === $prompt['poll'][1]['id']
+        && $DB->count_records('local_ignite_forum_choice', ['postid' => $prompt['id']]) === 0 && $DB->count_records('local_ignite_forum_choice', ['postid' => $copy['id']]) === 1);
+    call('edit', $copy['id'], 'Ready for the month?', 'Be honest', '', ['Yes', 'No', 'Maybe']);
+    check('a change to it changes it in every room, and new choices start the votes over', !array_filter(['high', 'adult', 'young'], static fn($one) => board::prompt($one)['title'] !== 'Ready for the month?'
+        || board::prompt($one)['content'] !== 'Be honest' || array_column(board::prompt($one)['poll'], 'words') !== ['Yes', 'No', 'Maybe'] || board::prompt($one)['pollvotes'] !== 0));
+    call('pin', $prompt['id'], false);
+    check('its choices stay while it is still pinned in another room', call('edit', $prompt['id'], 'Ready for the month?', 'Be honest')['status'] === 'pollfew');
     call('remove', $copy['id']);
     call('remove', board::prompt('young')['id']);
     call('remove', $prompt['id']);

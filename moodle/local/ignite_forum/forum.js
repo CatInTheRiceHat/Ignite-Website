@@ -370,7 +370,7 @@
             node.toggle = toggle;
             node.count = change => {
                 p.replies += change;
-                toggle.textContent = p.replies ? (p.replies === 1 ? T.replies_one : T.replies_many.replace('{n}', String(p.replies))) : (p.pinned && !p.poll.length ? T.answer : T.replies_none);
+                toggle.textContent = p.replies ? (p.replies === 1 ? T.replies_one : T.replies_many.replace('{n}', String(p.replies))) : T.replies_none;
                 toggle.hidden = !p.replies && !p.canreply;
             };
             node.count(0);
