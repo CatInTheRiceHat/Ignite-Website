@@ -1,36 +1,22 @@
 import { RedirectArrow } from '../ui/redirect-arrow';
 import { Link, useLocation } from 'react-router-dom';
-import { ENROLL_PATH, LEARNING_HUB_SIGNUP_URL, LEARNING_HUB_URL, REFERRAL_PAGE_PATH, REFERRAL_PORTAL_URL } from '../../lib/links';
-import { RECORDS_PAGE } from '../../config/records';
+import { ENROLL_PATH, LEARNING_HUB_SIGNUP_URL, LEARNING_HUB_URL, REFERRAL_PAGE_PATH, REFERRAL_PORTAL_URL, REFERRALS_OPEN } from '../../lib/links';
+import { navSections } from '../../config/navigation';
+
+// The same groups as the top menu. The privacy and terms pages have their own place at the bottom of the footer.
+const groups = navSections.map((section) => ({
+  ...section,
+  links: [
+    ...(section.links ?? []).filter((link) => link.path !== '/privacy' && link.path !== '/terms'),
+    ...(section.id === 'involved' && REFERRALS_OPEN && REFERRAL_PORTAL_URL ? [{ name: 'Refer a Friend', path: REFERRAL_PAGE_PATH }] : []),
+  ],
+}));
 
 const Footer = () => {
   const onEnrollPage = useLocation().pathname.replace(/\/+$/, '') === ENROLL_PATH;
-  const navLinks = [
-    { name: 'Home', path: '/' },
-    { name: 'About', path: '/about' },
-    { name: 'Team', path: '/team' },
-    { name: 'Program', path: ENROLL_PATH },
-    { name: 'Meet Sol', path: '/sol' },
-    { name: 'Resources', path: '/resources' },
-    { name: 'Partnerships', path: '/partnerships' },
-    { name: 'Sponsors', path: '/sponsors' },
-    { name: 'FAQ', path: '/faq' },
-    { name: RECORDS_PAGE.label, path: RECORDS_PAGE.path },
-    { name: 'Hiring', path: '/hiring' },
-    ...(REFERRAL_PORTAL_URL ? [{ name: 'Refer a Friend', path: REFERRAL_PAGE_PATH }] : []),
-  ];
 
   return (
     <footer className="relative overflow-hidden bg-[var(--primary-orange)] text-white shadow-[0_-16px_40px_rgba(240,123,42,0.12)]">
-      <div className="absolute inset-y-0 right-0 w-full md:w-[48%] pointer-events-none opacity-15 sm:opacity-20 md:opacity-25">
-        <img
-          src="/mascots/Celebrate.webp"
-          alt=""
-          className="h-full w-full object-contain object-right-bottom"
-          loading="lazy"
-        />
-      </div>
-
       <div className="relative z-10 max-w-7xl mx-auto px-4 py-14 md:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
           <div className="max-w-2xl">
@@ -59,31 +45,23 @@ const Footer = () => {
             </div>
           </div>
 
-          <div className="grid gap-8 sm:grid-cols-2 lg:pt-3">
-            <div>
-              <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-white/70">Explore</h2>
-              <div className="mt-5 grid gap-3">
-                {navLinks.map((link) => (
-                  <Link
-                    key={link.path}
-                    to={link.path}
-                    className="font-sans text-lg font-semibold text-white/90 hover:text-white transition-colors"
-                  >
-                    {link.name}
-                  </Link>
-                ))}
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:pt-3">
+            {groups.map((group) => (
+              <div key={group.id}>
+                <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-white/70">{group.name}</h2>
+                <div className="mt-5 grid gap-3">
+                  {group.links.map((link) => (
+                    <Link
+                      key={link.path}
+                      to={link.path}
+                      className="font-sans text-lg font-semibold text-white/90 hover:text-white transition-colors"
+                    >
+                      {link.name}
+                    </Link>
+                  ))}
+                </div>
               </div>
-            </div>
-
-            <div>
-              <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-white/70">Program</h2>
-              <div className="mt-5 grid gap-3 text-lg font-semibold text-white/90">
-                <p>Live &amp; independent plans</p>
-                <p>Self-paced courses</p>
-                <p>Free learning mission</p>
-                <Link to={ENROLL_PATH} className="underline underline-offset-4">For all students</Link>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
 

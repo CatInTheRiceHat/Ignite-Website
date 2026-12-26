@@ -33,7 +33,8 @@ export default function SeasonIntro({ onClose }: { onClose: () => void }) {
     // Hides the Ask Sol button and holds back anything else that opens by itself.
     document.body.dataset.introLoading = 'true';
     app?.setAttribute('inert', '');
-    dialog.current?.focus();
+    // Without this Safari can scroll the page down to the footer, because it may get here before the page's styles do.
+    dialog.current?.focus({ preventScroll: true });
     const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') close.current(); };
     window.addEventListener('keydown', onKey);
     return () => {
@@ -85,14 +86,14 @@ export default function SeasonIntro({ onClose }: { onClose: () => void }) {
             ))}
           </div>
         </motion.div>
-        <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.9, duration: 0.4 }}>
+        {/* The only way on, so on a small screen it stays at the bottom while the rest scrolls under it. */}
+        <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.9, duration: 0.4 }} className="sticky bottom-0 z-10">
           <div className="mt-[3vh] flex flex-wrap items-center justify-center gap-4">
-            <button type="button" onClick={onClose} className="min-h-14 rounded-full bg-[var(--primary-orange)] px-10 py-3 text-button font-bold text-white shadow-button-depth transition-transform hover:scale-105">Let’s Go</button>
-            <Link to={ENROLL_PATH} onClick={onClose} className="inline-flex min-h-14 items-center rounded-full bg-white px-8 py-3 text-button font-bold text-[var(--text-charcoal)] transition-transform hover:scale-105">Enroll Free</Link>
+            <button type="button" onClick={onClose} className="min-h-14 rounded-full bg-[var(--primary-orange)] px-10 [@media(max-width:359px)]:px-6 py-3 text-button font-bold text-white shadow-button-depth transition-transform hover:scale-105">Let’s Go</button>
+            <Link to={ENROLL_PATH} onClick={onClose} className="inline-flex min-h-14 items-center rounded-full bg-white px-8 [@media(max-width:359px)]:px-5 py-3 text-button font-bold text-[var(--text-charcoal)] transition-transform hover:scale-105">Enroll Free</Link>
           </div>
         </motion.div>
       </motion.div>
-      <button type="button" onClick={onClose} className="absolute right-4 top-4 min-h-12 rounded-full bg-[rgb(26_26_46/0.7)] px-5 text-lg font-bold text-white hover:bg-[var(--text-charcoal)]">Skip</button>
     </motion.div>,
     document.body,
   );

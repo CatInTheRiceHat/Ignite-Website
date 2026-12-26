@@ -3,51 +3,12 @@ import { useEffect, useRef, useState } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { ChevronDown, Megaphone, Menu, X } from 'lucide-react';
-import { COURSE_LAUNCH_DAY, coursesAreOpen } from '../../config/launch';
-import { RECORDS_PAGE } from '../../config/records';
+import { navSections } from '../../config/navigation';
 import { ENROLL_PATH, LEARNING_HUB_SIGNUP_URL } from '../../lib/links';
 
-const navSections: { id: string; name: string; path?: string; links?: { name: string; path: string }[] }[] = [
-  {
-    id: 'program',
-    name: 'Program',
-    links: [
-      { name: 'Overview', path: ENROLL_PATH },
-      { name: 'Sol', path: '/sol' },
-      { name: 'FAQ', path: '/faq' },
-    ],
-  },
-  {
-    id: 'resources',
-    name: 'Resources',
-    links: [
-      { name: 'All Resources', path: '/resources' },
-      { name: 'Matches', path: '/resources#matches' },
-      { name: 'Campfire', path: '/resources#campfires' },
-      { name: 'Merch', path: '/resources#merch' },
-    ],
-  },
-  {
-    id: 'involved',
-    name: 'Get Involved',
-    links: [
-      { name: 'Partnerships', path: '/partnerships' },
-      { name: 'Sponsors', path: '/sponsors' },
-      { name: 'Hiring', path: '/hiring' },
-    ],
-  },
-  {
-    id: 'about',
-    name: 'About',
-    links: [
-      { name: 'About Ignite', path: '/about' },
-      { name: 'Our Team', path: '/team' },
-      { name: RECORDS_PAGE.label, path: RECORDS_PAGE.path },
-      { name: 'Privacy Policy', path: '/privacy' },
-      { name: 'Terms of Service', path: '/terms' },
-    ],
-  },
-];
+/** The numbers in the dark bar under the menu. Change them here. */
+const ENROLLMENT = { signedUp: '3,400+', inProcess: '35,000+' };
+
 const focusStyles = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-orange)] focus-visible:ring-offset-2';
 
 const Navbar = () => {
@@ -59,9 +20,7 @@ const Navbar = () => {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 40, restDelta: 0.001 });
 
-  const announcementText = coursesAreOpen()
-    ? 'The Learning Hub is open! Join now!'
-    : `The Learning Hub opens ${COURSE_LAUNCH_DAY}! Join now!`;
+  const numbers = `${ENROLLMENT.signedUp} students signed up and ${ENROLLMENT.inProcess} in the process.`;
 
   // On the enrollment page the buttons go on to the sign-up form, because Enroll Now would lead back to the same page.
   const onEnrollPage = location.pathname.replace(/\/+$/, '') === ENROLL_PATH;
@@ -239,13 +198,12 @@ const Navbar = () => {
       <Link
         to={enrollLink}
         onClick={closeMenus}
-        aria-label={announcementText}
         className="group flex min-h-14 items-center justify-center bg-[var(--text-charcoal)] px-4 py-2 text-center text-white transition-colors hover:bg-[var(--primary-orange-dark)] sm:min-h-12"
       >
         <span className="flex w-full min-w-0 max-w-7xl items-center justify-center gap-2 text-base font-bold leading-tight sm:text-lg">
           <Megaphone className="h-4 w-4 flex-none text-white" aria-hidden="true" />
-          <span className="block min-w-0 max-w-[38ch] flex-1 whitespace-normal text-center sm:max-w-none sm:flex-none">
-            {announcementText}
+          <span className="block min-w-0 max-w-[38ch] flex-1 whitespace-normal text-balance text-center sm:max-w-none sm:flex-none">
+            {numbers} <span className="hidden lg:inline">The Learning Hub is open! </span>Join now!
           </span>
           <RedirectArrow size={16} className="hidden transition-transform group-hover:translate-x-1 sm:block" />
         </span>

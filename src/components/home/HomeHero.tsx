@@ -61,7 +61,7 @@ export default function HomeHero({ play }: { play: boolean }) {
   }, [still, build]);
   useMotionValueEvent(scrollYProgress, 'change', (amount) => camp.current?.scroll(amount));
   return (
-    <motion.section ref={section} initial={still ? false : 'dark'} animate={state} className="relative isolate flex min-h-[max(38rem,calc(100svh-9rem))] md:min-h-[var(--tall)] flex-col [--tall:max(34rem,calc(100svh-9rem))] items-center overflow-hidden bg-[var(--text-charcoal)] px-4 pb-24 pt-16 text-center md:pb-8 md:pt-[min(11.5rem,calc(var(--tall)*.148))]">
+    <motion.section ref={section} initial={still ? false : 'dark'} animate={state} className="relative isolate flex min-h-[max(32rem,calc(100svh-8.5rem))] md:min-h-[var(--tall)] flex-col [--tall:max(34rem,calc(100svh-9rem))] items-center overflow-hidden bg-[var(--text-charcoal)] px-4 pb-24 pt-6 text-center md:pb-8 md:pt-[min(11.5rem,calc(var(--tall)*.148))]">
       {scene !== 'painted' && <canvas ref={canvas} aria-hidden="true" className={`absolute inset-0 h-full w-full transition-opacity duration-700 ${scene === '3d' ? 'opacity-100' : 'opacity-0'}`} />}
       {scene === 'painted' && <motion.div aria-hidden="true" style={still ? undefined : { y: drift }} className="absolute inset-0 -z-10 bg-[#1b1645] [container-type:size]">
         {/* As wide or as tall as it must be to cover the section, so the glow always sits on the painted fire. */}
@@ -78,7 +78,7 @@ export default function HomeHero({ play }: { play: boolean }) {
         </div>
       </motion.div>}
       <div className="pointer-events-none relative w-full">
-        <h1 aria-label="Find Your Fire. Build Skills for Life." className="font-rammetto md:whitespace-nowrap leading-[1.14] [font-size:min(12.6vw,6.9svh)] text-white drop-shadow-[0_5px_0_rgb(26_26_46/0.55)] md:leading-[1.12] md:[font-size:min(7.2vw,calc(var(--tall)*.119))]">
+        <h1 aria-label="Find Your Fire. Build Skills for Life." className="font-rammetto md:whitespace-nowrap leading-[1.14] [font-size:min(10.2vw,6.9svh)] text-white drop-shadow-[0_5px_0_rgb(26_26_46/0.55)] md:leading-[1.12] md:[font-size:min(7.2vw,calc(var(--tall)*.119))]">
           {words.map((line, row) => (
             <span key={line[0]} aria-hidden="true" className="block">
               {line.map((word, i) => (

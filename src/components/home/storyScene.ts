@@ -495,12 +495,14 @@ export async function createStory(canvas: HTMLCanvasElement): Promise<Story> {
       // On a phone the story starts under the menu bar, so it is 136 pixels shorter than the screen.
       const short = height < 584;
       const top = short ? 1 : 54;
-      const room = Math.max(120, height - (short ? 344 : 360) - top);
+      // The words need this much at the bottom, the same as their box in LifeStory.tsx.
+      const words = width < 375 ? 320 : 280;
+      const room = Math.max(120, height - words - top);
       camera.fov = 36;
-      back = tall ? clamp(Math.max((10.4 * height) / room, 13.4 / camera.aspect), 21, 46) : clamp(13.4 * (1.5 / camera.aspect), 13.4, 20);
+      back = tall ? clamp(Math.max((10.4 * height) / room, 10.6 / camera.aspect), 17, 46) : clamp(13.4 * (1.5 / camera.aspect), 13.4, 20);
       const aside = tall ? 0 : clamp(0.235 + (1280 - width) * 0.0002, 0.235, 0.3);
       edge = Math.tan(MathUtils.degToRad(camera.fov / 2)) * camera.aspect * back * (1 - 2 * aside) + 1.3;
-      camera.setViewOffset(width, height, -width * aside, tall ? height / 2 - top - room * 0.4 : -height * 0.075, width, height);
+      camera.setViewOffset(width, height, -width * aside, tall ? height / 2 - top - room * 0.47 : -height * 0.075, width, height);
     },
   });
 
