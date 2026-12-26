@@ -47,6 +47,7 @@ namespace tool_policy {
         public static function list_current_versions(int $audience): array {
             return array_map(static fn(int $id): \stdClass => (object)['id' => $id], \world::$policies);
         }
+        public static function get_current_versions_ids(int $audience): array { return \world::$policies; }
         public static function accept_policies(array $versions, int $userid): void {
             \world::$steps[] = 'agreed ' . implode(',', $versions) . " for $userid";
         }
@@ -125,6 +126,7 @@ namespace {
     final class cache {
         public static function make(string $component, string $area): self { return new self(); }
         public function get(string $key): mixed { return world::$presignup[$key] ?? false; }
+        public function set(string $key, mixed $value): void { world::$presignup[$key] = $value; }
     }
     final class page_ended extends Exception {
         public function __construct(public string $words) { parent::__construct($words); }
@@ -142,6 +144,7 @@ namespace {
         public function set_pagelayout(string $layout): void { world::$steps[] = "layout $layout"; }
         public function set_title(string $title): void { world::$steps[] = "title $title"; }
         public function set_heading(string $heading): void { world::$steps[] = "heading $heading"; }
+        public function add_body_class(string $class): void { world::$steps[] = "class $class"; }
     }
     final class standin_output {
         private string $words = '';
@@ -762,6 +765,23 @@ namespace {
     check($agreeing([], [1, 2], '/login/index.php') === [] && $agreeing([], [1, 2], '/auth/oauth2/login.php', false) === [],
         'nothing is kept from another page or from a visitor who had not accepted them all');
     check($signin(['auth' => 'oauth2', 'timecreated' => 1000]) === null && world::$steps === [], 'someone who starts at the login page is asked as before');
+
+    // The page with the agreements, where a second tap on the button must not lead to the login page.
+    $agreements = \local_ignite_signup\agreements::class;
+    $opening = static function (array $user, string $script = '/admin/tool/policy/index.php') use ($agreements): array {
+        world::reset();
+        world::$policies = [1, 2];
+        // What Moodle leaves behind after the first accepted tap.
+        world::$presignup = ['tool_policy_issignup' => false];
+        $GLOBALS['USER'] = (object)$user;
+        $GLOBALS['SCRIPT'] = $script;
+        $agreements::one_page(new \core\hook\after_config());
+        return world::$presignup;
+    };
+    check($opening([]) === ['tool_policy_issignup' => 1, 'tool_policy_viewedpolicies' => [1, 2]], 'a visitor who taps twice still goes on to Create Account');
+    check($opening(['id' => 1, 'username' => 'guest'])['tool_policy_issignup'] === 1, 'so does a guest');
+    check($opening(['id' => 7, 'username' => 'sam'])['tool_policy_issignup'] === false, 'someone signed in goes back to the page they wanted');
+    check($opening([], '/login/index.php') === ['tool_policy_issignup' => false], 'no other page is touched');
 
     world::reset();
     $SCRIPT = '/login/index.php';

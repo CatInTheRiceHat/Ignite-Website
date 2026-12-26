@@ -27,7 +27,13 @@ final class agreements {
         }
         // An agreement set to be accepted on its own page is still shown on its own page.
         $versions = \tool_policy\api::get_current_versions_ids(\tool_policy\policy_version::AUDIENCE_LOGGEDIN);
-        \cache::make('core', 'presignup')->set('tool_policy_viewedpolicies', array_map('intval', array_values($versions)));
+        $cache = \cache::make('core', 'presignup');
+        $cache->set('tool_policy_viewedpolicies', array_map('intval', array_values($versions)));
+        // A visitor is only ever here on the way to Create Account. Moodle forgets that at the first accepted press, so a
+        // second tap on the button led to the login page.
+        if (!isloggedin() || isguestuser()) {
+            $cache->set('tool_policy_issignup', 1);
+        }
         if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
             $PAGE->add_body_class(self::FRESH);
         }
