@@ -992,31 +992,61 @@ body { overscroll-behavior: none; }
     &:focus-visible { outline: 3px solid $ignite-catalog-orange; outline-offset: 2px; }
 }
 
-// Account pages: Preferences and the pages it leads to, and Contact Support. Each is one card in the
-// middle, with labels above the boxes like on Log In. authentication.html puts the page's own name in
-// the title, where Moodle repeats the person's.
-#page-user-preferences,
-#page-user-edit,
-#page-user-language,
-#page-user-forum,
-#page-user-editor,
-#page-user-calendar,
-#page-user-contentbank,
-#page-user-contactsitesupport,
-#page-login-change_password,
-#page-auth-oauth2-linkedlogins,
-#page-local-ignite_sol-memory {
+// The season's picture behind a page, like Log In. authentication.html sets it on #page. It is drawn on a
+// layer the size of the screen, because iPhones would stretch it over the whole of a long page.
+@mixin ignite-season-page {
+    #page {
+        isolation: isolate;
+        background: $ignite-catalog-cream center / 0 0 no-repeat;
+
+        &::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: inherit;
+            background-size: cover;
+        }
+    }
+    #page-footer { display: none; }
+}
+
+// One white card in the middle of that picture. A card taller than the screen starts at the top.
+@mixin ignite-season-card($width) {
+    @include ignite-season-page;
+
+    #page.drawers {
+        display: flex;
+        flex: 1 0 auto;
+        flex-direction: column;
+        height: auto;
+        padding: 1.5rem;
+    }
     #page.drawers .main-inner {
+        flex: 0 0 auto;
         width: 100%;
-        max-width: 46rem;
-        margin-inline: auto;
+        max-width: $width;
+        margin: auto;
         padding: clamp(1.25rem, 3vw, 2.5rem);
         border-radius: 1.5rem;
     }
-
     #page-header,
     #region-main { max-width: none; padding: 0; }
     #region-main > [role="main"] { padding: 0; }
+    #page-content { padding-bottom: 0 !important; }
+
+    @media (max-width: 575.98px) {
+        #page.drawers { padding: .75rem; }
+    }
+}
+
+// Account pages: Preferences and the pages it leads to, and Contact Support. Each is one card, with
+// labels above the boxes like on Log In. authentication.html lists the same pages: it sets the picture
+// and puts the page's own name in the title, where Moodle repeats the person's.
+$ignite-account-pages: "#page-user-preferences, #page-user-edit, #page-user-language, #page-user-forum, #page-user-editor, #page-user-calendar, #page-user-contentbank, #page-user-contactsitesupport, #page-login-change_password, #page-message-edit, #page-message-notificationpreferences, #page-auth-oauth2-linkedlogins, #page-local-ignite_sol-memory, #page-blog-preferences, #page-blog-external_blogs, #page-blog-external_blog_edit, #page-badges-mybadges, #page-badges-preferences, #page-badges-mybackpack";
+
+:is(#{$ignite-account-pages}) {
+    @include ignite-season-card(46rem);
 
     #page-header h1 { font-size: 2rem; }
     .page-context-header { margin-bottom: 1rem !important; }
@@ -1026,6 +1056,8 @@ body { overscroll-behavior: none; }
         .page-header-image,
         .header-button-group,
         [role="main"] > h2:first-of-type,
+        #notificationpreferencesheading,
+        #issued-badge-table > h2:first-child,
         #id_changepassword > .d-flex { display: none !important; }
     }
 
@@ -1067,18 +1099,16 @@ body { overscroll-behavior: none; }
     #sticky-footer .fitem .d-flex { gap: .75rem; }
 
     [role="main"] > .singlebutton { margin: 0 .5rem .5rem 0; }
-    [role="main"] > .singlebutton .btn-secondary { @include ignite-outlined-button; }
-
-    @media (max-width: 575.98px) {
-        #page.drawers { padding-inline: .75rem; }
-    }
+    [role="main"] .btn-secondary:not(.btn-sm) { display: inline-flex; align-items: center; min-height: 3rem; border-radius: .75rem; @include ignite-outlined-button; }
+    [role="main"] .alert-info { border-color: $ignite-catalog-border; border-radius: .75rem; background: $ignite-catalog-cream; color: $ignite-catalog-ink; }
+    .generalbox h2 { font-size: 1.25rem; }
 }
 
+// The end of the form stays clear of the bar with its Save button.
+#page-user-edit #page.drawers { padding-bottom: 6.5rem; }
+
 // Moodle's red "!" beside every required box looks like a mistake already made. It is an orange star.
-#page-user-edit,
-#page-user-contactsitesupport,
-#page-login-change_password,
-#page-login-forgot_password {
+:is(#{$ignite-account-pages}, #page-login-forgot_password) {
     .form-label-addon > .text-danger,
     .fdescription.required {
         > .icon { display: none; }
@@ -1105,6 +1135,7 @@ body { overscroll-behavior: none; }
     .row { --bs-gutter-x: 0; }
     .row > [class*="col-"] { flex: 0 0 100%; width: 100%; max-width: 100%; }
     .card { margin-bottom: 1.5rem !important; border: 0; }
+    .row > :last-child > .card:last-child { margin-bottom: 0 !important; }
     .card-body { padding: 0; }
     .card-title { margin-bottom: .75rem; font-size: 1.25rem; }
     .card-text { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: .75rem; margin: 0; }
@@ -1114,17 +1145,8 @@ body { overscroll-behavior: none; }
 
 // The page where a student joins a course: its picture and description, and one button.
 #page-enrol-index {
-    #page.drawers .main-inner {
-        width: 100%;
-        max-width: 60rem;
-        margin-inline: auto;
-        padding: clamp(1.25rem, 3vw, 2.5rem);
-        border-radius: 1.5rem;
-    }
+    @include ignite-season-card(60rem);
 
-    #page-header,
-    #region-main { max-width: none; padding: 0; }
-    #region-main > [role="main"] { padding: 0; }
     #page-header h1 { font-size: clamp(1.5rem, 3vw, 2rem); }
     .page-context-header { margin-bottom: 1rem !important; }
 
@@ -1136,6 +1158,7 @@ body { overscroll-behavior: none; }
     .enrol-instance:has(.singlebutton) .card-body { display: none; }
 
     [role="main"] > .generalbox { padding: 0 !important; }
+    [role="main"] > .mb-3:last-child { margin-bottom: 0 !important; }
     .coursebox { margin: 0; padding: 0; border: 0; background: none; }
     .coursebox > .content > .d-flex { gap: 1.5rem; }
     .courseimage { flex: 0 0 22rem; width: auto; max-width: none; margin: 0; }
@@ -1153,7 +1176,6 @@ body { overscroll-behavior: none; }
     .enrol-instance .btn-primary { width: 100%; min-height: 3rem; border-radius: .75rem; }
 
     @media (max-width: 767.98px) {
-        #page.drawers { padding-inline: .75rem; }
         .coursebox > .content > .d-flex { flex-direction: column; }
         .courseimage { flex: none; }
     }
@@ -1161,31 +1183,10 @@ body { overscroll-behavior: none; }
 
 // Error pages and the list of policies: the white card on the season's picture, like Log In.
 // authentication.html marks them, sets the picture and writes their titles.
-body.ignite-problem,
-#page-admin-tool-policy-viewall {
-    #page {
-        background: $ignite-catalog-cream center / cover no-repeat;
-        background-attachment: fixed;
-    }
-    #page-footer { display: none; }
-}
-
 body.ignite-problem {
-    #page.drawers { display: flex; align-items: center; justify-content: center; min-height: calc(100vh - 60px); padding: 1rem; }
-    #page.drawers .main-inner {
-        flex: 0 1 auto;
-        width: 100%;
-        max-width: 36rem;
-        margin: 0 auto;
-        padding: clamp(1.5rem, 4vw, 2.5rem);
-        border-radius: 1.5rem;
-        text-align: center;
-    }
+    @include ignite-season-card(36rem);
 
-    #page-header,
-    #region-main { max-width: none; padding: 0; }
-    #region-main > [role="main"] { padding: 0; }
-    #page-content { padding-bottom: 0 !important; }
+    .main-inner { text-align: center; }
     #page-navbar,
     .secondary-navigation,
     .page-header-image,
@@ -1201,9 +1202,9 @@ body.ignite-problem {
     .continuebutton form { width: 100%; margin: 0; }
     .continuebutton .btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 3rem; border-radius: .75rem; }
 
-    // On phones the card starts at the top, clear of the Ask Sol button.
     @media (max-width: 575.98px) {
-        #page.drawers { align-items: flex-start; justify-content: flex-start; }
+        // Inside a course the card starts at the top, clear of the Ask Sol button.
+        &:not(.course-1) #page.drawers .main-inner { margin-top: 0; }
         .ignite-problem-art { height: 9rem; margin-bottom: 1rem; }
     }
 }
@@ -1218,6 +1219,8 @@ body.ignite-problem {
 #page-footer .tool_dataprivacy:has(a[href*="/admin/tool/dataprivacy/summary.php"]) { display: none; }
 
 #page-admin-tool-policy-viewall {
+    @include ignite-season-page;
+
     #page { min-height: 100vh; margin-top: 0; padding: clamp(1rem, 3vw, 2.5rem); }
     #page-content { margin: 0; padding: 0 !important; }
     #region-main-box { padding: 0; }

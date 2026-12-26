@@ -28,7 +28,7 @@ function mount(bodyId = 'page-login-index') {
 beforeEach(() => vi.useFakeTimers());
 afterEach(() => vi.useRealTimers());
 
-describe.each(['page-login-index', 'page-login-signup', 'page-login-forgot_password', 'page-local-ignite_signup-details', 'page-admin-tool-policy-viewall', 'page-error'])('%s seasonal artwork', (bodyId) => {
+describe.each(['page-login-index', 'page-login-signup', 'page-login-forgot_password', 'page-local-ignite_signup-details', 'page-enrol-index', 'page-user-edit', 'page-admin-tool-policy-viewall', 'page-error'])('%s seasonal artwork', (bodyId) => {
   it.each([
     [1, 'winter'], [2, 'winter'], [3, 'spring'], [4, 'spring'], [5, 'spring'],
     [6, 'summer'], [7, 'summer'], [8, 'summer'], [9, 'fall'], [10, 'fall'],

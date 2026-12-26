@@ -97,6 +97,13 @@
             button.setAttribute('aria-disabled', 'true');
             button.setAttribute('aria-describedby', tip.id);
             button.addEventListener('keydown', (event) => { if (event.key === 'Escape') button.blur(); });
+            // Safari does not focus a button that is tapped, so a tap shows the tooltip by itself for a moment.
+            let timer = 0;
+            button.addEventListener('click', () => {
+                button.classList.add('is-told');
+                clearTimeout(timer);
+                timer = setTimeout(() => button.classList.remove('is-told'), 2500);
+            });
             return button;
         }
         const input = make('input', { type: 'radio', name: `ignite-sol-${slot}`, value: item ? item.id : '' });

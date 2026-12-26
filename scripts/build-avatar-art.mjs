@@ -12,6 +12,7 @@
 //   art.js              the drawings as the editor shows them.
 //   maps/*.png          the same drawings split into fixed colours and the share of each chosen colour, so PHP can draw a saved
 //                       picture in any colours without an SVG program on the server.
+import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -131,12 +132,16 @@ async function split(markup, sol) {
 const forBrowser = (art) => Object.fromEntries(Object.entries(art).map(([id, layers]) => [id, Object.fromEntries(Object.entries(layers)
   .map(([name, markup]) => [name, markup.replace(/ (fill|stroke)="(var\(--c[12]\))"/g, ' style="$1:$2"')]))]));
 
+/** What a page loads to show the drawings. */
+export const pageFile = (art) => `// Built by scripts/build-avatar-art.mjs from the drawings in art/. Do not edit.\nwindow.IgniteAvatarArt = ${JSON.stringify({ defs, art: forBrowser(art) })};\n`;
+
 async function build() {
   const art = drawings();
   const out = resolve(plugin, 'build');
   rmSync(out, { recursive: true, force: true });
   mkdirSync(resolve(out, 'maps'), { recursive: true });
   const index = {};
+  const seal = createHash('sha1');
   for (const item of config.items) for (const name of ['back', 'front']) {
     const markup = art[item.id][name];
     if (!markup) continue;
@@ -145,6 +150,7 @@ async function build() {
       const { box, file } = await split(markup, team ? solData(team) : '');
       const key = [item.id, name, team].filter(Boolean).join('-');
       writeFileSync(resolve(out, 'maps', `${key}.png`), file);
+      seal.update(file);
       index[key] = box;
     }
   }
@@ -152,9 +158,10 @@ async function build() {
   for (const team of TEAMS) {
     const plain = await sharp(Buffer.from(wrap(`<image href="${solData(team)}" width="1920" height="1920"/>`))).png({ compressionLevel: 9 }).toBuffer();
     writeFileSync(resolve(out, 'maps', `sol-${team}.png`), plain);
+    seal.update(plain);
   }
-  writeFileSync(resolve(out, 'maps.json'), `${JSON.stringify({ pixels: PIXELS, layers: index })}\n`);
-  writeFileSync(resolve(out, 'art.js'), `// Built by scripts/build-avatar-art.mjs from the drawings in art/. Do not edit.\nwindow.IgniteAvatarArt = ${JSON.stringify({ defs, art: forBrowser(art) })};\n`);
+  writeFileSync(resolve(out, 'maps.json'), `${JSON.stringify({ pixels: PIXELS, art: seal.digest('hex'), layers: index })}\n`);
+  writeFileSync(resolve(out, 'art.js'), pageFile(art));
   const known = new Set(config.items.map((item) => `${item.slot}/${item.id}.svg`));
   for (const slot of config.slots) for (const file of readdirSync(resolve(plugin, 'art', slot.id))) {
     if (file.endsWith('.svg') && !known.has(`${slot.id}/${file}`)) console.warn(`Not in accessories.json: ${slot.id}/${file}`);

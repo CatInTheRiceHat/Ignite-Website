@@ -3,9 +3,17 @@
 (() => {
     const isSignup = document.body.id === 'page-login-signup';
     const isReset = document.body.id === 'page-login-forgot_password';
-    // Finish Your Account (local_ignite_signup), the list of policies and the error pages share only the
-    // seasonal background below.
-    const seasonal = ['page-login-index', 'page-local-ignite_signup-details', 'page-admin-tool-policy-viewall', 'page-error'];
+    // Finish Your Account (local_ignite_signup), course enrolment, the account pages, the list of policies
+    // and the error pages share only the seasonal background below.
+    const seasonal = [
+        'page-login-index', 'page-local-ignite_signup-details', 'page-enrol-index',
+        'page-user-preferences', 'page-user-edit', 'page-user-language', 'page-user-forum', 'page-user-editor',
+        'page-user-calendar', 'page-user-contentbank', 'page-user-contactsitesupport',
+        'page-login-change_password', 'page-auth-oauth2-linkedlogins', 'page-local-ignite_sol-memory',
+        'page-message-edit', 'page-message-notificationpreferences', 'page-blog-preferences',
+        'page-blog-external_blogs', 'page-blog-external_blog_edit', 'page-badges-mybadges',
+        'page-badges-preferences', 'page-badges-mybackpack', 'page-admin-tool-policy-viewall', 'page-error',
+    ];
     if (!isSignup && !isReset && !seasonal.includes(document.body.id) && !document.querySelector('[data-rel="fatalerror"]')) return;
 
     const backgrounds = __IGNITE_SEASONAL_BACKGROUNDS__;
@@ -349,11 +357,19 @@
         'page-login-change_password': 'Change Password',
         'page-auth-oauth2-linkedlogins': 'Linked Logins',
         'page-local-ignite_sol-memory': 'Sol’s Memory',
+        'page-message-edit': 'Message Preferences',
+        'page-message-notificationpreferences': 'Notification Preferences',
+        'page-blog-preferences': 'Blog Preferences',
+        'page-blog-external_blogs': 'External Blogs',
+        'page-blog-external_blog_edit': 'External Blog',
+        'page-badges-mybadges': 'My Badges',
+        'page-badges-preferences': 'Badge Preferences',
+        'page-badges-mybackpack': 'Backpack Settings',
     };
     if (!title || !titles[body.id]) return;
     // Staff who open someone else's page keep that person's name on it.
     const address = new URLSearchParams(window.location.search);
-    const person = window.location.pathname.startsWith('/user/') && (address.get('userid') || address.get('id'));
+    const person = /^\/(user|message)\//.test(window.location.pathname) && (address.get('userid') || address.get('id'));
     if (person && Number(person) !== Number(window.M?.cfg?.userId)) return;
     title.textContent = titles[body.id];
     body.classList.add('ignite-plain', 'ignite-titled');

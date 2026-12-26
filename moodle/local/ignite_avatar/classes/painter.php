@@ -19,9 +19,9 @@ final class painter {
         return self::$maps ??= json_decode(file_get_contents(__DIR__ . '/../build/maps.json'), true, 16, JSON_THROW_ON_ERROR);
     }
 
-    /** What changes when the artwork does, so that pictures drawn from older artwork can be told apart. */
+    /** What changes when the artwork does, or its place in the picture, so that older pictures can be told apart. */
     public static function version(): string {
-        return (string)@md5_file(__DIR__ . '/../build/maps.json') . (string)get_config('local_ignite_avatar', 'version');
+        return self::maps()['art'] . json_encode([catalog::config()['stage'], catalog::config()['frames'], catalog::config()['teams'], self::SIZES]);
     }
 
     /** The three files of a profile picture, as PNG data by name. */

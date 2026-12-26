@@ -1,4 +1,6 @@
 /* Sol on a profile and on the Edit profile form. His own page has avatar.css. */
+/* Pictures are round everywhere, like the initials beside them. */
+img.userpicture { border-radius: 50%; }
 .ignite-sol-card { display: flex; align-items: center; gap: 1.25rem; font-family: Nunito, system-ui, sans-serif; }
 .ignite-sol-card__picture { flex: none; width: 6rem; height: 6rem; border-radius: 50%; background: #fff0dc; object-fit: cover; }
 .ignite-sol-card__words { display: grid; justify-items: start; gap: .6rem; min-width: 0; }

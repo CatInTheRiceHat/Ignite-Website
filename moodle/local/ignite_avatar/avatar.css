@@ -52,7 +52,7 @@
 .is-locked .ignite-sol__face { opacity: .55; }
 .ignite-sol__lock { position: absolute; top: .4rem; inset-inline-end: .4rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: #1a1a2e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center / 66% no-repeat; }
 .ignite-sol__tip { position: absolute; z-index: 1; inset: auto .25rem 2.1rem; padding: .35rem .4rem; border-radius: .6rem; background: #1a1a2e; color: #fff; font-size: .8125rem; line-height: 1.25; visibility: hidden; }
-.is-locked:is(:hover, :focus) .ignite-sol__tip { visibility: visible; }
+.is-locked:is(:hover, :focus, .is-told) .ignite-sol__tip { visibility: visible; }
 
 .ignite-sol__colors { display: grid; gap: 1rem; min-height: 11rem; align-content: start; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid #f2d5bb; }
 .ignite-sol__colorhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1rem; }
