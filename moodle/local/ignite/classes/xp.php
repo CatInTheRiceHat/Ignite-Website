@@ -201,6 +201,18 @@ final class xp {
         return $receipts;
     }
 
+    /**
+     * What a learner earned this month before they had a Campfire comes with them to the first one they join.
+     * Called under the learner lock. XP earned with a team, and earlier months, stay as they were.
+     */
+    public static function bring_along(int $userid, int $houseid): void {
+        global $DB;
+        if (access::enabled('fuse')) {
+            $DB->set_field('local_ignite_xp', 'houseid', $houseid,
+                ['userid' => $userid, 'houseid' => 0, 'earnmonth' => self::month(time())]);
+        }
+    }
+
     /** Render after the native activity has finished updating completion (including Quiz review). */
     public static function activity_receipt(\core\hook\output\before_footer_html_generation $hook): void {
         global $CFG, $PAGE, $SCRIPT;

@@ -64,6 +64,7 @@ final class houses {
                 } else {
                     $record->timecreated = time();
                     $DB->insert_record('local_ignite_member', $record);
+                    xp::bring_along($userid, $houseid);
                 }
                 reports::invalidate();
             });

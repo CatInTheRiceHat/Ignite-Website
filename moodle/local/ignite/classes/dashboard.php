@@ -37,7 +37,7 @@ final class dashboard {
             'onboarding' => access::enabled('onboarding'),
             'hearthsenabled' => access::enabled('houses'), 'passportenabled' => access::enabled('passport'),
             'course' => false, 'primary' => false, 'recommendations' => [], 'hearth' => false,
-            'heat' => false, 'offer' => false, 'deferred' => false, 'fuse' => false,
+            'heat' => false, 'offer' => false, 'deferred' => false, 'fuse' => false, 'pick' => false,
             'selectionunavailable' => !empty($prefs->targetkey) && !isset($courses[$chosenid]),
         ];
         if ($course) {
@@ -66,7 +66,10 @@ final class dashboard {
         }
         $data['hasrecommendations'] = (bool)$data['recommendations'];
         // The month's fuse takes the welcome's place at the top of Home.
-        if (access::enabled('fuse')) { $data['fuse'] = fuse::current(); }
+        if (access::enabled('fuse')) {
+            $data['fuse'] = fuse::current();
+            $data['pick'] = campfire::pick() ?? false;
+        }
         // Home only needs the welcome/action. Hidden sections must not read badges or consume invitations.
         if ($summaryonly) { return $data; }
         if ($data['hearthsenabled']) {

@@ -23,7 +23,8 @@ class block_ignite extends block_base {
         $this->page->requires->css('/local/ignite/dashboard.css');
         $data = \local_ignite\dashboard::data(true);
         if ($data['fuse']) {
-            $this->page->requires->css('/local/ignite/fuse-home.css');
+            $this->page->requires->css(new moodle_url('/local/ignite/fuse-home.css',
+                ['rev' => filemtime(__DIR__ . '/../../local/ignite/fuse-home.css')]));
             $this->page->requires->js('/local/ignite/fuse-home.js');
             // The month's badge goes at the very end of the Dashboard, under Moodle's own blocks.
             \local_ignite\fuse::$handed = $data['fuse']['badge'];

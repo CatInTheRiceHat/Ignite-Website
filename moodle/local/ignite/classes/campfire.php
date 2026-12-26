@@ -121,6 +121,24 @@ final class campfire {
             ($hours ? $unit($hours, 'hour') . ' ' . $unit($minutes % 60, 'minute') : $unit($minutes, 'minute'));
     }
 
+    /** The box on Home for someone with no Campfire yet, with the XP that goes with them when they join. Null for a member. */
+    public static function pick(): ?array {
+        global $DB, $OUTPUT;
+        if (!access::enabled('houses') || !access::enabled('passport')) {
+            return null;
+        }
+        $userid = access::learner('passport');
+        if ($DB->record_exists('local_ignite_member', ['userid' => $userid]) || !houses::available()) {
+            return null;
+        }
+        $xp = (int)$DB->get_field_sql('SELECT SUM(regularxp) FROM {local_ignite_xp}
+            WHERE userid = ? AND houseid = 0 AND earnmonth = ? AND reversed = 0', [$userid, (int)self::period(time())->format('Ym')]);
+        return ['url' => (new \moodle_url('/local/ignite/passport.php'))->out(false),
+            'words' => $xp ? get_string('pick_xp', 'local_ignite', $xp) : get_string('pick_noxp', 'local_ignite'),
+            'medals' => array_map(static fn(string $code): string =>
+                $OUTPUT->image_url('campfire/' . $code . '-medal', 'local_ignite')->out(false), self::ORDER)];
+    }
+
     /** A member's own Campfire page for the current month's Heat, or null for someone without a Campfire. */
     public static function home(array $standings): ?array {
         global $OUTPUT;

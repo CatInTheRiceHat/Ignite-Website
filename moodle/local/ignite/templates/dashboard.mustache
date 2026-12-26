@@ -1,5 +1,6 @@
 {{! A single current-user projection, shared by the native block and optional Ignite home. }}
 <div class="ignite-dashboard">
+    {{#pick}}{{> local_ignite/campfire_pick}}{{/pick}}
     {{#fuse}}{{> local_ignite/fuse_home}}{{/fuse}}
     {{^fuse}}
     <section class="ignite-dashboard__welcome" aria-label="{{welcome}}">

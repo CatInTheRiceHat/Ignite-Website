@@ -1,0 +1,13 @@
+{{!
+    @template local_ignite/campfire_pick
+    The box at the top of Home for someone who has not joined a Campfire. It goes once they have. Example context (json):
+    {"url":"#","words":"The 25 XP you earned this month is waiting for a team. Pick one and it goes with you.","medals":["#","#","#"]}
+}}
+<section class="camp-pick" aria-labelledby="camp-pick-title">
+    <div class="camp-pick__medals">{{#medals}}<img src="{{.}}" alt="" width="384" height="384">{{/medals}}</div>
+    <div class="camp-pick__words">
+        <h2 id="camp-pick-title">{{#str}}pick_title, local_ignite{{/str}}</h2>
+        <p>{{words}}</p>
+    </div>
+    <a class="camp-pick__go" href="{{url}}">{{#str}}pick_go, local_ignite{{/str}}</a>
+</section>

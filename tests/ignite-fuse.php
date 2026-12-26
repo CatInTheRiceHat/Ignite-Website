@@ -157,6 +157,7 @@ namespace {
     $wins = []; // The places the learner has in Matches.
     $entered = 0; // The Matches they entered without placing.
     $opened = []; // When the learner's XP for activities without a grade was earned.
+    $moved = []; // What was changed when a learner joined a Campfire.
     /** The Shop's packages are kept in $orders. Any other table here means the Shop strayed. */
     trait fixture_orders {
         private static function mine(string $table): void {
@@ -205,6 +206,10 @@ namespace {
             $row->id = count($orders) + 1;
             $orders[$row->id] = $row;
             return $row->id;
+        }
+        public function set_field(string $table, string $field, $value, array $conditions): void {
+            global $moved;
+            $moved[] = [$table, $field, $value, $conditions];
         }
         public function update_record(string $table, stdClass $row): void {
             global $orders;
@@ -327,7 +332,13 @@ namespace {
     unset($config['xpopen']);
     \local_ignite\access::$fuse = false;
     check(xp::open_award($reading, 7, $noon) === 0, 'With the fuse off a reading earns nothing, as before');
+    xp::bring_along(7, 3);
+    check($moved === [], 'With the fuse off XP from before joining stays personal, as before');
     \local_ignite\access::$fuse = true;
+    xp::bring_along(7, 3);
+    check($moved === [['local_ignite_xp', 'houseid', 3, ['userid' => 7, 'houseid' => 0,
+        'earnmonth' => (int)campfire::period(time())->format('Ym')]]],
+        'Joining a Campfire brings along this month’s XP that had no team, and nothing else');
 
     // A learner's first month on a 100 XP fuse with a 50 XP blast: two passes so far.
     $config['fusegoal'] = 100;
