@@ -1,6 +1,6 @@
 import { RedirectArrow } from '../ui/redirect-arrow';
 import { Link, useLocation } from 'react-router-dom';
-import { ENROLL_PATH, LEARNING_HUB_SIGNUP_URL, LEARNING_HUB_URL, REFERRAL_PAGE_PATH, REFERRAL_PORTAL_URL } from '../../lib/links';
+import { ENROLL_PATH, LEARNING_HUB_SIGNUP_URL, LEARNING_HUB_URL, REFERRAL_PAGE_PATH, REFERRAL_PORTAL_URL, REFERRALS_OPEN } from '../../lib/links';
 import { navSections } from '../../config/navigation';
 
 // The same groups as the top menu. The privacy and terms pages have their own place at the bottom of the footer.
@@ -8,7 +8,7 @@ const groups = navSections.map((section) => ({
   ...section,
   links: [
     ...(section.links ?? []).filter((link) => link.path !== '/privacy' && link.path !== '/terms'),
-    ...(section.id === 'involved' && REFERRAL_PORTAL_URL ? [{ name: 'Refer a Friend', path: REFERRAL_PAGE_PATH }] : []),
+    ...(section.id === 'involved' && REFERRALS_OPEN && REFERRAL_PORTAL_URL ? [{ name: 'Refer a Friend', path: REFERRAL_PAGE_PATH }] : []),
   ],
 }));
 

@@ -7,6 +7,9 @@ export const LEARNING_HUB_SIGNUP_URL = `${LEARNING_HUB_URL}/login/signup.php`;
 // Empty until the family referral portal is ready for real families: the referral section on
 // /confirmation and its footer link stay hidden while this is unset.
 export const REFERRAL_PORTAL_URL = import.meta.env.VITE_REFERRAL_PORTAL_URL?.trim() ?? '';
+// The referral program is not open yet. Set to true to bring back the footer link, the gift card section
+// and the referral button together.
+export const REFERRALS_OPEN: boolean = false;
 export const REFERRAL_PAGE_PATH = '/confirmation#refer';
 export const PARTNERSHIP_MEETING_URL = 'https://cal.com/ignitefindyourfire/partnership-meeting';
 export const LINKEDIN_URL = 'https://www.linkedin.com/company/ignitefindyourfire';

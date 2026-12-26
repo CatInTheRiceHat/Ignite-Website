@@ -2,14 +2,11 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { RedirectArrow } from '../components/ui/redirect-arrow';
 import { COURSE_LAUNCH_DAY, coursesAreOpen } from '../config/launch';
-import { LEARNING_HUB_URL, REFERRAL_PORTAL_URL } from '../lib/links';
+import { LEARNING_HUB_URL, REFERRAL_PORTAL_URL, REFERRALS_OPEN } from '../lib/links';
 import './thank-you.css';
 
 // A taste of the referral prize path. The full path lives in the family referral portal.
 const REFERRAL_TIERS = [['10', '$5'], ['25', '$10'], ['50', '$25'], ['100', '$50']];
-
-// Temporarily hidden: the gift card section and the referral button. Set to true to bring them back.
-const SHOW_REFERRAL_REWARDS: boolean = false;
 
 // Google Ads counts a sign-up on each load of /confirmation, so new accounts must keep landing on this address.
 export default function ThankYou() {
@@ -39,7 +36,7 @@ export default function ThankYou() {
       <div className="thank-you-next">
         <p>If you get stuck, ask Sol, the AI mentor inside every course. You can also write to us at <a href="mailto:contact@ignitefindyourfire.org">contact@ignitefindyourfire.org</a>.</p>
       </div>
-      {SHOW_REFERRAL_REWARDS && REFERRAL_PORTAL_URL && <div className="thank-you-refer" id="refer">
+      {REFERRALS_OPEN && REFERRAL_PORTAL_URL && <div className="thank-you-refer" id="refer">
         <h2>Want Free Gift Cards?</h2>
         <p>Share your Ignite link. Every student who joins through it counts toward gift cards worth up to $340.</p>
         <ul className="thank-you-tiers" aria-label="A few of the rewards">
@@ -48,7 +45,7 @@ export default function ThankYou() {
         </ul>
       </div>}
       <div className="thank-you-actions">
-        {SHOW_REFERRAL_REWARDS && REFERRAL_PORTAL_URL && <a className="thank-you-refer-link" href={REFERRAL_PORTAL_URL} target="_blank" rel="noopener noreferrer">
+        {REFERRALS_OPEN && REFERRAL_PORTAL_URL && <a className="thank-you-refer-link" href={REFERRAL_PORTAL_URL} target="_blank" rel="noopener noreferrer">
           Get your referral link <RedirectArrow />
         </a>}
         <a className="thank-you-refer-link" href={LEARNING_HUB_URL}>
