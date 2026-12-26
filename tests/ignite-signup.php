@@ -212,12 +212,14 @@ namespace {
     function profile_load_custom_fields(stdClass $user): void { world::$steps[] = "reload $user->id"; }
     const PARAM_BOOL = 'bool';
     const PARAM_INT = 'int';
+    const PARAM_RAW = 'raw';
     const PARAM_URL = 'url';
     function optional_param(string $name, $default, string $type) { return $_GET[$name] ?? $default; }
     function is_enabled_auth(string $auth): bool { return $auth === 'oauth2' && world::$providers !== null; }
     function get_auth_plugin(string $auth): object {
         return new class { public function loginpage_idp_list($wantsurl): array { return world::$providers; } };
     }
+    function confirm_sesskey(string $key): bool { return $key === 'good'; }
     function require_logout(): void { global $USER, $SESSION; world::$steps[] = 'signed out'; $USER = new stdClass(); $SESSION = new stdClass(); }
     final class standin_db {
         private function links(string $table, string $select, array $params): bool {
@@ -686,6 +688,19 @@ namespace {
     check($answered() === $ready && isloggedin(), 'after launch a new Google account goes to the ready page, still signed in');
     $asking();
     check($answered() === null, 'and an earlier sign-up carries on to the page it wanted');
+    /** The answers sent once more, so many seconds after the first time; null for never answered. */
+    $again = static function (?int $ago, string $method = 'POST') use ($sent, $finish): ?string {
+        global $SESSION;
+        $SESSION = $ago === null ? new stdClass() : (object)['local_ignite_signup_finished' => time() - $ago];
+        $_SERVER['REQUEST_METHOD'] = $method;
+        try {
+            return $sent(static fn() => $finish::answered_again());
+        } finally {
+            unset($_SERVER['REQUEST_METHOD']);
+        }
+    };
+    check($again(1) === $ready, 'a second quick tap on the button goes to the ready page as well');
+    check($again(1, 'GET') === null && $again(300) === null && $again(null) === null, 'opening the questions again later does not');
     $asking();
     check($confirm() === $ready && isloggedin(), 'the link in the confirmation email leads to the ready page');
     \local_ignite_launchgate\gate::$applies = true;
@@ -707,7 +722,7 @@ namespace {
     $login = \local_ignite_signup\provider_login::class;
     $callbacks = [];
     require PLUGIN . '/db/hooks.php';
-    check(count($callbacks) === 7 && $callbacks[0]['priority'] > 100 &&
+    check(count($callbacks) === 11 && $callbacks[0]['priority'] > 100 &&
         !array_filter($callbacks, static fn(array $one): bool => !is_callable(ltrim($one['callback'], '\\'))),
         'every hook names code that exists, and the one after a sign-in runs before the launch gate');
     /** Finish a sign-in: where the person is sent, or null when they are let through. */
@@ -790,6 +805,101 @@ namespace {
     $_GET = ['ignitesharedemail' => 1];
     $login::login_notice(new \core\hook\after_config());
     check(str_contains($SESSION->loginerrormsg ?? '', 'username and password'), 'someone turned back is told to use their username and password');
+
+    // A Google or Microsoft button that no longer works.
+    $tapping = static function (array $user, array $get, string $script = '/auth/oauth2/login.php') use ($login): ?string {
+        global $SCRIPT, $USER;
+        world::reset();
+        $SCRIPT = $script;
+        $USER = (object)$user;
+        $_GET = $get;
+        try {
+            $login::stale_button(new \core\hook\after_config());
+        } catch (redirected $sent) {
+            return $sent->to;
+        }
+        return null;
+    };
+    check($tapping([], ['id' => 1, 'sesskey' => 'good']) === null && !isset($SESSION->loginerrormsg), 'a button that works goes on to Google');
+    check($tapping([], ['id' => 1, 'sesskey' => 'old']) === '/login/index.php' && str_contains($SESSION->loginerrormsg, 'choose Google or Microsoft again'),
+        'one from a page left open too long leads to a fresh login page that says so');
+    check($tapping([], ['id' => 1]) === '/login/index.php', 'so does one with no key at all');
+    check($tapping(['id' => 7, 'username' => 'sam'], ['id' => 1, 'sesskey' => 'old']) === '/' && !isset($SESSION->loginerrormsg),
+        'a second tap by someone already signed in leads to Home');
+    check($tapping(['id' => 1, 'username' => 'guest'], ['id' => 1, 'sesskey' => 'old']) === '/login/index.php', 'a guest is not signed in');
+    check($tapping([], ['sesskey' => 'old'], '/login/index.php') === null, 'no other page is touched');
+
+    $back = static function (array $user, array $get, string $script = '/admin/oauth2callback.php') use ($login): ?string {
+        global $SCRIPT, $USER;
+        world::reset();
+        $SCRIPT = $script;
+        $USER = (object)$user;
+        $_GET = $get;
+        try {
+            $login::turned_away(new \core\hook\after_config());
+        } catch (redirected $sent) {
+            return $sent->to;
+        }
+        return null;
+    };
+    check($back([], ['error' => 'access_denied', 'state' => 's']) === '/login/index.php' && str_contains($SESSION->loginerrormsg, 'choose Google or Microsoft again'),
+        'pressing No at Google leads to the login page in plain words');
+    check($back([], ['code' => 'c', 'state' => 's']) === null, 'pressing Yes goes on as before');
+    check($back(['id' => 7, 'username' => 'sam'], ['error' => 'access_denied']) === null && $back([], ['error' => 'x'], '/login/index.php') === null,
+        'someone signed in who connects a service, and every other page, are left to Moodle');
+
+    // The login page, for someone signed in and after a refused login.
+    $page = \local_ignite_signup\login_page::class;
+    $arriving = static function (array $user, array $session = [], array $get = [], string $method = 'GET',
+            string $script = '/login/index.php') use ($page): ?string {
+        global $SCRIPT, $SESSION, $USER;
+        world::reset();
+        world::$providers = [];
+        $SCRIPT = $script;
+        $USER = (object)$user;
+        $SESSION = (object)$session;
+        $_GET = $get;
+        $_SERVER['REQUEST_METHOD'] = $method;
+        try {
+            $page::arrive(new \core\hook\after_config());
+        } catch (redirected $sent) {
+            return $sent->to;
+        } finally {
+            unset($_SERVER['REQUEST_METHOD']);
+        }
+        return null;
+    };
+    $ending = static function (string $pagetype = 'login-index') use ($page): string {
+        global $PAGE;
+        $PAGE->pagetype = $pagetype;
+        $hook = new \core\hook\output\before_footer_html_generation();
+        $page::finish($hook);
+        return $hook->html;
+    };
+    $sam = ['id' => 7, 'username' => 'sam'];
+    $wrong = ['loginerrormsg' => 'Your login info may be incorrect.', 'loginerrorcode' => 3];
+    check($arriving($sam) === '/' && $arriving($sam, $wrong) === '/', 'someone signed in who opens the login page goes to Home');
+    check((array)$SESSION === [], 'and no old message is left waiting for them');
+    check($arriving($sam, [], ['testsession' => 7]) === null && $arriving($sam, [], ['testsession' => 8]) === '/',
+        'the stop Moodle makes there right after a sign-in is left alone');
+    check($arriving($sam, [], [], 'POST') === null && $arriving($sam, [], [], 'GET', '/login/signup.php') === null, 'so are a login being sent and every other page');
+    check($arriving([]) === null && !str_contains($ending(), 'Sign Up') && !str_contains($ending(), 'preventScroll') && !isset($SESSION->loginerrormsg),
+        'a visitor sees the login page as before');
+    check(str_contains($ending(), 'if (sent) { event.preventDefault(); return; }') && $ending('login-signup') === '', 'where a second quick tap does not send the login again');
+    check($arriving([], $wrong) === null && (array)$SESSION === $wrong && str_contains($ending(), 'New here? Create an account first.</p>'),
+        'a refused login says to make an account first');
+    check(str_contains($ending(), 'href="/login/signup.php">Sign Up</a>') && str_contains($ending(), 'message.after(box)') &&
+        $ending('login-signup') === '', 'with a button that goes there, on that page only');
+    check($arriving([], ['loginerrormsg' => 'access_denied']) === null && $SESSION->loginerrormsg === 'access_denied' &&
+        !str_contains($ending(), 'Sign Up') && str_contains($ending(), 'preventScroll'), 'any other message stays as it is, in view');
+    $arriving(['id' => 1, 'username' => 'guest'], $wrong);
+    check(str_contains($ending(), 'Sign Up'), 'a guest who is refused sees it too');
+    $CFG->registerauth = '';
+    $_SERVER['REQUEST_METHOD'] = 'GET';
+    $SESSION = (object)$wrong;
+    $page::arrive(new \core\hook\after_config());
+    unset($_SERVER['REQUEST_METHOD']);
+    check(!str_contains($ending(), 'Sign Up'), 'and nobody is sent to a sign-up page that is switched off');
 
     // The button on the sign-up page.
     world::reset();

@@ -16,6 +16,9 @@ final class finish {
     /** The page, unless the settings name another. */
     public const PAGE = 'https://ignitefindyourfire.org/confirmation';
 
+    /** For this many seconds, answers sent again are a second tap on the same button. */
+    private const SAME_PRESS = 60;
+
     /** The page's address, or an empty string when the settings leave it out. */
     public static function url(): string {
         $url = get_config('local_ignite_signup', 'finishedurl');
@@ -42,6 +45,7 @@ final class finish {
 
     /** The sign-up questions have just been answered. Returns when the person should carry on to the page they wanted. */
     public static function answered(\stdClass $user): void {
+        global $SESSION;
         $url = self::url();
         if (self::locked()) {
             require_logout();
@@ -49,6 +53,20 @@ final class finish {
         }
         // After launch only a new account goes there. An earlier sign-up was only catching up on new questions.
         if ($url !== '' && ($user->auth ?? '') === details::PROVIDER_AUTH) {
+            $SESSION->local_ignite_signup_finished = time();
+            redirect($url);
+        }
+    }
+
+    /**
+     * Someone with no question left opens the page with the questions. After several quick taps on its button the browser
+     * follows only the last one, which found the answers already saved and missed the page. It goes there too.
+     */
+    public static function answered_again(): void {
+        global $SESSION;
+        $url = self::url();
+        if ($url !== '' && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' &&
+                time() - (int)($SESSION->local_ignite_signup_finished ?? 0) <= self::SAME_PRESS) {
             redirect($url);
         }
     }

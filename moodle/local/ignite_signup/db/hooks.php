@@ -15,11 +15,14 @@ $callbacks = [
     // A Google or Microsoft button that no longer works leads on instead of to an error page.
     ['hook' => \core\hook\after_config::class,
         'callback' => '\local_ignite_signup\provider_login::stale_button'],
-    // The login page: someone already signed in goes to Home, and a refused login says to make an account first.
+    // So does pressing No at Google or Microsoft.
+    ['hook' => \core\hook\after_config::class,
+        'callback' => '\local_ignite_signup\provider_login::turned_away'],
+    // The login page: someone already signed in goes to Home, a login is sent once, and a refused one says to make an account first.
     ['hook' => \core\hook\after_config::class,
         'callback' => '\local_ignite_signup\login_page::arrive'],
     ['hook' => \core\hook\output\before_footer_html_generation::class,
-        'callback' => '\local_ignite_signup\login_page::sign_up_button'],
+        'callback' => '\local_ignite_signup\login_page::finish'],
     // The agreements accepted before the sign-up page go with a new account made through the provider.
     ['hook' => \core\hook\after_config::class,
         'callback' => '\local_ignite_signup\provider_login::remember_agreements'],

@@ -22,6 +22,7 @@ details::admit(); // Not require_login(), which sends an account with unanswered
 
 if (!details::owes($USER)) {
     // Nothing to answer: staff, an account that has answered already, or the switch is off.
+    \local_ignite_signup\finish::answered_again();
     redirect(core_login_get_return_url());
 }
 

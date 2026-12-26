@@ -25,6 +25,9 @@ final class provider_login {
     /** Moodle's page that finishes an outside sign-in. */
     public const SCRIPT = '/auth/oauth2/login.php';
 
+    /** Moodle's page that Google and Microsoft send people back to. */
+    private const BACK = '/admin/oauth2callback.php';
+
     /** Marks the login page a turned-back person lands on, so that it can say why. */
     public const NOTICE = 'ignitesharedemail';
 
@@ -114,7 +117,7 @@ final class provider_login {
      * is signed in goes to Home, and everyone else to a fresh login page that asks them to choose again.
      */
     public static function stale_button(\core\hook\after_config $hook): void {
-        global $SCRIPT, $SESSION;
+        global $SCRIPT;
         if (($SCRIPT ?? '') !== self::SCRIPT) {
             return;
         }
@@ -125,7 +128,25 @@ final class provider_login {
         if (isloggedin() && !isguestuser()) {
             redirect(new \moodle_url('/'));
         }
-        $SESSION->logininfomsg = get_string('provider_again', 'local_ignite_signup');
+        self::choose_again();
+    }
+
+    /**
+     * Hook: the start of every page. Someone who pressed No at Google or Microsoft, or was turned away there, comes back
+     * with a code such as "access_denied", which Moodle showed as it was. The login page asks them to choose again.
+     */
+    public static function turned_away(\core\hook\after_config $hook): void {
+        global $SCRIPT;
+        if (($SCRIPT ?? '') === self::BACK && (!isloggedin() || isguestuser()) && optional_param('error', '', PARAM_RAW) !== '') {
+            self::choose_again();
+        }
+    }
+
+    /** Ends the request at a fresh login page. */
+    private static function choose_again(): void {
+        global $SESSION;
+        unset($SESSION->loginerrorcode);
+        $SESSION->loginerrormsg = get_string('provider_again', 'local_ignite_signup');
         redirect(new \moodle_url('/login/index.php'));
     }
 
