@@ -30,6 +30,7 @@ $string['details_parentrelationship_missing'] = 'Please choose one.';
 $string['details_parentemail_missing'] = 'Please enter a parent or guardian\'s email.';
 $string['details_parentemail_invalid'] = 'Please check this email address.';
 $string['details_school_hint'] = 'Homeschool or none is okay';
+$string['agreements_missed'] = 'Check this box to continue.';
 $string['provider_signup'] = 'Sign Up with {$a}';
 $string['provider_sharedemail'] = 'More than one account uses that email address. Please log in with your own username and password.';
 $string['privacy:metadata'] = 'This plugin stores no personal data of its own. Accounts are stored by Moodle core.';

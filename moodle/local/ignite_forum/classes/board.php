@@ -296,6 +296,13 @@ final class board {
         return class_exists(\local_ignite_comments\thread::class) ? \local_ignite_comments\thread::tags() : [];
     }
 
+    /** Whether someone is a co-founder: their name carries that tag, which only staff can give. */
+    public static function founder(int $userid): bool {
+        global $DB;
+        $username = $userid ? (string)$DB->get_field('user', 'username', ['id' => $userid]) : '';
+        return $username !== '' && strcasecmp(self::tags()[mb_strtolower($username, 'UTF-8')] ?? '', 'Co-Founder') === 0;
+    }
+
     public static function picture(\stdClass $user): string {
         global $PAGE;
         $picture = new \user_picture($user);

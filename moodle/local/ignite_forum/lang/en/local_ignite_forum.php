@@ -34,7 +34,6 @@ $string['standing_team'] = 'Pick a team Campfire first, then you can post. Your 
 // What a writer reads beside a post that others cannot see.
 $string['reason_plain'] = 'Something in it is not safe to share here. Change it and send it again.';
 $string['reason_waiting'] = 'An Ignite adult will read this one first.';
-$string['reason_reported'] = 'An Ignite adult is taking a look at this post. It stays hidden until they are done.';
 $string['reason_kept'] = 'An Ignite adult read this post and kept it hidden.';
 $string['stuck_service'] = 'Sol could not be reached after several tries.';
 $string['stuck_budget'] = 'Sol\'s budget for this month is spent.';
@@ -92,13 +91,11 @@ $string['messageprovider:waiting'] = 'Something in Campfire waits for an adult';
 $string['messageprovider:serious'] = 'Something serious in Campfire waits for an adult';
 $string['notice_reply'] = '{$a->name} replied to "{$a->title}"';
 $string['notice_sentback'] = 'Your post needs a small change';
-$string['notice_sentback_body'] = 'Sol read your post in Campfire before anyone else could see it. Change it and send it again.';
+$string['notice_sentback_body'] = 'Sol read your post in Campfire, and only you can see it for now. Change it and send it again.';
 $string['notice_paused'] = 'Posting in Campfire is off for now';
 $string['notice_paused_body'] = 'An Ignite adult needs to look at something you wrote before you can post again. You can still read everything.';
 $string['notice_cared'] = 'We read what you wrote';
 $string['notice_cared_body'] = 'Only you and Ignite\'s adults can see this post.';
-$string['notice_review'] = 'An Ignite adult is taking a look at your post';
-$string['notice_review_body'] = 'It is hidden until they are done. You do not need to do anything.';
 $string['notice_shown'] = 'Your post is up';
 $string['notice_shown_body'] = 'An Ignite adult read your post in Campfire and it is up for everyone.';
 $string['notice_kept'] = 'Your post stays hidden';
@@ -124,6 +121,9 @@ $string['topic_homework'] = 'Homework';
 $string['topic_wins'] = 'Wins';
 $string['topic_advice'] = 'Advice';
 $string['topic_random'] = 'Random';
+
+// What Sol is told about a post that someone reported.
+$string['sol_reported'] = 'Someone reported this post: {$a}';
 
 // Above the choices of a poll, where Sol or an adult reads the post as text.
 $string['poll_choices'] = 'The post has a poll with these choices:';
@@ -188,7 +188,7 @@ $string['ui_report_private'] = 'It shares or asks for something private';
 $string['ui_report_unsafe'] = 'It feels unsafe or makes me uncomfortable';
 $string['ui_report_photo'] = 'Their photo is not okay';
 $string['ui_report_send'] = 'Send Report';
-$string['ui_reported'] = 'Thanks for telling us. It is hidden now, and an Ignite adult will take a look. We never say who reported it.';
+$string['ui_reported'] = 'Thanks for telling us. Sol will take a look. We never say who reported it.';
 $string['ui_reported_photo'] = 'Thanks for telling us. Their photo is hidden now, and an Ignite adult will take a look. We never say who reported it.';
 $string['ui_held'] = 'Sol is reading this. Everyone will see it in a minute or two.';
 $string['ui_held_staff'] = 'Waiting for Sol. Nobody else can see this yet.';

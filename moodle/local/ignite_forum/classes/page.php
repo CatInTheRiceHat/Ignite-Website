@@ -209,7 +209,9 @@ final class page {
             $buttons = '';
             if ($userid === (int)$USER->id) {
                 $buttons = '<p class="ignite-forum__soft">' . self::text('notyourown') . '</p>';
-            } else if (in_array($flag->kind, ['urgent', 'serious', 'unsure', 'report'], true)) {
+            } else if (in_array($flag->kind, ['urgent', 'serious', 'unsure', 'report'], true)
+                    // A co-founder's post stays up when it is reported, so there is nothing to show or keep hidden.
+                    && !($flag->kind === 'report' && $post && $post->state === 'visible')) {
                 $show = static fn(bool $main): string => self::button('show', (int)$flag->postid, self::text('act_show'), $main);
                 $keep = static fn(bool $main): string => self::button('keep', (int)$flag->postid, self::text('act_keep'), $main);
                 // For the two kinds that may put someone at risk, keeping the post hidden is the button that stands out.

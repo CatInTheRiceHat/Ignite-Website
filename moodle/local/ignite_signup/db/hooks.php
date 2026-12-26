@@ -24,4 +24,7 @@ $callbacks = [
     // The login page's button goes above its form.
     ['hook' => \core\hook\output\before_footer_html_generation::class,
         'callback' => '\local_ignite_signup\provider_login::login_page'],
+    // A box left unchecked on the agreements page is pointed out on the spot.
+    ['hook' => \core\hook\output\before_footer_html_generation::class,
+        'callback' => '\local_ignite_signup\agreements::missed_boxes'],
 ];

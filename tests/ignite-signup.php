@@ -707,7 +707,7 @@ namespace {
     $login = \local_ignite_signup\provider_login::class;
     $callbacks = [];
     require PLUGIN . '/db/hooks.php';
-    check(count($callbacks) === 6 && $callbacks[0]['priority'] > 100 &&
+    check(count($callbacks) === 7 && $callbacks[0]['priority'] > 100 &&
         !array_filter($callbacks, static fn(array $one): bool => !is_callable(ltrim($one['callback'], '\\'))),
         'every hook names code that exists, and the one after a sign-in runs before the launch gate');
     /** Finish a sign-in: where the person is sent, or null when they are let through. */
@@ -817,6 +817,20 @@ namespace {
         'the login page, and no other, gets the script that moves its button above the form');
     world::$providers = null;
     check($footer('login-index') === '', 'and not while that sign-in method is off');
+
+    // The agreements page points out a box left unchecked.
+    world::$providers = [];
+    $boxes = static function (string $pagetype) use ($agreements): string {
+        global $PAGE;
+        $PAGE->pagetype = $pagetype;
+        $hook = new \core\hook\output\before_footer_html_generation();
+        $agreements::missed_boxes($hook);
+        return $hook->html;
+    };
+    check(str_contains($boxes('admin-tool-policy-index'), 'Check this box to continue.') && $boxes('login-signup') === '' &&
+        $boxes('admin-tool-policy-view') === '', 'the agreements page, and no other, says which box was left unchecked');
+    check(str_contains(file_get_contents(PLUGIN . '/styles.css'), '#agreedocsform input[name="cancel"] { display: none; }'),
+        'the agreements page shows no Cancel button');
 
     // The settings page and the plugin's description of itself.
     $hassiteconfig = true;

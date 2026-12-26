@@ -13,7 +13,7 @@ use local_ignite_forum\guard;
 
 defined('MOODLE_INTERNAL') || die();
 
-/** Report a post to the adults. */
+/** Report a post. Sol reads it again, and an adult does when Sol does not clear it. */
 final class report extends external_api {
     public static function execute_parameters(): external_function_parameters {
         return new external_function_parameters([

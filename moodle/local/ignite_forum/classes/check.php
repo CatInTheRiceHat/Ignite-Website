@@ -28,17 +28,22 @@ final class check {
     public static function run(\stdClass $work): array {
         global $DB;
         $post = $DB->get_record('local_ignite_forum', ['id' => $work->itemid]);
-        if (!$post || $post->state !== 'held') {
+        // Someone reported it, and Sol reads it again. A co-founder's post is still up then; every other one waits out of sight.
+        $asked = $post ? guard::asked((int)$post->id) : null;
+        $up = $asked && $post->state === 'visible';
+        if (!$post || ($post->state !== 'held' && !$up)) {
             return ['state' => 'done', 'note' => 'gone'];
         }
         $parent = $post->parent ? $DB->get_record('local_ignite_forum', ['id' => $post->parent], 'id, title, content') : null;
         $reply = \local_ignite_sol\client::ask(['mode' => 'community',
             'work' => \local_ignite_sol\text::clip(board::text($post), \local_ignite_sol\reader::TEXT),
             'selection' => $parent ? \local_ignite_sol\text::clip(board::text($parent), \local_ignite_sol\client::LIMITS['selection']) : '',
-            'place' => ['course' => 'Ignite Hub', 'section' => '', 'activity' => get_string('title', 'local_ignite_forum'),
+            'place' => ['course' => 'Ignite Hub',
+                // One of our own sentences, never the words of the person who reported it.
+                'section' => $asked ? get_string('sol_reported', 'local_ignite_forum', $asked->note) : '', 'activity' => get_string('title', 'local_ignite_forum'),
                 'activityType' => 'forum', 'graded' => false, 'content' => '', 'rubric' => '']]);
         // Deleted, or settled by an adult, while Sol was reading.
-        if ($DB->get_field('local_ignite_forum', 'state', ['id' => $post->id]) !== 'held') {
+        if ($DB->get_field('local_ignite_forum', 'state', ['id' => $post->id]) !== $post->state) {
             return ['state' => 'done', 'note' => 'gone', 'reply' => $reply];
         }
         if ($reply['status'] !== 'ok' || !in_array($reply['verdict'], ['approve', 'revise', 'person'], true)) {
@@ -48,6 +53,10 @@ final class check {
         $reason = $reply['answer'] !== '' ? $reply['answer'] : get_string('reason_plain', 'local_ignite_forum');
         $result = ['state' => 'done', 'note' => '', 'verdict' => 'revise', 'feedback' => $reason, 'concern' => $reply['concern'],
             'checks' => $work->checks + 1, 'reply' => $reply];
+        if ($up && ($reply['verdict'] !== 'approve' || $reply['concern'] === 'urgent' || in_array($reply['flag'] ?? '', self::SERIOUS, true))) {
+            guard::pass($post);
+            return $result;
+        }
         // Someone in danger comes before everything else, and what is serious comes before the verdict.
         if ($reply['concern'] === 'urgent') {
             $country = (string)$DB->get_field('user', 'country', ['id' => $post->userid]);

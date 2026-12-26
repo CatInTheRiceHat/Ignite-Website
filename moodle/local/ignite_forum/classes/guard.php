@@ -54,26 +54,36 @@ final class guard {
     private static function place(\stdClass $post, string $state, ?string $reason): void {
         global $DB;
         $DB->update_record('local_ignite_forum', (object)['id' => $post->id, 'state' => $state, 'reason' => $reason, 'timemodified' => time()]);
+        // Where the post ends up answers the report Sol was reading. One that goes to an adult takes the report along.
+        if ($state === 'review') {
+            $DB->set_field('local_ignite_forum_flag', 'kind', 'report', ['postid' => (int)$post->id, 'kind' => 'asked', 'timesettled' => 0]);
+        } else if ($state !== 'held') {
+            $DB->set_field('local_ignite_forum_flag', 'timesettled', time(), ['postid' => (int)$post->id, 'kind' => 'asked', 'timesettled' => 0]);
+        }
     }
 
-    /** Note something about a post. All but 'blocked', which only counts, wait for an adult. */
+    /** Note something about a post. All wait for an adult but 'blocked', which only counts, and 'asked', a report that Sol is reading. */
     private static function raise(string $kind, \stdClass $post, string $note = '', int $byid = 0): void {
         global $DB;
         $now = time();
         $DB->insert_record('local_ignite_forum_flag', (object)['postid' => (int)$post->id, 'userid' => (int)$post->userid, 'kind' => $kind,
             'note' => $note, 'byid' => $byid, 'reminded' => 0, 'timecreated' => $now, 'timesettled' => $kind === 'blocked' ? $now : 0, 'settledby' => 0]);
-        if ($kind !== 'blocked') {
+        if (!in_array($kind, ['blocked', 'asked'], true)) {
             notify::waiting($kind, $post);
         }
     }
 
     /** Sol read it and it is fine. A quiet worry is passed on without holding the post back. */
     public static function approve(\stdClass $post, bool $worry = false): void {
+        $asked = self::asked((int)$post->id);
         self::place($post, 'visible', null);
         if ($worry) {
             self::raise('worry', $post);
         }
-        notify::reply($post);
+        // Others heard about a reported reply when it first went up.
+        if (!$asked) {
+            notify::reply($post);
+        }
     }
 
     /** Sol sent it back. The writer reads why and can fix it. The third one in a week pauses them. */
@@ -121,15 +131,31 @@ final class guard {
         $post = $DB->get_record('local_ignite_forum', ['id' => $postid]);
         if ($post && $post->state === 'held') {
             self::unsure($post, get_string(in_array($code, ['service', 'budget', 'off'], true) ? 'stuck_' . $code : 'stuck_refused', 'local_ignite_forum'));
+        } else if ($post && self::asked($postid)) {
+            self::pass($post);
         }
     }
 
+    /** The report about a post that Sol is reading now, or null. */
+    public static function asked(int $postid): ?\stdClass {
+        global $DB;
+        return $DB->get_record('local_ignite_forum_flag', ['postid' => $postid, 'kind' => 'asked', 'timesettled' => 0]) ?: null;
+    }
+
+    /** Sol did not clear a report about a co-founder's post, so an adult hears of it. The post stays up. */
+    public static function pass(\stdClass $post): void {
+        global $DB;
+        $DB->set_field('local_ignite_forum_flag', 'kind', 'report', ['postid' => (int)$post->id, 'kind' => 'asked', 'timesettled' => 0]);
+        notify::waiting('report', $post);
+    }
+
     /**
-     * Someone reported a post. It is hidden from that moment until an adult has looked, and its writer is not told who
-     * did it. A report about the writer's photo leaves the post up and shows their initials instead.
+     * Someone reported a post. Sol reads it again, knowing why it was reported, and an adult hears of it only when Sol does
+     * not clear it. Until then nobody else sees the post, but a co-founder's stays up. Its writer is not told who did it.
+     * Sol cannot see photos, so a report about the writer's photo goes to an adult and shows their initials until then.
      */
     public static function report(\stdClass $post, string $why): void {
-        global $USER;
+        global $DB, $USER;
         board::require_enter();
         $me = (int)$USER->id;
         if (!in_array($why, self::WHY, true) || (int)$post->userid === $me || !(int)$post->userid || (int)(self::member($me)->noreport ?? 0)) {
@@ -145,15 +171,24 @@ final class guard {
             self::raise('photo', $post, $note, $me);
             return;
         }
-        self::place($post, 'review', get_string('reason_reported', 'local_ignite_forum'));
-        self::raise('report', $post, $note, $me);
-        notify::mine((int)$post->userid, 'review', (int)$post->id);
+        // One report at a time, and one from each person about the same words: Sol has read those already.
+        if ($DB->record_exists_select('local_ignite_forum_flag', "postid = :postid AND kind IN ('asked', 'report') AND (timesettled = 0 OR (byid = :me AND timecreated >= :edited))",
+                ['postid' => (int)$post->id, 'me' => $me, 'edited' => (int)$post->timeedited])) {
+            return;
+        }
+        $transaction = $DB->start_delegated_transaction();
+        if (!board::founder((int)$post->userid)) {
+            self::place($post, 'held', null);
+        }
+        self::raise('asked', $post, $note, $me);
+        check::queue(board::find((int)$post->id));
+        $transaction->allow_commit();
     }
 
     /** What waits for an adult, the most serious first and then the oldest. */
     public static function waiting(): array {
         global $DB;
-        $rows = $DB->get_records('local_ignite_forum_flag', ['timesettled' => 0], 'timecreated, id');
+        $rows = $DB->get_records_select('local_ignite_forum_flag', "timesettled = 0 AND kind <> 'asked'", [], 'timecreated, id');
         uasort($rows, static fn(\stdClass $a, \stdClass $b): int => [!in_array($a->kind, self::CLOCK, true), (int)$a->timecreated, (int)$a->id]
             <=> [!in_array($b->kind, self::CLOCK, true), (int)$b->timecreated, (int)$b->id]);
         return $rows;
