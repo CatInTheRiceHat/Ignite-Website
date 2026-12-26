@@ -124,7 +124,7 @@ for (const carousel of document.querySelectorAll('.hearth-carousel')) {
         if (sure.returnValue !== 'yes') {
             return;
         }
-        const fields = Object.entries({ firstjoin: 1, [joining.name]: joining.value }).map(([name, value]) =>
+        const fields = Object.entries({ [carousel.dataset.answer]: 1, [joining.name]: joining.value }).map(([name, value]) =>
             Object.assign(document.createElement('input'), { type: 'hidden', name, value }));
         joining.form.append(...fields);
         joining.form.submit();

@@ -22,8 +22,8 @@ final class reminder {
     public const WAIT = 86400;
     /** Someone seen this recently may be answering right now. */
     public const QUIET = 3600;
-    /** The most that go out in one run, and how many refusals in a row mean the mail server is down. */
-    public const AT_ONCE = 25;
+    /** One goes out in each run, and the task runs every minute. This many refusals in a row mean the mail server is down. */
+    public const AT_ONCE = 1;
     public const GIVE_UP = 3;
 
     /** Send the reminders that are due. Returns how many went out. */

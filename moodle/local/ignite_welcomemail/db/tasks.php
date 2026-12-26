@@ -5,5 +5,5 @@ defined('MOODLE_INTERNAL') || die();
 
 $tasks = [[
     'classname' => '\local_ignite_welcomemail\task\finish', 'blocking' => 0,
-    'minute' => '*/10', 'hour' => '*', 'day' => '*', 'month' => '*', 'dayofweek' => '*',
+    'minute' => '*', 'hour' => '*', 'day' => '*', 'month' => '*', 'dayofweek' => '*',
 ]];

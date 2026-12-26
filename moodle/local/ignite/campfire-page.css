@@ -26,6 +26,10 @@
     /* Keep the card centered below the Moodle navigation. */
     min-height: calc(100svh - 9rem);
 }
+/* The way back for someone who opened the chooser to change teams. */
+.campfire-chooser-screen:has(.campfire-chooser-keep) .hearth-carousel { min-height: calc(100svh - 12rem); }
+.campfire-chooser-keep { margin: 1rem 0 0; text-align: center; }
+.campfire-chooser-keep a, .campfire-chooser-keep a:hover { color: #fff; font-weight: 700; font-size: 1.125rem; text-decoration: underline; }
 .campfire-chooser-screen .hearth-carousel__controls button {
     color: white;
     text-shadow: 0 1px 3px #15101b;

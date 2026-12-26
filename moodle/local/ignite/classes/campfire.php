@@ -190,6 +190,7 @@ final class campfire {
                 'photo' => fuse::art((int)self::period(time())->format('Ym'), true)] : null,
             'timeleft' => self::timeleft($standings['rolloverseconds']), 'rolloverseconds' => $standings['rolloverseconds'],
             'fires' => $fires, 'contribution' => $contribution, 'learnurl' => $standings['learnurl'],
+            'changeurl' => (new \moodle_url('/local/ignite/passport.php', ['change' => 1]))->out(false),
             'feed' => $standings['feed'], 'hasfeed' => (bool)$standings['feed']];
     }
 }

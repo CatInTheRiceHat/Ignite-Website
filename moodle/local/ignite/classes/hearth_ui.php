@@ -50,17 +50,26 @@ final class hearth_ui {
         return $cards;
     }
 
-    /** Preview the available Campfires in reading order, using their stable membership IDs. */
-    public static function preview_slides(array $available): array {
+    /**
+     * Preview the available Campfires in reading order, using their stable membership IDs. For someone changing teams
+     * their own comes last, so the card in front is one they can join.
+     */
+    public static function preview_slides(array $available, ?\stdClass $current = null): array {
         global $OUTPUT;
         $ids = campfire::ids();
         $slides = [];
-        foreach (['forgelings', 'candlelings', 'lanternlings'] as $team) {
+        $order = ['forgelings', 'candlelings', 'lanternlings'];
+        $own = $current ? array_search((int)$current->id, array_map('intval', $ids), true) : false;
+        if ($own !== false) {
+            $after = array_search($own, $order, true) + 1;
+            $order = array_merge(array_slice($order, $after), array_slice($order, 0, $after));
+        }
+        foreach ($order as $team) {
             $id = $ids[$team] ?? null;
             if (!isset($available[$id])) {
                 continue;
             }
-            $slides[] = ['id' => $id, 'team' => $team, 'name' => $available[$id]->name,
+            $slides[] = ['id' => $id, 'team' => $team, 'name' => $available[$id]->name, 'yours' => $team === $own,
                 'description' => get_string('preview_' . $team, 'local_ignite'),
                 'art' => $OUTPUT->image_url('campfire/' . $team, 'local_ignite')->out(false),
                 'artlarge' => $OUTPUT->image_url('campfire/' . $team . '-large', 'local_ignite')->out(false),

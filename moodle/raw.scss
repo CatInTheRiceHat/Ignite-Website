@@ -508,11 +508,12 @@ body { overscroll-behavior: none; }
 
 // Boost 5.2 authentication: centered cards with native form controls.
 #page-login-index,
+#page-login-forgot_password,
 #page-login-signup {
     // public/backgrounds/Fall.jpg, hosted on Moodle alongside this theme.
     #page {
         background: $ignite-catalog-cream url("https://learn.ignitefindyourfire.org/ignite-assets/fall-0ec361cf735c.jpg") center / cover no-repeat;
-        // Both screens keep the same crop when their forms need to scroll.
+        // Every screen keeps the same crop when their forms need to scroll.
         background-attachment: fixed;
     }
 
@@ -525,7 +526,7 @@ body { overscroll-behavior: none; }
     // Bootstrap's desktop display utility otherwise restores the split panel.
     .login-layout-left { display: none !important; }
 
-    // No Moodle footer on these two screens: "You are not logged in", the data retention and mobile app
+    // No Moodle footer on these screens: "You are not logged in", the data retention and mobile app
     // links, "Powered by Moodle", and the round ? button that opens the same list on a wide screen.
     #page-footer { display: none; }
 
@@ -890,6 +891,62 @@ body { overscroll-behavior: none; }
 
         > * { justify-content: center; }
         .help-icon { margin-inline-end: 0 !important; }
+    }
+}
+
+// Forgot Password and the steps after it (email sent, new password, an old link) are one Moodle page.
+// authentication.html adds its title and the "or" between the two boxes.
+#page-login-forgot_password {
+    .login-container > [role="main"]::before {
+        content: "";
+        display: block;
+        width: 7rem;
+        height: 7rem;
+        margin: 0 auto 1.5rem;
+        background: url("https://ignitefindyourfire.org/mascots/Logo.png") center / contain no-repeat;
+    }
+
+    #ignite-reset-title { margin-bottom: .75rem; font-size: 2rem; text-align: center; }
+
+    .generalbox {
+        padding-block: 0 !important;
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+
+    // Moodle's section headings repeat the label of the box under them. Its lines between sections go too.
+    .mform > fieldset > .d-flex,
+    .mform hr { display: none !important; }
+    .mform > fieldset { margin: 0; padding: 0; border: 0; }
+
+    // Labels sit above boxes as wide as the card, like on Log In.
+    .mform .fitem > [class*="col-"] { flex: 0 0 100%; width: 100%; max-width: 100%; }
+    .mform .femptylabel > .col-form-label,
+    #fitem_id_username.femptylabel { display: none !important; }
+    .mform .col-form-label { padding-bottom: .5rem !important; }
+    .mform .form-control { width: 100%; background-color: #f8f9fa; }
+
+    .login-separator { margin-block: 1.5rem; }
+
+    #id_submit,
+    .continuebutton .btn,
+    #fgroup_id_buttonar .btn { width: 100%; min-height: 3rem; border-radius: .75rem; }
+    #fitem_id_submit { margin: 1.5rem calc(-.5 * var(--bs-gutter-x)) 0 !important; }
+    #fgroup_id_buttonar .felement > .w-100 > .d-flex { gap: 1rem; }
+    #fgroup_id_buttonar .fitem { flex-basis: 100%; margin: 0 !important; }
+
+    // Cancel is outlined, like Log In under Create Account.
+    #id_cancel {
+        --bs-btn-color: #{$ignite-catalog-orange};
+        --bs-btn-bg: #fff;
+        --bs-btn-border-color: #{$ignite-catalog-orange};
+        --bs-btn-hover-color: #{$ignite-catalog-orange-dark};
+        --bs-btn-hover-bg: #fff;
+        --bs-btn-hover-border-color: #{$ignite-catalog-orange-dark};
+        --bs-btn-active-color: #{$ignite-catalog-orange-dark};
+        --bs-btn-active-bg: #fff;
+        --bs-btn-active-border-color: #{$ignite-catalog-orange-dark};
+        --bs-btn-focus-shadow-rgb: 240, 123, 42;
     }
 }
 

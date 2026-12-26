@@ -1,4 +1,5 @@
 <section class="campfire-chooser-screen" aria-labelledby="campfire-chooser-title">
     <h1 id="campfire-chooser-title" class="visually-hidden">{{#str}}campfireintrotitle, local_ignite{{/str}}</h1>
     {{> local_ignite/hearth_carousel}}
+    {{#leaving}}<p class="campfire-chooser-keep"><a href="{{keepurl}}">{{#str}}keepteam, local_ignite{{/str}}</a></p>{{/leaving}}
 </section>

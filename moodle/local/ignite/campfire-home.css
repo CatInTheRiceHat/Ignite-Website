@@ -115,6 +115,8 @@
 .camp-figures > div + div { padding-inline-start: 2.25rem; border-inline-start: 3px solid var(--accent); }
 .camp-figures dd { margin: 0; color: var(--deep); font: 700 clamp(1.9rem, 3.4vw, 2.6rem)/1.1 Poppins, sans-serif; font-variant-numeric: tabular-nums; }
 .camp-figures dt { margin-top: .15rem; font-weight: 400; }
+.camp-change { display: inline-block; margin-top: 1.5rem; font-weight: 700; }
+.camp-home .camp-change, .camp-home .camp-change:hover { color: var(--deep); text-decoration: underline; }
 
 /* The three campfires burn at night whatever the page's backdrop. */
 .camp-fires {

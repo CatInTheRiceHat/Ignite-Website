@@ -8,10 +8,9 @@ $return = \local_ignite\hearth_ui::return_url(optional_param('returnurl', '', PA
 $selected = optional_param('hearthid', 0, PARAM_INT);
 $confirm = optional_param('confirm', 0, PARAM_BOOL);
 $current = \local_ignite\houses::get_current();
-if (\local_ignite\houses::settled($current)) {
-    // Joining is final, also for a chooser that was still open in another tab.
-    redirect(new moodle_url(\local_ignite\access::enabled('passport') ? '/local/ignite/passport.php' : '/local/ignite/index.php'),
-        get_string('teamfinal', 'local_ignite', $current->name), null, \core\output\notification::NOTIFY_INFO);
+if ($current && $_SERVER['REQUEST_METHOD'] !== 'POST' && \local_ignite\access::enabled('passport')) {
+    // A member changes teams on the Campfire page.
+    redirect(new moodle_url('/local/ignite/passport.php', ['change' => 1]));
 }
 $available = \local_ignite\houses::available();
 $challenge = \local_ignite\challenges::current();

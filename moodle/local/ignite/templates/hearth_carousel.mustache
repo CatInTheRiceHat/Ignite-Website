@@ -1,4 +1,4 @@
-<div class="hearth-carousel" role="region" aria-label="{{#str}}browsehearths, local_ignite{{/str}}">
+<div class="hearth-carousel" role="region" data-answer="{{#leaving}}confirm{{/leaving}}{{^leaving}}firstjoin{{/leaving}}" aria-label="{{#str}}browsehearths, local_ignite{{/str}}">
     <div class="hearth-carousel__viewport" tabindex="0" role="group" aria-label="{{#str}}browsehearths, local_ignite{{/str}}">
         {{#slides}}
         <article class="hearth-slide hearth-slide--{{team}}" aria-labelledby="hearth-preview-{{team}}"
@@ -19,7 +19,8 @@
                 </div>
                 <form method="post" action="{{action}}">
                     <input type="hidden" name="sesskey" value="{{sesskey}}">
-                    <button type="submit" class="hearth-slide__join" name="hearthid" value="{{id}}">{{#str}}joinhearthpreview, local_ignite, {{name}}{{/str}}</button>
+                    {{#yours}}<button type="button" class="hearth-slide__join" disabled>{{#str}}yourcampfire, local_ignite{{/str}}</button>{{/yours}}
+                    {{^yours}}<button type="submit" class="hearth-slide__join" name="hearthid" value="{{id}}">{{#str}}joinhearthpreview, local_ignite, {{name}}{{/str}}</button>{{/yours}}
                 </form>
             </div>
         </article>
@@ -38,7 +39,7 @@
 {{! Join opens this box. Without scripting, the chooser page asks on a page of its own. }}
 <dialog class="hearth-sure" aria-labelledby="hearth-sure-title" aria-describedby="hearth-sure-words">
     <h2 id="hearth-sure-title">{{#str}}ballot_sure, local_ignite{{/str}}</h2>
-    <p id="hearth-sure-words"><span></span> <u>{{#str}}joinfinal, local_ignite{{/str}}</u></p>
+    <p id="hearth-sure-words"><span></span> <span class="hearth-sure__note">{{#leaving}}{{#str}}changesure, local_ignite, {{leaving}}{{/str}}{{/leaving}}{{^leaving}}{{#str}}joinlater, local_ignite{{/str}}{{/leaving}}</span></p>
     <form method="dialog">
         <button value="" class="hearth-sure__back">{{#str}}ballot_goback, local_ignite{{/str}}</button>
         <button value="yes"></button>

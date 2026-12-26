@@ -193,8 +193,10 @@ namespace {
     $remind = static function(): void { (new \local_ignite_welcomemail\task\finish())->execute(); };
     $stopped(2); world::$finish = false; $remind();
     check(world::$sent === [] && world::$preferences === [], 'the reminder: switched off, nobody gets one');
-    $stopped(2); $remind(); $remind();
-    check(world::to() === ['p11@example.test', 'p12@example.test'], 'the reminder: each person gets one, and a second run sends nothing more');
+    $stopped(2); $remind();
+    check(world::to() === ['p11@example.test'], 'the reminder: one email goes out in each run');
+    $remind(); $remind();
+    check(world::to() === ['p11@example.test', 'p12@example.test'], 'the reminder: each person gets one, and later runs send nothing more');
     $mail = world::$sent[0];
     check($mail['subject'] === 'You’re almost in! Finish your Ignite account' && str_contains($mail['text'], 'Hi Ada,')
         && str_contains($mail['html'], 'href="https://hub.test/my/"') && !str_contains($mail['html'] . $mail['text'], '{{')
@@ -208,12 +210,10 @@ namespace {
     $stopped(2); world::$users[11]->email = 'not-an-address'; $remind();
     check(world::to() === ['p12@example.test'], 'the reminder: a broken address is passed over');
     $stopped(3); world::$refusefor = ['p11@example.test']; $remind();
-    $first = world::to(); world::$refusefor = []; $remind();
-    check($first === ['p12@example.test', 'p13@example.test'] && count(world::$sent) === 3, 'the reminder: one refused address holds up nobody and is tried again later');
+    $first = world::to(); world::$refusefor = []; $remind(); $remind();
+    check($first === ['p12@example.test'] && world::to() === ['p12@example.test', 'p11@example.test', 'p13@example.test'], 'the reminder: one refused address holds up nobody and is tried again later');
     $stopped(9); world::$refuse = true; $remind();
     check(array_filter(world::$preferences) === [], 'the reminder: while the mail server is down nobody is marked as reminded');
-    $stopped(30); $remind();
-    check(count(world::$sent) === 25, 'the reminder: at most 25 go out in one run');
 
     if (($argv[1] ?? '') === '--preview' && is_dir($argv[2] ?? '')) {
         file_put_contents($argv[2] . '/student-welcome.html', mail::compose('student', ['first_name' => 'Elaine', 'dashboard_link' => 'https://learn.ignitefindyourfire.org/my/'])['html']);

@@ -2,8 +2,9 @@
 <script>
 (() => {
     const isSignup = document.body.id === 'page-login-signup';
+    const isReset = document.body.id === 'page-login-forgot_password';
     // Finish Your Account (local_ignite_signup) shares only the seasonal background below.
-    if (!isSignup && !['page-login-index', 'page-local-ignite_signup-details'].includes(document.body.id)) return;
+    if (!isSignup && !isReset && !['page-login-index', 'page-local-ignite_signup-details'].includes(document.body.id)) return;
 
     const backgrounds = __IGNITE_SEASONAL_BACKGROUNDS__;
     const page = document.getElementById('page');
@@ -31,6 +32,21 @@
         document.addEventListener('visibilitychange', () => {
             if (!document.hidden) updateSeason();
         });
+    }
+
+    // Forgot Password: Moodle prints no title on any of its steps. The first step asks for a username
+    // or an email address, so "or" stands between the two boxes, drawn like the one on Log In.
+    const top = isReset ? document.getElementById('maincontent') : null;
+    if (top && !document.getElementById('ignite-reset-title')) {
+        const title = document.createElement('h1');
+        title.id = 'ignite-reset-title';
+        title.textContent = 'Reset Password';
+        top.after(title);
+
+        const or = document.createElement('div');
+        or.className = 'login-separator';
+        or.textContent = 'or';
+        document.getElementById('id_searchbyemail')?.before(or);
     }
 
     // Pre-launch lock: until launch, students see the announcement and its countdown, and can
