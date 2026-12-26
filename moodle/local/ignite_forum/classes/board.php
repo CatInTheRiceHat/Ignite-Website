@@ -18,13 +18,18 @@ final class board {
     /** Posts and replies one student may write or change in an hour. Each one is a check by Sol. */
     public const HOURLY = 15;
     /**
-     * The forum has two rooms that never see each other: high schoolers in one, college students and adults in the other.
-     * The answer to the Grade question on the account decides, and any other answer opens neither.
+     * The forum has two rooms that never see each other: high schoolers in one, college students in the other. The answer to
+     * the Grade question on the account decides. "Adult" can no longer be picked, but older accounts still have it.
      */
     public const ROOMS = [
         'high' => ['9th Grade', '10th Grade', '11th Grade', '12th Grade'],
         'adult' => ['College Freshman', 'College Sophomore', 'College Junior', 'College Senior', 'Adult (not in school)'],
     ];
+    /**
+     * Where everyone else is: middle schoolers, younger students and any other answer. It is no forum. They see the poll of
+     * the week and vote in it, and nobody writes there, so that younger students and older ones never talk to each other.
+     */
+    public const YOUNG = 'young';
     /** The tags a post can carry, in the order the page shows them. Each has its name in the language file, as topic_ and the code. */
     public const TOPICS = ['lms', 'homework', 'wins', 'advice', 'random'];
     /** The orders the list can come in. */
@@ -47,11 +52,11 @@ final class board {
              WHERE f.shortname = :field AND d.userid = :userid", ['field' => 'grade', 'userid' => $userid]));
     }
 
-    /** The room the signed-in person is in, or '' for none. Staff are in both: they get the one they ask for, or else the high school one. */
+    /** The room the signed-in person is in. Staff are in all of them: they get the one they ask for, or else the high school one. */
     public static function room(string $asked = ''): string {
         global $USER;
         if (self::staff()) {
-            return isset(self::ROOMS[$asked]) ? $asked : 'high';
+            return isset(self::ROOMS[$asked]) || $asked === self::YOUNG ? $asked : 'high';
         }
         $grade = self::grade((int)$USER->id);
         foreach (self::ROOMS as $room => $grades) {
@@ -59,7 +64,7 @@ final class board {
                 return $room;
             }
         }
-        return '';
+        return self::YOUNG;
     }
 
     /** The room a post is in, or '' when there is no such post. */
@@ -70,7 +75,12 @@ final class board {
 
     /** People come in by the grade on their account. Staff come in too. */
     public static function can_enter(): bool {
-        return self::enabled() && isloggedin() && !isguestuser() && self::room() !== '';
+        return self::can_poll() && isset(self::ROOMS[self::room()]);
+    }
+
+    /** Everyone with an account can vote in the poll of the week. */
+    public static function can_poll(): bool {
+        return self::enabled() && isloggedin() && !isguestuser();
     }
 
     public static function require_enter(): void {
@@ -221,6 +231,8 @@ final class board {
             $gone = $row->state === 'deleted';
             $author = $authors[$row->userid] ?? null;
             $mine = !$gone && (int)$row->userid === $me;
+            // Where there is only the poll, voting in it is all there is to do.
+            $forum = $row->room !== self::YOUNG;
             $tag = !$gone && $author ? ($tags[mb_strtolower((string)$author->username, 'UTF-8')] ?? '') : '';
             $dressed[$id] = [
                 'id' => (int)$row->id,
@@ -245,13 +257,13 @@ final class board {
                 'votes' => (int)$row->votes,
                 'voted' => isset($voted[$row->id]),
                 'replies' => (int)($counts[$row->id] ?? 0),
-                'canvote' => !$mine && $row->state === 'visible' && in_array($standing, ['', 'team'], true),
-                'canreply' => !$row->parent && $row->state === 'visible' && $standing === '',
-                'canreport' => !$mine && !$staff && $canreport && $row->state === 'visible',
+                'canvote' => $forum && !$mine && $row->state === 'visible' && in_array($standing, ['', 'team'], true),
+                'canreply' => $forum && !$row->parent && $row->state === 'visible' && $standing === '',
+                'canreport' => $forum && !$mine && !$staff && $canreport && $row->state === 'visible',
                 // What an adult has to look at stays as it is until they have.
                 'candelete' => !$gone && ($staff || ($mine && $row->state !== 'review')),
                 'canedit' => $mine && $standing === '' && in_array($row->state, ['visible', 'hidden'], true),
-                'canpin' => $staff && !$row->parent && $row->state === 'visible',
+                'canpin' => $staff && !$row->parent && $row->state === 'visible' && ($row->pinned || isset($polls[$id])),
                 'edited' => !$gone && (int)$row->timeedited > 0,
             ] + self::poll($polls[$id] ?? [], $picks, (int)($picked[$id] ?? 0), $row->state === 'visible' && in_array($standing, ['', 'team'], true), $mine || $staff);
         }
@@ -391,11 +403,15 @@ final class board {
         }
         $now = time();
         $staff = self::staff();
+        // What is pinned for the week is always a poll.
+        if ($staff && $pin && !$parentid && !$options) {
+            return ['status' => 'pollfew'];
+        }
         $room = self::room($room);
         // Replies go one level deep, under a post everyone in the room can see, and stay in that post's room.
         if ($parentid) {
             $parent = $DB->get_record('local_ignite_forum', ['id' => $parentid, 'parent' => 0, 'state' => 'visible'], 'id, room');
-            if (!$parent || (!$staff && $parent->room !== $room)) {
+            if (!$parent || $parent->room === self::YOUNG || (!$staff && $parent->room !== $room)) {
                 return ['status' => 'gone'];
             }
             $room = $parent->room;
@@ -413,8 +429,8 @@ final class board {
             check::queue(self::find($id));
         } else if ($pin && !$parentid) {
             self::pin(self::find($id), true);
-            // Everyone gets the prompt of the week. Each room has a copy of its own, so nobody reads the other room's answers.
-            foreach (array_diff(array_keys(self::ROOMS), [$room]) as $other) {
+            // Everyone gets the poll of the week. Each room has a copy of its own, so nobody reads the other room's answers.
+            foreach (array_diff([...array_keys(self::ROOMS), self::YOUNG], [$room]) as $other) {
                 $row->room = $other;
                 $copy = (int)$DB->insert_record('local_ignite_forum', $row);
                 self::set_poll($copy, $options);
@@ -453,6 +469,9 @@ final class board {
         }
         $id = (int)$post->id;
         $samepoll = $options === array_values(self::polls([$id])[$id] ?? []);
+        if ((int)$post->pinned && !$options && !$samepoll) {
+            return ['status' => 'pollfew'];
+        }
         $topic = !(int)$post->parent && in_array($topic, self::TOPICS, true) ? $topic : $post->topic;
         // Saved with the same words: nothing is checked again and nothing says "Edited". A tag is not the writer's own words, so it changes at once.
         if ($samepoll && $title === (string)$post->title && $content === (string)$post->content) {
@@ -480,10 +499,10 @@ final class board {
         return ['status' => 'ok', 'post' => self::dress([$id => self::find($id)])[$id]];
     }
 
-    /** Pin a post as its room's prompt of the week, in place of the one before, or unpin it. */
+    /** Pin a post with a poll as its room's poll of the week, in place of the one before, or unpin it. */
     public static function pin(\stdClass $post, bool $on): void {
         global $DB;
-        if (!self::staff() || (int)$post->parent || $post->state !== 'visible') {
+        if (!self::staff() || (int)$post->parent || $post->state !== 'visible' || ($on && !self::polls([(int)$post->id]))) {
             throw new \moodle_exception('notavailable', 'local_ignite_forum');
         }
         $DB->set_field('local_ignite_forum', 'pinned', 0, ['pinned' => 1, 'room' => $post->room]);
@@ -516,8 +535,7 @@ final class board {
     /** Vote in a post's poll, or move the vote to another choice. Everyone has one vote, the writer too. */
     public static function pick(\stdClass $post, int $optionid): array {
         global $DB, $USER;
-        self::require_enter();
-        if ($post->state !== 'visible' || !in_array(self::standing(), ['', 'team'], true)
+        if (!self::can_poll() || $post->state !== 'visible' || !in_array(self::standing(), ['', 'team'], true)
                 || !$DB->record_exists('local_ignite_forum_option', ['id' => $optionid, 'postid' => (int)$post->id])) {
             throw new \moodle_exception('notavailable', 'local_ignite_forum');
         }

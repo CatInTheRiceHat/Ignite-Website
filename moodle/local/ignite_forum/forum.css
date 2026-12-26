@@ -119,7 +119,7 @@ button.ignite-forum__choice:hover:enabled { background: #fff1e4; }
 .ignite-forum__choice--mine, .ignite-forum__choice[aria-pressed="true"] { border-color: #f07b2a; }
 .ignite-forum__poll-foot { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; min-height: 40px; }
 
-/* The prompt of the week is on top, and has an orange border. */
+/* The poll of the week is on top, and has an orange border. */
 .ignite-forum__over { display: table; margin: 1.75rem 0 -.9rem 1.25rem !important; padding: .2rem 1rem !important; position: relative; z-index: 1; border-radius: 2rem; background: #f07b2a; color: #fff; font: 700 1.0625rem/1.6 Poppins, system-ui, sans-serif; }
 .ignite-forum__over + .ignite-forum__card { padding-top: 1.75rem; border: 3px solid #f07b2a; }
 

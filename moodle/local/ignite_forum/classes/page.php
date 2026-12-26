@@ -9,7 +9,7 @@ defined('MOODLE_INTERNAL') || die();
 final class page {
     /** Words the page script shows, kept in the language file under these names with a ui_ prefix. */
     public const TEXT = ['start', 'title_label', 'title_hint', 'words_label', 'words_hint', 'post', 'pin', 'checked', 'reply_label', 'reply_post',
-        'cancel', 'upvote', 'sort', 'sort_new', 'sort_top', 'topics', 'topic_label', 'all', 'prompt', 'answer', 'replies_none', 'replies_one', 'replies_many',
+        'cancel', 'upvote', 'sort', 'sort_new', 'sort_top', 'topics', 'topic_label', 'all', 'empty_poll', 'answer', 'replies_none', 'replies_one', 'replies_many',
         'readmore', 'readless', 'poll', 'poll_add', 'poll_title', 'poll_choice', 'poll_more', 'poll_remove', 'poll_restart', 'poll_one', 'poll_many', 'poll_yours',
         'poll_change', 'poll_vote', 'poll_results', 'poll_saved', 'more', 'empty', 'empty_topic', 'edit', 'save', 'edited', 'saved', 'delete', 'delete_ask', 'delete_reply_ask', 'delete_yes', 'delete_no',
         'deleted', 'report', 'report_ask', 'report_unkind', 'report_private', 'report_unsafe', 'report_photo', 'report_send', 'reported', 'reported_photo',
@@ -26,11 +26,11 @@ final class page {
         return board::room(board::room_of($linked) ?: optional_param('room', '', PARAM_ALPHA));
     }
 
-    /** The forum for the Campfire page, or nothing for someone it is not for. */
+    /** The forum for the Campfire page, or the poll of the week alone for someone too young for the forum. Nothing when there is none. */
     public static function section(int $linked = 0): string {
         global $PAGE;
         try {
-            if (!board::can_enter()) {
+            if (!board::can_poll() || (!board::can_enter() && !(board::prompt()['poll'] ?? []))) {
                 return '';
             }
             $html = self::board($linked, self::room($linked));
@@ -76,10 +76,12 @@ final class page {
         foreach (self::TEXT as $key) {
             $text[$key] = get_string('ui_' . $key, 'local_ignite_forum');
         }
-        // A prompt is named after the Monday of the week it was written in, and the box that pins one after this week's.
+        // The poll is named after the Monday of the week it was written in, and the box that pins one after this week's.
+        // What was pinned before there were polls is still called a prompt.
         $prompt = board::prompt($room);
-        $text['prompt'] = get_string('ui_prompt', 'local_ignite_forum', self::monday($prompt['time'] ?? time()));
+        $text['prompt'] = get_string($prompt && !$prompt['poll'] ? 'ui_prompt' : 'ui_weekly', 'local_ignite_forum', self::monday($prompt['time'] ?? time()));
         $text['pin'] = get_string('ui_pin', 'local_ignite_forum', self::monday(time()));
+        $pollonly = $room === board::YOUNG;
         $standing = board::standing();
         $paused = $standing === 'paused' ? guard::paused((int)$USER->id) : '';
         $teams = [];
@@ -94,6 +96,7 @@ final class page {
             'sesskey' => sesskey(),
             'service' => (new \moodle_url('/lib/ajax/service.php'))->out(false),
             'room' => $room,
+            'pollonly' => $pollonly,
             'standing' => $standing,
             'why' => $standing === '' ? '' : get_string('standing_' . $standing . ($paused === '' ? '' : '_' . $paused), 'local_ignite_forum'),
             'joinurl' => (new \moodle_url('/local/ignite/passport.php'))->out(false),
@@ -110,8 +113,8 @@ final class page {
             'topics' => $topics,
             'sol' => $OUTPUT->image_url('sol', 'local_ignite')->out(false),
             'prompt' => $prompt,
-            'linked' => $linked ? board::linked($linked) : null,
-            'first' => board::load('new', '', 0, $room),
+            'linked' => $linked && !$pollonly ? board::linked($linked) : null,
+            'first' => $pollonly ? ['posts' => [], 'more' => false] : board::load('new', '', 0, $room),
             'text' => $text,
         ];
     }
@@ -126,14 +129,14 @@ final class page {
             return '';
         }
         $PAGE->requires->css(self::styles());
-        $lead = !$forum ? 'lead_teams' : (self::room() === 'adult' ? 'lead_adult' : 'lead');
+        $lead = !$forum || !board::can_enter() ? 'lead_teams' : (self::room() === 'adult' ? 'lead_adult' : 'lead');
         return '<header class="ignite-forum-intro"><h2>' . self::text('title') . '</h2><p>' . self::text($lead) . '</p></header>';
     }
 
-    /** For staff: which room they are looking at, the way to the other one, and the way to the staff page. */
+    /** For staff: which room they are looking at, the way to the others, and the way to the staff page. */
     private static function staffbar(string $room): string {
         $links = '';
-        foreach (array_keys(board::ROOMS) as $one) {
+        foreach ([...array_keys(board::ROOMS), board::YOUNG] as $one) {
             $links .= '<a class="ignite-forum__room" href="' . s(self::url(0, $one)->out(false)) . '"' . ($one === $room ? ' aria-current="true"' : '') . '>' . self::text('room_' . $one) . '</a>';
         }
         return '<div class="ignite-forum__staff"><nav class="ignite-forum__rooms" aria-label="' . self::text('rooms') . '">' . $links . '</nav>'

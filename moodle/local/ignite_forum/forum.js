@@ -360,7 +360,7 @@
             if (told) {
                 node.appendChild(told);
             }
-            if (p.state === 'visible') {
+            if (p.state === 'visible' && !data.pollonly) {
                 row.appendChild(voteButton(node, p));
             }
         }
@@ -370,7 +370,7 @@
             node.toggle = toggle;
             node.count = change => {
                 p.replies += change;
-                toggle.textContent = p.replies ? (p.replies === 1 ? T.replies_one : T.replies_many.replace('{n}', String(p.replies))) : (p.pinned ? T.answer : T.replies_none);
+                toggle.textContent = p.replies ? (p.replies === 1 ? T.replies_one : T.replies_many.replace('{n}', String(p.replies))) : (p.pinned && !p.poll.length ? T.answer : T.replies_none);
                 toggle.hidden = !p.replies && !p.canreply;
             };
             node.count(0);
@@ -488,6 +488,8 @@
                     poll.insertBefore(el('p', {'class': B + 'soft', text: T.poll_restart}), poll.lastChild);
                 }
                 choices.forEach(addChoice);
+            } else if (pin) {
+                pin.checked = false;
             }
         };
         const adder = reply ? null : button(T.poll_add, 'link', () => {
@@ -495,7 +497,12 @@
             (title.value.trim() ? boxes()[0] : title).focus();
         });
         const left = el('span', {'class': B + 'left', 'aria-live': 'polite'});
-        const pin = data.staff && !reply && !editing ? el('input', {type: 'checkbox', id: id + '-pin'}) : null;
+        // What is pinned for the week is always a poll, so ticking the box opens one, and removing the poll clears the box.
+        const pin = data.staff && !reply && !editing ? el('input', {type: 'checkbox', id: id + '-pin', on: {change: () => {
+            if (pin.checked && poll.hidden) {
+                setPoll(['', '']);
+            }
+        }}}) : null;
         const send = el('button', {type: 'submit', 'class': B + 'go', text: editing ? T.save : reply ? T.reply_post : T.post});
         const field = el('div', {'class': B + 'field'}, [
             title ? el('label', {'for': id + '-title', 'class': B + 'sr', text: T.title_label}) : null, title,
@@ -687,6 +694,18 @@
     }
 
     root.textContent = '';
+    if (data.pollonly) {
+        // Someone too young for the forum gets the poll of the week, and nothing to write in or read.
+        root.appendChild(status);
+        if (data.prompt) {
+            root.appendChild(el('p', {'class': B + 'over', text: T.prompt}));
+            root.appendChild(card(data.prompt));
+        } else {
+            empty.textContent = T.empty_poll;
+            root.appendChild(empty);
+        }
+        return;
+    }
     if (data.standing) {
         root.appendChild(el('div', {'class': B + 'card ' + B + 'banner'}, [el('p', {text: data.why}),
             data.standing === 'team' ? el('a', {'class': B + 'go', href: data.joinurl, text: T.join}) : null]));

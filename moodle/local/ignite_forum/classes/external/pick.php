@@ -23,7 +23,7 @@ final class pick extends external_api {
     public static function execute(int $id, int $option): array {
         $params = self::validate_parameters(self::execute_parameters(), compact('id', 'option'));
         self::validate_context(\context_system::instance());
-        board::require_enter();
+        // Not require_enter(): the poll of the week is also for people who are too young for the forum.
         return board::pick(board::find($params['id']), $params['option']);
     }
 

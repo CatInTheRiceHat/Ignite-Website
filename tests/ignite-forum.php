@@ -727,11 +727,11 @@ namespace {
     // Two rooms that never see each other: high schoolers in one, college students and adults in the other.
     $prompts = [];
     be(20);
-    $prompts['high'] = call('post', 0, 'A prompt for high schoolers', '', false)['post']['id'];
+    $prompts['high'] = call('post', 0, 'A poll for high schoolers', '', false, '', '', ['Yes', 'No'])['post']['id'];
     call('pin', $prompts['high'], true);
     be(11);
     check('a college student finds a room of their own, with nothing from the high school one', board::room() === 'adult' && call('load', 'new', '', 0)['posts'] === []
-        && page::data()['room'] === 'adult' && page::data()['prompt'] === null && !str_contains(page::section(), 'My first post') && str_contains(page::intro(true), 'Network with college students and adults'));
+        && page::data()['room'] === 'adult' && page::data()['prompt'] === null && !str_contains(page::section(), 'My first post') && str_contains(page::intro(true), 'Network with college students from every team'));
     check('a link, a reply, an upvote, a report, a change and a deletion do not reach across either', board::linked($first) === null && call('replies', $first)['posts'] === []
         && call('post', $first, '', 'Hi', false)['status'] === 'gone' && refused(fn() => call('vote', $first, true)) && refused(fn() => call('report', $first, 'unkind'))
         && refused(fn() => call('edit', $first, 'x', 'y')) && refused(fn() => call('remove', $first)) && row($first)->state === 'visible');
@@ -750,23 +750,23 @@ namespace {
     be(20);
     check('staff look at one room at a time', titles(call('load', 'new', '', 0, 'adult')) === ['Anyone here work in nursing?'] && !in_array('Anyone here work in nursing?', titles(call('load', 'new', '', 0)), true)
         && in_array('My first post', titles(call('load', 'new', '', 0, 'high')), true) && page::data()['room'] === 'high' && page::data(0, 'nowhere')['room'] === 'high');
-    $prompts['adult'] = call('post', 0, 'A prompt for grown-ups', '', false, '', 'adult')['post']['id'];
+    $prompts['adult'] = call('post', 0, 'A poll for college', '', false, '', 'adult', ['Yes', 'No'])['post']['id'];
     call('pin', $prompts['adult'], true);
     check('the Pin link pins a post in its own room only', board::prompt()['id'] === $prompts['high'] && board::prompt('adult')['id'] === $prompts['adult']);
     foreach (['high' => 'adult', 'adult' => 'high'] as $here => $there) {
-        $made = call('post', 0, 'For everyone, from ' . $here, 'Say hi', true, 'wins', $here)['post']['id'];
+        $made = call('post', 0, 'For everyone, from ' . $here, 'Say hi', true, 'wins', $here, ['Yes', 'No'])['post']['id'];
         [$one, $two] = [board::prompt($here), board::prompt($there)];
-        check('ticking the box posts the prompt in both rooms, from ' . $here, $one['id'] === $made && $two['id'] !== $made && $two['title'] === $one['title'] && $two['content'] === 'Say hi' && $two['topic'] === 'wins'
-            && row($two['id'])->room === $there && (int)$DB->count_records('local_ignite_forum', ['pinned' => 1]) === 2);
+        check('ticking the box posts the poll for everyone, from ' . $here, $one['id'] === $made && $two['id'] !== $made && $two['title'] === $one['title'] && $two['content'] === 'Say hi' && $two['topic'] === 'wins'
+            && row($two['id'])->room === $there && board::prompt('young')['title'] === $one['title'] && (int)$DB->count_records('local_ignite_forum', ['pinned' => 1]) === 3);
         $answer = call('post', $two['id'], '', 'An answer', false, '', $there)['post']['id'];
         check('and an answer stays in its room, from ' . $here, row($answer)->room === $there && board::prompt($here)['replies'] === 0 && board::prompt($there)['replies'] === 1);
-        $DB->exec('DELETE FROM local_ignite_forum WHERE id IN (?, ?, ?)', [$one['id'], $two['id'], $answer]);
+        $DB->exec('DELETE FROM local_ignite_forum WHERE pinned = 1 OR id = ?', [$answer]);
     }
     $from = call('post', $network, '', 'Welcome!', false, '', 'high')['post']['id'];
     check('a staff reply stays with its post', row($from)->room === 'adult');
     $request = ['room' => 'adult'];
     $html = page::section();
-    check('staff can move between the two', str_contains($html, 'room=adult#forum" aria-current="true">College and Adults</a>') && str_contains($html, 'room=high#forum">High School</a>') && str_contains($html, '"room":"adult"'));
+    check('staff can move between the two', str_contains($html, 'room=adult#forum" aria-current="true">College</a>') && str_contains($html, 'room=high#forum">High School</a>') && str_contains($html, '"room":"adult"'));
     check('a link to a post opens its own room', str_contains(page::section($first), '"room":"high"'));
     $request = [];
     check('and so does one to the other room', str_contains(page::section($answered), '"room":"adult"'));
@@ -774,8 +774,9 @@ namespace {
     check('a student has no such buttons', !str_contains(page::section(), 'ignite-forum__room'));
     guard::unsure(row($network), 'Not sure.');
     be(20);
-    check('Needs a Look says which room a post is in', str_contains(page::desk(), 'College and Adults</span>'));
+    check('Needs a Look says which room a post is in', str_contains(page::desk(), 'College</span>'));
     $DB->exec("DELETE FROM local_ignite_forum WHERE room = 'adult' OR id = ?", [$prompts['high']]);
+    $DB->exec('DELETE FROM local_ignite_forum_option');
     $DB->exec('DELETE FROM local_ignite_forum_flag');
     $sent = [];
     be(5);
@@ -933,6 +934,7 @@ namespace {
     notices();
     sol($other, ['verdict' => 'revise', 'answer' => 'Leave out your school.']);
     check('when Sol agrees, it goes back to its writer', row($other)->state === 'hidden' && row($other)->reason === 'Leave out your school.' && notices() === ['mine:7'] && guard::waiting() === [] && guard::asked($other) === null);
+    $DB->exec('DELETE FROM local_ignite_forum WHERE id = ?', [$other]);
     be(6);
     call('report', $first, 'unkind');
     be(5);
@@ -998,15 +1000,49 @@ namespace {
 
     // Staff.
     be(20);
-    $prompt = call('post', 0, 'What are you proud of this week?', '', true)['post'];
+    check('what is pinned for the week has to be a poll', call('post', 0, 'No choices', '', true)['status'] === 'pollfew' && !board::linked($first)['canpin'] && refused(fn() => call('pin', $first, true)));
+    $prompt = call('post', 0, 'What are you proud of this week?', '', true, '', '', ['Yes', 'No'])['post'];
     check('staff are not checked, carry their own tag and can pin the prompt', $prompt['state'] === 'visible' && $prompt['pinned'] && $prompt['tag'] === 'Co-Founder' && $prompt['team'] === '');
     be(21);
-    $second = call('post', 0, 'New week, new prompt', '', true)['post'];
+    $second = call('post', 0, 'New week, new prompt', '', true, '', '', ['Red', 'Blue'])['post'];
     be(5);
     check('one prompt at a time, on top and not in the list', board::prompt()['id'] === $second['id'] && board::prompt()['tag'] === 'Ignite Team' && in_array('What are you proud of this week?', titles(call('load', 'new', '', 0)), true)
         && !in_array('New week, new prompt', titles(call('load', 'new', '', 0)), true));
-    check('the prompt carries the Monday of its week, and so does the box that pins one', page::data()['text']['prompt'] === 'Weekly Prompt: ' . page::monday(board::prompt()['time'])
-        && page::data()['text']['pin'] === 'Pin it as Weekly Prompt: ' . page::monday(time()) . ' in Both Forums');
+    check('the prompt carries the Monday of its week, and so does the box that pins one', page::data()['text']['prompt'] === 'Weekly Poll: ' . page::monday(board::prompt()['time'])
+        && page::data()['text']['pin'] === 'Pin it as Weekly Poll: ' . page::monday(time()) . ' for Everyone');
+    // Middle schoolers, younger students and everyone else without a forum.
+    be(20);
+    $young = board::prompt('young');
+    foreach ([9 => 'a 7th grader', 10 => 'someone with no grade', 13 => 'someone who chose Other'] as $who => $name) {
+        be($who);
+        $data = page::data();
+        check("$name gets the weekly poll and nothing else", !board::can_enter() && str_contains(page::section(), '"pollonly":true') && !str_contains(page::section(), 'My first post')
+            && $data['prompt']['id'] === $young['id'] && $data['first']['posts'] === [] && $data['prompt']['canpick'] && !$data['prompt']['canvote'] && !$data['prompt']['canreply'] && !$data['prompt']['canreport']);
+        check("$name can vote in it", call('pick', $young['id'], $young['poll'][0]['id'])['picked'] === $young['poll'][0]['id']);
+        check("$name still cannot write, reply, upvote or report", refused(fn() => call('post', 0, 'Hi', '', false)) && refused(fn() => call('post', $young['id'], '', 'Hi', false))
+            && refused(fn() => call('vote', $young['id'], true)) && refused(fn() => call('report', $young['id'], 'unkind')) && refused(fn() => call('replies', $young['id'])));
+        check("$name cannot vote in the high school copy", refused(fn() => call('pick', $second['id'], $second['poll'][0]['id'])) && page::data($second['id'])['linked'] === null);
+    }
+    check('their votes are counted together', call('pick', $young['id'], $young['poll'][1]['id'])['pollvotes'] === 3);
+    check('before picking a team they read about the teams', str_contains(page::intro(true), 'Pick your team'));
+    foreach ([1 => 'a guest', 0 => 'someone signed out'] as $who => $name) {
+        be($who);
+        check("$name cannot vote", page::section() === '' && refused(fn() => call('pick', $young['id'], $young['poll'][0]['id'])));
+    }
+    be(5);
+    check('a high schooler cannot vote in the copy for everyone else', refused(fn() => call('pick', $young['id'], $young['poll'][0]['id'])) && board::linked($young['id']) === null);
+    be(21);
+    $request = ['room' => 'young'];
+    check('staff can look at that poll too', str_contains(page::section(), 'room=young#forum" aria-current="true">Everyone Else</a>') && page::data(0, 'young')['prompt']['pollvotes'] === 3);
+    $request = [];
+    check('nobody replies to it, staff neither', call('post', $young['id'], '', 'Hi', false)['status'] === 'gone');
+    check('a pinned poll keeps its choices', call('edit', $young['id'], 'New week, new prompt', '')['status'] === 'pollfew');
+    be(5);
+    $DB->exec('UPDATE local_ignite_forum SET pinned = 0 WHERE id = ?', [$second['id']]);
+    $DB->exec('UPDATE local_ignite_forum SET pinned = 1 WHERE id = ?', [$first]);
+    check('a prompt from before keeps its name', page::data()['text']['prompt'] === 'Weekly Prompt: ' . page::monday(time()));
+    $DB->exec('UPDATE local_ignite_forum SET pinned = 0 WHERE id = ?', [$first]);
+    $DB->exec('UPDATE local_ignite_forum SET pinned = 1 WHERE id = ?', [$second['id']]);
     $moment = static fn(string $when): int => (new DateTimeImmutable($when, new DateTimeZone('America/Los_Angeles')))->getTimestamp();
     check('a week runs Monday to Sunday in Campfire time', page::monday($moment('2026-12-24 12:00')) === 'December 21' && page::monday($moment('2026-12-21 00:00')) === 'December 21'
         && page::monday($moment('2026-12-27 23:59')) === 'December 21' && page::monday($moment('2026-12-28 00:00')) === 'December 28' && page::monday($moment('2027-01-02 09:00')) === 'December 28');
@@ -1045,6 +1081,8 @@ namespace {
     check('only a co-founder\'s tag counts', board::founder(20) && !board::founder(21) && !board::founder(5) && !board::founder(0));
 
     // Polls.
+    $DB->exec('DELETE FROM local_ignite_forum_option');
+    $DB->exec('DELETE FROM local_ignite_forum_choice');
     be(5);
     $ask = static fn(array $options, string $title = 'Best snack?', bool $pin = false): array => call('post', 0, $title, 'Pick one', $pin, 'random', '', $options);
     check('a poll needs two different choices, and not too many or too long', $ask(['Chips'])['status'] === 'pollfew' && $ask(['Chips', '  '])['status'] === 'pollfew' && $ask(['Chips', ' CHIPS '])['status'] === 'pollsame'
@@ -1092,6 +1130,7 @@ namespace {
     $copy = board::prompt('adult');
     check('a poll pinned as the prompt has choices of its own in each room', array_column($copy['poll'], 'words') === ['Yes', 'No'] && $copy['id'] !== $prompt['id'] && !array_intersect(array_column($copy['poll'], 'id'), array_column($prompt['poll'], 'id')));
     call('remove', $copy['id']);
+    call('remove', board::prompt('young')['id']);
     call('remove', $prompt['id']);
     be(5);
     call('remove', $id);

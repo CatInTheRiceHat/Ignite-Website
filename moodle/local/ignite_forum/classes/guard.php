@@ -172,7 +172,7 @@ final class guard {
             return;
         }
         // One report at a time, and one from each person about the same words: Sol has read those already.
-        if ($DB->record_exists_select('local_ignite_forum_flag', "postid = :postid AND kind IN ('asked', 'report') AND (timesettled = 0 OR (byid = :me AND timecreated >= :edited))",
+        if ($DB->count_records_select('local_ignite_forum_flag', "postid = :postid AND kind IN ('asked', 'report') AND (timesettled = 0 OR (byid = :me AND timecreated >= :edited))",
                 ['postid' => (int)$post->id, 'me' => $me, 'edited' => (int)$post->timeedited])) {
             return;
         }
