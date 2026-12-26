@@ -223,5 +223,8 @@ export const teamMembers: Mentor[] = [...mentors, ...interns].map((member) =>
       },
 );
 
-/** The intern count shown across the site, rounded so it does not change with every new intern. */
-export const internCount = "60+";
+// Joined the recruitment team without going through the intern application, so they are not counted as interns.
+const notInterns = new Set(["Miras Nguyen", "Allen Yang", "Delsin DiZoglio", "Apollo King"]);
+
+/** Everyone in the current internship group. The cofounders are not interns. */
+export const internCount = teamMembers.filter((member) => member.role !== "Former Staff" && !member.role.startsWith("Cofounder") && !notInterns.has(member.name)).length;
