@@ -7,7 +7,7 @@ import { navSections } from '../../config/navigation';
 import { ENROLL_PATH, LEARNING_HUB_SIGNUP_URL } from '../../lib/links';
 
 /** The numbers in the dark bar under the menu. Change them here. */
-const ENROLLMENT = { enrolled: '3,400', enrolling: '35K' };
+const ENROLLMENT = { signedUp: '3,400+', inProcess: '35,000+' };
 
 const focusStyles = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-orange)] focus-visible:ring-offset-2';
 
@@ -20,7 +20,7 @@ const Navbar = () => {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 40, restDelta: 0.001 });
 
-  const numbers = `${ENROLLMENT.enrolled} students enrolled and ${ENROLLMENT.enrolling} enrolling now.`;
+  const numbers = `${ENROLLMENT.signedUp} students signed up and ${ENROLLMENT.inProcess} in the process.`;
 
   // On the enrollment page the buttons go on to the sign-up form, because Enroll Now would lead back to the same page.
   const onEnrollPage = location.pathname.replace(/\/+$/, '') === ENROLL_PATH;
