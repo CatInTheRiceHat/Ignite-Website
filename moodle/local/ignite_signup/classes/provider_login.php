@@ -109,6 +109,27 @@ final class provider_login {
     }
 
     /**
+     * Hook: the start of every page. The Google and Microsoft buttons stop working when their page has been open too long,
+     * or once a first tap has already signed the person in, and Moodle then shows an error page with no way on. Whoever
+     * is signed in goes to Home, and everyone else to a fresh login page that asks them to choose again.
+     */
+    public static function stale_button(\core\hook\after_config $hook): void {
+        global $SCRIPT, $SESSION;
+        if (($SCRIPT ?? '') !== self::SCRIPT) {
+            return;
+        }
+        $key = optional_param('sesskey', '', PARAM_RAW);
+        if ($key !== '' && confirm_sesskey($key)) {
+            return;
+        }
+        if (isloggedin() && !isguestuser()) {
+            redirect(new \moodle_url('/'));
+        }
+        $SESSION->logininfomsg = get_string('provider_again', 'local_ignite_signup');
+        redirect(new \moodle_url('/login/index.php'));
+    }
+
+    /**
      * The buttons for the sign-up page, as on the login page; empty while no provider is set up. Moodle has no place
      * for them above its form, so they are printed inside it and moved up.
      */
