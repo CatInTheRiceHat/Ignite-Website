@@ -77,7 +77,17 @@ final class agreements {
                     missed[0].focus({preventScroll: true});
                     missed[0].closest(".agreedoc-policy").scrollIntoView({block: "center"});
                 });
-                boxes.forEach(function (box) { box.addEventListener("change", function () { if (box.checked) { mark(box); } }); });
+                boxes.forEach(function (box) {
+                    box.addEventListener("change", function () { if (box.checked) { mark(box); } });
+                    // The red mark stays on the line of the last word.
+                    var icon = box.parentNode.querySelector(".icon"), words = icon && icon.previousSibling;
+                    if (!words || words.nodeType !== 3) { return; }
+                    var text = words.data.trimEnd(), cut = text.lastIndexOf(" ") + 1, end = document.createElement("span");
+                    end.className = "text-nowrap";
+                    words.data = text.slice(0, cut);
+                    end.append(text.slice(cut) + " ", icon);
+                    words.after(end);
+                });
             })();');
     }
 }

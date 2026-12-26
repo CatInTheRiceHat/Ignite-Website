@@ -9,7 +9,7 @@ defined('MOODLE_INTERNAL') || die();
 final class page {
     /** Words the page script shows, kept in the language file under these names with a ui_ prefix. */
     public const TEXT = ['start', 'title_label', 'title_hint', 'words_label', 'words_hint', 'post', 'pin', 'checked', 'reply_label', 'reply_post',
-        'cancel', 'upvote', 'sort', 'sort_new', 'sort_top', 'topics', 'topic_label', 'all', 'empty_poll', 'answer', 'replies_none', 'replies_one', 'replies_many',
+        'cancel', 'upvote', 'sort', 'sort_new', 'sort_top', 'topics', 'topic_label', 'all', 'prompt', 'empty_poll', 'answer', 'replies_none', 'replies_one', 'replies_many',
         'readmore', 'readless', 'poll', 'poll_add', 'poll_title', 'poll_choice', 'poll_more', 'poll_remove', 'poll_restart', 'poll_one', 'poll_many', 'poll_yours',
         'poll_change', 'poll_vote', 'poll_results', 'poll_saved', 'more', 'empty', 'empty_topic', 'edit', 'save', 'edited', 'saved', 'delete', 'delete_ask', 'delete_reply_ask', 'delete_yes', 'delete_no',
         'deleted', 'report', 'report_ask', 'report_unkind', 'report_private', 'report_unsafe', 'report_photo', 'report_send', 'reported', 'reported_photo',

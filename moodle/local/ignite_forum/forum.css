@@ -101,6 +101,8 @@ body.ignite-forum-page { overscroll-behavior: none; }
 .ignite-forum :is(.ignite-forum__more-words, .ignite-forum__link):hover { text-decoration: underline; }
 .ignite-forum__gone { color: #4a4a5e; font-style: italic; }
 .ignite-forum__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; margin-top: .75rem; }
+/* Where there is nothing to press, the row takes no room. */
+.ignite-forum__actions:not(:has(> :not([hidden]))) { display: none; }
 .ignite-forum__link--end { margin-left: auto; color: #4a4a5e; }
 .ignite-forum__vote { display: inline-flex; align-items: center; gap: .35rem; min-height: 40px; padding: 0 .9rem 0 .65rem; border: 2px solid #1a1a2e; border-radius: 2rem; background: #fff; color: #1a1a2e; font-size: 1.0625rem; font-weight: 700; line-height: 1; }
 .ignite-forum__vote:hover:enabled { background: #fff1e4; }
