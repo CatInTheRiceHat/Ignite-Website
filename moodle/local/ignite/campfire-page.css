@@ -49,4 +49,6 @@ body.ignite-campfire-choosing,
     .campfire-chooser-screen .hearth-carousel {
         --hearth-width: clamp(40rem, calc(155svh - 26rem), 85rem);
     }
+    /* A slightly smaller card leaves room for the way back under it. */
+    .campfire-chooser-screen:has(.campfire-chooser-keep) .hearth-carousel { --hearth-width: clamp(38rem, calc(155svh - 34rem), 85rem); }
 }

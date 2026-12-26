@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-25 -175 1970 1970">
+  <g data-layer="front">
+    <g clip-path="url(#ia-sol)"><path d="M440 660C560 820 1330 860 1500 740L1500 800C1330 940 560 900 440 750Z" fill="#2a1038" fill-opacity=".22"/></g><g transform="translate(960 668) rotate(9)">
+    <path d="M-300 -30C-300 -260 -310 -430 -336 -566C-200 -640 220 -640 356 -566C330 -430 312 -260 312 -30Z" fill="var(--c1)" shade="h"/>
+    <ellipse cx="10" cy="-566" rx="346" ry="62" fill="var(--c1)" shade="l"/>
+    <ellipse cx="10" cy="-562" rx="296" ry="42" fill="#2a1038" fill-opacity=".26"/>
+    <path d="M-304 -204C-120 -150 130 -150 314 -204L312 -60C130 0 -120 0 -300 -60Z" fill="var(--c2)" shade="h"/>
+    <path d="M-320 -76C-120 0 130 0 330 -76C450 -84 540 -50 556 -6C540 110 -520 110 -536 -6C-520 -50 -440 -84 -320 -76Z" fill="var(--c1)" shade="v"/>
+    <path d="M-320 -76C-120 0 130 0 330 -76C370 -78 410 -74 444 -66C200 30 -190 30 -434 -66C-400 -74 -360 -78 -320 -76Z" fill="#fff" fill-opacity=".14"/>
+    </g>
+  </g>
+</svg>
