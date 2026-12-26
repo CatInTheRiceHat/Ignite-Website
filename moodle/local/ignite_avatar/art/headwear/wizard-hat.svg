@@ -1,6 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-25 -175 1970 1970">
   <g data-layer="front">
-    <g clip-path="url(#ia-sol)"><path d="M440 640C560 800 1330 860 1500 740L1500 800C1330 950 560 890 440 730Z" fill="#2a1038" fill-opacity=".22"/></g><g transform="translate(960 668) rotate(8)">
+    <g clip-path="url(#ia-sol)">
+    <g transform="translate(960 704) rotate(8)">
+    <path d="M-560 6C-440 -96 440 -96 560 6C470 130 -470 130 -560 6Z" fill="#2a1038" fill-opacity=".2"/>
+    </g>
+    </g><g transform="translate(960 668) rotate(8)">
     <path d="M-344 -20C-262 -230 -206 -462 -84 -634C-10 -738 110 -800 262 -742C200 -706 180 -640 196 -560C224 -400 288 -210 344 -20Z" fill="var(--c1)" shade="v h"/>
     <path d="M-84 -634C-24 -604 100 -590 184 -622C178 -660 190 -700 262 -742C150 -700 60 -660 -84 -634Z" fill="#2a1038" fill-opacity=".18"/>
     <path d="M-560 6C-440 -96 -330 -104 -318 -98C-120 -40 120 -40 318 -98C330 -104 440 -96 560 6C470 130 -470 130 -560 6Z" fill="var(--c1)" shade="v"/>

@@ -52,6 +52,9 @@ final class campfire_cup {
                 }
             }
         }
+        foreach (campfire::cuts($month) as $team => $cut) {
+            $totals[$team] -= $cut;
+        }
         $winners = campfire::winners($totals);
         $recipients = [];
         foreach ($contributions as $userid => $points) {

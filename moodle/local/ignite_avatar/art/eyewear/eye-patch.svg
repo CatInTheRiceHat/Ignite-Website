@@ -1,2 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-25 -175 1970 1970">
+  <g data-layer="front">
+    <g clip-path="url(#ia-sol)">
+    <path d="M220 1130C420 1200 560 1240 690 1264M910 1258C1120 1180 1420 1040 1660 860" fill="none" stroke="#2a1038" stroke-opacity=".2" stroke-width="42" transform="translate(0 16)"/>
+    <path d="M220 1130C420 1200 560 1240 690 1264" fill="none" stroke="var(--c2)" stroke-width="42" shade="h"/>
+    <path d="M910 1258C1120 1180 1420 1040 1660 860" fill="none" stroke="var(--c2)" stroke-width="42" shade="h"/>
+    </g>
+    <path d="M664 1268C700 1226 890 1210 936 1252C964 1280 958 1376 918 1434C880 1488 824 1510 780 1496C712 1474 664 1400 654 1330C650 1304 652 1284 664 1268Z" fill="var(--c1)" drop="16" shade="r"/>
+    <path d="M692 1290C728 1258 876 1246 912 1276C932 1298 926 1370 894 1418C862 1462 820 1478 786 1468C732 1450 692 1388 684 1332C682 1314 684 1300 692 1290Z" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="10" stroke-dasharray="26 18" stroke-linecap="round"/>
+  </g>
 </svg>

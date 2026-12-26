@@ -258,6 +258,7 @@ final class xp {
         $month = self::month(time());
         $halves = (int)$DB->get_field_sql('SELECT SUM(regularxp) FROM {local_ignite_xp}
             WHERE houseid = ? AND earnmonth = ? AND reversed = 0', [$houseid, $month]);
-        return self::team_points($halves + (fuse::blasts($month)['teams'][$houseid] ?? 0));
+        $cut = campfire::cuts($month)[array_search($houseid, campfire::ids(), true)] ?? 0;
+        return self::team_points($halves + (fuse::blasts($month)['teams'][$houseid] ?? 0) - $cut);
     }
 }

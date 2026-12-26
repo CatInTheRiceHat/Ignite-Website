@@ -1,2 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-25 -175 1970 1970">
+  <g data-layer="front">
+    <g clip-path="url(#ia-sol)">
+    <ellipse cx="1000" cy="612" rx="196" ry="34" fill="#2a1038" fill-opacity=".24"/>
+    </g>
+    <sol cx="1000" bottom="620" scale="0.44"/>
+  </g>
 </svg>

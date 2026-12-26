@@ -1,7 +1,7 @@
 <?php
 // This file is part of Moodle - https://moodle.org/
 // Licensed under the GNU GPL v3 or later.
-// Staff put a Match's entries up for vote here, and give the top three their places in the Hall of Flames.
+// Staff put a Match's entries up for vote here, and give the top three their places in the Hall of Flame.
 require_once(__DIR__ . '/../../config.php');
 
 use local_ignite\hall;

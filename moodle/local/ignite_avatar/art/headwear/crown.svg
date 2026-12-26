@@ -6,9 +6,12 @@
     </g>
   </g>
   <g data-layer="front">
-    <g clip-path="url(#ia-sol)"><path d="M600 720C700 830 1230 850 1330 760L1330 800C1230 910 690 880 600 780Z" fill="#2a1038" fill-opacity=".22"/></g><g transform="translate(960 700) rotate(6)">
+    <g clip-path="url(#ia-sol)">
+    <g transform="translate(960 730) rotate(6)">
+    <path d="M-392 -200L392 -200L352 66C160 128 -160 128 -352 66Z" fill="#2a1038" fill-opacity=".2"/>
+    </g>
+    </g><g transform="translate(960 700) rotate(6)">
     <path d="M-392 -330L-228 -150L-120 -372L6 -160L132 -372L236 -150L392 -330L352 66C160 128 -160 128 -352 66Z" fill="var(--c1)" shade="m v"/>
-    <path d="M-366 -58C-160 0 160 0 366 -58L352 66C160 128 -160 128 -352 66Z" fill="#2a1038" fill-opacity=".14"/>
     <path d="M-366 -58C-160 0 160 0 366 -58L364 -36C160 22 -160 22 -364 -36Z" fill="#fff" fill-opacity=".34"/>
     <circle cx="-392" cy="-340" r="42" fill="var(--c1)" shade="r"/>
     <circle cx="-120" cy="-386" r="46" fill="var(--c1)" shade="r"/>

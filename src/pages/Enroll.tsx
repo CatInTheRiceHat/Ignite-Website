@@ -54,7 +54,7 @@ const parentNotes = [
 const extras: { icon: LucideIcon; title: string; text: string }[] = [
   { icon: Zap, title: 'Compete by Learning', text: 'What you finish earns Embers and helps your team win the monthly Campfire Cup.' },
   { icon: ShoppingBag, title: 'Save Up for Merch', text: 'Pins, stickers and a tiny plush Sol are coming soon. Save your Embers to trade for them.' },
-  { icon: Trophy, title: 'Take on a Match', text: 'Make something for a challenge and send it in. The top three join the Hall of Flames.' },
+  { icon: Trophy, title: 'Take on a Match', text: 'Make something for a challenge and send it in. The top three join the Hall of Flame.' },
   { icon: MessagesSquare, title: 'Sit by the Campfire', text: 'Talk, ask questions and find teammates in our moderated forums, one for high school students and one for college students and adults.' },
 ];
 

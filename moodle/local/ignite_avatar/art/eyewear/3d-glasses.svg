@@ -1,2 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-25 -175 1970 1970">
+  <g data-layer="front">
+    <g clip-path="url(#ia-face)">
+    <path d="M650 1270L584 1248M1270 1270L1336 1248" fill="none" stroke="var(--c1)" stroke-width="50" stroke-linecap="round"/>
+    <path d="M650 1270L584 1248M1270 1270L1336 1248" fill="none" stroke="#2a1038" stroke-opacity=".22" stroke-width="50" stroke-linecap="round"/>
+    </g>
+        <path d="M618 1212C616 1196 626 1188 642 1188H1278C1294 1188 1304 1196 1302 1212L1290 1460C1288 1484 1276 1494 1256 1494H1062C1040 1494 1028 1484 1016 1462L986 1406C976 1386 944 1386 934 1406L904 1462C892 1484 880 1494 858 1494H664C644 1494 632 1484 630 1460Z" fill="var(--c1)" drop="16" shade="v"/>
+    <path d="M704 1234H886Q914 1234 914 1262V1420Q914 1448 886 1448H704Q676 1448 676 1420V1262Q676 1234 704 1234Z" fill="#e0384a" fill-opacity=".9" shade="g"/>
+    <path d="M1034 1234H1216Q1244 1234 1244 1262V1420Q1244 1448 1216 1448H1034Q1006 1448 1006 1420V1262Q1006 1234 1034 1234Z" fill="#2a86dd" fill-opacity=".9" shade="g"/>
+    <path d="M724.2 1356.2L785.4 1273.4L812.4 1273.4L738.6 1374.2ZM753 1390.4L835.8 1278.8L844.8 1287.8L762 1399.4Z" fill="#fff" fill-opacity=".36"/>
+    <path d="M1056.2 1356.2L1117.4 1273.4L1144.4 1273.4L1070.6 1374.2ZM1085 1390.4L1167.8 1278.8L1176.8 1287.8L1094 1399.4Z" fill="#fff" fill-opacity=".36"/>
+  </g>
 </svg>

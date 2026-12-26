@@ -1,2 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-25 -175 1970 1970">
+  <g data-layer="front">
+    <g clip-path="url(#ia-face)">
+    <path d="M664 1256L584 1234M1256 1256L1336 1234" fill="none" stroke="var(--c1)" stroke-width="34" stroke-linecap="round"/>
+    <path d="M664 1256L584 1234M1256 1256L1336 1234" fill="none" stroke="#2a1038" stroke-opacity=".22" stroke-width="34" stroke-linecap="round"/>
+    </g>
+        <path d="M664 1262L936 1262C944 1380 900 1476 800 1476C700 1476 652 1384 664 1262Z" fill="var(--c2)" fill-opacity=".22"/>
+    <path d="M664 1262L936 1262C944 1380 900 1476 800 1476C700 1476 652 1384 664 1262Z" fill="none" stroke="#8b93a8" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M646 1236C640 1216 656 1206 676 1208C760 1200 860 1206 930 1224C950 1230 954 1250 950 1290C950 1304 930 1304 928 1290C870 1268 740 1262 672 1284C660 1290 652 1270 646 1236Z" fill="var(--c1)" drop="12" shade="v"/>
+    <path d="M1256 1262L984 1262C976 1380 1020 1476 1120 1476C1220 1476 1268 1384 1256 1262Z" fill="var(--c2)" fill-opacity=".22"/>
+    <path d="M1256 1262L984 1262C976 1380 1020 1476 1120 1476C1220 1476 1268 1384 1256 1262Z" fill="none" stroke="#8b93a8" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M1274 1236C1280 1216 1264 1206 1244 1208C1160 1200 1060 1206 990 1224C970 1230 966 1250 970 1290C970 1304 990 1304 992 1290C1050 1268 1180 1262 1248 1284C1260 1290 1268 1270 1274 1236Z" fill="var(--c1)" drop="12" shade="v"/>
+    <path d="M940 1300C950 1280 970 1280 980 1300" fill="none" stroke="#b9c3d1" stroke-width="20" stroke-linecap="round" shade="v"/>
+    <path d="M700 1396C712 1424 730 1442 754 1452M1020 1396C1032 1424 1050 1442 1074 1452" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="13" stroke-linecap="round"/>
+  </g>
 </svg>

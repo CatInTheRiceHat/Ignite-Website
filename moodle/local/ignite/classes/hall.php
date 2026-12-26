@@ -6,7 +6,7 @@ namespace local_ignite;
 defined('MOODLE_INTERNAL') || die();
 
 /**
- * The Hall of Flames, on the Matches page: each Match's top three, the first of them the Torchbearer, with pictures of their entries.
+ * The Hall of Flame, on the Matches page: each Match's top three, the first of them the Torchbearer, with pictures of their entries.
  * Staff pick the top three from the entries. They get Embers by place and go up on the wall, with gold, silver and bronze borders, and
  * everyone else who entered gets a few Embers too. A winner is shown by first name and clan, and only while their media permission is a yes.
  */

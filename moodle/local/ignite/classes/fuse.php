@@ -34,9 +34,12 @@ final class fuse {
         return array_sum(array_slice(self::DROPS, 0, $bombs));
     }
 
-    /** The Embers a team's place in a month's published Cup gives its members. Teams that tie share the better place. */
-    public static function prize(array $totals, string $team): int {
-        return ($totals[$team] ?? 0) > 0 ? self::PLACES[campfire::ranks($totals)[$team]] ?? 0 : 0;
+    /**
+     * The Embers a team's place in a month's published Cup gives its members. Teams that tie share the better place.
+     * The cut is what last month's winner started behind, so a team that earned Team XP is paid even if it ends below zero.
+     */
+    public static function prize(array $totals, string $team, int $cut = 0): int {
+        return ($totals[$team] ?? 0) + $cut > 0 ? self::PLACES[campfire::ranks($totals)[$team]] ?? 0 : 0;
     }
 
     /** A whole-week number for a moment in Campfire time. Weeks run Monday to Sunday. */
@@ -242,7 +245,8 @@ final class fuse {
 
         // Each published Cup since the fuse began pays the team's place to every member who added Team XP that month.
         // Someone who earned XP with two teams in a month is counted with the team of their latest award.
-        $cups = array_filter($DB->get_records_menu('local_ignite_cup', [], '', 'earnmonth, totals'),
+        $published = $DB->get_records_menu('local_ignite_cup', [], '', 'earnmonth, totals');
+        $cups = array_filter($published,
             static fn($key): bool => $key >= $first && $key < $month, ARRAY_FILTER_USE_KEY);
         $sides = [];
         if ($cups) {
@@ -260,7 +264,7 @@ final class fuse {
         foreach ($cups as $key => $totals) {
             $code = $codes[$sides[$key] ?? 0] ?? '';
             $totals = json_decode($totals, true);
-            $prize = self::prize($totals, $code);
+            $prize = self::prize($totals, $code, campfire::cuts((int)$key, $published)[$code] ?? 0);
             $balance += $prize;
             // The same place gives the month's Campfire badge its grade: Gold for 1st, Silver for 2nd, Bronze for 3rd.
             if ($prize) {

@@ -272,7 +272,7 @@ namespace {
     $given = array_merge(array_keys($all), array_keys($all['open'][0]), array_keys($all['past'][0]), ['label', 'js', 'staffpick'],
         array_keys(\local_ignite\hall::wall()), array_keys(\local_ignite\hall::card($won(1, 1, 'Maya', 'The Sticker Match', '2026-12-20'), true, 'x')), ['match', 'month', 'winners']);
     check(!array_diff($tags[1], $given), 'The template asks for nothing the board does not give');
-    // The Hall of Flames.
+    // The Hall of Flame.
     $DB->rows = [4 => $won(4, 14, 'Maya', 'The Sticker Match', '2026-12-20', 1, 2), 3 => $won(3, 13, 'Leo', 'The Poem Match', '2026-12-10'),
         2 => $won(2, 12, 'Sam', 'The Tote Match', '2026-12-01', 1, 3), 1 => $won(1, 11, 'Ada', 'The Logo Match', '2026-11-20')];
     $DB->answers = [14 => 'Yes, I give permission', 13 => 'Yes, I give permission', 12 => 'No, I do not give permission'];

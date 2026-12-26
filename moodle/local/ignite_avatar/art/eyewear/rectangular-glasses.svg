@@ -1,2 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-25 -175 1970 1970">
+  <g data-layer="front">
+    <g clip-path="url(#ia-face)">
+    <path d="M650 1296L584 1274M1270 1296L1336 1274" fill="none" stroke="var(--c1)" stroke-width="34" stroke-linecap="round"/>
+    <path d="M650 1296L584 1274M1270 1296L1336 1274" fill="none" stroke="#2a1038" stroke-opacity=".22" stroke-width="34" stroke-linecap="round"/>
+    </g>
+        <path d="M686 1230H894Q940 1230 940 1276V1414Q940 1460 894 1460H686Q640 1460 640 1414V1276Q640 1230 686 1230Z" fill="var(--c2)" fill-opacity=".2"/>
+    <path d="M686 1230H894Q940 1230 940 1276V1414Q940 1460 894 1460H686Q640 1460 640 1414V1276Q640 1230 686 1230Z" fill="none" stroke="var(--c1)" stroke-width="36" drop="12" shade="v"/>
+    <path d="M1026 1230H1234Q1280 1230 1280 1276V1414Q1280 1460 1234 1460H1026Q980 1460 980 1414V1276Q980 1230 1026 1230Z" fill="var(--c2)" fill-opacity=".2"/>
+    <path d="M1026 1230H1234Q1280 1230 1280 1276V1414Q1280 1460 1234 1460H1026Q980 1460 980 1414V1276Q980 1230 1026 1230Z" fill="none" stroke="var(--c1)" stroke-width="36" drop="12" shade="v"/>
+    <path d="M944 1314C952 1300 968 1300 976 1314" fill="none" stroke="var(--c1)" stroke-width="34" stroke-linecap="round"/>
+    <path d="M676 1330L676 1290C676 1276 684 1268 698 1268L720 1268M1016 1330L1016 1290C1016 1276 1024 1268 1038 1268L1060 1268" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="13" stroke-linecap="round"/>
+  </g>
 </svg>

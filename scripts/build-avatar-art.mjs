@@ -124,8 +124,12 @@ async function split(markup, sol) {
     share.copy(both, y * width * 6 + width * 3, y * width * 3, (y + 1) * width * 3);
   }
   return { box: [left, top, width, height],
-    file: await sharp(both, { raw: { width: width * 2, height, channels: 3 } }).png({ compressionLevel: 9, effort: 10 }).toBuffer() };
+    file: await sharp(both, { raw: { width: width * 2, height, channels: 3 } }).png({ compressionLevel: 9 }).toBuffer() };
 }
+
+/** In a page the chosen colours are CSS variables, set as styles so that every browser reads them. */
+const forBrowser = (art) => Object.fromEntries(Object.entries(art).map(([id, layers]) => [id, Object.fromEntries(Object.entries(layers)
+  .map(([name, markup]) => [name, markup.replace(/ (fill|stroke)="(var\(--c[12]\))"/g, ' style="$1:$2"')]))]));
 
 async function build() {
   const art = drawings();
@@ -150,7 +154,7 @@ async function build() {
     writeFileSync(resolve(out, 'maps', `sol-${team}.png`), plain);
   }
   writeFileSync(resolve(out, 'maps.json'), `${JSON.stringify({ pixels: PIXELS, layers: index })}\n`);
-  writeFileSync(resolve(out, 'art.js'), `// Built by scripts/build-avatar-art.mjs from the drawings in art/. Do not edit.\nwindow.IgniteAvatarArt = ${JSON.stringify({ defs, art })};\n`);
+  writeFileSync(resolve(out, 'art.js'), `// Built by scripts/build-avatar-art.mjs from the drawings in art/. Do not edit.\nwindow.IgniteAvatarArt = ${JSON.stringify({ defs, art: forBrowser(art) })};\n`);
   const known = new Set(config.items.map((item) => `${item.slot}/${item.id}.svg`));
   for (const slot of config.slots) for (const file of readdirSync(resolve(plugin, 'art', slot.id))) {
     if (file.endsWith('.svg') && !known.has(`${slot.id}/${file}`)) console.warn(`Not in accessories.json: ${slot.id}/${file}`);

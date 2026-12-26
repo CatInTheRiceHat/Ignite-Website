@@ -3,8 +3,10 @@
 (() => {
     const isSignup = document.body.id === 'page-login-signup';
     const isReset = document.body.id === 'page-login-forgot_password';
-    // Finish Your Account (local_ignite_signup) shares only the seasonal background below.
-    if (!isSignup && !isReset && !['page-login-index', 'page-local-ignite_signup-details'].includes(document.body.id)) return;
+    // Finish Your Account (local_ignite_signup), the list of policies and the error pages share only the
+    // seasonal background below.
+    const seasonal = ['page-login-index', 'page-local-ignite_signup-details', 'page-admin-tool-policy-viewall', 'page-error'];
+    if (!isSignup && !isReset && !seasonal.includes(document.body.id) && !document.querySelector('[data-rel="fatalerror"]')) return;
 
     const backgrounds = __IGNITE_SEASONAL_BACKGROUNDS__;
     const page = document.getElementById('page');
@@ -273,6 +275,98 @@
     cancel.disabled = true;
     cancel.classList.add('d-none');
     cancel.after(login);
+})();
+</script>
+<script>
+// Moodle's plainer pages: error pages, course enrolment, the account pages and the list of policies.
+// The styles are in raw.scss. Moodle's own words stay wherever a text below is not the one expected.
+(() => {
+    const body = document.body;
+    const main = document.querySelector('#region-main [role="main"]');
+    if (!main || body.classList.contains('ignite-plain')) return;
+    const title = document.querySelector('#page-header h1') || main.querySelector('h1');
+
+    const problem = (picture, words) => {
+        body.classList.add('ignite-plain', 'ignite-problem');
+        const art = document.createElement('img');
+        art.className = 'ignite-problem-art';
+        art.src = `https://ignitefindyourfire.org/mascots/${picture}`;
+        art.alt = '';
+        document.getElementById('page-header')?.before(art);
+        if (title) title.textContent = words;
+    };
+
+    if (body.id === 'page-error') {
+        // The website's own 404 page: the same picture and words.
+        problem('404%20Error.webp', 'This Page Is Not Here.');
+        const words = document.createElement('p');
+        words.className = 'errorbox';
+        words.textContent = 'The link may be old, or the page may have moved. You can head back home from here.';
+        const home = document.createElement('a');
+        home.className = 'btn btn-primary';
+        home.href = window.M?.cfg?.wwwroot || '/';
+        home.textContent = 'Back Home';
+        const way = document.createElement('div');
+        way.className = 'continuebutton';
+        way.append(home);
+        main.replaceChildren(words, way);
+        return;
+    }
+    if (main.querySelector('[data-rel="fatalerror"]')) {
+        problem('Puzzled.webp', 'Something Went Wrong');
+        main.querySelector('[data-rel="fatalerror"]').classList.remove('alert', 'alert-danger');
+        return;
+    }
+
+    if (body.id === 'page-admin-tool-policy-viewall') {
+        if (title) title.textContent = 'Ignite Policies';
+        return;
+    }
+
+    if (body.id === 'page-enrol-index') {
+        // Course developers' names are plain text, as on the course cards.
+        main.querySelectorAll('.teachers a').forEach((link) => link.replaceWith(link.textContent));
+        main.querySelectorAll('.enrol-instance[data-enrol="self"]').forEach((box) => {
+            const enrol = box.querySelector('.singlebutton .btn');
+            if (enrol?.textContent.trim() === 'Enrol me') enrol.textContent = 'Enroll Now';
+            const notice = box.querySelector('.alert');
+            if (notice?.textContent.trim() === 'Enrolment is disabled or inactive') {
+                notice.textContent = 'This course is not open yet. Check back soon!';
+            }
+        });
+        return;
+    }
+
+    const titles = {
+        'page-user-preferences': 'Preferences',
+        'page-user-edit': 'Edit Profile',
+        'page-user-language': 'Preferred Language',
+        'page-user-forum': 'Forum Preferences',
+        'page-user-editor': 'Editor Preferences',
+        'page-user-calendar': 'Calendar Preferences',
+        'page-user-contentbank': 'Content Bank Preferences',
+        'page-user-contactsitesupport': 'Contact Support',
+        'page-login-change_password': 'Change Password',
+        'page-auth-oauth2-linkedlogins': 'Linked Logins',
+        'page-local-ignite_sol-memory': 'Sol’s Memory',
+    };
+    if (!title || !titles[body.id]) return;
+    // Staff who open someone else's page keep that person's name on it.
+    const address = new URLSearchParams(window.location.search);
+    const person = window.location.pathname.startsWith('/user/') && (address.get('userid') || address.get('id'));
+    if (person && Number(person) !== Number(window.M?.cfg?.userId)) return;
+    title.textContent = titles[body.id];
+    body.classList.add('ignite-plain', 'ignite-titled');
+
+    // Title Case for the section names, links and short labels, like Ignite's own pages.
+    const small = /^(a|an|and|for|in|of|on|or|the|to|with)$/;
+    const titleCase = (text) => text.trim().replace(/[^\s/(]+/g, (word, at) => (
+        at && small.test(word) ? word : word[0].toUpperCase() + word.slice(1)
+    ));
+    main.querySelectorAll('.card-title, .card-text a, .ftoggler h3, .collapseexpand span, .col-form-label label, .singlebutton button').forEach((part) => {
+        if (part.children.length || part.textContent.trim().split(/\s+/).length > 5 || part.textContent.includes('?')) return;
+        part.textContent = titleCase(part.textContent);
+    });
 })();
 </script>
 <!-- ignite-authentication:end -->

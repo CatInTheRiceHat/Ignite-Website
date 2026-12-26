@@ -155,7 +155,7 @@ body:has(.ignite-torchboard) { overscroll-behavior: none; }
     100% { --ignite-swing: 0deg; --ignite-lift: 0; }
 }
 
-/* The Hall of Flames: the winners and their work, against the night sky of Home and the Campfire. */
+/* The Hall of Flame: the winners and their work, against the night sky of Home and the Campfire. */
 /* What follows the board stands as far below it as the words above it do. */
 .ignite-hall, .ignite-torchboard__past { margin-top: 2.25rem; }
 .ignite-hall { padding: clamp(1.25rem, 3cqi, 2.25rem); border-radius: 1.25rem; background: #0c1225 url("pix/campfire/hero-3.jpg") right bottom / cover no-repeat; color: #fff8f0; }

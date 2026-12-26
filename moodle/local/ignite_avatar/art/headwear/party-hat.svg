@@ -1,2 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-25 -175 1970 1970">
+  <g data-layer="front">
+    <g clip-path="url(#ia-sol)">
+    <g transform="translate(960 702) rotate(12)">
+    <path d="M-330 -90L340 -90L340 10C200 84 -200 84 -330 10Z" fill="#2a1038" fill-opacity=".2"/>
+    </g>
+    </g>
+    <g transform="translate(960 668) rotate(12)">
+    <path d="M-28 -716C-10 -740 34 -740 52 -716L330 -20C190 54 -170 54 -318 -20Z" fill="var(--c1)" shade="h"/>
+    <clipPath id="cone"><path d="M-28 -716C-10 -740 34 -740 52 -716L330 -20C190 54 -170 54 -318 -20Z"/></clipPath>
+    <g clip-path="url(#cone)">
+    <circle cx="-20" cy="-560" r="44" fill="var(--c2)" shade="v"/>
+    <circle cx="96" cy="-470" r="44" fill="var(--c2)" shade="v"/>
+    <circle cx="-90" cy="-400" r="48" fill="var(--c2)" shade="v"/>
+    <circle cx="40" cy="-320" r="50" fill="var(--c2)" shade="v"/>
+    <circle cx="172" cy="-250" r="50" fill="var(--c2)" shade="v"/>
+    <circle cx="-190" cy="-230" r="50" fill="var(--c2)" shade="v"/>
+    <circle cx="-60" cy="-160" r="54" fill="var(--c2)" shade="v"/>
+    <circle cx="-272" cy="-70" r="52" fill="var(--c2)" shade="v"/>
+    <circle cx="96" cy="-90" r="54" fill="var(--c2)" shade="v"/>
+    <circle cx="250" cy="-60" r="52" fill="var(--c2)" shade="v"/>
+    </g>
+    <path d="M-344 -66C-310 -90 -290 -46 -262 -36C-230 -62 -200 -20 -176 -10C-140 -36 -116 4 -88 8C-50 -18 -30 14 0 14C30 14 50 -18 90 8C120 4 142 -36 180 -10C206 -20 236 -62 268 -36C296 -46 316 -90 352 -66C376 -30 366 14 336 34C180 104 -170 104 -328 34C-358 14 -368 -30 -344 -66Z" fill="#fff" shade="v"/>
+    <circle cx="12" cy="-738" r="86" fill="var(--c2)" shade="r"/>
+    <path d="M12 -824L30 -770L84 -796L58 -742L98 -738L58 -720L84 -676L30 -704L12 -652L-6 -704L-60 -676L-34 -720L-74 -738L-34 -742L-60 -796L-6 -770Z" fill="#fff" fill-opacity=".34"/>
+    </g>
+  </g>
 </svg>

@@ -4,7 +4,8 @@
     {"code":"forgelings","name":"Forgelings","letters":10,"line":"The builders of Ignite.","teamxp":"412",
      "lit":true,"place":"1st","firesheading":"November’s fires","heatends":"The November Heat ends in",
      "cupbadge":{"title":"November 2026 Campfire Badge","state":"Not earned yet","photo":""},
-     "prizes":"When the Heat ends, your team’s place drops Embers for everyone who added Team XP: 100 for 1st, 50 for 2nd, 30 for 3rd.",
+     "prizes":"When the Heat ends, your team’s place drops Embers for everyone who added Team XP: 100 for 1st, 50 for 2nd, 30 for 3rd. The team in 1st starts the next month 50, 100 or 150 Team XP behind, depending on how much it won by.",
+     "cut":"The Candlelings won October, so they started November 50 Team XP behind.","unlituntil":"until the first Team XP",
      "hasfeed":true,"feed":["A teammate set off their big bomb: +50 Team XP · 2 hours ago"],
      "timeleft":"5 days 2 hours","rolloverseconds":439200,"learnurl":"#","changeurl":"#","contribution":"You’ve added <b>36 Team XP</b>.",
      "fires":[{"code":"lanternlings","name":"Lanternlings","yours":false,"lit":true,"place":"3rd","xp":"148","size":"0.616"},
@@ -28,7 +29,7 @@
             <dl class="camp-figures">
                 <div><dt>{{#str}}home_teamxp, local_ignite{{/str}}</dt><dd data-count="{{teamxp}}">{{teamxp}}</dd></div>
                 {{#lit}}<div><dt>{{#str}}home_place, local_ignite{{/str}}</dt><dd>{{place}}</dd></div>{{/lit}}
-                {{^lit}}<div><dt>{{#str}}home_untilfirst, local_ignite{{/str}}</dt><dd>{{#str}}home_unlit, local_ignite{{/str}}</dd></div>{{/lit}}
+                {{^lit}}<div><dt>{{unlituntil}}</dt><dd>{{#str}}home_unlit, local_ignite{{/str}}</dd></div>{{/lit}}
             </dl>
             <a class="camp-change" href="{{changeurl}}">{{#str}}changeteams, local_ignite{{/str}}</a>
         </div>
@@ -49,6 +50,7 @@
             </div>
         </div>
         {{#prizes}}<p class="camp-prizes">{{prizes}}</p>{{/prizes}}
+        {{#cut}}<p class="camp-prizes">{{cut}}</p>{{/cut}}
         <ul class="camp-fires__list">
             {{#fires}}
             <li class="fire{{#yours}} fire--yours{{/yours}}" data-team="{{code}}" style="--size: {{size}};">

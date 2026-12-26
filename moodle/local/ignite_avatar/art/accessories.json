@@ -15,20 +15,49 @@
     "tall": [-25, -175, 1970]
   },
   "teams": {
-    "candlelings": {
-      "background": "#fff0dc"
-    },
-    "forgelings": {
-      "background": "#ffe5dd"
-    },
-    "lanternlings": {
-      "background": "#fff7d8"
-    }
+    "candlelings": { "background": "#fff0dc" },
+    "forgelings": { "background": "#ffe5dd" },
+    "lanternlings": { "background": "#fff7d8" }
   },
   "swatches": {
-    "fabric": ["#fbf6ec", "#2e3350", "#6f7a94", "#d8433f", "#f07b2a", "#f6bd3b", "#5da65a", "#2f9e94", "#4aa7e0", "#3560b4", "#7a57bd", "#ef86a5", "#8a5636", "#d9b382"],
-    "metal": ["#e9b44c", "#c9803f", "#b9c3d1", "#6f7a94", "#2e3350", "#fbf6ec", "#e8909c", "#3560b4"],
-    "lens": ["#2e3350", "#4aa7e0", "#7fd6cf", "#5da65a", "#f6bd3b", "#f07b2a", "#d8433f", "#ef86a5", "#9a78dc", "#dbe7f3"]
+    "fabric": [
+      { "name": "Cloud", "value": "#fbf6ec" },
+      { "name": "Ink", "value": "#2e3350" },
+      { "name": "Slate", "value": "#6f7a94" },
+      { "name": "Cherry", "value": "#d8433f" },
+      { "name": "Ember", "value": "#f07b2a" },
+      { "name": "Honey", "value": "#f6bd3b" },
+      { "name": "Leaf", "value": "#5da65a" },
+      { "name": "Teal", "value": "#2f9e94" },
+      { "name": "Sky", "value": "#4aa7e0" },
+      { "name": "Ocean", "value": "#3560b4" },
+      { "name": "Grape", "value": "#7a57bd" },
+      { "name": "Rose", "value": "#ef86a5" },
+      { "name": "Cocoa", "value": "#8a5636" },
+      { "name": "Sand", "value": "#d9b382" }
+    ],
+    "metal": [
+      { "name": "Gold", "value": "#e9b44c" },
+      { "name": "Copper", "value": "#c9803f" },
+      { "name": "Silver", "value": "#b9c3d1" },
+      { "name": "Slate", "value": "#6f7a94" },
+      { "name": "Ink", "value": "#2e3350" },
+      { "name": "Cloud", "value": "#fbf6ec" },
+      { "name": "Rose Gold", "value": "#e8909c" },
+      { "name": "Ocean", "value": "#3560b4" }
+    ],
+    "lens": [
+      { "name": "Ink", "value": "#2e3350" },
+      { "name": "Sky", "value": "#4aa7e0" },
+      { "name": "Mint", "value": "#7fd6cf" },
+      { "name": "Leaf", "value": "#5da65a" },
+      { "name": "Honey", "value": "#f6bd3b" },
+      { "name": "Ember", "value": "#f07b2a" },
+      { "name": "Cherry", "value": "#d8433f" },
+      { "name": "Rose", "value": "#ef86a5" },
+      { "name": "Lilac", "value": "#9a78dc" },
+      { "name": "Clear", "value": "#dbe7f3" }
+    ]
   },
   "items": [
     {
@@ -197,8 +226,8 @@
       "name": "Turban",
       "frame": "tall",
       "colors": [
-        { "key": "c1", "label": "Turban", "default": "#e08a2e", "swatches": "fabric" },
-        { "key": "c2", "label": "Under Wrap", "default": "#8f2f3f", "swatches": "fabric" }
+        { "key": "c1", "label": "Turban", "default": "#2f9e94", "swatches": "fabric" },
+        { "key": "c2", "label": "Under Wrap", "default": "#f3c15a", "swatches": "fabric" }
       ]
     },
     {

@@ -1,2 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-25 -175 1970 1970">
+  <g data-layer="front">
+    <g clip-path="url(#ia-sol)">
+    <g transform="translate(960 702) rotate(6)">
+    <path d="M-420 -150L420 -150C440 -60 430 20 380 44C160 120 -160 120 -380 44C-430 20 -440 -60 -420 -150Z" fill="#2a1038" fill-opacity=".2"/>
+    </g>
+    </g>
+    <g transform="translate(960 668) rotate(6)">
+    <path d="M-330 -330C-470 -330 -590 -430 -600 -640C-602 -668 -640 -668 -650 -636C-700 -430 -600 -170 -350 -150Z" fill="var(--c2)" shade="h v"/>
+    <path d="M330 -330C470 -330 590 -430 600 -640C602 -668 640 -668 650 -636C700 -430 600 -170 350 -150Z" fill="var(--c2)" shade="v d"/>
+    <path d="M-600 -640C-602 -668 -640 -668 -650 -636C-662 -586 -666 -534 -660 -484C-640 -500 -610 -512 -586 -516C-594 -554 -599 -596 -600 -640ZM600 -640C602 -668 640 -668 650 -636C662 -586 666 -534 660 -484C640 -500 610 -512 586 -516C594 -554 599 -596 600 -640Z" fill="#2a1038" fill-opacity=".2"/>
+    <path d="M-394 -60C-404 -370 -240 -604 0 -604C240 -604 404 -370 394 -60Z" fill="var(--c1)" shade="m"/>
+    <path d="M-60 -60L-46 -596C-16 -606 16 -606 46 -596L60 -60Z" fill="var(--c1)" shade="l h"/>
+    <circle cx="0" cy="-500" r="20" fill="#2a1038" fill-opacity=".3"/>
+    <circle cx="0" cy="-370" r="20" fill="#2a1038" fill-opacity=".3"/>
+    <circle cx="0" cy="-240" r="20" fill="#2a1038" fill-opacity=".3"/>
+    <ellipse cx="-372" cy="-240" rx="46" ry="106" fill="var(--c1)" shade="d r"/>
+    <ellipse cx="372" cy="-240" rx="46" ry="106" fill="var(--c1)" shade="d r"/>
+    <path d="M-420 -150C-200 -86 200 -86 420 -150C440 -60 430 20 380 44C160 120 -160 120 -380 44C-430 20 -440 -60 -420 -150Z" fill="var(--c1)" shade="v h"/>
+    <circle cx="-330" cy="-46" r="26" fill="var(--c1)" shade="l r"/>
+    <circle cx="-200" cy="-23" r="26" fill="var(--c1)" shade="l r"/>
+    <circle cx="-68" cy="-12" r="26" fill="var(--c1)" shade="l r"/>
+    <circle cx="68" cy="-12" r="26" fill="var(--c1)" shade="l r"/>
+    <circle cx="200" cy="-23" r="26" fill="var(--c1)" shade="l r"/>
+    <circle cx="330" cy="-46" r="26" fill="var(--c1)" shade="l r"/>
+    </g>
+  </g>
 </svg>

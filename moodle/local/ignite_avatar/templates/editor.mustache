@@ -1,0 +1,43 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+    Licensed under the GNU GPL v3 or later.
+    @template local_ignite_avatar/editor
+    The Sol editor. avatar.js fills the preview, the accessories and the colors from the config.
+    Example context (json):
+    {"config":"{}","slots":[{"id":"headwear","name":"Headwear","first":true},{"id":"eyewear","name":"Eyewear","first":false}],
+     "cancelurl":"#","active":true,"back":"Go Back to My Photo"}
+}}
+<div class="ignite-sol" id="ignite-sol" data-config="{{config}}">
+    <header class="ignite-sol__head">
+        <h1>{{#str}}title, local_ignite_avatar{{/str}}</h1>
+        <p>{{#str}}lead, local_ignite_avatar{{/str}}</p>
+    </header>
+    <div class="ignite-sol__layout">
+        <div class="ignite-sol__side">
+        <section class="ignite-sol__preview" aria-label="{{#str}}preview, local_ignite_avatar{{/str}}">
+            <div class="ignite-sol__stage" data-region="stage"></div>
+            <div class="ignite-sol__tools">
+                <button type="button" class="ignite-sol__button ignite-sol__button--quiet" data-action="random">{{#str}}random, local_ignite_avatar{{/str}}</button>
+                <button type="button" class="ignite-sol__button ignite-sol__button--quiet" data-action="reset">{{#str}}reset, local_ignite_avatar{{/str}}</button>
+            </div>
+        </section>
+        <div class="ignite-sol__bar">
+            <p class="ignite-sol__status" data-region="status" role="status"></p>
+            <a class="ignite-sol__button ignite-sol__button--quiet" href="{{cancelurl}}" data-action="cancel">{{#str}}cancel{{/str}}</a>
+            <button type="button" class="ignite-sol__button" data-action="save">{{#str}}save, local_ignite_avatar{{/str}}</button>
+        </div>
+        </div>
+        <section class="ignite-sol__closet" aria-label="{{#str}}accessories, local_ignite_avatar{{/str}}">
+            <div class="ignite-sol__tabs" role="tablist" aria-label="{{#str}}accessories, local_ignite_avatar{{/str}}">
+                {{#slots}}<button type="button" role="tab" id="ignite-sol-tab-{{id}}" data-tab="{{id}}" aria-controls="ignite-sol-panel-{{id}}" aria-selected="{{#first}}true{{/first}}{{^first}}false{{/first}}"{{^first}} tabindex="-1"{{/first}}>{{name}}</button>{{/slots}}
+            </div>
+            {{#slots}}
+            <div class="ignite-sol__panel" role="tabpanel" id="ignite-sol-panel-{{id}}" data-panel="{{id}}" aria-labelledby="ignite-sol-tab-{{id}}"{{^first}} hidden{{/first}}>
+                <div class="ignite-sol__grid" role="radiogroup" aria-label="{{name}}" data-region="grid"></div>
+                <div class="ignite-sol__colors" data-region="colors"></div>
+            </div>
+            {{/slots}}
+        </section>
+    </div>
+    <button type="button" class="ignite-sol__link ignite-sol__remove" data-action="remove"{{^active}} hidden{{/active}}>{{back}}</button>
+</div>

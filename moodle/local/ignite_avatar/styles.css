@@ -1,0 +1,9 @@
+/* Sol on a profile and on the Edit profile form. His own page has avatar.css. */
+.ignite-sol-card { display: flex; align-items: center; gap: 1.25rem; font-family: Nunito, system-ui, sans-serif; }
+.ignite-sol-card__picture { flex: none; width: 6rem; height: 6rem; border-radius: 50%; background: #fff0dc; object-fit: cover; }
+.ignite-sol-card__words { display: grid; justify-items: start; gap: .6rem; min-width: 0; }
+.ignite-sol-card__words p { margin: 0; color: #4a4a5e; }
+a.ignite-sol-card__button { display: inline-flex; padding: .3rem 1rem; border-radius: 2rem; background: #f07b2a; color: #fff; font-weight: 700; text-decoration: none; }
+a.ignite-sol-card__button:hover { background: #d46a20; color: #fff; }
+a.ignite-sol-card__button:focus-visible { outline: 3px solid #1a1a2e; outline-offset: 2px; }
+#id_moodle_picture .ignite-sol-card { margin-bottom: 1.25rem; }

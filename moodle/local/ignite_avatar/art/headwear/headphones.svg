@@ -1,2 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-25 -175 1970 1970">
+  <g data-layer="front">
+    <path d="M306 1010C330 640 610 398 960 398C1310 398 1590 640 1614 1010" fill="none" stroke="var(--c1)" stroke-width="104" stroke-linecap="round" shade="v"/>
+    <path d="M306 1010C330 640 610 398 960 398C1310 398 1590 640 1614 1010" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="26" stroke-linecap="round" transform="translate(0 -20)"/>
+    <path d="M620 494C720 438 836 410 960 410C1084 410 1200 438 1300 494L1262 560C1172 512 1070 486 960 486C850 486 748 512 658 560Z" fill="var(--c2)" shade="v"/>
+    <path d="M396 1010C440 1010 470 1070 470 1190C470 1310 440 1372 396 1372C340 1372 320 1290 320 1190C320 1090 340 1010 396 1010Z" fill="var(--c2)" shade="h v"/>
+    <path d="M1524 1010C1480 1010 1450 1070 1450 1190C1450 1310 1480 1372 1524 1372C1580 1372 1600 1290 1600 1190C1600 1090 1580 1010 1524 1010Z" fill="var(--c2)" shade="v d"/>
+    <path d="M300 980C210 990 176 1080 176 1190C176 1300 210 1392 300 1402C366 1408 384 1310 384 1190C384 1070 366 974 300 980Z" fill="var(--c1)" shade="r"/>
+    <path d="M1620 980C1710 990 1744 1080 1744 1190C1744 1300 1710 1392 1620 1402C1554 1408 1536 1310 1536 1190C1536 1070 1554 974 1620 980Z" fill="var(--c1)" shade="r"/>
+    <ellipse cx="262" cy="1190" rx="44" ry="104" fill="#fff" fill-opacity=".14"/>
+    <ellipse cx="1658" cy="1190" rx="44" ry="104" fill="#fff" fill-opacity=".14"/>
+  </g>
 </svg>
