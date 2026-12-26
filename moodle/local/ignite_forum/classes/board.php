@@ -10,6 +10,9 @@ final class board {
     /** Characters in a title and in the words of a post or reply, at most. */
     public const TITLE = 120;
     public const MAX = 2000;
+    /** A poll has at least two choices and at most this many, each this many characters at most. */
+    public const CHOICES = 6;
+    public const CHOICE = 80;
     /** Posts loaded at a time. */
     public const PAGE = 20;
     /** Posts and replies one student may write or change in an hour. Each one is a check by Sol. */
@@ -206,6 +209,13 @@ final class board {
         [$in, $params] = $DB->get_in_or_equal(array_keys($rows), SQL_PARAMS_NAMED, 'p');
         $counts = $DB->get_records_sql_menu("SELECT p.parent, COUNT(1) FROM {local_ignite_forum} p
              WHERE p.parent $in AND p.state <> 'deleted' AND " . self::seen('p', $params) . ' GROUP BY p.parent', $params);
+        $polls = self::polls(array_keys($rows));
+        $picked = $picks = [];
+        if ($polls) {
+            [$in, $params] = $DB->get_in_or_equal(array_keys($polls), SQL_PARAMS_NAMED, 'p');
+            $picked = $DB->get_records_select_menu('local_ignite_forum_choice', "userid = :me AND postid $in", $params + ['me' => $me], '', 'postid, optionid');
+            $picks = $DB->get_records_sql_menu("SELECT c.optionid, COUNT(1) FROM {local_ignite_forum_choice} c WHERE c.postid $in GROUP BY c.optionid", $params);
+        }
         $dressed = [];
         foreach ($rows as $id => $row) {
             $gone = $row->state === 'deleted';
@@ -243,9 +253,42 @@ final class board {
                 'canedit' => $mine && $standing === '' && in_array($row->state, ['visible', 'hidden'], true),
                 'canpin' => $staff && !$row->parent && $row->state === 'visible',
                 'edited' => !$gone && (int)$row->timeedited > 0,
-            ];
+            ] + self::poll($polls[$id] ?? [], $picks, (int)($picked[$id] ?? 0), $row->state === 'visible' && in_array($standing, ['', 'team'], true), $mine || $staff);
         }
         return $dressed;
+    }
+
+    /** The choices of the polls on these posts, in order: the words of each choice by its ID, by post. A post without a poll is left out. */
+    public static function polls(array $postids): array {
+        global $DB;
+        $polls = [];
+        foreach ($postids ? $DB->get_records_list('local_ignite_forum_option', 'postid', $postids, 'postid, place, id') : [] as $option) {
+            $polls[(int)$option->postid][(int)$option->id] = (string)$option->words;
+        }
+        return $polls;
+    }
+
+    /**
+     * A poll as the page shows it. How the votes fall is sent only to those who may know: someone who has voted or cannot
+     * vote, the writer and staff. Who picked what is never sent to anyone.
+     */
+    private static function poll(array $options, array $picks, int $picked, bool $canpick, bool $insider): array {
+        $picked = isset($options[$picked]) ? $picked : 0;
+        $counted = $options && ($picked || !$canpick || $insider);
+        $poll = [];
+        $total = 0;
+        foreach ($options as $id => $words) {
+            $votes = (int)($picks[$id] ?? 0);
+            $total += $votes;
+            $poll[] = ['id' => $id, 'words' => $words, 'votes' => $counted ? $votes : 0];
+        }
+        return ['poll' => $poll, 'pollvotes' => $total, 'picked' => $picked, 'canpick' => $options && $canpick, 'counted' => $counted];
+    }
+
+    /** A post as one piece of text, for Sol and for a notice: its title, its words and the choices of its poll. */
+    public static function text(\stdClass $post): string {
+        $poll = self::polls([(int)$post->id])[(int)$post->id] ?? [];
+        return trim($post->title . "\n\n" . $post->content) . ($poll ? "\n\n" . get_string('poll_choices', 'local_ignite_forum') . "\n- " . implode("\n- ", $poll) : '');
     }
 
     /** People with a tag of their own, by username. The list is kept in the comments plugin's settings, so it is the same everywhere. */
@@ -277,6 +320,26 @@ final class board {
         return [$status, $title, $content];
     }
 
+    /** The choices of a poll as they will be saved, after a status: ok, pollfew, pollsame or toolong. Empty ones are left out, and none at all is no poll. */
+    private static function choices(array $options): array {
+        $options = array_values(array_filter(array_map(static fn($one): string => trim(preg_replace('/\s+/u', ' ', self::clean((string)$one)) ?? ''), $options),
+            static fn(string $one): bool => $one !== ''));
+        $different = array_unique(array_map(static fn(string $one): string => mb_strtolower($one, 'UTF-8'), $options));
+        $long = array_filter($options, static fn(string $one): bool => mb_strlen($one, 'UTF-8') > self::CHOICE);
+        $status = count($options) === 1 ? 'pollfew' : ($long || count($options) > self::CHOICES ? 'toolong' : (count($different) < count($options) ? 'pollsame' : 'ok'));
+        return [$status, $options];
+    }
+
+    /** Give a post these choices in place of the ones it had. Votes for the old ones go with them. */
+    private static function set_poll(int $postid, array $options): void {
+        global $DB;
+        $DB->delete_records('local_ignite_forum_choice', ['postid' => $postid]);
+        $DB->delete_records('local_ignite_forum_option', ['postid' => $postid]);
+        foreach ($options as $place => $words) {
+            $DB->insert_record('local_ignite_forum_option', (object)['postid' => $postid, 'place' => $place, 'words' => $words]);
+        }
+    }
+
     /** One post, for something the signed-in person is about to do with it. A post in the other room is not there for them. */
     public static function find(int $id): \stdClass {
         global $DB;
@@ -297,15 +360,20 @@ final class board {
 
     /**
      * Write a post, or a reply when $parentid names a post. The answer carries a status the page has words for: ok (with
-     * the new post), notitle, notopic, empty, toolong, limited, gone, locked, paused or team. Only staff choose the $room.
+     * the new post), notitle, notopic, empty, toolong, pollfew, pollsame, limited, gone, locked, paused or team. Only staff
+     * choose the $room. $options are the choices of a poll; a reply has none.
      */
-    public static function post(int $parentid, string $title, string $content, bool $pin = false, string $topic = '', string $room = ''): array {
+    public static function post(int $parentid, string $title, string $content, bool $pin = false, string $topic = '', string $room = '', array $options = []): array {
         global $DB, $USER;
         self::require_enter();
         if (($standing = self::standing()) !== '') {
             return ['status' => $standing];
         }
         [$status, $title, $content] = self::words($parentid > 0, $title, $content);
+        if ($status !== 'ok') {
+            return ['status' => $status];
+        }
+        [$status, $options] = self::choices($parentid ? [] : $options);
         if ($status !== 'ok') {
             return ['status' => $status];
         }
@@ -333,6 +401,7 @@ final class board {
         $id = (int)$DB->insert_record('local_ignite_forum', $row = (object)['userid' => (int)$USER->id, 'parent' => $parentid, 'room' => $room,
             'title' => $parentid ? null : $title, 'topic' => $topic, 'content' => $content, 'state' => $staff ? 'visible' : 'held', 'reason' => null,
             'staff' => (int)$staff, 'pinned' => 0, 'votes' => 0, 'timecreated' => $now, 'timemodified' => $now, 'timeedited' => 0, 'edits' => 0]);
+        self::set_poll($id, $options);
         if (!$staff) {
             check::queue(self::find($id));
         } else if ($pin && !$parentid) {
@@ -340,7 +409,9 @@ final class board {
             // Everyone gets the prompt of the week. Each room has a copy of its own, so nobody reads the other room's answers.
             foreach (array_diff(array_keys(self::ROOMS), [$room]) as $other) {
                 $row->room = $other;
-                self::pin(self::find((int)$DB->insert_record('local_ignite_forum', $row)), true);
+                $copy = (int)$DB->insert_record('local_ignite_forum', $row);
+                self::set_poll($copy, $options);
+                self::pin(self::find($copy), true);
             }
         }
         $transaction->allow_commit();
@@ -353,8 +424,9 @@ final class board {
     /**
      * Change the words of your own post. Sol reads a student's new words before anyone else sees them, so the post waits
      * again, and from then on it says that it was edited. Upvotes and replies stay. With no tag given, the post keeps its own.
+     * $options are the choices its poll has from now on, or none for no poll. New choices start the poll's votes over.
      */
-    public static function edit(\stdClass $post, string $title, string $content, string $topic = ''): array {
+    public static function edit(\stdClass $post, string $title, string $content, string $topic = '', array $options = []): array {
         global $DB, $USER;
         self::require_enter();
         // A post that Sol or an adult is still reading is left alone, so that no words go out unread.
@@ -368,10 +440,15 @@ final class board {
         if ($status !== 'ok') {
             return ['status' => $status];
         }
+        [$status, $options] = self::choices((int)$post->parent ? [] : $options);
+        if ($status !== 'ok') {
+            return ['status' => $status];
+        }
         $id = (int)$post->id;
+        $samepoll = $options === array_values(self::polls([$id])[$id] ?? []);
         $topic = !(int)$post->parent && in_array($topic, self::TOPICS, true) ? $topic : $post->topic;
         // Saved with the same words: nothing is checked again and nothing says "Edited". A tag is not the writer's own words, so it changes at once.
-        if ($title === (string)$post->title && $content === (string)$post->content) {
+        if ($samepoll && $title === (string)$post->title && $content === (string)$post->content) {
             $DB->set_field('local_ignite_forum', 'topic', $topic, ['id' => $id]);
             $post->topic = $topic;
             return ['status' => 'ok', 'post' => self::dress([$id => $post])[$id]];
@@ -386,6 +463,9 @@ final class board {
         $transaction = $DB->start_delegated_transaction();
         $DB->update_record('local_ignite_forum', (object)['id' => $id, 'title' => $post->parent ? null : $title, 'topic' => $topic, 'content' => $content,
             'state' => $staff ? 'visible' : 'held', 'reason' => null, 'timemodified' => $now, 'timeedited' => $now, 'edits' => $run + 1]);
+        if (!$samepoll) {
+            self::set_poll($id, $options);
+        }
         if (!$staff) {
             check::queue(self::find($id));
         }
@@ -426,6 +506,28 @@ final class board {
         return ['votes' => self::recount((int)$post->id), 'voted' => $on];
     }
 
+    /** Vote in a post's poll, or move the vote to another choice. Everyone has one vote, the writer too. */
+    public static function pick(\stdClass $post, int $optionid): array {
+        global $DB, $USER;
+        self::require_enter();
+        if ($post->state !== 'visible' || !in_array(self::standing(), ['', 'team'], true)
+                || !$DB->record_exists('local_ignite_forum_option', ['id' => $optionid, 'postid' => (int)$post->id])) {
+            throw new \moodle_exception('notavailable', 'local_ignite_forum');
+        }
+        $mine = ['postid' => (int)$post->id, 'userid' => (int)$USER->id];
+        if (!$DB->record_exists('local_ignite_forum_choice', $mine)) {
+            try {
+                $DB->insert_record('local_ignite_forum_choice', (object)($mine + ['optionid' => $optionid, 'timecreated' => time()]));
+            } catch (\dml_exception $error) {
+                // Pressed twice at once: the first press made the row, and this one settles what it says.
+                $DB->set_field('local_ignite_forum_choice', 'optionid', $optionid, $mine);
+            }
+        } else {
+            $DB->set_field('local_ignite_forum_choice', 'optionid', $optionid, $mine);
+        }
+        return array_intersect_key(self::dress([(int)$post->id => $post])[(int)$post->id], array_flip(['poll', 'pollvotes', 'picked', 'canpick', 'counted']));
+    }
+
     private static function recount(int $id): int {
         global $DB;
         $votes = $DB->count_records('local_ignite_forum_vote', ['postid' => $id]);
@@ -451,6 +553,7 @@ final class board {
     public static function erase(\stdClass $post): bool {
         global $DB, $USER;
         $DB->delete_records('local_ignite_forum_vote', ['postid' => $post->id]);
+        self::set_poll((int)$post->id, []);
         foreach ($DB->get_records('local_ignite_forum_flag', ['postid' => $post->id, 'timesettled' => 0], '', 'id') as $flag) {
             $DB->update_record('local_ignite_forum_flag', (object)['id' => $flag->id, 'timesettled' => time(), 'settledby' => (int)($USER->id ?? 0)]);
         }
@@ -481,11 +584,12 @@ final class board {
         return ['posts' => $posts, 'standing' => self::standing()];
     }
 
-    /** Everything one person wrote, upvoted and was noted for. */
+    /** Everything one person wrote, upvoted, voted for and was noted for. */
     public static function erase_user(int $userid): void {
         global $DB;
         $upvoted = $DB->get_fieldset_select('local_ignite_forum_vote', 'postid', 'userid = :userid', ['userid' => $userid]);
         $DB->delete_records('local_ignite_forum_vote', ['userid' => $userid]);
+        $DB->delete_records('local_ignite_forum_choice', ['userid' => $userid]);
         foreach ($upvoted as $id) {
             self::recount((int)$id);
         }

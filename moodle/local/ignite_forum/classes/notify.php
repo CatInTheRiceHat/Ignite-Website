@@ -52,7 +52,7 @@ final class notify {
         $serious = in_array($kind, guard::CLOCK, true);
         $writer = $DB->get_record('user', ['id' => $post->userid]);
         $detail = (object)['name' => $writer ? fullname($writer) : get_string('someone', 'local_ignite_forum'),
-            'what' => get_string('kind_' . $kind, 'local_ignite_forum'), 'words' => trim($post->title . "\n\n" . $post->content)];
+            'what' => get_string('kind_' . $kind, 'local_ignite_forum'), 'words' => board::text($post)];
         $key = $serious ? 'notice_serious' : 'notice_waiting';
         self::adults($serious, get_string($key, 'local_ignite_forum'), get_string($key . '_body', 'local_ignite_forum', $detail));
     }

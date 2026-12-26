@@ -156,6 +156,7 @@ namespace {
     $orders = []; // The Shop's packages, as rows of its table.
     $wins = []; // The places the learner has in Matches.
     $entered = 0; // The Matches they entered without placing.
+    $opened = []; // When the learner's XP for activities without a grade was earned.
     /** The Shop's packages are kept in $orders. Any other table here means the Shop strayed. */
     trait fixture_orders {
         private static function mine(string $table): void {
@@ -221,7 +222,12 @@ namespace {
             return count(self::matching($conditions));
         }
         public function count_records_sql(string $sql, array $params): int {
-            global $entered;
+            global $entered, $opened;
+            if (str_contains($sql, '{local_ignite_xp}')) {
+                check(str_contains($sql, "x.conditiontype = 'complete' AND cm.completiongradeitemnumber IS NULL") && $params[0] === 7,
+                    'Only the learner’s own ungraded activities are counted against the day');
+                return count(array_filter($opened, static fn(int $time): bool => $time >= $params[1] && $time < $params[2]));
+            }
             check($params === [7] && str_contains($sql, '{assign_submission}'), 'Only the learner’s own entries are counted');
             return $entered;
         }
@@ -300,6 +306,28 @@ namespace {
         'At 20 XP a time, the third, eighth and fifteenth activities set off the bombs of a 300 XP fuse');
 
     check(fuse::DEFAULT_BLAST === 150, 'Out of the box the big bomb blasts 150 XP onto the team');
+
+    // Readings and links: a little XP for the Campfire, a few times a day.
+    $reading = (object)['completion' => 2, 'completiongradeitemnumber' => null];
+    $noon = $at('2026-12-26 12:00');
+    check(xp::open_award($reading, 7, $noon) === 5, 'A reading that completes by itself earns 5 XP');
+    check(xp::open_award((object)['completion' => 2, 'completiongradeitemnumber' => 0], 7, $noon) === 0 &&
+        xp::open_award((object)['completion' => 1, 'completiongradeitemnumber' => null], 7, $noon) === 0 &&
+        xp::open_award((object)['completion' => 0, 'completiongradeitemnumber' => null], 7, $noon) === 0,
+        'Graded work, a box the learner ticks and an untracked activity do not earn it');
+    $opened = array_fill(0, 4, $at('2026-12-26 00:00'));
+    check(xp::open_award($reading, 7, $noon) === 5, 'The fifth reading of the day still counts');
+    $opened[] = $at('2026-12-26 11:59');
+    check(xp::open_award($reading, 7, $noon) === 0 && xp::open_award($reading, 7, $at('2026-12-26 23:59')) === 0,
+        'The sixth reading of the day earns nothing');
+    check(xp::open_award($reading, 7, $at('2026-12-27 00:00')) === 5, 'The next day starts afresh at midnight in Campfire time');
+    $opened = [];
+    $config['xpopen'] = '0';
+    check(xp::open_award($reading, 7, $noon) === 0, 'Staff can switch it off with a zero');
+    unset($config['xpopen']);
+    \local_ignite\access::$fuse = false;
+    check(xp::open_award($reading, 7, $noon) === 0, 'With the fuse off a reading earns nothing, as before');
+    \local_ignite\access::$fuse = true;
 
     // A learner's first month on a 100 XP fuse with a 50 XP blast: two passes so far.
     $config['fusegoal'] = 100;

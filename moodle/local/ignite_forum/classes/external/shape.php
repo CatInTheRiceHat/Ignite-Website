@@ -3,6 +3,7 @@
 // Licensed under the GNU GPL v3 or later.
 namespace local_ignite_forum\external;
 
+use core_external\external_multiple_structure;
 use core_external\external_single_structure;
 use core_external\external_value;
 
@@ -10,6 +11,21 @@ defined('MOODLE_INTERNAL') || die();
 
 /** What a post looks like when it travels to the page. Words go as raw text and are only ever shown as text. */
 final class shape {
+    /** The poll on a post. Without one, the list of choices is empty. */
+    public static function poll(): array {
+        return [
+            'poll' => new external_multiple_structure(new external_single_structure([
+                'id' => new external_value(PARAM_INT, 'Choice ID'),
+                'words' => new external_value(PARAM_RAW, 'The choice, as plain text'),
+                'votes' => new external_value(PARAM_INT, 'Votes for it, or 0 while the signed-in person may not know'),
+            ]), 'The choices, in order'),
+            'pollvotes' => new external_value(PARAM_INT, 'Votes in all'),
+            'picked' => new external_value(PARAM_INT, 'The choice the signed-in person voted for, or 0'),
+            'canpick' => new external_value(PARAM_BOOL, 'The signed-in person may vote'),
+            'counted' => new external_value(PARAM_BOOL, 'The signed-in person may know how the votes fall'),
+        ];
+    }
+
     public static function post(int $required = VALUE_REQUIRED): external_single_structure {
         return new external_single_structure([
             'id' => new external_value(PARAM_INT, 'Post ID'),
@@ -38,6 +54,6 @@ final class shape {
             'canedit' => new external_value(PARAM_BOOL, 'The signed-in person may change its words'),
             'canpin' => new external_value(PARAM_BOOL, 'The signed-in person may pin it'),
             'edited' => new external_value(PARAM_BOOL, 'Its writer changed the words after posting it'),
-        ], 'A post', $required);
+        ] + self::poll(), 'A post', $required);
     }
 }

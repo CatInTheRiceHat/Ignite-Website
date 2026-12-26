@@ -150,6 +150,56 @@
         return vote;
     }
 
+    // A poll. Until this person has voted its choices are buttons, and after that each is a bar as long as its share of the votes.
+    function pollBox(p) {
+        const box = el('div', {'class': B + 'poll', role: 'group', 'aria-label': T.poll});
+        const toggle = button('', 'link', () => draw(!box.bars));
+        function pick(choice) {
+            if (choice.id === p.picked) {
+                draw(true);
+                toggle.focus();
+                return;
+            }
+            const all = Array.from(box.querySelectorAll('button'));
+            all.forEach(one => { one.disabled = true; });
+            call('pick', {id: p.id, option: choice.id}).then(result => {
+                toggle.disabled = false;
+                Object.assign(p, result);
+                draw(true);
+                toggle.focus();
+                say(T.poll_saved);
+            }, () => {
+                all.forEach(one => { one.disabled = false; });
+                complain(box, T.error_failed);
+            });
+        }
+        function bar(choice) {
+            const mine = choice.id === p.picked;
+            const counted = p.counted && p.state === 'visible';
+            const share = (p.pollvotes ? Math.round(choice.votes * 100 / p.pollvotes) : 0) + '%';
+            const node = el('div', {'class': B + 'choice ' + B + 'choice--bar' + (mine ? ' ' + B + 'choice--mine' : '')}, [
+                el('span', {dir: 'auto', text: choice.words}), mine ? el('span', {'class': B + 'sr', text: '(' + T.poll_yours + ')'}) : null,
+                counted ? el('span', {text: share}) : null]);
+            node.style.setProperty('--share', counted ? share : '0%');
+            return node;
+        }
+        function draw(bars) {
+            box.bars = bars;
+            box.textContent = '';
+            p.poll.forEach(choice => box.appendChild(bars ? bar(choice)
+                : el('button', {type: 'button', 'class': B + 'choice', 'aria-pressed': String(choice.id === p.picked), dir: 'auto', text: choice.words, on: {click: () => pick(choice)}})));
+            // Nobody can vote while the post waits or after it was sent back, so there is nothing to count yet.
+            if (p.state !== 'visible') {
+                return;
+            }
+            toggle.textContent = !bars ? T.poll_results : p.picked ? T.poll_change : T.poll_vote;
+            toggle.hidden = bars ? !p.canpick : !p.counted;
+            box.appendChild(el('div', {'class': B + 'poll-foot'}, [el('span', {'class': B + 'soft', text: p.pollvotes === 1 ? T.poll_one : T.poll_many.replace('{n}', String(p.pollvotes))}), toggle]));
+        }
+        draw(!p.canpick || p.picked > 0);
+        return box;
+    }
+
     // Take a post off the page, and its replies with it.
     function drop(node, p) {
         delete state.waiting[p.id];
@@ -226,7 +276,7 @@
 
     // Change your own post where it stands: its words turn into boxes with the words in them.
     function openEdit(node, p) {
-        const parts = [':scope > h3', ':scope > .' + B + 'words', ':scope > .' + B + 'more-words', ':scope > .' + B + 'actions'].map(name => node.querySelector(name)).filter(part => part && !part.hidden);
+        const parts = [':scope > h3', ':scope > .' + B + 'words', ':scope > .' + B + 'more-words', ':scope > .' + B + 'poll', ':scope > .' + B + 'actions'].map(name => node.querySelector(name)).filter(part => part && !part.hidden);
         const form = composer({post: p, done: changed => {
             fill(node, changed);
             say(changed.state === 'held' ? T.held : T.saved);
@@ -302,6 +352,9 @@
                 const words = el('p', {'class': B + 'words', dir: 'auto', text: p.content});
                 node.appendChild(words);
                 clamp(words);
+            }
+            if (p.poll.length) {
+                node.appendChild(pollBox(p));
             }
             const told = note(p);
             if (told) {
@@ -398,13 +451,56 @@
             complain(form, '');
         };
         const tags = reply ? null : choices(T.topic_label, data.topics.map(item => ({key: item.code, name: item.name})), topic, pick);
+        // A poll goes under the words. Boxes left empty are not choices.
+        const poll = reply ? null : el('div', {'class': B + 'poll', role: 'group', 'aria-label': T.poll, hidden: true});
+        const boxes = () => Array.from(poll.querySelectorAll('input'));
+        const addChoice = words => {
+            const name = T.poll_choice.replace('{n}', String(boxes().length + 1));
+            const choice = el('input', {type: 'text', dir: 'auto', maxlength: String(data.maxchoice), autocomplete: 'off', placeholder: name, 'aria-label': name});
+            choice.value = words;
+            choice.addEventListener('keydown', event => {
+                // Enter goes on to the next choice, so that half a poll is not posted by accident.
+                if (event.key === 'Enter' && !event.ctrlKey && !event.metaKey && !event.isComposing) {
+                    event.preventDefault();
+                    const next = boxes()[boxes().indexOf(choice) + 1] || (boxes().length < data.maxchoices ? addChoice('') : null);
+                    if (next) {
+                        next.focus();
+                    }
+                }
+            });
+            poll.insertBefore(choice, poll.lastChild);
+            another.hidden = boxes().length >= data.maxchoices;
+            return choice;
+        };
+        const another = button(T.poll_more, 'link', () => addChoice('').focus());
+        const setPoll = choices => {
+            poll.textContent = '';
+            poll.hidden = !choices.length;
+            adder.hidden = !poll.hidden;
+            title.placeholder = poll.hidden ? T.title_label : T.poll_title;
+            complain(form, '');
+            if (!poll.hidden) {
+                poll.appendChild(el('div', {'class': B + 'poll-foot'}, [another, button(T.poll_remove, 'link', () => {
+                    setPoll([]);
+                    adder.focus();
+                })]));
+                if (editing && editing.pollvotes) {
+                    poll.insertBefore(el('p', {'class': B + 'soft', text: T.poll_restart}), poll.lastChild);
+                }
+                choices.forEach(addChoice);
+            }
+        };
+        const adder = reply ? null : button(T.poll_add, 'link', () => {
+            setPoll(['', '']);
+            (title.value.trim() ? boxes()[0] : title).focus();
+        });
         const left = el('span', {'class': B + 'left', 'aria-live': 'polite'});
         const pin = data.staff && !reply && !editing ? el('input', {type: 'checkbox', id: id + '-pin'}) : null;
         const send = el('button', {type: 'submit', 'class': B + 'go', text: editing ? T.save : reply ? T.reply_post : T.post});
         const field = el('div', {'class': B + 'field'}, [
             title ? el('label', {'for': id + '-title', 'class': B + 'sr', text: T.title_label}) : null, title,
-            el('label', {'for': id, 'class': B + 'sr', text: reply ? T.reply_label : T.words_label}), box,
-            el('div', {'class': B + 'send'}, [pin ? el('label', {'class': B + 'pin'}, [pin, el('span', {text: T.pin})]) : null, left,
+            el('label', {'for': id, 'class': B + 'sr', text: reply ? T.reply_label : T.words_label}), box, poll,
+            el('div', {'class': B + 'send'}, [adder, pin ? el('label', {'class': B + 'pin'}, [pin, el('span', {text: T.pin})]) : null, left,
                 options.cancel ? button(T.cancel, 'link', options.cancel) : null, send])
         ]);
         function grow() {
@@ -427,11 +523,17 @@
                 tags.querySelector('button').focus();
                 return;
             }
+            const asked = poll && !poll.hidden ? boxes().map(choice => choice.value) : [];
+            if (poll && !poll.hidden && asked.filter(words => words.trim()).length < 2) {
+                complain(form, T.error_pollfew);
+                boxes().find(choice => !choice.value.trim()).focus();
+                return;
+            }
             if (send.disabled) {
                 return;
             }
             send.disabled = true;
-            const words = {title: title ? title.value : '', content: box.value, topic: topic};
+            const words = {title: title ? title.value : '', content: box.value, topic: topic, options: asked};
             (editing ? call('edit', Object.assign({id: editing.id}, words))
                 : call('post', Object.assign({parent: options.parent || 0, pin: !!pin && pin.checked, room: data.room}, words))).then(result => {
                 send.disabled = false;
@@ -444,6 +546,7 @@
                     if (title) {
                         title.value = '';
                         pick('');
+                        setPoll([]);
                     }
                     grow();
                 }
@@ -453,6 +556,9 @@
                 complain(form, T.error_failed);
             });
         }}}, [tags ? el('div', {'class': B + 'tags-row'}, [el('span', {'aria-hidden': 'true', text: T.topic_label}), tags]) : null, field]);
+        if (poll) {
+            setPoll(editing ? editing.poll.map(choice => choice.words) : []);
+        }
         form.begin = () => {
             // Someone looking at one tag most likely writes about it.
             if (tags && !topic) {

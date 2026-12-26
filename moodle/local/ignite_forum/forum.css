@@ -109,6 +109,16 @@ body.ignite-forum-page { overscroll-behavior: none; }
 .ignite-forum__vote[aria-pressed="true"] svg { fill: currentColor; }
 .ignite-forum__vote:disabled { padding-left: 0; border-color: transparent; background: none; color: #4a4a5e; }
 
+/* A poll: buttons until this person has voted, then bars as long as each choice's share of the votes. The one they picked has an orange edge. */
+.ignite-forum__poll { display: grid; gap: .5rem; margin-top: .75rem; }
+.ignite-forum__choice { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 44px; padding: .5rem 1rem; border: 2px solid #c9b8a8; border-radius: 1rem; background: #fff; color: #1a1a2e; font-size: 1.0625rem; font-weight: 700; line-height: 1.4; text-align: start; }
+.ignite-forum__choice, .ignite-forum__choice > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+button.ignite-forum__choice:hover:enabled { background: #fff1e4; }
+.ignite-forum__choice--bar { background: linear-gradient(to right, #fff1e4 var(--share), #fff var(--share)); }
+.ignite-forum__choice--mine { background: linear-gradient(to right, #ffd9b8 var(--share), #fff var(--share)); }
+.ignite-forum__choice--mine, .ignite-forum__choice[aria-pressed="true"] { border-color: #f07b2a; }
+.ignite-forum__poll-foot { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; min-height: 40px; }
+
 /* The prompt of the week is on top, and has an orange border. */
 .ignite-forum__over { display: table; margin: 1.75rem 0 -.9rem 1.25rem !important; padding: .2rem 1rem !important; position: relative; z-index: 1; border-radius: 2rem; background: #f07b2a; color: #fff; font: 700 1.0625rem/1.6 Poppins, system-ui, sans-serif; }
 .ignite-forum__over + .ignite-forum__card { padding-top: 1.75rem; border: 3px solid #f07b2a; }
@@ -142,6 +152,9 @@ body.ignite-forum-page { overscroll-behavior: none; }
 .ignite-forum__field input[type="text"] { font: 700 1.25rem/1.4 Poppins, system-ui, sans-serif; }
 /* The box around both shows which one is being written in; a second ring inside it would only crowd it. */
 .ignite-forum .ignite-forum__field :is(input[type="text"], textarea):focus-visible { outline: 0; }
+/* The choices of a poll being written: a box for each. */
+.ignite-forum__field .ignite-forum__poll input[type="text"] { padding: .5rem 1rem; border: 2px solid #c9b8a8; border-radius: 1rem; font: 400 1.0625rem/1.4 Nunito, system-ui, sans-serif; }
+.ignite-forum__field .ignite-forum__poll input[type="text"]:focus { border-color: #f07b2a; }
 .ignite-forum__field :is(input, textarea)::placeholder { color: #6a6a7c; opacity: 1; }
 .ignite-forum__send { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .5rem 1.1rem; margin-top: .35rem; }
 .ignite-forum__left { margin-right: auto; color: #4a4a5e; font-size: .9375rem; }

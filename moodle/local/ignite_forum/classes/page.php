@@ -10,10 +10,11 @@ final class page {
     /** Words the page script shows, kept in the language file under these names with a ui_ prefix. */
     public const TEXT = ['start', 'title_label', 'title_hint', 'words_label', 'words_hint', 'post', 'pin', 'checked', 'reply_label', 'reply_post',
         'cancel', 'upvote', 'sort', 'sort_new', 'sort_top', 'topics', 'topic_label', 'all', 'prompt', 'answer', 'replies_none', 'replies_one', 'replies_many',
-        'readmore', 'readless', 'more', 'empty', 'empty_topic', 'edit', 'save', 'edited', 'saved', 'delete', 'delete_ask', 'delete_reply_ask', 'delete_yes', 'delete_no',
+        'readmore', 'readless', 'poll', 'poll_add', 'poll_title', 'poll_choice', 'poll_more', 'poll_remove', 'poll_restart', 'poll_one', 'poll_many', 'poll_yours',
+        'poll_change', 'poll_vote', 'poll_results', 'poll_saved', 'more', 'empty', 'empty_topic', 'edit', 'save', 'edited', 'saved', 'delete', 'delete_ask', 'delete_reply_ask', 'delete_yes', 'delete_no',
         'deleted', 'report', 'report_ask', 'report_unkind', 'report_private', 'report_unsafe', 'report_photo', 'report_send', 'reported', 'reported_photo',
         'held', 'held_staff', 'hidden', 'hidden_staff', 'review', 'review_staff', 'desk', 'approved', 'left', 'dopin', 'unpin', 'linked', 'join',
-        'error_empty', 'error_notitle', 'error_notopic', 'error_toolong', 'error_limited', 'error_gone', 'error_locked', 'error_paused', 'error_team', 'error_failed', 'error_choose'];
+        'error_empty', 'error_notitle', 'error_notopic', 'error_toolong', 'error_pollfew', 'error_pollsame', 'error_limited', 'error_gone', 'error_locked', 'error_paused', 'error_team', 'error_failed', 'error_choose'];
 
     /** Where the forum is: on the Campfire page, at one post when a link names it. */
     public static function url(int $post = 0, string $room = ''): \moodle_url {
@@ -100,6 +101,8 @@ final class page {
             'desk' => board::staff() ? (new \moodle_url('/local/ignite_forum/desk.php'))->out(false) : '',
             'maxtitle' => board::TITLE,
             'max' => board::MAX,
+            'maxchoice' => board::CHOICE,
+            'maxchoices' => board::CHOICES,
             'now' => time(),
             'me' => ['picture' => (int)$USER->picture > 0 && empty(guard::member((int)$USER->id)->nophoto) ? board::picture($USER) : '',
                 'initials' => \core_user::get_initials($USER)],
@@ -157,14 +160,15 @@ final class page {
             . '<button type="submit" class="ignite-forum__go' . ($main ? '' : ' ignite-forum__go--quiet') . '">' . $label . '</button></form>';
     }
 
-    /** The words of a post as an adult reads them, with the post it answers. */
-    private static function words(?\stdClass $post, ?\stdClass $parent): string {
+    /** The words of a post as an adult reads them, with the post it answers and the choices of its poll. */
+    private static function words(?\stdClass $post, ?\stdClass $parent, array $poll): string {
         if (!$post || $post->state === 'deleted') {
             return '<p class="ignite-forum__gone">' . self::text('desk_gone') . '</p>';
         }
         return ($parent ? '<p class="ignite-forum__soft">' . self::text('desk_replyto', (string)($parent->title ?? '')) . '</p>' : '')
             . ((string)$post->title === '' ? '' : '<h3 dir="auto">' . s($post->title) . '</h3>')
-            . ((string)$post->content === '' ? '' : '<p class="ignite-forum__words" dir="auto">' . s($post->content) . '</p>');
+            . ((string)$post->content === '' ? '' : '<p class="ignite-forum__words" dir="auto">' . s($post->content) . '</p>')
+            . ($poll ? '<ul><li dir="auto">' . implode('</li><li dir="auto">', array_map('s', $poll)) . '</li></ul>' : '');
     }
 
     /** What waits for an adult, what Sol sent back, and what is switched off for whom. */
@@ -175,6 +179,7 @@ final class page {
         $members = guard::members();
         $postids = array_unique(array_merge(array_map(static fn($flag): int => (int)$flag->postid, $flags), array_map(static fn($post): int => (int)$post->id, $sentback)));
         $posts = $postids ? $DB->get_records_list('local_ignite_forum', 'id', array_values($postids)) : [];
+        $polls = board::polls(array_keys($posts));
         $parentids = array_unique(array_filter(array_map(static fn($post): int => (int)$post->parent, $posts)));
         $parents = $parentids ? $DB->get_records_list('local_ignite_forum', 'id', array_values($parentids)) : [];
         $userids = array_values(array_unique(array_filter(array_merge(array_map(static fn($flag): int => (int)$flag->userid, $flags),
@@ -223,7 +228,7 @@ final class page {
                 ? '<img class="ignite-forum__photo" src="' . s(board::picture($users[$userid])) . '" alt="" width="100" height="100">' : '';
             $html .= '<article class="ignite-forum__card"><p class="ignite-forum__tags"><strong' . (in_array($flag->kind, guard::CLOCK, true) ? ' class="ignite-forum__hot"' : '') . '>'
                 . self::text('kind_' . $flag->kind) . '</strong> ' . $when((int)$flag->timecreated) . $where($post) . '</p>' . $who($userid) . $photo
-                . self::words($post, $post && $post->parent ? ($parents[$post->parent] ?? null) : null)
+                . self::words($post, $post && $post->parent ? ($parents[$post->parent] ?? null) : null, $polls[$flag->postid] ?? [])
                 . ($byid ? '<p class="ignite-forum__told"><b>' . self::text('desk_reported', $name($byid)) . '</b> ' . s((string)$flag->note) . '</p>'
                     : ((string)$flag->note === '' ? '' : '<p class="ignite-forum__told"><b>' . self::text($flag->kind === 'unsure' ? 'desk_why' : 'desk_told') . '</b> ' . nl2br(s((string)$flag->note)) . '</p>'))
                 . '<div class="ignite-forum__buttons">' . $buttons . '</div></article>';
@@ -234,7 +239,7 @@ final class page {
             $html .= '<section aria-labelledby="ignite-forum-sentback"><h2 id="ignite-forum-sentback">' . self::text('desk_sentback') . '</h2>';
             foreach ($sentback as $post) {
                 $html .= '<article class="ignite-forum__card"><p class="ignite-forum__tags">' . $when((int)$post->timemodified) . $where($post) . '</p>' . $who((int)$post->userid)
-                    . self::words($post, $post->parent ? ($parents[$post->parent] ?? null) : null)
+                    . self::words($post, $post->parent ? ($parents[$post->parent] ?? null) : null, $polls[$post->id] ?? [])
                     . ((string)$post->reason === '' ? '' : '<p class="ignite-forum__told"><b>' . self::text('desk_told') . '</b> ' . nl2br(s((string)$post->reason)) . '</p>')
                     . ((int)$post->userid === (int)$USER->id ? '' : '<div class="ignite-forum__buttons">' . self::button('show', (int)$post->id, self::text('act_show')) . '</div>') . '</article>';
             }

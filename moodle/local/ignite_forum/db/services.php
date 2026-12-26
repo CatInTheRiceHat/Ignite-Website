@@ -39,6 +39,13 @@ $functions = [
         'type' => 'write',
         'ajax' => true,
     ],
+    'local_ignite_forum_pick' => [
+        'classname' => 'local_ignite_forum\external\pick',
+        'methodname' => 'execute',
+        'description' => 'Vote in the poll on a post, or move the vote to another choice.',
+        'type' => 'write',
+        'ajax' => true,
+    ],
     'local_ignite_forum_remove' => [
         'classname' => 'local_ignite_forum\external\remove',
         'methodname' => 'execute',

@@ -32,10 +32,9 @@ final class check {
             return ['state' => 'done', 'note' => 'gone'];
         }
         $parent = $post->parent ? $DB->get_record('local_ignite_forum', ['id' => $post->parent], 'id, title, content') : null;
-        $words = static fn(\stdClass $row): string => trim($row->title . "\n\n" . $row->content);
         $reply = \local_ignite_sol\client::ask(['mode' => 'community',
-            'work' => \local_ignite_sol\text::clip($words($post), \local_ignite_sol\reader::TEXT),
-            'selection' => $parent ? \local_ignite_sol\text::clip($words($parent), \local_ignite_sol\client::LIMITS['selection']) : '',
+            'work' => \local_ignite_sol\text::clip(board::text($post), \local_ignite_sol\reader::TEXT),
+            'selection' => $parent ? \local_ignite_sol\text::clip(board::text($parent), \local_ignite_sol\client::LIMITS['selection']) : '',
             'place' => ['course' => 'Ignite Hub', 'section' => '', 'activity' => get_string('title', 'local_ignite_forum'),
                 'activityType' => 'forum', 'graded' => false, 'content' => '', 'rubric' => '']]);
         // Deleted, or settled by an adult, while Sol was reading.

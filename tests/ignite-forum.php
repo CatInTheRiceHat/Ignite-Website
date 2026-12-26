@@ -185,7 +185,7 @@ namespace {
                         . (isset($field['DEFAULT']) ? ' DEFAULT ' . $this->pdo->quote((string)$field['DEFAULT']) : '');
                 }
                 $this->pdo->exec("CREATE TABLE {$table['NAME']} (" . implode(', ', $columns) . ')');
-                foreach ($table->INDEXES->INDEX as $index) {
+                foreach ($table->INDEXES->INDEX ?? [] as $index) {
                     $this->pdo->exec('CREATE ' . ((string)$index['UNIQUE'] === 'true' ? 'UNIQUE ' : '')
                         . "INDEX {$table['NAME']}_{$index['NAME']} ON {$table['NAME']} ({$index['FIELDS']})");
                 }
@@ -998,6 +998,75 @@ namespace {
     guard::act('show', $second['id']);
     check('staff see the button and the count', str_contains(page::section(), 'Needs a Look (0)'));
 
+    // Polls.
+    be(5);
+    $ask = static fn(array $options, string $title = 'Best snack?', bool $pin = false): array => call('post', 0, $title, 'Pick one', $pin, 'random', '', $options);
+    check('a poll needs two different choices, and not too many or too long', $ask(['Chips'])['status'] === 'pollfew' && $ask(['Chips', '  '])['status'] === 'pollfew' && $ask(['Chips', ' CHIPS '])['status'] === 'pollsame'
+        && $ask(['a', 'b', 'c', 'd', 'e', 'f', 'g'])['status'] === 'toolong' && $ask(['a', str_repeat('ß', 81)])['status'] === 'toolong');
+    $made = $ask([" Chips\n ", '', 'Fruit', '<b>Cake</b>'])['post'];
+    $id = $made['id'];
+    check('its choices are saved tidy and in order, and nobody can vote while it waits', array_column($made['poll'], 'words') === ['Chips', 'Fruit', '<b>Cake</b>'] && $made['state'] === 'held' && !$made['canpick']
+        && refused(fn() => call('pick', $id, $made['poll'][0]['id'])));
+    client::$asked = [];
+    sol($id);
+    check('Sol reads the choices too', client::$asked[0]['work'] === "Best snack?\n\nPick one\n\nThe post has a poll with these choices:\n- Chips\n- Fruit\n- <b>Cake</b>");
+    [$chips, $fruit, $cake] = array_column($made['poll'], 'id');
+    be(7);
+    $seen = board::linked($id);
+    check('before voting you see the choices and how many voted, not how the votes fall', $seen['canpick'] && !$seen['counted'] && $seen['picked'] === 0 && $seen['pollvotes'] === 0);
+    $answer = call('pick', $id, $chips);
+    check('one vote each', $answer['picked'] === $chips && $answer['counted'] && $answer['pollvotes'] === 1 && array_column($answer['poll'], 'votes') === [1, 0, 0]);
+    check('which can move', array_column(call('pick', $id, $fruit)['poll'], 'votes') === [0, 1, 0] && call('pick', $id, $fruit)['pollvotes'] === 1);
+    be(8);
+    $seen = board::linked($id);
+    check('someone who has not voted is not sent the count', $seen['pollvotes'] === 1 && array_column($seen['poll'], 'votes') === [0, 0, 0] && !$seen['counted']);
+    check('without a team you can vote, as you can upvote', array_column(call('pick', $id, $chips)['poll'], 'votes') === [1, 1, 0]);
+    be(5);
+    $seen = board::linked($id);
+    check('the writer sees the count and has a vote too', $seen['counted'] && $seen['picked'] === 0 && array_column($seen['poll'], 'votes') === [1, 1, 0] && call('pick', $id, $cake)['pollvotes'] === 3);
+    be(11);
+    check('nobody votes from the other room', refused(fn() => call('pick', $id, $chips)));
+    be(7);
+    $other = up(7, 'No poll here');
+    check('a choice belongs to its own post', refused(fn() => call('pick', $other, $chips)) && refused(fn() => call('pick', $id, 999999)) && board::linked($other)['poll'] === [] && !board::linked($other)['canpick']);
+    check('nothing sent to the page says who voted for what', !str_contains(json_encode(board::linked($id)), 'userid') && !str_contains(json_encode(board::linked($id)), 'Sam'));
+    be(5);
+    call('edit', $id, 'Best snack ever?', 'Pick one', '', ['Chips', 'Fruit', '<b>Cake</b>']);
+    sol($id);
+    check('new words keep the votes', board::linked($id)['pollvotes'] === 3 && board::linked($id)['title'] === 'Best snack ever?');
+    $changed = call('edit', $id, 'Best snack ever?', 'Pick one', '', ['Chips', 'Fruit', 'Popcorn'])['post'];
+    check('new choices go back to Sol and start the votes over', $changed['state'] === 'held' && $changed['pollvotes'] === 0 && array_column($changed['poll'], 'words') === ['Chips', 'Fruit', 'Popcorn']
+        && !$DB->record_exists('local_ignite_forum_choice', ['postid' => $id]));
+    sol($id, ['verdict' => 'person', 'answer' => 'Hmm.']);
+    be(20);
+    check('an adult reads the choices on the staff page', str_contains(page::desk(), '<li dir="auto">Popcorn</li>'));
+    guard::act('show', $id);
+    call('pick', $id, board::linked($id)['poll'][2]['id']);
+    $prompt = $ask(['Yes', 'No'], 'Ready for the week?', true)['post'];
+    $copy = board::prompt('adult');
+    check('a poll pinned as the prompt has choices of its own in each room', array_column($copy['poll'], 'words') === ['Yes', 'No'] && $copy['id'] !== $prompt['id'] && !array_intersect(array_column($copy['poll'], 'id'), array_column($prompt['poll'], 'id')));
+    call('remove', $copy['id']);
+    call('remove', $prompt['id']);
+    be(5);
+    call('remove', $id);
+    check('a deleted poll takes its choices and votes with it', $DB->count_records('local_ignite_forum_option') === 0 && $DB->count_records('local_ignite_forum_choice') === 0);
+    $id = $ask(['Yes', 'No'], 'Gone?')['post']['id'];
+    sol($id);
+    call('pick', $id, board::linked($id)['poll'][0]['id']);
+    be(7);
+    call('pick', $id, board::linked($id)['poll'][1]['id']);
+    be(5);
+    check('without its choices a post is an ordinary one again', call('edit', $id, 'Gone?', 'Pick one')['post']['poll'] === [] && $DB->count_records('local_ignite_forum_choice') === 0);
+    sol($id);
+    $id = up(7, 'Who stays?');
+    be(7);
+    call('edit', $id, 'Who stays?', '', '', ['Me', 'You']);
+    sol($id);
+    be(5);
+    call('pick', $id, board::linked($id)['poll'][0]['id']);
+    check('a reply has no poll', call('post', $id, '', 'Me', false, '', '', ['a', 'b'])['post']['poll'] === []);
+    notices();
+
     // Deleting.
     be(5);
     check('a post with replies leaves an empty place', call('remove', $first) === ['kept' => true] && (int)row($first)->userid === 0 && row($first)->title === null && row($first)->content === null);
@@ -1009,7 +1078,7 @@ namespace {
     board::user_deleted((function () { $event = new \core\event\user_deleted(); $event->objectid = 6; return $event; })());
     board::user_deleted((function () { $event = new \core\event\user_deleted(); $event->objectid = 5; return $event; })());
     check('someone\'s posts, upvotes and notes go with their account', !$DB->record_exists('local_ignite_forum', ['userid' => 6]) && !$DB->record_exists('local_ignite_forum_vote', ['userid' => 6])
-        && !$DB->record_exists('local_ignite_forum_flag', ['userid' => 6]) && !$DB->record_exists('local_ignite_forum_flag', ['byid' => 6]) && !$DB->record_exists('local_ignite_forum_member', ['userid' => 6]));
+        && !$DB->record_exists('local_ignite_forum_flag', ['userid' => 6]) && !$DB->record_exists('local_ignite_forum_flag', ['byid' => 6]) && !$DB->record_exists('local_ignite_forum_member', ['userid' => 6]) && !$DB->record_exists('local_ignite_forum_choice', ['userid' => 5]) && $DB->count_records('local_ignite_forum_option') === 2);
     be(7);
     check('the last reply takes the empty place with it', call('remove', $reply['id']) === ['kept' => false] && !$DB->record_exists('local_ignite_forum', ['id' => $first]));
 

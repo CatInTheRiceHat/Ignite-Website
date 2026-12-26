@@ -9,6 +9,9 @@ defined('MOODLE_INTERNAL') || die();
 final class xp {
     public const DEFAULT_AWARD = 20;
     public const DEFAULT_LEVEL_STEP = 100;
+    /** What an activity that completes without a grade earns, such as a reading or a link, and how many of them count in a day. */
+    public const DEFAULT_OPEN = 5;
+    public const OPEN_DAILY = 5;
 
     private static function month(int $time): int {
         return (int)campfire::period($time)->format('Ym');
@@ -37,6 +40,27 @@ final class xp {
             return empty($cm->completionpassgrade) ? 'complete' : 'pass';
         }
         return $designated;
+    }
+
+    /**
+     * With the monthly fuse on, work that completes by itself without a grade earns a little XP too, so it feeds the
+     * learner's Campfire. fuse::current() and fuse::blasts() leave it out, so it never burns the fuse. Only the first few in a
+     * day count, because a whole course of links can be opened in a minute.
+     */
+    public static function open_award($cm, int $userid, int $when): int {
+        global $DB;
+        $set = get_config('local_ignite', 'xpopen');
+        $points = $set === false ? self::DEFAULT_OPEN : (int)$set;
+        if ($points <= 0 || !access::enabled('fuse') || (int)$cm->completion !== 2 || $cm->completiongradeitemnumber !== null) {
+            return 0;
+        }
+        $day = (new \DateTimeImmutable('@' . $when))->setTimezone(new \DateTimeZone(campfire::TIMEZONE))->setTime(0, 0);
+        $today = $DB->count_records_sql("SELECT COUNT(1) FROM {local_ignite_xp} x
+            LEFT JOIN {course_modules} cm ON cm.id = x.cmid
+                WHERE x.userid = ? AND x.timeearned >= ? AND x.timeearned < ?
+                      AND x.conditiontype = 'complete' AND cm.completiongradeitemnumber IS NULL",
+            [$userid, $day->getTimestamp(), $day->modify('+1 day')->getTimestamp()]);
+        return $today < self::OPEN_DAILY ? $points : 0;
     }
 
     public static function observe(\core\event\course_module_completion_updated $event): void {
@@ -103,8 +127,15 @@ final class xp {
             return;
         }
         $cm = get_fast_modinfo($course, $userid)->get_cms()[$cmid] ?? null;
-        if (!$cm || !($condition = self::condition($cm, $when))) {
+        if (!$cm) {
             return;
+        }
+        $points = (int)(get_config('local_ignite', 'xpaward') ?: self::DEFAULT_AWARD);
+        if (!($condition = self::condition($cm, $when))) {
+            if (!($points = self::open_award($cm, $userid, $when))) {
+                return;
+            }
+            $condition = 'complete';
         }
         // A box the learner ticks themselves is not proof of anything, so it earns no XP once the fuse is on.
         if (access::enabled('fuse') && (int)$cm->completion === 1) {
@@ -124,7 +155,6 @@ final class xp {
         $reversed = !$current || !milestone_eligibility::state_matches((int)$current->completionstate, $condition);
         $houseid = $DB->get_field_sql('SELECT houseid FROM {local_ignite_history}
             WHERE userid = ? AND timebegin <= ? AND (timeend = 0 OR timeend > ?)', [$userid, $when, $when]);
-        $points = (int)(get_config('local_ignite', 'xpaward') ?: self::DEFAULT_AWARD);
         $DB->insert_record('local_ignite_xp', (object)($key + [
             'completionid' => $record->id, 'conditiontype' => $condition,
             'regularxp' => $points, 'houseid' => $houseid ?: 0, 'timeearned' => $when,
