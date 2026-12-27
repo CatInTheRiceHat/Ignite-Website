@@ -54,7 +54,7 @@ export interface DevelopmentCourse {
   note?: string;
   /** Set on the courses that open with the December 25 launch; shown on the enrollment page. */
   launch?: { summary: string };
-  /** Set on the six courses that open next, on January 15, 2027. */
+  /** Set on the six courses that open next, on January 15, 2027. Live courses wait until summer 2027. */
   opensNext?: true;
 }
 
@@ -173,7 +173,6 @@ export const developmentCourses: DevelopmentCourse[] = [
   },
   {
     title: 'Game Development (Scratch)',
-    opensNext: true,
     field: 'technology',
     instructors: [{ name: 'Jake Hu' }],
     format: 'live',
@@ -262,6 +261,7 @@ export const developmentCourses: DevelopmentCourse[] = [
   },
   {
     title: 'Intro to Physics & Astronomy',
+    opensNext: true,
     field: 'leadership',
     instructors: [{ name: 'Michelle Thomatis' }],
     format: 'independent',
@@ -281,10 +281,12 @@ export const courseCounts = {
 };
 
 export const launchCourses = developmentCourses.filter((course) => course.launch);
+export const nextCourses = developmentCourses.filter((course) => course.opensNext);
+export const liveCourses = developmentCourses.filter((course) => course.format === 'live');
 
 export const programCopy = {
   direction: 'Practical skills for everyday life: managing your time, communicating clearly, staying safe online, understanding money, and turning ideas into projects.',
-  availability: 'Our first six courses are open now, and six more open January 15, 2027. Students can create a free account now and use it to start any of them.',
+  availability: 'Our first six courses are open now, and six more open January 15, 2027. Students can create a free account now and use it to start any of them. Three live courses are planned for summer 2027.',
   eligibility: 'Every Ignite course is for any age. Bring your curiosity and a willingness to learn.',
   expansion: 'After Summer 2026, Ignite is working toward free online learning that combines live classes with independent courses. The goal is to help more students build useful skills, wherever they learn.',
   proposals: 'Professional curriculum review, new partnerships, and broader reach are proposals. Their launch, approval, and growth targets have not been confirmed.',
@@ -293,7 +295,7 @@ export const programCopy = {
 export const programFaqs = [
   { question: 'Is It Free?', answer: 'Yes. Every Ignite course is free, and we never ask for a card.' },
   { question: 'How Do I Start?', answer: 'Press any Enroll Now button, create a free account, choose a course and begin with Week 1. You can take more than one course at a time. Our first six courses are open now.' },
-  { question: 'Which Courses Open First?', answer: `${launchCourses.map((course) => course.title).join('; ')}. Six more are available from January 15, 2027: ${developmentCourses.filter((course) => course.opensNext).map((course) => course.title).join('; ')}. The rest are in development.` },
+  { question: 'Which Courses Open First?', answer: `${launchCourses.map((course) => course.title).join('; ')}. Six more are available from January 15, 2027: ${nextCourses.map((course) => course.title).join('; ')}. Three live courses are planned for summer 2027: ${liveCourses.map((course) => course.title).join('; ')}. The rest are in development.` },
   { question: 'How Long Does a Course Take?', answer: 'Each of the first six courses is six weeks, at about 4 to 5 hours a week. You can go faster or slower.' },
   { question: 'Who Are the Courses For?', answer: 'Anyone. Every Ignite course is for any age, and you do not need any experience.' },
   { question: 'Who Helps Me When I Am Stuck?', answer: 'Sol, our AI mentor, is inside every course. Sol gives hints, explains things more simply and checks your drafts. Sol is in beta and can make mistakes, so you can also write to our team.' },

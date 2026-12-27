@@ -3,9 +3,9 @@ import { MessagesSquare, ShoppingBag, Trophy, Zap, type LucideIcon } from 'lucid
 import { RedirectArrow } from '../components/ui/redirect-arrow';
 import SummerResults from '../components/program/SummerResults';
 import { sampleWeek } from '../config/courseDemo';
-import { COURSE_LAUNCH_DAY, coursesAreOpen, NEXT_COURSES_DAY, nextCoursesAreOpen } from '../config/launch';
+import { COURSE_LAUNCH_DAY, coursesAreOpen, LIVE_COURSES_SEASON, NEXT_COURSES_DAY, nextCoursesAreOpen } from '../config/launch';
 import { coursePath } from '../data/courseDetails';
-import { courseFormats, developmentCourses, launchCourses, type DevelopmentCourse } from '../data/program';
+import { courseFormats, developmentCourses, launchCourses, liveCourses, nextCourses, type DevelopmentCourse } from '../data/program';
 import { LEARNING_HUB_SIGNUP_URL, LEARNING_HUB_URL } from '../lib/links';
 
 const headingStyles = 'text-balance font-rammetto text-3xl/[1.35] md:text-5xl/[1.35]';
@@ -17,8 +17,7 @@ const CreateAccount = () => (
   </a>
 );
 
-const nextCourses = developmentCourses.filter((course) => course.opensNext);
-const laterCourses = developmentCourses.filter((course) => !course.launch && !course.opensNext);
+const laterCourses = developmentCourses.filter((course) => !course.launch && !course.opensNext && course.format !== 'live');
 
 /** The courses after the first six, under the day they open. Courses with no date yet are short rows, so the page stays quick to read. */
 const MoreCourses = ({ id, title, courses, compact }: { id: string; title: string; courses: DevelopmentCourse[]; compact?: boolean }) => (
@@ -30,7 +29,6 @@ const MoreCourses = ({ id, title, courses, compact }: { id: string; title: strin
           <img src={course.headerImage} alt="" width={2752} height={1536} loading="lazy" className={compact ? 'h-full min-h-20 w-28 flex-none object-cover' : 'aspect-[43/24] h-auto w-full object-cover'} />
           <div className={compact ? 'px-4 py-3' : 'flex flex-1 flex-col items-center justify-center p-3 text-center sm:p-5'}>
             <h4 className="font-display text-base font-bold leading-snug sm:text-lg"><Link to={coursePath(course)} className="after:absolute after:inset-0 hover:underline">{course.title}</Link></h4>
-            {course.format === 'live' && <p className="mt-1 text-base text-[var(--text-light)]">Live classes</p>}
           </div>
         </li>
       ))}
@@ -70,7 +68,7 @@ const Enroll = () => {
   const nextOpen = nextCoursesAreOpen();
   const ways = [
     { ...courseFormats.independent, status: open ? 'Open Now' : `Opens ${COURSE_LAUNCH_DAY}` },
-    { ...courseFormats.live, status: 'Planned' },
+    { ...courseFormats.live, status: LIVE_COURSES_SEASON },
   ];
   const steps = [
     { title: 'Create a Free Account', text: 'Read the safety agreements and fill in one short form.' },
@@ -153,6 +151,7 @@ const Enroll = () => {
           </ul>
           <MoreCourses id="enroll-next-heading" title={nextOpen ? 'Six More, Also Open Now' : `Six More Open ${NEXT_COURSES_DAY}`} courses={nextCourses} />
           <MoreCourses id="enroll-later-heading" title={nextOpen ? 'More Courses Coming Soon' : 'And More Coming Soon After That'} courses={laterCourses} compact />
+          <MoreCourses id="enroll-live-heading" title={`Live Classes in ${LIVE_COURSES_SEASON}`} courses={liveCourses} />
         </div>
       </section>
 
