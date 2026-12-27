@@ -8,18 +8,18 @@ import type { Audience, EmailTemplate } from '../../src/lib/email/types';
 // The two welcome emails the Learning Hub sends the first time a student is let in, drawn ahead of time.
 //
 // Moodle cannot run the email renderer, so each email is drawn here with its {{merge fields}} left in, and the
-// plugin (moodle/local/ignite_welcomemail) fills them in for one person when it sends.
+// plugin (moodle/local/ignite_emails) fills them in for one person when it sends.
 
 export const HUB_WELCOME: { starter: string; audience: Audience; file: string }[] = [
-  { starter: 'student-onboarding', audience: 'student', file: 'moodle/local/ignite_welcomemail/mail/student.json' },
-  { starter: 'parent-onboarding', audience: 'parent', file: 'moodle/local/ignite_welcomemail/mail/parent.json' },
+  { starter: 'student-onboarding', audience: 'student', file: 'moodle/local/ignite_emails/mail/student.json' },
+  { starter: 'parent-onboarding', audience: 'parent', file: 'moodle/local/ignite_emails/mail/parent.json' },
 ];
 
 /**
  * The reminder the Hub sends a day after someone stopped halfway through signing up. It is no starter: finish-account.json is a
  * copy of the "Finish your account reminder" saved in the Hub's Email Studio, so a change made there has to be copied here.
  */
-export const HUB_REMINDER: { audience: Audience; file: string } = { audience: 'student', file: 'moodle/local/ignite_welcomemail/mail/finish.json' };
+export const HUB_REMINDER: { audience: Audience; file: string } = { audience: 'student', file: 'moodle/local/ignite_emails/mail/finish.json' };
 
 export interface HubEmail { starter: string; subject: string; fallbacks: Record<string, string>; html: string; text: string }
 

@@ -37,16 +37,16 @@ if ($action !== '' && data_submitted() && confirm_sesskey()) {
 echo $OUTPUT->header();
 echo html_writer::tag('p', $name('queue_intro'));
 $tabs = [];
-foreach (['attention' => 'queue_attention', 'all' => 'queue_all'] as $key => $label) {
-    $tabs[] = $show === $key && !$id ? html_writer::tag('strong', $name($label))
-        : html_writer::link(new moodle_url('/local/ignite_sol/queue.php', ['show' => $key]), $name($label));
+$waiting = \local_ignite_sol\work::waiting();
+foreach (['attention' => array_sum($waiting), 'comments' => $waiting['comments'], 'assignments' => $waiting['assignments'], 'all' => 0] as $key => $count) {
+    $label = $name('queue_' . $key) . ($count ? " ($count)" : '');
+    $tabs[] = $show === $key && !$id ? html_writer::tag('strong', $label)
+        : html_writer::link(new moodle_url('/local/ignite_sol/queue.php', ['show' => $key]), $label);
 }
 $tabs[] = html_writer::link(new moodle_url('/local/ignite_sol/logs.php'), $name('logs'));
 echo html_writer::tag('p', implode(' · ', $tabs));
 
-// "Needs a person" also lists the posts Sol kept hidden and anything it flagged as a worry, until a staff member has dealt with them.
-$attention = "(w.state = 'review' OR (w.state = 'done' AND w.decidedby = 0 AND w.kind <> 'spark' AND ((w.kind IN ('forum', 'comment') AND w.verdict = 'revise') OR w.concern <> 'none')))";
-$where = $id ? 'w.id = :id' : ($show === 'all' ? '1 = 1' : $attention);
+$where = $id ? 'w.id = :id' : ($show === 'all' ? '1 = 1' : \local_ignite_sol\work::attention($show));
 $params = $id ? ['id' => $id] : [];
 $from = "FROM {local_ignite_sol_work} w LEFT JOIN {user} u ON u.id = w.userid LEFT JOIN {course} c ON c.id = w.courseid WHERE $where";
 $total = $DB->count_records_sql("SELECT COUNT(1) $from", $params);

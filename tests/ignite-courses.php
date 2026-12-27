@@ -183,6 +183,8 @@ namespace {
     $impact = [section('Introduction', 1), section('Week #1: The Idea', 7), section('Week #2: Making A Website', 4),
         section('Week #3: Planning An Event', 3), section('Week #4: Post-Event Expansion', 2), section('Week #5: Fundraising', 2),
         section('Week #6: Expanding Community Presence', 3)];
+    // The one thing in this course's introduction is its Announcements forum, which is no part of the work.
+    $impact[0]['notices'] = 1;
     $impactfacts = ['audience' => 'Grades 9–12', 'weeks' => '6', 'topic' => 'Civics & Careers', 'summary' => '',
         'teachers' => [['name' => 'Anisa Chandra']]];
     $last = ['cmid' => $impact[2]['cmids'][2], 'name' => 'Week #2 Reader · Web Page Outline', 'url' => '#web-page-outline'];
@@ -195,8 +197,12 @@ namespace {
         $visited['stops'][0]['here'] && $visited['stops'][0]['heretext'] === 'You Were Here' &&
         !in_array(true, array_merge(array_column($visited['stops'], 'litin'), array_column($visited['stops'], 'litout')), true),
         'Without tracking the stops start where the learner last was and nothing is lit, because nothing is proved');
-    check($visited['progress'] === '22 activities' && array_unique(array_column($visited['stops'], 'state')) === ['open'] &&
+    check($visited['progress'] === '21 activities' && array_unique(array_column($visited['stops'], 'state')) === ['open'] &&
         $visited['stops'][0]['note'] === '4 activities', 'Without tracking the card and each stop just say how much there is');
+    $teaching = $panel(course(16, 'Intro to Economics & Financial Literacy'), $facts, '', $economics, null);
+    check($teaching['progress'] === '54 activities', 'Someone whose own progress Moodle does not track, such as its teacher, sees what a learner’s count is out of');
+    $bare = $panel(course(12, 'Onshape 3D CAD Foundations'), [], '', [['notices' => 1] + section('General', 1)], null);
+    check($bare['progress'] === 'Nothing here yet', 'A course with nothing but Announcements says so');
     check($visited['teachers'] === [['name' => 'Anisa Chandra']] && $visited['hasteachers'], 'A course lists its teachers');
     $unvisited = $panel(course(34, 'Social Impact and Project Development', ['next' => ['url' => '#first', 'name' => 'Week #0 Reader', 'cmid' => $impact[0]['cmids'][0]]]),
         $impactfacts, $art('Project and Nonprofit Building.webp'), $impact, null);

@@ -1,7 +1,7 @@
 <?php
 // This file is part of Moodle - https://moodle.org/
 // Licensed under the GNU GPL v3 or later.
-namespace local_ignite_welcomemail;
+namespace local_ignite_emails;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -14,7 +14,7 @@ defined('MOODLE_INTERNAL') || die();
  * made in Email Studio reaches people only after that copy is renewed, drawn again and deployed.
  */
 final class reminder {
-    /** When the reminder was sent. Anyone who has this never gets another. */
+    /** When the reminder was sent. Anyone who has this never gets another, so its name must never change (see mail::QUEUED). */
     public const SENT = 'local_ignite_welcomemail_finish';
     /** Accounts made before this moment (2026-12-25 21:10:05 UTC) are left alone, unless the finishsince setting says otherwise. */
     public const SINCE = 1798233005;
@@ -28,7 +28,7 @@ final class reminder {
 
     /** Send the reminders that are due. Returns how many went out. */
     public static function run(): int {
-        if (!get_config('local_ignite_welcomemail', 'finish')) {
+        if (!get_config('local_ignite_emails', 'finish')) {
             return 0;
         }
         $sent = $refused = $after = 0;
@@ -90,6 +90,6 @@ final class reminder {
     }
 
     private static function since(): int {
-        return (int)get_config('local_ignite_welcomemail', 'finishsince') ?: self::SINCE;
+        return (int)get_config('local_ignite_emails', 'finishsince') ?: self::SINCE;
     }
 }

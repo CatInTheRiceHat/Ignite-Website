@@ -1307,7 +1307,7 @@ namespace {
 
     // Comments under an activity (the Ignite comments plugin) wait in the state 'held' and are read like forum posts.
     $comment = static fn(int $id, string $words, int $parent = 0): stdClass => $DB->put('local_ignite_comments', ['id' => $id, 'cmid' => 481,
-        'courseid' => 11, 'userid' => 5, 'parent' => $parent, 'content' => $words, 'state' => 'held', 'reason' => null]);
+        'courseid' => 11, 'userid' => 5, 'parent' => $parent, 'content' => $words, 'state' => 'held', 'reason' => null, 'staff' => 0]);
     reset_world();
     $comment(900, 'Why did Maya lend the hoodie?');
     work::queue('comment', 900, 5, 11, 481);
@@ -1397,7 +1397,7 @@ namespace {
     check('nor while comments are switched off', !work::enabled('answers', 11));
     $talk::$on = true;
 
-    $comment(910, 'What is a boundary?')->staff = 0;
+    $comment(910, 'What is a boundary?');
     work::queue('comment', 910, 5, 11, 481);
     service(['verdict' => 'approve']);
     run_last();
@@ -1603,6 +1603,12 @@ namespace {
     unset($config['pastchats'], $config['progress'], $preferences['local_ignite_sol_memory']);
     $USER = $before;
 
+    // The Sol tab and the queue sort what waits for a person into assignments and everything written for others to read.
+    $both = \local_ignite_sol\work::attention();
+    check('the lists for comments and assignments are the "Needs a Person" list, split in two',
+        \local_ignite_sol\work::attention('assignments') === "$both AND w.kind = 'assign'" && \local_ignite_sol\work::attention('comments') === "$both AND w.kind <> 'assign'"
+        && \local_ignite_sol\work::attention('attention') === $both);
+
     // Labels that pages build from a name: a missing one shows as a warning on a staff page.
     $needed = array_merge(
         array_map(static fn($key) => 'mode_' . $key, \local_ignite_sol\chat::MODES),
@@ -1611,7 +1617,8 @@ namespace {
         array_map(static fn($key) => 'note_' . $key, ['service', 'budget', 'off', 'unreadable', 'refused', 'concern', 'unsure', 'second',
             'setup', 'locked', 'files', 'onepost', 'closed', 'gone', 'marked', 'help', 'answered', 'hidden']),
         ['state_queued', 'state_review', 'state_done', 'verdict_complete', 'verdict_revise', 'verdict_approve', 'verdict_answer', 'verdict_person', 'verdict_skip',
-            'kind_assign', 'kind_forum', 'kind_comment', 'kind_answer', 'kind_spark']);
+            'kind_assign', 'kind_forum', 'kind_comment', 'kind_answer', 'kind_spark'],
+        ['queue_attention', 'queue_comments', 'queue_assignments', 'queue_all', 'panel', 'panel_campfire', 'panel_all', 'panel_more', 'panel_settings']);
     $absent = array_values(array_filter($needed, static fn($key) => !isset($string[$key])));
     check('every label a page asks for by name exists' . ($absent ? ' (missing: ' . implode(', ', $absent) . ')' : ''), $absent === []);
 

@@ -24,3 +24,10 @@ function local_ignite_emails_pluginfile($course, $cm, $context, $filearea, $args
     // A month in caches: a picture's address changes whenever its file does.
     send_stored_file($file, 2592000, 0, false, $options);
 }
+
+/** Moodle calls this on every page that needs a sign-in, once the person is let in. A student's first visit lines up the welcome emails. */
+function local_ignite_emails_after_require_login($courseorid, $autologinguest, $cm, $setwantsurltome, $preventredirect): void {
+    if (class_exists(\local_ignite_emails\mail::class)) {
+        \local_ignite_emails\mail::arrived();
+    }
+}

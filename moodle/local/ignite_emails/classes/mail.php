@@ -1,7 +1,7 @@
 <?php
 // This file is part of Moodle - https://moodle.org/
 // Licensed under the GNU GPL v3 or later.
-namespace local_ignite_welcomemail;
+namespace local_ignite_emails;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -13,7 +13,10 @@ defined('MOODLE_INTERNAL') || die();
  * email reaches students only after that script has run and the plugin has been deployed again.
  */
 final class mail {
-    /** When the emails were lined up for someone. */
+    /**
+     * When the emails were lined up for someone. This and SENT keep the names they had in Ignite Welcome Emails, the plugin
+     * this was part of before: they are how the Hub knows who has had an email, so a new name would send every one again.
+     */
     public const QUEUED = 'local_ignite_welcomemail_queued';
     /** When each email was sent. */
     public const SENT = ['student' => 'local_ignite_welcomemail_student', 'parent' => 'local_ignite_welcomemail_parent'];
@@ -26,7 +29,7 @@ final class mail {
     public static function arrived(): void {
         global $USER, $SESSION;
         try {
-            if (!get_config('local_ignite_welcomemail', 'enabled') || !empty($SESSION->local_ignite_welcomemail_checked) ||
+            if (!get_config('local_ignite_emails', 'welcome') || !empty($SESSION->local_ignite_emails_checked) ||
                     self::flag('CLI_SCRIPT') || self::flag('WS_SERVER') || self::flag('AJAX_SCRIPT') ||
                     !isloggedin() || isguestuser() || \core\session\manager::is_loggedinas() || !self::launched()) {
                 return;
@@ -36,13 +39,13 @@ final class mail {
                 return;
             }
             // Looked at once per sign-in, not on every page.
-            $SESSION->local_ignite_welcomemail_checked = true;
+            $SESSION->local_ignite_emails_checked = true;
             if (get_user_preferences(self::QUEUED) || self::staff($USER)) {
                 return;
             }
             set_user_preference(self::QUEUED, time());
             $task = new task\send();
-            $task->set_component('local_ignite_welcomemail');
+            $task->set_component('local_ignite_emails');
             $task->set_custom_data((object)['userid' => (int)$USER->id]);
             \core\task\manager::queue_adhoc_task($task, true);
         } catch (\Throwable $error) {
@@ -57,13 +60,13 @@ final class mail {
      */
     public static function send(int $userid): void {
         global $CFG;
-        if ($userid <= 0 || !get_config('local_ignite_welcomemail', 'enabled')) {
+        if ($userid <= 0 || !get_config('local_ignite_emails', 'welcome')) {
             if ($userid > 0) {
                 unset_user_preference(self::QUEUED, $userid); // Switched off meanwhile: line them up again another day.
             }
             return;
         }
-        $lock = \core\lock\lock_config::get_lock_factory('local_ignite_welcomemail')->get_lock('user' . $userid, 10);
+        $lock = \core\lock\lock_config::get_lock_factory('local_ignite_emails')->get_lock('user' . $userid, 10);
         if (!$lock) {
             throw new \RuntimeException('Another run is sending these welcome emails');
         }
@@ -155,7 +158,7 @@ final class mail {
 
     /** Whether students are let in yet, by the launch time on the login page. */
     private static function launched(): bool {
-        $gate = '\local_ignite_launchgate\gate';
+        $gate = '\local_ignite_signup\gate';
         $launch = class_exists($gate) ? $gate::launch() : null;
         return $launch === null || time() >= $launch->getTimestamp();
     }

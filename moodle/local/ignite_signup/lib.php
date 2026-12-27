@@ -6,6 +6,8 @@ defined('MOODLE_INTERNAL') || die();
 /** Moodle calls this once the public sign-up form is valid, before it creates the account. */
 function local_ignite_signup_post_signup_requests($data): void {
     \local_ignite_signup\instant::handle($data);
+    // Still here, so Moodle makes the account. A repeat sign-up may belong to a staff-made one instead.
+    \local_ignite_signup\signup_merge::handle($data);
 }
 
 /**
@@ -22,7 +24,7 @@ function local_ignite_signup_post_signup_requests($data): void {
  *
  * The buttons for signing up with an outside account such as Google go on it too, once one is set up.
  *
- * None of this follows the plugin's switch, which is only about the confirmation email.
+ * None of this follows the switch for the confirmation email.
  *
  * @param MoodleQuickForm $mform the sign-up form
  */
@@ -51,12 +53,20 @@ function local_ignite_signup_extend_signup_form($mform): void {
 }
 
 /**
- * Moodle calls this on every page that needs a sign-in, once the person is let in. An account made on
+ * Moodle calls this on every page that needs a sign-in, once the person is let in. Before launch a student is signed
+ * back out, also one who was already signed in. After that an account made on
  * the sign-up page before it asked for Grade, School and the rest is sent to answer them first.
  */
 function local_ignite_signup_after_require_login($courseorid, $autologinguest, $cm, $setwantsurltome, $preventredirect): void {
-    if (!class_exists(\local_ignite_signup\details::class)) {
+    if (!class_exists(\local_ignite_signup\details::class) || !class_exists(\local_ignite_signup\gate::class)) {
         return; // Half-installed: nobody is sent anywhere.
     }
+    \local_ignite_signup\gate::enforce((bool)$preventredirect);
     \local_ignite_signup\details::enforce((bool)$preventredirect, (bool)$setwantsurltome);
+}
+
+/** Moodle calls this before every web service function, which is how the Moodle app uses the site. */
+function local_ignite_signup_override_webservice_execution($function, $params) {
+    \local_ignite_signup\gate::refuse_service((string)($function->name ?? ''));
+    return false; // Nothing is overridden: Moodle goes on to run the real function.
 }

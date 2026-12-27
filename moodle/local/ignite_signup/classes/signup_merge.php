@@ -1,7 +1,7 @@
 <?php
 // This file is part of Moodle - https://moodle.org/
 // Licensed under the GNU GPL v3 or later.
-namespace local_ignite_staffimports;
+namespace local_ignite_signup;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -25,18 +25,18 @@ final class signup_merge {
         global $SCRIPT, $PAGE, $OUTPUT;
 
         // Only the sign-up page can explain what happened; app and service sign-ups stay native.
-        if ($SCRIPT !== '/login/signup.php' || !get_config('local_ignite_staffimports', 'mergesignups')) {
+        if ($SCRIPT !== '/login/signup.php' || !get_config('local_ignite_signup', 'mergesignups')) {
             return;
         }
         $account = self::merge($data);
         if (!$account) {
             return;
         }
-        $PAGE->set_title(get_string('signupmerged_title', 'local_ignite_staffimports'));
+        $PAGE->set_title(get_string('signupmerged_title', 'local_ignite_signup'));
         $PAGE->set_heading($PAGE->course->fullname);
         echo $OUTPUT->header();
         // Ends the request here, so the native sign-up never creates the duplicate.
-        notice(get_string('signupmerged_notice', 'local_ignite_staffimports', s($account->email)),
+        notice(get_string('signupmerged_notice', 'local_ignite_signup', s($account->email)),
             new \moodle_url('/login/index.php'));
     }
 
@@ -125,15 +125,15 @@ final class signup_merge {
             'old' => $previousemail, 'new' => $account->email];
         foreach (get_admins() as $admin) {
             $message = new \core\message\message();
-            $message->component = 'local_ignite_staffimports';
+            $message->component = 'local_ignite_signup';
             $message->name = 'signupmerged';
             $message->courseid = SITEID;
             $message->notification = 1;
             $message->userfrom = \core_user::get_noreply_user();
             $message->userto = $admin;
-            $message->subject = get_string('signupmerged_subject', 'local_ignite_staffimports', $detail);
+            $message->subject = get_string('signupmerged_subject', 'local_ignite_signup', $detail);
             $message->smallmessage = $message->subject;
-            $message->fullmessage = get_string('signupmerged_body', 'local_ignite_staffimports', $detail);
+            $message->fullmessage = get_string('signupmerged_body', 'local_ignite_signup', $detail);
             $message->fullmessageformat = FORMAT_PLAIN;
             $message->fullmessagehtml = text_to_html($message->fullmessage, false, false, true);
             $message->contexturl = (new \moodle_url('/user/profile.php', ['id' => $account->id]))->out(false);

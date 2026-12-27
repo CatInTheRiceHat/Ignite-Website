@@ -11,6 +11,8 @@ final class welcome {
     public const DONE = 'local_ignite_welcome_done';
     /** The person's member number, kept from the first time it is shown so it never changes. */
     public const NUMBER = 'local_ignite_welcome_number';
+    /** A note staff have left for this one person. It pops up on their Home, with Sol holding a stop sign, until they close it. */
+    public const STOP = 'local_ignite_welcome_stop';
     /** The prizes the Shop's step shows, by the names of their pictures. */
     private const PRIZES = ['notebook', 'sol-mate', 'tote'];
     /** The hats Sol's step shows him in, by their ids in the avatar plugin. Each has its picture in pix, drawn by that plugin. */
@@ -19,6 +21,11 @@ final class welcome {
     public static function footer(\core\hook\output\before_footer_html_generation $hook): void {
         global $USER;
         try {
+            // A note from staff comes first. The welcome can wait until they have read it.
+            if (self::home() && ($note = trim((string)get_user_preferences(self::STOP, ''))) !== '') {
+                $hook->add_html(self::stop($note));
+                return;
+            }
             if (!self::due()) {
                 return;
             }
@@ -61,19 +68,36 @@ final class welcome {
         }
     }
 
-    /** Whether this page is the person's own Home and they still have the welcome to see, or asked to see it again. */
-    private static function due(): bool {
+    /** The pop-up with a note from staff. */
+    private static function stop(string $note): string {
+        $base = (new \moodle_url('/local/ignite_welcome/'))->out(false);
+        $rev = max(array_map(static fn(string $file): int => (int)@filemtime(dirname(__DIR__) . '/' . $file),
+            ['stop.js', 'welcome.css', 'pix/sol-stop.webp']));
+        return '<link rel="stylesheet" href="' . $base . 'welcome.css?v=' . $rev . '">'
+            . '<dialog class="iw-stop" id="ignite-stop" tabindex="-1" aria-describedby="ignite-stop-note" data-name="' . self::STOP . '" data-sesskey="' . s(sesskey())
+            . '" data-service="' . s((new \moodle_url('/lib/ajax/service.php'))->out(false)) . '">'
+            . '<img src="' . $base . 'pix/sol-stop.webp?v=' . $rev . '" width="720" height="720" alt="' . s(get_string('stop_alt', 'local_ignite_welcome')) . '">'
+            . '<p id="ignite-stop-note" dir="auto">' . nl2br(s($note)) . '</p>'
+            . '<form method="dialog"><button class="iw-go">' . s(get_string('stop_close', 'local_ignite_welcome')) . '</button></form></dialog>'
+            . '<script src="' . $base . 'stop.js?v=' . $rev . '" defer></script>';
+    }
+
+    /** Whether this page is the person's own Home. */
+    private static function home(): bool {
         global $PAGE;
-        if (!get_config('local_ignite_welcome', 'enabled') || !isloggedin() || isguestuser()
+        if (!isloggedin() || isguestuser()
                 || !$PAGE->has_set_url() || !$PAGE->url->compare(new \moodle_url('/my/index.php'), URL_MATCH_BASE)
                 || $PAGE->user_is_editing()) {
             return false;
         }
         // Staff looking at the site as someone else must not use up that person's welcome.
-        if (\core\session\manager::is_loggedinas()) {
-            return false;
-        }
-        return optional_param('welcome', false, PARAM_BOOL) || !get_user_preferences(self::DONE);
+        return !\core\session\manager::is_loggedinas();
+    }
+
+    /** Whether this is their Home and they still have the welcome to see, or asked to see it again. */
+    private static function due(): bool {
+        return get_config('local_ignite_welcome', 'enabled') && self::home()
+            && (optional_param('welcome', false, PARAM_BOOL) || !get_user_preferences(self::DONE));
     }
 
     /** The person's place in the order accounts were made. */

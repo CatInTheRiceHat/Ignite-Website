@@ -11,10 +11,10 @@ if (!str_contains($CFG->dbname, '_staffimports_test_') || empty($CFG->noemaileve
 require_once($CFG->libdir . '/csvlib.class.php');
 require_once($CFG->dirroot . '/admin/tool/uploaduser/locallib.php');
 require_once($CFG->dirroot . '/user/lib.php');
-require_once($CFG->dirroot . '/local/ignite_staffimports/lib.php');
+require_once($CFG->dirroot . '/local/ignite_signup/lib.php');
 
-use local_ignite_staffimports\import_defaults;
-use local_ignite_staffimports\signup_merge;
+use local_ignite_signup\import_defaults;
+use local_ignite_signup\signup_merge;
 
 function check_import(bool $condition, string $message): void {
     if (!$condition) {
@@ -71,7 +71,7 @@ function has_developer(int $userid): bool {
 
 \core\session\manager::set_user(get_admin());
 $PAGE->set_context(context_system::instance());
-set_config('enabled', 1, 'local_ignite_staffimports');
+set_config('staffuploads', 1, 'local_ignite_signup');
 $tag = 'ignitecheck_' . bin2hex(random_bytes(4));
 $courses = $DB->get_records_select('course', 'id <> ?', [$SITE->id], 'id', '*', 0, 1);
 $course = reset($courses);
@@ -116,10 +116,10 @@ $studentupdate = csv_upload(array_slice($columns, 0, 5), [array_slice($row('_stu
 check_import(!has_developer((int)$studentupdate[$tag . '_student']->id), 'Updating an existing student granted developer');
 
 // Disabled automation must be respected.
-set_config('enabled', 0, 'local_ignite_staffimports');
+set_config('staffuploads', 0, 'local_ignite_signup');
 $disabled = csv_upload(array_slice($columns, 0, 5), [array_slice($row('_disabled'), 0, 5)]);
 check_import(!has_developer((int)$disabled[$tag . '_disabled']->id), 'Disabled automation still assigned a role');
-set_config('enabled', 1, 'local_ignite_staffimports');
+set_config('staffuploads', 1, 'local_ignite_signup');
 
 // A stale role-edit form must not turn this default into site-wide editing access.
 $DB->set_field('role', 'archetype', 'editingteacher', ['id' => $developerid]);
@@ -187,7 +187,7 @@ $unchanged = static function (stdClass $before, string $message): void {
     $after = $DB->get_record('user', ['id' => $before->id], '*', MUST_EXIST);
     check_import($after->email === $before->email && $after->password === $before->password, $message);
 };
-set_config('mergesignups', 1, 'local_ignite_staffimports');
+set_config('mergesignups', 1, 'local_ignite_signup');
 $actor = $USER;
 \core\session\manager::init_empty_session();
 $mergeaccounts = $DB->count_records('user');
@@ -203,7 +203,7 @@ check_import(validate_internal_user_password($after, 'Chosen!5560bK') &&
 check_import(!$DB->record_exists('user_preferences', ['userid' => $target->id, 'name' => 'create_password']),
     'Pending generated password would overwrite the chosen one');
 check_import($DB->count_records('user') === $mergeaccounts + 1, 'Connecting a sign-up created another account');
-$notice = $DB->get_records('notifications', ['component' => 'local_ignite_staffimports',
+$notice = $DB->get_records('notifications', ['component' => 'local_ignite_signup',
     'eventtype' => 'signupmerged', 'useridto' => get_admin()->id], 'id DESC', '*', 0, 1);
 check_import($notice && str_contains(reset($notice)->fullmessage, $target->email),
     'Administrators were not told which email address was replaced');
@@ -242,9 +242,9 @@ $quiet = $premade('_mergequiet', 'Quiet');
 $SCRIPT = '/user/editadvanced.php';
 signup_merge::handle($signup('Quiet', $tag . '_quiet2@example.invalid'));
 $SCRIPT = '/login/signup.php';
-set_config('mergesignups', 0, 'local_ignite_staffimports');
-local_ignite_staffimports_post_signup_requests($signup('Quiet', $tag . '_quiet3@example.invalid'));
-set_config('mergesignups', 1, 'local_ignite_staffimports');
+set_config('mergesignups', 0, 'local_ignite_signup');
+local_ignite_signup_post_signup_requests($signup('Quiet', $tag . '_quiet3@example.invalid'));
+set_config('mergesignups', 1, 'local_ignite_signup');
 $unchanged($quiet, 'A sign-up was connected outside the sign-up page or while switched off');
 \core\session\manager::set_user($actor);
 echo "PASS: repeat sign-ups connect to the one unused staff-made account; used, shared-name, manager, suspended, "

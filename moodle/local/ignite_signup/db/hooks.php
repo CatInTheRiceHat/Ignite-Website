@@ -9,6 +9,15 @@ $callbacks = [
     ['hook' => \core_user\hook\after_login_completed::class,
         'callback' => '\local_ignite_signup\provider_login::after_login',
         'priority' => 200],
+    // Right after any sign-in: the form, an emailed confirmation link, a new password. Before launch only staff stay in.
+    ['hook' => \core_user\hook\after_login_completed::class,
+        'callback' => '\local_ignite_signup\gate::after_login'],
+    // The login page a refused student is sent back to says why.
+    ['hook' => \core\hook\after_config::class,
+        'callback' => '\local_ignite_signup\gate::login_notice'],
+    // Before the login page reads its form: an email that several accounts share becomes the one username the password fits.
+    ['hook' => \core\hook\after_config::class,
+        'callback' => '\local_ignite_signup\resolver::before_login'],
     // The login page someone was turned back to says why.
     ['hook' => \core\hook\after_config::class,
         'callback' => '\local_ignite_signup\provider_login::login_notice'],

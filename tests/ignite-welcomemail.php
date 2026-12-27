@@ -1,5 +1,5 @@
 <?php
-// Checks the welcome emails plugin without a Moodle site, and sends nothing: its own code runs against the small
+// Checks the automatic emails of the emails plugin without a Moodle site, and sends nothing: its own code runs against the small
 // stand-ins below. Run with: php tests/ignite-welcomemail.php
 // To look at the two emails as well: php tests/ignite-welcomemail.php --preview <folder>
 namespace core\session { final class manager { public static bool $as = false; public static function is_loggedinas(): bool { return self::$as; } } }
@@ -32,12 +32,17 @@ namespace core\lock {
     }
 }
 namespace core_user { final class fields { public static function get_name_fields(): array { return ['firstname', 'lastname', 'alternatename']; } } }
-namespace local_ignite_launchgate { final class gate { public static function launch(): ?\DateTimeImmutable { return \world::$launch; } } }
+namespace local_ignite_signup { final class gate { public static function launch(): ?\DateTimeImmutable { return \world::$launch; } } }
 namespace local_ignite_signup { final class details { public static function owes(\stdClass $user): bool { return \world::$owes; } } }
+namespace core_privacy\local\metadata {
+    interface provider {}
+    final class collection { public array $names = []; public function add_user_preference(string $name, string $about): void { $this->names[$name] = $about; } }
+}
+namespace core_privacy\local\request { interface user_preference_provider {} final class transform {} final class writer {} }
 namespace {
     define('MOODLE_INTERNAL', true);
     const SQL_PARAMS_NAMED = 1;
-    const PLUGIN = __DIR__ . '/../moodle/local/ignite_welcomemail';
+    const PLUGIN = __DIR__ . '/../moodle/local/ignite_emails';
     final class world {
         public static bool $enabled, $queuefails, $locked, $owes, $refuse;
         public static ?DateTimeImmutable $launch;
@@ -74,7 +79,7 @@ namespace {
         public static function visit(bool $newsession = true): void {
             global $SESSION;
             if ($newsession) { $SESSION = new stdClass(); }
-            local_ignite_welcomemail_after_require_login(null, null, null, null, null);
+            local_ignite_emails_after_require_login(null, null, null, null, null);
         }
         public static function run(): void { while ($task = array_shift(self::$queue)) { $task->execute(); } }
         public static function to(): array { return array_map(static fn($mail) => $mail['to'], self::$sent); }
@@ -87,7 +92,7 @@ namespace {
     function get_config(string $component, string $name) {
         if ($name === 'finish') { return world::$finish ? '1' : '0'; }
         if ($name === 'finishsince') { return false; }
-        return $component === 'local_ignite_welcomemail' && $name === 'enabled' && world::$enabled ? '1' : '0';
+        return $component === 'local_ignite_emails' && $name === 'welcome' && world::$enabled ? '1' : '0';
     }
     function isloggedin(): bool { global $USER; return !empty($USER->id); }
     function isguestuser(): bool { global $USER; return $USER->username === 'guest'; }
@@ -110,9 +115,10 @@ namespace {
     require PLUGIN . '/classes/reminder.php';
     require PLUGIN . '/classes/task/send.php';
     require PLUGIN . '/classes/task/finish.php';
+    require PLUGIN . '/classes/privacy/provider.php';
     require PLUGIN . '/lib.php';
-    use local_ignite_welcomemail\mail;
-    use local_ignite_welcomemail\reminder;
+    use local_ignite_emails\mail;
+    use local_ignite_emails\reminder;
 
     $checks = 0;
     function check(bool $ok, string $message): void {
@@ -190,7 +196,7 @@ namespace {
             world::$users[$id] = (object)['id' => $id, 'firstname' => 'Ada', 'email' => "p$id@example.test"];
         }
     };
-    $remind = static function(): void { (new \local_ignite_welcomemail\task\finish())->execute(); };
+    $remind = static function(): void { (new \local_ignite_emails\task\finish())->execute(); };
     $stopped(2); world::$finish = false; $remind();
     check(world::$sent === [] && world::$preferences === [], 'the reminder: switched off, nobody gets one');
     $stopped(2); $remind();
@@ -214,6 +220,11 @@ namespace {
     check($first === ['p12@example.test'] && world::to() === ['p12@example.test', 'p11@example.test', 'p13@example.test'], 'the reminder: one refused address holds up nobody and is tried again later');
     $stopped(9); world::$refuse = true; $remind();
     check(array_filter(world::$preferences) === [], 'the reminder: while the mail server is down nobody is marked as reminded');
+
+    // Who has had which email. These names are in the Hub's database: a new name would send every email again.
+    $names = array_keys(\local_ignite_emails\privacy\provider::get_metadata(new \core_privacy\local\metadata\collection())->names);
+    check($names === ['local_ignite_welcomemail_queued', 'local_ignite_welcomemail_student', 'local_ignite_welcomemail_parent',
+        'local_ignite_welcomemail_finish'], 'the notes of who has had an email keep the names they have always had');
 
     if (($argv[1] ?? '') === '--preview' && is_dir($argv[2] ?? '')) {
         file_put_contents($argv[2] . '/student-welcome.html', mail::compose('student', ['first_name' => 'Elaine', 'dashboard_link' => 'https://learn.ignitefindyourfire.org/my/'])['html']);

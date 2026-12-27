@@ -1,7 +1,7 @@
 <?php
 // This file is part of Moodle - https://moodle.org/
 // Licensed under the GNU GPL v3 or later.
-namespace local_ignite_sharedemail;
+namespace local_ignite_signup;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -35,7 +35,7 @@ final class resolver {
         try {
             $username = self::username_for($_POST['username'] ?? null, $_POST['password'] ?? null, $_POST['logintoken'] ?? null);
         } catch (\Throwable $problem) {
-            error_log('local_ignite_sharedemail left a sign-in to Moodle: ' . get_class($problem));
+            error_log('local_ignite_signup left a sign-in to Moodle: ' . get_class($problem));
             return;
         }
         if ($username !== null) {
@@ -53,7 +53,7 @@ final class resolver {
      */
     public static function username_for($typed, #[\SensitiveParameter] $password, $token): ?string {
         global $CFG, $DB, $PAGE;
-        if (!get_config('local_ignite_sharedemail', 'enabled') || empty($CFG->authloginviaemail)) {
+        if (!get_config('local_ignite_signup', 'sharedemail') || empty($CFG->authloginviaemail)) {
             return null;
         }
         if (!is_string($typed) || !is_string($password) || $password === '' || (isloggedin() && !isguestuser())) {

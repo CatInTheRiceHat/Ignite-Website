@@ -32,13 +32,25 @@ namespace core\hook\output {
         public function add_html(string $html): void { $this->html .= $html; }
     }
 }
-namespace local_ignite_launchgate {
+namespace local_ignite_signup {
+    // The launch gate and the repeat sign-up check have tests of their own.
     final class gate {
         public const NOTICE = 'ignitelaunch';
         public static bool $applies = false;
         public static function applies(): bool { return self::$applies; }
         public static function allowed(): bool { global $USER; return !empty($USER->staff); }
-        public static function enforce(): void { \world::$steps[] = 'gate asked'; }
+        /** Asked on every page through lib.php, and once more, with nothing given, by the page with the questions. Only that one is noted. */
+        public static function enforce(bool $noredirect = false): void { if (!func_num_args()) { \world::$steps[] = 'gate asked'; } }
+        public static function status(): string { return 'open'; }
+        public static function after_login(object $hook): void {}
+        public static function login_notice(object $hook): void {}
+    }
+    final class signup_merge {
+        public static function handle(\stdClass $data): void {
+            if (\world::$merges === null) { return; }
+            \world::$steps[] = 'merge asked';
+            if (\world::$merges) { throw new \page_ended('connected'); }
+        }
     }
 }
 namespace tool_policy {
@@ -62,13 +74,13 @@ namespace {
 
     /** Everything the stand-ins answer from, and everything they record. */
     final class world {
-        public static array $config = ['enabled' => 1];
+        public static array $config = ['confirmemail' => 0];
         /** @var string[] what happened, in order */
         public static array $steps = [];
         /** @var stdClass[] accounts as they were handed to Moodle */
         public static array $accounts = [];
         public static bool $createfails = false;
-        /** null: the staff imports plugin has no merge; true or false: whether it connects this sign-up */
+        /** null: the repeat sign-up check is off; true or false: whether it connects this sign-up */
         public static ?bool $merges = null;
         /** @var int[] accounts with a required sign-up question left empty */
         public static array $owing = [];
@@ -93,7 +105,7 @@ namespace {
         public static array $saved = [];
         public static function reset(): void {
             global $CFG, $SCRIPT, $PAGE, $OUTPUT, $USER, $SESSION, $DB;
-            self::$config = ['enabled' => 1];
+            self::$config = ['confirmemail' => 0];
             self::$owing = [];
             self::$sql = '';
             self::$preferences = [];
@@ -323,7 +335,12 @@ namespace {
         public array $html = [];
         public function addElement(string $type, string $markup): void { $this->html[] = "$type:$markup"; }
     }
+    final class admin_setting_heading {
+        public $default = null;
+        public function __construct(public string $name, public string $visiblename, public string $description) {}
+    }
     final class standin_admin {
+        public bool $fulltree = true;
         public array $added = [];
         public function add(string $parent, object $page): void { $this->added[] = [$parent, $page]; }
     }
@@ -331,13 +348,6 @@ namespace {
     spl_autoload_register(static function (string $class): void {
         if (str_starts_with($class, 'local_ignite_signup\\')) {
             require PLUGIN . '/classes/' . str_replace('\\', '/', substr($class, strlen('local_ignite_signup\\'))) . '.php';
-        } else if ($class === 'local_ignite_staffimports\\signup_merge' && world::$merges !== null) {
-            eval('namespace local_ignite_staffimports; final class signup_merge {
-                public static function handle(\stdClass $data): void {
-                    \world::$steps[] = "merge asked";
-                    if (\world::$merges) { throw new \page_ended("connected"); }
-                }
-            }');
         }
     });
 
@@ -416,7 +426,7 @@ namespace {
 
     // When it steps aside, Moodle's own sign-up carries on untouched.
     world::reset();
-    world::$config['enabled'] = 0;
+    world::$config['confirmemail'] = 1;
     check(signup() === null && world::$steps === [], 'switched off, it does nothing');
     world::reset();
     $SCRIPT = '/lib/ajax/service.php';
@@ -442,12 +452,12 @@ namespace {
     }
     check($error !== null && world::$steps === [], 'when Moodle refuses the account, the error is shown and nothing claims success');
 
-    // The staff imports plugin, when it has its repeat sign-up check, is asked first.
+    // The repeat sign-up check is asked first.
     world::reset();
     world::$merges = false;
     $page = signup();
     check(world::$steps[0] === 'merge asked' && count(world::$accounts) === 1 && $page?->words === 'Thanks, New Student',
-        'a sign-up the staff imports plugin does not connect becomes a new account');
+        'a sign-up the check does not connect becomes a new account');
     world::reset();
     world::$merges = true;
     $page = signup();
@@ -455,8 +465,16 @@ namespace {
         'a sign-up connected to a staff-made account makes no second account');
     world::reset();
     world::$merges = true;
-    world::$config['enabled'] = 0;
-    check(signup() === null && world::$steps === [], 'switched off, it leaves the repeat sign-up check to its own plugin');
+    world::$config['confirmemail'] = 1;
+    check(signup()?->words === 'connected' && world::$steps === ['merge asked'], 'with the confirmation email on, a repeat sign-up is still connected');
+    world::reset();
+    world::$merges = false;
+    world::$config['confirmemail'] = 1;
+    check(signup() === null && world::$steps === ['merge asked'], 'and any other sign-up goes on to Moodle, which sends the email');
+    world::reset();
+    world::$merges = null;
+    world::$config = [];
+    check(signup() === null && world::$steps === [], 'a switch that was never set counts as on, so nobody skips the email by accident');
 
     // A required drop-down profile field starts on "Choose..." on the sign-up form, where Moodle drops that choice.
     $grades = ['Kindergarten' => 'Kindergarten', '1st grade' => '1st grade', 'Other' => 'Other'];
@@ -487,7 +505,7 @@ namespace {
     check($made['country']->answers() === ['US=United States', 'GB=United Kingdom'] && $made['school']->_options === [],
         'Moodle\'s own boxes and boxes that are not drop-downs are untouched');
     world::reset();
-    world::$config['enabled'] = 0;
+    world::$config['confirmemail'] = 1;
     $made = $boxes();
     $switchedoff = new standin_form($made, ['profile_field_grade']);
     local_ignite_signup_extend_signup_form($switchedoff);
@@ -703,7 +721,7 @@ namespace {
     check($again(1, 'GET') === null && $again(300) === null && $again(null) === null, 'opening the questions again later does not');
     $asking();
     check($confirm() === $ready && isloggedin(), 'the link in the confirmation email leads to the ready page');
-    \local_ignite_launchgate\gate::$applies = true;
+    \local_ignite_signup\gate::$applies = true;
     foreach ([$answered, $confirm] as $end) {
         $asking($google);
         check($end() === $ready && !isloggedin(), 'before launch the student is signed out on the way there');
@@ -716,13 +734,13 @@ namespace {
     $asking();
     world::$config['finishedurl'] = '';
     check($confirm() === null && isloggedin(), 'and Moodle\'s own page follows the confirmation link');
-    \local_ignite_launchgate\gate::$applies = false;
+    \local_ignite_signup\gate::$applies = false;
 
     // Right after a sign-in with Google.
     $login = \local_ignite_signup\provider_login::class;
     $callbacks = [];
     require PLUGIN . '/db/hooks.php';
-    check(count($callbacks) === 11 && $callbacks[0]['priority'] > 100 &&
+    check(count($callbacks) === 14 && $callbacks[0]['priority'] > 100 &&
         !array_filter($callbacks, static fn(array $one): bool => !is_callable(ltrim($one['callback'], '\\'))),
         'every hook names code that exists, and the one after a sign-in runs before the launch gate');
     /** Finish a sign-in: where the person is sent, or null when they are let through. */
@@ -947,13 +965,12 @@ namespace {
     $ADMIN = new standin_admin();
     require PLUGIN . '/settings.php';
     check(count($ADMIN->added) === 1 && $ADMIN->added[0][0] === 'localplugins', 'its settings page sits with the local plugins');
-    $switch = $ADMIN->added[0][1]->settings[0] ?? null;
-    $ask = $ADMIN->added[0][1]->settings[1] ?? null;
-    check($switch?->name === 'local_ignite_signup/enabled' && $switch->default === 1 &&
-        $ask?->name === 'local_ignite_signup/askdetails' && $ask->default === 1 && count($ADMIN->added[0][1]->settings) === 3 &&
-        $ADMIN->added[0][1]->settings[2]->name === 'local_ignite_signup/finishedurl' &&
-        $ADMIN->added[0][1]->settings[2]->default === 'https://ignitefindyourfire.org/confirmation',
-        'it has two switches, both on by default, and the page a finished sign-up goes to');
+    $shown = array_column($ADMIN->added[0][1]->settings, 'default', 'name');
+    check($shown === ['local_ignite_signup/accounts' => null, 'local_ignite_signup/confirmemail' => 1, 'local_ignite_signup/askdetails' => 1,
+        'local_ignite_signup/finishedurl' => 'https://ignitefindyourfire.org/confirmation', 'local_ignite_signup/signin' => null,
+        'local_ignite_signup/sharedemail' => 1, 'local_ignite_signup/launchgate' => 1, 'local_ignite_signup/staff' => null,
+        'local_ignite_signup/staffuploads' => 1, 'local_ignite_signup/mergesignups' => 1],
+        'it has three groups, six switches that start on, and the page a finished sign-up goes to');
     $plugin = new stdClass();
     require PLUGIN . '/version.php';
     check($plugin->component === 'local_ignite_signup' && $plugin->version >= 2026122200, 'the plugin names itself');

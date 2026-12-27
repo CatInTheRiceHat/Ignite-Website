@@ -27,8 +27,7 @@ final class finish {
 
     /** Whether the launch gate is keeping the person signed in out of the site for now. */
     public static function locked(): bool {
-        return class_exists('\local_ignite_launchgate\gate') && \local_ignite_launchgate\gate::applies() &&
-            !\local_ignite_launchgate\gate::allowed();
+        return gate::applies() && !gate::allowed();
     }
 
     /** The link in the confirmation email has just been accepted. Moodle's own page follows when no address is set. */
@@ -49,7 +48,7 @@ final class finish {
         $url = self::url();
         if (self::locked()) {
             require_logout();
-            redirect($url !== '' ? $url : new \moodle_url('/login/index.php', [\local_ignite_launchgate\gate::NOTICE => 1]));
+            redirect($url !== '' ? $url : new \moodle_url('/login/index.php', [gate::NOTICE => 1]));
         }
         // After launch only a new account goes there. An earlier sign-up was only catching up on new questions.
         if ($url !== '' && ($user->auth ?? '') === details::PROVIDER_AUTH) {

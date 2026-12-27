@@ -140,10 +140,11 @@ final class my_courses {
                 (object)['done' => $course['done'], 'total' => $course['total']]);
         } else {
             // Nothing on record to count as done: the course has no tracking, or this person teaches it. The card still says
-            // how much there is: what a learner's count is out of, or else all that can be opened.
-            $count = array_sum(array_column($sections, 'tracked')) ?: array_sum(array_column($sections, 'activities'));
+            // how much there is: what a learner's count is out of, or else all that can be opened but the notice board.
+            $count = array_sum(array_column($sections, 'tracked'))
+                ?: array_sum(array_column($sections, 'activities')) - array_sum(array_column($sections, 'notices'));
             $progress = $count === 1 ? get_string('courses_stop_activity', 'local_ignite')
-                : ($count ? get_string('courses_stop_activities', 'local_ignite', $count) : '');
+                : ($count ? get_string('courses_stop_activities', 'local_ignite', $count) : get_string('courses_stop_empty', 'local_ignite'));
         }
         $chips = self::chips($facts);
         $teachers = array_values($facts['teachers'] ?? []);
@@ -169,7 +170,8 @@ final class my_courses {
 
     /** What a learner can open in a section, its subsections included, and how much of the tracked work is done. */
     private static function count(\section_info $section, array $evidence): array {
-        $counts = ['activities' => 0, 'tracked' => 0, 'done' => 0, 'cmids' => []];
+        global $DB;
+        $counts = ['activities' => 0, 'notices' => 0, 'tracked' => 0, 'done' => 0, 'cmids' => []];
         foreach ($section->get_sequence_cm_infos() as $cm) {
             if ($cm->deletioninprogress || !$cm->is_visible_on_course_page()) {
                 continue;
@@ -179,6 +181,7 @@ final class my_courses {
                 if ($inner->uservisible) {
                     $within = self::count($inner, $evidence);
                     $counts = ['activities' => $counts['activities'] + $within['activities'],
+                        'notices' => $counts['notices'] + $within['notices'],
                         'tracked' => $counts['tracked'] + $within['tracked'], 'done' => $counts['done'] + $within['done'],
                         'cmids' => array_merge($counts['cmids'], $within['cmids'])];
                 }
@@ -194,6 +197,9 @@ final class my_courses {
                 $counts['tracked']++;
                 $counts['done'] += (int)milestone_eligibility::state_matches(
                     (int)($evidence[$cm->id]->completionstate ?? 0), 'complete');
+            } else if ($cm->modname === 'forum' && $DB->get_field('forum', 'type', ['id' => $cm->instance]) === 'news') {
+                // Announcements can be opened, but it is no part of the work, and courses with tracking leave it out.
+                $counts['notices']++;
             }
         }
         return $counts;

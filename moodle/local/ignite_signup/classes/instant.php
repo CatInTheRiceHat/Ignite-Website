@@ -20,7 +20,9 @@ final class instant {
     /** Whether sign-ups are being created here. It stands in for the email method only. */
     public static function applies(): bool {
         global $CFG;
-        return (bool)get_config('local_ignite_signup', 'enabled') && ($CFG->registerauth ?? '') === 'email';
+        $confirm = get_config('local_ignite_signup', 'confirmemail');
+        // A switch that was never set counts as on: only someone who turned it off skips the email.
+        return $confirm !== false && !$confirm && ($CFG->registerauth ?? '') === 'email';
     }
 
     /** Sign-up page entry point: called once the form is valid, before Moodle creates an account. */
@@ -32,9 +34,7 @@ final class instant {
             return;
         }
         // Connecting a repeat sign-up to a staff-made account comes first: it ends the request when it does.
-        if (class_exists('\local_ignite_staffimports\signup_merge')) {
-            \local_ignite_staffimports\signup_merge::handle($data);
-        }
+        signup_merge::handle($data);
         $user = self::create($data);
 
         $PAGE->set_pagelayout('login');

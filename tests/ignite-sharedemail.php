@@ -14,13 +14,14 @@ namespace {
     define('MOODLE_INTERNAL', true);
     define('MATURITY_STABLE', 200);
     define('PARAM_EMAIL', 'email');
+    define('PARAM_URL', 'url');
     define('AUTH_PASSWORD_NOT_CACHED', 'not cached');
-    const PLUGIN = __DIR__ . '/../moodle/local/ignite_sharedemail';
+    const PLUGIN = __DIR__ . '/../moodle/local/ignite_signup';
     const TOKEN = 'visit-token';
 
     /** Everything the stand-ins answer from, and everything they record. */
     final class world {
-        public static array $config = ['enabled' => 1];
+        public static array $config = ['sharedemail' => 1];
         /** @var stdClass[] the user table */
         public static array $accounts = [];
         public static array $enabledauths = ['email'];
@@ -33,7 +34,7 @@ namespace {
         public static function reset(): void {
             global $USER, $CFG, $SCRIPT, $PAGE;
             $PAGE = new standin_page();
-            self::$config = ['enabled' => 1];
+            self::$config = ['sharedemail' => 1];
             self::$enabledauths = ['email'];
             self::$lockedout = [];
             self::$peppers = [];
@@ -84,7 +85,7 @@ namespace {
         }
     }
     function get_config(string $component, string $name) {
-        if ($component !== 'local_ignite_sharedemail') { throw new RuntimeException('Unexpected settings owner: ' . $component); }
+        if ($component !== 'local_ignite_signup') { throw new RuntimeException('Unexpected settings owner: ' . $component); }
         return world::$config[$name] ?? false;
     }
     function isloggedin(): bool { global $USER; return !empty($USER->id); }
@@ -112,10 +113,10 @@ namespace {
         static $words = null;
         if ($words === null) {
             $string = [];
-            require PLUGIN . '/lang/en/local_ignite_sharedemail.php';
+            require PLUGIN . '/lang/en/local_ignite_signup.php';
             $words = $string;
         }
-        if ($component !== 'local_ignite_sharedemail' || !isset($words[$id])) { throw new RuntimeException("No words for $id in $component"); }
+        if ($component !== 'local_ignite_signup' || !isset($words[$id])) { throw new RuntimeException("No words for $id in $component"); }
         return $words[$id];
     }
     final class admin_settingpage {
@@ -126,6 +127,10 @@ namespace {
     final class admin_setting_configcheckbox {
         public function __construct(public string $name, public string $visiblename, public string $description, public $default) {}
     }
+    final class admin_setting_heading { public function __construct(public string $name, public string $heading, public string $information) {} }
+    final class admin_setting_configtext {
+        public function __construct(public string $name, public string $visiblename, public string $description, public $default, public $type) {}
+    }
     final class standin_admin {
         public array $added = [];
         public function __construct(public bool $fulltree = true) {}
@@ -133,8 +138,8 @@ namespace {
     }
 
     spl_autoload_register(static function (string $class): void {
-        if (str_starts_with($class, 'local_ignite_sharedemail\\')) {
-            require PLUGIN . '/classes/' . str_replace('\\', '/', substr($class, strlen('local_ignite_sharedemail\\'))) . '.php';
+        if (str_starts_with($class, 'local_ignite_signup\\')) {
+            require PLUGIN . '/classes/' . str_replace('\\', '/', substr($class, strlen('local_ignite_signup\\'))) . '.php';
         }
     });
 
@@ -163,7 +168,7 @@ namespace {
         ], $extra);
     }
 
-    use local_ignite_sharedemail\resolver;
+    use local_ignite_signup\resolver;
 
     $DB = new standin_db();
     people();
@@ -171,24 +176,25 @@ namespace {
     // ---- the files Moodle reads at install ----
     $plugin = new stdClass();
     require PLUGIN . '/version.php';
-    check($plugin->component === 'local_ignite_sharedemail' && $plugin->version >= 2026122100 && $plugin->supported === [502, 502],
+    check($plugin->component === 'local_ignite_signup' && $plugin->version >= 2026122100 && $plugin->supported === [502, 502],
         'version.php names the plugin and the Moodle version it is for');
     $callbacks = [];
     require PLUGIN . '/db/hooks.php';
+    $callbacks = array_values(array_filter($callbacks, static fn($entry) => str_contains($entry['callback'], '\\resolver::')));
     check(array_column($callbacks, 'hook') === [core\hook\after_config::class]
         && !array_filter($callbacks, static fn($entry) => !is_callable(ltrim($entry['callback'], '\\'))),
         'it listens for the start of each page, with a function that exists');
-    foreach (['pluginname', 'enabled', 'enabled_desc', 'privacy:metadata'] as $key) {
-        get_string($key, 'local_ignite_sharedemail');
+    foreach (['pluginname', 'sharedemail', 'sharedemail_desc', 'privacy:metadata'] as $key) {
+        get_string($key, 'local_ignite_signup');
     }
     check(true, 'every message the plugin can show has its words');
-    check(local_ignite_sharedemail\privacy\provider::get_reason() === 'privacy:metadata', 'the privacy statement says no personal data is kept');
+    check(local_ignite_signup\privacy\provider::get_reason() === 'privacy:metadata', 'the privacy statement says no personal data is kept');
     $hassiteconfig = true;
     $ADMIN = new standin_admin();
     require PLUGIN . '/settings.php';
     check(count($ADMIN->added) === 1 && $ADMIN->added[0][0] === 'localplugins'
-        && $ADMIN->added[0][1]->settings[0]->name === 'local_ignite_sharedemail/enabled' && $ADMIN->added[0][1]->settings[0]->default === 1,
-        'the settings page has one switch, on unless someone turns it off');
+        && array_column($ADMIN->added[0][1]->settings, 'default', 'name')['local_ignite_signup/sharedemail'] === 1,
+        'the settings page has its switch, on unless someone turns it off');
     check(!preg_match('/redirect\(|complete_user_login|\$USER\s*=|set_field|update_record|insert_record|notification|loginerrormsg|logininfomsg/',
         file_get_contents(PLUGIN . '/classes/resolver.php')),
         'the code signs nobody in, saves nothing to an account and shows no message of its own');
@@ -285,7 +291,7 @@ namespace {
     check(resolver::username_for('mom@example.test', 'Ava-password-1', TOKEN) === null && resolver::username_for('mom@example.test', 'wrong', TOKEN) === null
         && world::$failed === [], 'while the login page has a CAPTCHA it stands aside');
     people();
-    world::$config['enabled'] = 0;
+    world::$config['sharedemail'] = 0;
     check(resolver::username_for('mom@example.test', 'Ava-password-1', TOKEN) === null, 'switched off, it does nothing');
     people();
     $CFG->authloginviaemail = 0;

@@ -77,8 +77,26 @@ if ($hassiteconfig) {
 }
 
 if (has_capability('local/ignite_sol:viewlogs', context_system::instance())) {
-    $ADMIN->add('reports', new admin_externalpage('local_ignite_sol_logs', get_string('logs', 'local_ignite_sol'),
-        new moodle_url('/local/ignite_sol/logs.php'), 'local/ignite_sol:viewlogs'));
-    $ADMIN->add('reports', new admin_externalpage('local_ignite_sol_queue', get_string('queue', 'local_ignite_sol'),
-        new moodle_url('/local/ignite_sol/queue.php'), 'local/ignite_sol:viewlogs'));
+    // A tab of its own in Site administration, right after General: what waits for a person comes first, with how many there are.
+    $name = static fn(string $key): string => get_string($key, 'local_ignite_sol');
+    $link = static fn(string $page, string $text, string $address, string $capability = 'local/ignite_sol:viewlogs'): admin_externalpage =>
+        new admin_externalpage('local_ignite_sol_' . $page, $text, new moodle_url($address), $capability);
+    try {
+        $waiting = \local_ignite_sol\work::waiting();
+        $waiting['campfire'] = class_exists(\local_ignite_forum\guard::class) ? count(\local_ignite_forum\guard::waiting()) : 0;
+    } catch (\Throwable $error) {
+        $waiting = []; // Not installed yet.
+    }
+    $count = static fn(string $what): string => empty($waiting[$what]) ? '' : " ($waiting[$what])";
+    $ADMIN->add('root', new admin_category('local_ignite_sol_panel', $name('panel')), 'users');
+    $ADMIN->add('local_ignite_sol_panel', $link('comments', $name('queue_comments') . $count('comments'), '/local/ignite_sol/queue.php?show=comments'));
+    $ADMIN->add('local_ignite_sol_panel', $link('assignments', $name('queue_assignments') . $count('assignments'), '/local/ignite_sol/queue.php?show=assignments'));
+    if (class_exists(\local_ignite_forum\guard::class)) {
+        $ADMIN->add('local_ignite_sol_panel', $link('campfire', $name('panel_campfire') . $count('campfire'), '/local/ignite_forum/desk.php', 'local/ignite_forum:manage'));
+    }
+    $ADMIN->add('local_ignite_sol_panel', $link('queue', $name('panel_all'), '/local/ignite_sol/queue.php?show=all'));
+    // Moodle gives a category a tab only when it has a group inside; without one it would sit under General.
+    $ADMIN->add('local_ignite_sol_panel', new admin_category('local_ignite_sol_more', $name('panel_more')));
+    $ADMIN->add('local_ignite_sol_more', $link('logs', $name('logs'), '/local/ignite_sol/logs.php'));
+    $ADMIN->add('local_ignite_sol_more', $link('settings', $name('panel_settings'), '/admin/settings.php?section=local_ignite_sol', 'moodle/site:config'));
 }

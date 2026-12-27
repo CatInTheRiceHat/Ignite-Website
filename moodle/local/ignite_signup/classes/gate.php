@@ -1,7 +1,7 @@
 <?php
 // This file is part of Moodle - https://moodle.org/
 // Licensed under the GNU GPL v3 or later.
-namespace local_ignite_launchgate;
+namespace local_ignite_signup;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -16,7 +16,7 @@ defined('MOODLE_INTERNAL') || die();
  *
  * One thing a student may still do is finish making the account. Someone who signs up with Google or Microsoft
  * answers the sign-up questions after signing in, so until those are answered the account may use that page
- * and nothing else. Ignite Sign-Up signs them out again once they are done.
+ * and nothing else. finish::answered() signs them out again once they are done.
  *
  * It fails open: switched off, or with no launch time to read, it refuses nobody.
  */
@@ -57,7 +57,7 @@ final class gate {
 
     /** Whether students are being refused at this moment. */
     public static function applies(?int $now = null): bool {
-        if (!get_config('local_ignite_launchgate', 'enabled')) {
+        if (!get_config('local_ignite_signup', 'launchgate')) {
             return false;
         }
         $launch = self::launch();
@@ -89,8 +89,7 @@ final class gate {
     /** Whether the student signed in still owes answers to the sign-up questions. */
     public static function finishing(): bool {
         global $USER;
-        return class_exists('\local_ignite_signup\details') && method_exists('\local_ignite_signup\details', 'owes') &&
-            \local_ignite_signup\details::owes($USER);
+        return details::owes($USER);
     }
 
     /**
@@ -112,15 +111,15 @@ final class gate {
             }
             // Still signed in, so the questions can be answered, but nothing else opens.
             if ($noredirect || self::flag('AJAX_SCRIPT')) {
-                throw new \moodle_exception('studentslocked', 'local_ignite_launchgate', '', $day);
+                throw new \moodle_exception('studentslocked', 'local_ignite_signup', '', $day);
             }
-            redirect(new \moodle_url(\local_ignite_signup\details::PAGE));
+            redirect(new \moodle_url(details::PAGE));
         }
         if (!self::flag('WS_SERVER')) {
             require_logout(); // A web service call has no browser session to end.
         }
         if ($noredirect || self::flag('WS_SERVER') || self::flag('AJAX_SCRIPT')) {
-            throw new \moodle_exception('studentslocked', 'local_ignite_launchgate', '', $day);
+            throw new \moodle_exception('studentslocked', 'local_ignite_signup', '', $day);
         }
         // Signing out has just emptied the session, so the reason cannot travel in it: login_notice() adds it.
         redirect(new \moodle_url('/login/index.php', [self::NOTICE => 1]));
@@ -145,7 +144,7 @@ final class gate {
                 !optional_param(self::NOTICE, 0, PARAM_BOOL) || !self::applies()) {
             return;
         }
-        $SESSION->logininfomsg = get_string('studentslocked', 'local_ignite_launchgate', self::day());
+        $SESSION->logininfomsg = get_string('studentslocked', 'local_ignite_signup', self::day());
     }
 
     /** Web service and app calls: a student's account gets the same answer before launch. */
@@ -158,20 +157,20 @@ final class gate {
             self::$agreement = true;
             return;
         }
-        throw new \moodle_exception('studentslocked', 'local_ignite_launchgate', '', self::day());
+        throw new \moodle_exception('studentslocked', 'local_ignite_signup', '', self::day());
     }
 
     /** One sentence for the settings page saying what the gate is doing now. */
     public static function status(): string {
         $launch = self::launch();
         if ($launch === null) {
-            return get_string('status_nolaunch', 'local_ignite_launchgate');
+            return get_string('status_nolaunch', 'local_ignite_signup');
         }
         $when = userdate($launch->getTimestamp(), get_string('strftimedatetime', 'langconfig'));
-        if (!get_config('local_ignite_launchgate', 'enabled')) {
-            return get_string('status_off', 'local_ignite_launchgate', $when);
+        if (!get_config('local_ignite_signup', 'launchgate')) {
+            return get_string('status_off', 'local_ignite_signup', $when);
         }
-        return get_string(self::applies() ? 'status_locked' : 'status_open', 'local_ignite_launchgate', $when);
+        return get_string(self::applies() ? 'status_locked' : 'status_open', 'local_ignite_signup', $when);
     }
 
     /** The launch day as the announcement words it, such as "December 25". */

@@ -1,7 +1,7 @@
 <?php
 // This file is part of Moodle - https://moodle.org/
 // Licensed under the GNU GPL v3 or later.
-namespace local_ignite_staffimports;
+namespace local_ignite_signup;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -19,7 +19,7 @@ final class import_defaults {
 
         // A manual account, login, profile edit, or public registration is not a staff upload.
         if ($SCRIPT !== '/admin/tool/uploaduser/index.php' ||
-                !get_config('local_ignite_staffimports', 'enabled') ||
+                !get_config('local_ignite_signup', 'staffuploads') ||
                 (int)$event->userid !== (int)($USER->id ?? 0)) {
             return;
         }
@@ -56,7 +56,7 @@ final class import_defaults {
         self::$pending = [];
         self::$importid = null;
         self::$eligible = [];
-        if (!$pending || !get_config('local_ignite_staffimports', 'enabled')) {
+        if (!$pending || !get_config('local_ignite_signup', 'staffuploads')) {
             return;
         }
         $error = error_get_last();

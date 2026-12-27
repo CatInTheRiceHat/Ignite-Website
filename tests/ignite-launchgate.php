@@ -1,5 +1,5 @@
 <?php
-// Checks the launch gate plugin without a Moodle site: its own code runs against the small stand-ins below.
+// Checks the launch gate in the sign-up plugin without a Moodle site: its own code runs against the small stand-ins below.
 // Run with: php tests/ignite-launchgate.php
 namespace core\session {
     final class manager {
@@ -11,6 +11,8 @@ namespace local_ignite_signup {
     final class details {
         public const PAGE = '/local/ignite_signup/details.php';
         public static function owes(\stdClass $user): bool { return in_array((int)$user->id, \world::$owing, true); }
+        /** Asking for missing answers has a test of its own. */
+        public static function enforce(bool $preventredirect = false, bool $setwantsurl = false): void {}
     }
 }
 namespace core\hook { final class after_config {} }
@@ -21,12 +23,13 @@ namespace {
     define('MOODLE_INTERNAL', true);
     define('SQL_PARAMS_NAMED', 1);
     define('PARAM_BOOL', 'bool');
+    define('PARAM_URL', 'url');
     define('MATURITY_STABLE', 200);
-    const PLUGIN = __DIR__ . '/../moodle/local/ignite_launchgate';
+    const PLUGIN = __DIR__ . '/../moodle/local/ignite_signup';
 
     /** Everything the stand-ins answer from, and everything they record. */
     final class world {
-        public static array $config = ['enabled' => 1];
+        public static array $config = ['launchgate' => 1];
         /** @var array<int, string[]> account id => archetypes of the roles it holds anywhere */
         public static array $roles = [10 => ['editingteacher'], 11 => ['teacher'], 12 => ['coursecreator'], 13 => ['manager'],
             20 => ['student'], 21 => [], 22 => ['student', 'editingteacher']];
@@ -39,7 +42,7 @@ namespace {
         public static array $owing = [];
         public static function reset(): void {
             global $USER, $SESSION, $SCRIPT;
-            self::$config = ['enabled' => 1];
+            self::$config = ['launchgate' => 1];
             self::$signedout = 0;
             self::$sentto = null;
             self::$query = [];
@@ -80,7 +83,7 @@ namespace {
         }
     }
     function get_config(string $component, string $name) {
-        if ($component !== 'local_ignite_launchgate') {
+        if ($component !== 'local_ignite_signup') {
             throw new RuntimeException('Unexpected settings owner: ' . $component);
         }
         return world::$config[$name] ?? false;
@@ -104,10 +107,10 @@ namespace {
         }
         if ($words === null) {
             $string = [];
-            require PLUGIN . '/lang/en/local_ignite_launchgate.php';
+            require PLUGIN . '/lang/en/local_ignite_signup.php';
             $words = $string;
         }
-        if ($component !== 'local_ignite_launchgate' || !isset($words[$id])) {
+        if ($component !== 'local_ignite_signup' || !isset($words[$id])) {
             throw new RuntimeException("No words for $id in $component");
         }
         return str_replace('{$a}', (string)$a, $words[$id]);
@@ -121,6 +124,9 @@ namespace {
     final class admin_setting_configcheckbox {
         public function __construct(public string $name, public string $visiblename, public string $description, public $default) {}
     }
+    final class admin_setting_configtext {
+        public function __construct(public string $name, public string $visiblename, public string $description, public $default, public $type) {}
+    }
     final class standin_admin {
         public array $added = [];
         public function __construct(public bool $fulltree = true) {}
@@ -128,8 +134,8 @@ namespace {
     }
 
     spl_autoload_register(static function (string $class): void {
-        if (str_starts_with($class, 'local_ignite_launchgate\\')) {
-            require PLUGIN . '/classes/' . str_replace('\\', '/', substr($class, strlen('local_ignite_launchgate\\'))) . '.php';
+        if (str_starts_with($class, 'local_ignite_signup\\')) {
+            require PLUGIN . '/classes/' . str_replace('\\', '/', substr($class, strlen('local_ignite_signup\\'))) . '.php';
         }
     });
     require PLUGIN . '/lib.php';
@@ -161,7 +167,7 @@ namespace {
         return 'nothing';
     }
 
-    use local_ignite_launchgate\gate;
+    use local_ignite_signup\gate;
 
     $DB = new standin_db();
     $CFG = new stdClass();
@@ -172,20 +178,21 @@ namespace {
     // ---- the files Moodle reads at install ----
     $plugin = new stdClass();
     require PLUGIN . '/version.php';
-    check($plugin->component === 'local_ignite_launchgate' && $plugin->version >= 2026122000 && $plugin->supported === [502, 502],
+    check($plugin->component === 'local_ignite_signup' && $plugin->version >= 2026122000 && $plugin->supported === [502, 502],
         'version.php names the plugin and the Moodle version it is for');
     $callbacks = [];
     require PLUGIN . '/db/hooks.php';
+    $callbacks = array_values(array_filter($callbacks, static fn($entry) => str_contains($entry['callback'], '\\gate::')));
     check(array_column($callbacks, 'hook') === [core_user\hook\after_login_completed::class, core\hook\after_config::class]
         && !array_filter($callbacks, static fn($entry) => !is_callable(ltrim($entry['callback'], '\\'))),
         'it listens for a completed sign-in and for the start of each page, with functions that exist');
-    check(function_exists('local_ignite_launchgate_after_require_login') && function_exists('local_ignite_launchgate_override_webservice_execution'),
+    check(function_exists('local_ignite_signup_after_require_login') && function_exists('local_ignite_signup_override_webservice_execution'),
         'lib.php has the two callbacks Moodle looks for by name');
-    foreach (['pluginname', 'enabled', 'enabled_desc', 'studentslocked', 'status_locked', 'status_open', 'status_off', 'status_nolaunch', 'privacy:metadata'] as $key) {
-        get_string($key, 'local_ignite_launchgate');
+    foreach (['pluginname', 'launchgate', 'launchgate_desc', 'studentslocked', 'status_locked', 'status_open', 'status_off', 'status_nolaunch', 'privacy:metadata'] as $key) {
+        get_string($key, 'local_ignite_signup');
     }
     check(true, 'every message the plugin can show has its words');
-    check(local_ignite_launchgate\privacy\provider::get_reason() === 'privacy:metadata', 'the privacy statement says no personal data is kept');
+    check(local_ignite_signup\privacy\provider::get_reason() === 'privacy:metadata', 'the privacy statement says no personal data is kept');
 
     // ---- the launch time comes from the login page's own announcement ----
     $page = file_get_contents(__DIR__ . '/../moodle/authentication.html');
@@ -206,7 +213,7 @@ namespace {
     $launch = gate::launch()->getTimestamp();
     check(gate::applies() && gate::applies($launch - 1), 'before launch the gate applies, up to the last second');
     check(!gate::applies($launch) && !gate::applies($launch + DAY), 'from the launch second on it does not');
-    world::$config['enabled'] = 0;
+    world::$config['launchgate'] = 0;
     check(!gate::applies(), 'switched off, it does not apply before launch either');
     world::reset();
 
@@ -229,15 +236,15 @@ namespace {
     check(outcome(static fn() => gate::after_login(new core_user\hook\after_login_completed())) === "sent to $loginpage"
         && world::$signedout === 1 && !isloggedin(), 'a student who signs in before launch is signed out and sent back to the login page');
     signin(21);
-    check(outcome(static fn() => local_ignite_launchgate_after_require_login(null, true, null, true, false)) === "sent to $loginpage"
+    check(outcome(static fn() => local_ignite_signup_after_require_login(null, true, null, true, false)) === "sent to $loginpage"
         && world::$signedout === 1, 'so is an account with no role that was already signed in, on its next page');
     signin(20);
-    check(outcome(static fn() => local_ignite_launchgate_after_require_login(null, true, null, true, true)) === 'refused: studentslocked'
+    check(outcome(static fn() => local_ignite_signup_after_require_login(null, true, null, true, true)) === 'refused: studentslocked'
         && world::$signedout === 1, 'a request that cannot be redirected is signed out and gets the reason as an error');
     foreach ([10, 11, 12, 13, 22, 2] as $id) {
         signin($id);
         if (outcome(static fn() => gate::after_login(new core_user\hook\after_login_completed())) !== 'nothing'
-                || outcome(static fn() => local_ignite_launchgate_after_require_login(null, true, null, true, false)) !== 'nothing'
+                || outcome(static fn() => local_ignite_signup_after_require_login(null, true, null, true, false)) !== 'nothing'
                 || world::$signedout !== 0 || !isloggedin()) {
             throw new RuntimeException("FAILED: staff account $id was not left alone");
         }
@@ -263,10 +270,10 @@ namespace {
     $SCRIPT = '/pluginfile.php';
     check(outcome(static fn() => gate::enforce(true)) === 'refused: studentslocked' && isloggedin(),
         'a request that cannot be redirected is refused without signing them out');
-    check(outcome(static fn() => local_ignite_launchgate_override_webservice_execution((object)['name' => 'core_course_get_contents'], [])) === 'refused: studentslocked'
-        && outcome(static fn() => local_ignite_launchgate_override_webservice_execution((object)['name' => 'tool_policy_get_policy_version'], [])) === 'nothing',
+    check(outcome(static fn() => local_ignite_signup_override_webservice_execution((object)['name' => 'core_course_get_contents'], [])) === 'refused: studentslocked'
+        && outcome(static fn() => local_ignite_signup_override_webservice_execution((object)['name' => 'tool_policy_get_policy_version'], [])) === 'nothing',
         'of the web services they may only read an agreement');
-    local_ignite_launchgate_override_webservice_execution((object)['name' => 'tool_policy_get_policy_version'], []);
+    local_ignite_signup_override_webservice_execution((object)['name' => 'tool_policy_get_policy_version'], []);
     check(outcome(static fn() => gate::enforce(true)) === 'nothing', 'which also passes the check Moodle makes inside that service');
     world::$owing = [];
     outcome(static fn() => gate::refuse_service('core_course_get_contents'));
@@ -280,7 +287,7 @@ namespace {
         && world::$signedout === 0 && isloggedin(), 'once the launch time has passed a student signs in normally');
     launching(5 * DAY);
     signin(20);
-    world::$config['enabled'] = 0;
+    world::$config['launchgate'] = 0;
     check(outcome(static fn() => gate::enforce()) === 'nothing' && world::$signedout === 0, 'and so do they before launch when the gate is switched off');
 
     // ---- the reason shown on the login page ----
@@ -310,12 +317,12 @@ namespace {
     // ---- the Moodle app and other web service calls ----
     launching(5 * DAY);
     signin(20);
-    check(outcome(static fn() => local_ignite_launchgate_override_webservice_execution(new stdClass(), [])) === 'refused: studentslocked'
+    check(outcome(static fn() => local_ignite_signup_override_webservice_execution(new stdClass(), [])) === 'refused: studentslocked'
         && world::$signedout === 0, 'a web service call from a student account is refused before launch');
     signin(10);
-    check(local_ignite_launchgate_override_webservice_execution(new stdClass(), []) === false, 'a call from staff runs the real function');
+    check(local_ignite_signup_override_webservice_execution(new stdClass(), []) === false, 'a call from staff runs the real function');
     world::reset();
-    check(local_ignite_launchgate_override_webservice_execution(new stdClass(), []) === false, 'and so does a call from the login page, where nobody is signed in');
+    check(local_ignite_signup_override_webservice_execution(new stdClass(), []) === false, 'and so does a call from the login page, where nobody is signed in');
 
     // ---- the settings page ----
     world::reset();
@@ -323,13 +330,13 @@ namespace {
     $ADMIN = new standin_admin();
     require PLUGIN . '/settings.php';
     [$parent, $settingspage] = $ADMIN->added[0];
-    check(count($ADMIN->added) === 1 && $parent === 'localplugins' && count($settingspage->settings) === 2
-        && $settingspage->settings[1]->name === 'local_ignite_launchgate/enabled' && $settingspage->settings[1]->default === 1,
-        'the settings page has one switch, on by default');
-    check(str_starts_with($settingspage->settings[0]->information, 'Right now only staff can sign in.')
-        && str_contains($settingspage->settings[0]->information, gmdate('j F Y', gate::launch()->getTimestamp())),
+    $shown = array_column($settingspage->settings, null, 'name');
+    check(count($ADMIN->added) === 1 && $parent === 'localplugins' && $shown['local_ignite_signup/launchgate']->default === 1,
+        'the settings page has its switch, on by default');
+    check(str_starts_with($shown['local_ignite_signup/signin']->information, 'Right now only staff can sign in.')
+        && str_contains($shown['local_ignite_signup/signin']->information, gmdate('j F Y', gate::launch()->getTimestamp())),
         'and says what the gate is doing now, with the launch time it found');
-    world::$config['enabled'] = 0;
+    world::$config['launchgate'] = 0;
     check(str_starts_with(gate::status(), 'Switched off'), 'switched off, it says so');
     world::reset();
     launching(-60);

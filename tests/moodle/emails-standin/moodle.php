@@ -49,6 +49,7 @@ namespace {
     define('RISK_XSS', 4);
     define('CAP_ALLOW', 1);
     define('MATURITY_BETA', 100);
+    define('MATURITY_STABLE', 200);
 
     /** The pretend site: where it keeps things, who is signed in, and what they may do. */
     final class standin {
@@ -263,9 +264,34 @@ namespace {
         public function __construct(public string $name, public string $visiblename, public $url, public $req_capability = 'moodle/site:config') {
         }
     }
-    /** The settings tree, as far as a plugin adding one page to it is concerned. */
+    final class admin_settingpage {
+        public array $settings = [];
+        public function __construct(public string $name, public string $visiblename) {
+        }
+        public function add(object $setting): void {
+            $this->settings[] = $setting;
+        }
+    }
+    final class admin_setting_heading {
+        public function __construct(public string $name, public string $visiblename, public string $information) {
+        }
+    }
+    final class admin_setting_configcheckbox {
+        public function __construct(public string $name, public string $visiblename, public string $description, public $default) {
+        }
+    }
+    final class html_writer {
+        public static function tag(string $tag, string $text): string {
+            return "<$tag>$text</$tag>";
+        }
+        public static function link(moodle_url $url, string $text, array $attributes = []): string {
+            return '<a href="' . $url->out() . '">' . $text . '</a>';
+        }
+    }
+    /** The settings tree, as far as a plugin adding its pages to it is concerned. */
     final class standin_admin {
         public array $added = [];
+        public bool $fulltree = true;
         public function __construct(private array $categories = ['server', 'email', 'reports', 'localplugins']) {
         }
         public function locate(string $name) {

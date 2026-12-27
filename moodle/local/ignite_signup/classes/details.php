@@ -143,9 +143,7 @@ final class details {
         if (!$loggedinas && get_user_preferences('auth_forcepasswordchange', false)) {
             redirect(new \moodle_url('/login/change_password.php'));
         }
-        if (class_exists('\local_ignite_launchgate\gate')) {
-            \local_ignite_launchgate\gate::enforce();
-        }
+        gate::enforce();
         if (!$loggedinas && empty($USER->policyagreed)) {
             $policies = (new \core_privacy\local\sitepolicy\manager())->get_redirect_url(false);
             if ($policies) {

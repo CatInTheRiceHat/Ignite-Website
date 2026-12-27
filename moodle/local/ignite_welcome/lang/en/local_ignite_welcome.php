@@ -45,5 +45,9 @@ $string['step_shop_text_minimum'] = 'Trade your Embers for real prizes, like a n
 $string['step_sol'] = 'Customize Your Sol';
 $string['step_sol_text'] = 'Your profile picture can be a Sol in any hat you like. Press your picture up here, open your profile, '
     . 'then choose Customize Your Sol.';
+// A note staff left for one person.
+$string['stop_alt'] = 'Sol sighing and holding up a stop sign';
+$string['stop_close'] = 'Got It';
 $string['privacy:done'] = 'Whether the person has finished or skipped the welcome screen and tour.';
 $string['privacy:number'] = 'The person’s member number, which is their place in the order accounts were made.';
+$string['privacy:stop'] = 'A note from Ignite staff that pops up on the person’s Home until they close it.';

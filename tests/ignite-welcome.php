@@ -58,6 +58,7 @@ namespace {
     define('SITEID', 1);
     define('MOODLE_INTERNAL', true);
     define('PARAM_BOOL', 'bool');
+    define('PARAM_TEXT', 'text');
     define('NULL_NOT_ALLOWED', false);
     define('URL_MATCH_BASE', 0);
     const PLUGIN = __DIR__ . '/../moodle/local/ignite_welcome';
@@ -75,6 +76,7 @@ namespace {
     }
     function get_courses(string $category, string $sort, string $fields): array { global $courses; return $courses; }
     function enrol_get_my_courses($fields = null, $sort = null, int $limit = 0): array { global $mine; return array_slice($mine ?? [], 0, $limit ?: null, true); }
+    function s($text): string { return htmlspecialchars((string)$text, ENT_QUOTES); }
     /** As Moodle's: names come back ready for a page, with their special characters escaped. */
     function format_string(string $text, bool $links, array $options): string { return htmlspecialchars($text, ENT_QUOTES); }
     final class page {
@@ -286,7 +288,23 @@ namespace {
     $mine = [];
 
     $listed = local_ignite_welcome_user_preferences();
-    check(array_keys($listed) === [welcome::DONE], 'a browser may set only the finished mark, never the number');
+    check(array_keys($listed) === [welcome::DONE, welcome::STOP], 'a browser may set only the finished mark and the note, never the number');
+    check(($listed[welcome::STOP]['cleancallback'])('Hello') === '' && !($listed[welcome::STOP]['permissioncallback'])((object)['id' => 7]),
+        'a browser can only clear its own person’s note, never write one');
+
+    visit(5);
+    set_user_preference(welcome::STOP, "Please stop.\n<b>Now</b>");
+    check(str_contains(html(), '<dialog') && str_contains(html(), "Please stop.<br />\n&lt;b&gt;Now&lt;/b&gt;") && !str_contains(html(), 'ignite-welcome-data'),
+        'a note from staff pops up before the welcome, with its words escaped');
+    be(7);
+    check(!str_contains(html(), '<dialog'), 'nobody else sees that note');
+    be(5);
+    set_user_preference(welcome::STOP, '');
+    check(!str_contains(html(), '<dialog') && data() !== [], 'once closed the note is gone, and the welcome shows as usual');
+    $hidden('a note waits until the person is on Home themselves', static function () {
+        set_user_preference(welcome::STOP, 'Stop'); \core\session\manager::$loginas = true;
+    });
+    check(is_file(PLUGIN . '/stop.js') && is_file(PLUGIN . '/pix/sol-stop.webp'), 'the note’s script and picture are there');
     check(($listed[welcome::DONE]['permissioncallback'])((object)['id' => 5]) && !($listed[welcome::DONE]['permissioncallback'])((object)['id' => 7]),
         'the mark can be set only for oneself');
     check(is_file(PLUGIN . '/welcome.js') && is_file(PLUGIN . '/welcome.css'), 'the page’s script and stylesheet are there');
