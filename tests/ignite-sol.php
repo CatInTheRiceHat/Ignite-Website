@@ -79,6 +79,30 @@ namespace core\message {
     }
 }
 
+namespace local_ignite_comments {
+    /** The comments plugin, as far as Sol sees it. */
+    final class thread {
+        public static bool $on = true;
+        /** What the rest of the thread holds, and who is a course developer. */
+        public static array $around = [];
+        public static array $developers = [];
+        public static array $answers = [];
+        public static function enabled(): bool {
+            return self::$on;
+        }
+        public static function around(\stdClass $comment): array {
+            return self::$around;
+        }
+        public static function developers(array $userids): array {
+            return array_intersect_key(self::$developers, array_flip($userids));
+        }
+        public static function answer(int $id, string $words): bool {
+            self::$answers[$id] = $words;
+            return true;
+        }
+    }
+}
+
 namespace local_ignite_forum {
     /** The high school forum, as far as Sol's queue sees it. tests/ignite-forum.php checks the forum itself. */
     final class board {
@@ -819,8 +843,10 @@ namespace {
             2 => (object)['id' => 2, 'fieldid' => 8, 'userid' => 5, 'data' => $school]];
         return grading::level(5);
     };
-    check('a student in grade 4 is not asked for the older grades\' part', str_contains($profile('4th Grade', 'Hilltop'), 'in grade 4. Parts marked for older grades')
+    check('a student in grade 4 is not asked for the older grades\' part', str_starts_with($profile('4th Grade', 'Hilltop'), 'Parts marked for older grades')
         && str_contains($profile('Kindergarten', 'Hilltop'), 'are not expected'));
+    check('a low grade is not named, because it may be a wrong pick and good work would then look copied', !preg_match('/in grade|kindergarten|Who handed/i',
+        $profile('1st Grade', 'Hilltop') . $profile('5th Grade', 'Hilltop') . $profile('Kindergarten', 'Hilltop')));
     check('a student in grade 6 to 8 has to do their own part', str_contains($profile('6th Grade', 'Hilltop'), 'is a main part') && !str_contains($profile('8th Grade', 'Hilltop'), 'past grade 8'));
     check('older students have to do it too', !array_filter(['9th Grade', '12th Grade', 'College Junior', 'Adult (not in school)'],
         static fn($grade) => !str_contains($profile($grade, 'Hilltop'), 'past grade 8')));
@@ -1358,6 +1384,139 @@ namespace {
     check('with checks switched off meanwhile, a waiting comment goes to a person and not to the class', $row->state === 'review' && $row->note === 'off'
         && $DB->get_field('local_ignite_comments', 'state', ['id' => 905]) === 'held');
 
+    // Sol answers a comment once it has checked it.
+    $talk = \local_ignite_comments\thread::class;
+    reset_world();
+    check('Sol answers no comments until staff switch it on', !work::enabled('answers', 11));
+    $config['answers'] = 1;
+    check('and then in the chosen courses only', work::enabled('answers', 11) && !work::enabled('answers', 12));
+    $config['moderation'] = 0;
+    check('never where it does not check comments first', !work::enabled('answers', 11));
+    $config['moderation'] = 1;
+    $talk::$on = false;
+    check('nor while comments are switched off', !work::enabled('answers', 11));
+    $talk::$on = true;
+
+    $comment(910, 'What is a boundary?')->staff = 0;
+    work::queue('comment', 910, 5, 11, 481);
+    service(['verdict' => 'approve']);
+    run_last();
+    check('an approved comment is queued for an answer', count(\core\task\manager::$queued) === 1
+        && (bool)$DB->get_record('local_ignite_sol_work', ['kind' => 'answer', 'itemid' => 910]));
+    $talk::$around = [['who' => 'classmate', 'content' => 'I wondered too.', 'after' => true], ['who' => 'sol', 'content' => 'It is a limit.', 'after' => true]];
+    service(['verdict' => 'answer', 'answer' => 'A boundary is a limit you set.']);
+    $row = run_last();
+    check('Sol answers it under the lesson, and tells nobody', $talk::$answers === [910 => 'A boundary is a limit you set.']
+        && $row->state === 'done' && $row->verdict === 'answer' && $row->feedback === 'A boundary is a limit you set.' && (int)$row->costmicros === 8000 && $sent === []);
+    $last = end($asked);
+    check('from the lesson and the talk around it, with no names', $last['_signed'] === true && $last['mode'] === 'comment' && $last['work'] === 'What is a boundary?'
+        && $last['thread'] === "A classmate: I wondered too.\n\nYou: It is a limit." && str_contains($last['place']['content'], 'Borrowed Hoodie')
+        && !str_contains(json_encode($last), 'Ayesha'));
+    $talk::$around = array_fill(0, 9, ['who' => 'classmate', 'content' => str_repeat('é', 1500), 'after' => false]);
+    work::again($row);
+    run_last();
+    $last = end($asked);
+    check('a long talk is cut to what the service takes, by whole comments', text::units($last['thread']) <= \local_ignite_sol\answering::THREAD
+        && substr_count($last['thread'], 'A classmate: ') === 3);
+    $talk::$around = [];
+
+    // A comment that needs a person.
+    reset_world();
+    $talk::$answers = [];
+    $comment(911, 'The video does not open.')->state = 'visible';
+    work::queue('answer', 911, 5, 11, 481);
+    service(['verdict' => 'person', 'answer' => 'I have asked the Ignite team to look at the video.']);
+    $row = run_last();
+    check('Sol says it has asked the team, and the comment goes to the queue', $row->state === 'review' && $row->note === 'help' && $row->verdict === 'person'
+        && $talk::$answers === [911 => 'I have asked the Ignite team to look at the video.']);
+    check('staff get the same notice as for handed-in work', count($sent) === 1 && $sent[0]->name === 'review' && (int)$sent[0]->userto->id === 2
+        && str_contains($sent[0]->fullmessage, 'Answer to a Comment') && str_contains($sent[0]->fullmessage, 'Sol thinks a person should answer it')
+        && !str_contains($sent[0]->fullmessage, 'video'));
+    $USER = (object)['id' => 6, 'country' => 'US'];
+    work::decide($row, false);
+    check('staff clear it when it is dealt with, and the comment stays where it is', work_row((int)$row->id)->state === 'done'
+        && $DB->get_field('local_ignite_comments', 'state', ['id' => 911]) === 'visible');
+    $USER = (object)['id' => 2, 'country' => ''];
+    $comment(912, 'My marks are wrong')->state = 'visible';
+    work::queue('answer', 912, 5, 11, 481);
+    service(['verdict' => 'person']);
+    run_last();
+    check('with no words from the service Sol still tells the student a person will look', $talk::$answers[912] === $string['answer_person']);
+    $comment(913, 'ok thanks', 912)->state = 'visible';
+    work::queue('answer', 913, 5, 11, 481);
+    service(['verdict' => 'skip']);
+    $row = run_last();
+    check('a thank-you gets no reply', !isset($talk::$answers[913]) && $row->state === 'done' && $row->verdict === 'skip');
+
+    // Comments Sol leaves alone.
+    reset_world();
+    $talk::$answers = [];
+    service(['verdict' => 'answer', 'answer' => 'Hello.']);
+    $comment(914, 'Is this open?')->state = 'visible';
+    $talk::$around = [['who' => 'team', 'content' => 'Yes, it is.', 'after' => true]];
+    work::queue('answer', 914, 5, 11, 481);
+    check('one the team has answered', run_last()->note === 'answered' && $asked === []);
+    $talk::$around = [['who' => 'team', 'content' => 'Welcome to week 1.', 'after' => false]];
+    $comment(915, 'Thank you! What is week 2 about?')->state = 'visible';
+    work::queue('answer', 915, 5, 11, 481);
+    run_last();
+    check('but not one that follows what the team wrote', isset($talk::$answers[915]));
+    $talk::$around = [];
+    $asked = [];
+    $talk::$developers = [5 => true];
+    $comment(916, 'I made this lesson.')->state = 'visible';
+    work::queue('answer', 916, 5, 11, 481);
+    check('one by a course developer', run_last()->note === 'answered' && $asked === []);
+    $talk::$developers = [];
+    $comment(917, 'Never mind.')->state = 'hidden';
+    work::queue('answer', 917, 5, 11, 481);
+    check('one classmates cannot see', run_last()->note === 'gone' && $asked === []);
+    $comment(918, 'What is a limit?')->state = 'visible';
+    work::queue('answer', 918, 5, 11, 481);
+    service(['verdict' => 'answer', 'answer' => 'To the old words.'], static function () use ($DB): void {
+        $DB->set_field('local_ignite_comments', 'state', 'held', ['id' => 918]);
+    });
+    check('one that changed while Sol was writing: it is checked again first', run_last()->note === 'gone' && !isset($talk::$answers[918]));
+    $DB->set_field('local_ignite_comments', 'state', 'visible', ['id' => 918]);
+    work::queue('answer', 918, 5, 11, 481);
+    service(['verdict' => 'answer', 'answer' => 'To the old words.'], static function () use ($DB): void {
+        $DB->set_field('local_ignite_comments', 'content', 'What is a rule?', ['id' => 918]);
+    });
+    $row = run_last();
+    check('and if the new words are through already, Sol starts over with them', $row->state === 'queued' && !isset($talk::$answers[918]) && count(\core\task\manager::$queued) === 1);
+    $config['answers'] = 0;
+    $sent = [];
+    $row = run_last();
+    check('switched off meanwhile, it waits for nobody', $row->state === 'done' && $row->note === 'off' && $sent === []);
+    $config['answers'] = 1;
+
+    // Sol let a comment through and only then reads that its writer may be in danger.
+    reset_world();
+    $talk::$answers = [];
+    $comment(919, 'He gets angry when I am home late.');
+    work::queue('comment', 919, 5, 11, 481);
+    service(['verdict' => 'approve']);
+    $first = run_last();
+    service(['verdict' => 'person', 'concern' => 'urgent', 'answer' => 'Thank you for saying this. An adult at Ignite will read it.']);
+    $row = run_last();
+    $kept = $DB->get_record('local_ignite_comments', ['id' => 919]);
+    $first = work_row((int)$first->id);
+    check('it is hidden, and nothing is posted for the class', $kept->state === 'hidden' && $kept->reason === 'Thank you for saying this. An adult at Ignite will read it.'
+        && $talk::$answers === [] && $row->state === 'done' && $row->note === 'hidden');
+    check('it waits for a person where hidden comments do', $first->state === 'review' && $first->note === 'concern' && $first->concern === 'urgent' && $first->verdict === 'revise');
+    $tolead = array_values(array_filter($sent, static fn($message) => $message->name === 'safeguarding'));
+    $tostudent = array_values(array_filter($sent, static fn($message) => (int)$message->userto->id === 5));
+    check('the safeguarding lead is told and the student gets local help', count($tolead) === 1 && str_contains($tolead[0]->fullmessage, 'He gets angry')
+        && count($tostudent) === 1 && str_contains($tostudent[0]->fullmessage, '1099'));
+    $USER = (object)['id' => 6, 'country' => 'US'];
+    work::decide($first, true);
+    $USER = (object)['id' => 2, 'country' => ''];
+    $sent = [];
+    $row = run_last();
+    check('once a person has chosen to show it, Sol does not hide it again', $row->note === 'answered' && $sent === []
+        && $DB->get_field('local_ignite_comments', 'state', ['id' => 919]) === 'visible' && $talk::$answers === []);
+    unset($config['answers']);
+
     // The high school forum, which belongs to no course.
     reset_world();
     check('Sol reads the high school forum only while it is switched on', !work::enabled('community', SITEID));
@@ -1450,8 +1609,9 @@ namespace {
         array_map(static fn($key) => 'ui_' . $key, \local_ignite_sol\panel::TEXT),
         array_map(static fn($key) => 'missing_' . $key, ['backend', 'courses', 'cohort', 'lead', 'help', 'timedposts']),
         array_map(static fn($key) => 'note_' . $key, ['service', 'budget', 'off', 'unreadable', 'refused', 'concern', 'unsure', 'second',
-            'setup', 'locked', 'files', 'onepost', 'closed', 'gone', 'marked']),
-        ['state_queued', 'state_review', 'state_done', 'verdict_complete', 'verdict_revise', 'verdict_approve', 'kind_assign', 'kind_forum', 'kind_comment']);
+            'setup', 'locked', 'files', 'onepost', 'closed', 'gone', 'marked', 'help', 'answered', 'hidden']),
+        ['state_queued', 'state_review', 'state_done', 'verdict_complete', 'verdict_revise', 'verdict_approve', 'verdict_answer', 'verdict_person', 'verdict_skip',
+            'kind_assign', 'kind_forum', 'kind_comment', 'kind_answer', 'kind_spark']);
     $absent = array_values(array_filter($needed, static fn($key) => !isset($string[$key])));
     check('every label a page asks for by name exists' . ($absent ? ' (missing: ' . implode(', ', $absent) . ')' : ''), $absent === []);
 

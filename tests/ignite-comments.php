@@ -63,8 +63,9 @@ namespace local_ignite_sol {
     final class work {
         public static array $courses = [17];
         public static array $queued = [];
+        public static bool $answers = false;
         public static function enabled(string $what, int $courseid): bool {
-            return $what === 'moderation' && in_array($courseid, self::$courses, true);
+            return ($what === 'moderation' || ($what === 'answers' && self::$answers)) && in_array($courseid, self::$courses, true);
         }
         public static function queue(string $kind, int $itemid, int $userid, int $courseid, int $cmid): void {
             self::$queued[] = [$kind, $itemid, $userid, $courseid, $cmid];
@@ -74,6 +75,8 @@ namespace local_ignite_sol {
         public static function comment(\stdClass $work): array {
             return [];
         }
+    }
+    final class answering {
     }
 }
 
@@ -591,8 +594,8 @@ namespace {
     require $dir . '/version.php';
     check('the version file names the plugin', $plugin->component === 'local_ignite_comments' && $plugin->version >= 2026122100);
     $upgrade = (string)file_get_contents($dir . '/db/upgrade.php');
-    check('a site on the first version is given the two new columns and brought to this version', str_contains($upgrade, "'timeedited'")
-        && str_contains($upgrade, "'edits'") && substr_count($upgrade, (string)$plugin->version) === 2
+    check('a site on an earlier version is given the new columns and brought to this version', str_contains($upgrade, "'timeedited'")
+        && str_contains($upgrade, "'edits'") && str_contains($upgrade, "'solto'") && substr_count($upgrade, (string)$plugin->version) === 2
         && str_contains($upgrade, 'function xmldb_local_ignite_comments_upgrade('));
     preg_match_all('/\bT\.([a-z_]+)/', (string)file_get_contents($dir . '/comments.js'), $asked);
     $words = array_merge($asked[1], ['delete', 'sort_top', 'sort_new', 'error_empty', 'error_toolong', 'error_limited', 'error_gone']);
@@ -785,6 +788,59 @@ namespace {
     check('classmates get neither the comment nor the reason', threads(451) === [] && call(states::class, at(451)->id, [$kept]) === []);
     be(6);
     check('staff see it and why', threads(451)[0]['state'] === 'hidden' && threads(451)[0]['reason'] === 'Please take out your phone number.');
+
+    // Sol's answers.
+    reset_world();
+    check('the page says that Sol answers only where it does', draw(451)[1]['answers'] === false && (static function (): bool {
+        work::$answers = true;
+        $on = draw(451)[1]['answers'];
+        be(6);
+        $staff = draw(451)[1]['answers'];
+        be(5);
+        return $on === true && $staff === false && thread::answered(17) && !thread::answered(18);
+    })());
+    $q = shown(451, 'What does sep do?');
+    be(7);
+    $other = shown(451, 'Same question here', $q);
+    be(5);
+    check('a page that waits hears of no answer yet', !isset(call(states::class, at(451)->id, [$q])[0]['answer']));
+    check('Sol answers in the thread of the comment', thread::answer($q, "It goes between the things you print.\r\n") && thread::answer($other, 'See above.'));
+    $seen = threads(451)[0]['replies'];
+    check('with its own name and picture, and no writer', array_column($seen, 'author') === ['Bilal Aziz', 'Sol', 'Sol'] && $seen[1]['solto'] === $q && $seen[2]['solto'] === $other
+        && $seen[1]['content'] === 'It goes between the things you print.' && str_contains($seen[1]['picture'], 'local_ignite_sol/sol') && $seen[1]['staff'] === false && $seen[1]['tag'] === '');
+    check('students can upvote it, and only staff can delete it', $seen[1]['canvote'] && !$seen[1]['candelete'] && !$seen[1]['canedit'] && !$seen[1]['mine']
+        && call(vote::class, $seen[1]['id'], true)['votes'] === 1);
+    $heard = call(states::class, at(451)->id, [$q]);
+    check('the waiting page is handed the answer', $heard[0]['state'] === 'visible' && $heard[0]['answer']['id'] === $seen[1]['id'] && $heard[0]['answer']['solto'] === $q);
+    check('an answer counts for nobody\'s hourly limit and is itself never answered', !thread::answer($seen[1]['id'], 'Again') && $DB->count_records('local_ignite_comments', ['userid' => 5]) === 1);
+    $around = thread::around(thread::find($q));
+    check('Sol is told who said what around a comment, without names and without its own answer to it', $around === [
+        ['who' => 'classmate', 'content' => 'Same question here', 'after' => true], ['who' => 'sol', 'content' => 'See above.', 'after' => true]]);
+    be(6);
+    write(451, 'Well asked.', $q);
+    $around = thread::around(thread::find($other));
+    check('and whether the team has replied since', $around[0] === ['who' => 'classmate', 'content' => 'What does sep do?', 'after' => false]
+        && end($around) === ['who' => 'team', 'content' => 'Well asked.', 'after' => true]);
+    be(5);
+    thread::answer($q, 'It is the separator.');
+    $mineonly = static fn(): array => array_values(array_filter(threads(451)[0]['replies'], static fn(array $reply): bool => $reply['solto'] === $q));
+    check('a second answer takes the place of the first, upvotes and all', count($mineonly()) === 1 && $mineonly()[0]['content'] === 'It is the separator.'
+        && $DB->count_records('local_ignite_comments_vote') === 0);
+    call(edit::class, $q, 'What does end do?');
+    check('changing the comment takes the answer away until Sol has read the new words', $mineonly() === [] && !thread::answer($q, 'Too early'));
+    $DB->set_field('local_ignite_comments', 'state', 'visible', ['id' => $q]);
+    be(7);
+    check('deleting a reply takes Sol\'s answer to it along', call(remove::class, $other) === ['kept' => false]
+        && $DB->count_records('local_ignite_comments', ['solto' => $other]) === 0);
+    reset_world();
+    $q = shown(451, 'What does sep do?');
+    thread::answer($q, 'It goes between things.');
+    check('a comment only Sol answered goes entirely', call(remove::class, $q) === ['kept' => false] && $DB->count_records('local_ignite_comments') === 0);
+    $q = shown(451, 'What does sep do?');
+    thread::answer($q, 'It goes between things.');
+    thread::erase_user(5);
+    check('and so it does when its writer\'s account is deleted', $DB->count_records('local_ignite_comments') === 0);
+    work::$answers = false;
 
     // Changing your own comment.
     reset_world();

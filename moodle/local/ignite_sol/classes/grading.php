@@ -110,6 +110,8 @@ final class grading {
     /**
      * What Sol is told about who handed the work in: their grade level from their profile, and which parts of the sheet
      * that makes theirs. Only the level leaves Moodle, never the school's name. '' when the profile does not say.
+     * For grade 5 and under Sol hears only which parts are not theirs, not the grade: some older students pick a low grade
+     * by mistake, and Sol then takes their work for copied and leaves it to a person.
      */
     public static function level(int $userid): string {
         global $DB;
@@ -120,7 +122,7 @@ final class grading {
         $grade = $profile('grade');
         $number = 13;
         if ($grade === 'Kindergarten') {
-            [$who, $number] = ['in kindergarten', 0];
+            $number = 0;
         } else if (preg_match('/^(\d{1,2})(?:st|nd|rd|th) Grade$/D', $grade, $match)) {
             [$who, $number] = ['in grade ' . (int)$match[1], (int)$match[1]];
         } else if (str_starts_with($grade, 'College')) {
@@ -134,8 +136,8 @@ final class grading {
             return '';
         }
         if ($number < 6) {
-            return "Who handed this in: this student is $who. Parts marked for older grades, such as \"Challenge (grades 6–8)\", "
-                . 'are not expected from them, and the easier choices marked for grades 4–5 are fine.';
+            return 'Parts marked for older grades, such as "Challenge (grades 6–8)", are not expected from this student, '
+                . 'and the easier choices marked for grades 4–5 are fine.';
         }
         return "Who handed this in: this student is $who. Judge the work at that level. "
             . ($number > 8 ? 'They are past grade 8, so parts marked for the oldest grades on the sheet are theirs too. ' : '')
