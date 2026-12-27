@@ -5,7 +5,7 @@
     <path d="M-330 -90L340 -90L340 10C200 84 -200 84 -330 10Z" fill="#2a1038" fill-opacity=".2"/>
     </g>
     </g>
-    <g transform="translate(960 668) rotate(12)">
+    <g transform="translate(960 668) rotate(12) scale(.95)">
     <path d="M-28 -716C-10 -740 34 -740 52 -716L330 -20C190 54 -170 54 -318 -20Z" fill="var(--c1)" shade="h"/>
     <clipPath id="cone"><path d="M-28 -716C-10 -740 34 -740 52 -716L330 -20C190 54 -170 54 -318 -20Z"/></clipPath>
     <g clip-path="url(#cone)">

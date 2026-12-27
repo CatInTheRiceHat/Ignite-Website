@@ -215,8 +215,10 @@ final class campfire {
             'lit' => $leader > 0, 'place' => $leader ? $place($mine) : '',
             'unlituntil' => get_string($started ? 'home_untilabove' : 'home_untilfirst', 'local_ignite'),
             'firesheading' => get_string('home_fires', 'local_ignite', $month),
-            // What each place is worth in Embers once the Heat ends.
+            // How Team XP is earned, and what each place is worth in Embers once the Heat ends.
             'prizes' => access::enabled('fuse') ? get_string('home_prizes', 'local_ignite', (object)[
+                'graded' => (int)(get_config('local_ignite', 'xpaward') ?: xp::DEFAULT_AWARD),
+                'reading' => (int)(($open = get_config('local_ignite', 'xpopen')) === false ? xp::DEFAULT_OPEN : $open),
                 'first' => fuse::PLACES[1], 'second' => fuse::PLACES[2], 'third' => fuse::PLACES[3]]) : '',
             // Why last month's winner is behind.
             'cut' => $behind ? get_string('home_cut', 'local_ignite', (object)['team' => $behind['name'], 'cut' => $behind['cut'],

@@ -89,7 +89,7 @@ final class places {
     private static function card(string $from): array {
         global $OUTPUT, $USER;
         $current = avatar::current((int)$USER->id);
-        return ['picture' => $current['active'] ? self::pictures()['large'] :
+        return ['plain' => !$current['active'], 'picture' => $current['active'] ? self::pictures()['large'] :
                 $OUTPUT->image_url('sol-' . avatar::team((int)$USER->id), 'local_ignite_avatar')->out(false),
             'text' => get_string($current['active'] ? 'card_active' : 'card_start', 'local_ignite_avatar'),
             'url' => self::url($from)->out(false)];

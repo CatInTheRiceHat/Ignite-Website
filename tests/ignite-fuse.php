@@ -503,8 +503,6 @@ namespace {
     check(fuse::prize($cup, 'lanternlings') === 50 && fuse::prize($cup, 'candlelings') === 50, 'Two teams tied for 2nd both get 50');
     check(fuse::prize(['lanternlings' => 0, 'forgelings' => 300, 'candlelings' => 0], 'candlelings') === 0 &&
         fuse::prize($cup, '') === 0, 'A team with no Team XP, and a learner with no team, get nothing');
-    check(str_contains(get_string('home_prizes', 'local_ignite', (object)['first' => fuse::PLACES[1], 'second' => fuse::PLACES[2],
-        'third' => fuse::PLACES[3]]), '100 for 1st, 50 for 2nd, 30 for 3rd'), 'The Campfire page says what each place is worth');
 
     // Winning has a price: the winner starts the next month behind, by how much it won by.
     $cutfor = static fn(int $first, int $second): array => \local_ignite\campfire::cut(['lanternlings' => $second, 'forgelings' => $first, 'candlelings' => 0]);
@@ -596,6 +594,9 @@ namespace {
     check(\local_ignite\campfire::home($standings)['cupbadge'] === ['title' => $today->format('F Y') . ' Campfire Badge',
         'state' => 'Not Earned Yet', 'photo' => \local_ignite\fuse::art((int)$today->format('Ym'), true)],
         'The Campfire page has this month’s Campfire badge, not earned yet, with the month’s picture where there is one');
+    check(\local_ignite\campfire::home($standings)['prizes'] === 'Graded activities earn 20 Team XP and readings earn 5. When the Heat ends, everyone who added some gets ' .
+        'Embers: 100 for 1st, 50 for 2nd, 30 for 3rd. Winners start the next month 50 to 150 Team XP behind.',
+        'The Campfire page says how Team XP is earned, what each place is worth and what winning costs');
     check(\local_ignite\campfire::home($standings)['cut'] === '' && \local_ignite\campfire::home($standings)['unlituntil'] === 'until the first Team XP',
         'With nobody behind, the Campfire page says nothing about a cut');
     $cutboard = $standings;

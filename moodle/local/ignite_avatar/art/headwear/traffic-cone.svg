@@ -4,7 +4,7 @@
     <g transform="translate(960 704) rotate(12)">
     <path d="M-484 -40L484 -40L470 60C464 80 450 90 430 94C170 140 -170 140 -430 94C-450 90 -464 80 -470 60Z" fill="#2a1038" fill-opacity=".2"/>
     </g>
-    </g><g transform="translate(960 668) rotate(12)">
+    </g><g transform="translate(960 668) rotate(12) scale(.96)">
     <path d="M-54 -752C-50 -792 72 -792 76 -752L322 -24C200 40 -200 40 -322 -24Z" fill="var(--c1)" shade="h"/>
     <path d="M-108 -590C-50 -560 72 -560 130 -590L182 -438C90 -390 -90 -390 -160 -438Z" fill="var(--c2)" shade="h"/>
     <path d="M-206 -304C-110 -250 130 -250 226 -304L278 -152C140 -84 -130 -84 -256 -152Z" fill="var(--c2)" shade="h"/>

@@ -66,7 +66,17 @@ describe('all 459 pairs', () => {
     }
   }, 60_000);
 
-  it('stay inside the round picture, leave both eyes clear of the hat and keep eyewear centered on them', () => {
+  it('tuck Sol a little into the bottom of the circle', () => {
+    for (const [name, [x, y, side]] of Object.entries<number[]>(config.frames)) {
+      expect(x + side / 2, name).toBe(960);
+      // His lowest point is at 1755, or 1782 in a hijab. The dark edge of his flame is about 90 deep there, so it stays visible.
+      const tucked = 1755 - (y + side);
+      expect(tucked, name).toBeGreaterThan(name === 'wrapped' ? -50 : 10);
+      expect(tucked, name).toBeLessThan(40);
+    }
+  });
+
+  it('keep a hat clear of the circle, leave both eyes free and keep eyewear centered on them', () => {
     let pairs = 0;
     for (const hat of hats) for (const glasses of eyewear) {
       pairs++;
@@ -77,7 +87,10 @@ describe('all 459 pairs', () => {
       for (let i = 0; i < head.length; i++) {
         if (head[i] < 25 && face[i] < 25) continue;
         const [x, y] = place(i);
-        if (Math.hypot(x - x0 - side / 2, y - y0 - side / 2) > side / 2) outside++;
+        const reach = Math.hypot(x - x0 - side / 2, y - y0 - side / 2);
+        // A hat that only just fits looks cut off, so it stops short of the edge. A hijab goes round Sol and is tucked in below with him.
+        const tucked = hat.frame === 'wrapped' && y > 1500 && face[i] < 25;
+        if (!tucked && reach > side / 2 - (head[i] >= 25 && y < 1300 ? 30 : 0)) outside++;
         if (head[i] >= 25 && [800, 1120].some((eye) => ((x - eye) / 58) ** 2 + ((y - 1345) / 98) ** 2 < 1)) overEyes++;
         if (face[i] < 25) continue;
         worn++;

@@ -9,16 +9,15 @@
       "name": "Eyewear"
     }
   ],
-  "stage": [-25, -175, 1970],
+  "stage": [-70, -330, 2100],
   "frames": {
-    "bare": [0, 0, 1920],
-    "tall": [-25, -175, 1970]
+    "bare": [115, 45, 1690],
+    "hat": [20, -145, 1880],
+    "tall": [5, -175, 1910],
+    "wrapped": [55, -9, 1810]
   },
-  "teams": {
-    "candlelings": { "background": "#fff0dc" },
-    "forgelings": { "background": "#ffe5dd" },
-    "lanternlings": { "background": "#fff7d8" }
-  },
+  "background": "#f07b2a",
+  "teams": ["candlelings", "forgelings", "lanternlings"],
   "swatches": {
     "fabric": [
       { "name": "Cloud", "value": "#fbf6ec" },
@@ -64,10 +63,11 @@
       "id": "chef-hat",
       "slot": "headwear",
       "name": "Chef Hat",
-      "frame": "tall",
+      "frame": "hat",
+      "short": true,
       "colors": [
-        { "key": "c1", "label": "Hat", "default": "#fbf6ec", "swatches": "fabric" },
-        { "key": "c2", "label": "Band", "default": "#e7dccb", "swatches": "fabric" }
+        { "key": "c1", "label": "Hat", "default": "#f6f3e2", "swatches": "fabric" },
+        { "key": "c2", "label": "Band", "default": "#f7f0de", "swatches": "fabric" }
       ]
     },
     {
@@ -75,9 +75,10 @@
       "slot": "headwear",
       "name": "Sprout",
       "frame": "tall",
+      "at": [1, 19, -387],
       "colors": [
-        { "key": "c1", "label": "Leaves", "default": "#6dbb4f", "swatches": "fabric" },
-        { "key": "c2", "label": "Stem", "default": "#4d8f3f", "swatches": "fabric" }
+        { "key": "c1", "label": "Leaves", "default": "#8bbc5c", "swatches": "fabric" },
+        { "key": "c2", "label": "Stem", "default": "#5e954b", "swatches": "fabric" }
       ]
     },
     {
@@ -85,9 +86,10 @@
       "slot": "headwear",
       "name": "Rainbow Propeller Cap",
       "frame": "tall",
+      "short": true,
       "colors": [
-        { "key": "c1", "label": "Propeller", "default": "#f6bd3b", "swatches": "fabric" },
-        { "key": "c2", "label": "Brim", "default": "#3560b4", "swatches": "fabric" }
+        { "key": "c1", "label": "Propeller", "default": "#488ec8", "swatches": "fabric" },
+        { "key": "c2", "label": "Brim", "default": "#68b167", "swatches": "fabric" }
       ]
     },
     {
@@ -95,9 +97,10 @@
       "slot": "headwear",
       "name": "Wizard Hat",
       "frame": "tall",
+      "short": true,
       "colors": [
-        { "key": "c1", "label": "Hat", "default": "#5a4bb0", "swatches": "fabric" },
-        { "key": "c2", "label": "Stars and Band", "default": "#f6c94b", "swatches": "fabric" }
+        { "key": "c1", "label": "Hat", "default": "#8e71c3", "swatches": "fabric" },
+        { "key": "c2", "label": "Stars and Band", "default": "#e7b961", "swatches": "fabric" }
       ]
     },
     {
@@ -114,27 +117,29 @@
       "id": "santa-hat",
       "slot": "headwear",
       "name": "Santa Hat",
-      "frame": "tall",
+      "frame": "hat",
+      "short": true,
       "colors": [
-        { "key": "c1", "label": "Hat", "default": "#d63a3a", "swatches": "fabric" },
-        { "key": "c2", "label": "Trim", "default": "#fbf6ec", "swatches": "fabric" }
+        { "key": "c1", "label": "Hat", "default": "#d23d37", "swatches": "fabric" },
+        { "key": "c2", "label": "Trim", "default": "#faf1dc", "swatches": "fabric" }
       ]
     },
     {
       "id": "beret",
       "slot": "headwear",
       "name": "Beret",
-      "frame": "tall",
+      "frame": "hat",
+      "short": true,
       "colors": [
-        { "key": "c1", "label": "Beret", "default": "#c23b4b", "swatches": "fabric" },
-        { "key": "c2", "label": "Band", "default": "#7c2536", "swatches": "fabric" }
+        { "key": "c1", "label": "Beret", "default": "#273154", "swatches": "fabric" },
+        { "key": "c2", "label": "Band", "default": "#273154", "swatches": "fabric" }
       ]
     },
     {
       "id": "bucket-hat",
       "slot": "headwear",
       "name": "Bucket Hat",
-      "frame": "tall",
+      "frame": "hat",
       "colors": [
         { "key": "c1", "label": "Hat", "default": "#7fb7a4", "swatches": "fabric" },
         { "key": "c2", "label": "Band", "default": "#fbf6ec", "swatches": "fabric" }
@@ -154,20 +159,22 @@
       "id": "paper-boat-hat",
       "slot": "headwear",
       "name": "Paper Boat Hat",
-      "frame": "tall",
+      "frame": "hat",
+      "short": true,
       "colors": [
-        { "key": "c1", "label": "Paper", "default": "#f8f4ea", "swatches": "fabric" },
-        { "key": "c2", "label": "Brim", "default": "#cfe0ee", "swatches": "fabric" }
+        { "key": "c1", "label": "Paper", "default": "#f0eada", "swatches": "fabric" },
+        { "key": "c2", "label": "Brim", "default": "#f0eada", "swatches": "fabric" }
       ]
     },
     {
       "id": "baker-boy-hat",
       "slot": "headwear",
       "name": "Baker Boy Hat",
-      "frame": "tall",
+      "frame": "hat",
+      "short": true,
       "colors": [
-        { "key": "c1", "label": "Cap", "default": "#8d6a4d", "swatches": "fabric" },
-        { "key": "c2", "label": "Visor", "default": "#5f4433", "swatches": "fabric" }
+        { "key": "c1", "label": "Cap", "default": "#263456", "swatches": "fabric" },
+        { "key": "c2", "label": "Visor", "default": "#263456", "swatches": "fabric" }
       ]
     },
     {
@@ -184,17 +191,18 @@
       "id": "top-hat",
       "slot": "headwear",
       "name": "Top Hat",
-      "frame": "tall",
+      "frame": "hat",
+      "short": true,
       "colors": [
-        { "key": "c1", "label": "Hat", "default": "#363a55", "swatches": "fabric" },
-        { "key": "c2", "label": "Band", "default": "#c93f49", "swatches": "fabric" }
+        { "key": "c1", "label": "Hat", "default": "#161c2e", "swatches": "fabric" },
+        { "key": "c2", "label": "Band", "default": "#b63d24", "swatches": "fabric" }
       ]
     },
     {
       "id": "cowboy-hat",
       "slot": "headwear",
       "name": "Cowboy Hat",
-      "frame": "tall",
+      "frame": "hat",
       "colors": [
         { "key": "c1", "label": "Hat", "default": "#a9713f", "swatches": "fabric" },
         { "key": "c2", "label": "Band", "default": "#5a3524", "swatches": "fabric" }
@@ -204,37 +212,40 @@
       "id": "graduation-cap",
       "slot": "headwear",
       "name": "Graduation Cap",
-      "frame": "tall",
+      "frame": "hat",
+      "short": true,
       "colors": [
-        { "key": "c1", "label": "Cap", "default": "#2f3b63", "swatches": "fabric" },
-        { "key": "c2", "label": "Tassel", "default": "#f3b93a", "swatches": "fabric" }
+        { "key": "c1", "label": "Cap", "default": "#2d3857", "swatches": "fabric" },
+        { "key": "c2", "label": "Tassel", "default": "#f0b75e", "swatches": "fabric" }
       ]
     },
     {
       "id": "ushanka",
       "slot": "headwear",
       "name": "Ushanka",
-      "frame": "tall",
+      "frame": "hat",
+      "short": true,
       "colors": [
-        { "key": "c1", "label": "Hat", "default": "#6b4a3a", "swatches": "fabric" },
-        { "key": "c2", "label": "Fur", "default": "#d9b893", "swatches": "fabric" }
+        { "key": "c1", "label": "Hat", "default": "#243554", "swatches": "fabric" },
+        { "key": "c2", "label": "Fur", "default": "#d9d7d2", "swatches": "fabric" }
       ]
     },
     {
       "id": "turban",
       "slot": "headwear",
       "name": "Turban",
-      "frame": "tall",
+      "frame": "hat",
+      "short": true,
       "colors": [
-        { "key": "c1", "label": "Turban", "default": "#2f9e94", "swatches": "fabric" },
-        { "key": "c2", "label": "Under Wrap", "default": "#f3c15a", "swatches": "fabric" }
+        { "key": "c1", "label": "Turban", "default": "#365bb2", "swatches": "fabric" },
+        { "key": "c2", "label": "Under Wrap", "default": "#443c88", "swatches": "fabric" }
       ]
     },
     {
       "id": "hijab",
       "slot": "headwear",
       "name": "Hijab",
-      "frame": "bare",
+      "frame": "wrapped",
       "colors": [
         { "key": "c1", "label": "Hijab", "default": "#6e9fc4", "swatches": "fabric" },
         { "key": "c2", "label": "Undercap", "default": "#e9eef2", "swatches": "fabric" }
@@ -244,17 +255,18 @@
       "id": "pirate-hat",
       "slot": "headwear",
       "name": "Pirate Hat",
-      "frame": "tall",
+      "frame": "hat",
+      "short": true,
       "colors": [
-        { "key": "c1", "label": "Hat", "default": "#33364f", "swatches": "fabric" },
-        { "key": "c2", "label": "Trim", "default": "#f3c457", "swatches": "fabric" }
+        { "key": "c1", "label": "Hat", "default": "#35333a", "swatches": "fabric" },
+        { "key": "c2", "label": "Trim", "default": "#edba61", "swatches": "fabric" }
       ]
     },
     {
       "id": "detective-hat",
       "slot": "headwear",
       "name": "Detective Hat",
-      "frame": "tall",
+      "frame": "hat",
       "colors": [
         { "key": "c1", "label": "Hat", "default": "#a98459", "swatches": "fabric" },
         { "key": "c2", "label": "Plaid and Bow", "default": "#6a4530", "swatches": "fabric" }
@@ -265,9 +277,10 @@
       "slot": "headwear",
       "name": "Viking Helmet",
       "frame": "tall",
+      "short": true,
       "colors": [
-        { "key": "c1", "label": "Helmet", "default": "#aab6c6", "swatches": "metal" },
-        { "key": "c2", "label": "Horns", "default": "#f4e6cb", "swatches": "fabric" }
+        { "key": "c1", "label": "Helmet", "default": "#8197a4", "swatches": "metal" },
+        { "key": "c2", "label": "Horns", "default": "#f0ebd6", "swatches": "fabric" }
       ]
     },
     {
@@ -284,10 +297,11 @@
       "id": "rubber-duck",
       "slot": "headwear",
       "name": "Rubber Duck",
-      "frame": "tall",
+      "frame": "hat",
+      "short": true,
       "colors": [
-        { "key": "c1", "label": "Duck", "default": "#ffd23f", "swatches": "fabric" },
-        { "key": "c2", "label": "Beak", "default": "#f2802e", "swatches": "fabric" }
+        { "key": "c1", "label": "Duck", "default": "#fad259", "swatches": "fabric" },
+        { "key": "c2", "label": "Beak", "default": "#f18639", "swatches": "fabric" }
       ]
     },
     {
@@ -302,7 +316,7 @@
       "id": "headphones",
       "slot": "headwear",
       "name": "Headphones",
-      "frame": "bare",
+      "frame": "tall",
       "colors": [
         { "key": "c1", "label": "Headphones", "default": "#3d4468", "swatches": "fabric" },
         { "key": "c2", "label": "Cushions", "default": "#f07b2a", "swatches": "fabric" }
@@ -313,9 +327,10 @@
       "slot": "headwear",
       "name": "Sleeping Cat",
       "frame": "bare",
+      "short": true,
       "colors": [
-        { "key": "c1", "label": "Fur", "default": "#8d8fa3", "swatches": "fabric" },
-        { "key": "c2", "label": "Stripes", "default": "#5f627a", "swatches": "fabric" }
+        { "key": "c1", "label": "Fur", "default": "#f4b876", "swatches": "fabric" },
+        { "key": "c2", "label": "Stripes", "default": "#d3814a", "swatches": "fabric" }
       ]
     },
     {
