@@ -14,6 +14,7 @@ final class painter {
     /** Moodle's own names for a profile picture's sizes. The two small ones are twice Moodle's size, for sharp screens. */
     public const SIZES = ['f1' => 200, 'f2' => 70, 'f3' => 512];
     private static ?array $maps = null;
+    private static array $drawn = [];
 
     private static function maps(): array {
         return self::$maps ??= json_decode(file_get_contents(__DIR__ . '/../build/maps.json'), true, 16, JSON_THROW_ON_ERROR);
@@ -24,8 +25,13 @@ final class painter {
         return self::maps()['art'] . sha1_file(catalog::FILE) . json_encode(self::SIZES);
     }
 
-    /** The three files of a profile picture, as PNG data by name. */
+    /** The three files of a profile picture, as PNG data by name. Kept for a while, because many people wear the same. */
     public static function files(string $team, array $look): array {
+        self::$drawn = count(self::$drawn) < 100 ? self::$drawn : [];
+        return self::$drawn[json_encode([$team, $look])] ??= self::paint($team, $look);
+    }
+
+    private static function paint(string $team, array $look): array {
         $config = catalog::config();
         $pixels = self::maps()['pixels'];
         // Taller than the drawings: the view of a Sol without a tall hat reaches below them.

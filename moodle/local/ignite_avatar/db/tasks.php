@@ -5,7 +5,7 @@ defined('MOODLE_INTERNAL') || die();
 
 $tasks = [
     // A picture is drawn again as soon as its owner opens a page. This catches everyone else, such as after new artwork.
-    // It also gives a Sol to people who have just joined a Campfire team and have no picture.
+    // It also gives a Sol to people who have just signed up and have no picture.
     ['classname' => 'local_ignite_avatar\task\redraw', 'blocking' => 0, 'minute' => '*/5', 'hour' => '*',
         'day' => '*', 'month' => '*', 'dayofweek' => '*'],
 ];

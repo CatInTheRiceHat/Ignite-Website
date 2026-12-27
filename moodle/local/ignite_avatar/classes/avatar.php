@@ -230,18 +230,16 @@ final class avatar {
         return $count;
     }
 
-    /** Give everyone who is in a Campfire team and has no picture a Sol in their team's colours, with a hat drawn at random. */
+    /** Give everyone who has no picture a Sol with a hat drawn at random, in their Campfire team's colours if they are in one. */
     public static function give(): int {
-        global $DB;
-        $teams = self::teams();
-        if (!$teams || !self::enabled() || empty(get_config('local_ignite_avatar', 'give'))) {
+        global $CFG, $DB;
+        if (!self::enabled() || empty(get_config('local_ignite_avatar', 'give'))) {
             return 0;
         }
-        [$in, $params] = $DB->get_in_or_equal($teams, SQL_PARAMS_NAMED);
         // Someone with a row has chosen before, or has taken away what they were given.
-        $ids = $DB->get_fieldset_sql("SELECT u.id FROM {local_ignite_member} m JOIN {user} u ON u.id = m.userid
-             LEFT JOIN {local_ignite_avatar} a ON a.userid = u.id
-             WHERE m.houseid $in AND u.picture = 0 AND u.deleted = 0 AND u.suspended = 0 AND a.id IS NULL ORDER BY u.id", $params);
+        $ids = $DB->get_fieldset_sql('SELECT u.id FROM {user} u LEFT JOIN {local_ignite_avatar} a ON a.userid = u.id
+             WHERE u.picture = 0 AND u.deleted = 0 AND u.suspended = 0 AND u.confirmed = 1 AND u.id <> :guest AND a.id IS NULL
+             ORDER BY u.id', ['guest' => (int)$CFG->siteguest]);
         $hats = catalog::givable();
         $count = 0;
         foreach ($ids as $userid) {
