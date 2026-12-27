@@ -12,6 +12,8 @@ defined('MOODLE_INTERNAL') || die();
 final class work {
     /** Tries at one check before a person is asked to look instead. */
     public const TRIES = 4;
+    /** Why Sol gave a 0: it could not read the work, or the link was not shared. */
+    public const UNREAD = ['unreadable', 'closed'];
     /** Seconds to wait before each further try. */
     private const WAITS = [60, 300, 900];
 
@@ -62,7 +64,7 @@ final class work {
                 return;
             }
             $DB->update_record('local_ignite_sol_work', (object)['id' => $work->id, 'state' => 'queued', 'attempts' => 0,
-                'note' => '', 'decidedby' => 0, 'timemodified' => $now]);
+                'note' => self::kept($work), 'decidedby' => 0, 'timemodified' => $now]);
             $id = (int)$work->id;
         } else {
             $id = (int)$DB->insert_record('local_ignite_sol_work', (object)['kind' => $kind, 'itemid' => $itemid, 'userid' => $userid,
@@ -165,10 +167,15 @@ final class work {
         }
     }
 
+    /** The next check has to know that a 0 was for work nobody could read, so that it does not take it for a mark that stands. */
+    private static function kept(\stdClass $work): string {
+        return $work->kind === 'assign' && in_array($work->note, self::UNREAD, true) ? $work->note : '';
+    }
+
     /** A staff member sends an item back to Sol. */
     public static function again(\stdClass $work): void {
         global $DB;
-        $DB->update_record('local_ignite_sol_work', (object)['id' => $work->id, 'state' => 'queued', 'attempts' => 0, 'note' => '',
+        $DB->update_record('local_ignite_sol_work', (object)['id' => $work->id, 'state' => 'queued', 'attempts' => 0, 'note' => self::kept($work),
             'verdict' => $work->kind === 'assign' && $work->verdict === 'complete' ? 'complete' : '', 'decidedby' => 0, 'timemodified' => time()]);
         self::schedule((int)$work->id, $work->kind, (int)$work->cmid);
     }

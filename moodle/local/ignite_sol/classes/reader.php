@@ -17,6 +17,9 @@ final class reader {
     /** A picture with more points than this is not opened: decoding it could use up the server's memory. */
     private const POINTS = 24000000;
 
+    /** Spreadsheets are proper work that a person can open, and Sol cannot. */
+    private const SHEETS = ['xlsx', 'xls', 'ods'];
+
     private const KINDS = ['txt' => 'text', 'text' => 'text', 'md' => 'text', 'csv' => 'text', 'htm' => 'html', 'html' => 'html',
         'docx' => 'office', 'odt' => 'office', 'pptx' => 'office', 'odp' => 'office', 'pdf' => 'pdf',
         'jpg' => 'image', 'jpeg' => 'image', 'png' => 'image', 'gif' => 'image', 'webp' => 'image'];
@@ -25,13 +28,15 @@ final class reader {
      * @param string[] $typed What the student typed: online text and submission comments.
      * @param array[] $files Each ['name' => string, 'size' => int, 'read' => callable(): string].
      * @return array ['text' => string, 'files' => [['mediaType' => ..., 'data' => base64]], 'unread' => int, 'closed' => int,
-     *     'substance' => bool]. unread counts files Sol could not read, closed counts links that are not shared.
+     *     'ours' => int, 'substance' => bool]. unread counts files Sol could not read, closed counts links that are not shared,
+     *     and ours counts the unread files that only Sol's own limits kept out: too large, or a spreadsheet.
      */
     public static function gather(array $typed, array $files): array {
         $parts = [];
         $attached = [];
         $unread = 0;
         $closed = 0;
+        $ours = 0;
         $substance = false;
         $room = self::FILE_CHARS;
         $attach = static function (string $type, ?string $bytes) use (&$attached, &$room): bool {
@@ -59,8 +64,10 @@ final class reader {
             $kind = self::KINDS[$extension] ?? 'other';
             // Files are named by their place in the list: a student's own file name often holds their name.
             $label = 'File ' . ($index + 1);
-            if ($kind === 'other' || (int)$file['size'] > 25 * 1024 * 1024) {
+            $large = (int)$file['size'] > 25 * 1024 * 1024;
+            if ($kind === 'other' || $large) {
                 $unread++;
+                $ours += $large || in_array($extension, self::SHEETS, true) ? 1 : 0;
                 continue;
             }
             $bytes = (string)($file['read'])();
@@ -70,6 +77,7 @@ final class reader {
                     $substance = true;
                 } else {
                     $unread++;
+                    $ours += $bytes === '' ? 0 : 1;
                 }
                 continue;
             }
@@ -97,7 +105,7 @@ final class reader {
             }
         }
         return ['text' => text::clip(implode("\n\n", $parts), self::TEXT), 'files' => $attached, 'unread' => $unread,
-            'closed' => $closed, 'substance' => $substance];
+            'closed' => $closed, 'ours' => $ours, 'substance' => $substance];
     }
 
     /** The words in a Word, PowerPoint or OpenDocument file, or null when it cannot be opened. */

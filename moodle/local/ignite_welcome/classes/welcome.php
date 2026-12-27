@@ -13,6 +13,8 @@ final class welcome {
     public const NUMBER = 'local_ignite_welcome_number';
     /** The prizes the Shop's step shows, by the names of their pictures. */
     private const PRIZES = ['notebook', 'sol-mate', 'tote'];
+    /** The hats Sol's step shows him in, by their ids in the avatar plugin. Each has its picture in pix, drawn by that plugin. */
+    private const HATS = ['wizard-hat', 'sleeping-cat', 'crown'];
 
     public static function footer(\core\hook\output\before_footer_html_generation $hook): void {
         global $USER;
@@ -25,6 +27,11 @@ final class welcome {
             foreach (['start', 'skip', 'next', 'finish', 'tour', 'inmenu'] as $key) {
                 $words[$key] = get_string($key, 'local_ignite_welcome');
             }
+            // Someone who has no course yet ends the tour on the course list, to pick one.
+            $first = !enrol_get_my_courses('id', null, 1);
+            if ($first) {
+                $words['finish'] = get_string('finishfirst', 'local_ignite_welcome');
+            }
             // The page script fills these in: it leaves out a step whose part of the page is not there, and plays the previews.
             $words['count'] = get_string('count', 'local_ignite_welcome', (object)['step' => '{step}', 'steps' => '{steps}']);
             $words['preview'] = get_string('preview', 'local_ignite_welcome', '{title}');
@@ -36,6 +43,7 @@ final class welcome {
                 'number' => get_string('number', 'local_ignite_welcome', self::number()),
                 'words' => $words,
                 'steps' => $steps,
+                'courses' => $first ? (new \moodle_url('/course/index.php'))->out(false) : '',
                 'done' => self::DONE,
                 'sesskey' => sesskey(),
                 'service' => (new \moodle_url('/lib/ajax/service.php'))->out(false),
@@ -130,6 +138,9 @@ final class welcome {
             $minimum = (int)($config->shopminimum ?? 0);
             $add('shop', $minimum ? 'step_shop_text_minimum' : 'step_shop_text', $minimum);
         }
+        if (class_exists(\local_ignite_avatar\avatar::class) && \local_ignite_avatar\avatar::available()) {
+            $add('sol', 'step_sol_text');
+        }
         return $steps;
     }
 
@@ -167,6 +178,15 @@ final class welcome {
                 }
             }
             return ['items' => $items, 'icon' => $image('ember')];
+        }
+        if ($key === 'sol') {
+            $items = [];
+            foreach (self::HATS as $hat) {
+                if ($item = \local_ignite_avatar\catalog::find('headwear', $hat)) {
+                    $items[] = ['name' => $item['name'], 'image' => $OUTPUT->image_url('sol-' . $hat, 'local_ignite_welcome')->out(false)];
+                }
+            }
+            return ['items' => $items];
         }
         return [];
     }

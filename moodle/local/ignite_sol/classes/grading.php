@@ -7,7 +7,8 @@ defined('MOODLE_INTERNAL') || die();
 
 /**
  * Sol checks handed-in work the way Ignite's assignments describe it: Complete, or Revise with one chance to fix it.
- * Complete work gets the assignment's full marks. Anything Sol cannot judge fairly goes to a person.
+ * Complete work gets the assignment's full marks. Work with nothing in it that Sol can read gets a 0 until it is handed in
+ * again. Anything Sol cannot judge fairly goes to a person.
  */
 final class grading {
     /** The account Sol's marks are recorded under, when one is named and may mark in this activity. */
@@ -41,9 +42,9 @@ final class grading {
         if ($instance->teamsubmission || $instance->blindmarking || $instance->markingworkflow) {
             return work::person('setup');
         }
-        // A mark that is already there always stands, whoever gave it.
+        // A mark that is already there always stands, whoever gave it, except a 0 for work that could not be read.
         $grade = $assign->get_user_grade($submission->userid, false, $submission->attemptnumber);
-        if ($grade && $grade->grade !== null && (float)$grade->grade >= 0) {
+        if ($grade && $grade->grade !== null && (float)$grade->grade >= 0 && !self::placeholder($work, $grade)) {
             return ['state' => 'done', 'note' => 'marked'];
         }
         if ($assign->grading_disabled($submission->userid)) {
@@ -53,18 +54,24 @@ final class grading {
         $material = self::material($context, $submission);
         // A few typed words with nothing else to open are still an answer: Sol tells the student what is missing.
         $short = trim($material['text']) !== '' && !$material['unread'] && !preg_match('~https?://~i', $material['text']);
-        if (!$material['substance'] && !$short) {
-            if (!$material['closed']) {
+        $unread = !$material['substance'] && !$short;
+        $place = place::describe($context, client::LIMITS['workcontent']);
+        if ($unread) {
+            // The student did their part when only Sol's limits are in the way, or when the assignment asks for a recording.
+            if ($material['ours'] || self::recording($place['content'])) {
                 return work::person('unreadable');
             }
-            // The student pasted a link that is not shared. Telling them how to share it needs no AI.
-            $feedback = ['strength' => '', 'improve' => get_string('grade_closed', 'local_ignite_sol'), 'question' => ''];
-            self::publish($assign, $submission, 'revise', $feedback, false);
-            self::tell((int)$submission->userid, $cm);
-            return ['state' => 'done', 'verdict' => 'revise', 'note' => 'closed', 'feedback' => $feedback['improve']];
+            if ($material['closed'] && $work->attempts < 2) {
+                // Google may only have been away for a moment. The queue looks again in a minute, before anyone gets a 0.
+                throw new \RuntimeException('A linked file could not be opened.');
+            }
+            // A link with no words beside it needs no AI. Words are read first: they may say that the student is not safe.
+            if (trim(preg_replace('~https?://\S+~i', '', $material['text']) ?? '') === '') {
+                return self::zero($assign, $submission, $cm, $material);
+            }
         }
-
-        $place = place::describe($context, client::LIMITS['workcontent']);
+        // Sheets mark parts for certain grades, so Sol has to know which of them are this student's.
+        $place['rubric'] = text::clip(trim(self::level((int)$submission->userid) . "\n\n" . $place['rubric']), client::LIMITS['rubric']);
         $text = $material['text'];
         $hidden = $material['unread'] + $material['closed'];
         if ($hidden) {
@@ -83,6 +90,9 @@ final class grading {
             alerts::safeguarding((int)$work->id, $place['course'], true, (int)$submission->userid, $text);
             return work::person('concern', ['reply' => $reply, 'concern' => 'urgent']);
         }
+        if ($unread) {
+            return self::zero($assign, $submission, $cm, $material) + ['concern' => $reply['concern'], 'reply' => $reply];
+        }
         if (!in_array($reply['verdict'], ['complete', 'revise'], true) || !$reply['feedback']) {
             return work::person('unsure', ['reply' => $reply, 'concern' => $reply['concern']]);
         }
@@ -95,6 +105,43 @@ final class grading {
         return ['state' => $second ? 'review' : 'done', 'note' => $second ? 'second' : '', 'verdict' => $reply['verdict'],
             'feedback' => implode("\n\n", $reply['feedback']), 'concern' => $reply['concern'], 'checks' => $work->checks + 1,
             'reply' => $reply];
+    }
+
+    /**
+     * What Sol is told about who handed the work in: their grade level from their profile, and which parts of the sheet
+     * that makes theirs. Only the level leaves Moodle, never the school's name. '' when the profile does not say.
+     */
+    public static function level(int $userid): string {
+        global $DB;
+        $profile = static function (string $name) use ($DB, $userid): string {
+            $field = $DB->get_field('user_info_field', 'id', ['shortname' => $name]);
+            return $field ? trim((string)$DB->get_field('user_info_data', 'data', ['fieldid' => $field, 'userid' => $userid])) : '';
+        };
+        $grade = $profile('grade');
+        $number = 13;
+        if ($grade === 'Kindergarten') {
+            [$who, $number] = ['in kindergarten', 0];
+        } else if (preg_match('/^(\d{1,2})(?:st|nd|rd|th) Grade$/D', $grade, $match)) {
+            [$who, $number] = ['in grade ' . (int)$match[1], (int)$match[1]];
+        } else if (str_starts_with($grade, 'College')) {
+            $who = 'a college student';
+        } else if (str_starts_with($grade, 'Adult')) {
+            $who = 'an adult who is not in school';
+        } else if (preg_match('/universit|جامع/iu', $profile('school'))) {
+            // Many university students pick "Other". "College" alone is not enough: in South Asia it can mean grades 11 and 12.
+            $who = 'a university student';
+        } else {
+            return '';
+        }
+        if ($number < 6) {
+            return "Who handed this in: this student is $who. Parts marked for older grades, such as \"Challenge (grades 6–8)\", "
+                . 'are not expected from them, and the easier choices marked for grades 4–5 are fine.';
+        }
+        return "Who handed this in: this student is $who. Judge the work at that level. "
+            . ($number > 8 ? 'They are past grade 8, so parts marked for the oldest grades on the sheet are theirs too. ' : '')
+            . 'Any part marked for grades 6–8, such as "Challenge (grades 6–8)", is a main part of the task for this student, even when '
+            . 'the self-check does not list it: if it is blank, the result is revise, and the feedback names that part. The easier choices '
+            . 'marked for grades 4–5 are not for them. A part the assignment itself calls optional stays optional.';
     }
 
     /** What the student reads in the assignment's feedback. Every word of Sol's is escaped. */
@@ -139,8 +186,34 @@ final class grading {
         return reader::gather($typed, $files);
     }
 
+    /** Whether an assignment asks for a video or an audio recording. Sol cannot watch or listen, so a person marks those. */
+    public static function recording(string $task): bool {
+        return (bool)preg_match('~\b(?:upload|submit|record|short)\b[^.\n]{0,40}\b(?:video|audio)\b(?! games?\b)|\b(?:video|audio) recording\b~i', $task);
+    }
+
+    /** Nothing in what was handed in can be read: a 0 for now, and how to hand it in again. */
+    private static function zero(\assign $assign, \stdClass $submission, \cm_info $cm, array $material): array {
+        $note = $material['closed'] ? 'closed' : 'unreadable';
+        $improve = get_string('grade_' . $note, 'local_ignite_sol');
+        if ((float)$assign->get_instance()->grade > 0) {
+            $improve = get_string('grade_zero', 'local_ignite_sol') . "\n" . $improve;
+        }
+        self::publish($assign, $submission, 'revise', ['strength' => '', 'improve' => $improve, 'question' => ''], false, true);
+        self::tell((int)$submission->userid, $cm);
+        return ['state' => 'done', 'verdict' => 'revise', 'note' => $note, 'feedback' => $improve];
+    }
+
+    /** Whether a mark is the 0 for work that could not be read. It makes way when the student hands in something new. */
+    private static function placeholder(\stdClass $work, \stdClass $grade): bool {
+        global $DB;
+        return (float)$grade->grade === 0.0 && (in_array($work->note, work::UNREAD, true)
+            || str_contains((string)$DB->get_field('assignfeedback_comments', 'commenttext', ['grade' => $grade->id]),
+                s(get_string('grade_zero', 'local_ignite_sol'))));
+    }
+
     /** Write Sol's result into the assignment the way a teacher's would be: feedback comment, mark and gradebook. */
-    private static function publish(\assign $assign, \stdClass $submission, string $verdict, array $feedback, bool $second): void {
+    private static function publish(\assign $assign, \stdClass $submission, string $verdict, array $feedback, bool $second,
+            bool $unread = false): void {
         global $USER;
         require_capability('mod/assign:grade', $assign->get_context());
         $comments = $assign->get_feedback_plugin_by_type('comments');
@@ -149,9 +222,10 @@ final class grading {
         }
         $grade = $assign->get_user_grade($submission->userid, true, $submission->attemptnumber);
         $max = (float)$assign->get_instance()->grade;
-        // Complete work gets full marks. Work to revise gets feedback and no mark, so nothing counts against the student.
-        if ($verdict === 'complete' && $max > 0) {
-            $grade->grade = $max;
+        // Complete work gets full marks, and work that cannot be read a 0. Work to revise gets feedback and no mark, so
+        // nothing counts against the student, and an earlier 0 goes.
+        if ($max > 0) {
+            $grade->grade = $verdict === 'complete' ? $max : ($unread ? 0 : -1);
         }
         $grade->grader = $USER->id;
         $data = (object)['assignfeedbackcomments_editor' =>

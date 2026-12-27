@@ -109,6 +109,22 @@
     });
 
     var holder = boxes[0].parentNode;
+    // Courses that take new people come first. The rest follow under the day they open, soonest first, then under Coming Soon.
+    var groups = [], end = boxes[boxes.length - 1].nextSibling;
+    boxes.forEach(function (box) {
+        var facts = data.facts[box.getAttribute('data-courseid')] || {}, name = facts.group || '';
+        var found = groups.filter(function (item) { return item.name === name; })[0];
+        if (!found) {
+            found = {name: name, rank: name ? facts.opens || Infinity : 0, boxes: [],
+                title: name ? el('h2', 'ignite-cat__group-title', name) : null};
+            groups.push(found);
+        }
+        found.boxes.push(box);
+    });
+    groups.sort(function (a, b) { return a.rank === b.rank ? 0 : a.rank - b.rank; });
+    groups.forEach(function (item) {
+        (item.title ? [item.title] : []).concat(item.boxes).forEach(function (node) { holder.insertBefore(node, end); });
+    });
     var bar = el('div', 'ignite-cat__filters');
     var count = el('p', 'ignite-cat__count');
     count.setAttribute('aria-live', 'polite');
@@ -147,6 +163,10 @@
                 (!state.topic || facts.topic === state.topic);
             box.hidden = !match;
             if (match) { shown++; }
+        });
+        // A heading goes when the filters leave nothing under it.
+        groups.forEach(function (item) {
+            if (item.title) { item.title.hidden = item.boxes.every(function (box) { return box.hidden; }); }
         });
         count.textContent = data.text.count.replace('{$a}', shown);
         none.hidden = shown > 0;

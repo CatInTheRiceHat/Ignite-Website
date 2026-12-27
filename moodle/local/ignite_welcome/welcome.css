@@ -13,7 +13,8 @@
 .iw-hello .iw-buttons { grid-row: 3; align-self: start; justify-content: center; padding-top: 32px; }
 
 .iw-go { min-height: 46px; padding: 6px 22px; border: 0; border-radius: 99px; background: #f07b2a; color: #fff; font-weight: 800; }
-.iw-go:hover { background: #d46a20; }
+/* Only under a mouse: on a phone the dark colour would stay after a tap. */
+@media (hover: hover) { .iw-go:hover { background: #d46a20; } }
 .iw-hello .iw-go { min-height: 54px; padding: 8px 30px; font-size: 1.2rem; }
 .iw-quiet { min-height: 46px; padding: 0 12px; border: 0; background: none; color: inherit; font-weight: 700; text-decoration: underline; }
 .iw-go:focus-visible, .iw-quiet:focus-visible { outline: 3px solid #1a1a2e; outline-offset: 2px; }
@@ -81,6 +82,10 @@
 .iw-vote { position: absolute; inset: 0; width: fit-content; height: fit-content; margin: auto; padding: .35em 1em; border-radius: 2em; background: #f07b2a;
     color: #fff; white-space: nowrap; opacity: 0; transition: opacity .5s .4s; }
 .iw-sheet--vote .iw-vote { opacity: 1; }
+/* Each Sol is round, as a profile picture is. */
+.iw-look--sol .iw-item { border: 0; background: none; text-align: center; }
+.iw-look--sol .iw-item__photo { width: 7.4em; height: 7.4em; margin: 0 auto; border-radius: 50%; }
+.iw-look--sol .iw-item strong { margin: .6em 0 .2em; font-size: .82em; }
 /* Each flame grows out of its logs to the size the script gives it. */
 .iw-look--campfire .iw-item { overflow: visible; border: 0; background: none; text-align: center; }
 .iw-look--campfire .iw-item strong { margin: .5em 0 .4em; font-size: .82em; }

@@ -64,6 +64,7 @@ namespace {
         public function image_url(string $name, string $component): moodle_url { return new moodle_url("/$component/$name"); }
     }
     function get_courses(string $category, string $sort, string $fields): array { global $courses; return $courses; }
+    function enrol_get_my_courses($fields = null, $sort = null, int $limit = 0): array { global $mine; return array_slice($mine ?? [], 0, $limit ?: null, true); }
     /** As Moodle's: names come back ready for a page, with their special characters escaped. */
     function format_string(string $text, bool $links, array $options): string { return htmlspecialchars($text, ENT_QUOTES); }
     final class page {
@@ -257,6 +258,13 @@ namespace {
     visit(5);
     $config['local_ignite']['shopminimum'] = 0;
     check(!str_contains(data()['steps'][5]['text'], 'at least'), 'a shop with no smallest package does not name one');
+
+    visit(5);
+    check(data()['words']['finish'] === 'Pick Your First Course' && data()['courses'] === '/course/index.php', 'someone with no course ends the tour on the course list');
+    visit(5);
+    $mine = [11 => (object)['id' => 11]];
+    check(data()['words']['finish'] === 'Start Learning' && data()['courses'] === '', 'someone with a course ends the tour on Home');
+    $mine = [];
 
     $listed = local_ignite_welcome_user_preferences();
     check(array_keys($listed) === [welcome::DONE], 'a browser may set only the finished mark, never the number');

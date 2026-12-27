@@ -811,6 +811,28 @@ namespace {
     check('no name, account or file name leaves Moodle', !preg_match('/ayesha|Ayesha Khan|learn\.example|"userid"|courseid|cmid/', json_encode($payload)));
     work::submitted(hand_in([new fake_file('again.docx', $essay)]));
     check('work marked complete is not marked again', \core\task\manager::$queued === []);
+    check('Sol is not told a level that the profile does not give', $payload['place']['rubric'] === '');
+    // The student's grade level decides which parts of a sheet are theirs. The school's name stays in Moodle.
+    $profile = static function (string $grade, string $school) use ($DB): string {
+        $DB->tables['user_info_field'] = [7 => (object)['id' => 7, 'shortname' => 'grade'], 8 => (object)['id' => 8, 'shortname' => 'school']];
+        $DB->tables['user_info_data'] = [1 => (object)['id' => 1, 'fieldid' => 7, 'userid' => 5, 'data' => $grade],
+            2 => (object)['id' => 2, 'fieldid' => 8, 'userid' => 5, 'data' => $school]];
+        return grading::level(5);
+    };
+    check('a student in grade 4 is not asked for the older grades\' part', str_contains($profile('4th Grade', 'Hilltop'), 'in grade 4. Parts marked for older grades')
+        && str_contains($profile('Kindergarten', 'Hilltop'), 'are not expected'));
+    check('a student in grade 6 to 8 has to do their own part', str_contains($profile('6th Grade', 'Hilltop'), 'is a main part') && !str_contains($profile('8th Grade', 'Hilltop'), 'past grade 8'));
+    check('older students have to do it too', !array_filter(['9th Grade', '12th Grade', 'College Junior', 'Adult (not in school)'],
+        static fn($grade) => !str_contains($profile($grade, 'Hilltop'), 'past grade 8')));
+    check('"Other" at a university is a university student', str_contains($profile('Other', 'Hilltop State University'), 'a university student'));
+    check('"Other" anywhere else says nothing', $profile('Other', 'Punjab Group of Colleges') === '' && $profile('', '') === '');
+    reset_world();
+    $profile('Other', 'Hilltop State University');
+    work::submitted(hand_in([new fake_file('a.docx', $essay)]));
+    service(['verdict' => 'complete', 'feedback' => $feedback]);
+    run_last();
+    check('Sol gets the level and never the school', str_contains($asked[0]['place']['rubric'], 'a university student') && !str_contains(json_encode($asked[0]), 'Hilltop'));
+    $DB->tables['user_info_field'] = $DB->tables['user_info_data'] = [];
 
     // 11. Handed-in work: revise, then a second try.
     reset_world();
@@ -845,10 +867,43 @@ namespace {
     check('a mark that is already there stands', $row->state === 'done' && $row->note === 'marked' && $asked === [] && (float)$DB->get_field('assign_grades', 'grade', ['userid' => 5]) === 55.0);
 
     reset_world();
-    work::submitted(hand_in([], '<p>My slides: ' . CLOSED . '</p>'));
+    $mark = static fn(): float => (float)$DB->get_field('assign_grades', 'grade', ['userid' => 5]);
+    $comment = static fn(): string => (string)reset($DB->tables['assignfeedback_comments'])->commenttext;
+    work::submitted(hand_in([], '<p>' . CLOSED . '</p>'));
     $row = run_last();
-    check('a link that is not shared gets how-to-share feedback without the AI', $asked === [] && $row->verdict === 'revise' && $row->note === 'closed' && (int)$row->checks === 0
-        && str_contains((string)reset($DB->tables['assignfeedback_comments'])->commenttext, 'Anyone with the link') && $sent[0]->name === 'feedback');
+    check('a link that does not open is tried again before anyone gets a 0', $row->state === 'queued' && (int)$row->attempts === 1 && $DB->tables['assign_grades'] === [] && $sent === []);
+    $row = run_last();
+    check('a link that is not shared gets a 0 and how-to-share feedback without the AI', $asked === [] && $row->state === 'done' && $row->verdict === 'revise' && $row->note === 'closed'
+        && (int)$row->checks === 0 && $mark() === 0.0 && str_contains($comment(), 'Your mark is 0 for now') && str_contains($comment(), 'Anyone with the link') && $sent[0]->name === 'feedback');
+    // The student fixes it: the 0 makes way for Sol's result.
+    work::submitted(hand_in([], '<p>' . SHARED . '</p>'));
+    service(['verdict' => 'revise', 'feedback' => $feedback]);
+    $row = run_last();
+    check('the 0 goes when the work can be read, also when it still needs a fix', $row->verdict === 'revise' && $row->note === '' && (int)$row->checks === 1 && $mark() === -1.0
+        && !str_contains($comment(), 'Your mark is 0'));
+
+    reset_world();
+    work::submitted(hand_in([], '<p>https://learn.example/mod/assign/view.php?id=482</p>'));
+    $row = run_last();
+    check('a link to the assignment page gets a 0 and is told to hand in the document', $asked === [] && $row->state === 'done' && $row->note === 'unreadable' && $mark() === 0.0
+        && str_contains($comment(), 'not to the assignment page') && count($sent) === 1 && $sent[0]->name === 'feedback');
+    work::submitted(hand_in([new fake_file('a.docx', $essay)]));
+    $DB->set_field('local_ignite_sol_work', 'note', '', ['id' => $row->id]);
+    service(['verdict' => 'complete', 'feedback' => $feedback]);
+    check('good work then gets full marks, even when the queue has forgotten why', run_last()->verdict === 'complete' && $mark() === 100.0);
+
+    // A person gave the 0 for a link to nowhere. New work is still checked.
+    reset_world();
+    $DB->put('assign_grades', ['assignment' => 16, 'userid' => 5, 'attemptnumber' => 0, 'grade' => 0, 'grader' => 6]);
+    $DB->put('local_ignite_sol_work', ['kind' => 'assign', 'itemid' => 900, 'userid' => 5, 'courseid' => 11, 'cmid' => 482, 'state' => 'done', 'verdict' => '', 'note' => 'unreadable',
+        'feedback' => null, 'concern' => 'none', 'attempts' => 1, 'checks' => 0, 'decidedby' => 6, 'inputtokens' => 0, 'outputtokens' => 0, 'costmicros' => 0, 'timemodified' => 1]);
+    work::submitted(hand_in([new fake_file('a.docx', $essay)]));
+    service(['verdict' => 'complete', 'feedback' => $feedback]);
+    check('a person\'s 0 for unreadable work makes way for new work', run_last()->verdict === 'complete' && $mark() === 100.0);
+    reset_world();
+    $DB->put('assign_grades', ['assignment' => 16, 'userid' => 5, 'attemptnumber' => 0, 'grade' => 0, 'grader' => 6]);
+    work::submitted(hand_in([new fake_file('a.docx', $essay)]));
+    check('any other 0 a person gave stands', run_last()->note === 'marked' && $mark() === 0.0 && $asked === []);
 
     reset_world();
     work::submitted(hand_in([], '<p>sam should give it back</p>'));
@@ -858,13 +913,33 @@ namespace {
 
     reset_world();
     work::submitted(hand_in([], '<p>my work is here https://www.canva.com/design/abc</p>'));
+    service(['verdict' => 'person', 'feedback' => ['strength' => '', 'improve' => '', 'question' => '']]);
     $row = run_last();
-    check('a short note with a link Sol cannot open goes to a person', $asked === [] && $row->state === 'review' && $row->note === 'unreadable');
+    check('a note beside a link Sol cannot open is read, and gets a 0', count($asked) === 1 && $row->state === 'done' && $row->note === 'unreadable' && $mark() === 0.0);
+
+    reset_world();
+    work::submitted(hand_in([], '<p>i am not safe at home https://www.canva.com/design/abc</p>'));
+    service(['verdict' => 'person', 'concern' => 'urgent', 'feedback' => ['strength' => '', 'improve' => '', 'question' => '']]);
+    $row = run_last();
+    check('worrying words beside such a link go to the safeguarding lead, with no 0', $row->state === 'review' && $row->note === 'concern' && $DB->tables['assign_grades'] === []
+        && $sent[0]->name === 'safeguarding');
 
     reset_world();
     work::submitted(hand_in([new fake_file('work.zip', 'PK')]));
     $row = run_last();
-    check('work Sol cannot read goes to a person', $asked === [] && $row->state === 'review' && $row->note === 'unreadable' && $DB->tables['assign_grades'] === []);
+    check('a file Sol cannot read gets a 0', $asked === [] && $row->state === 'done' && $row->note === 'unreadable' && $mark() === 0.0);
+
+    // Work that only Sol's own limits keep out is not the student's mistake.
+    foreach (['ledger.xlsx' => 'PK', 'long.pdf' => str_repeat('x', reader::FILE_CHARS)] as $name => $content) {
+        reset_world();
+        work::submitted(hand_in([new fake_file($name, $content)]));
+        $row = run_last();
+        check("$name goes to a person, with no 0", $row->state === 'review' && $row->note === 'unreadable' && $DB->tables['assign_grades'] === []);
+    }
+    check('assignments that ask for a recording are known', !array_filter(['You may upload an audio recording, video recording, or written transcript', 'Submit a short video or photos showing:',
+        'Upload your video or audio presentation', 'Short educational video (2–4 minutes)'], static fn($task) => !grading::recording($task))
+        && !array_filter(['New video game ($40)', 'Submit a video game review', 'because a video said it was "the next big thing"', 'showing everyone a video on his phone', 'Record each participant\'s recall score'],
+        static fn($task) => grading::recording($task)));
 
     reset_world();
     work::submitted(hand_in([new fake_file('a.docx', $essay)]));
@@ -901,6 +976,7 @@ namespace {
 
     // 13. When the service is away, or the money is spent.
     reset_world();
+    $traces = [];
     work::submitted(hand_in([new fake_file('a.docx', $essay)]));
     client::$transport = static fn(): array => [503, ''];
     $before = time();

@@ -6,7 +6,7 @@ defined('MOODLE_INTERNAL') || die();
 $string['pluginname'] = 'Ignite Welcome';
 $string['enabled'] = 'Welcome Screen and Tour';
 $string['enabled_desc'] = 'The first time someone opens Home, a welcome screen greets them by name with their member number, '
-    . 'then a short tour explains the fuse, badges, Courses, Campfire, Matches and the Shop. It stops showing once they finish or skip it. '
+    . 'then a short tour explains the fuse, badges, Courses, Campfire, Matches, the Shop and customizing Sol. It stops showing once they finish or skip it. '
     . 'To see it again, open /my/?welcome=1.';
 $string['hello'] = 'Welcome to Ignite, {$a}!';
 $string['number'] = 'You’re Ignite’s #{$a} Member';
@@ -14,6 +14,7 @@ $string['start'] = 'Show Me Around';
 $string['skip'] = 'Skip Tour';
 $string['next'] = 'Next';
 $string['finish'] = 'Start Learning';
+$string['finishfirst'] = 'Pick Your First Course';
 $string['tour'] = 'Ignite Tour';
 $string['count'] = '{$a->step} of {$a->steps}';
 $string['inmenu'] = 'You’ll find it in this menu.';
@@ -41,5 +42,8 @@ $string['step_shop'] = 'Shop';
 $string['step_shop_text'] = 'Trade your Embers for real prizes, like a notebook, a Sol plush keychain and a tote bag.';
 $string['step_shop_text_minimum'] = 'Trade your Embers for real prizes, like a notebook, a Sol plush keychain and a tote bag. '
     . 'Save up first: a package needs at least {$a} Embers of prizes in it.';
+$string['step_sol'] = 'Customize Your Sol';
+$string['step_sol_text'] = 'Your profile picture can be a Sol in any hat you like. Press your picture up here, open your profile, '
+    . 'then choose Customize Your Sol.';
 $string['privacy:done'] = 'Whether the person has finished or skipped the welcome screen and tour.';
 $string['privacy:number'] = 'The person’s member number, which is their place in the order accounts were made.';

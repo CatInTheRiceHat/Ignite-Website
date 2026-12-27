@@ -23,6 +23,10 @@
 .ignite-cat__count { margin: 0; color: #4a4a5e; font-size: .95rem; }
 .ignite-cat__none { max-width: 76rem; margin: 1rem 0; padding: 1.25rem; border-radius: 1rem; background: #fff8f0; color: #1a1a2e; font-weight: 700; }
 
+/* The heading over the courses that open later, across the whole row of cards. */
+.ignite-cat__group-title { grid-column: 1 / -1; margin: 1rem 0 0; color: #1a1a2e; font: 700 1.6rem/1.3 Poppins, sans-serif; }
+.ignite-cat__group-title[hidden] { display: none; }
+
 .ignite-cat__foot { grid-column: 1; grid-row: 4; display: grid; gap: 1.25rem; margin: .25rem 1.25rem 1.5rem; padding-inline: .25rem; }
 .ignite-cat__chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; }
 .ignite-cat__chip { padding: .15rem .7rem; border-radius: 1rem; background: #ffe9d6; color: #6b2d08; font: 700 .85rem/1.5 Nunito, sans-serif; }

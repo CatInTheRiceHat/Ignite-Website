@@ -182,8 +182,9 @@ button.ignite-forum__choice:hover:enabled { background: #fff1e4; }
 /* Replies sit under the post, in from its edge. */
 .ignite-forum__replies { margin-top: 1rem; padding-top: 1rem; border-top: 2px solid #f3e6da; }
 .ignite-forum__replies ol { display: grid; gap: 1.25rem; }
+/* One line down the side of all the replies, on the list so that it runs through the gaps. */
+.ignite-forum__replies ol:not(:empty) { padding-left: 1rem; border-left: 4px solid #ffd9b8; }
 .ignite-forum__replies ol:not(:empty) + form { margin-top: 1.25rem; }
-.ignite-forum__reply { padding-left: 1rem; border-left: 4px solid #ffd9b8; }
 .ignite-forum__reply .ignite-forum__actions { margin-top: .4rem; }
 
 .ignite-forum__banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; font-weight: 700; }

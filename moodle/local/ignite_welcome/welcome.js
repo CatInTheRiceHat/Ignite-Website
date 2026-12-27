@@ -1,4 +1,4 @@
-// The welcome screen on a person's first visit to Home, then a tour of the fuse, badges, Courses, Campfire, Matches and Shop.
+// The welcome screen on a person's first visit to Home, then a tour of the fuse, badges, Courses, Campfire, Matches, Shop and Sol.
 (function () {
     'use strict';
     var source = document.getElementById('ignite-welcome-data');
@@ -7,7 +7,7 @@
 
     var data = JSON.parse(source.textContent), words = data.words;
     var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var TABS = { courses: 'local_ignite_explore', campfire: 'local_ignite_passport', matches: 'local_ignite_torchboard', shop: 'local_ignite_shop' };
+    var TABS = { courses: 'local_ignite_explore', campfire: 'local_ignite_passport', matches: 'local_ignite_torchboard', shop: 'local_ignite_shop', sol: 'usermenu' };
     var SVG = 'http://www.w3.org/2000/svg';
     var asleep = [];
 
@@ -140,6 +140,8 @@
     function part(key) {
         if (key === 'fuse') { return document.querySelector('.fuse-home'); }
         if (key === 'badge') { return document.querySelector('.fuse-badge'); }
+        // The person's own picture, which opens their menu, is in the bar at every width.
+        if (key === 'sol') { return document.querySelector('.usermenu #user-menu-toggle'); }
         var tab = document.querySelector('.primary-navigation [data-key="' + TABS[key] + '"] > a');
         if (shown(tab)) { return tab; }
         return [document.querySelector('.primary-navigation [data-region="morebutton"] > a'),
@@ -352,7 +354,12 @@
 
         var card = make('div', 'iw-card'), body = make('div', 'iw-card__in'), tip = make('div', 'iw-card__tip'), peek = make('div', 'iw-peek');
         var title = make('h2'), text = make('p'), row = make('div', 'iw-buttons');
-        var next = button(words.next, 'iw-go', function () { if (at + 1 < steps.length) { go(at + 1); } else { end(); } });
+        var next = button(words.next, 'iw-go', function () {
+            if (at + 1 < steps.length) { go(at + 1); return; }
+            end();
+            // Someone who has no course yet goes on to the course list.
+            if (data.courses) { location.assign(data.courses); }
+        });
         var skip = button(words.skip, 'iw-quiet', end);
         card.setAttribute('role', 'dialog');
         card.setAttribute('aria-modal', 'true');
@@ -479,7 +486,7 @@
             var step = steps[n], inmenu;
             target = part(step.key);
             if (!target) { end(); return; }
-            inmenu = TABS[step.key] && !target.closest('[data-key]');
+            inmenu = TABS[step.key] && !target.closest('[data-key], .usermenu');
             title.textContent = step.title + ' (' + words.count.replace('{step}', n + 1).replace('{steps}', steps.length) + ')';
             text.textContent = step.text + (inmenu ? ' ' + words.inmenu : '');
             next.textContent = n + 1 < steps.length ? words.next : words.finish;

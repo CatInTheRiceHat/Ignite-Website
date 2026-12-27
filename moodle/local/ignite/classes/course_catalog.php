@@ -73,8 +73,11 @@ final class course_catalog {
             } else if (self::self_instance($course->id)) {
                 $row['action'] = 'enrol';
             } else if (!self::takes_new($course->id)) {
-                // Not taking new people: the card shows its enrol button greyed out.
+                // Not taking new people: the card shows its enrol button greyed out, and stands below the open courses.
                 $row['action'] = 'closed';
+                $row['opens'] = self::opens($course->id);
+                $row['group'] = $row['opens'] ? get_string('catalog_coming', 'local_ignite', self::day($row['opens'])) :
+                    get_string('catalog_soon', 'local_ignite');
             }
             $facts[$course->id] = $row;
         }
@@ -141,6 +144,22 @@ final class course_catalog {
             }
         }
         return false;
+    }
+
+    /** The day a closed course opens: the date ahead in its self-enrolment's "Enable enrolment from". 0 when it has none. */
+    private static function opens(int $courseid): int {
+        $days = [];
+        foreach (enrol_get_instances($courseid, true) as $instance) {
+            if ($instance->enrol === 'self' && (int)$instance->enrolstartdate > time()) {
+                $days[] = (int)$instance->enrolstartdate;
+            }
+        }
+        return $days ? min($days) : 0;
+    }
+
+    /** A date as "January 15", the same for everyone whatever their own timezone, as on the website. */
+    private static function day(int $time): string {
+        return trim(userdate($time, '%B %d', \core_date::get_server_timezone()));
     }
 
     public static function footer(\core\hook\output\before_footer_html_generation $hook): void {
