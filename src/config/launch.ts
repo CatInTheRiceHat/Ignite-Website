@@ -15,11 +15,15 @@ export const coursesAreOpen = (now = Date.now()) => now >= COURSE_LAUNCH.getTime
 
 export const nextCoursesAreOpen = (now = Date.now()) => now >= NEXT_COURSES.getTime();
 
-type CourseWave = { launch?: unknown; opensNext?: boolean };
+// The live courses wait until summer 2027. Austin confirmed it on December 27, 2026. There is no exact date yet.
+export const LIVE_COURSES_SEASON = 'Summer 2027';
+
+type CourseWave = { launch?: unknown; opensNext?: boolean; format?: string };
 
 export const courseStatus = (course: CourseWave, now = Date.now()) => {
   if (course.launch) return coursesAreOpen(now) ? 'Open now' : `Opens ${COURSE_LAUNCH_DAY}`;
   if (course.opensNext) return nextCoursesAreOpen(now) ? 'Open now' : `Opens ${NEXT_COURSES_DAY}`;
+  if (course.format === 'live') return `Live, ${LIVE_COURSES_SEASON}`;
   return 'In development';
 };
 
