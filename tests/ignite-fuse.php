@@ -136,11 +136,7 @@ namespace {
             return $awards;
         }
         public function get_records_menu(string $table, array $conditions, string $sort, string $fields): array {
-            global $cups, $wins;
-            if ($table === 'local_ignite_winner') {
-                check($conditions === ['userid' => 7] && $fields === 'id, place', 'Only the learner’s own places are read');
-                return $wins;
-            }
+            global $cups;
             check($table === 'local_ignite_cup' && $conditions === [] && $fields === 'earnmonth, totals', 'The published Cups are read');
             return $cups;
         }
@@ -169,7 +165,12 @@ namespace {
             global $orders;
             return array_filter($orders, static fn(stdClass $row): bool => array_intersect_assoc((array)$row, $conditions) == $conditions);
         }
-        public function get_records(string $table, array $conditions, string $sort): array {
+        public function get_records(string $table, array $conditions, string $sort, string $fields = '*'): array {
+            global $wins;
+            if ($table === 'local_ignite_winner') {
+                check($conditions === ['userid' => 7] && $fields === 'id, cmid, place', 'Only the learner’s own places are read');
+                return array_map(static fn(int $id): stdClass => (object)['id' => $id, 'cmid' => $id, 'place' => $wins[$id]], array_keys($wins));
+            }
             self::mine($table);
             $rows = array_map(static fn(stdClass $row): stdClass => clone $row, self::matching($conditions));
             uasort($rows, $sort === 'id DESC' ? static fn($a, $b): int => $b->id <=> $a->id
@@ -227,14 +228,18 @@ namespace {
             return count(self::matching($conditions));
         }
         public function count_records_sql(string $sql, array $params): int {
-            global $entered, $opened;
+            global $opened;
             if (str_contains($sql, '{local_ignite_xp}')) {
                 check(str_contains($sql, "x.conditiontype = 'complete' AND cm.completiongradeitemnumber IS NULL") && $params[0] === 7,
                     'Only the learner’s own ungraded activities are counted against the day');
                 return count(array_filter($opened, static fn(int $time): bool => $time >= $params[1] && $time < $params[2]));
             }
+            throw new RuntimeException("Unexpected count: $sql");
+        }
+        public function get_fieldset_sql(string $sql, array $params): array {
+            global $entered;
             check($params === [7] && str_contains($sql, '{assign_submission}'), 'Only the learner’s own entries are counted');
-            return $entered;
+            return $entered ? range(101, 100 + $entered) : [];
         }
         public function get_records_list(string $table, string $field, array $values): array {
             return $table === 'user' && $field === 'id' && $values === [7]

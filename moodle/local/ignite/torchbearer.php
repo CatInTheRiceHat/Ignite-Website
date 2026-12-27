@@ -12,6 +12,7 @@ require_login();
 \local_ignite\access::learner('torchboard');
 $cm = get_coursemodule_from_id('assign', $id, SITEID, false, MUST_EXIST);
 $board = new moodle_url('/local/ignite/torchboard.php');
+$prizes = hall::prizes((int)$cm->id);
 $PAGE->set_context(context_system::instance());
 $PAGE->set_url('/local/ignite/torchbearer.php', ['id' => $id]);
 if (data_submitted()) {
@@ -28,7 +29,7 @@ if (data_submitted()) {
     // Back to this page, since there are three places to give.
     $place = isset(hall::PRIZES[$place]) ? $place : 1;
     redirect($PAGE->url, get_string($entry ? 'hall_done' : 'hall_removed', 'local_ignite',
-        (object)['embers' => hall::PRIZES[$place], 'place' => get_string('hall_place' . $place, 'local_ignite')]),
+        (object)['embers' => $prizes[$place], 'place' => get_string('hall_place' . $place, 'local_ignite')]),
         null, \core\output\notification::NOTIFY_SUCCESS);
 }
 $PAGE->set_pagelayout('standard');
@@ -39,8 +40,8 @@ $PAGE->requires->css(new moodle_url('/local/ignite/torchboard.css', ['rev' => fi
 $entries = hall::entries($cm);
 echo $OUTPUT->header();
 echo $OUTPUT->render_from_template('local_ignite/torchbearer', ['title' => get_string('hall_pick', 'local_ignite'),
-    'intro' => get_string('hall_pick_intro', 'local_ignite', (object)['first' => hall::PRIZES[1], 'second' => hall::PRIZES[2],
-        'third' => hall::PRIZES[3], 'entry' => hall::ENTRY, 'title' => html_entity_decode(strip_tags(format_string($cm->name)), ENT_QUOTES)]),
+    'intro' => get_string('hall_pick_intro', 'local_ignite', (object)['first' => $prizes[1], 'second' => $prizes[2],
+        'third' => $prizes[3], 'entry' => $prizes[0], 'title' => html_entity_decode(strip_tags(format_string($cm->name)), ENT_QUOTES)]),
     'back' => $board->out(false), 'entries' => $entries, 'none' => $entries ? '' : get_string('hall_pick_none', 'local_ignite'),
     'action' => $PAGE->url->out(false), 'sesskey' => sesskey()]);
 echo $OUTPUT->footer();

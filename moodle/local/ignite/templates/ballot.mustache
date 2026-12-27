@@ -2,7 +2,7 @@
     @template local_ignite/ballot
     The entries of a Match that has ended, to vote on. No names. Example context (json):
     {"title":"Vote for The Hoodie Match","lead":"You have one vote.","sure":"This is your vote for #.","back":"#","action":"#","sesskey":"x",
-     "entries":[{"id":1,"name":"Entry 1","pictures":[{"picture":"#"}],"chosen":false,"tag":"","canvote":true,"label":"Vote for Entry 1"}]}
+     "cover":"","entries":[{"id":1,"name":"Entry 1","pictures":[{"picture":"#"}],"words":"","chosen":false,"tag":"","canvote":true,"label":"Vote for Entry 1"}]}
 }}
 <div class="ignite-torchboard">
     <div class="ignite-torchboard__inner">
@@ -11,6 +11,7 @@
             <p>{{lead}}</p>
             <p><a href="{{back}}">{{#str}}hall_back, local_ignite{{/str}}</a></p>
         </header>
+        {{#cover}}<img class="ignite-ballot__cover" src="{{cover}}" alt="">{{/cover}}
         <ul class="ignite-hall__cards ignite-ballot">
             {{#entries}}
             <li class="ignite-hall__card{{#chosen}} ignite-ballot__chosen{{/chosen}}">
@@ -18,6 +19,7 @@
                 <div class="ignite-hall__words">
                     {{#tag}}<strong class="ignite-hall__tag">{{tag}}</strong>{{/tag}}
                     <h2>{{name}}</h2>
+                    {{#words}}<blockquote class="ignite-hall__quote">{{words}}</blockquote>{{/words}}
                     {{#canvote}}
                     <form method="post" action="{{action}}">
                         <input type="hidden" name="sesskey" value="{{sesskey}}">

@@ -45,7 +45,7 @@ namespace {
     function raise_memory_limit($limit): void {
     }
     function get_config(string $component, string $name) {
-        return ['hallwinners' => '1', 'campfireids' => '{"lanternlings":1,"forgelings":2,"candlelings":3}'][$name] ?? false;
+        return ['hallwinners' => '1', 'matchprizes' => '{"21":{"0":10,"1":100,"2":75,"3":50}}', 'campfireids' => '{"lanternlings":1,"forgelings":2,"candlelings":3}'][$name] ?? false;
     }
     final class moodle_url {
         public function __construct(private string $path) {
@@ -58,6 +58,9 @@ namespace {
         }
     }
     final class stored_file {
+        public function get_content(): string {
+            return 'Did you order one marshmallow?';
+        }
         public function get_contextid(): int {
             return 1;
         }
@@ -75,7 +78,8 @@ namespace {
     function get_file_storage(): object {
         return new class {
             public function get_file(int $context, string $component, string $area, int $id, string $path, string $name) {
-                return $id === 3 ? false : new stored_file();
+                // Only winner 21 typed their entry.
+                return $id === 3 || ($name === 'words.txt' && $id !== 21) ? false : new stored_file();
             }
         };
     }
@@ -94,13 +98,17 @@ namespace {
             return $this->rows;
         }
         public array $entered = [];
-        public function get_records_menu(string $table, array $conditions, string $sort, string $fields): array {
-            return array_column(array_filter($this->rows, static fn($row) => $row->userid === $conditions['userid']), 'place', 'id');
+        public function get_records(string $table, array $conditions, string $sort, string $fields): array {
+            return array_filter($this->rows, static fn($row) => $row->userid === $conditions['userid']);
         }
-        public function count_records_sql(string $sql, array $params): int {
+        /** An entry typed in the box, as Moodle stores it. */
+        public function get_record(string $table, array $conditions) {
+            return $conditions['submission'] === 7 ? (object)['onlinetext' => "<p>Can I borrow a <b>marshmallow</b>?</p>\r\n<p>It&rsquo;s urgent.</p>", 'onlineformat' => 1] : false;
+        }
+        public function get_fieldset_sql(string $sql, array $params): array {
             check(str_contains($sql, "s.status = 'submitted'") && str_contains($sql, 'AND NOT EXISTS') && str_contains($sql, 'w.timecreated >= s.timemodified'),
                 'Only entries sent in before the winners were picked count, and not those that placed');
-            return $this->entered[$params[0]] ?? 0;
+            return $this->entered[$params[0]] ?? [];
         }
         public function get_field_sql(string $sql, array $params) {
             return $this->answers[$params[1]] ?? false;
@@ -109,6 +117,10 @@ namespace {
             return $this->rows[$conditions['id']]->userid ?? false;
         }
     };
+
+    function format_text(string $text): string {
+        return $text;
+    }
 
     function shorten_text(string $text, int $ideal): string {
         return mb_strlen($text) <= $ideal ? $text : mb_substr($text, 0, $ideal - 3) . '...';
@@ -129,10 +141,11 @@ namespace {
     require $plugin . '/classes/torchboard.php';
     require $plugin . '/classes/hall.php';
     require $plugin . '/classes/ballot.php';
+    require $plugin . '/classes/matchmaker.php';
 
     $now = strtotime('2026-12-26 10:00');
     $make = static function(int $id, string $name, string $opens, string $closes, array $more = []): array {
-        return $more + ['pick' => false, 'id' => $id, 'vote' => false, 'name' => $name, 'theme' => '', 'words' => '', 'image' => '', 'url' => "#$id",
+        return $more + ['pick' => false, 'edit' => false, 'prizes' => \local_ignite\hall::prizes($id), 'id' => $id, 'vote' => false, 'name' => $name, 'theme' => '', 'words' => '', 'image' => '', 'url' => "#$id",
             'opens' => $opens ? strtotime($opens) : 0, 'closes' => $closes ? strtotime($closes) : 0, 'done' => false];
     };
     $hoodie = $make(1, 'The Hoodie Match', '2026-12-25', '2027-02-28 23:59', ['image' => 'hoodie',
@@ -168,7 +181,7 @@ namespace {
             $card($won(6, 6, 'Alexandria', 'The Pin Match', '2026-11-20', 3), true, '/sample/Sticker.jpg')])]] + $empty;
         $pick = ['pick' => ['label' => get_string('hall_pick', 'local_ignite'), 'url' => '/matches?view=pick']];
         $entry = static fn(int $id, string $name, string $image, array $notes = [], ?array $votes = null): array => ['id' => $id, 'name' => $name,
-            'votes' => $votes ? get_string('ballot_count', 'local_ignite', (object)$votes) : '', 'putup' => !$votes && !$notes, 'takedown' => (bool)$votes,
+            'words' => '', 'votes' => $votes ? get_string('ballot_count', 'local_ignite', (object)$votes) : '', 'putup' => !$votes && !$notes, 'takedown' => (bool)$votes,
             'image' => $image, 'open' => '#', 'notes' => array_map(static fn(string $note): array =>
                 ['note' => get_string($note, 'local_ignite')], $notes)] + \local_ignite\hall::standing($id === 3 ? 3 : 0, [3]);
         $votes = \local_ignite\ballot::score([1 => ['students' => 18, 'staff' => 3], 2 => ['students' => 12, 'staff' => 1], 3 => ['students' => 6, 'staff' => 1]]);
@@ -177,7 +190,7 @@ namespace {
             foreach ($files as $index => $file) {
                 $cards[] = \local_ignite\ballot::card($index + 1, $index + 1, ['/sample/' . $file], $index + 1 === $choice, $index === 3, (bool)$choice);
             }
-            return ['title' => get_string('ballot_title', 'local_ignite', $match), 'lead' => get_string('ballot_lead', 'local_ignite'), 'sure' => get_string('ballot_suretext', 'local_ignite', '#'), 'back' => '/matches?view=' . $back,
+            return ['title' => get_string('ballot_title', 'local_ignite', $match), 'lead' => get_string('ballot_lead', 'local_ignite'), 'sure' => get_string('ballot_suretext', 'local_ignite', '#'), 'cover' => '', 'back' => '/matches?view=' . $back,
                 'action' => '#', 'sesskey' => '', 'entries' => $cards];
         };
         $merch = ['Tote%20Bag.jpg', 'Sticker.jpg', 'Notebook.jpg', 'Button%20Pin.jpg'];
@@ -228,6 +241,7 @@ namespace {
     check($by[7]['when'] === 'Vote by December 31 at 11:59 PM PT' && $by[7]['action'] === 'Cast Vote', 'A vote asks for a vote');
     check($by[1]['prize'] === 'Win 50 to 250 Embers' && $by[3]['prize'] === 'Win 50 to 250 Embers' && $by[7]['prize'] === '',
         'Every Match shows its Embers, and a vote has none');
+    check($board([$make(21, 'The Caption Match', '', '2027-01-10 23:59')])['open'][0]['prize'] === 'Win 10 to 100 Embers', 'A Match with amounts of its own shows those');
     $done = $board([['done' => true] + $hoodie, ['done' => true] + $vote])['open'];
     check([$done[0]['status'], $done[0]['action'], $done[0]['quiet']] === ['You Voted!', 'See My Vote', true], 'Someone who voted is told so');
     check([$done[1]['status'], $done[1]['action'], $done[1]['quiet']] === ['You’re In!', 'See My Entry', true], 'Someone who entered is told so');
@@ -262,14 +276,14 @@ namespace {
         array_column($cards, 'chosen') === [false, true, false] &&
         array_column($cards, 'name') === ['Entry 1', 'Entry 2', 'Entry 3'], 'Entries go by number, and nobody can vote for their own');
     preg_match_all('/\{\{[#^\/]?(\w+)\}\}/', preg_replace('/\{\{!.*?\}\}/s', '', file_get_contents($plugin . '/templates/ballot.mustache')), $tags);
-    check(!array_diff($tags[1], ['title', 'lead', 'sure', 'back', 'action', 'sesskey', 'entries', 'picture', 'str', 'js', ...array_keys($cards[0])]), 'The voting page asks for nothing it is not given');
+    check(!array_diff($tags[1], ['title', 'lead', 'sure', 'cover', 'back', 'action', 'sesskey', 'entries', 'picture', 'str', 'js', ...array_keys($cards[0])]), 'The voting page asks for nothing it is not given');
     check(!\local_ignite\ballot::installed() && \local_ignite\ballot::allowed(1, '1.jpg') === null, 'Nothing is served before the tables are there');
     $none = $board([]);
     check($none['empty'] !== '' && !$none['haspast'], 'An empty board says so');
 
     // Every value the template prints is one the board supplies.
     preg_match_all('/\{\{[#^\/]?(\w+)\}\}/', preg_replace('/\{\{!.*?\}\}/s', '', file_get_contents($plugin . '/templates/torchboard.mustache')), $tags);
-    $given = array_merge(array_keys($all), array_keys($all['open'][0]), array_keys($all['past'][0]), ['label', 'js', 'staffpick'],
+    $given = array_merge(array_keys($all), array_keys($all['open'][0]), array_keys($all['past'][0]), ['label', 'js', 'staffpick', 'edit'],
         array_keys(\local_ignite\hall::wall()), array_keys(\local_ignite\hall::card($won(1, 1, 'Maya', 'The Sticker Match', '2026-12-20'), true, 'x')), ['match', 'month', 'winners']);
     check(!array_diff($tags[1], $given), 'The template asks for nothing the board does not give');
     // The Hall of Flame.
@@ -305,7 +319,7 @@ namespace {
 
     $DB->rows[5] = $won(5, 14, 'Maya', 'The Pin Match', '2026-12-21', 2);
     $DB->rows[6] = $won(6, 15, 'Kai', 'The Pin Match', '2026-12-21', 3);
-    $DB->entered = [14 => 1, 16 => 2];
+    $DB->entered = [14 => [50], 16 => [50, 51], 17 => [21, 50]];
     $first = \local_ignite\hall::standing(0, []);
     check(array_column($first['places'], 'label') === ['1st Place', '2nd Place', '3rd Place'] && $first['canplace'] && !$first['place'],
         'An entry with no place can be given any of the three');
@@ -320,7 +334,28 @@ namespace {
     check(\local_ignite\hall::embers(12) === 250 && \local_ignite\hall::embers(15) === 100 && \local_ignite\hall::embers(16) === 100 && \local_ignite\hall::embers(99) === 0,
         'First place is worth 250 Embers, third 100, and each entry that did not place 50, with or without the media permission');
     check(\local_ignite\hall::embers(14) === 450, 'A first place, a second place and an entry add up');
-    unset($DB->rows[5], $DB->rows[6]);
+    check(\local_ignite\hall::embers(17) === 60, 'An entry is worth what its own Match gives');
+    $DB->rows[21] = $won(21, 18, 'Noor', 'The Caption Match', '2027-01-03', 2);
+    check(\local_ignite\hall::embers(18) === 75, 'And so is a place');
+    $quote = static fn(): array => array_column(array_merge(...array_column(\local_ignite\hall::wall()['events'], 'winners')), 'words', 'name');
+    check(!in_array('Did you order one marshmallow?', $quote(), true), 'A typed entry is not on the wall without the permission');
+    $DB->answers[18] = 'Yes, I give permission';
+    check($quote()['Noor'] === 'Did you order one marshmallow?' && $quote()['Leo'] === '', 'With it the words are there, and a picture has none');
+    unset($DB->rows[5], $DB->rows[6], $DB->rows[21]);
+    check(\local_ignite\hall::caption(7) === 'Can I borrow a marshmallow ? It’s urgent.' && \local_ignite\hall::caption(8) === '', 'What was typed is read as plain words');
+
+    // The short form.
+    $maker = '\local_ignite\matchmaker';
+    $day = static fn(string $when): string => date('Y-m-d H:i', $when);
+    check($day($maker::deadline(strtotime('2027-01-10'))) === '2027-01-10 23:59', 'A Match closes in the last minute of its last day');
+    $midnight = strtotime('2027-01-01 00:00');
+    check($day($maker::lastday($midnight)) === '2026-12-31 00:00' && $maker::deadline($maker::lastday($midnight), $midnight) === $midnight &&
+        $day($maker::deadline(strtotime('2027-01-01'), $midnight)) === '2027-01-01 23:59', 'One that closes at midnight keeps that until another day is picked');
+    $intro = '<p><img src="@@PLUGINFILE@@/sol%20door.jpg" alt="Sol &amp; friends" width="1" class="img-fluid"></p>' . "\n<p>Look <img src=\"@@PLUGINFILE@@/b.png\" alt=\"\"> up.</p>";
+    check($maker::split($intro, 'sol door.jpg') === ['<p>Look <img src="@@PLUGINFILE@@/b.png" alt=""> up.</p>', 'Sol & friends'] &&
+        $maker::split($intro, 'b.png')[0] === substr($intro, 0, strpos($intro, "\n")) . "\n<p>Look  up.</p>" && $maker::split('<p>Hi</p>', '') === ['<p>Hi</p>', ''],
+        'The form shows a description without its cover picture, and nothing else is lost');
+    check($maker::SIZES === ['big' => [1 => 250, 2 => 150, 3 => 100, 0 => 50], 'quick' => [1 => 100, 2 => 75, 3 => 50, 0 => 10]], 'The two sizes have the amounts that were agreed');
 
     // A phone photo: lying on its side, red on the left, with a place written into the file.
     $photo = imagecreatetruecolor(2400, 1200);

@@ -64,24 +64,27 @@ final class ballot {
         return (int)$DB->get_field('local_ignite_vote', 'ballotid', ['cmid' => $cmid, 'userid' => $userid]);
     }
 
-    /** Put an entry up for vote, with small copies of its pictures. */
+    /** Put an entry up for vote, with small copies of its pictures and a copy of its words. */
     public static function put_up(\stdClass $cm, int $submissionid): void {
         global $DB;
         $entry = hall::entry($cm, $submissionid);
         $pictures = array_values(array_filter(array_map(static fn(\stored_file $file): ?string => hall::small($file->get_content()),
             hall::works(\context_module::instance($cm->id), $submissionid))));
-        if (!$pictures || !hall::shared((int)$entry->userid)) {
+        $words = hall::caption($submissionid);
+        if ((!$pictures && $words === '') || !hall::shared((int)$entry->userid)) {
             throw new \invalid_parameter_exception('This entry cannot be shown to students');
         }
-        access::locked('hall', static function() use ($DB, $cm, $entry, $pictures) {
+        access::locked('hall', static function() use ($DB, $cm, $entry, $pictures, $words) {
             if ($DB->record_exists('local_ignite_ballot', ['submissionid' => $entry->id])) {
                 return;
             }
             $id = $DB->insert_record('local_ignite_ballot', (object)['cmid' => $cm->id, 'submissionid' => $entry->id,
                 'userid' => $entry->userid, 'timecreated' => time()]);
             foreach ($pictures as $index => $picture) {
-                get_file_storage()->create_file_from_string(['contextid' => \context_system::instance()->id, 'component' => 'local_ignite',
-                    'filearea' => 'ballot', 'itemid' => $id, 'filepath' => '/', 'filename' => $index + 1 . '.jpg'], $picture);
+                hall::keep('ballot', $id, $index + 1 . '.jpg', $picture);
+            }
+            if ($words !== '') {
+                hall::keep('ballot', $id, hall::WORDS, $words);
             }
         });
     }
@@ -172,10 +175,12 @@ final class ballot {
         $rows = self::entries($cmid);
         $entries = [];
         foreach (array_values($rows) as $index => $row) {
-            $files = get_file_storage()->get_area_files(\context_system::instance()->id, 'local_ignite', 'ballot', $row->id, 'filename', false);
+            $files = array_filter(get_file_storage()->get_area_files(\context_system::instance()->id, 'local_ignite', 'ballot', $row->id, 'filename', false),
+                static fn(\stored_file $file): bool => $file->get_filename() !== hall::WORDS);
             $entries[] = self::card((int)$row->id, $index + 1, array_values(array_map(static fn(\stored_file $file): string =>
                 \moodle_url::make_pluginfile_url($file->get_contextid(), 'local_ignite', 'ballot', (int)$row->id, '/',
-                    $file->get_filename())->out(false), $files)), (int)$row->id === $choice, (int)$row->userid === $userid, isset($rows[$choice]));
+                    $file->get_filename())->out(false), $files)), (int)$row->id === $choice, (int)$row->userid === $userid, isset($rows[$choice]),
+                hall::kept('ballot', (int)$row->id));
         }
         return ['title' => get_string('ballot_title', 'local_ignite', $title), 'lead' => get_string('ballot_lead', 'local_ignite'),
             // The script puts the entry's name in place of the #.
@@ -183,9 +188,9 @@ final class ballot {
             'entries' => $entries];
     }
 
-    public static function card(int $id, int $number, array $pictures, bool $chosen, bool $own, bool $voted): array {
+    public static function card(int $id, int $number, array $pictures, bool $chosen, bool $own, bool $voted, string $words = ''): array {
         $name = get_string('ballot_entry', 'local_ignite', $number);
-        return ['id' => $id, 'name' => $name, 'pictures' => array_map(static fn(string $url): array => ['picture' => $url], $pictures),
+        return ['id' => $id, 'name' => $name, 'pictures' => array_map(static fn(string $url): array => ['picture' => $url], $pictures), 'words' => $words,
             'chosen' => $chosen, 'tag' => $chosen || $own ? get_string($own ? 'ballot_own' : 'ballot_chosen', 'local_ignite') : '',
             'canvote' => !$voted && !$own, 'label' => get_string('ballot_votefor', 'local_ignite', $name)];
     }

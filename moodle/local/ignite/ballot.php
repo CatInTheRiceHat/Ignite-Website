@@ -31,5 +31,6 @@ $PAGE->set_heading($data['title']);
 $PAGE->requires->css(new moodle_url('/local/ignite/torchboard.css', ['rev' => filemtime(__DIR__ . '/torchboard.css')]));
 echo $OUTPUT->header();
 echo $OUTPUT->render_from_template('local_ignite/ballot', $data + ['back' => $board->out(false), 'action' => $PAGE->url->out(false),
-    'sesskey' => sesskey()]);
+    // Captions are for the Match's picture, so it is there to look at.
+    'cover' => array_filter(array_column($data['entries'], 'words')) ? \local_ignite\torchboard::cover($cm) : '', 'sesskey' => sesskey()]);
 echo $OUTPUT->footer();

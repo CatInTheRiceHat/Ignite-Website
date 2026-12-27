@@ -2,7 +2,7 @@
     @template local_ignite/torchbearer
     Staff put the entries sent in for a Match up for vote and give the top three their places. Example context (json):
     {"title":"Pick the Winners","intro":"Pick the top 3 entries.","back":"#","none":"","action":"#","sesskey":"x",
-     "entries":[{"id":1,"name":"Sample Student","image":"","open":"#","notes":[{"note":"This entry has no picture."}],
+     "entries":[{"id":1,"name":"Sample Student","image":"","words":"","open":"#","notes":[{"note":"This entry has no picture."}],
       "votes":"","putup":true,"takedown":false,"place":0,"tag":"","canplace":true,"places":[{"number":1,"short":"1st","label":"1st Place"}]}]}
 }}
 <div class="ignite-torchboard">
@@ -19,6 +19,7 @@
                 <div class="ignite-hall__words">
                     {{#place}}<strong class="ignite-hall__tag">{{tag}}</strong>{{/place}}
                     <h2>{{name}}</h2>
+                    {{#words}}<blockquote class="ignite-hall__quote">{{words}}</blockquote>{{/words}}
                     {{#notes}}<p>{{note}}</p>{{/notes}}
                     <p><a href="{{open}}">{{#str}}hall_open, local_ignite{{/str}}</a></p>
                     {{#votes}}<p class="ignite-hall__votes">{{votes}}</p>{{/votes}}

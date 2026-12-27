@@ -5,13 +5,13 @@
     {"title":"The Torchboard","lead":"Pick a challenge and send in your entry.","staff":[{"label":"Pin a New Challenge","url":"#"}],
      "opentitle":"Open Challenges","empty":"",
      "open":[{"id":1,"vote":false,"kind":"Challenge","name":"Design the Next Ignite Hoodie","theme":"This winter’s theme is Northern Lights.","words":"Draw a design.","image":"","url":"#",
-      "when":"Enter by January 31","status":"","prize":"Win 50 to 250 Embers","action":"Enter Challenge","quiet":false,"extra":false}],
+      "when":"Enter by January 31","status":"","prize":"Win 50 to 250 Embers","action":"Enter Challenge","quiet":false,"edit":false,"extra":false}],
      "openmore":false,"previous":"Previous Matches","next":"Next Matches","pageof":"Page # of 1",
      "haspast":true,"pasttitle":"Past Challenges","past":[{"id":2,"name":"Name Our Mascot","url":"#","when":"Ended December 1","pick":false,"extra":false}],
      "pastmore":false,"more":"Show More","less":"Show Less",
      "halltitle":"Hall of Flame","halllead":"Here are the people and the works that have previously won Match contests.","sol":"#","ember":"#","nobody":"",
      "events":[{"match":"The Hoodie Match","url":"#","month":"January 2027",
-      "winners":[{"name":"Sample","place":1,"tag":"Torchbearer","picture":"","alt":"","clan":"Forgelings","crest":"#"}]}]}
+      "winners":[{"name":"Sample","place":1,"tag":"Torchbearer","picture":"","words":"","alt":"","clan":"Forgelings","crest":"#"}]}]}
 }}
 <div class="ignite-torchboard">
     <div class="ignite-torchboard__inner">
@@ -38,6 +38,7 @@
                             <p class="ignite-torchboard__when">{{when}}</p>
                             <a class="ignite-torchboard__go{{#quiet}} ignite-torchboard__go--quiet{{/quiet}}" href="{{url}}" aria-describedby="ignite-torchboard-{{id}}">{{action}}</a>
                             {{#staffpick}}<a class="ignite-torchboard__pick" href="{{url}}">{{label}}</a>{{/staffpick}}
+                            {{#edit}}<a class="ignite-torchboard__edit" href="{{url}}">{{label}}</a>{{/edit}}
                         </div>
                     </div>
                 </article>
@@ -78,6 +79,7 @@
                             <div class="ignite-hall__words">
                                 <strong class="ignite-hall__tag">{{tag}}</strong>
                                 <h4>{{name}}</h4>
+                                {{#words}}<blockquote class="ignite-hall__quote">{{words}}</blockquote>{{/words}}
                                 {{#clan}}<p class="ignite-hall__clan"><img src="{{crest}}" alt="" width="384" height="384">{{clan}}</p>{{/clan}}
                             </div>
                         </li>
@@ -91,6 +93,19 @@
     </div>
 </div>
 {{#js}}
+// The notes in a row are as tall as the tallest one. One with room left over above its date shows more of its words.
+const fill = () => document.querySelectorAll('.ignite-torchboard__note:not([hidden]) .ignite-torchboard__about').forEach(about => {
+    about.style.webkitLineClamp = '';
+    const lines = parseInt(getComputedStyle(about).webkitLineClamp);
+    const when = about.parentElement.querySelector('.ignite-torchboard__when');
+    const spare = Math.floor(parseFloat(getComputedStyle(when).marginTop) / parseFloat(getComputedStyle(about).lineHeight) + .1);
+    if (lines && spare > 0) {
+        about.style.webkitLineClamp = lines + spare;
+    }
+});
+fill();
+document.fonts.ready.then(fill);
+window.addEventListener('resize', fill);
 // The board holds a few Matches at a time. An arrow pushes them along like clothes on a rack, round and round: they leave on
 // one side, the next ones come in behind them, and all of them swing from their pins.
 document.querySelectorAll('.ignite-torchboard__flip').forEach(flip => {
@@ -127,6 +142,7 @@ document.querySelectorAll('.ignite-torchboard__flip').forEach(flip => {
             note.hidden = false;
             note.classList.add('ignite-torchboard__note--in');
         });
+        fill();
         // The one at the front goes first and the rest follow, one hanger after another.
         const out = leaving.map(({note}) => note);
         const line = step > 0 ? [...out, ...next] : [...next, ...out].reverse();

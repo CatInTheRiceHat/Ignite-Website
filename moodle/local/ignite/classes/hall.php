@@ -11,9 +11,11 @@ defined('MOODLE_INTERNAL') || die();
  * everyone else who entered gets a few Embers too. A winner is shown by first name and clan, and only while their media permission is a yes.
  */
 final class hall {
-    /** What every Match is worth, in Embers: to each of its places, and to everyone who entered and did not place. */
+    /** What a Match with no amounts of its own is worth, in Embers: to each of its places, and to everyone who entered and did not place. */
     public const PRIZES = [1 => 250, 2 => 150, 3 => 100];
     public const ENTRY = 50;
+    /** The file the words of an entry are kept in, beside the copies of its pictures. */
+    public const WORDS = 'words.txt';
     /** The longest side of a picture on the wall, and the largest one opened to make it, in pixels. */
     private const SIDE = 1200;
     private const LARGEST = 50000000;
@@ -21,6 +23,20 @@ final class hall {
     /** Whether the upgrade that adds the winners' table has run. */
     public static function installed(): bool {
         return (bool)get_config('local_ignite', 'hallwinners');
+    }
+
+    /** What one Match is worth, in Embers: to each of its places, and at 0 to everyone else who entered. */
+    public static function prizes(int $cmid): array {
+        return (json_decode((string)get_config('local_ignite', 'matchprizes'), true)[$cmid] ?? []) + self::PRIZES + [0 => self::ENTRY];
+    }
+
+    /** Give a Match amounts of its own. They stay when the Match is deleted, since its winners keep their Embers. */
+    public static function set_prizes(int $cmid, array $amounts): void {
+        access::locked('hall', static function() use ($cmid, $amounts) {
+            $all = json_decode((string)get_config('local_ignite', 'matchprizes'), true) ?: [];
+            $all[$cmid] = array_map('intval', $amounts);
+            set_config('matchprizes', json_encode($all, JSON_FORCE_OBJECT), 'local_ignite');
+        });
     }
 
     /** The wall: the newest Match first, and its places in order. A Match keeps its spot when one of its places is picked again. */
@@ -43,7 +59,7 @@ final class hall {
                 'url' => $cm && $cm->visible && $cm->uservisible ? $cm->url->out(false) : '', 'winners' => []];
             $events[$row->cmid]['winners'][] = self::card($row, $shared, $file ? \moodle_url::make_pluginfile_url($file->get_contextid(), 'local_ignite',
                 'winner', (int)$row->id, '/', $file->get_filename())->out(false) : '',
-                $clans[(int)$row->houseid] ?? '');
+                $clans[(int)$row->houseid] ?? '', $shared ? self::kept('winner', (int)$row->id) : '');
         }
         return ['halltitle' => get_string('hall_title', 'local_ignite'), 'halllead' => $events ? get_string('hall_lead', 'local_ignite') : '',
             'sol' => $OUTPUT->image_url('sol', 'local_ignite')->out(false),
@@ -52,13 +68,13 @@ final class hall {
     }
 
     /** One winner as the wall shows them. Without the permission there is no name, no picture, and no clan, which could give a member of a small one away. */
-    public static function card(\stdClass $row, bool $shared, string $picture, string $clan = ''): array {
+    public static function card(\stdClass $row, bool $shared, string $picture, string $clan = '', string $words = ''): array {
         global $OUTPUT;
         $clan = $shared ? $clan : '';
         $place = (int)$row->place;
         $name = $shared ? $row->firstname : get_string($place === 1 ? 'hall_secret' : 'hall_secret_place', 'local_ignite');
         return ['name' => $name, 'place' => $place, 'tag' => self::tag($place),
-            'picture' => $shared ? $picture : '', 'clan' => campfire::TEAMS[$clan] ?? '',
+            'picture' => $shared ? $picture : '', 'words' => $shared ? $words : '', 'clan' => campfire::TEAMS[$clan] ?? '',
             'crest' => $clan ? $OUTPUT->image_url('campfire/' . $clan . '-medal', 'local_ignite')->out(false) : '',
             'alt' => get_string('hall_alt', 'local_ignite', (object)['name' => $name, 'title' => $row->title])];
     }
@@ -101,14 +117,20 @@ final class hall {
         if (!self::installed()) {
             return 0;
         }
-        $places = $DB->get_records_menu('local_ignite_winner', ['userid' => $userid], '', 'id, place');
-        $entered = $DB->count_records_sql("SELECT COUNT(DISTINCT s.assignment) FROM {assign_submission} s
+        $embers = 0;
+        foreach ($DB->get_records('local_ignite_winner', ['userid' => $userid], '', 'id, cmid, place') as $row) {
+            $embers += self::prizes((int)$row->cmid)[(int)$row->place];
+        }
+        $entered = $DB->get_fieldset_sql("SELECT DISTINCT cm.id FROM {assign_submission} s
             JOIN {course_modules} cm ON cm.instance = s.assignment
             JOIN {modules} m ON m.id = cm.module AND m.name = 'assign'
             WHERE s.userid = ? AND s.latest = 1 AND s.status = 'submitted'
                 AND EXISTS (SELECT 1 FROM {local_ignite_winner} w WHERE w.cmid = cm.id AND w.timecreated >= s.timemodified)
                 AND NOT EXISTS (SELECT 1 FROM {local_ignite_winner} p WHERE p.cmid = cm.id AND p.userid = s.userid)", [$userid]);
-        return array_sum(array_map(static fn($place): int => self::PRIZES[$place], $places)) + self::ENTRY * $entered;
+        foreach ($entered as $cmid) {
+            $embers += self::prizes((int)$cmid)[0];
+        }
+        return $embers;
     }
 
     /** What staff choose from: every entry sent in for a Match, the best scores first once there are votes. */
@@ -125,17 +147,18 @@ final class hall {
                 JOIN {user} u ON u.id = s.userid AND u.deleted = 0
                 WHERE s.assignment = ? AND s.latest = 1 AND s.status = 'submitted' ORDER BY s.timemodified, s.id", [$cm->instance]) as $row) {
             $file = self::works($context, (int)$row->id)[0] ?? null;
+            $words = self::caption((int)$row->id);
             $shared = self::shared((int)$row->userid);
             $vote = $votes[$row->id] ?? null;
             $notes = [];
             if (!$shared) {
                 $notes[] = ['note' => get_string('hall_noshare', 'local_ignite')];
-            } else if (!$file) {
+            } else if (!$file && $words === '') {
                 $notes[] = ['note' => get_string('hall_nopicture', 'local_ignite')];
             }
             $entries[] = ['id' => (int)$row->id, 'name' => $row->firstname . ' ' . $row->lastname, 'notes' => $notes,
                 'votes' => $vote ? get_string('ballot_count', 'local_ignite', (object)$vote) : '', 'score' => $vote['score'] ?? -1,
-                'putup' => $voting && !$vote && $shared && $file, 'takedown' => $voting && $vote,
+                'putup' => $voting && !$vote && $shared && ($file || $words !== ''), 'words' => $words, 'takedown' => $voting && $vote,
                 'image' => $file ? \moodle_url::make_pluginfile_url($context->id, 'assignsubmission_file', 'submission_files',
                     (int)$row->id, $file->get_filepath(), $file->get_filename())->out(false) : '',
                 'open' => (new \moodle_url('/mod/assign/view.php', ['id' => $cm->id, 'action' => 'grader',
@@ -162,7 +185,8 @@ final class hall {
         $entry = self::entry($cm, $submissionid);
         $file = self::works(\context_module::instance($cm->id), $submissionid)[0] ?? null;
         $picture = $file ? self::small($file->get_content()) : null;
-        access::locked('hall', static function() use ($DB, $cm, $entry, $place, $picture) {
+        $words = self::caption($submissionid);
+        access::locked('hall', static function() use ($DB, $cm, $entry, $place, $picture, $words) {
             // One person to a place, and one place to a person.
             self::clear(['cmid' => $cm->id, 'place' => $place]);
             self::clear(['cmid' => $cm->id, 'userid' => $entry->userid]);
@@ -170,10 +194,32 @@ final class hall {
                 'title' => \core_text::substr(html_entity_decode(strip_tags(format_string($cm->name)), ENT_QUOTES), 0, 255),
                 'timecreated' => time()]);
             if ($picture !== null) {
-                get_file_storage()->create_file_from_string(['contextid' => \context_system::instance()->id, 'component' => 'local_ignite',
-                    'filearea' => 'winner', 'itemid' => $id, 'filepath' => '/', 'filename' => 'winner.jpg'], $picture);
+                self::keep('winner', $id, 'winner.jpg', $picture);
+            }
+            if ($words !== '') {
+                self::keep('winner', $id, self::WORDS, $words);
             }
         });
+    }
+
+    /** Keep a copy of part of an entry, for the wall or the vote: one of its pictures, or its words. */
+    public static function keep(string $area, int $id, string $name, string $content): void {
+        get_file_storage()->create_file_from_string(['contextid' => \context_system::instance()->id, 'component' => 'local_ignite',
+            'filearea' => $area, 'itemid' => $id, 'filepath' => '/', 'filename' => $name], $content);
+    }
+
+    /** The words kept that way, or nothing for an entry that is only a picture. */
+    public static function kept(string $area, int $id): string {
+        $file = get_file_storage()->get_file(\context_system::instance()->id, 'local_ignite', $area, $id, '/', self::WORDS);
+        return $file ? $file->get_content() : '';
+    }
+
+    /** What someone typed as their entry, such as a caption, as plain text. */
+    public static function caption(int $submissionid): string {
+        global $DB;
+        $typed = $DB->get_record('assignsubmission_onlinetext', ['submission' => $submissionid], 'id, onlinetext, onlineformat');
+        return $typed ? torchboard::plain(format_text($typed->onlinetext, $typed->onlineformat,
+            ['context' => \context_system::instance(), 'filter' => false])) : '';
     }
 
     /** Take places back, with the pictures on the wall: one place in a Match, or everything of someone whose account is erased. */

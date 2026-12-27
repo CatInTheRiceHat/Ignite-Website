@@ -32,10 +32,9 @@ final class torchboard {
         $staff = [];
         // Site administrators only: a manager may edit the front page too, but posting a Match is for the co-founders.
         if (is_siteadmin()) {
-            foreach (['assign' => 'torchboard_new', 'choice' => 'torchboard_newvote'] as $module => $label) {
-                $staff[] = ['label' => get_string($label, 'local_ignite'), 'url' => (new \moodle_url('/course/modedit.php',
-                    ['add' => $module, 'course' => SITEID, 'section' => 0, 'return' => 0]))->out(false)];
-            }
+            $staff = [['label' => get_string('torchboard_new', 'local_ignite'), 'url' => (new \moodle_url('/local/ignite/newmatch.php'))->out(false)],
+                ['label' => get_string('torchboard_newvote', 'local_ignite'), 'url' => (new \moodle_url('/course/modedit.php',
+                    ['add' => 'choice', 'course' => SITEID, 'section' => 0, 'return' => 0]))->out(false)]];
         }
         $facts = [];
         $crowned = $staff ? hall::crowned() : [];
@@ -44,7 +43,10 @@ final class torchboard {
                 // Beside a Match that has ended, staff have a link to pick its winner.
                 $facts[] = self::facts($cm) + ['pick' => $staff && hall::installed() ? [
                     'label' => get_string(isset($crowned[$cm->id]) ? 'hall_change' : 'hall_pick', 'local_ignite'),
-                    'url' => (new \moodle_url('/local/ignite/torchbearer.php', ['id' => $cm->id]))->out(false)] : false];
+                    'url' => (new \moodle_url('/local/ignite/torchbearer.php', ['id' => $cm->id]))->out(false)] : false,
+                    // On one that is still open, a link to change it.
+                    'edit' => $staff && $cm->modname === 'assign' ? ['label' => get_string('torchboard_edit', 'local_ignite'),
+                        'url' => (new \moodle_url('/local/ignite/newmatch.php', ['id' => $cm->id]))->out(false)] : false];
             }
         }
         return self::board($facts, $staff, time()) + hall::wall();
@@ -55,21 +57,13 @@ final class torchboard {
         global $DB, $USER;
         $record = $DB->get_record($cm->modname, ['id' => $cm->instance], '*', MUST_EXIST);
         $words = format_module_intro($cm->modname, $record, $cm->id);
-        $image = '';
-        foreach (get_file_storage()->get_area_files($cm->context->id, 'mod_' . $cm->modname, 'intro', 0, 'filename', false) as $file) {
-            if ($file->is_valid_image()) {
-                $image = \moodle_url::make_pluginfile_url($cm->context->id, 'mod_' . $cm->modname, 'intro', null,
-                    $file->get_filepath(), $file->get_filename())->out(false);
-                break;
-            }
-        }
         $vote = $cm->modname === 'choice';
         $stage = $vote ? '' : ballot::stage($record, (int)$cm->id);
         return ['id' => (int)$cm->id, 'vote' => $vote,
             // The template escapes what it prints, so names and words are handed over as plain text.
             'name' => html_entity_decode(strip_tags($cm->get_formatted_name()), ENT_QUOTES),
             ...self::words($words),
-            'image' => $image, 'url' => $cm->url->out(false),
+            'image' => self::cover($cm), 'url' => $cm->url->out(false), 'prizes' => $vote ? [] : hall::prizes((int)$cm->id),
             'opens' => (int)($vote ? $record->timeopen : $record->allowsubmissionsfromdate),
             'closes' => (int)($vote ? $record->timeclose : ($record->duedate ?: $record->cutoffdate)),
             'stage' => $stage, 'votecloses' => $stage === 'vote' ? ballot::closes($record, (int)$cm->id) : 0,
@@ -79,15 +73,34 @@ final class torchboard {
                     'latest' => 1, 'status' => 'submitted'])];
     }
 
+    /** The picture a Match is known by, the first one in its description, or nothing. */
+    public static function cover(\cm_info $cm): string {
+        $file = self::cover_file($cm->context->id, $cm->modname);
+        return $file ? \moodle_url::make_pluginfile_url($cm->context->id, 'mod_' . $cm->modname, 'intro', null,
+            $file->get_filepath(), $file->get_filename())->out(false) : '';
+    }
+
+    public static function cover_file(int $contextid, string $modname): ?\stored_file {
+        foreach (get_file_storage()->get_area_files($contextid, 'mod_' . $modname, 'intro', 0, 'filename', false) as $file) {
+            if ($file->is_valid_image()) {
+                return $file;
+            }
+        }
+        return null;
+    }
+
+    /** What some HTML says, on one line and without the tags. */
+    public static function plain(string $html): string {
+        return trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags(str_replace('<', ' <', $html)), ENT_QUOTES)));
+    }
+
     /**
      * A description as plain text for its card. What is underlined at the start of it, such as the season's theme, is handed over
      * on its own, so the card can underline it too.
      */
     public static function words(string $html): array {
-        $plain = static fn(string $part): string => trim(preg_replace('/\s+/u', ' ',
-            html_entity_decode(strip_tags(str_replace('<', ' <', $part)), ENT_QUOTES)));
-        $words = shorten_text($plain($html), 280);
-        $theme = preg_match('~<u>(.*?)</u>~isu', $html, $found) ? $plain($found[1]) : '';
+        $words = shorten_text(self::plain($html), 280);
+        $theme = preg_match('~<u>(.*?)</u>~isu', $html, $found) ? self::plain($found[1]) : '';
         return $theme !== '' && str_starts_with($words, $theme) ? ['theme' => $theme, 'words' => ltrim(substr($words, strlen($theme)))] :
             ['theme' => '', 'words' => $words];
     }
@@ -118,8 +131,8 @@ final class torchboard {
             $open[] = $fact + ['kind' => get_string('torchboard_kind_' . $kind, 'local_ignite'),
                 'when' => $soon ? self::text('torchboard_opens', $fact['opens']) : ($fact['closes'] ?
                     self::text($fact['vote'] ? 'torchboard_votedue' : 'torchboard_due', $fact['closes']) : get_string('torchboard_always', 'local_ignite')),
-                // Every Match has the same prizes. A vote has none.
-                'prize' => $fact['vote'] ? '' : get_string('torchboard_prize', 'local_ignite', (object)['least' => hall::ENTRY, 'most' => max(hall::PRIZES)]),
+                // A vote has no prizes.
+                'prize' => $fact['vote'] ? '' : get_string('torchboard_prize', 'local_ignite', (object)['least' => min($fact['prizes']), 'most' => max($fact['prizes'])]),
                 'status' => $fact['done'] ? get_string($fact['vote'] ? 'torchboard_voted' : 'torchboard_entered', 'local_ignite') : '',
                 'action' => get_string('torchboard_' . $action, 'local_ignite'), 'quiet' => $soon || $fact['done'],
                 'order' => [$fact['vote'] ? 0 : ($soon ? 2 : 1), $soon ? $fact['opens'] : ($fact['closes'] ?: PHP_INT_MAX), $fact['id']]];
@@ -153,7 +166,7 @@ final class torchboard {
                 get_string($fact['stage'] === 'soon' ? 'ballot_soon' : 'ballot_counting', 'local_ignite'), 'prize' => '',
             'status' => $fact['voted'] ? get_string('torchboard_voted', 'local_ignite') : '',
             'action' => get_string($on ? ($fact['voted'] ? 'torchboard_myvote' : 'torchboard_vote') : 'torchboard_look', 'local_ignite'),
-            'quiet' => !$on || $fact['voted'], 'staffpick' => $fact['pick'], 'order' => [0, $fact['closes'], $fact['id']],
+            'quiet' => !$on || $fact['voted'], 'staffpick' => $fact['pick'], 'edit' => false, 'order' => [0, $fact['closes'], $fact['id']],
             'url' => $on ? (new \moodle_url('/local/ignite/ballot.php', ['id' => $fact['id']]))->out(false) : $fact['url']] + $fact;
     }
 
@@ -162,7 +175,10 @@ final class torchboard {
      * A long line can only break before the "at", so the day and the hour each stay whole.
      */
     private static function text(string $id, int $time): string {
-        $when = userdate($time, get_string('torchboard_date', 'local_ignite'), campfire::TIMEZONE) . ' PT';
-        return get_string($id, 'local_ignite', str_replace([' ', "\u{A0}at\u{A0}"], ["\u{A0}", " at\u{A0}"], $when));
+        return get_string($id, 'local_ignite', str_replace([' ', "\u{A0}at\u{A0}"], ["\u{A0}", " at\u{A0}"], self::date($time)));
+    }
+
+    public static function date(int $time): string {
+        return userdate($time, get_string('torchboard_date', 'local_ignite'), campfire::TIMEZONE) . ' PT';
     }
 }
