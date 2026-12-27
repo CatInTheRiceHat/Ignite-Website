@@ -25,6 +25,8 @@ if ($hassiteconfig) {
             $name('grading'), $name('grading_desc'), 0));
         $settings->add(new admin_setting_configcheckbox('local_ignite_sol/moderation',
             $name('moderation'), $name('moderation_desc'), 0));
+        $settings->add(new admin_setting_configcheckbox('local_ignite_sol/answers',
+            $name('answers'), $name('answers_desc'), 0));
         $settings->add(new admin_setting_configcheckbox('local_ignite_sol/pastchats',
             $name('pastchats'), $name('pastchats_desc'), 0));
         $settings->add(new admin_setting_configcheckbox('local_ignite_sol/progress',

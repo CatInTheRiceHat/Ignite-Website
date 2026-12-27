@@ -115,7 +115,7 @@
     // A person's picture, or their initials when they have none.
     function face(person, small) {
         var size = small ? '32' : '40';
-        return person.picture ? el('img', {'class': 'ignite-comments-face', src: person.picture, alt: '', width: size, height: size, loading: 'lazy'})
+        return person.picture ? el('img', {'class': 'ignite-comments-face' + (person.solto ? ' ignite-comments-sol' : ''), src: person.picture, alt: '', width: size, height: size, loading: 'lazy'})
             : el('span', {'class': 'ignite-comments-face', 'aria-hidden': 'true', text: person.initials || ''});
     }
 
@@ -167,8 +167,26 @@
         return vote;
     }
 
+    // Sol's answers to one comment, among the replies of its thread. They go when the comment goes or changes.
+    function answersTo(node, c) {
+        var thread = node.closest('.ignite-comments-thread');
+        return Array.prototype.filter.call(thread ? thread.querySelectorAll('.ignite-comments-item') : [], function (item) {
+            return item.comment && item.comment.solto === c.id;
+        });
+    }
+    function unanswer(node, c) {
+        answersTo(node, c).forEach(function (item) {
+            item.parentNode.parentNode.removeChild(item.parentNode);
+        });
+    }
+    function showAnswer(node, answer) {
+        unanswer(node, {id: answer.solto});
+        node.closest('.ignite-comments-thread').querySelector('.ignite-comments-replies').appendChild(el('li', {}, [commentNode(answer)]));
+    }
+
     // Take a comment off the page. The last reply under a deleted comment takes that empty place with it.
     function drop(node, c) {
+        unanswer(node, c);
         var item = node.parentNode;
         var replies = c.parent ? item.parentNode : null;
         item.parentNode.removeChild(item);
@@ -189,6 +207,7 @@
             yes.disabled = true;
             call('local_ignite_comments_remove', {id: c.id}).then(function (result) {
                 if (result.kept) {
+                    unanswer(node, c);
                     c.state = 'deleted';
                     delete state.waiting[c.id];
                     fill(node, c);
@@ -236,6 +255,9 @@
             return (part === words || part.classList.contains('ignite-comments-actions')) && !part.hidden;
         });
         var form = composer(c.parent, function (changed) {
+            if (changed.content !== c.content) {
+                unanswer(node, c);
+            }
             fill(node, changed);
             status.textContent = changed.state === 'held' ? T.held : T.saved;
         }, function () {
@@ -288,7 +310,7 @@
             el('p', {'class': 'ignite-comments-meta'}, [
                 el('strong', {text: c.author}),
                 // A person's own tag, such as Co-Founder, stands out more than the team's.
-                c.tag || c.staff ? el('span', {'class': 'ignite-comments-staff' + (c.tag ? ' ignite-comments-own' : ''), text: c.tag || T.staff}) : null,
+                c.solto ? el('span', {'class': 'ignite-comments-staff', text: T.ai}) : c.tag || c.staff ? el('span', {'class': 'ignite-comments-staff' + (c.tag ? ' ignite-comments-own' : ''), text: c.tag || T.staff}) : null,
                 el('time', {datetime: new Date(c.time * 1000).toISOString(), title: c.date, text: ago(c.time) || c.date}),
                 c.edited ? el('span', {'class': 'ignite-comments-edited', text: T.edited}) : null
             ]),
@@ -383,7 +405,8 @@
         return form;
     }
 
-    // A comment Sol is still reading: ask every 20 seconds, for five minutes, whether it has been settled.
+    // A comment Sol is still reading: ask every 20 seconds, for five minutes, whether it has been settled. Where Sol answers
+    // comments, ask for five minutes more whether the answer is there.
     function watch(node, c) {
         state.waiting[c.id] = {node: node, comment: c, tries: 0};
         tick();
@@ -419,8 +442,12 @@
                     }
                     if (!found[id]) {
                         drop(entry.node, entry.comment);
-                    } else if (found[id].state !== 'held') {
-                        delete state.waiting[id];
+                    } else if (found[id].state !== entry.comment.state) {
+                        if (found[id].state === 'visible' && data.answers) {
+                            entry.tries = 0;
+                        } else {
+                            delete state.waiting[id];
+                        }
                         entry.comment.state = found[id].state;
                         entry.comment.reason = found[id].reason;
                         entry.comment.canreply = found[id].state === 'visible' && !entry.comment.parent && data.canpost;
@@ -428,6 +455,11 @@
                         entry.comment.canedit = !!data.canpost;
                         fill(entry.node, entry.comment);
                         status.textContent = found[id].state === 'visible' ? T.approved : T.hidden + ' ' + found[id].reason;
+                    }
+                    if (found[id] && found[id].state === 'visible' && found[id].answer) {
+                        delete state.waiting[id];
+                        showAnswer(entry.node, found[id].answer);
+                        status.textContent = T.answered;
                     }
                 });
                 tried();
@@ -500,7 +532,7 @@
             tidy();
         }, null));
         if (data.checked) {
-            root.appendChild(el('p', {'class': 'ignite-comments-hint', text: T.checked}));
+            root.appendChild(el('p', {'class': 'ignite-comments-hint', text: data.answers ? T.answers : T.checked}));
         }
     }
     root.appendChild(status);

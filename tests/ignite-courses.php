@@ -195,8 +195,8 @@ namespace {
         $visited['stops'][0]['here'] && $visited['stops'][0]['heretext'] === 'You Were Here' &&
         !in_array(true, array_merge(array_column($visited['stops'], 'litin'), array_column($visited['stops'], 'litout')), true),
         'Without tracking the stops start where the learner last was and nothing is lit, because nothing is proved');
-    check($visited['progress'] === '' && array_unique(array_column($visited['stops'], 'state')) === ['open'] &&
-        $visited['stops'][0]['note'] === '4 activities', 'Without tracking each stop just says how much is in it');
+    check($visited['progress'] === '22 activities' && array_unique(array_column($visited['stops'], 'state')) === ['open'] &&
+        $visited['stops'][0]['note'] === '4 activities', 'Without tracking the card and each stop just say how much there is');
     check($visited['teachers'] === [['name' => 'Anisa Chandra']] && $visited['hasteachers'], 'A course lists its teachers');
     $unvisited = $panel(course(34, 'Social Impact and Project Development', ['next' => ['url' => '#first', 'name' => 'Week #0 Reader', 'cmid' => $impact[0]['cmids'][0]]]),
         $impactfacts, $art('Project and Nonprofit Building.webp'), $impact, null);
@@ -295,6 +295,18 @@ namespace {
         !str_contains($none, 'ignite-trail'),
         'A learner with no courses gets the first-course card, with its picture and a button to the course list');
     check(is_file($plugin . '/pix/first-course.jpg'), 'The first-course card has its picture in the plugin');
+    check(str_contains($none, '<section class="ignite-courses is-first" aria-labelledby="ignite-course-first">') && !str_contains($none, 'ignite-courses__head') &&
+        str_contains($html, '<section class="ignite-courses" aria-labelledby="ignite-courses-title">') && str_contains($html, 'ignite-courses__head'),
+        'The first-course card stands on its own, and a learner’s courses keep their heading');
+    $GLOBALS['OUTPUT'] = new class { public function render_from_template(string $name, array $data): string { return $name . ':' . ($data['first']['name'] ?? ''); } };
+    \local_ignite\my_courses::$handed = ['first' => \local_ignite\my_courses::first('cover.jpg', '#catalog'), 'courses' => []];
+    check(\local_ignite\my_courses::top() === 'local_ignite/my_courses:Add Your First Course' && \local_ignite\my_courses::$handed === [],
+        'The first-course card is drawn at the top of Home, and only there');
+    \local_ignite\my_courses::$handed = ['first' => false, 'courses' => [$midway]];
+    check(\local_ignite\my_courses::top() === '' && \local_ignite\my_courses::$handed['courses'] === [$midway], 'A learner’s courses stay at the end of Home');
+    \local_ignite\my_courses::$handed = [];
+    check((bool)preg_match('/content->text = \\\\local_ignite\\\\my_courses::top\(\) \./', file_get_contents(dirname($plugin, 2) . '/blocks/ignite/block_ignite.php')),
+        'The Ignite block puts that card before everything else on Home');
     $staffed = mustache($template, [['title' => 'Your Courses', 'catalogurl' => '#catalog', 'cataloglabel' => 'Explore Courses', 'courses' => [],
         'first' => \local_ignite\my_courses::first('cover.jpg', '#catalog', [['label' => 'Manage courses', 'url' => '#manage'], ['label' => 'Create course', 'url' => '#create']])]]);
     check(str_contains($staffed, '<a class="ignite-course__go is-quiet" href="#manage">Manage courses</a>') &&

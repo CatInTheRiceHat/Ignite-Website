@@ -35,13 +35,13 @@
     <TABLE NAME="local_ignite_sol_work" COMMENT="Handed-in work and forum posts that Sol checks, with its result. The student's own words stay in the assignment or forum.">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
-        <FIELD NAME="kind" TYPE="char" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="assign or forum"/>
-        <FIELD NAME="itemid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="assign_submission.id or forum_posts.id"/>
+        <FIELD NAME="kind" TYPE="char" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="assign, forum, spark, comment (the check of one) or answer (Sol's answer to one)"/>
+        <FIELD NAME="itemid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="assign_submission.id, forum_posts.id or local_ignite_comments.id"/>
         <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
         <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
         <FIELD NAME="cmid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
         <FIELD NAME="state" TYPE="char" LENGTH="10" NOTNULL="true" DEFAULT="queued" SEQUENCE="false" COMMENT="queued, done, or review when a person is needed"/>
-        <FIELD NAME="verdict" TYPE="char" LENGTH="12" NOTNULL="true" SEQUENCE="false" COMMENT="complete, revise, approve, or empty"/>
+        <FIELD NAME="verdict" TYPE="char" LENGTH="12" NOTNULL="true" SEQUENCE="false" COMMENT="complete, revise, approve, answer, person, skip, or empty"/>
         <FIELD NAME="note" TYPE="char" LENGTH="20" NOTNULL="true" SEQUENCE="false" COMMENT="Why a person is needed, or why nothing was done"/>
         <FIELD NAME="feedback" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="What Sol told the student"/>
         <FIELD NAME="concern" TYPE="char" LENGTH="10" NOTNULL="true" DEFAULT="none" SEQUENCE="false"/>

@@ -6,7 +6,8 @@ namespace local_ignite_sol;
 defined('MOODLE_INTERNAL') || die();
 
 /**
- * The queue of things Sol checks without a student waiting: handed-in work and forum posts. Moodle's task runner does
+ * The queue of things Sol does without a student waiting: checking handed-in work, forum posts and comments, and
+ * answering comments. Moodle's task runner does
  * each check, so a slow or absent Sol service never holds up a student's page.
  */
 final class work {
@@ -17,11 +18,16 @@ final class work {
     /** Seconds to wait before each further try. */
     private const WAITS = [60, 300, 900];
 
-    /** Whether Sol does this job ('grading' or 'moderation') in a course, or reads the high school forum ('community'), which belongs to no course. */
+    /** Whether Sol does this job ('grading', 'moderation' or 'answers') in a course, or reads the high school forum ('community'), which belongs to no course. */
     public static function enabled(string $job, int $courseid): bool {
         if ($job === 'community') {
             return get_config('local_ignite_sol', 'enabled') && class_exists(\local_ignite_forum\board::class)
                 && \local_ignite_forum\board::enabled() && !access::missing(false);
+        }
+        // Sol answers only comments it has checked, so that nobody unsafe gets a public reply from it.
+        if ($job === 'answers' && (!self::enabled('moderation', $courseid) || !method_exists(\local_ignite_comments\thread::class, 'answer')
+                || !\local_ignite_comments\thread::enabled())) {
+            return false;
         }
         return get_config('local_ignite_sol', 'enabled') && get_config('local_ignite_sol', $job)
             && in_array($courseid, access::courses(), true) && !access::missing(false);
@@ -103,8 +109,9 @@ final class work {
             self::settle($work, self::person('service'));
             return;
         }
-        if (!self::enabled(['assign' => 'grading', 'spark' => 'community'][$work->kind] ?? 'moderation', (int)$work->courseid)) {
-            self::settle($work, self::person('off'));
+        if (!self::enabled(['assign' => 'grading', 'spark' => 'community', 'answer' => 'answers'][$work->kind] ?? 'moderation', (int)$work->courseid)) {
+            // A comment nobody answers holds nobody up, so switching answers off leaves staff no list to clear.
+            self::settle($work, $work->kind === 'answer' ? ['state' => 'done', 'note' => 'off'] : self::person('off'));
             return;
         }
         // The monthly budget is a hard stop. What is waiting goes to people until it is raised or the month ends.
@@ -116,6 +123,7 @@ final class work {
             $result = match ($work->kind) {
                 'assign' => grading::check($work),
                 'comment' => moderation::comment($work),
+                'answer' => answering::check($work),
                 'spark' => \local_ignite_forum\check::run($work),
                 default => moderation::check($work),
             };

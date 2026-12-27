@@ -23,6 +23,7 @@ final class shape {
             'initials' => new external_value(PARAM_RAW, 'The writer\'s initials, for when there is no picture'),
             'staff' => new external_value(PARAM_BOOL, 'Written by staff'),
             'tag' => new external_value(PARAM_RAW, 'The writer\'s own tag, such as Co-Founder, as plain text, or empty', VALUE_OPTIONAL),
+            'solto' => new external_value(PARAM_INT, 'For a reply by Sol, the AI helper: the comment it answers. 0 for a person\'s', VALUE_OPTIONAL),
             'mine' => new external_value(PARAM_BOOL, 'Written by the signed-in person'),
             'time' => new external_value(PARAM_INT, 'When it was written'),
             'date' => new external_value(PARAM_RAW, 'The same moment, written out'),

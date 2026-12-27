@@ -16,7 +16,7 @@ final class states extends external_api {
     public static function execute_parameters(): external_function_parameters {
         return new external_function_parameters([
             'contextid' => new external_value(PARAM_INT, 'The activity'),
-            'ids' => new external_multiple_structure(new external_value(PARAM_INT, 'Comment ID'), 'The person\'s own comments that were waiting'),
+            'ids' => new external_multiple_structure(new external_value(PARAM_INT, 'Comment ID'), 'The person\'s own comments that are waiting for a check or an answer'),
         ]);
     }
 
@@ -25,7 +25,7 @@ final class states extends external_api {
         $context = shape::context($params['contextid']);
         self::validate_context($context);
         thread::require_view($context);
-        return thread::states($params['ids']);
+        return thread::states($params['ids'], $context);
     }
 
     public static function execute_returns(): external_multiple_structure {
@@ -33,6 +33,7 @@ final class states extends external_api {
             'id' => new external_value(PARAM_INT, 'Comment ID'),
             'state' => new external_value(PARAM_ALPHA, 'visible, held or hidden'),
             'reason' => new external_value(PARAM_RAW, 'Why it is kept from classmates, as plain text'),
+            'answer' => shape::comment(false, VALUE_OPTIONAL),
         ]), 'The ones that still exist');
     }
 }

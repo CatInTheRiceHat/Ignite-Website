@@ -10,6 +10,7 @@ $string['ignite_comments:manage'] = 'See waiting and hidden comments, and delete
 $string['notavailable'] = 'Comments are not available here.';
 $string['gone'] = 'That comment is no longer there.';
 $string['someone'] = 'Someone';
+$string['sol'] = 'Sol';
 
 // Settings.
 $string['enabled'] = 'Switch Comments On';
@@ -25,6 +26,9 @@ $string['ui_label'] = 'Your Question or Comment';
 $string['ui_placeholder'] = 'Ask a question or share a thought about this page';
 $string['ui_post'] = 'Post';
 $string['ui_checked'] = 'Sol, Ignite\'s AI helper, reads each comment before classmates see it.';
+$string['ui_answers'] = 'Sol, Ignite\'s AI helper, reads each comment before classmates see it, and answers when it can. Sol can be wrong.';
+$string['ui_answered'] = 'Sol answered your comment.';
+$string['ui_ai'] = 'AI Helper';
 $string['ui_reply'] = 'Reply';
 $string['ui_reply_label'] = 'Your Reply';
 $string['ui_reply_post'] = 'Post Reply';

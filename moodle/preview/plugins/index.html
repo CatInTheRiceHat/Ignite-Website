@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ignite plugins preview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&amp;family=Poppins:wght@600;700&amp;family=Rammetto+One&amp;display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        body { margin: 0; background: #fff; color: #1A1A2E; font: 400 1.0625rem/1.5 Nunito, system-ui, sans-serif; }
+        main { max-width: 72rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+        h1 { margin: 0; font: 400 clamp(1.8rem, 4vw, 2.5rem)/1.2 "Rammetto One", Poppins, sans-serif; }
+        h2 { margin: 0; color: #F07B2A; font: 700 1.6rem/1.25 Poppins, sans-serif; }
+        h3 { margin: 0 0 .75rem; font: 600 1.0625rem/1.4 Poppins, sans-serif; }
+        p { margin: 0; }
+        .lead { max-width: 44rem; margin-top: .6rem; color: #4A4A5E; }
+        section { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid #EFDBC9; }
+        section > p { margin-top: .25rem; color: #4A4A5E; }
+        .merge { display: grid; grid-template-columns: 18rem minmax(0, 1fr); gap: 2rem; margin-top: 1.5rem; }
+        ul { margin: 0; padding: 0; list-style: none; }
+        .old li { padding: .7rem 0; border-top: 1px solid #EFDBC9; }
+        .old li:last-child { border-bottom: 1px solid #EFDBC9; }
+        .old strong, .stay dt { display: block; font-weight: 700; }
+        .old span, .stay dd { color: #4A4A5E; font-size: 1rem; }
+        .page { padding: 1.5rem; border: 1px solid #EFDBC9; border-radius: 12px; background: #FFF8F0; }
+        fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+        fieldset + fieldset { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid #EFDBC9; }
+        legend { float: left; width: 100%; margin-bottom: .5rem; padding: 0; font: 600 1.125rem/1.4 Poppins, sans-serif; }
+        .set { clear: both; display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: .25rem 1.5rem; padding: .6rem 0; }
+        .set-name { font-weight: 700; }
+        .set p { color: #4A4A5E; font-size: 1rem; }
+        .set-check { display: flex; align-items: center; min-height: 1.6rem; }
+        input[type="checkbox"] { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: #F07B2A; }
+        input[type="text"], textarea { display: block; width: 100%; max-width: 28rem; margin-bottom: .25rem; padding: .45rem .65rem; border: 1px solid #9A8A7C; border-radius: 8px; background: #fff; color: inherit; font: inherit; }
+        .open { margin-bottom: .25rem; padding: .5rem 1.1rem; border: 0; border-radius: 10px; background: #F07B2A; color: #fff; font: 700 1.0625rem/1.4 Nunito, sans-serif; cursor: pointer; }
+        .open:hover { background: #D46A20; }
+        :focus-visible { outline: 3px solid #1A1A2E; outline-offset: 2px; }
+        .stay { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2rem; margin: 1.25rem 0 0; }
+        .stay dd { margin: 0; }
+        @media (max-width: 860px) { .merge { grid-template-columns: minmax(0, 1fr); } }
+        @media (max-width: 600px) { .set, .stay { grid-template-columns: minmax(0, 1fr); } .page { padding: 1.1rem; } }
+    </style>
+</head>
+<body>
+    <!-- A picture of the idea only. Nothing on this page is connected to Moodle, and no plugin has been merged. -->
+    <main>
+        <h1>14 Plugins Become 9</h1>
+        <p class="lead">Eight plugins that do similar jobs fit into three. This is what each settings page could look like. A check means yes and a blank box means no. The boxes match what was on in the Hub on December 27, 2026.</p>
+
+        <section aria-labelledby="sign-up">
+            <h2 id="sign-up">Ignite Sign-Up</h2>
+            <p>All four decide who gets an account and who can sign in.</p>
+            <div class="merge">
+                <div class="old">
+                    <h3>Now: 4 Plugins</h3>
+                    <ul><li><strong>Ignite Sign-Up</strong><span>Sign-up, Google and Microsoft, Finish Your Account</span></li><li><strong>Ignite Shared Email Sign-In</strong><span>Siblings who share a parent’s email</span></li><li><strong>Ignite Launch Gate</strong><span>Staff only before launch</span></li><li><strong>Ignite Staff Imports</strong><span>Staff accounts from a CSV upload</span></li></ul>
+                </div>
+                <div>
+                    <h3>After: One Settings Page</h3>
+                    <form class="page" onsubmit="return false">
+                        <fieldset><legend>New Accounts</legend><div class="set"><label class="set-name" for="s1">Create Accounts With Confirmation Email</label><div><span class="set-check"><input type="checkbox" id="s1" aria-describedby="s1d" checked></span><p id="s1d">New sign-ups click a link we email them. Unchecked, the account is ready straight away.</p></div></div><div class="set"><label class="set-name" for="s2">Ask Earlier Sign-Ups for Missing Details</label><div><span class="set-check"><input type="checkbox" id="s2" aria-describedby="s2d" checked></span><p id="s2d">Anyone who left out Grade or School is asked for it after signing in.</p></div></div><div class="set"><label class="set-name" for="s3">Page After a Finished Sign-Up</label><div><input type="text" id="s3" value="https://ignitefindyourfire.org/confirmation" aria-describedby="s3d"><p id="s3d">Google Ads counts sign-ups on this page.</p></div></div></fieldset>
+                        <fieldset><legend>Signing In</legend><div class="set"><label class="set-name" for="s4">Sign In by Email When Accounts Share an Address</label><div><span class="set-check"><input type="checkbox" id="s4" aria-describedby="s4d" checked></span><p id="s4d">The password decides which sibling’s account opens.</p></div></div><div class="set"><label class="set-name" for="s5">Only Staff Can Sign In Before Launch</label><div><span class="set-check"><input type="checkbox" id="s5" aria-describedby="s5d" checked></span><p id="s5d">Students are told when the Hub opens.</p></div></div></fieldset>
+                        <fieldset><legend>Staff Accounts</legend><div class="set"><label class="set-name" for="s6">Default Staff Uploads to Course Developer</label><div><span class="set-check"><input type="checkbox" id="s6" aria-describedby="s6d" checked></span><p id="s6d">For CSV rows that name no role, course, category or cohort.</p></div></div><div class="set"><label class="set-name" for="s7">Connect Repeat Sign-Ups to Unused Accounts</label><div><span class="set-check"><input type="checkbox" id="s7" aria-describedby="s7d"></span><p id="s7d">Matches a new sign-up to a staff-made account by name only.</p></div></div></fieldset>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section aria-labelledby="emails">
+            <h2 id="emails">Ignite Emails</h2>
+            <p>One makes emails and the other sends them.</p>
+            <div class="merge">
+                <div class="old">
+                    <h3>Now: 2 Plugins</h3>
+                    <ul><li><strong>Ignite Email Studio</strong><span>Where emails are designed</span></li><li><strong>Ignite Welcome Emails</strong><span>Welcome emails and the Finish Your Account reminder</span></li></ul>
+                </div>
+                <div>
+                    <h3>After: One Settings Page</h3>
+                    <form class="page" onsubmit="return false">
+                        <fieldset><legend>Design</legend><div class="set"><span class="set-name">Email Studio</span><div><button type="button" class="open">Open Email Studio</button><p id="s8d">Templates and pictures shared by the team.</p></div></div></fieldset>
+                        <fieldset><legend>Automatic Emails</legend><div class="set"><label class="set-name" for="s9">Send the Welcome Emails</label><div><span class="set-check"><input type="checkbox" id="s9" aria-describedby="s9d" checked></span><p id="s9d">One to the student and one to their parent, the first time the student is let in.</p></div></div><div class="set"><label class="set-name" for="s10">Send the Finish Your Account Email</label><div><span class="set-check"><input type="checkbox" id="s10" aria-describedby="s10d" checked></span><p id="s10d">One reminder, a day after a Google or Microsoft sign-up that stopped halfway.</p></div></div></fieldset>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section aria-labelledby="discussions">
+            <h2 id="discussions">Ignite Discussions</h2>
+            <p>Both let students post, reply and vote, and Sol checks both.</p>
+            <div class="merge">
+                <div class="old">
+                    <h3>Now: 2 Plugins</h3>
+                    <ul><li><strong>Ignite Comments</strong><span>Questions and Comments under each activity</span></li><li><strong>Ignite Forum</strong><span>The forum on the Campfire page</span></li></ul>
+                </div>
+                <div>
+                    <h3>After: One Settings Page</h3>
+                    <form class="page" onsubmit="return false">
+                        <fieldset><legend>Comments Under Activities</legend><div class="set"><label class="set-name" for="s11">Switch Comments On</label><div><span class="set-check"><input type="checkbox" id="s11" aria-describedby="s11d" checked></span><p id="s11d">Students in a course can ask, reply and upvote.</p></div></div><div class="set"><label class="set-name" for="s12">Activities Without Comments</label><div><input type="text" id="s12" value="Forum, Quiz" aria-describedby="s12d"><p id="s12d">Kinds of activity that get no comments.</p></div></div></fieldset>
+                        <fieldset><legend>Campfire Forum</legend><div class="set"><label class="set-name" for="s13">Switch the Campfire Forum On</label><div><span class="set-check"><input type="checkbox" id="s13" aria-describedby="s13d" checked></span><p id="s13d">High school and college students each get their own.</p></div></div><div class="set"><label class="set-name" for="s14">Emails to Adults</label><div><span class="set-check"><input type="checkbox" id="s14" aria-describedby="s14d" checked></span><p id="s14d">An email when something serious is posted, then reminders.</p></div></div><div class="set"><label class="set-name" for="s15">Other Adults to Email</label><div><textarea id="s15" rows="3" aria-describedby="s15d"></textarea><p id="s15d">Usernames, one on each line.</p></div></div></fieldset>
+                        <fieldset><legend>Both</legend><div class="set"><label class="set-name" for="s16">Tags for People</label><div><textarea id="s16" rows="3" aria-describedby="s16d"></textarea><p id="s16d">Such as Co-Founder. One person on each line.</p></div></div></fieldset>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section aria-labelledby="stay">
+            <h2 id="stay">Staying As They Are</h2>
+            <dl class="stay"><div><dt>Ignite</dt><dd>Home, Courses, Campfire, Matches and the Shop. It is already the big one.</dd></div><div><dt>Ignite Sol</dt><dd>Chat, marking and post checks. Nothing else does this.</dd></div><div><dt>Ignite Sol Avatars</dt><dd>Profile pictures and hats.</dd></div><div><dt>Ignite Welcome</dt><dd>The welcome screen and tour on Home.</dd></div><div><dt>Ignite Learner Dashboard</dt><dd>Has to be separate: Moodle needs blocks in their own plugin.</dd></div><div><dt>Ignite Markdown</dt><dd>Has to be separate: Moodle needs editor tools in their own plugin.</dd></div></dl>
+        </section>
+    </main>
+</body>
+</html>

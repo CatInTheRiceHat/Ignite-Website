@@ -116,6 +116,11 @@ final class thread {
         return class_exists(\local_ignite_sol\work::class) && \local_ignite_sol\work::enabled('moderation', $courseid);
     }
 
+    /** Whether Sol answers the comments it has checked in a course. */
+    public static function answered(int $courseid): bool {
+        return class_exists(\local_ignite_sol\answering::class) && \local_ignite_sol\work::enabled('answers', $courseid);
+    }
+
     /**
      * The condition for "this person may see the comment". Classmates see what is visible. The writer also sees their
      * own while it waits or after it was kept back. Staff see everything.
@@ -165,7 +170,7 @@ final class thread {
 
     /** Comments as the page script shows them: with the writer's name and picture, and what this person may do. */
     private static function dress(array $rows, \context_module $context): array {
-        global $DB, $USER;
+        global $DB, $OUTPUT, $USER;
         if (!$rows) {
             return [];
         }
@@ -182,6 +187,8 @@ final class thread {
         $dressed = [];
         foreach ($rows as $id => $row) {
             $gone = $row->state === 'deleted';
+            // Sol has no account, so what it wrote carries its own name and picture.
+            $sol = (int)($row->solto ?? 0) > 0;
             $author = $authors[$row->userid] ?? null;
             $mine = !$gone && (int)$row->userid === (int)$USER->id;
             $dressed[$id] = [
@@ -191,14 +198,16 @@ final class thread {
                 'content' => $gone ? '' : (string)$row->content,
                 // Only the writer and staff are ever given a hidden comment, so only they read why.
                 'reason' => $row->state === 'hidden' ? (string)$row->reason : '',
-                'author' => $gone ? '' : ($author ? fullname($author) : get_string('someone', 'local_ignite_comments')),
+                'author' => $gone ? '' : ($sol ? get_string('sol', 'local_ignite_comments') : ($author ? fullname($author) : get_string('someone', 'local_ignite_comments'))),
                 // Someone with no picture of their own gets their initials, as in the rest of the site.
-                'picture' => !$gone && $author && (int)$author->picture > 0 ? self::picture($author) : '',
+                'picture' => $sol ? $OUTPUT->image_url('sol', 'local_ignite_sol')->out(false)
+                    : (!$gone && $author && (int)$author->picture > 0 ? self::picture($author) : ''),
                 'initials' => !$gone && $author ? \core_user::get_initials($author) : '',
                 // The team tag: for staff of this activity when they wrote it, and for course developers wherever they write.
                 'staff' => !$gone && ((bool)$row->staff || isset($developers[(int)$row->userid])),
                 // Their own tag when the setting gives them one. Without one, staff show the team tag.
                 'tag' => !$gone && $author ? ($tags[mb_strtolower((string)$author->username, 'UTF-8')] ?? '') : '',
+                'solto' => (int)($row->solto ?? 0),
                 'mine' => $mine,
                 'time' => (int)$row->timecreated,
                 'date' => userdate($row->timecreated, get_string('strftimedatetimeshort', 'langconfig')),
@@ -278,7 +287,7 @@ final class thread {
         $id = (int)$DB->insert_record('local_ignite_comments', (object)['cmid' => (int)$cm->id, 'courseid' => (int)$cm->course,
             'userid' => (int)$USER->id, 'parent' => $parentid, 'content' => $content, 'state' => $checked ? 'held' : 'visible',
             'reason' => null, 'staff' => (int)$staff, 'votes' => 0, 'timecreated' => $now, 'timemodified' => $now,
-            'timeedited' => 0, 'edits' => 0]);
+            'timeedited' => 0, 'edits' => 0, 'solto' => 0]);
         if ($checked) {
             \local_ignite_sol\work::queue('comment', $id, (int)$USER->id, (int)$cm->course, (int)$cm->id);
         }
@@ -333,6 +342,8 @@ final class thread {
         $transaction = $DB->start_delegated_transaction();
         $DB->update_record('local_ignite_comments', (object)['id' => $id, 'content' => $content, 'state' => $checked ? 'held' : 'visible',
             'reason' => null, 'staff' => (int)$staff, 'timemodified' => $now, 'timeedited' => $now, 'edits' => $run + 1]);
+        // Sol's answer was to the words as they were. It answers the new ones once it has checked them.
+        self::unanswer($comment);
         if ($checked) {
             \local_ignite_sol\work::queue('comment', $id, (int)$USER->id, (int)$cm->course, (int)$cm->id);
         }
@@ -383,6 +394,8 @@ final class thread {
      */
     public static function erase(\stdClass $comment): bool {
         global $DB;
+        // What Sol answered goes with the comment it answered.
+        self::unanswer($comment);
         $DB->delete_records('local_ignite_comments_vote', ['commentid' => $comment->id]);
         if (!(int)$comment->parent && $DB->record_exists('local_ignite_comments', ['parent' => $comment->id])) {
             $DB->update_record('local_ignite_comments', (object)['id' => $comment->id, 'userid' => 0, 'content' => null,
@@ -397,19 +410,84 @@ final class thread {
         return false;
     }
 
-    /** Where the signed-in person's own comments stand, for the page that is waiting to hear about a check. */
-    public static function states(array $ids): array {
+    /**
+     * Put Sol's answer in a comment's thread, in place of any earlier answer to the same comment. Returns false when the
+     * comment is no longer there for classmates to see, and then nothing is posted.
+     */
+    public static function answer(int $id, string $words): bool {
+        global $DB;
+        $comment = $DB->get_record('local_ignite_comments', ['id' => $id, 'state' => 'visible']);
+        $words = trim(mb_substr(self::clean($words), 0, self::MAX, 'UTF-8'));
+        if (!$comment || (int)$comment->solto || $words === '') {
+            return false;
+        }
+        $now = time();
+        $transaction = $DB->start_delegated_transaction();
+        self::unanswer($comment);
+        $DB->insert_record('local_ignite_comments', (object)['cmid' => (int)$comment->cmid, 'courseid' => (int)$comment->courseid,
+            'userid' => 0, 'parent' => (int)$comment->parent ?: (int)$comment->id, 'content' => $words, 'state' => 'visible',
+            'reason' => null, 'staff' => 0, 'votes' => 0, 'timecreated' => $now, 'timemodified' => $now, 'timeedited' => 0,
+            'edits' => 0, 'solto' => (int)$comment->id]);
+        $transaction->allow_commit();
+        return true;
+    }
+
+    /** Take away Sol's answer to a comment, with its upvotes. */
+    public static function unanswer(\stdClass $comment): void {
+        global $DB;
+        foreach ($DB->get_records('local_ignite_comments', ['parent' => (int)$comment->parent ?: (int)$comment->id,
+                'solto' => (int)$comment->id], '', 'id') as $answer) {
+            $DB->delete_records('local_ignite_comments_vote', ['commentid' => $answer->id]);
+            $DB->delete_records('local_ignite_comments', ['id' => $answer->id]);
+        }
+    }
+
+    /**
+     * The rest of a comment's thread, as classmates see it, oldest first: what was written and whether by the comment's
+     * own writer ('self'), a classmate, the team or Sol. 'after' says it came later than the comment. No names.
+     */
+    public static function around(\stdClass $comment): array {
+        global $DB;
+        $top = (int)$comment->parent ?: (int)$comment->id;
+        $rows = $DB->get_records_select('local_ignite_comments', "(id = :top OR parent = :under) AND state = 'visible' AND id <> :self",
+            ['top' => $top, 'under' => $top, 'self' => (int)$comment->id], 'timecreated, id');
+        $developers = self::developers(array_unique(array_filter(array_map(static fn(\stdClass $row): int => (int)$row->userid, $rows))));
+        $around = [];
+        foreach ($rows as $row) {
+            // An answer Sol is about to replace is not part of the talk.
+            if ((int)$row->solto === (int)$comment->id) {
+                continue;
+            }
+            $who = (int)$row->solto ? 'sol' : ((int)$row->staff || isset($developers[(int)$row->userid]) ? 'team'
+                : ((int)$row->userid === (int)$comment->userid ? 'self' : 'classmate'));
+            $around[] = ['who' => $who, 'content' => (string)$row->content, 'after' => (int)$row->id > (int)$comment->id];
+        }
+        return $around;
+    }
+
+    /** Where the signed-in person's own comments stand, for the page that is waiting to hear about a check or an answer. */
+    public static function states(array $ids, ?\context_module $context = null): array {
         global $DB, $USER;
         $ids = array_slice(array_unique(array_filter(array_map('intval', $ids))), 0, 50);
         if (!$ids) {
             return [];
         }
         [$in, $params] = $DB->get_in_or_equal($ids, SQL_PARAMS_NAMED, 'c');
+        $rows = $DB->get_records_select('local_ignite_comments', "id $in AND userid = :me", $params + ['me' => (int)$USER->id],
+            'id', 'id, state, reason');
+        $answers = [];
+        if ($context && $rows) {
+            [$in, $params] = $DB->get_in_or_equal(array_keys($rows), SQL_PARAMS_NAMED, 'a');
+            foreach (self::dress($DB->get_records_select('local_ignite_comments', "solto $in AND state = 'visible' AND cmid = :cmid",
+                    $params + ['cmid' => (int)$context->instanceid], 'id'), $context) as $answer) {
+                $answers[$answer['solto']] = $answer;
+            }
+        }
         $states = [];
-        foreach ($DB->get_records_select('local_ignite_comments', "id $in AND userid = :me", $params + ['me' => (int)$USER->id],
-                'id', 'id, state, reason') as $row) {
+        foreach ($rows as $row) {
             $states[] = ['id' => (int)$row->id, 'state' => (string)$row->state,
-                'reason' => $row->state === 'hidden' ? (string)$row->reason : ''];
+                'reason' => $row->state === 'hidden' ? (string)$row->reason : '']
+                + (isset($answers[(int)$row->id]) ? ['answer' => $answers[(int)$row->id]] : []);
         }
         return $states;
     }

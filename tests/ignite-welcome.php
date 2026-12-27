@@ -43,6 +43,16 @@ namespace local_ignite {
         }
     }
 }
+namespace local_ignite_avatar {
+    /** Stands in for the profile pictures plugin. */
+    final class avatar {
+        public static bool $on = false;
+        public static function available(): bool { return self::$on; }
+    }
+    final class catalog {
+        public static function find(string $kind, string $id): ?array { return $kind === 'headwear' ? ['id' => $id, 'name' => ucwords(str_replace('-', ' ', $id))] : null; }
+    }
+}
 
 namespace {
     define('SITEID', 1);
@@ -258,6 +268,15 @@ namespace {
     visit(5);
     $config['local_ignite']['shopminimum'] = 0;
     check(!str_contains(data()['steps'][5]['text'], 'at least'), 'a shop with no smallest package does not name one');
+
+    visit(5);
+    \local_ignite_avatar\avatar::$on = true;
+    $sol = data()['steps'][6] ?? [];
+    check(($sol['key'] ?? '') === 'sol' && $sol['title'] === 'Customize Your Sol', 'the tour ends on dressing up Sol where profile pictures are on');
+    check(array_column($sol['look']['items'], 'name') === ['Wizard Hat', 'Sleeping Cat', 'Crown']
+        && !array_filter(array_column($sol['look']['items'], 'image'), static fn($src) => !is_file(PLUGIN . '/pix/' . basename($src) . '.jpg')),
+        'that step shows three hats, each with its picture in the plugin');
+    \local_ignite_avatar\avatar::$on = false;
 
     visit(5);
     check(data()['words']['finish'] === 'Pick Your First Course' && data()['courses'] === '/course/index.php', 'someone with no course ends the tour on the course list');

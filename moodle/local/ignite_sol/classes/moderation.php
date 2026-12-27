@@ -158,19 +158,12 @@ final class moderation {
         if ($reply['verdict'] === 'approve' && $reply['concern'] !== 'urgent') {
             $DB->update_record('local_ignite_comments', (object)['id' => $comment->id, 'state' => 'visible', 'reason' => null,
                 'timemodified' => time()]);
+            answering::queue((int)$comment->id, (int)$comment->userid, (int)$work->courseid, (int)$work->cmid);
             return $result + ['verdict' => 'approve', 'note' => '', 'feedback' => ''];
         }
         // Kept from classmates. The student reads why beside the comment and in a notice, and where to find help if they may need it.
         $reason = $reply['answer'] !== '' ? $reply['answer'] : get_string('comment_revise_plain', 'local_ignite_sol');
-        $DB->update_record('local_ignite_comments', (object)['id' => $comment->id, 'state' => 'hidden', 'reason' => $reason,
-            'timemodified' => time()]);
-        $body = get_string('comment_revise_body', 'local_ignite_sol', (object)['activity' => $place['activity'],
-            'reason' => $reason, 'human' => preg_replace('~^mailto:~', '', help::human())]);
-        if ($reply['concern'] !== 'none') {
-            $body .= "\n\n" . help::words((string)$DB->get_field('user', 'country', ['id' => $comment->userid]));
-        }
-        alerts::student((int)$comment->userid, 'moderation', get_string('comment_revise_subject', 'local_ignite_sol'), $body,
-            new \moodle_url('/mod/' . $cm->modname . '/view.php', ['id' => $cm->id], 'ignite-comments'));
+        self::keep_comment($comment, $cm, $place, $reason, $reply['concern']);
         if ($reply['concern'] === 'urgent') {
             alerts::safeguarding((int)$work->id, $place['course'], true, (int)$comment->userid, (string)$comment->content);
             return work::person('concern', $result + ['verdict' => 'revise', 'feedback' => $reason]);
@@ -178,16 +171,32 @@ final class moderation {
         return $result + ['verdict' => 'revise', 'note' => '', 'feedback' => $reason];
     }
 
+    /** Hide a comment from classmates and tell its writer why, with where to find help when they may need it. */
+    public static function keep_comment(\stdClass $comment, \stdClass $cm, array $place, string $reason, string $concern): void {
+        global $DB;
+        $DB->update_record('local_ignite_comments', (object)['id' => $comment->id, 'state' => 'hidden', 'reason' => $reason,
+            'timemodified' => time()]);
+        $body = get_string('comment_revise_body', 'local_ignite_sol', (object)['activity' => $place['activity'],
+            'reason' => $reason, 'human' => preg_replace('~^mailto:~', '', help::human())]);
+        if ($concern !== 'none') {
+            $body .= "\n\n" . help::words((string)$DB->get_field('user', 'country', ['id' => $comment->userid]));
+        }
+        alerts::student((int)$comment->userid, 'moderation', get_string('comment_revise_subject', 'local_ignite_sol'), $body,
+            new \moodle_url('/mod/' . $cm->modname . '/view.php', ['id' => $cm->id], 'ignite-comments'));
+    }
+
     /** A staff member shows a comment to the class, or keeps it from them. */
     public static function decide_comment(int $id, bool $show): void {
         global $DB;
-        $state = $DB->get_field('local_ignite_comments', 'state', ['id' => $id]);
+        $comment = $DB->get_record('local_ignite_comments', ['id' => $id]);
+        $state = $comment->state ?? '';
         if (!in_array($state, ['held', 'hidden'], true)) {
             return;
         }
         if ($show) {
             $DB->update_record('local_ignite_comments', (object)['id' => $id, 'state' => 'visible', 'reason' => null,
                 'timemodified' => time()]);
+            answering::queue($id, (int)$comment->userid, (int)$comment->courseid, (int)$comment->cmid);
         } else if ($state === 'held') {
             // Sol could not check it and a person kept it back, so its writer is no longer told that Sol is reading it.
             $DB->update_record('local_ignite_comments', (object)['id' => $id, 'state' => 'hidden',

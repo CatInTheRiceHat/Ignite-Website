@@ -7,8 +7,8 @@ defined('MOODLE_INTERNAL') || die();
 
 /**
  * Home's "Your courses": a card for each of the learner's courses, with the next few stops of the course's trail
- * of weeks along the bottom. A learner with no courses gets one card that points to the course list. The cards take
- * the place of Moodle's Course overview on Home.
+ * of weeks along the bottom. A learner with no courses gets one card that points to the course list, at the top of
+ * Home. The cards take the place of Moodle's Course overview on Home.
  */
 final class my_courses {
     /** The panels the Ignite block has handed on, to be shown on Home under Moodle's own blocks. */
@@ -138,6 +138,12 @@ final class my_courses {
         } else if ($proof) {
             $progress = get_string('courses_progress', 'local_ignite',
                 (object)['done' => $course['done'], 'total' => $course['total']]);
+        } else {
+            // Nothing on record to count as done: the course has no tracking, or this person teaches it. The card still says
+            // how much there is: what a learner's count is out of, or else all that can be opened.
+            $count = array_sum(array_column($sections, 'tracked')) ?: array_sum(array_column($sections, 'activities'));
+            $progress = $count === 1 ? get_string('courses_stop_activity', 'local_ignite')
+                : ($count ? get_string('courses_stop_activities', 'local_ignite', $count) : '');
         }
         $chips = self::chips($facts);
         $teachers = array_values($facts['teachers'] ?? []);
@@ -303,6 +309,18 @@ final class my_courses {
         }
         $page->requires->css(new \moodle_url('/local/ignite/my-courses.css', ['v' => get_config('local_ignite', 'version')]));
         self::$handed = $data;
+    }
+
+    /** The card of a learner with no courses, for the top of Home, or nothing for someone who has a course. */
+    public static function top(): string {
+        global $OUTPUT;
+        if (empty(self::$handed['first'])) {
+            return '';
+        }
+        $data = self::$handed;
+        // Shown here, so not again at the end of Home.
+        self::$handed = [];
+        return $OUTPUT->render_from_template('local_ignite/my_courses', $data);
     }
 
     /** Show the panels at the end of Home: under Moodle's own blocks, above the month's badge. */

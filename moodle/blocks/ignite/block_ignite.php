@@ -30,9 +30,11 @@ class block_ignite extends block_base {
             \local_ignite\fuse::$handed = $data['fuse']['badge'];
             $data['fuse']['badge'] = false;
         }
-        // The learner's courses go under Moodle's own blocks as well, in place of its Course overview.
+        // The learner's courses go under Moodle's own blocks as well, in place of its Course overview. Someone with no
+        // course yet gets the card that points to the course list first of all.
         \local_ignite\my_courses::hand($this->page);
-        $this->content->text = $this->page->get_renderer('core')->render_from_template('local_ignite/dashboard', $data);
+        $this->content->text = \local_ignite\my_courses::top() .
+            $this->page->get_renderer('core')->render_from_template('local_ignite/dashboard', $data);
         if ($data['offer']) { \local_ignite\invitations::shown(); }
         return $this->content;
     }

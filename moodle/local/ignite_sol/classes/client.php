@@ -52,7 +52,7 @@ final class client {
         $data = json_decode($body, true);
         $verdict = $data['verdict'] ?? '';
         if (!is_array($data) || !in_array($data['status'] ?? null, ['ok', 'refused'], true) ||
-                !in_array($verdict, ['', 'complete', 'revise', 'person', 'approve'], true) ||
+                !in_array($verdict, ['', 'complete', 'revise', 'person', 'approve', 'answer', 'skip'], true) ||
                 !in_array($data['concern'] ?? null, ['none', 'support', 'urgent'], true) ||
                 !is_string($data['answer'] ?? null)) {
             throw new \RuntimeException('The Sol service sent an answer that could not be read');

@@ -19,5 +19,14 @@ function xmldb_local_ignite_comments_upgrade(int $oldversion): bool {
         }
         upgrade_plugin_savepoint(true, 2026122200, 'local', 'ignite_comments');
     }
+    if ($oldversion < 2026122700) {
+        // Sol's answers: which comment each one is for.
+        $table = new xmldb_table('local_ignite_comments');
+        $field = new xmldb_field('solto', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0', 'edits');
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+        upgrade_plugin_savepoint(true, 2026122700, 'local', 'ignite_comments');
+    }
     return true;
 }

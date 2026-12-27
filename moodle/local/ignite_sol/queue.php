@@ -85,7 +85,7 @@ if (!$rows) {
                 if ($row->kind === 'assign') {
                     $open = html_writer::link(new moodle_url('/mod/assign/view.php',
                         ['id' => $row->cmid, 'action' => 'grader', 'userid' => $row->userid]), $name('act_open_work'));
-                } else if ($row->kind === 'comment') {
+                } else if (in_array($row->kind, ['comment', 'answer'], true)) {
                     // A comment is short, so its words are here to be read without opening the lesson.
                     if ($comment = $DB->get_record('local_ignite_comments', ['id' => $row->itemid], 'id, content, state')) {
                         $place .= html_writer::div(nl2br(s((string)$comment->content)), 'small mt-1', ['dir' => 'auto']);

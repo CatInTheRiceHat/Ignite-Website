@@ -3,8 +3,9 @@
     Home's "Your courses": a card for each course, two to a row. The course's picture fills the top of the card,
     behind its name and next step, and the next few stops of its trail run along the bottom.
     A learner with no courses gets "first" in place of courses: one card across the row that points to the course list,
-    with "staff" holding any course buttons Moodle would give the account, such as Create course.
-    Shown at the end of Home in place of Moodle's Course overview. Example context (json):
+    with "staff" holding any course buttons Moodle would give the account, such as Create course. That card stands on its
+    own at the top of Home; the courses are shown at the end of it. Both take the place of Moodle's Course overview.
+    Example context (json):
     {"title":"Your courses","catalogurl":"#","cataloglabel":"Explore courses","first":false,"courses":[{"id":11,
      "name":"Leadership, Teamwork &amp; Conflict Resolution","url":"#","image":"cover.jpg",
      "teachers":[{"name":"Nikhil Rao"}],"hasteachers":true,
@@ -18,11 +19,13 @@
       {"label":"Week 3","title":"Building a Strong Team","hastitle":true,"url":"#","haslink":true,"state":"ahead","note":"9 to do","here":false,"heretext":"","litin":false,"litout":false},
       {"label":"Week 4","title":"Working Through Conflict","hastitle":true,"url":"#","haslink":true,"state":"ahead","note":"9 to do","here":false,"heretext":"","litin":false,"litout":false}]}]}
 }}
-<section class="ignite-courses" aria-labelledby="ignite-courses-title">
+<section class="ignite-courses{{#first}} is-first{{/first}}" aria-labelledby="{{^first}}ignite-courses-title{{/first}}{{#first}}ignite-course-first{{/first}}">
+    {{^first}}
     <div class="ignite-courses__head">
         <h2 id="ignite-courses-title">{{title}}</h2>
         <a href="{{catalogurl}}">{{cataloglabel}}</a>
     </div>
+    {{/first}}
     <div class="ignite-courses__list">
         {{#courses}}
         <article class="ignite-course{{#complete}} is-complete{{/complete}}" aria-labelledby="ignite-course-{{id}}">
