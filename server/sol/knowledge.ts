@@ -1,5 +1,5 @@
 import { destinations, type DestinationId } from '../../src/sol/shared/destinations.js';
-import { courseCounts, launchCourses, courseFormats, developmentCourses, programCopy } from '../../src/data/program.js';
+import { courseCounts, launchCourses, courseFormats, developmentCourses, liveCourses, nextCourses, programCopy } from '../../src/data/program.js';
 import { teamMembers } from '../../src/data/mentors.js';
 import { siteContent } from './site-content.js';
 
@@ -37,12 +37,12 @@ export const knowledge: KnowledgeEntry[] = [
   {
     id: 'format', destinationIds: ['program', 'faq'], source: 'src/pages/FAQ.tsx; src/data/program.ts; src/pages/Enroll.tsx',
     keywords: ['program', 'online', 'zoom', 'where', 'location', 'weeks', 'duration', 'schedule', 'summer', 'live', 'independent', 'asynchronous', 'synchronous', 'format', 'formats', 'time', 'commitment'],
-    facts: `Both formats are online. The first courses to open are independent; live courses are planned. Live: ${courseFormats.live.duration}; ${courseFormats.live.commitment} Independent: ${courseFormats.independent.duration}; ${courseFormats.independent.commitment} Both draft formats build toward a final project, with practice, feedback and revision. ${programCopy.availability} The three-week Summer 2026 program is historical, not an upcoming schedule.`,
+    facts: `Both formats are online. The first courses to open are independent; live courses are planned for summer 2027. Live: ${courseFormats.live.duration}; ${courseFormats.live.commitment} Independent: ${courseFormats.independent.duration}; ${courseFormats.independent.commitment} Both draft formats build toward a final project, with practice, feedback and revision. ${programCopy.availability} The three-week Summer 2026 program is historical, not an upcoming schedule.`,
   },
   {
     id: 'courses', destinationIds: ['program'], source: 'src/pages/Enroll.tsx; src/data/program.ts',
     keywords: ['course', 'courses', 'classes', 'learn', 'ai', 'research', 'design', 'communication', 'productivity', 'project', 'financial', 'money', 'physics', 'astronomy', 'python', 'scratch', 'game', 'leadership', 'cybersecurity', 'safety', 'career', 'stress', 'resilience', 'storytelling', 'marketing', 'civic', 'relationships', 'emergency', 'entrepreneurship'],
-    facts: `The catalog has ${courseCounts.all} courses: ${courseCounts.live} live and ${courseCounts.independent} independent. The first ${courseCounts.launch} to open are ${launchCourses.map(course => course.title).join('; ')}. Six more are available from January 15, 2027: ${developmentCourses.filter(course => course.opensNext).map(course => course.title).join('; ')}. Every other course is still in development with no confirmed date. Every course is for any age, and students can take more than one at a time. Full catalog: ${developmentCourses.map(course => `${course.title} (${course.format})${course.instructors?.length ? `; course team: ${course.instructors.map(instructor => `${instructor.name}${instructor.grades ? ` (Grades ${instructor.grades})` : ''}`).join(', ')}` : ''}`).join('; ')}. ${programCopy.availability}`,
+    facts: `The catalog has ${courseCounts.all} courses: ${courseCounts.live} live and ${courseCounts.independent} independent. The first ${courseCounts.launch} to open are ${launchCourses.map(course => course.title).join('; ')}. Six more are available from January 15, 2027: ${nextCourses.map(course => course.title).join('; ')}. The live courses are planned for summer 2027, with no exact date yet: ${liveCourses.map(course => course.title).join('; ')}. Every other course is still in development with no confirmed date. Every course is for any age, and students can take more than one at a time. Full catalog: ${developmentCourses.map(course => `${course.title} (${course.format})${course.instructors?.length ? `; course team: ${course.instructors.map(instructor => `${instructor.name}${instructor.grades ? ` (Grades ${instructor.grades})` : ''}`).join(', ')}` : ''}`).join('; ')}. ${programCopy.availability}`,
   },
   {
     id: 'student-faq', destinationIds: ['apply', 'faq', 'program', 'contact'], source: 'src/pages/FAQ.tsx; src/data/program.ts; src/pages/Enroll.tsx',
