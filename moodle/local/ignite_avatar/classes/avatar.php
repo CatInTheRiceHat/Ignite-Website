@@ -11,8 +11,8 @@ defined('MOODLE_INTERNAL') || die();
  */
 final class avatar {
     private const TABLE = 'local_ignite_avatar';
-    /** Someone in no team gets Sol's own colours, which are also the Candlelings'. */
-    private const NOTEAM = 'candlelings';
+    /** Someone in no team gets Sol's own colours. */
+    public const NOTEAM = 'original';
 
     public static function enabled(): bool {
         global $CFG;
@@ -25,16 +25,17 @@ final class avatar {
             has_capability('moodle/user:editownprofile', \context_system::instance());
     }
 
+    /** The Campfire teams Sol has colours for: name => id. */
+    private static function teams(): array {
+        return class_exists(\local_ignite\campfire::class) ?
+            array_intersect_key(array_map('intval', \local_ignite\campfire::ids()), array_flip(catalog::config()['teams'])) : [];
+    }
+
     public static function team(int $userid): string {
         global $DB;
-        if (class_exists(\local_ignite\campfire::class)) {
-            $house = (int)$DB->get_field('local_ignite_member', 'houseid', ['userid' => $userid]);
-            $team = $house ? array_search($house, array_map('intval', \local_ignite\campfire::ids()), true) : false;
-            if (is_string($team) && isset(catalog::config()['teams'][$team])) {
-                return $team;
-            }
-        }
-        return self::NOTEAM;
+        $teams = self::teams();
+        $house = $teams ? (int)$DB->get_field('local_ignite_member', 'houseid', ['userid' => $userid]) : 0;
+        return ($house ? array_search($house, $teams, true) : false) ?: self::NOTEAM;
     }
 
     private static function row(int $userid): ?\stdClass {
@@ -56,10 +57,15 @@ final class avatar {
         return $look;
     }
 
+    /** The team whose colours an account's Sol has. In his original skin they are his own, whatever the team. */
+    private static function colours(\stdClass $row): string {
+        return $row->skin === 'original' ? self::NOTEAM : self::team((int)$row->userid);
+    }
+
     /** What an account's Sol wears, whether Sol is its picture now, and whether it has an own photo to go back to. */
     public static function current(int $userid): array {
         $row = self::row($userid);
-        return ['look' => $row ? self::look($row) : [], 'active' => $row && self::active($row),
+        return ['look' => $row ? self::look($row) : [], 'skin' => $row->skin ?? 'campfire', 'active' => $row && self::active($row),
             'photo' => self::photos($userid) !== []];
     }
 
@@ -73,12 +79,24 @@ final class avatar {
         return sha1(json_encode([$team, $look, painter::version()]));
     }
 
-    /** Save what the account's Sol wears and make him its picture. The choices are checked here, whoever calls. */
-    public static function save(int $userid, array $choices): void {
+    /**
+     * Save what the account's Sol wears and make him its picture. The choices are checked here, whoever calls.
+     * A look that is given and not chosen never replaces a picture or an earlier choice.
+     */
+    public static function save(int $userid, array $choices, string $skin = 'campfire', bool $given = false): void {
         global $DB;
         $look = catalog::check($choices, $userid);
-        self::locked($userid, static function() use ($DB, $userid, $look): void {
-            $row = self::row($userid) ?? (object)['userid' => $userid, 'picture' => 0];
+        if (!in_array($skin, catalog::SKINS, true)) {
+            throw new \invalid_parameter_exception('Unknown skin');
+        }
+        self::locked($userid, static function() use ($DB, $userid, $look, $skin, $given): void {
+            $row = self::row($userid);
+            if ($given && ($row || (int)$DB->get_field('user', 'picture', ['id' => $userid]) !== 0)) {
+                return;
+            }
+            $row ??= (object)['userid' => $userid, 'picture' => 0];
+            $row->skin = $skin;
+            $row->given = (int)$given;
             if (!isset($row->id) || !self::active($row)) {
                 self::keep_photo($userid);
             }
@@ -93,7 +111,7 @@ final class avatar {
     /** Draw a row's picture, save it as the account's profile picture and write the row. */
     private static function draw(\stdClass $row, array $look): void {
         global $DB, $USER;
-        $team = self::team((int)$row->userid);
+        $team = self::colours($row);
         // Drawn before anything is changed, so a failure leaves the old picture in place.
         $files = painter::files($team, $look);
         $context = \context_user::instance($row->userid);
@@ -118,7 +136,7 @@ final class avatar {
     /** Draw an account's Sol again if his team, his artwork or what he may wear has changed since. */
     public static function refresh(int $userid): bool {
         $row = self::row($userid);
-        if (!$row || !self::active($row) || $row->signature === self::signature(self::team($userid), self::look($row))) {
+        if (!$row || !self::active($row) || $row->signature === self::signature(self::colours($row), self::look($row))) {
             return false;
         }
         self::locked($userid, static function() use ($userid): void {
@@ -130,13 +148,17 @@ final class avatar {
         return true;
     }
 
-    /** On each page of the signed-in person, at the cost of nothing for someone with no picture. */
+    /** On each page of the signed-in person, at the cost of one small query for someone with no picture. */
     public static function keep_current(): void {
-        global $USER;
-        if (empty($USER->picture) || !isloggedin() || isguestuser() || !self::enabled() || during_initial_install()) {
+        global $DB, $USER;
+        if (!isloggedin() || isguestuser() || !self::enabled() || during_initial_install()) {
             return;
         }
         try {
+            // Someone who was given a Sol while signed in sees him without signing in again.
+            if (empty($USER->picture) && !($USER->picture = (int)$DB->get_field('user', 'picture', ['id' => $USER->id]))) {
+                return;
+            }
             self::refresh((int)$USER->id);
         } catch (\Throwable $e) {
             // The page matters more than the colour of a picture.
@@ -204,6 +226,32 @@ final class avatar {
              WHERE a.picture > 0 AND u.deleted = 0');
         foreach ($ids as $userid) {
             $count += (int)self::refresh((int)$userid);
+        }
+        return $count;
+    }
+
+    /** Give everyone who is in a Campfire team and has no picture a Sol in their team's colours, with a hat drawn at random. */
+    public static function give(): int {
+        global $DB;
+        $teams = self::teams();
+        if (!$teams || !self::enabled() || empty(get_config('local_ignite_avatar', 'give'))) {
+            return 0;
+        }
+        [$in, $params] = $DB->get_in_or_equal($teams, SQL_PARAMS_NAMED);
+        // Someone with a row has chosen before, or has taken away what they were given.
+        $ids = $DB->get_fieldset_sql("SELECT u.id FROM {local_ignite_member} m JOIN {user} u ON u.id = m.userid
+             LEFT JOIN {local_ignite_avatar} a ON a.userid = u.id
+             WHERE m.houseid $in AND u.picture = 0 AND u.deleted = 0 AND u.suspended = 0 AND a.id IS NULL ORDER BY u.id", $params);
+        $hats = catalog::givable();
+        $count = 0;
+        foreach ($ids as $userid) {
+            try {
+                self::save((int)$userid, ['headwear' => ['id' => $hats[random_int(0, count($hats) - 1)]]], given: true);
+                $count++;
+            } catch (\Throwable $e) {
+                // One account must not keep the others waiting.
+                debugging("No Sol for account $userid: " . $e->getMessage(), DEBUG_DEVELOPER);
+            }
         }
         return $count;
     }

@@ -24,12 +24,13 @@ final class save extends external_api {
                 'key' => new external_value(PARAM_ALPHANUM, 'Which of the accessory\'s colours'),
                 'value' => new external_value(PARAM_TEXT, 'The colour, as #rrggbb'),
             ]), 'Chosen colours', VALUE_DEFAULT, []),
+            'skin' => new external_value(PARAM_ALPHA, 'campfire for the colours of the person\'s team, or original', VALUE_DEFAULT, 'campfire'),
         ]);
     }
 
-    public static function execute(string $headwear = '', string $eyewear = '', array $colors = []): array {
+    public static function execute(string $headwear = '', string $eyewear = '', array $colors = [], string $skin = 'campfire'): array {
         global $USER;
-        $params = self::validate_parameters(self::execute_parameters(), compact('headwear', 'eyewear', 'colors'));
+        $params = self::validate_parameters(self::execute_parameters(), compact('headwear', 'eyewear', 'colors', 'skin'));
         self::validate_context(\context_user::instance($USER->id));
         places::require_available();
         $choices = ['headwear' => ['id' => $params['headwear'], 'colors' => []], 'eyewear' => ['id' => $params['eyewear'], 'colors' => []]];
@@ -39,7 +40,7 @@ final class save extends external_api {
             }
             $choices[$color['slot']]['colors'][$color['key']] = $color['value'];
         }
-        avatar::save((int)$USER->id, $choices);
+        avatar::save((int)$USER->id, $choices, $params['skin']);
         return places::pictures();
     }
 

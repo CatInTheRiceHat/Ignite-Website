@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<XMLDB PATH="local/ignite_avatar/db" VERSION="20261226" COMMENT="Sol profile pictures"
+<XMLDB PATH="local/ignite_avatar/db" VERSION="20261227" COMMENT="Sol profile pictures"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../lib/xmldb/xmldb.xsd">
   <TABLES>
     <TABLE NAME="local_ignite_avatar" COMMENT="What each person's Sol wears. The picture itself is an ordinary Moodle profile picture, drawn from this row.">
@@ -9,8 +9,10 @@
         <FIELD NAME="headwear" TYPE="char" LENGTH="40" NOTNULL="true" DEFAULT="" SEQUENCE="false" COMMENT="Accessory id from art/accessories.json, or empty"/>
         <FIELD NAME="eyewear" TYPE="char" LENGTH="40" NOTNULL="true" DEFAULT="" SEQUENCE="false" COMMENT="Accessory id from art/accessories.json, or empty"/>
         <FIELD NAME="colors" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="Chosen colours as JSON: slot, then colour key. A colour left at its default is not stored."/>
+        <FIELD NAME="skin" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="campfire" SEQUENCE="false" COMMENT="campfire for the colours of the person's team, or original for Sol's own"/>
         <FIELD NAME="picture" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="The user.picture value of the drawn picture. Sol is in use only while the account still has it."/>
         <FIELD NAME="signature" TYPE="char" LENGTH="40" NOTNULL="true" DEFAULT="" SEQUENCE="false" COMMENT="What the picture was drawn from, to tell when it has to be drawn again"/>
+        <FIELD NAME="given" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="1 when the hat was drawn at random for the person, 0 when they chose"/>
         <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
       </FIELDS>
       <KEYS>

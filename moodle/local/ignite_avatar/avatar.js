@@ -6,7 +6,7 @@
     const config = JSON.parse(root.dataset.config);
     const { defs, art } = window.IgniteAvatarArt;
     const words = config.strings;
-    const SLOTS = ['headwear', 'eyewear'];
+    const SLOTS = config.slots;
     const items = new Map(config.items.map((item) => [item.id, item]));
     const find = (selector, within = root) => within.querySelector(selector);
     const make = (tag, props = {}, ...children) => {
@@ -19,8 +19,10 @@
     };
 
     // What Sol wears, and the colors picked for every accessory touched on this visit, worn or not.
-    const wearing = { headwear: '', eyewear: '' };
+    const wearing = Object.fromEntries(SLOTS.map((slot) => [slot, '']));
     const picked = new Map();
+    // Whose colors he has: his own, or those of the person's Campfire team.
+    let skin = config.skin;
     for (const slot of SLOTS) {
         const choice = config.look[slot];
         if (!choice || !items.has(choice.id)) continue;
@@ -28,7 +30,7 @@
         picked.set(choice.id, { ...choice.colors });
     }
     const colorsOf = (id) => ({ ...Object.fromEntries(items.get(id).colors.map((color) => [color.key, color.default])), ...picked.get(id) });
-    const snapshot = () => JSON.stringify(SLOTS.map((slot) => wearing[slot] && [wearing[slot], colorsOf(wearing[slot])]));
+    const snapshot = () => JSON.stringify([skin, ...SLOTS.map((slot) => wearing[slot] && [wearing[slot], colorsOf(wearing[slot])])]);
     let saved = snapshot();
     let active = config.active;
     let busy = false;
@@ -46,19 +48,20 @@
         const own = `ia-${id}-`;
         count += 1;
         const style = Object.entries(colorsOf(id)).map(([key, value]) => `--${key}:${value}`).join(';');
-        return `<g data-wears="${id}" style="${style}">${markup.replaceAll(own, `${own}${count}-`).replaceAll('{{sol}}', config.sol)}</g>`;
+        return `<g data-wears="${id}" style="${style}">${markup.replaceAll(own, `${own}${count}-`).replaceAll('{{sol}}', config.sols[skin]).replaceAll('{{pictures}}', config.pictures)}</g>`;
     };
-    const sol = `<image href="${config.sol}" width="1920" height="1920"/>`;
+    /** Sol himself. An accessory's "head" is the outline his flame is cut to under it. */
+    const sol = (head, own = skin) => `<image href="${config.sols[own]}" width="1920" height="1920"${head ? ` clip-path="url(#ia-${head})"` : ''}/>`;
     /** A view is where it starts and how long its sides are: every one is a square. */
     const picture = ([x, y, size], content) => `<svg viewBox="${x} ${y} ${size} ${size}" aria-hidden="true" focusable="false">${content}</svg>`;
 
     const stage = find('[data-region="stage"]');
-    stage.style.background = config.background;
     stage.setAttribute('role', 'img');
     const drawStage = () => {
         const { headwear, eyewear } = wearing;
-        const view = config.frames[headwear ? items.get(headwear).frame : 'bare'];
-        stage.innerHTML = picture(view, layer(headwear, 'back') + sol + layer(eyewear, 'front') + layer(headwear, 'front'));
+        const hat = items.get(headwear);
+        stage.style.background = config.backgrounds[skin];
+        stage.innerHTML = picture(config.frames[hat ? hat.frame : 'bare'], layer(headwear, 'back') + sol(hat && hat.head) + layer(eyewear, 'front') + layer(headwear, 'front'));
         const names = SLOTS.map((slot) => wearing[slot] && items.get(wearing[slot]).name).filter(Boolean);
         stage.setAttribute('aria-label', names.length ? `${words.preview_wearing} ${names.join(` ${words.and} `)}` : words.preview_plain);
     };
@@ -77,7 +80,7 @@
         status.textContent = message;
         save.disabled = busy || !changed();
         remove.disabled = busy;
-        remove.hidden = !active;
+        remove.hidden = !active || !config.photo;
     };
 
     /* The accessories: one group of radio buttons for each slot, so the arrow keys work as they do everywhere. */
@@ -86,9 +89,20 @@
         const size = Math.max(width, height) * 1.12;
         return picture([x + width / 2 - size / 2, y + height / 2 - size / 2, size].map(Math.round), layer(item.id, 'back') + layer(item.id, 'front'));
     };
-    const tile = (slot, item) => {
+    /** One choice of a group: a radio button that covers its picture and its name. */
+    const option = (group, value, checked, choose, ...content) => {
+        const input = make('input', { type: 'radio', name: `ignite-sol-${group}`, value });
+        input.checked = checked;
+        input.addEventListener('change', () => choose(value));
+        return make('label', { className: 'ignite-sol__tile' }, input, ...content);
+    };
+    const faceOf = (drawing) => {
         const face = make('span', { className: 'ignite-sol__face' });
-        face.innerHTML = item ? thumbnail(item) : picture(config.frames.bare, sol);
+        face.innerHTML = drawing;
+        return face;
+    };
+    const tile = (slot, item) => {
+        const face = faceOf(item ? thumbnail(item) : picture(config.frames.bare, sol()));
         const name = make('span', { className: 'ignite-sol__name' }, item ? item.name : words.none);
         if (item && item.locked) {
             const tip = make('span', { className: 'ignite-sol__tip', id: `ignite-sol-tip-${item.id}`, role: 'tooltip' }, words.locked_short);
@@ -106,10 +120,8 @@
             });
             return button;
         }
-        const input = make('input', { type: 'radio', name: `ignite-sol-${slot}`, value: item ? item.id : '' });
-        input.checked = wearing[slot] === input.value;
-        input.addEventListener('change', () => { wear(slot, input.value); });
-        return make('label', { className: 'ignite-sol__tile' }, input, face, name);
+        const id = item ? item.id : '';
+        return option(slot, id, wearing[slot] === id, (value) => wear(slot, value), face, name);
     };
     const panel = (slot) => find(`[data-panel="${slot}"]`);
     const drawGrid = (slot) => {
@@ -119,6 +131,8 @@
     /* The colors of the accessory being worn. */
     const drawColors = (slot) => {
         const region = find('[data-region="colors"]', panel(slot));
+        region.hidden = !config.recolor;
+        if (!config.recolor) return;
         const item = items.get(wearing[slot]);
         if (!item || !item.colors.length) {
             region.replaceChildren(make('p', { className: 'ignite-sol__hint' }, item ? words.colors_none : words.colors_pick));
@@ -174,10 +188,31 @@
         drawColors(slot);
         update();
     };
+    /* The skins are only there for someone whose team has colors of its own. */
+    const skins = find('[data-region="skins"]');
+    const drawSkins = () => {
+        if (!skins) return;
+        skins.replaceChildren(...config.skins.map(({ id, name }) => {
+            const face = faceOf(picture(config.frames.bare, sol('', id)));
+            face.style.background = config.backgrounds[id];
+            return option('skin', id, skin === id, (value) => {
+                skin = value;
+                // "None" shows Sol himself.
+                for (const slot of SLOTS) drawNone(slot);
+                drawStage();
+                update();
+            }, face, make('span', { className: 'ignite-sol__name' }, name));
+        }));
+    };
+    const drawNone = (slot) => {
+        find('input[value=""] + .ignite-sol__face', panel(slot)).innerHTML = picture(config.frames.bare, sol());
+    };
     /** After Randomize or Reset, everything may be different. */
     const drawAll = () => {
         drawStage();
+        drawSkins();
         for (const slot of SLOTS) {
+            drawNone(slot);
             for (const input of panel(slot).querySelectorAll('input[type="radio"]')) input.checked = input.value === wearing[slot];
             drawColors(slot);
         }
@@ -211,7 +246,7 @@
                 wearing[slot] = item ? item.id : '';
                 if (!item) continue;
                 picked.delete(item.id);
-                if (Math.random() < 0.6) {
+                if (config.recolor && Math.random() < 0.6) {
                     picked.set(item.id, Object.fromEntries(item.colors.map((color) => [color.key, any(config.swatches[color.swatches]).value])));
                 }
                 recolor(item.id);
@@ -225,6 +260,7 @@
         picked.clear();
         touched.forEach(recolor);
         for (const slot of SLOTS) wearing[slot] = '';
+        skin = 'campfire';
         drawAll();
         update();
     });
@@ -256,8 +292,8 @@
     };
     save.addEventListener('click', () => {
         const sent = snapshot();
-        const colors = SLOTS.flatMap((slot) => wearing[slot] ? Object.entries(colorsOf(wearing[slot])).map(([key, value]) => ({ slot, key, value })) : []);
-        send('local_ignite_avatar_save', { headwear: wearing.headwear, eyewear: wearing.eyewear, colors }, () => {
+        const colors = !config.recolor ? [] : SLOTS.flatMap((slot) => wearing[slot] ? Object.entries(colorsOf(wearing[slot])).map(([key, value]) => ({ slot, key, value })) : []);
+        send('local_ignite_avatar_save', { ...wearing, colors, skin }, () => {
             saved = sent;
             active = true;
             update(words.saved);
@@ -270,5 +306,6 @@
     SLOTS.forEach(drawGrid);
     drawAll();
     update();
+    root.classList.toggle('has-colors', config.recolor);
     root.classList.add('is-ready');
 })();

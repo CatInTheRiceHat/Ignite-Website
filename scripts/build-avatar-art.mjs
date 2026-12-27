@@ -9,10 +9,14 @@
 //                       shade="v r" lays shared shading over a shape and drop="14" puts a soft shadow under it. <sol/> is Sol himself.
 //   <slot>/<id>.png     or a painting instead of a drawing: the same square as the logo, so it lands on Sol where it was painted.
 //                       <id>.zones.png marks which parts take a colour, red for --c1 and green for --c2. In the accessory's own
-//                       colours the result is the painting itself.
+//                       colours the result is the painting itself. "at" in accessories.json moves or turns it, as an SVG transform.
 //   defs.svg            the shared shading and Sol's outline.
+//   ../pix/sol-original.png  Sol as in the logo. "palettes" in accessories.json has each team's colours for his outer flame,
+//                       his middle flame and his face, and "eyes" their shared eye colour.
 // Results, in moodle/local/ignite_avatar/build:
+//   ../pix/sol-<team>.png  Sol in a team's colours.
 //   art.js              the drawings as the editor shows them.
+//   ../pix/sol-plain.png  the plain Sol for someone who has no picture.
 //   pictures/*.webp     the paintings for the editor: what stays as painted, and how strongly each colour shows.
 //   maps/*.png          the same drawings split into fixed colours and the share of each chosen colour, so PHP can draw a saved
 //                       picture in any colours without an SVG program on the server.
@@ -26,10 +30,14 @@ const project = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const plugin = resolve(project, 'moodle/local/ignite_avatar');
 export const config = JSON.parse(readFileSync(resolve(plugin, 'art/accessories.json'), 'utf8'));
 export const TEAMS = config.teams;
+/** Every Sol there is: his original self and one in each team's colours. */
+export const SOLS = ['original', ...TEAMS];
 const { stage } = config;
 /** Pixels across the stage in the maps. */
 export const PIXELS = 900;
 const SHADOW = '#2a1038';
+/** How much of the original's light and shade a Sol in team colours keeps. */
+const SHADE = .7;
 
 const inner = (svg) => svg.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/<!--[\s\S]*?-->/g, '').replace(/>\s+</g, '><').trim();
 export const defs = inner(readFileSync(resolve(plugin, 'art/defs.svg'), 'utf8'));
@@ -61,30 +69,65 @@ const raw = (input) => sharp(input).ensureAlpha().raw().toBuffer();
 /** The parts of the paintings, as PNG by name. drawings() fills this. */
 export const pictures = new Map();
 
+/** Even out the grain of a dark painting, which a light colour would show, but keep its folds and edges. */
+function calm(all, side, reach = 16) {
+  const out = new Float32Array(all.length);
+  for (let i = 0; i < all.length; i++) {
+    if (!all[i]) continue;
+    let sum = 0, weight = 0;
+    for (let y = -reach; y <= reach; y += 2) for (let x = -reach; x <= reach; x += 2) {
+      const other = all[i + y * side + x];
+      if (!other) continue;
+      const near = Math.exp(-(x * x + y * y) / 90 - ((other - all[i]) / .2) ** 2);
+      sum += other * near; weight += near;
+    }
+    out[i] = sum / weight;
+  }
+  return out;
+}
+
 /**
  * A painted accessory as a layer. Each pixel becomes as much of its chosen colour as fits in it, over a fixed colour that
  * makes up the rest, so any colour keeps the painting's light and shade and the default gives the painting back.
  */
 async function painting(item, file) {
-  const { width: side } = await sharp(file).metadata();
-  const [data, zones] = [await raw(file), await raw(file.replace(/\.png$/, '.zones.png'))];
+  // Worked on in the painting's own pixels, 1024 to the logo's 1920, with room at the top and sides for one that was moved.
+  const unit = 1920 / 1024, [x0, y0, width, height] = [-32, -160, 1088, 1184];
+  const placed = async (markup) => raw(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="${x0 * unit} ${y0 * unit} ${width * unit} ${height * unit}" width="${width}" height="${height}"><defs>${defs}</defs>${markup}</svg>`));
+  const load = async (name) => item.at ? placed(`<g transform="${item.at}"><image href="data:image/png;base64,${readFileSync(name).toString('base64')}" width="1920" height="1920"/></g>`)
+    : raw(await sharp(name).ensureAlpha().extend({ left: -x0, right: width + x0 - 1024, top: -y0, bottom: 0, background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer());
+  const [data, zones] = [await load(file), await load(file.replace(/\.png$/, '.zones.png'))];
+  const pixels = width * height;
   const colours = [0, 1].map((k) => item.colors[k]?.default.match(/\w\w/g).map((part) => Math.min(.996, Math.max(.004, parseInt(part, 16) / 255))));
   // A soft shadow on Sol, just below the hat.
-  const one = { raw: { width: side, height: side, channels: 1 } };
-  const under = await sharp(await sharp(data, { raw: { width: side, height: side, channels: 4 } }).extractChannel(3).raw().toBuffer(), one).blur(side / 170).extractChannel(0).raw().toBuffer();
-  const sol = await sharp(solFile(TEAMS[0])).resize(side, side).ensureAlpha().extractChannel(3).raw().toBuffer();
-  const down = Math.round(side / 90), dark = SHADOW.match(/\w\w/g).map((part) => parseInt(part, 16) / 255);
-  const base = Buffer.alloc(side * side * 4), shares = [Buffer.alloc(side * side), Buffer.alloc(side * side)];
-  let [left, top, right, bottom] = [side, side, -1, -1];
-  for (let i = 0; i < side * side; i++) {
+  const under = await sharp(await sharp(data, { raw: { width, height, channels: 4 } }).extractChannel(3).raw().toBuffer(), { raw: { width, height, channels: 1 } }).blur(6).extractChannel(0).raw().toBuffer();
+  const sol = await placed(solMarkup(solData('original'), item.head));
+  const down = 11, dark = SHADOW.match(/\w\w/g).map((part) => parseInt(part, 16) / 255);
+  // How much of each colour fits in each pixel: what is left for the fixed part may be no less than black and no more than white.
+  const fit = colours.map((colour, k) => {
+    const all = new Float32Array(pixels);
+    if (!colour) return all;
+    const light = ([r, g, b]) => r * .3 + g * .59 + b * .11;
+    const dark = Math.max(...colour) < .4;
+    for (let i = 0; i < all.length; i++) if (data[i * 4 + 3] && zones[i * 4 + k]) {
+      const pixel = [0, 1, 2].map((j) => data[i * 4 + j] / 255);
+      all[i] = Math.min(1, ...(dark ? [light(pixel) / light(colour)] : pixel.map((value, j) => value / colour[j])),
+        // A near-white colour has no room above it, and the difference cannot be seen.
+        ...pixel.map((value, j) => colour[j] > .85 ? 1 : (1 - value) / (1 - colour[j])));
+    }
+    return dark ? calm(all, width) : all;
+  });
+  const base = Buffer.alloc(pixels * 4), shares = [Buffer.alloc(pixels), Buffer.alloc(pixels)];
+  let [left, top, right, bottom] = [width, height, -1, -1];
+  for (let i = 0; i < pixels; i++) {
     const a = data[i * 4 + 3] / 255;
-    const shadow = item.at || i < down * side ? 0 : under[i - down * side] / 255 * sol[i] / 255 * .3 * (1 - a);
+    const shadow = i < down * width ? 0 : under[i - down * width] / 255 * sol[i * 4 + 3] / 255 * .3 * (1 - a);
     const alpha = a + shadow;
     if (alpha < 1 / 255) continue;
-    const [x, y] = [i % side, Math.floor(i / side)];
+    const [x, y] = [i % width, Math.floor(i / width)];
     left = Math.min(left, x); right = Math.max(right, x); top = Math.min(top, y); bottom = Math.max(bottom, y);
     const pixel = [0, 1, 2].map((j) => data[i * 4 + j] / 255);
-    const [first, second] = colours.map((colour, k) => colour ? a * zones[i * 4 + k] / 255 * Math.min(1, ...pixel.map((value, j) => Math.min(value / colour[j], (1 - value) / (1 - colour[j])))) : 0);
+    const [first, second] = [0, 1].map((k) => a * zones[i * 4 + k] / 255 * fit[k][i]);
     // The colours lie over the fixed part, the second one on top.
     shares[1][i] = Math.round(second * 255);
     shares[0][i] = second < 1 ? Math.min(255, Math.round(first / (1 - second) * 255)) : 0;
@@ -100,8 +143,8 @@ async function painting(item, file) {
     }
   }
   const crop = { left, top, width: right - left + 1, height: bottom - top + 1 };
-  const unit = 1920 / side, place = `x="${left * unit}" y="${top * unit}" width="${crop.width * unit}" height="${crop.height * unit}"`;
-  const keep = async (name, from, channels) => pictures.set(`${item.id}-${name}`, await sharp(from, { raw: { width: side, height: side, channels } }).extract(crop).png().toBuffer());
+  const place = `x="${(left + x0) * unit}" y="${(top + y0) * unit}" width="${crop.width * unit}" height="${crop.height * unit}"`;
+  const keep = async (name, from, channels) => pictures.set(`${item.id}-${name}`, await sharp(from, { raw: { width, height, channels } }).extract(crop).png().toBuffer());
   await keep('fixed', base, 4);
   let markup = `<image href="{{picture:${item.id}-fixed}}" ${place} preserveAspectRatio="none"/>`;
   for (const [k, name] of ['one', 'two'].entries()) {
@@ -109,8 +152,7 @@ async function painting(item, file) {
     await keep(name, shares[k], 1);
     markup += `<mask id="${name}" maskUnits="userSpaceOnUse" ${place}><image href="{{picture:${item.id}-${name}}}" ${place} preserveAspectRatio="none"/></mask><rect ${place} fill="var(--c${k + 1})" mask="url(#${name})"/>`;
   }
-  const [scale, dx, dy] = item.at ?? [];
-  return { back: '', front: expand(item.id, item.at ? `<g transform="translate(${dx} ${dy}) scale(${scale})">${markup}</g>` : markup) };
+  return { back: '', front: expand(item.id, markup) };
 }
 
 /** Every drawing, by id: {back, front}. */
@@ -138,15 +180,95 @@ export const solData = (team) => {
   if (!encoded.has(team)) encoded.set(team, `data:image/png;base64,${readFileSync(solFile(team)).toString('base64')}`);
   return encoded.get(team);
 };
-/** Sol himself. Under a hat that the middle of his flame would stick out of, it is cut short. */
-export const solMarkup = (href, short) => `<image href="${href}" width="1920" height="1920"${short ? ' clip-path="url(#ia-short)"' : ''}/>`;
+/** Sol himself. "head" in accessories.json says how much of his flame shows under a hat: one of the outlines in defs.svg. */
+export const solMarkup = (href, head) => `<image href="${href}" width="1920" height="1920"${head ? ` clip-path="url(#ia-${head})"` : ''}/>`;
 /** A whole avatar as one SVG. */
-export function compose(art, { team = 'candlelings', headwear, eyewear, colours = {}, frame, background = true, pixels = PIXELS }) {
+export function compose(art, { team = 'original', headwear, eyewear, colours = {}, frame, background = true, pixels = PIXELS }) {
   const item = (id) => config.items.find((entry) => entry.id === id);
   const layer = (id, name) => id ? paint(art[id][name], { ...defaults(item(id)), ...colours[id] }, solData(team)) : '';
   const view = frame ?? config.frames[item(headwear)?.frame ?? 'bare'];
   const [x, y, size] = view;
-  return wrap(`${background ? `<rect x="${x}" y="${y}" width="${size}" height="${size}" fill="${config.background}"/>` : ''}${layer(headwear, 'back')}${solMarkup(solData(team), item(headwear)?.short)}${layer(eyewear, 'back')}${layer(eyewear, 'front')}${layer(headwear, 'front')}`, view, pixels);
+  return wrap(`${background ? `<rect x="${x}" y="${y}" width="${size}" height="${size}" fill="${config.backgrounds[team] ?? config.background}"/>` : ''}${layer(headwear, 'back')}${solMarkup(solData(team), item(headwear)?.head)}${layer(eyewear, 'back')}${layer(eyewear, 'front')}${layer(headwear, 'front')}`, view, pixels);
+}
+
+const linear = (value) => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4;
+const screen = (value) => Math.round(255 * Math.min(1, Math.max(0, value <= .0031308 ? value * 12.92 : 1.055 * value ** (1 / 2.4) - .055)));
+/** To and from OKLab, where a step in lightness looks the same in every colour. */
+const toLab = (rgb) => {
+  const [r, g, b] = rgb.map((value) => linear(value / 255));
+  const [l, m, s] = [.4122214708 * r + .5363325363 * g + .0514459929 * b, .2119034982 * r + .6806995451 * g + .1073969566 * b, .0883024619 * r + .2817188376 * g + .6299787005 * b].map(Math.cbrt);
+  return [.2104542553 * l + .793617785 * m - .0040720468 * s, 1.9779984951 * l - 2.428592205 * m + .4505937099 * s, .0259040371 * l + .7827717662 * m - .808675766 * s];
+};
+const fromLab = ([L, a, b]) => {
+  const [l, m, s] = [L + .3963377774 * a + .2158037573 * b, L - .1055613458 * a - .0638541728 * b, L - .0894841775 * a - 1.291485548 * b].map((value) => value ** 3);
+  return [4.0767416621 * l - 3.3077115913 * m + .2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - .3413193965 * s, -.0041960863 * l - .7034186147 * m + 1.707614701 * s].map(screen);
+};
+
+/**
+ * Sol in the teams' colours. His shape is not touched: each part of the original gets the team's colour for it, and keeps
+ * its own light and shade around that colour.
+ */
+export async function teamSols() {
+  const { data, info: { width: side } } = await sharp(solFile('original')).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  // The parts are smooth inside and have sharp edges, so each one is what can be reached from a point in it without a jump.
+  const part = new Uint8Array(side * side);
+  const reach = (x, y, name) => {
+    const open = [Math.round(y * side / 1920) * side + Math.round(x * side / 1920)];
+    part[open[0]] = name;
+    while (open.length) {
+      const at = open.pop();
+      for (const next of [at - 1, at + 1, at - side, at + side]) {
+        if (part[next] || data[next * 4 + 3] < 255) continue;
+        if ([0, 1, 2].some((j) => Math.abs(data[next * 4 + j] - data[at * 4 + j]) > 5)) continue;
+        part[next] = name;
+        open.push(next);
+      }
+    }
+  };
+  const [OUTER, MIDDLE, FACE, EYE] = [1, 2, 3, 4];
+  for (const [x, y, name] of [[960, 1200, FACE], [800, 1345, EYE], [1120, 1345, EYE], [560, 1300, MIDDLE], [960, 1725, OUTER]]) reach(x, y, name);
+  const colour = (i) => [data[i * 4], data[i * 4 + 1], data[i * 4 + 2]];
+  const total = [0, 0, 0, 0, 0], count = [0, 0, 0, 0, 0];
+  for (let i = 0; i < part.length; i++) if (part[i]) { total[part[i]] += toLab(colour(i))[0]; count[part[i]]++; }
+  // Of all of Sol, his flames take up the most: two parts that ran together would show here.
+  const whole = part.reduce((sum, name, i) => sum + (data[i * 4 + 3] === 255), 0);
+  if ([[OUTER, .4, .5], [MIDDLE, .2, .32], [FACE, .2, .3], [EYE, .01, .04]].some(([name, least, most]) => count[name] < least * whole || count[name] > most * whole)) {
+    throw new Error(`The parts of Sol were not told apart: ${count.slice(1)} of ${whole} pixels`);
+  }
+  const middle = total.map((sum, name) => sum / count[name]);
+  // On an edge a pixel is a mix of the parts on both sides: the nearest point of each, and how far it is from one to the other.
+  const edge = (i) => {
+    const near = new Map();
+    for (let far = 1; far <= 8 && near.size < 2; far++) for (let y = -far; y <= far; y++) for (let x = -far; x <= far; x += Math.abs(y) === far ? 1 : 2 * far) {
+      const other = i + y * side + x;
+      if (part[other] && !near.has(part[other])) near.set(part[other], other);
+    }
+    const [one, two] = [...near.values()];
+    if (two === undefined) return [one, one, 0];
+    const [from, to, own] = [colour(one), colour(two), colour(i)];
+    const way = to.map((value, j) => value - from[j]);
+    const share = way.reduce((sum, value, j) => sum + value * (own[j] - from[j]), 0) / way.reduce((sum, value) => sum + value * value, 1);
+    return [one, two, Math.min(1, Math.max(0, share))];
+  };
+  const edges = new Map();
+  for (let i = 0; i < part.length; i++) if (data[i * 4 + 3] && !part[i]) edges.set(i, edge(i));
+  return Object.fromEntries(await Promise.all(TEAMS.map(async (team) => {
+    const wanted = [null, ...config.palettes[team], config.eyes].map((hex) => hex && toLab(hex.match(/\w\w/g).map((value) => parseInt(value, 16))));
+    const out = Buffer.from(data);
+    const dye = (i) => {
+      const [L, a, b] = wanted[part[i]], shade = (toLab(colour(i))[0] - middle[part[i]]) * SHADE;
+      // Darker places are a little stronger in colour, as in the original.
+      const strength = 1 - Math.min(0, shade) * 4;
+      return fromLab([L + shade, a * strength, b * strength]);
+    };
+    for (let i = 0; i < part.length; i++) if (part[i]) out.set(dye(i), i * 4);
+    for (const [i, [one, two, share]] of edges) {
+      if (one === undefined) continue;
+      const [from, to] = [dye(one), dye(two)];
+      out.set(from.map((value, j) => Math.round(value + (to[j] - value) * share)), i * 4);
+    }
+    return [team, await sharp(out, { raw: { width: side, height: side, channels: 4 } }).png({ compressionLevel: 9 }).toBuffer()];
+  })));
 }
 
 async function raster(content) {
@@ -195,12 +317,14 @@ async function split(markup, sol) {
 
 /** In a page the chosen colours are CSS variables, set as styles so that every browser reads them. */
 const forBrowser = (art) => Object.fromEntries(Object.entries(art).map(([id, layers]) => [id, Object.fromEntries(Object.entries(layers)
-  .map(([name, markup]) => [name, markup.replace(/ (fill|stroke)="(var\(--c[12]\))"/g, ' style="$1:$2"').replace(/{{picture:([\w-]+)}}/g, '{{pictures}}/$1.webp')]))]));
+  .map(([name, markup]) => [name, markup.replace(/ (fill|stroke)="(var\(--c[12]\))"/g, ' style="$1:$2"')
+    .replace(/{{picture:([\w-]+)}}/g, (_, name) => `{{pictures}}/${name}.webp?v=${createHash('sha1').update(pictures.get(name)).digest('hex').slice(0, 8)}`)]))]));
 
 /** What a page loads to show the drawings. */
 export const pageFile = (art) => `// Built by scripts/build-avatar-art.mjs from the drawings in art/. Do not edit.\nwindow.IgniteAvatarArt = ${JSON.stringify({ defs, art: forBrowser(art) })};\n`;
 
 async function build() {
+  for (const [team, file] of Object.entries(await teamSols())) writeFileSync(solFile(team), file);
   const art = await drawings();
   const out = resolve(plugin, 'build');
   rmSync(out, { recursive: true, force: true });
@@ -212,7 +336,7 @@ async function build() {
     const markup = art[item.id][name];
     if (!markup) continue;
     const teamed = markup.includes('{{sol}}');
-    for (const team of teamed ? TEAMS : ['']) {
+    for (const team of teamed ? SOLS : ['']) {
       const { box, file } = await split(markup, team ? solData(team) : '');
       const key = [item.id, name, team].filter(Boolean).join('-');
       writeFileSync(resolve(out, 'maps', `${key}.png`), file);
@@ -221,11 +345,13 @@ async function build() {
     }
   }
   // Sol by himself, at the size of the maps.
-  for (const team of TEAMS) for (const short of [false, true]) {
-    const plain = await sharp(Buffer.from(wrap(solMarkup(solData(team), short)))).png({ compressionLevel: 9 }).toBuffer();
-    writeFileSync(resolve(out, 'maps', `sol-${team}${short ? '-short' : ''}.png`), plain);
+  for (const team of SOLS) for (const head of ['', ...new Set(config.items.map((item) => item.head).filter(Boolean))]) {
+    const plain = await sharp(Buffer.from(wrap(solMarkup(solData(team), head)))).png({ compressionLevel: 9 }).toBuffer();
+    writeFileSync(resolve(out, 'maps', `sol-${team}${head && `-${head}`}.png`), plain);
     seal.update(plain);
   }
+  // Sol for someone who has no picture.
+  await sharp(Buffer.from(compose(art, { pixels: 256 }))).removeAlpha().png({ compressionLevel: 9 }).toFile(resolve(plugin, 'pix/sol-plain.png'));
   writeFileSync(resolve(out, 'maps.json'), `${JSON.stringify({ pixels: PIXELS, art: seal.digest('hex'), layers: index })}\n`);
   writeFileSync(resolve(out, 'art.js'), pageFile(art));
   const known = new Set(config.items.map((item) => `${item.slot}/${item.id}`));

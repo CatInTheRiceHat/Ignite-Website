@@ -18,8 +18,7 @@
 
     const backgrounds = __IGNITE_SEASONAL_BACKGROUNDS__;
     const page = document.getElementById('page');
-    if (page && !page.dataset.igniteSeason) {
-        const monthInLondon = new Intl.DateTimeFormat('en-GB', {
+re        const monthInLondon = new Intl.DateTimeFormat('en-GB', {
             timeZone: 'Europe/London', month: 'numeric',
         });
         const seasons = [

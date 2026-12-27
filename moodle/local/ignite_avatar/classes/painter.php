@@ -19,9 +19,9 @@ final class painter {
         return self::$maps ??= json_decode(file_get_contents(__DIR__ . '/../build/maps.json'), true, 16, JSON_THROW_ON_ERROR);
     }
 
-    /** What changes when the artwork does, or its place in the picture, so that older pictures can be told apart. */
+    /** What changes when the artwork or the list of accessories does, so that older pictures can be told apart. */
     public static function version(): string {
-        return self::maps()['art'] . json_encode([catalog::config()['stage'], catalog::config()['frames'], catalog::config()['teams'], self::SIZES]);
+        return self::maps()['art'] . sha1_file(catalog::FILE) . json_encode(self::SIZES);
     }
 
     /** The three files of a profile picture, as PNG data by name. */
@@ -29,19 +29,20 @@ final class painter {
         $config = catalog::config();
         $pixels = self::maps()['pixels'];
         // Taller than the drawings: the view of a Sol without a tall hat reaches below them.
-        $canvas = imagecreatetruecolor($pixels, (int)ceil($pixels * 1.1));
-        imagefill($canvas, 0, 0, hexdec(substr($config['teams'][$team]['background'], 1)));
+        $canvas = imagecreatetruecolor($pixels, (int)ceil($pixels * 1.2));
+        imagefill($canvas, 0, 0, hexdec(substr(catalog::background($team), 1)));
+        $hat = isset($look['headwear']) ? catalog::find('headwear', $look['headwear']['id']) : null;
         if (isset($look['headwear'])) {
             self::lay($canvas, 'headwear', 'back', $look['headwear'], $team);
         }
-        $sol = self::open("sol-$team");
+        // An accessory's "head" is the outline his flame is cut to under it.
+        $sol = self::open("sol-$team" . (empty($hat['head']) ? '' : "-{$hat['head']}"));
         imagecopy($canvas, $sol, 0, 0, 0, 0, $pixels, $pixels);
         foreach (['eyewear', 'headwear'] as $slot) {
             if (isset($look[$slot])) {
                 self::lay($canvas, $slot, 'front', $look[$slot], $team);
             }
         }
-        $hat = isset($look['headwear']) ? catalog::find('headwear', $look['headwear']['id']) : null;
         [$x, $y, $size] = $config['frames'][$hat['frame'] ?? 'bare'];
         [$left, $top, $stage] = $config['stage'];
         $scale = $pixels / $stage;

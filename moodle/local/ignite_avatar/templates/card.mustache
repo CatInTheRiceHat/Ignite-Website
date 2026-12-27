@@ -2,14 +2,14 @@
     This file is part of Moodle - https://moodle.org/
     Licensed under the GNU GPL v3 or later.
     @template local_ignite_avatar/card
-    Sol on a profile, or on the Edit profile form, where he has a button of his own.
+    Sol on the Edit profile form.
     Example context (json):
-    {"picture":"#","plain":true,"text":"Pick a hat, add glasses and choose the colors.","url":"#","button":true}
+    {"picture":"#","background":"#ffd3ca","plain":true,"text":"Dress up Sol and make him your picture. Pick a hat for him.","url":"#"}
 }}
 <div class="ignite-sol-card">
-    <span class="ignite-sol-card__picture{{#plain}} is-plain{{/plain}}"><img src="{{picture}}" alt="" width="96" height="96"></span>
+    <span class="ignite-sol-card__picture{{#plain}} is-plain{{/plain}}" style="background: {{background}}"><img src="{{picture}}" alt="" width="96" height="96"></span>
     <div class="ignite-sol-card__words">
         <p>{{text}}</p>
-        {{#button}}<a class="ignite-sol-card__button" href="{{url}}">{{#str}}customize_long, local_ignite_avatar{{/str}}</a>{{/button}}
+        <a class="ignite-sol-button" href="{{url}}">{{#str}}customize_long, local_ignite_avatar{{/str}}</a>
     </div>
 </div>

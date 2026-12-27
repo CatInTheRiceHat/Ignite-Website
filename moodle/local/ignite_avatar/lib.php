@@ -8,11 +8,6 @@ function local_ignite_avatar_after_require_login($courseorid, $autologinguest, $
     \local_ignite_avatar\avatar::keep_current();
 }
 
-/** The Sol card on a person's own profile. */
-function local_ignite_avatar_myprofile_navigation(\core_user\output\myprofile\tree $tree, $user, $iscurrentuser, $course): void {
-    \local_ignite_avatar\places::profile($tree, (bool)$iscurrentuser, $course ?: null);
-}
-
 /** The photo a person had before Sol, for the person themselves. */
 function local_ignite_avatar_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload, array $options = []): bool {
     global $USER;

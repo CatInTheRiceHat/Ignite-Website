@@ -19,7 +19,7 @@ final class provider implements \core_privacy\local\metadata\provider,
         \core_privacy\local\request\core_userlist_provider {
     public static function get_metadata(collection $collection): collection {
         $collection->add_database_table('local_ignite_avatar', ['userid' => 'privacy:userid', 'headwear' => 'privacy:headwear',
-            'eyewear' => 'privacy:eyewear', 'colors' => 'privacy:colors', 'timemodified' => 'privacy:timemodified'], 'privacy:avatar');
+            'eyewear' => 'privacy:eyewear', 'colors' => 'privacy:colors', 'skin' => 'privacy:skin', 'given' => 'privacy:given', 'timemodified' => 'privacy:timemodified'], 'privacy:avatar');
         $collection->add_subsystem_link('core_files', [], 'privacy:photo');
         return $collection;
     }
@@ -43,7 +43,7 @@ final class provider implements \core_privacy\local\metadata\provider,
         $userid = (int)$contextlist->get_user()->id;
         foreach ($contextlist->get_contexts() as $context) {
             $row = $context instanceof \context_user && (int)$context->instanceid === $userid ?
-                $DB->get_record('local_ignite_avatar', ['userid' => $userid], 'headwear, eyewear, colors, timemodified') : null;
+                $DB->get_record('local_ignite_avatar', ['userid' => $userid], 'headwear, eyewear, colors, skin, given, timemodified') : null;
             if ($row) {
                 $path = [get_string('pluginname', 'local_ignite_avatar')];
                 writer::with_context($context)->export_data($path, $row)

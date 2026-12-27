@@ -11,10 +11,18 @@ defined('MOODLE_INTERNAL') || die();
  */
 final class catalog {
     public const SLOTS = ['headwear', 'eyewear'];
+    /** Whose colours Sol has: those of the person's Campfire team, or his own. */
+    public const SKINS = ['campfire', 'original'];
+    public const FILE = __DIR__ . '/../art/accessories.json';
     private static ?array $config = null;
 
     public static function config(): array {
-        return self::$config ??= json_decode(file_get_contents(__DIR__ . '/../art/accessories.json'), true, 32, JSON_THROW_ON_ERROR);
+        return self::$config ??= json_decode(file_get_contents(self::FILE), true, 32, JSON_THROW_ON_ERROR);
+    }
+
+    /** What is behind Sol: Ignite's orange, or a light shade of the colour a team's Sol has, so that he stands out. */
+    public static function background(string $team): string {
+        return self::config()['backgrounds'][$team] ?? self::config()['background'];
     }
 
     /** One accessory of a slot, or nothing when the slot has no such accessory. */
@@ -25,6 +33,12 @@ final class catalog {
             }
         }
         return null;
+    }
+
+    /** The hats that may be given to someone at random: "give" in the list keeps out what people should only choose themselves. */
+    public static function givable(): array {
+        return array_column(array_filter(self::config()['items'], static fn(array $item): bool =>
+            $item['slot'] === 'headwear' && ($item['give'] ?? true) && empty($item['restricted'])), 'id');
     }
 
     /** Whether an account may wear an accessory. An accessory with a rule this code does not know is for nobody. */
@@ -68,6 +82,11 @@ final class catalog {
         return $look;
     }
 
+    /** Whether people may change an accessory's colours. Switched off, every accessory has its own, whatever was chosen before. */
+    public static function recolor(): bool {
+        return !empty(get_config('local_ignite_avatar', 'colors'));
+    }
+
     /** The colours that differ from an accessory's own, in the order it lists them. */
     private static function colors(array $item, array $chosen): array {
         $known = array_column($item['colors'], 'default', 'key');
@@ -77,7 +96,7 @@ final class catalog {
                 throw new \invalid_parameter_exception('Unknown colour');
             }
         }
-        foreach ($known as $key => $default) {
+        foreach (self::recolor() ? $known : [] as $key => $default) {
             $color = strtolower($chosen[$key] ?? $default);
             if ($color !== $default) {
                 $colors[$key] = $color;

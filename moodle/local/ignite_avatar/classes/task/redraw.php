@@ -13,6 +13,7 @@ final class redraw extends \core\task\scheduled_task {
     public function execute(): void {
         if (\local_ignite_avatar\avatar::enabled()) {
             mtrace('Pictures drawn again: ' . \local_ignite_avatar\avatar::redraw_all());
+            mtrace('Pictures given: ' . \local_ignite_avatar\avatar::give());
         }
     }
 }

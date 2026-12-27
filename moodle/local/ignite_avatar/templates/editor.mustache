@@ -4,16 +4,17 @@
     @template local_ignite_avatar/editor
     The Sol editor. avatar.js fills the preview, the accessories and the colors from the config.
     Example context (json):
-    {"config":"{}","slots":[{"id":"headwear","name":"Headwear","first":true},{"id":"eyewear","name":"Eyewear","first":false}],
-     "cancelurl":"#","active":true,"back":"Go Back to My Photo"}
+    {"config":"{}","skins":true,"tabs":false,"slots":[{"id":"headwear","name":"Headwear","first":true}],
+     "cancelurl":"#","back":true}
 }}
 <div class="ignite-sol" id="ignite-sol" data-config="{{config}}">
     <header class="ignite-sol__head">
         <h1>{{#str}}title, local_ignite_avatar{{/str}}</h1>
-        <p>{{#str}}lead, local_ignite_avatar{{/str}}</p>
+        <p>{{#skins}}{{#str}}lead_skins, local_ignite_avatar{{/str}}{{/skins}}{{^skins}}{{#str}}lead, local_ignite_avatar{{/str}}{{/skins}}</p>
     </header>
     <div class="ignite-sol__layout">
         <div class="ignite-sol__side">
+        <div class="ignite-sol__card">
         <section class="ignite-sol__preview" aria-label="{{#str}}preview, local_ignite_avatar{{/str}}">
             <div class="ignite-sol__stage" data-region="stage"></div>
             <div class="ignite-sol__tools">
@@ -27,17 +28,21 @@
             <button type="button" class="ignite-sol__button" data-action="save">{{#str}}save, local_ignite_avatar{{/str}}</button>
         </div>
         </div>
+        {{#skins}}<div class="ignite-sol__skins" role="radiogroup" aria-label="{{#str}}skin, local_ignite_avatar{{/str}}" data-region="skins"></div>{{/skins}}
+        </div>
         <section class="ignite-sol__closet" aria-label="{{#str}}accessories, local_ignite_avatar{{/str}}">
+            {{#tabs}}
             <div class="ignite-sol__tabs" role="tablist" aria-label="{{#str}}accessories, local_ignite_avatar{{/str}}">
                 {{#slots}}<button type="button" role="tab" id="ignite-sol-tab-{{id}}" data-tab="{{id}}" aria-controls="ignite-sol-panel-{{id}}" aria-selected="{{#first}}true{{/first}}{{^first}}false{{/first}}"{{^first}} tabindex="-1"{{/first}}>{{name}}</button>{{/slots}}
             </div>
+            {{/tabs}}
             {{#slots}}
-            <div class="ignite-sol__panel" role="tabpanel" id="ignite-sol-panel-{{id}}" data-panel="{{id}}" aria-labelledby="ignite-sol-tab-{{id}}"{{^first}} hidden{{/first}}>
+            <div class="ignite-sol__panel" id="ignite-sol-panel-{{id}}" data-panel="{{id}}"{{#tabs}} role="tabpanel" aria-labelledby="ignite-sol-tab-{{id}}"{{/tabs}}{{^first}} hidden{{/first}}>
                 <div class="ignite-sol__grid" role="radiogroup" aria-label="{{name}}" data-region="grid"></div>
                 <div class="ignite-sol__colors" data-region="colors"></div>
             </div>
             {{/slots}}
         </section>
     </div>
-    <button type="button" class="ignite-sol__link ignite-sol__remove" data-action="remove"{{^active}} hidden{{/active}}>{{back}}</button>
+    <button type="button" class="ignite-sol__link ignite-sol__remove" data-action="remove"{{^back}} hidden{{/back}}>{{#str}}remove_photo, local_ignite_avatar{{/str}}</button>
 </div>
