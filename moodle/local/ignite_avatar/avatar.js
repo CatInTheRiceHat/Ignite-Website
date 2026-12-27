@@ -52,6 +52,8 @@
     };
     /** Sol himself. An accessory's "head" is the outline his flame is cut to under it. */
     const sol = (head, own = skin) => `<image href="${config.sols[own]}" width="1920" height="1920"${head ? ` clip-path="url(#ia-${head})"` : ''}/>`;
+    /** All of Sol, with the room around him that the accessories have. The other views end just above his lowest point, for a circle. */
+    const WHOLE = [67, 67, 1784];
     /** A view is where it starts and how long its sides are: every one is a square. */
     const picture = ([x, y, size], content) => `<svg viewBox="${x} ${y} ${size} ${size}" aria-hidden="true" focusable="false">${content}</svg>`;
 
@@ -102,7 +104,7 @@
         return face;
     };
     const tile = (slot, item) => {
-        const face = faceOf(item ? thumbnail(item) : picture(config.frames.bare, sol()));
+        const face = faceOf(item ? thumbnail(item) : picture(WHOLE, sol()));
         const name = make('span', { className: 'ignite-sol__name' }, item ? item.name : words.none);
         if (item && item.locked) {
             const tip = make('span', { className: 'ignite-sol__tip', id: `ignite-sol-tip-${item.id}`, role: 'tooltip' }, words.locked_short);
@@ -205,7 +207,7 @@
         }));
     };
     const drawNone = (slot) => {
-        find('input[value=""] + .ignite-sol__face', panel(slot)).innerHTML = picture(config.frames.bare, sol());
+        find('input[value=""] + .ignite-sol__face', panel(slot)).innerHTML = picture(WHOLE, sol());
     };
     /** After Randomize or Reset, everything may be different. */
     const drawAll = () => {
