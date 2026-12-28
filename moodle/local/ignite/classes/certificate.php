@@ -6,8 +6,8 @@ namespace local_ignite;
 defined('MOODLE_INTERNAL') || die();
 
 /**
- * The certificate someone gets for finishing a course: one landscape page (11 by 8.5 inches), drawn afresh each time it
- * is opened. The words are on the left. The course's picture is on the right and fades into the page.
+ * The certificate someone gets for finishing a course with a passing grade: one landscape page (11 by 8.5 inches), drawn
+ * afresh each time it is opened. The words are on the left. The course's picture is on the right and fades into the page.
  *
  * A course has a certificate once its picture is in certificate/, named after the course's id. The picture is the page
  * from 4.4 inches to its right edge, with the fade already in it.
@@ -20,6 +20,8 @@ final class certificate {
     public const EARNED = 'local_ignite_certificate_';
     /** The grades a certificate shows. Below these it leaves the grade out. */
     private const SHOWN = ['A+', 'A', 'A-', 'B+', 'B', 'B-'];
+    /** The grades that earn a certificate: 70% and up, the pass mark the courses' own quizzes and assignments have. */
+    private const PASSING = [...self::SHOWN, 'C+', 'C', 'C-'];
     private const SIGNED = [['Austin Zhao', 'Cofounder, CEO'], ['Elaine Che', 'Cofounder, CPTO'], ['Michael Zhao', 'Cofounder, COO']];
 
     private const ORANGE = [240, 123, 42];
@@ -34,18 +36,18 @@ final class certificate {
     private const FONTS = ['ignitetitle' => [1.19, .499], 'ignitehead' => [1.05, .35], 'ignitesemi' => [1.05, .35],
         'ignitetext' => [1.011, .353], 'ignitename' => [1.011, .353]];
 
-    /** Whether finishing this course earns a certificate. */
+    /** Whether this course has a certificate to earn. */
     public static function offered(int $courseid): bool {
         return access::enabled('certificates') && is_file(self::folder() . $courseid . '.jpg');
     }
 
     /** The address of the signed-in person's certificate, or '' without one. Pass false for a course known to be unfinished. */
     public static function url(\stdClass $course, bool $finished = true): string {
-        return self::offered((int)$course->id) && self::earned($course, $finished)
+        return self::offered((int)$course->id) && self::earned($course, $finished) && self::passed((int)$course->id) !== ''
             ? (new \moodle_url('/local/ignite/certificate.php', ['id' => $course->id]))->out(false) : '';
     }
 
-    /** When the signed-in person earned the certificate, or 0. */
+    /** When the signed-in person finished the course, or 0. The certificate also takes a passing grade, see passed. */
     public static function earned(\stdClass $course, bool $look = true): int {
         $when = (int)get_user_preferences(self::EARNED . $course->id, 0);
         if (!$when && $look && ($when = self::finished($course))) {
@@ -99,8 +101,18 @@ final class certificate {
         \core\cron::setup_user();
     }
 
+    /**
+     * The signed-in person's letter for a course when it is a passing one, or ''. Looked up each time, so a better grade
+     * later on still brings the certificate. Work waiting for its grade can change the letter, so nobody has passed until then.
+     */
+    private static function passed(int $courseid): string {
+        global $USER;
+        $letter = self::graded($courseid, (int)$USER->id) ? self::letter($courseid) : '';
+        return in_array($letter, self::PASSING, true) ? $letter : '';
+    }
+
     /** Whether everything the person handed in for a course has its grade. */
-    public static function graded(int $courseid, int $userid): bool {
+    private static function graded(int $courseid, int $userid): bool {
         global $DB;
         return !$DB->record_exists_sql("SELECT 'x' FROM {assign_submission} s JOIN {assign} a ON a.id = s.assignment
               LEFT JOIN {assign_grades} g ON g.assignment = s.assignment AND g.userid = s.userid AND g.attemptnumber = s.attemptnumber
@@ -111,11 +123,10 @@ final class certificate {
     /** The signed-in person's certificate as a file, a name and its content, or nothing when they have not earned it. */
     public static function file(\stdClass $course): array {
         global $USER;
-        if (!self::offered((int)$course->id) || !($when = self::earned($course))) {
+        if (!self::offered((int)$course->id) || !($when = self::earned($course)) || !($grade = self::passed((int)$course->id))) {
             return [];
         }
         $title = dashboard::plain($course->fullname);
-        $grade = self::letter((int)$course->id);
         return ['name' => clean_filename('Ignite Certificate - ' . str_replace('&', 'and', $title) . '.pdf'),
             'content' => self::draw(self::folder() . $course->id . '.jpg', trim(fullname($USER)), $title,
                 in_array($grade, self::SHOWN, true) ? $grade : '', userdate($when, '%B %d, %Y'))];

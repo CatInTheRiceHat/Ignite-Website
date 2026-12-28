@@ -38,10 +38,9 @@ namespace local_ignite {
     final class certificate {
         public const EARNED = 'local_ignite_certificate_';
         public static function look(int $since): void { \world::$looked[] = $since; }
-        public static function graded(int $courseid, int $userid): bool { return !in_array($userid, \world::$ungraded, true); }
         public static function file(\stdClass $course): array {
             global $USER;
-            return \world::$drawn ? ['name' => 'Ignite Certificate - ' . $course->fullname . '.pdf', 'content' => '%PDF of ' . $USER->id . ' for ' . $course->id] : [];
+            return \world::$drawn && !in_array($USER->id, \world::$notpassed, true) ? ['name' => 'Ignite Certificate - ' . $course->fullname . '.pdf', 'content' => '%PDF of ' . $USER->id . ' for ' . $course->id] : [];
         }
     }
 }
@@ -63,12 +62,12 @@ namespace {
         public static ?DateTimeImmutable $launch;
         public static array $queue, $sent, $preferences, $users, $profiles, $staff, $refusefor, $asked;
         public static bool $finish = false, $certificate = false, $certificates = true, $drawn = true;
-        public static array $looked, $ungraded, $courses;
+        public static array $looked, $notpassed, $courses;
         public static function reset(): void {
             global $USER, $SESSION, $DB, $CFG;
             [self::$enabled, self::$queuefails, self::$locked, self::$owes, self::$refuse] = [true, false, false, false, false];
             [self::$finish, self::$refusefor, self::$asked] = [false, [], []];
-            [self::$certificate, self::$certificates, self::$drawn, self::$looked, self::$ungraded] = [false, true, true, [], []];
+            [self::$certificate, self::$certificates, self::$drawn, self::$looked, self::$notpassed] = [false, true, true, [], []];
             self::$courses = [31 => (object)['id' => 31, 'fullname' => 'Marketing &amp; Design'], 22 => (object)['id' => 22, 'fullname' => 'Productivity']];
             self::$launch = new DateTimeImmutable('-1 hour');
             [self::$queue, self::$sent, self::$preferences, self::$staff] = [[], [], [], []];
@@ -286,9 +285,9 @@ namespace {
     check($mail['file'] === '%PDF of 12 for 31' && $mail['filename'] === 'Ignite Certificate - Marketing &amp; Design.pdf', 'the certificate: each student’s own is attached');
     world::$preferences[11][\local_ignite\certificate::EARNED . '22'] = (string)time(); $award();
     check(count(world::$sent) === 3 && world::$sent[2]['subject'] === 'You completed Productivity!', 'the certificate: a second course brings a second email');
-    $earned([11 => 60, 12 => 4 * DAYSECS]); world::$ungraded = [11, 12]; $award();
-    $first = world::to(); world::$ungraded = []; $award();
-    check($first === ['p12@example.test'] && world::to() === ['p12@example.test', 'p11@example.test'], 'the certificate: waits for a grade still to come, for up to three days');
+    $earned([11 => 4 * DAYSECS, 12 => 60]); world::$notpassed = [11]; $award();
+    $first = world::to(); world::$notpassed = []; $award();
+    check($first === ['p12@example.test'] && world::to() === ['p12@example.test', 'p11@example.test'], 'the certificate: goes out only once there is a passing grade, however long that takes');
     $earned([11 => 60, 12 => 60]); world::$refusefor = ['p11@example.test']; $award();
     $first = world::to(); world::$refusefor = []; $award();
     check($first === ['p12@example.test'] && world::to() === ['p12@example.test', 'p11@example.test'], 'the certificate: one refused address holds up nobody and is tried again later');

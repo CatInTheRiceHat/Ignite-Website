@@ -11,7 +11,19 @@ namespace {
         public static bool $student = true, $tracked = true;
         public static array $activities = [], $states = [], $preferences = [];
         public static int $rule = 0;
+        /** The letter on the Grades page, '-' for none, and whether something handed in still waits for its grade. */
+        public static string $letter = 'B';
+        public static bool $waiting = false;
     }
+    const SITEID = 1, GRADE_DISPLAY_TYPE_LETTER = 3;
+    final class context_course { public static function instance(int $id): \stdClass { return new \stdClass(); } }
+    final class grade_plugin_return { public function __construct(array $params) {} }
+    final class grade_report_overview {
+        public array $studentcourseids = [31];
+        public function __construct(int $userid, grade_plugin_return $return, \stdClass $context) {}
+        public function setup_courses_data(bool $studentcoursesonly): array { return [31 => ['finalgrade' => 1.0, 'courseitem' => new \stdClass()]]; }
+    }
+    function grade_format_gradevalue($value, $item, bool $localized, int $type): string { return world::$letter; }
     final class completion_info {
         public function __construct(\stdClass $course) {}
         public function is_enabled(): bool { return world::$tracked; }
@@ -25,9 +37,9 @@ namespace {
     function get_user_preferences(string $name, $default = null) { return world::$preferences[$name] ?? $default; }
     function set_user_preference(string $name, $value): void { world::$preferences[$name] = (string)$value; }
     $folder = sys_get_temp_dir() . '/ignite-certificate-standin';
-    @mkdir($folder, 0700);
-    file_put_contents($folder . '/completionlib.php', '<?php');
-    $CFG = (object)['libdir' => $folder];
+    @mkdir($folder . '/grade/report/overview', 0700, true);
+    foreach (['completionlib', 'gradelib', 'grade/lib', 'grade/report/overview/lib'] as $file) { file_put_contents("$folder/$file.php", '<?php'); }
+    $CFG = (object)['libdir' => $folder, 'dirroot' => $folder];
     $USER = (object)['id' => 7];
     $DB = new class {
         public function get_in_or_equal(array $ids): array { return ['IN (?)', $ids]; }
@@ -35,6 +47,7 @@ namespace {
             return array_filter(world::$states, static fn(int $id): bool => in_array($id, array_slice($params, 1), true), ARRAY_FILTER_USE_KEY);
         }
         public function get_field(string $table, string $field, array $where) { return world::$rule ?: false; }
+        public function record_exists_sql(string $sql, array $params): bool { return world::$waiting; }
     };
     require PLUGIN . '/classes/milestone_eligibility.php';
     require PLUGIN . '/classes/certificate.php';
@@ -44,9 +57,10 @@ namespace {
         if (!$ok) { fwrite(STDERR, "FAILED: $message\n"); exit(1); }
         echo "PASS $message\n";
     }
-    /** A learner with these activities before them, each done in this state at this time. */
+    /** A learner with a B and these activities before them, each done in this state at this time. */
     function learner(array $activities, array $states): \stdClass {
         [world::$activities, world::$preferences, world::$rule, world::$student, world::$tracked] = [$activities, [], 0, true, true];
+        [world::$letter, world::$waiting] = ['B', false];
         world::$states = array_map(static fn(array $one): \stdClass => (object)['completionstate' => $one[0], 'timemodified' => $one[1]], $states);
         return (object)['id' => 31, 'fullname' => 'Introduction to the Stock Market and Investing'];
     }
@@ -65,6 +79,18 @@ namespace {
     check(certificate::url($course) === '', 'staff get none');
     $course = learner([1], [1 => [1, 100]]);
     check(certificate::url($course, false) === '' && certificate::url($course) !== '', 'a card that already knows the course is unfinished does not look again');
+
+    // A passing grade: 70%, which is a C-, or higher.
+    $course = learner([1], [1 => [1, 100]]);
+    $with = static function(string $letter) use ($course): bool { world::$letter = $letter; return certificate::url($course) !== ''; };
+    check(array_filter(['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-'], $with) === ['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-'], 'a C- or higher passes');
+    check(array_filter(['D+', 'D', 'F', '-', ''], $with) === [] && certificate::file($course) === [], 'everything done with a D, an F or no grade: no button, no certificate');
+    check($with('C-') && world::$preferences === ['local_ignite_certificate_31' => '100'], 'a better grade later brings it, with the date the course was finished');
+    world::$waiting = true;
+    check(certificate::url($course) === '' && certificate::file($course) === [], 'something handed in still waits for its grade: not yet');
+    world::$waiting = false;
+    check(certificate::url($course) !== '', 'once it has its grade, there is a certificate');
+
     $course->id = 999999;
     check(certificate::url($course) === '', 'a course with no picture has no certificate');
     $course->id = 31; \local_ignite\access::$on = false;

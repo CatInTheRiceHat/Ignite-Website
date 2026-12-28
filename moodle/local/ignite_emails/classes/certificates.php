@@ -6,8 +6,8 @@ namespace local_ignite_emails;
 defined('MOODLE_INTERNAL') || die();
 
 /**
- * The course completion email, with the certificate attached: one for each course a student finishes. The Ignite plugin
- * (\local_ignite\certificate) knows who has earned a certificate and draws it.
+ * The course completion email, with the certificate attached: one for each course a student finishes with a passing
+ * grade. The Ignite plugin (\local_ignite\certificate) knows who has earned a certificate and draws it.
  *
  * The words and pictures are Email Studio's "Course completion congratulations" starter, drawn into mail/certificate.json
  * by scripts/build-welcome-emails.ts, see mail.
@@ -15,8 +15,6 @@ defined('MOODLE_INTERNAL') || die();
 final class certificates {
     /** When someone was sent the certificate for a course, with the course's id at the end of the name. Nobody gets the same one twice. */
     public const SENT = 'local_ignite_emails_certificate_';
-    /** Work handed in last still needs its grade, which can change the one on the certificate. Wait for it no longer than this. */
-    public const WAIT = 3 * DAYSECS;
     /** At most this many go out in a run. This many refusals in a row mean the mail server is down. */
     public const AT_ONCE = 20;
     public const GIVE_UP = 3;
@@ -32,7 +30,7 @@ final class certificates {
             return 0;
         }
         $earned = \local_ignite\certificate::EARNED;
-        $due = $DB->get_records_sql("SELECT p.id, p.userid, p.name, p.value
+        $due = $DB->get_records_sql("SELECT p.id, p.userid, p.name
                FROM {user_preferences} p JOIN {user} u ON u.id = p.userid
               WHERE " . $DB->sql_like('p.name', ':earned') . " AND u.confirmed = 1 AND u.deleted = 0 AND u.suspended = 0
                     AND NOT EXISTS (SELECT 1 FROM {user_preferences} s WHERE s.userid = p.userid AND s.name = " .
@@ -42,8 +40,7 @@ final class certificates {
         foreach ($due as $one) {
             $course = $DB->get_record('course', ['id' => (int)substr($one->name, strlen($earned))]);
             $user = \core_user::get_user($one->userid);
-            if (!$course || !validate_email($user->email) || ((int)$one->value > time() - self::WAIT &&
-                    !\local_ignite\certificate::graded((int)$course->id, (int)$user->id))) {
+            if (!$course || !validate_email($user->email)) {
                 continue;
             }
             $accepted = self::send($user, $course);
@@ -58,8 +55,8 @@ final class certificates {
     }
 
     /**
-     * Whether the mail server took the email, or null when there is no certificate to send. Marked as sent just before it
-     * goes, so a crash can lose one but can never send it twice.
+     * Whether the mail server took the email, or null when there is no certificate to send, as when the grade is not a
+     * passing one yet. Marked as sent just before it goes, so a crash can lose one but can never send it twice.
      */
     private static function send(\stdClass $user, \stdClass $course): ?bool {
         global $CFG;
