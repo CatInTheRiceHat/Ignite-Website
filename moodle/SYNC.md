@@ -182,6 +182,12 @@ On November 8, 2026, the Course Developer scenario also passed on live Moodle. T
 
 Version 1.3.0 fixes the reported case where a literal opening fence was typed inside an already-preformatted field. The database and previous plugin backup are under `/var/backups/ignite-moodle/markdown-20261108T084653Z`. All 72 focused checks and 12 browser scenarios passed, including surrounding-text preservation, splitting a preformatted block in the middle, Undo, removing full/empty code blocks, partial deletion, and returning to normal text. The expanded native Course Developer check reproduced the `pre` field state, saved and reopened its code, deleted a saved block and restored it with Undo, exited to a normal paragraph, created and removed another empty block, and submitted the edited activity again. Server verification confirmed the tested bundle, plugin version `2026110800`, no pending upgrades, and the saved activity content. The disposable course and account were cleaned up afterward.
 
+## Quiz questions stay hidden until a pass
+
+`quizaccess_ignite`, sourced from `moodle/mod/quiz/accessrule/ignite`, is a quiz access rule. After a finished try a student sees the score, and the questions and answers stay hidden while they have not reached the quiz's pass mark and may still try again. After a pass, or the last try, everything can be read again. Staff always see everything, and a quiz with no pass mark is left as it is. It stores nothing and changes no quiz. Live since 28 December 2026 at 04:53 UTC, version 1.0.0; the backup and `undo.sh` are in `/var/backups/ignite-moodle/xp-farming-20261228T044558Z/` on the server. To switch it off: `sudo -u www-data php admin/cli/cfg.php --component=quizaccess_ignite --name=off --set=1`.
+
+Give every new graded quiz a pass mark (70%): without one, any score earns XP and the questions show after each try. Preserve `public/mod/quiz/accessrule/ignite` during Moodle core upgrades. `php tests/ignite-quiz-review.php` runs the rule against stand-ins for Moodle.
+
 ## Initial dashboard installation
 
 The live layout was simplified on November 1, 2026: Timeline appears first and Course overview second. Announcements, the legacy Text panels, and other widgets are hidden on the default and existing personal dashboards. Routine theme sync preserves these native block-position settings. See [DASHBOARD.md](DASHBOARD.md) for the layout backup and validation. The installation commands below describe the earlier navigation/welcome setup, not the current two-block arrangement.

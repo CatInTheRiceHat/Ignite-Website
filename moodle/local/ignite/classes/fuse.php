@@ -15,7 +15,7 @@ final class fuse {
     public const DROPS = [20, 30, 50];
     /** The grade a month's badge reaches with each bomb. */
     public const GRADES = ['bronze', 'silver', 'gold'];
-    /** Embers for a team's place in a month's Campfire Cup, given to each member who added Team XP to it. */
+    /** Embers for a team's place in a month's Campfire Cup, given to each member who passed something graded that month. */
     public const PLACES = [1 => 100, 2 => 50, 3 => 30];
 
     /** The XP at which each bomb goes off: a sixth of the way, halfway, and the goal. On a 300 XP fuse, 50, 150 and 300. */
@@ -243,7 +243,8 @@ final class fuse {
         }
         krsort($grades);
 
-        // Each published Cup since the fuse began pays the team's place to every member who added Team XP that month.
+        // Each published Cup since the fuse began pays the team's place to every member who added Team XP that month and earned
+        // some of their XP by passing a quiz or an assignment. Opening a reading helps the team, and pays no Embers by itself.
         // Someone who earned XP with two teams in a month is counted with the team of their latest award.
         $published = $DB->get_records_menu('local_ignite_cup', [], '', 'earnmonth, totals');
         $cups = array_filter($published,
@@ -265,14 +266,15 @@ final class fuse {
             $code = $codes[$sides[$key] ?? 0] ?? '';
             $totals = json_decode($totals, true);
             $prize = self::prize($totals, $code, campfire::cuts((int)$key, $published)[$code] ?? 0);
-            $balance += $prize;
-            // The same place gives the month's Campfire badge its grade: Gold for 1st, Silver for 2nd, Bronze for 3rd.
+            $paid = !empty($xp[$key]) ? $prize : 0;
+            $balance += $paid;
+            // The same place gives the month's Campfire badge its grade: Gold for 1st, Silver for 2nd, Bronze for 3rd. Readings are enough for it.
             if ($prize) {
                 $places[$key] = self::GRADES[3 - campfire::ranks($totals)[$code]];
             }
             // Last month's Cup is news on Home for as long as this month lasts.
-            if ($prize && $key === (int)$last->format('Ym')) {
-                $cup = get_string('fuse_cup', 'local_ignite', (object)['team' => campfire::TEAMS[$code], 'embers' => $prize,
+            if ($paid && $key === (int)$last->format('Ym')) {
+                $cup = get_string('fuse_cup', 'local_ignite', (object)['team' => campfire::TEAMS[$code], 'embers' => $paid,
                     'place' => get_string('home_rank' . campfire::ranks($totals)[$code], 'local_ignite'),
                     'month' => userdate($last->getTimestamp(), '%B', campfire::TIMEZONE)]);
             }

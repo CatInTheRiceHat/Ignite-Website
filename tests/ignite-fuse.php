@@ -497,7 +497,7 @@ namespace {
     $team = 11;
     $home = $teamed;
 
-    // The Campfire Cup: a team's place drops Embers for each member who added Team XP.
+    // The Campfire Cup: a team's place drops Embers for each member who passed something graded that month.
     $cup = ['lanternlings' => 300, 'forgelings' => 500, 'candlelings' => 100];
     check([fuse::prize($cup, 'forgelings'), fuse::prize($cup, 'lanternlings'), fuse::prize($cup, 'candlelings')] === [100, 50, 30],
         'A Cup gives 100 Embers for 1st place, 50 for 2nd and 30 for 3rd');
@@ -531,15 +531,25 @@ namespace {
     $config['fusegoals'] = json_encode([$lastmonth => 100]);
     $cups = [$before => json_encode(['lanternlings' => 0, 'forgelings' => 80, 'candlelings' => 0]),
         $lastmonth => json_encode(['lanternlings' => 300, 'forgelings' => 200, 'candlelings' => 100])];
-    $awards = [];
+    // One pass that month, too little for a bomb of its own.
+    $pass = award($lastmonth, 10, $one->getTimestamp());
+    $awards = [$pass];
     $sides = [side($before, 11), side($lastmonth, 12), side($lastmonth, 11)];
     $cupped = fuse::current();
-    check($cupped['balance'] === 50, 'A member who added Team XP banks their team’s place: 50 Embers for 2nd, and nothing for a Cup from before the fuse');
+    check($cupped['balance'] === 50, 'A member who passed something and added Team XP banks their team’s place: 50 Embers for 2nd, and nothing for a Cup from before the fuse');
     check($cupped['cup'] === 'The Forgelings finished 2nd in ' . $one->format('F') . '’s Campfire Cup: +50 Embers for you.',
         'Home says what last month’s Cup gave');
     check($cupped['cupbadges'] === [['month' => $lastmonth, 'grade' => 'silver', 'name' => $one->format('F Y'), 'gradelabel' => 'Silver',
         'photo' => \local_ignite\fuse::art($lastmonth, true)]],
         'The same place gives that month’s Campfire badge its grade, Silver for 2nd, and a Cup from before the fuse gives none');
+    // Readings alone add Team XP and keep the badge, and pay no Embers.
+    $awards = [];
+    $reader = fuse::current();
+    check($reader['balance'] === 0 && $reader['cup'] === '', 'A member who only opened readings gets no Cup Embers, and Home promises none');
+    check($reader['cupbadges'] === $cupped['cupbadges'], 'and still gets the Campfire badge');
+    $awards = [award($before, 10, $two->getTimestamp()), award($month, 10, $now)];
+    check(fuse::current()['balance'] === 0, 'A pass in another month does not pay for this one');
+    $awards = [$pass];
     $sides = [side($lastmonth, 10)];
     check(array_column(\local_ignite\fuse::current()['cupbadges'], 'grade') === ['gold'], 'First place gives the Campfire badge in Gold');
     $sides = [side($lastmonth, 12)];
@@ -553,7 +563,7 @@ namespace {
         \local_ignite\fuse::art(202501, true) === '', 'A month’s Campfire badge has a picture of its own, named with a c after the month');
     $sides = [side($lastmonth, 11), side($lastmonth, 12)];
     check(fuse::current()['balance'] === 30, 'XP with two teams in a month counts with the team of the latest award');
-    $awards = [award($month, 20, $now)];
+    $awards = [$pass, award($month, 20, $now)];
     check(fuse::current()['balance'] === 50 && shop::data()['balance'] === 50, 'Cup Embers add to the Embers from bombs, in the Shop too');
     // Matches: a place pays by which it is and any other entry pays 50, once the winners' table is there.
     $wins = [1 => '1', 2 => '3'];
@@ -573,8 +583,10 @@ namespace {
     // Two months in: the first month's Cup still counts, and is no longer news.
     $config['fusegoals'] = json_encode([$before => 100]);
     $cups = [$before => json_encode(['lanternlings' => 0, 'forgelings' => 80, 'candlelings' => 0])];
+    $awards = [award($before, 10, $two->getTimestamp())];
     $older = fuse::current();
     check($older['balance'] === 100 && $older['cup'] === '', 'Embers from an earlier Cup stay banked without being announced again');
+    $awards = [];
     $cups = [];
     $sides = [];
     $config['fusegoals'] = json_encode([$month => 100]);
@@ -599,8 +611,8 @@ namespace {
     check(\local_ignite\campfire::home($standings)['cupbadge'] === ['title' => $today->format('F Y') . ' Campfire Badge',
         'state' => 'Not Earned Yet', 'photo' => \local_ignite\fuse::art((int)$today->format('Ym'), true)],
         'The Campfire page has this month’s Campfire badge, not earned yet, with the month’s picture where there is one');
-    check(\local_ignite\campfire::home($standings)['prizes'] === 'Graded activities earn 20 Team XP and readings earn 5. When the Heat ends, everyone who added some gets ' .
-        'Embers: 100 for 1st, 50 for 2nd, 30 for 3rd. Winners start the next month 50 to 150 Team XP behind.',
+    check(\local_ignite\campfire::home($standings)['prizes'] === 'Graded activities earn 20 Team XP and readings earn 5. When the Heat ends, everyone who passed a quiz or ' .
+        'assignment gets Embers: 100 for 1st, 50 for 2nd, 30 for 3rd. Winners start the next month 50 to 150 Team XP behind.',
         'The Campfire page says how Team XP is earned, what each place is worth and what winning costs');
     check(\local_ignite\campfire::home($standings)['cut'] === '' && \local_ignite\campfire::home($standings)['unlituntil'] === 'until the first Team XP',
         'With nobody behind, the Campfire page says nothing about a cut');
