@@ -195,7 +195,7 @@ describe('mentor endpoint', () => {
   });
 
   it('keeps messages short: the answer first, and nothing they did not ask for', () => {
-    for (const rule of ['Put the answer in your first sentence', 'under 60 words', 'Answer what they asked and stop']) expect(MENTOR_INSTRUCTIONS).toContain(rule);
+    for (const rule of ['Put the answer in your first sentence', 'under 40 words', 'Answer what they asked and stop']) expect(MENTOR_INSTRUCTIONS).toContain(rule);
     expect(COMMENT_INSTRUCTIONS).toContain('Under 50 words');
   });
 
