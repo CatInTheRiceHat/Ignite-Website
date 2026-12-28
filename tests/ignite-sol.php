@@ -342,6 +342,9 @@ namespace {
         }
     }
     final class context_course extends context {
+        public static function instance(int $courseid): self {
+            return new self(1000 + $courseid, $courseid, CONTEXT_COURSE);
+        }
     }
     final class context_system extends context {
         public static function instance(): self {
@@ -369,6 +372,9 @@ namespace {
         public array $cms = [];
         public function get_cm(int $id): cm_info {
             return $this->cms[$id] ?? throw new RuntimeException("No activity $id");
+        }
+        public function get_cms(): array {
+            return $this->cms;
         }
         public function get_section_info_all(): array {
             return [(object)['section' => 1, 'uservisible' => true]];
@@ -1871,6 +1877,29 @@ namespace {
         && chat::ask(context_module::$all[481], $memory)['status'] === 'needsack');
     $config['progress'] = 0;
     check('switching it off again does not', access::acknowledged());
+
+    // What Sol is told about its own feedback. It once got the first 400 characters, read "add a positioning map" as "add a position",
+    // and sent a student the wrong way. The tables here know no times, so the highest id stands for the newest.
+    $passed = new ReflectionMethod(\local_ignite_sol\progress::class, 'feedback');
+    $three = new course_modinfo();
+    $three->cms = [696 => new cm_info(696, 'assign', 1, 'Market Research Report'), 697 => new cm_info(697, 'assign', 2, 'Logo'), 698 => new cm_info(698, 'assign', 3, 'Email')];
+    $gave = static fn(int $id, int $cmid, string $told) => $DB->put('local_ignite_sol_work', ['id' => $id, 'kind' => 'assign', 'itemid' => $id, 'userid' => 5,
+        'courseid' => 11, 'cmid' => $cmid, 'state' => 'done', 'verdict' => 'revise', 'note' => '', 'feedback' => $told, 'concern' => 'none', 'timemodified' => 1]);
+    $lengthy = str_repeat('You asked real people. ', 35) . "\n\nFirst, add a positioning map. Second, add the four Ps.";
+    $gave(850, 696, $lengthy);
+    $told = $passed->invoke(null, 11, $three, 5, 0);
+    check('feedback as long as Sol writes it reaches the chat whole', str_contains($told, 'add a positioning map. Second, add the four Ps.') && !str_contains($told, 'Cut short'));
+    $gave(860, 697, str_repeat('A clear logo. ', 40) . 'Add a second color.');
+    $told = $passed->invoke(null, 11, $three, 5, 0);
+    check('the newest is whole, and another one says that it was cut', str_contains($told, 'Add a second color.') && !str_contains($told, 'positioning map') && substr_count($told, 'Cut short here') === 1);
+    $gave(840, 696, 'An older try at the report.');
+    $told = $passed->invoke(null, 11, $three, 5, 696);
+    check('on an assignment\'s own page its feedback is the whole one, the latest try first', str_contains($told, 'Second, add the four Ps.') && !str_contains($told, 'Add a second color.')
+        && strpos($told, 'four Ps') < strpos($told, 'older try') && strpos($told, 'older try') < strpos($told, 'Logo'));
+    foreach ([841, 842, 843] as $id) {
+        $gave($id, 698, str_repeat('é', 4000));
+    }
+    check('and the most there can be still leaves room for the rest of the progress', text::units($passed->invoke(null, 11, $three, 5, 698)) < \local_ignite_sol\progress::MAX - 500);
 
     // Someone who accepted the site's agreement about Sol when signing up is not asked to read the same thing again.
     $preferences = [];

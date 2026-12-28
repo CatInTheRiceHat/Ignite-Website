@@ -17,6 +17,11 @@ final class progress {
     /** Unfinished activities named for each week, and how many pieces of feedback are passed on. */
     private const NAMED = 8;
     private const FEEDBACK = 3;
+    /** The most of the feedback the student is likely to ask about, which has to arrive whole, and of each other piece. */
+    private const WHOLE = 1200;
+    private const OTHER = 200;
+    /** Follows words that were cut, so that Sol does not take half a sentence for all of it. */
+    private const CUT = ' [Cut short here. The student can read the rest on the page of the assignment.]';
 
     public static function enabled(): bool {
         return (bool)get_config('local_ignite_sol', 'progress');
@@ -33,9 +38,11 @@ final class progress {
             $course = get_course($courseid);
             $modinfo = get_fast_modinfo($course, $userid);
             $context = \context_course::instance($courseid);
-            $parts = array_filter([self::finished($course, $modinfo, $context, $userid, $cmid),
-                self::scores($course, $modinfo, $userid), self::feedback($courseid, $modinfo, $userid)]);
-            return text::clip(implode("\n", $parts), self::MAX);
+            // The feedback takes its room first. It used to come last and lose its end.
+            $feedback = self::feedback($courseid, $modinfo, $userid, $cmid);
+            $rest = implode("\n", array_filter([self::finished($course, $modinfo, $context, $userid, $cmid),
+                self::scores($course, $modinfo, $userid)]));
+            return trim(text::clip($rest, self::MAX - text::units($feedback) - 1) . "\n" . $feedback);
         } catch (\Throwable $error) {
             // A question never fails because the student's progress could not be read.
             error_log('Ignite Sol: a student\'s progress could not be read.');
@@ -115,10 +122,13 @@ final class progress {
         return $lines ? "Quiz scores:\n" . implode("\n", $lines) : '';
     }
 
-    /** Sol's own latest feedback on handed-in work. A teacher's comment stays out: it may use the student's name. */
-    private static function feedback(int $courseid, \course_modinfo $modinfo, int $userid): string {
+    /**
+     * Sol's own feedback on handed-in work: whole for the assignment the student has open, or else for the newest, and the start
+     * of the others. A teacher's comment stays out: it may use the student's name.
+     */
+    private static function feedback(int $courseid, \course_modinfo $modinfo, int $userid, int $cmid = 0): string {
         global $DB;
-        $lines = [];
+        $open = $others = [];
         $context = \context_course::instance($courseid);
         foreach ($DB->get_records('local_ignite_sol_work', ['kind' => 'assign', 'userid' => $userid, 'courseid' => $courseid,
                 'concern' => 'none'], 'timemodified DESC, id DESC') as $work) {
@@ -126,12 +136,19 @@ final class progress {
             if (!$cm || !$cm->uservisible || !in_array($work->verdict, ['complete', 'revise'], true) || trim((string)$work->feedback) === '') {
                 continue;
             }
-            $lines[] = '- ' . place::label($cm->name, $context) . ' (' . ($work->verdict === 'complete' ? 'complete' : 'needed changes') . '): ' .
-                preg_replace('~\s+~u', ' ', text::clip((string)$work->feedback, 400));
-            if (count($lines) === self::FEEDBACK) {
-                break;
+            $piece = ['- ' . place::label($cm->name, $context) . ' (' . ($work->verdict === 'complete' ? 'complete' : 'needed changes') . '): ',
+                trim(preg_replace('~\s+~u', ' ', (string)$work->feedback))];
+            if ((int)$work->cmid === $cmid) {
+                $open[] = $piece;
+            } else {
+                $others[] = $piece;
             }
         }
-        return $lines ? "Your earlier feedback on their work, newest first:\n" . implode("\n", $lines) : '';
+        $lines = [];
+        foreach (array_slice([...$open, ...$others], 0, self::FEEDBACK) as $place => [$label, $words]) {
+            $most = $place === 0 ? self::WHOLE : self::OTHER;
+            $lines[] = $label . (text::units($words) <= $most ? $words : text::clip($words, $most) . self::CUT);
+        }
+        return $lines ? "Your earlier feedback on their work:\n" . implode("\n", $lines) : '';
     }
 }
