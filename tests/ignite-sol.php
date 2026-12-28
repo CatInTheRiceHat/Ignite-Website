@@ -17,6 +17,8 @@ namespace core\event {
 }
 
 namespace mod_assign\event {
+    final class submission_graded extends \core\event\base {
+    }
     final class assessable_submitted extends \core\event\base {
     }
 }
@@ -285,9 +287,10 @@ namespace {
         public function get_records_sql(string $sql, array $params = []): array {
             $pdo = new PDO('sqlite::memory:');
             $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-            foreach (['assign_submission' => ['id', 'assignment', 'userid', 'status', 'latest', 'timemodified'], 'assign' => ['id', 'course'],
+            foreach (['assign_submission' => ['id', 'assignment', 'userid', 'status', 'latest', 'timemodified', 'attemptnumber'], 'assign' => ['id', 'course'],
+                    'assign_grades' => ['id', 'assignment', 'userid', 'attemptnumber'],
                     'course_modules' => ['id', 'course', 'module', 'instance', 'section'], 'modules' => ['id', 'name'],
-                    'local_ignite_sol_work' => ['id', 'kind', 'itemid', 'note'],
+                    'local_ignite_sol_work' => ['id', 'kind', 'itemid', 'note', 'state', 'concern'],
                     'logstore_standard_log' => ['id', 'userid', 'courseid', 'contextlevel', 'contextinstanceid', 'action', 'realuserid', 'timecreated']] as $table => $fields) {
                 $pdo->exec("CREATE TABLE $table (" . implode(', ', $fields) . ')');
                 foreach ($this->tables[$table] ?? [] as $row) {
@@ -301,7 +304,7 @@ namespace {
             }
             $query = $pdo->prepare(preg_replace('/\{(\w+)\}/', '$1', $sql));
             foreach ($params as $index => $value) {
-                $query->bindValue($index + 1, $value, is_int($value) ? PDO::PARAM_INT : PDO::PARAM_STR);
+                $query->bindValue(is_int($index) ? $index + 1 : ":$index", $value, is_int($value) ? PDO::PARAM_INT : PDO::PARAM_STR);
             }
             $query->execute();
             $rows = [];
@@ -309,6 +312,10 @@ namespace {
                 $rows[$row->id] = $row;
             }
             return $rows;
+        }
+        public function get_record_sql(string $sql, array $params = []) {
+            $rows = $this->get_records_sql($sql, $params);
+            return $rows ? reset($rows) : false;
         }
         public function start_delegated_transaction(): object {
             return new class {
@@ -956,7 +963,7 @@ namespace {
     check('a second revise goes to a person', $row->state === 'review' && $row->note === 'second' && (int)$row->checks === 2
         && str_contains($DB->get_field('assignfeedback_comments', 'commenttext', ['grade' => $grade->id]), 'second try'));
     check('staff are told', count(array_filter($sent, static fn($message) => $message->name === 'review' && str_contains($message->contexturl, 'queue.php')
-        && str_contains($message->fullmessage, 'Waiting for a person in the Sol Work Queue: 1.'))) === 1);
+        && str_contains($message->fullmessage, 'Waiting under Needs a Person: 1.'))) === 1);
     alerts::review((int)$row->id, 'assign', 11, 'second');
     alerts::review((int)$row->id, 'assign', 11, 'second', time() + 1801);
     check('staff get at most one such notice every half hour', count(array_filter($sent, static fn($message) => $message->name === 'review')) === 2);
@@ -987,6 +994,23 @@ namespace {
     $USER = (object)['id' => 2, 'country' => ''];
     work::submitted(hand_in([], '<p>' . SHARED . ' fixed again</p>'));
     check('and later work still goes to a person', work_row((int)$row->id)->state === 'review' && (int)work_row((int)$row->id)->decidedby === 0 && \core\task\manager::$queued === []);
+    // A teacher grades it in Moodle: it is off the list without another click.
+    $grades = $DB->tables['assign_grades'];
+    $DB->tables['assign_grades'] = [77 => (object)['id' => 77, 'assignment' => 16, 'userid' => 5, 'attemptnumber' => 0]];
+    $event = new \mod_assign\event\submission_graded();
+    $event->objectid = 77;
+    $USER = (object)['id' => 6, 'country' => 'US'];
+    $before = work_row((int)$row->id);
+    work::graded($event);
+    check('work a teacher has graded leaves the list', work_row((int)$row->id)->state === 'done' && (int)work_row((int)$row->id)->decidedby === 6);
+    foreach (['note' => 'ai', 'concern' => 'support', 'state' => 'queued'] as $field => $value) {
+        $DB->tables['local_ignite_sol_work'][$row->id] = (object)([$field => $value] + (array)$before);
+        work::graded($event);
+        check("a grade does not settle work with the $field $value", (int)work_row((int)$row->id)->decidedby === 0 && work_row((int)$row->id)->$field === $value);
+    }
+    $DB->tables['local_ignite_sol_work'][$row->id] = $before;
+    $DB->tables['assign_grades'] = $grades;
+    $USER = (object)['id' => 2, 'country' => ''];
     work::again(work_row((int)$row->id));
     service(['verdict' => 'complete', 'feedback' => $feedback]);
     $row = run_last();
@@ -1902,6 +1926,52 @@ namespace {
         && \local_ignite_sol\work::attention('aboutai') === "$both AND w.note = 'aboutai'"
         && \local_ignite_sol\work::attention('attention') === $both);
 
+    // Sol checks a comment and then answers it. When both wait for a person, one card stands for both. The condition runs in a real database.
+    $sql = new \PDO('sqlite::memory:');
+    $sql->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
+    $sql->exec('CREATE TABLE work (id INTEGER, kind TEXT, itemid INTEGER, state TEXT, verdict TEXT, note TEXT, concern TEXT, decidedby INTEGER)');
+    $listed = static function (string $which, array ...$rows) use ($sql): array {
+        $sql->exec('DELETE FROM work');
+        foreach ($rows as $row) {
+            $sql->prepare('INSERT INTO work VALUES (?, ?, ?, ?, ?, ?, ?, ?)')->execute($row);
+        }
+        return array_map('intval', $sql->query('SELECT w.id FROM work w WHERE '
+            . str_replace('{local_ignite_sol_work}', 'work', work::attention($which)) . ' ORDER BY w.id')->fetchAll(\PDO::FETCH_COLUMN));
+    };
+    $flagged = [1, 'comment', 41, 'done', 'approve', '', 'support', 0];
+    check('a flagged comment whose answer waits too is one card, the answer', $listed('comments', $flagged, [2, 'answer', 41, 'review', 'person', 'help', 'support', 0]) === [2]
+        && $listed('', $flagged, [2, 'answer', 41, 'review', 'person', 'help', 'none', 0]) === [2]
+        && $listed('comments', $flagged, [2, 'answer', 41, 'done', 'answer', '', 'support', 0]) === [2]);
+    check('a flagged comment keeps its card when nothing else shows it', $listed('comments', $flagged) === [1]
+        && $listed('comments', $flagged, [2, 'answer', 41, 'done', 'answer', '', 'none', 0]) === [1]
+        && $listed('comments', $flagged, [2, 'answer', 41, 'queued', '', '', 'none', 0]) === [1]
+        && $listed('comments', $flagged, [2, 'answer', 42, 'review', 'person', 'help', 'none', 0]) === [1, 2]);
+    check('a worry is not left to the list about AI, which nobody has to act on', $listed('comments', $flagged, [2, 'answer', 41, 'review', 'skip', 'aboutai', 'none', 0]) === [1]);
+    check('a comment Sol hid keeps its card and its buttons', $listed('comments', [1, 'comment', 41, 'done', 'revise', '', 'support', 0], [2, 'answer', 41, 'review', 'person', 'help', 'none', 0]) === [1, 2]
+        && $listed('comments', [1, 'comment', 41, 'review', 'revise', 'concern', 'urgent', 0], [2, 'answer', 41, 'review', 'person', 'help', 'none', 0]) === [1, 2]);
+
+    reset_world();
+    $before = $USER;
+    $put = static function (int $id, string $kind, array $with) use ($DB): \stdClass {
+        $DB->put('local_ignite_sol_work', $with + ['id' => $id, 'kind' => $kind, 'itemid' => 41, 'userid' => 5, 'courseid' => 11, 'cmid' => 481,
+            'state' => 'done', 'verdict' => '', 'note' => '', 'feedback' => '', 'concern' => 'none', 'decidedby' => 0]);
+        return work_row($id);
+    };
+    $USER = (object)['id' => 6, 'country' => 'US'];
+    $put(801, 'comment', ['verdict' => 'approve', 'concern' => 'support']);
+    $answer = $put(802, 'answer', ['state' => 'review', 'verdict' => 'person', 'note' => 'help']);
+    check('the card of the answer carries the worry about the comment', work::shared($answer)?->concern === 'support' && work::shared(work_row(801)) === null);
+    work::decide($answer, false);
+    check('one Mark as Done clears both, and the comment stays with the class', (int)work_row(801)->decidedby === 6 && (int)work_row(802)->decidedby === 6
+        && work_row(801)->state === 'done' && work_row(801)->verdict === 'approve' && work_row(801)->concern === 'support');
+    $put(801, 'comment', ['verdict' => 'approve', 'concern' => 'support']);
+    work::decide($put(802, 'answer', ['state' => 'review', 'verdict' => 'skip', 'note' => work::ABOUT_AI]), false);
+    check('clearing a complaint about AI does not clear a worry', (int)work_row(801)->decidedby === 0 && (int)work_row(802)->decidedby === 6);
+    $put(801, 'comment', ['verdict' => 'revise', 'concern' => 'support']);
+    work::decide($put(802, 'answer', ['state' => 'review', 'verdict' => 'person', 'note' => 'help']), false);
+    check('nor does clearing an answer settle a comment Sol hid', (int)work_row(801)->decidedby === 0);
+    $USER = $before;
+
     // Labels that pages build from a name: a missing one shows as a warning on a staff page.
     $needed = array_merge(
         array_map(static fn($key) => 'mode_' . $key, \local_ignite_sol\chat::MODES),
@@ -1911,7 +1981,10 @@ namespace {
             'setup', 'locked', 'files', 'onepost', 'closed', 'gone', 'marked', 'help', 'answered', 'hidden', 'ai', 'asked', 'aboutai']),
         ['state_queued', 'state_review', 'state_done', 'verdict_complete', 'verdict_revise', 'verdict_approve', 'verdict_answer', 'verdict_person', 'verdict_skip',
             'kind_assign', 'kind_forum', 'kind_comment', 'kind_answer', 'kind_spark'],
-        ['queue_attention', 'queue_comments', 'queue_assignments', 'queue_ai', 'queue_aboutai', 'queue_aboutai_intro', 'queue_all', 'panel', 'panel_campfire', 'panel_all', 'panel_more', 'panel_settings',
+        ['tab_assignments', 'tab_comments', 'tab_campfire', 'intro_attention', 'intro_assignments', 'intro_ai', 'intro_comments', 'intro_aboutai', 'intro_all',
+            'act_grade', 'act_show', 'act_keep', 'act_done', 'act_back', 'act_back_sure', 'act_fine', 'act_again', 'act_open_work', 'act_open_post', 'act_open_comment',
+            'why_asked', 'queue', 'queue_told', 'queue_handed', 'queue_wrote', 'queue_when', 'queue_none', 'queue_hidden', 'queue_person', 'queue_saved', 'queue_changed',
+            'queue_comments', 'queue_assignments', 'queue_ai', 'queue_aboutai', 'queue_all', 'panel', 'panel_campfire', 'panel_all', 'panel_more', 'panel_settings',
             'teachers', 'marking', 'marking_intro', 'marking_courses', 'marking_everything', 'marking_none', 'marking_when', 'marking_work',
             'marking_open', 'marking_sol', 'marking_again', 'marking_asked', 'ask', 'ask_what', 'ask_first', 'ask_yes', 'ask_no', 'ask_done', 'ask_none']);
     $absent = array_values(array_filter($needed, static fn($key) => !isset($string[$key])));

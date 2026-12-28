@@ -1,7 +1,7 @@
 <?php
 // This file is part of Moodle - https://moodle.org/
 // Licensed under the GNU GPL v3 or later.
-// Staff view of the work and forum posts Sol has checked, with what still needs a person.
+// Needs a Person: the work, comments and posts that Sol has checked, a card for each, with what waits for a person first.
 require_once(__DIR__ . '/../../config.php');
 
 require_login();
@@ -10,17 +10,30 @@ require_capability('local/ignite_sol:viewlogs', $system);
 $canmanage = has_capability('local/ignite_sol:manage', $system);
 
 $id = optional_param('id', 0, PARAM_INT);
-$show = optional_param('show', 'attention', PARAM_ALPHA);
+$show = optional_param('show', '', PARAM_ALPHA);
 $page = max(0, optional_param('page', 0, PARAM_INT));
 $perpage = 50;
 $name = static fn(string $key, $a = null): string => get_string($key, 'local_ignite_sol', $a);
-$url = new moodle_url('/local/ignite_sol/queue.php', array_filter(['id' => $id, 'show' => $show === 'attention' ? '' : $show]));
+$waiting = \local_ignite_sol\work::waiting();
+if ($show === '' && !$id) {
+    // Opened without a choice, as from a notice: the first list that has something in it.
+    $show = 'assignments';
+    foreach (['assignments', 'ai', 'comments', 'aboutai'] as $list) {
+        if ($waiting[$list]) {
+            $show = $list;
+            break;
+        }
+    }
+}
+$url = new moodle_url('/local/ignite_sol/queue.php', array_filter(['id' => $id, 'show' => $show]));
+$title = $name($id ? 'queue' : (['aboutai' => 'queue_aboutai', 'all' => 'panel_all'][$show] ?? 'queue'));
 
 $PAGE->set_context($system);
 $PAGE->set_url($url);
 $PAGE->set_pagelayout('report');
-$PAGE->set_title($name('queue'));
-$PAGE->set_heading($name('queue'));
+$PAGE->set_title($title);
+$PAGE->set_heading($title);
+$PAGE->requires->css(new moodle_url('/local/ignite_sol/queue.css', ['v' => get_config('local_ignite_sol', 'version')]));
 
 $action = optional_param('action', '', PARAM_ALPHA);
 if ($action !== '' && data_submitted() && confirm_sesskey()) {
@@ -40,121 +53,133 @@ if ($action !== '' && data_submitted() && confirm_sesskey()) {
 }
 
 echo $OUTPUT->header();
-echo html_writer::tag('p', $name($show === 'aboutai' && !$id ? 'queue_aboutai_intro' : 'queue_intro'));
-$tabs = [];
-$waiting = \local_ignite_sol\work::waiting();
-foreach (['attention' => array_sum($waiting), 'aboutai' => $waiting['aboutai'], 'comments' => $waiting['comments'], 'assignments' => $waiting['assignments'],
-        'ai' => $waiting['ai'], 'all' => 0] as $key => $count) {
-    $label = $name('queue_' . $key) . ($count ? " ($count)" : '');
-    $tabs[] = $show === $key && !$id ? html_writer::tag('strong', $label)
-        : html_writer::link(new moodle_url('/local/ignite_sol/queue.php', ['show' => $key]), $label);
+$campfire = class_exists(\local_ignite_forum\guard::class) && has_capability('local/ignite_forum:manage', $system);
+$tabs = '';
+foreach (['assignments' => 'tab_assignments', 'ai' => 'queue_ai', 'comments' => 'tab_comments', 'campfire' => 'tab_campfire', 'aboutai' => 'queue_aboutai',
+        'all' => 'queue_all', 'chats' => 'logs'] as $key => $label) {
+    if ($key === 'campfire' && !$campfire) {
+        continue;
+    }
+    // Campfire posts and Sol's chats have pages of their own.
+    $other = ['campfire' => '/local/ignite_forum/desk.php', 'chats' => '/local/ignite_sol/logs.php'][$key] ?? '';
+    $count = $key === 'campfire' ? count(\local_ignite_forum\guard::waiting()) : ($waiting[$key] ?? 0);
+    $tabs .= html_writer::tag('li', html_writer::link($other ? new moodle_url($other) : new moodle_url('/local/ignite_sol/queue.php', ['show' => $key]),
+        $name($label) . ($count ? " ($count)" : ''), $show === $key && !$id ? ['aria-current' => 'page'] : []));
 }
-$tabs[] = html_writer::link(new moodle_url('/local/ignite_sol/logs.php'), $name('logs'));
-echo html_writer::tag('p', implode(' · ', $tabs));
+echo html_writer::tag('ul', $tabs, ['class' => 'ignite-sq__tabs']);
+if (!$id) {
+    echo html_writer::tag('p', $name('intro_' . (in_array($show, ['assignments', 'ai', 'comments', 'aboutai', 'all'], true) ? $show : 'attention')),
+        ['class' => 'ignite-sq__intro']);
+}
 
 $where = $id ? 'w.id = :id' : ($show === 'all' ? '1 = 1'
     // This list is for gathering, so it keeps what has been dealt with.
     : ($show === 'aboutai' ? "w.note = 'aboutai'" : \local_ignite_sol\work::attention($show)));
 $params = $id ? ['id' => $id] : [];
-$from = "FROM {local_ignite_sol_work} w LEFT JOIN {user} u ON u.id = w.userid LEFT JOIN {course} c ON c.id = w.courseid WHERE $where";
+$from = "FROM {local_ignite_sol_work} w LEFT JOIN {user} u ON u.id = w.userid LEFT JOIN {course} c ON c.id = w.courseid
+    LEFT JOIN {assign_submission} s ON s.id = w.itemid AND w.kind = 'assign' WHERE $where";
 $total = $DB->count_records_sql("SELECT COUNT(1) $from", $params);
 $names = \core_user\fields::for_name()->get_sql('u', false, '', '', false)->selects;
-$rows = $DB->get_records_sql("SELECT w.*, $names, c.fullname AS coursename $from ORDER BY w.timemodified DESC, w.id DESC",
+// What waits is read from the longest wait on. The two lists that keep everything start with the newest.
+$order = in_array($show, ['aboutai', 'all'], true) ? 'w.timemodified DESC, w.id DESC' : 'COALESCE(s.timemodified, w.timecreated), w.id';
+$rows = $DB->get_records_sql("SELECT w.*, $names, c.fullname AS coursename, s.timemodified AS handed $from ORDER BY $order",
     $params, $page * $perpage, $perpage);
 
 if (!$rows) {
-    echo $OUTPUT->notification($name('queue_none'), 'info');
-} else {
-    $button = static function (int $item, string $action, string $label, string $class, string $sure = '') use ($url): string {
-        return html_writer::tag('form', html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'sesskey', 'value' => sesskey()])
-            . html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'item', 'value' => $item])
-            . html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'action', 'value' => $action])
-            . html_writer::tag('button', $label, ['type' => 'submit', 'class' => 'btn btn-sm mb-1 ' . $class]),
-            ['method' => 'post', 'action' => $url->out(false), 'class' => 'd-inline']
-                + ($sure === '' ? [] : ['onsubmit' => 'return confirm(' . json_encode($sure) . ')']));
-    };
-    $modinfo = [];
-    $table = new html_table();
-    $table->head = [$name('logs_time'), $name('logs_student'), $name('logs_where'), $name('queue_result'), $name('queue_told'),
-        $name('queue_actions')];
-    foreach ($rows as $row) {
-        $student = $row->firstname === null ? $name('logs_gone')
-            : html_writer::link(new moodle_url('/user/profile.php', ['id' => $row->userid]), s(fullname($row)));
-        $place = html_writer::tag('strong', $name('kind_' . $row->kind)) . html_writer::empty_tag('br')
-            . ($row->coursename === null ? $name('logs_gone') : format_string($row->coursename, true, ['context' => $system]));
-        $open = '';
-        if ($row->kind === 'spark') {
-            // The high school forum's own page is where an adult settles its posts.
-            $open = html_writer::link(new moodle_url('/local/ignite_forum/index.php', ['post' => $row->itemid]), $name('act_open_post'));
-        } else if ($row->coursename !== null) {
-            try {
-                $modinfo[$row->courseid] ??= get_fast_modinfo($row->courseid);
-                $cm = $modinfo[$row->courseid]->get_cm($row->cmid);
-                $place .= html_writer::empty_tag('br') . format_string($cm->name);
-                if ($row->kind === 'assign') {
-                    $open = html_writer::link(new moodle_url('/mod/assign/view.php',
-                        ['id' => $row->cmid, 'action' => 'grader', 'userid' => $row->userid]), $name('act_open_work'));
-                } else if (in_array($row->kind, ['comment', 'answer'], true)) {
-                    // A comment is short, so its words are here to be read without opening the lesson.
-                    if ($comment = $DB->get_record('local_ignite_comments', ['id' => $row->itemid], 'id, content, state')) {
-                        $place .= html_writer::div(nl2br(s((string)$comment->content)), 'small mt-1', ['dir' => 'auto']);
-                        $open = html_writer::link(new moodle_url('/mod/' . $cm->modname . '/view.php', ['id' => $row->cmid],
-                            'ignite-comments'), $name('act_open_comment'));
-                        if ($comment->state !== 'visible') {
-                            $open .= ' ' . html_writer::span($name('queue_hidden'), 'badge bg-warning text-dark');
-                        }
-                    }
-                } else if ($post = $DB->get_record('forum_posts', ['id' => $row->itemid], 'id, discussion, parent, userid, privatereplyto')) {
-                    $discussion = $DB->get_record('forum_discussions', ['id' => $post->discussion], 'id, timestart', MUST_EXIST);
-                    $open = html_writer::link(new moodle_url('/mod/forum/discuss.php', ['d' => $post->discussion], 'p' . $post->id),
-                        $name('act_open_post'));
-                    if (\local_ignite_sol\moderation::held($post, $discussion)) {
-                        $open .= ' ' . html_writer::span($name('queue_hidden'), 'badge bg-warning text-dark');
-                    }
-                }
-            } catch (\Throwable $error) {
-                // The activity has been deleted since.
-                $open = '';
-            }
-        }
-        $result = $row->state === 'done' && $row->verdict !== '' ? $name('verdict_' . $row->verdict) : $name('state_' . $row->state);
-        if ($row->state === 'done' && $row->verdict === '' && $row->note !== '') {
-            $result = $name('note_' . $row->note);
-        } else if ($row->state === 'review') {
-            $result = html_writer::span($name('state_review'), 'badge bg-danger text-white') . ' ' . $name('note_' . $row->note);
-        }
-        $proof = $row->state === 'review' && $row->note === \local_ignite_sol\proof::NOTE;
-        if ($proof) {
-            $result .= html_writer::div(\local_ignite_sol\proof::html(\local_ignite_sol\proof::kept($row->feedback)), 'mt-2');
-        }
-        if ($row->concern !== 'none') {
-            $result .= ' ' . html_writer::span($name('concern_' . $row->concern),
-                'badge ' . ($row->concern === 'urgent' ? 'bg-danger text-white' : 'bg-warning text-dark'));
-        }
-        if ($row->decidedby) {
-            $result .= html_writer::div($name('queue_person'), 'small text-muted');
-        }
-        $actions = $open === '' ? '' : html_writer::div($open, 'mb-1');
-        if ($canmanage && $row->state !== 'queued') {
-            if ($proof) {
-                $actions .= $button((int)$row->id, 'back', $name('act_back'), 'btn-primary', $name('act_back_sure')) . ' '
-                    . $button((int)$row->id, 'fine', $name('act_fine'), 'btn-secondary');
-            } else if (in_array($row->kind, ['forum', 'comment'], true) && $row->verdict !== 'approve') {
-                $actions .= $button((int)$row->id, 'show', $name('act_show'), 'btn-primary') . ' '
-                    . $button((int)$row->id, 'keep', $name('act_keep'), 'btn-secondary') . ' ';
-            } else if ($row->kind !== 'spark' && ($row->state === 'review' || (!$row->decidedby && $row->concern !== 'none'))) {
-                $actions .= $button((int)$row->id, 'keep', $name('act_done'), 'btn-secondary') . ' ';
-            }
-            if ($row->state === 'review' && !$proof) {
-                $actions .= $button((int)$row->id, 'again', $name('act_again'), 'btn-outline-secondary');
-            }
-        }
-        $table->data[] = [userdate($row->timemodified, get_string('strftimedatetimeshort', 'langconfig')), $student, $place, $result,
-            $proof ? $name('queue_nothing') : html_writer::div(nl2br(s((string)$row->feedback)), '', ['dir' => 'auto']), $actions];
-    }
-    $table->responsive = false;
-    echo html_writer::div(html_writer::table($table), 'table-responsive',
-        ['tabindex' => 0, 'role' => 'region', 'aria-label' => $name('queue')]);
-    echo $OUTPUT->paging_bar($total, $page, $perpage, $url);
+    echo $OUTPUT->notification($name('queue_none'), 'info', false);
 }
+$button = static function (int $item, string $action, string $label, bool $main = false, string $sure = '') use ($url): string {
+    return html_writer::tag('form', html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'sesskey', 'value' => sesskey()])
+        . html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'item', 'value' => $item])
+        . html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'action', 'value' => $action])
+        . html_writer::tag('button', $label, ['type' => 'submit', 'class' => $main ? 'btn btn-primary' : 'ignite-sq__quiet']),
+        ['method' => 'post', 'action' => $url->out(false)]
+            + ($sure === '' ? [] : ['onsubmit' => 'return confirm(' . json_encode($sure) . ')']));
+};
+$modinfo = [];
+foreach ($rows as $row) {
+    $student = $row->firstname === null ? $name('logs_gone')
+        : html_writer::link(new moodle_url('/user/profile.php', ['id' => $row->userid]), s(fullname($row)));
+    $where = $row->coursename === null ? $name('logs_gone') : format_string($row->coursename, true, ['context' => $system]);
+    $what = $row->kind === 'assign' ? '' : $name('kind_' . $row->kind);
+    $words = $open = $hidden = '';
+    if ($row->kind === 'spark') {
+        // The high school forum's own page is where an adult settles its posts.
+        $open = new moodle_url('/local/ignite_forum/index.php', ['post' => $row->itemid]);
+    } else if ($row->coursename !== null) {
+        try {
+            $modinfo[$row->courseid] ??= get_fast_modinfo($row->courseid);
+            $cm = $modinfo[$row->courseid]->get_cm($row->cmid);
+            $what .= ($what === '' ? '' : ' · ') . format_string($cm->name);
+            if ($row->kind === 'assign') {
+                $open = new moodle_url('/mod/assign/view.php', ['id' => $row->cmid, 'action' => 'grader', 'userid' => $row->userid]);
+            } else if (in_array($row->kind, ['comment', 'answer'], true)) {
+                // A comment is short, so its words are here to be read without opening the lesson.
+                if ($comment = $DB->get_record('local_ignite_comments', ['id' => $row->itemid], 'id, content, state')) {
+                    $words = (string)$comment->content;
+                    $open = new moodle_url('/mod/' . $cm->modname . '/view.php', ['id' => $row->cmid], 'ignite-comments');
+                    $hidden = $comment->state !== 'visible';
+                }
+            } else if ($post = $DB->get_record('forum_posts', ['id' => $row->itemid], 'id, discussion, parent, userid, privatereplyto')) {
+                $discussion = $DB->get_record('forum_discussions', ['id' => $post->discussion], 'id, timestart', MUST_EXIST);
+                $open = new moodle_url('/mod/forum/discuss.php', ['d' => $post->discussion], 'p' . $post->id);
+                $hidden = \local_ignite_sol\moderation::held($post, $discussion);
+            }
+        } catch (\Throwable $error) {
+            // The activity has been deleted since.
+            $open = '';
+        }
+    }
+
+    // Why it is here, in a sentence.
+    $proof = $row->state === 'review' && $row->note === \local_ignite_sol\proof::NOTE;
+    if ($row->state === 'review' && $row->note !== '') {
+        $why = $row->note === \local_ignite_sol\work::ASKED ? $name('why_asked') : ucfirst($name('note_' . $row->note)) . '.';
+    } else {
+        $why = $row->state === 'done' && $row->verdict !== '' ? $name('verdict_' . $row->verdict)
+            : ($row->state === 'done' && $row->note !== '' ? $name('note_' . $row->note) : $name('state_' . $row->state));
+        $why .= $row->decidedby ? ' · ' . $name('queue_person') : '';
+    }
+    $why = s($why);
+    // The card of an answer also stands for the worry Sol flagged when it checked the comment.
+    $concern = $row->concern === 'none' ? (\local_ignite_sol\work::shared($row)->concern ?? 'none') : $row->concern;
+    if ($concern !== 'none') {
+        $why .= ' ' . html_writer::span($name('concern_' . $concern),
+            'badge ' . ($concern === 'urgent' ? 'bg-danger text-white' : 'bg-warning text-dark'));
+    }
+    if ($hidden) {
+        $why .= ' ' . html_writer::span($name('queue_hidden'), 'badge bg-warning text-dark');
+    }
+
+    // The one thing to do is a button, and the rest are links under it.
+    $link = static fn(string $key, bool $main): string => $open === '' ? ''
+        : html_writer::link($open, $name($key), ['class' => $main ? 'btn btn-primary' : 'ignite-sq__quiet']);
+    $opens = ['assign' => 'act_open_work', 'comment' => 'act_open_comment', 'answer' => 'act_open_comment'][$row->kind] ?? 'act_open_post';
+    $item = (int)$row->id;
+    $todo = $canmanage && $row->state !== 'queued';
+    if ($todo && $proof) {
+        $actions = $button($item, 'back', $name('act_back'), true, $name('act_back_sure')) . $button($item, 'fine', $name('act_fine')) . $link($opens, false);
+    } else if ($todo && in_array($row->kind, ['forum', 'comment'], true) && $row->verdict !== 'approve') {
+        $actions = $button($item, 'show', $name('act_show'), true) . $button($item, 'keep', $name('act_keep')) . $link($opens, false)
+            . ($row->state === 'review' ? $button($item, 'again', $name('act_again')) : '');
+    } else {
+        $review = $row->state === 'review';
+        $actions = $link($review && $row->kind === 'assign' ? 'act_grade' : $opens, $review)
+            . ($todo && $review ? $button($item, 'again', $name('act_again')) : '')
+            . ($todo && $row->kind !== 'spark' && ($review || (!$row->decidedby && $row->concern !== 'none')) ? $button($item, 'keep', $name('act_done')) : '');
+    }
+
+    $when = userdate((int)($row->handed ?: $row->timecreated), $name('queue_when'));
+    $told = trim((string)$row->feedback);
+    echo html_writer::tag('article', html_writer::div(
+        html_writer::div(html_writer::tag('h3', $student) . html_writer::tag('p', $what)
+            . html_writer::tag('p', $where . ' · ' . $name($row->kind === 'assign' ? 'queue_handed' : 'queue_wrote', $when))
+            . ($words === '' ? '' : html_writer::tag('blockquote', nl2br(s($words)), ['dir' => 'auto']))
+            . html_writer::tag('p', $why, ['class' => 'ignite-sq__why'])
+            . ($proof ? \local_ignite_sol\proof::html(\local_ignite_sol\proof::kept($row->feedback)) : ''), 'ignite-sq__about')
+        . html_writer::div($actions, 'ignite-sq__do'), 'ignite-sq__top')
+        . ($proof || $told === '' ? '' : html_writer::tag('details', html_writer::tag('summary', $name('queue_told'))
+            . html_writer::div(nl2br(s($told)), '', ['dir' => 'auto']))), ['class' => 'ignite-sq__card']);
+}
+echo $OUTPUT->paging_bar($total, $page, $perpage, $url);
 echo $OUTPUT->footer();

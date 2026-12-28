@@ -19,8 +19,16 @@
     if (lead) {
         var content = find('.course-content');
         if (content) { content.insertBefore(lead, content.firstChild); }
-        var now = data.now && document.getElementById('module-' + data.now);
-        if (now) { now.classList.add('ignite-cp__now'); }
+        data.now.forEach(function(id) {
+            var now = document.getElementById('module-' + id);
+            if (now) { now.classList.add('ignite-cp__now'); }
+        });
+        Object.keys(data.waits).forEach(function(number) {
+            var header = find('#section-' + number + ' .course-section-header'), words = document.createElement('span');
+            words.className = 'ignite-cp__count';
+            words.textContent = data.waits[number];
+            if (header) { header.appendChild(words); }
+        });
         Object.keys(data.counts).forEach(function(number) {
             var count = data.counts[number], header = find('#section-' + number + ' .course-section-header');
             if (!header) { return; }
@@ -61,6 +69,28 @@
         return;
     }
     var hand = document.getElementById('ignite-cp-hand'), status = find('.submissionstatustable', main);
+    if (hand && data.hand === 'staff') {
+        // Moodle's Grade button opens the work that has waited longest.
+        var bar = find('.tertiary-navigation', main), grade = bar && find('a.btn-primary', bar), summary = find('.gradingsummary', main);
+        before(hand, about || main);
+        if (grade) {
+            if (data.grade) { grade.href = data.grade; } else { grade.textContent = data.text.look; }
+            hand.appendChild(grade);
+            if (!bar.textContent.trim()) { bar.remove(); }
+        }
+        var last = hand;
+        if (about && about.textContent.trim()) {
+            last = fold(data.text.see, []);
+            before(last, about);
+            last.lastChild.appendChild(about);
+        }
+        if (summary) {
+            var heading = find('h3', summary);
+            if (heading) { heading.remove(); }
+            last.after(fold(data.text.summary, [summary]));
+        }
+        return;
+    }
     if (!hand || !status) {
         if (hand) { hand.remove(); }
         return;

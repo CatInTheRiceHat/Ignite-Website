@@ -38,6 +38,8 @@ namespace {
     same([pages::find($sections, 3)['before']['id'], pages::find($sections, 3)['after']['id']], [2, 4], 'Next goes on into the next week');
     same([pages::find($sections, 1)['before'], pages::find($sections, 4)['after']], [null, null], 'The first and last step end there');
     same(pages::find($sections, 99), null, 'An activity that is no step has no place');
+    same(pages::waits($sections, [3, 3, 4, 99]), [1 => 2, 2 => 1], 'Work to grade is counted in its own week');
+    same(pages::waits($sections, []), [], 'And no week says so when nothing waits');
     same(pages::find([], 1), null, 'A course with no steps');
     same(pages::count([$step(1, true), $step(2), $step(3, false, false)]), ['done' => 1, 'total' => 2], 'Only tracked steps are counted');
 

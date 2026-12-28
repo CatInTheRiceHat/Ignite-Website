@@ -2,10 +2,11 @@
     This file is part of Moodle - https://moodle.org/
 
     @template local_ignite/course_next
-    What a course page opens on: the learner's next step, and what the colours of the activities mean.
-    Example context (json): {"next":{"title":"Next: Week 1 Assignment","note":"You have finished 1 of 4 steps in Week 1.","url":"#","action":"Continue"},"read":"Read, Watch or Practice","write":"Written Work","exam":"Quiz" }
+    What a course page opens on: the work staff have to grade, the learner's next step, and what the colours of the activities mean.
+    Example context (json): {"grade":{"title":"1 Assignment to Grade","note":"Week 1 Assignment · Leo Park is waiting for a grade.","url":"#","action":"Grade It"},"next":{"title":"Next: Week 1 Assignment","note":"You have finished 1 of 4 steps in Week 1.","url":"#","action":"Continue"},"read":"Read, Watch or Practice","write":"Written Work","exam":"Quiz" }
 }}
 <div id="ignite-cp-lead">
+{{#grade}}<div class="ignite-cp__box"><div><strong>{{title}}</strong><p>{{note}}</p></div><a class="btn btn-primary" href="{{url}}">{{action}}</a></div>{{/grade}}
 {{#next}}<div class="ignite-cp__box"><div><strong>{{title}}</strong><p>{{note}}</p></div><a class="btn btn-primary" href="{{url}}">{{action}}</a></div>{{/next}}
 <ul class="ignite-cp__kinds"><li>{{read}}</li><li class="is-write">{{write}}</li><li class="is-exam">{{exam}}</li></ul>
 </div>

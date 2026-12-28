@@ -64,6 +64,17 @@ final class course_pages {
         return ['done' => count(array_filter($tracked, static fn(array $step): bool => $step['done'])), 'total' => count($tracked)];
     }
 
+    /** How many of these pieces of work wait in each section, by the section's number. */
+    public static function waits(array $sections, array $cmids): array {
+        $counts = [];
+        foreach ($sections as $section) {
+            if ($count = count(array_intersect($cmids, array_column($section['steps'], 'id')))) {
+                $counts[$section['number']] = $count;
+            }
+        }
+        return $counts;
+    }
+
     /**
      * What an assignment tells the learner at the top. Only what they can already see on the page counts, so work a person is
      * still looking at is simply handed in.
@@ -189,18 +200,26 @@ final class course_pages {
         $next = $tracked && $output->get_page()->url->get_path() === (new \moodle_url('/course/view.php'))->get_path()
             ? self::upnext($sections) : null;
         $title = $note = '';
+        $waiting = self::waiting($course);
+        $waits = array_map(static fn(int $count): string => get_string('cp_tograde', 'local_ignite', $count),
+            self::waits($sections, array_column($waiting, 'cmid')));
         if ($next) {
             // "Week 1 Assignment · Market Research Report": the short name in bold, the rest in front of how far along the week is.
             [$title, $rest] = explode(' · ', $next['name'], 2) + [1 => ''];
             $note = ($rest === '' ? '' : $rest . ' · ') . get_string('cp_weekdone', 'local_ignite',
                 (object)(self::count($next['section']['steps']) + ['week' => my_courses::label($next['section']['name'])[0]]));
         }
-        return [$output->render_from_template('local_ignite/course_next', ['next' => $next ? [
+        return [$output->render_from_template('local_ignite/course_next', ['grade' => $waiting ? [
+                'title' => count($waiting) === 1 ? get_string('cp_gradeone', 'local_ignite') : get_string('cp_grademany', 'local_ignite', count($waiting)),
+                'note' => explode(' · ', dashboard::plain($waiting[0]->name), 2)[0] . ' · ' . self::first($waiting), 'url' => self::grader($waiting[0]),
+                'action' => get_string(count($waiting) === 1 ? 'cp_gradeit' : 'cp_gradestart', 'local_ignite')] : false,
+            'next' => $next ? [
                 'title' => get_string('cp_next', 'local_ignite', $title), 'note' => $note, 'url' => $next['url'],
                 'action' => get_string('catalog_continue', 'local_ignite')] : false,
             'read' => get_string('cp_read', 'local_ignite'), 'write' => get_string('cp_write', 'local_ignite'),
             'exam' => get_string('cp_exam', 'local_ignite')]),
-            ['now' => $next['id'] ?? 0, 'counts' => (object)$counts, 'count' => get_string('cp_count', 'local_ignite')]];
+            ['now' => array_values(array_unique(array_merge($next ? [$next['id']] : [], array_map('intval', array_column($waiting, 'cmid'))))),
+                'waits' => (object)$waits, 'counts' => (object)$counts, 'count' => get_string('cp_count', 'local_ignite')]];
     }
 
     private static function step(\cm_info $cm, \renderer_base $output): array {
@@ -223,7 +242,7 @@ final class course_pages {
         $end = !$next && !$found['after'];
         $courseurl = (new \moodle_url('/course/view.php', ['id' => $cm->course]))->out(false);
         $next ??= $found['after'] ?? ['url' => $courseurl, 'name' => get_string('cp_backtocourse', 'local_ignite')];
-        $hand = $cm->modname === 'assign' ? self::hand($cm) : null;
+        $hand = $cm->modname === 'assign' ? self::hand($cm) ?? self::staff($cm) : null;
         return [$output->render_from_template('local_ignite/course_step', [
             'course' => ['name' => dashboard::plain($cm->get_course()->fullname), 'url' => $courseurl],
             'section' => $found['section']['name'], 'steps' => $total > 1 ? ['bar' => $bar, 'many' => $total > 8] : false,
@@ -232,7 +251,9 @@ final class course_pages {
                 'url' => $next['url'], 'name' => $next['name'], 'lead' => get_string($end ? 'cp_last' : 'cp_nextup', 'local_ignite'),
                 'quiet' => $here['tracked'] && !$here['done'] && in_array($cm->modname, self::STARTED, true)],
             'hand' => $hand && !$form ? $hand : false]),
-            ['form' => $form, 'hand' => $hand ? $hand['standing'] : '', 'text' => [
+            ['form' => $form, 'hand' => $hand ? $hand['standing'] : '', 'grade' => $hand['grade'] ?? '', 'text' => [
+                'see' => get_string('cp_see', 'local_ignite'), 'summary' => get_string('cp_summary', 'local_ignite'),
+                'look' => get_string('cp_look', 'local_ignite'),
                 'again' => get_string('cp_instructions', 'local_ignite'), 'graded' => get_string('cp_graded', 'local_ignite'),
                 'yours' => get_string('cp_yours', 'local_ignite'), 'feedback' => get_string('cp_feedback', 'local_ignite'),
                 'write' => get_string('cp_form_write', 'local_ignite'), 'hint' => get_string('cp_form_hint', 'local_ignite'),
@@ -249,6 +270,47 @@ final class course_pages {
         return array_map(static fn(?\stdClass $chapter): ?array => $chapter ? ['name' => dashboard::plain($chapter->title),
             'url' => (new \moodle_url('/mod/book/view.php', ['id' => $cm->id, 'chapterid' => $chapter->id]))->out(false)] : null,
             [$at ? $chapters[$at - 1] : null, $chapters[$at + 1] ?? null]);
+    }
+
+    /** The work in a course that a person has to grade, the longest wait first. Sol's plugin knows which, and answers only those who may mark there. */
+    private static function waiting(\stdClass $course): array {
+        return is_callable([\local_ignite_sol\marking::class, 'waiting']) ? \local_ignite_sol\marking::waiting((int)$course->id) : [];
+    }
+
+    /** Whose work comes first, and why. */
+    private static function first(array $waiting): string {
+        return get_string(count($waiting) > 1 ? 'cp_longest' : ($waiting[0]->solnote === 'asked' ? 'cp_wantsperson' : 'cp_waits'),
+            'local_ignite', fullname($waiting[0]));
+    }
+
+    private static function grader(\stdClass $work): string {
+        return (new \moodle_url('/mod/assign/view.php', ['id' => $work->cmid, 'action' => 'grader', 'userid' => $work->userid]))->out(false);
+    }
+
+    /** What the people who grade an assignment see at the top. Null for everyone else, and where names are hidden or work is in groups: Moodle's page stays. */
+    private static function staff(\cm_info $cm): ?array {
+        global $CFG;
+        if (!has_capability('mod/assign:grade', $cm->context) || !is_callable([\local_ignite_sol\marking::class, 'waiting'])) {
+            return null;
+        }
+        require_once($CFG->dirroot . '/mod/assign/locallib.php');
+        $assign = new \assign($cm->context, $cm, $cm->get_course());
+        $instance = $assign->get_instance();
+        if ($instance->teamsubmission || $instance->blindmarking || !(float)$instance->grade) {
+            return null;
+        }
+        $waiting = array_values(array_filter(self::waiting($cm->get_course()), static fn(\stdClass $work): bool => (int)$work->cmid === (int)$cm->id));
+        $sol = \local_ignite_sol\marking::checked((int)$cm->id);
+        $text = [get_string('cp_handedin', 'local_ignite', (object)['done' => $assign->count_submissions_with_status(ASSIGN_SUBMISSION_STATUS_SUBMITTED),
+            'total' => $assign->count_participants(0)])];
+        if ($sol) {
+            $text[] = get_string('cp_solgraded', 'local_ignite', $sol);
+        }
+        if ($waiting) {
+            $text[] = self::first($waiting);
+        }
+        return ['standing' => 'staff', 'title' => $waiting ? get_string('cp_gradehere', 'local_ignite', count($waiting)) : get_string('cp_gradenone', 'local_ignite'),
+            'text' => implode(' ', $text), 'good' => !$waiting, 'grade' => $waiting ? self::grader($waiting[0]) : ''];
     }
 
     /** Where a learner's own work for an assignment stands. Null for staff and for group work, who keep Moodle's page. */

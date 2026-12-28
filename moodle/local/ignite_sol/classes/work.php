@@ -21,6 +21,14 @@ final class work {
     public const ABOUT_AI = 'aboutai';
     /** Work held with proof of AI, as a condition on {local_ignite_sol_work} w. It has a list of its own. */
     private const AI = "(w.kind = 'assign' AND w.state = 'review' AND w.note = 'ai')";
+    /**
+     * A comment classmates can see, which Sol only flagged as a worry, while its answer to the same comment waits for a person too:
+     * one card is enough, and the answer's has the most on it. An answer in the list about AI does not count, because nobody has
+     * to act on that list.
+     */
+    private const TWICE = "(w.kind = 'comment' AND w.state = 'done' AND w.verdict = 'approve' AND EXISTS (SELECT 1 FROM {local_ignite_sol_work} answer"
+        . " WHERE answer.kind = 'answer' AND answer.itemid = w.itemid AND answer.note <> 'aboutai'"
+        . " AND (answer.state = 'review' OR (answer.state = 'done' AND answer.decidedby = 0 AND answer.concern <> 'none'))))";
     /** Seconds to wait before each further try. */
     private const WAITS = [60, 300, 900];
 
@@ -34,8 +42,21 @@ final class work {
     public static function attention(string $which = ''): string {
         return "(w.state = 'review' OR (w.state = 'done' AND w.decidedby = 0 AND w.kind <> 'spark'"
             . " AND ((w.kind IN ('forum', 'comment') AND w.verdict = 'revise') OR w.concern <> 'none')))"
+            . ' AND NOT ' . self::TWICE
             . (['ai' => ' AND ' . self::AI, 'assignments' => " AND w.kind = 'assign' AND NOT " . self::AI,
                 'aboutai' => " AND w.note = 'aboutai'", 'comments' => " AND w.kind <> 'assign' AND w.note <> 'aboutai'"][$which] ?? '');
+    }
+
+    /** The worry Sol flagged when it checked a comment, which waits on the card of its answer to that comment (see TWICE), or null. */
+    public static function shared(\stdClass $work): ?\stdClass {
+        global $DB;
+        if ($work->kind !== 'answer' || $work->note === self::ABOUT_AI
+                || !($work->state === 'review' || ($work->state === 'done' && !(int)$work->decidedby && $work->concern !== 'none'))) {
+            return null;
+        }
+        $check = $DB->get_record('local_ignite_sol_work', ['kind' => 'comment', 'itemid' => $work->itemid, 'state' => 'done',
+            'verdict' => 'approve', 'decidedby' => 0]);
+        return $check && $check->concern !== 'none' ? $check : null;
     }
 
     /** How many assignments, how many with proof of AI, how many comments unhappy with AI, and how many other comments and posts wait for a person. */
@@ -81,6 +102,24 @@ final class work {
         } catch (\Throwable $error) {
             // Handing in must never fail because of Sol. The work still shows in Moodle's own marking list.
             error_log('Ignite Sol: handed-in work could not be queued for checking.');
+        }
+    }
+
+    /** A teacher graded work, in Moodle's own grading page. What Sol had left to a person is then settled, and leaves the list. */
+    public static function graded(\mod_assign\event\submission_graded $event): void {
+        global $DB;
+        try {
+            $work = $DB->get_record_sql("SELECT w.* FROM {local_ignite_sol_work} w
+                     JOIN {assign_submission} s ON s.id = w.itemid
+                     JOIN {assign_grades} g ON g.assignment = s.assignment AND g.userid = s.userid AND g.attemptnumber = s.attemptnumber
+                    WHERE g.id = :grade AND w.kind = 'assign' AND w.state = 'review' AND w.concern = 'none'
+                      AND w.note NOT IN ('" . proof::NOTE . "', 'concern')", ['grade' => $event->objectid]);
+            if ($work) {
+                self::decide($work, false);
+            }
+        } catch (\Throwable $error) {
+            // Saving a grade must never fail because of Sol. The work can still be marked as done in the list.
+            error_log('Ignite Sol: graded work could not be taken off the list.');
         }
     }
 
@@ -246,6 +285,10 @@ final class work {
     public static function decide(\stdClass $work, bool $show): void {
         global $DB, $USER;
         $row = ['id' => $work->id, 'state' => 'done', 'decidedby' => (int)$USER->id, 'timemodified' => time()];
+        if ($check = self::shared($work)) {
+            // One card stood for both, so both are dealt with.
+            $DB->update_record('local_ignite_sol_work', (object)(['id' => $check->id] + $row));
+        }
         if ($work->kind === 'forum' && $show) {
             $post = $DB->get_record('forum_posts', ['id' => $work->itemid]);
             if ($post) {

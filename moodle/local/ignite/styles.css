@@ -168,6 +168,10 @@ body.ignite-cp { --cp-read: #ddb75d; --cp-write: #e99a60; --cp-exam: #d97e77; }
 .ignite-cp__buttons > .d-flex { flex-direction: column; gap: .35rem !important; }
 .ignite-cp__buttons .singlebutton { margin: 0; }
 .ignite-cp__buttons .btn { width: 100%; white-space: normal; }
+/* What stands above Moodle's own part of the page lines up with it. */
+@media (min-width: 768px) {
+    body.ignite-cp-step #region-main > :is(.ignite-cp__box, .ignite-cp__fold, .ignite-cp__feedback) { margin-inline: 15px; }
+}
 /* Changing the work is the button to press. Taking it back is there, but quiet. */
 .ignite-cp__buttons .singlebutton:has(input[value="editsubmission"]) .btn { border-color: #f07b2a; background: #f07b2a; color: #fff; }
 .ignite-cp__buttons .singlebutton:has(input[value="editsubmission"]) .btn:hover { border-color: #d46a20; background: #d46a20; }
@@ -177,7 +181,8 @@ body.ignite-cp { --cp-read: #ddb75d; --cp-write: #e99a60; --cp-exam: #d97e77; }
 .ignite-cp__kinds li::before { content: ""; width: 22px; height: 4px; border-radius: 2px; background: var(--cp-read); }
 .ignite-cp__kinds .is-write::before { background: var(--cp-write); }
 .ignite-cp__kinds .is-exam::before { background: var(--cp-exam); }
-.ignite-cp__top { margin-bottom: 1.25rem; }
+/* Boost loads after the plugins and sets this margin to nothing on wide screens, so this goes by its id. */
+body.ignite-cp #ignite-cp-top { margin-bottom: 1.25rem; }
 a.ignite-cp__back, a.ignite-cp__on { color: #4a4a5e; font-weight: 700; text-decoration: none; }
 a.ignite-cp__back:hover, a.ignite-cp__on:hover { color: #1a1a2e; text-decoration: underline; }
 .ignite-cp__line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin: .6rem 0 .5rem; color: #4a4a5e; }

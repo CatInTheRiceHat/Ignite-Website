@@ -7,7 +7,7 @@ defined('MOODLE_INTERNAL') || die();
 
 /**
  * Sol answers the questions students ask in comments under an activity (the Ignite comments plugin), once it has checked
- * them and classmates can see them. A comment that asks nothing gets no reply. What needs a person at Ignite goes to the Sol Work Queue, and staff are told, as with
+ * them and classmates can see them. A comment that asks nothing gets no reply. What needs a person at Ignite goes to Needs a Person (queue.php), and staff are told, as with
  * handed-in work. Comments by staff and course developers are left alone.
  */
 final class answering {
