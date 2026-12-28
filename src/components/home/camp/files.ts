@@ -22,8 +22,8 @@ export const deskStills = [
 ];
 /** The place where Sol walks at the top of /sol, one set for each season, in the order of SolSeasons.tsx. Sol is not in them, because Sol walks in later. */
 export const seasonStills = ['Fall', 'Winter', 'Spring', 'Summer'].map((season) => [
-  { media: '(max-width: 719px)', src: `/backgrounds/Sol%20${season}%20Phone.webp?v=562e754c` },
-  { media: '(max-aspect-ratio: 1/1)', src: `/backgrounds/Sol%20${season}%20Tablet.webp?v=562e754c` },
-  { media: 'all', src: `/backgrounds/Sol%20${season}.webp?v=562e754c` },
+  { media: '(max-width: 719px)', src: `/backgrounds/Sol%20${season}%20Phone.webp?v=3707b2e3` },
+  { media: '(max-aspect-ratio: 1/1)', src: `/backgrounds/Sol%20${season}%20Tablet.webp?v=3707b2e3` },
+  { media: 'all', src: `/backgrounds/Sol%20${season}.webp?v=3707b2e3` },
 ]);
 
