@@ -15,6 +15,8 @@ final class work {
     public const TRIES = 4;
     /** Why Sol gave a 0: it could not read the work, or the link was not shared. */
     public const UNREAD = ['unreadable', 'closed'];
+    /** Work held with proof of AI, as a condition on {local_ignite_sol_work} w. It has a list of its own. */
+    private const AI = "(w.kind = 'assign' AND w.state = 'review' AND w.note = 'ai')";
     /** Seconds to wait before each further try. */
     private const WAITS = [60, 300, 900];
 
@@ -22,23 +24,26 @@ final class work {
      * What waits for a person, as a condition on {local_ignite_sol_work} w: what Sol could not settle, the posts it kept
      * hidden and anything it flagged as a worry, until a staff member has dealt with them.
      *
-     * @param string $which 'assignments', 'comments' (everything written for others to read) or '' for both
+     * @param string $which 'ai' (work held with proof of AI), 'assignments' (the other work), 'comments' (everything written for
+     *     others to read) or '' for all of it
      */
     public static function attention(string $which = ''): string {
         return "(w.state = 'review' OR (w.state = 'done' AND w.decidedby = 0 AND w.kind <> 'spark'"
             . " AND ((w.kind IN ('forum', 'comment') AND w.verdict = 'revise') OR w.concern <> 'none')))"
-            . (['assignments' => " AND w.kind = 'assign'", 'comments' => " AND w.kind <> 'assign'"][$which] ?? '');
+            . (['ai' => ' AND ' . self::AI, 'assignments' => " AND w.kind = 'assign' AND NOT " . self::AI,
+                'comments' => " AND w.kind <> 'assign'"][$which] ?? '');
     }
 
-    /** How many assignments and how many comments and posts wait for a person. */
+    /** How many assignments, how many with proof of AI, and how many comments and posts wait for a person. */
     public static function waiting(): array {
         global $DB;
         static $found = null;
         if ($found === null) {
-            $rows = $DB->get_records_sql_menu("SELECT CASE WHEN w.kind = 'assign' THEN 'assignments' ELSE 'comments' END AS what, COUNT(1)
-                  FROM {local_ignite_sol_work} w WHERE " . self::attention() . "
-              GROUP BY CASE WHEN w.kind = 'assign' THEN 'assignments' ELSE 'comments' END");
-            $found = ['comments' => (int)($rows['comments'] ?? 0), 'assignments' => (int)($rows['assignments'] ?? 0)];
+            $what = 'CASE WHEN ' . self::AI . " THEN 'ai' WHEN w.kind = 'assign' THEN 'assignments' ELSE 'comments' END";
+            $rows = $DB->get_records_sql_menu("SELECT $what AS what, COUNT(1)
+                  FROM {local_ignite_sol_work} w WHERE " . self::attention() . " GROUP BY $what");
+            $found = ['comments' => (int)($rows['comments'] ?? 0), 'assignments' => (int)($rows['assignments'] ?? 0),
+                'ai' => (int)($rows['ai'] ?? 0)];
         }
         return $found;
     }

@@ -43,7 +43,8 @@ echo $OUTPUT->header();
 echo html_writer::tag('p', $name('queue_intro'));
 $tabs = [];
 $waiting = \local_ignite_sol\work::waiting();
-foreach (['attention' => array_sum($waiting), 'comments' => $waiting['comments'], 'assignments' => $waiting['assignments'], 'all' => 0] as $key => $count) {
+foreach (['attention' => array_sum($waiting), 'comments' => $waiting['comments'], 'assignments' => $waiting['assignments'],
+        'ai' => $waiting['ai'], 'all' => 0] as $key => $count) {
     $label = $name('queue_' . $key) . ($count ? " ($count)" : '');
     $tabs[] = $show === $key && !$id ? html_writer::tag('strong', $label)
         : html_writer::link(new moodle_url('/local/ignite_sol/queue.php', ['show' => $key]), $label);

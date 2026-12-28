@@ -223,7 +223,7 @@ $string['grade_tell_subject'] = 'Sol checked your work: one more step';
 $string['grade_tell_body'] = 'Sol, Ignite\'s AI helper, checked "{$a}". It is not complete yet. Open the assignment to read what to fix, then hand it in again.';
 // Proof of AI in handed-in work: what staff see first, then what the student reads once staff send the work back.
 $string['aiproof'] = 'Sol Looks for Proof of AI';
-$string['aiproof_desc'] = 'When Sol checks handed-in work, it also looks for sentences a chatbot left in it, and for three or more assignments of one course that were each opened and handed in within the hour. Work with such proof gets no mark and the student is told nothing: it waits under Assignments to Check, where you see the proof and press Send Back or It\'s Fine. Sol never guesses from how the writing sounds.';
+$string['aiproof_desc'] = 'When Sol checks handed-in work, it also looks for sentences a chatbot left in it, and for three or more assignments of one course that were each opened and handed in within the hour. Work with such proof gets no mark and the student is told nothing: it waits under AI to Check, where you see the proof and press Send Back or It\'s Fine. Sol never guesses from how the writing sounds.';
 $string['ai_quotes'] = 'A chatbot\'s words left in the work:';
 $string['ai_unseen'] = 'Sol read this on a page or in a picture, so it could not be looked up in the text. Please find it in the file before you send the work back.';
 $string['ai_fast'] = '{$a->count} assignments opened and handed in within {$a->minutes} minutes:';
@@ -288,6 +288,7 @@ $string['queue_intro'] = 'Handed-in work, forum posts and comments that Sol has 
 $string['queue_attention'] = 'Needs a Person';
 $string['queue_comments'] = 'Comments to Check';
 $string['queue_assignments'] = 'Assignments to Check';
+$string['queue_ai'] = 'AI to Check';
 $string['queue_all'] = 'Everything';
 $string['panel'] = 'Sol';
 $string['panel_campfire'] = 'Campfire Posts to Check';

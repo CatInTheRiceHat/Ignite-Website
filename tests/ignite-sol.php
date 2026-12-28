@@ -1829,7 +1829,7 @@ namespace {
     // The Sol tab and the queue sort what waits for a person into assignments and everything written for others to read.
     $both = \local_ignite_sol\work::attention();
     check('the lists for comments and assignments are the "Needs a Person" list, split in two',
-        \local_ignite_sol\work::attention('assignments') === "$both AND w.kind = 'assign'" && \local_ignite_sol\work::attention('comments') === "$both AND w.kind <> 'assign'"
+        str_starts_with(\local_ignite_sol\work::attention('assignments'), "$both AND w.kind = 'assign' AND NOT (") && str_ends_with(\local_ignite_sol\work::attention('ai'), "w.note = 'ai')") && \local_ignite_sol\work::attention('comments') === "$both AND w.kind <> 'assign'"
         && \local_ignite_sol\work::attention('attention') === $both);
 
     // Labels that pages build from a name: a missing one shows as a warning on a staff page.
@@ -1841,7 +1841,7 @@ namespace {
             'setup', 'locked', 'files', 'onepost', 'closed', 'gone', 'marked', 'help', 'answered', 'hidden', 'ai']),
         ['state_queued', 'state_review', 'state_done', 'verdict_complete', 'verdict_revise', 'verdict_approve', 'verdict_answer', 'verdict_person', 'verdict_skip',
             'kind_assign', 'kind_forum', 'kind_comment', 'kind_answer', 'kind_spark'],
-        ['queue_attention', 'queue_comments', 'queue_assignments', 'queue_all', 'panel', 'panel_campfire', 'panel_all', 'panel_more', 'panel_settings']);
+        ['queue_attention', 'queue_comments', 'queue_assignments', 'queue_ai', 'queue_all', 'panel', 'panel_campfire', 'panel_all', 'panel_more', 'panel_settings']);
     $absent = array_values(array_filter($needed, static fn($key) => !isset($string[$key])));
     check('every label a page asks for by name exists' . ($absent ? ' (missing: ' . implode(', ', $absent) . ')' : ''), $absent === []);
 
