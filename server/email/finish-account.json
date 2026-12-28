@@ -90,19 +90,6 @@
       "paddingBottom": 14,
       "paddingX": 40,
       "background": "",
-      "id": "294b7348067a",
-      "type": "callout",
-      "title": "Not in College Yet?",
-      "html": "<p>Have a parent or guardian’s name and email ready. We ask because they need to give permission, and so we can reach them if something comes up.</p>",
-      "imageSrc": "/email/sol/lightbulb.png",
-      "imageAlt": ""
-    },
-    {
-      "surface": "card",
-      "paddingTop": 14,
-      "paddingBottom": 14,
-      "paddingX": 40,
-      "background": "",
       "id": "3c43851bbe00",
       "type": "button",
       "label": "Finish My Account",
@@ -185,5 +172,5 @@
     }
   ],
   "createdAt": "2026-12-26T20:54:38.138Z",
-  "updatedAt": "2026-12-26T20:54:38.138Z"
+  "updatedAt": "2026-12-28T07:11:45.000Z"
 }

@@ -18,7 +18,7 @@ export const HUB_WELCOME: { starter: string; audience: Audience; file: string }[
 ];
 
 /**
- * The reminder the Hub sends a day after someone stopped halfway through signing up. It is no starter: finish-account.json is a
+ * The reminder the Hub sends an hour after someone stopped halfway through signing up. It is no starter: finish-account.json is a
  * copy of the "Finish your account reminder" saved in the Hub's Email Studio, so a change made there has to be copied here.
  */
 export const HUB_REMINDER: { audience: Audience; file: string } = { audience: 'student', file: 'moodle/local/ignite_emails/mail/finish.json' };

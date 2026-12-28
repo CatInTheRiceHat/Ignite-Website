@@ -6,7 +6,7 @@ namespace local_ignite_emails;
 defined('MOODLE_INTERNAL') || die();
 
 /**
- * The "Finish your account" email: one reminder, a day after someone made an account with Google or Microsoft and
+ * The "Finish your account" email: one reminder, an hour after someone made an account with Google or Microsoft and
  * stopped before answering the sign-up questions. Someone who signs up by email answers them on the form itself.
  *
  * The words and pictures are the email of that name in the Hub's Email Studio. A copy of it is kept in
@@ -19,7 +19,7 @@ final class reminder {
     /** Accounts made before this moment (2026-12-25 21:10:05 UTC) are left alone, unless the finishsince setting says otherwise. */
     public const SINCE = 1798233005;
     /** How long someone gets to finish by themselves. */
-    public const WAIT = 86400;
+    public const WAIT = 3600;
     /** Someone seen this recently may be answering right now. */
     public const QUIET = 3600;
     /** One goes out in each run, and the task runs every minute. This many refusals in a row mean the mail server is down. */

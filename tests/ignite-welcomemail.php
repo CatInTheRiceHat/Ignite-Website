@@ -251,8 +251,8 @@ namespace {
         && $mail['reply'] === 'contact@ignitefindyourfire.org', 'the reminder: greets by name, leads to the Hub and leaves nothing unfilled');
     check(str_contains($mail['html'], 'href="mailto:contact@ignitefindyourfire.org?subject=Unsubscribe"')
         && $mail['headers'] === ['List-Unsubscribe: <mailto:contact@ignitefindyourfire.org?subject=Unsubscribe>'], 'the reminder: unsubscribing writes to contact@');
-    check(abs(world::$asked['made'] - (time() - 86400)) <= 2 && world::$asked['since'] === reminder::SINCE
-        && abs(world::$asked['seen'] - (time() - 3600)) <= 2 && world::$asked['auth'] === 'oauth2', 'the reminder: a day after signing up, not while someone is on the Hub, and not for the accounts before it began');
+    check(abs(world::$asked['made'] - (time() - 3600)) <= 2 && world::$asked['since'] === reminder::SINCE
+        && abs(world::$asked['seen'] - (time() - 3600)) <= 2 && world::$asked['auth'] === 'oauth2', 'the reminder: an hour after signing up, not while someone is on the Hub, and not for the accounts before it began');
     $stopped(2); world::$owes = false; $remind();
     check(world::$sent === [], 'the reminder: someone with nothing left to answer gets none');
     $stopped(2); world::$users[11]->email = 'not-an-address'; $remind();
