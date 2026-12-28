@@ -17,7 +17,7 @@ const recordTeam = summer2026Mentors;
 
 const statistics = {
   students: 110,
-  courseSelections: 295,
+  courseEnrollments: 295,
   schools: 77,
   countriesAndRegions: 5,
   liveCohorts: 10,
@@ -116,19 +116,19 @@ const Records = () => {
                   Students Came Ready to Explore.
                 </h3>
                 <dl className="mt-8 grid grid-cols-2 gap-3 sm:gap-5">
-                  <div className="rounded-3xl bg-white/15 p-5 backdrop-blur-sm sm:p-6">
+                  <div className="rounded-3xl bg-white/15 p-5 [@media(max-width:359px)]:p-3 backdrop-blur-sm sm:p-6">
                     <UsersRound className="h-7 w-7" aria-hidden="true" />
-                    <dd className="mt-5 font-rammetto text-4xl leading-none text-white sm:text-5xl md:text-6xl">
+                    <dd className="mt-5 font-rammetto text-4xl leading-none [@media(max-width:359px)]:text-3xl text-white sm:text-5xl md:text-6xl">
                       {statistics.students}
                     </dd>
-                    <dt className="mt-3 font-bold text-white/90">Students</dt>
+                    <dt className="mt-3 [@media(max-width:359px)]:text-sm font-bold text-white/90">Students</dt>
                   </div>
-                  <div className="rounded-3xl bg-white p-5 text-[var(--text-charcoal)] shadow-lg sm:p-6">
+                  <div className="rounded-3xl bg-white p-5 [@media(max-width:359px)]:p-3 text-[var(--text-charcoal)] shadow-lg sm:p-6">
                     <BookOpenCheck className="h-7 w-7 text-[var(--primary-orange)]" aria-hidden="true" />
-                    <dd className="mt-5 font-rammetto text-4xl leading-none text-[var(--primary-orange)] sm:text-5xl md:text-6xl">
-                      {statistics.courseSelections}
+                    <dd className="mt-5 font-rammetto text-4xl leading-none [@media(max-width:359px)]:text-3xl text-[var(--primary-orange)] sm:text-5xl md:text-6xl">
+                      {statistics.courseEnrollments}
                     </dd>
-                    <dt className="mt-3 font-bold">Course selections</dt>
+                    <dt className="mt-3 [@media(max-width:359px)]:text-sm font-bold">Course enrollments</dt>
                   </div>
                 </dl>
               </div>

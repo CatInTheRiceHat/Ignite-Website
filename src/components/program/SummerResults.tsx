@@ -98,7 +98,7 @@ function CountStat({
 
 const featuredStatistics = [
   { value: 110, label: 'Students', icon: UsersRound, mascot: '/mascots/Curious.webp' },
-  { value: 295, label: 'Course selections', icon: BookOpenCheck, mascot: '/mascots/Laptop.webp' },
+  { value: 295, label: 'Course enrollments', icon: BookOpenCheck, mascot: '/mascots/Laptop.webp' },
   { value: 77, label: 'Schools', icon: School, mascot: '/mascots/Graduation.webp' },
 ];
 
