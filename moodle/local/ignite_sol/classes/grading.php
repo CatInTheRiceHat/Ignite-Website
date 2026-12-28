@@ -127,10 +127,16 @@ final class grading {
             [$who, $number] = ['in grade ' . (int)$match[1], (int)$match[1]];
         } else if (str_starts_with($grade, 'College')) {
             $who = 'a college student';
+        } else if (str_starts_with($grade, 'Master')) {
+            $who = 'a master\'s student at a university';
+        } else if (str_starts_with($grade, 'PhD')) {
+            $who = 'a PhD student at a university';
+        } else if (str_starts_with($grade, 'Trade')) {
+            $who = 'a trade or vocational school student';
         } else if (str_starts_with($grade, 'Adult')) {
             $who = 'an adult who is not in school';
         } else if (preg_match('/universit|جامع/iu', $profile('school'))) {
-            // Many university students pick "Other". "College" alone is not enough: in South Asia it can mean grades 11 and 12.
+            // Many university students picked "Other" while it was on the list. "College" alone is not enough: in South Asia it can mean grades 11 and 12.
             $who = 'a university student';
         } else {
             return '';
@@ -183,9 +189,25 @@ final class grading {
         foreach (get_file_storage()->get_area_files($context->id, 'assignsubmission_file', 'submission_files', $submission->id,
                 'timemodified, id', false) as $file) {
             $files[] = ['name' => $file->get_filename(), 'size' => $file->get_filesize(),
-                'read' => static fn(): string => (string)$file->get_content()];
+                'read' => static fn(): string => (string)$file->get_content(),
+                'pdf' => static fn(): string => self::pages($file)];
         }
         return reader::gather($typed, $files);
+    }
+
+    /** A file as a PDF, made by Moodle's own document converter. '' when the site has none for this kind of file, or it fails. */
+    private static function pages(\stored_file $file): string {
+        try {
+            $converter = new \core_files\converter();
+            if (!$converter->can_convert_storedfile_to($file, 'pdf')) {
+                return '';
+            }
+            $conversion = $converter->start_conversion($file, 'pdf');
+            $made = (int)$conversion->get('status') === \core_files\conversion::STATUS_COMPLETE ? $conversion->get_destfile() : false;
+            return $made ? (string)$made->get_content() : '';
+        } catch (\Throwable $error) {
+            return '';
+        }
     }
 
     /** Whether an assignment asks for a video or an audio recording. Sol cannot watch or listen, so a person marks those. */

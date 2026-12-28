@@ -32,12 +32,13 @@ $PAGE->set_title($title);
 $PAGE->set_heading($SITE->fullname);
 $PAGE->requires->css(new moodle_url('/local/ignite_signup/details.css', ['v' => filemtime(__DIR__ . '/details.css')]));
 
+$again = details::repick($USER);
 $fields = details::fields((int)$USER->id);
 $form = new \local_ignite_signup\form\details_form($url, ['fields' => $fields, 'userid' => (int)$USER->id,
-    'country' => details::needs_country($USER)]);
+    'email' => (string)$USER->email, 'country' => details::needs_country($USER)]);
 if ($data = $form->get_data()) {
     details::save($USER, $fields, $data);
-    \local_ignite_signup\finish::answered($USER);
+    \local_ignite_signup\finish::answered($USER, $again);
     redirect(core_login_get_return_url());
 }
 $answers = (object)['id' => (int)$USER->id];
@@ -49,8 +50,8 @@ $form->set_data($answers);
 echo $OUTPUT->header();
 echo html_writer::start_div('ignite-details');
 echo $OUTPUT->heading($title, 1, 'ignite-details-title');
-echo html_writer::tag('p', get_string($USER->auth === details::PROVIDER_AUTH ? 'details_intro_new' : 'details_intro',
-    'local_ignite_signup'), ['class' => 'ignite-details-intro']);
+echo html_writer::tag('p', get_string($again ? 'details_intro_again' :
+    ($USER->auth === details::PROVIDER_AUTH ? 'details_intro_new' : 'details_intro'), 'local_ignite_signup'), ['class' => 'ignite-details-intro']);
 echo html_writer::tag('p', get_string('details_required', 'local_ignite_signup'), ['class' => 'ignite-details-required']);
 $form->display();
 echo html_writer::div(html_writer::link(new moodle_url('/login/logout.php', ['sesskey' => sesskey()]), get_string('logout')),
@@ -85,7 +86,7 @@ echo html_writer::script('(function () {
     var needed = ' . json_encode(details::PARENT_NEEDED) . '.filter(row);
     var update = function () {
         var chosen = grade.value.trim();
-        var away = !chosen || /^(college|adult)/i.test(chosen);
+        var away = !chosen || /^(college|master|phd|adult)/i.test(chosen);
         rows.forEach(function (item) { item.hidden = away; item.classList.toggle("d-none", away); });
         needed.forEach(function (name) {
             var box = document.getElementById("id_profile_field_" + name);

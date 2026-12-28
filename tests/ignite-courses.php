@@ -366,6 +366,20 @@ namespace {
             $stale[] = $file . '.html';
         }
     }
+    // The first lesson, which opens by itself on a learner's first visit to a course.
+    require $plugin . '/classes/first_lesson.php';
+    $first = [\local_ignite\first_lesson::class, 'pick'];
+    $lessons = [['id' => 1, 'url' => '/labs', 'number' => 0], ['id' => 2, 'url' => '', 'number' => 1],
+        ['id' => 3, 'url' => '/reader', 'number' => 1], ['id' => 4, 'url' => '/quiz', 'number' => 2]];
+    check($first($lessons, [])['id'] === 3, 'The first lesson skips what sits above Week 1 and text that cannot be opened');
+    check($first($lessons, [1])['id'] === 3, 'Opening something above Week 1 does not count as a first lesson');
+    check($first($lessons, [4]) === null && $first($lessons, [3]) === null, 'Nobody who has opened a lesson is sent anywhere');
+    check($first([$lessons[0]], []) === null && $first([], []) === null, 'A course with no lessons opens as usual');
+    $slides = [\local_ignite\first_lesson::class, 'slides'];
+    check($slides('https://docs.google.com/presentation/d/' . str_repeat('a1-_', 6) . '/edit?usp=sharing') ===
+        'https://docs.google.com/presentation/d/' . str_repeat('a1-_', 6) . '/embed', 'A Google slideshow is shown on the page');
+    check($slides('https://kahoot.it/x') === '' && $slides('https://evil.example/https://docs.google.com/presentation/d/' . str_repeat('a', 30)) === '',
+        'No other address is shown on the page');
     check(!$stale, 'The preview pages match the template and these samples' . ($stale ? ' (run with --preview to rewrite ' . implode(', ', $stale) . ')' : ''));
     fwrite(STDERR, "All course panel checks passed\n");
 }

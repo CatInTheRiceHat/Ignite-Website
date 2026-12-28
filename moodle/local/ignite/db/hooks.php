@@ -4,6 +4,11 @@
 defined('MOODLE_INTERNAL') || die();
 
 $callbacks = [
+    // A learner's first visit to a course opens its first lesson.
+    ['hook' => \core\hook\output\before_http_headers::class,
+        'callback' => '\local_ignite\first_lesson::open'],
+    ['hook' => \core\hook\output\before_footer_html_generation::class,
+        'callback' => '\local_ignite\first_lesson::footer'],
     ['hook' => \core\hook\output\before_footer_html_generation::class,
         'callback' => '\local_ignite\xp::activity_receipt'],
     ['hook' => \core\hook\output\before_footer_html_generation::class,

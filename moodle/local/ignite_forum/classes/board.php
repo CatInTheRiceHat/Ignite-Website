@@ -23,7 +23,8 @@ final class board {
      */
     public const ROOMS = [
         'high' => ['9th Grade', '10th Grade', '11th Grade', '12th Grade'],
-        'adult' => ['College Freshman', 'College Sophomore', 'College Junior', 'College Senior', 'Adult (not in school)'],
+        'adult' => ['College Freshman', 'College Sophomore', 'College Junior', 'College Senior', 'College 5th Year or Later',
+            'Master\'s Student', 'PhD Student', 'Adult (not in school)'],
     ];
     /**
      * Where everyone else is: middle schoolers, younger students and any other answer. It is no forum. They see the poll of

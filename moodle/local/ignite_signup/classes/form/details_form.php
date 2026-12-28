@@ -90,7 +90,8 @@ final class details_form extends \moodleform {
             }
         }
         // The parent or guardian boxes show once a grade that needs them is chosen, so until then they are not marked.
-        $problems = isset($fields['grade'], $errors[$fields['grade']->inputname]) ? [] : details::parent_problems($answers);
+        $problems = isset($fields['grade'], $errors[$fields['grade']->inputname]) ? [] : details::parent_problems($answers,
+            (string)($this->_customdata['email'] ?? ''));
         foreach ($problems as $shortname => $message) {
             $errors[$fields[$shortname]->inputname] = get_string($message, 'local_ignite_signup');
         }

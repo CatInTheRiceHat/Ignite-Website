@@ -21,6 +21,30 @@ namespace mod_assign\event {
     }
 }
 
+namespace core_files {
+    /** Moodle's document converter: turns the kinds it is told about into a PDF, except a file that says it is broken. */
+    final class converter {
+        public static array $kinds = [];
+        public function can_convert_storedfile_to(\stored_file $file, string $to): bool {
+            return $to === 'pdf' && in_array(strtolower(pathinfo($file->get_filename(), PATHINFO_EXTENSION)), self::$kinds, true);
+        }
+        public function start_conversion(\stored_file $file, string $to): conversion {
+            return new conversion($file);
+        }
+    }
+    final class conversion {
+        public const STATUS_COMPLETE = 2;
+        public function __construct(private \stored_file $file) {
+        }
+        public function get(string $name): int {
+            return $this->file->get_content() === 'broken' ? -1 : self::STATUS_COMPLETE;
+        }
+        public function get_destfile(): \stored_file {
+            return new \fake_file('made.pdf', '%PDF-1.7 made');
+        }
+    }
+}
+
 namespace core\task {
     abstract class adhoc_task {
         public ?string $data = null;
@@ -342,7 +366,9 @@ namespace {
     }
     final class invalid_parameter_exception extends Exception {
     }
-    final class fake_file {
+    class stored_file {
+    }
+    final class fake_file extends stored_file {
         public function __construct(private string $name, private string $content) {
         }
         public function get_filename(): string {
@@ -848,9 +874,11 @@ namespace {
     check('a low grade is not named, because it may be a wrong pick and good work would then look copied', !preg_match('/in grade|kindergarten|Who handed/i',
         $profile('1st Grade', 'Hilltop') . $profile('5th Grade', 'Hilltop') . $profile('Kindergarten', 'Hilltop')));
     check('a student in grade 6 to 8 has to do their own part', str_contains($profile('6th Grade', 'Hilltop'), 'is a main part') && !str_contains($profile('8th Grade', 'Hilltop'), 'past grade 8'));
-    check('older students have to do it too', !array_filter(['9th Grade', '12th Grade', 'College Junior', 'Adult (not in school)'],
+    check('older students have to do it too', !array_filter(['9th Grade', '12th Grade', 'College Junior', 'College 5th Year or Later', 'Master\'s Student', 'PhD Student',
+            'Trade or Vocational School', 'Adult (not in school)'],
         static fn($grade) => !str_contains($profile($grade, 'Hilltop'), 'past grade 8')));
     check('"Other" at a university is a university student', str_contains($profile('Other', 'Hilltop State University'), 'a university student'));
+    check('someone not in school may be any age, so Sol is told nothing', $profile('Gap Year or Not in School', 'None') === '');
     check('"Other" anywhere else says nothing', $profile('Other', 'Punjab Group of Colleges') === '' && $profile('', '') === '');
     reset_world();
     $profile('Other', 'Hilltop State University');
@@ -962,6 +990,22 @@ namespace {
         $row = run_last();
         check("$name goes to a person, with no 0", $row->state === 'review' && $row->note === 'unreadable' && $DB->tables['assign_grades'] === []);
     }
+    // Where Moodle can turn a file into pages, Sol reads those.
+    \core_files\converter::$kinds = ['doc', 'docx', 'xlsx', 'heic'];
+    foreach (['ledger.xlsx' => 'PK', 'old.doc' => 'D0CF', 'photo.HEIC' => 'ftyp', 'pictures only.docx' => office(['word/document.xml' => '<w:document><w:p></w:p></w:document>'])] as $name => $content) {
+        reset_world();
+        work::submitted(hand_in([new fake_file($name, $content)]));
+        service(['verdict' => 'complete', 'feedback' => $feedback]);
+        $row = run_last();
+        check("$name is read as pages", $row->verdict === 'complete' && $mark() === 100.0 && count($asked) === 1);
+    }
+    reset_world();
+    work::submitted(hand_in([new fake_file('old.doc', 'broken')]));
+    check('a file that cannot be turned into pages still gets a 0', run_last()->note === 'unreadable' && $asked === [] && $mark() === 0.0);
+    $pages = reader::gather([], [$file('old.doc', 'x') + ['pdf' => static fn(): string => '%PDF-1.7 made'], $file('big.xlsx', 'x') + ['pdf' => static fn(): string => str_repeat('x', reader::FILE_CHARS)]]);
+    check('pages are attached as a PDF, and pages too large for Sol are not the student\'s mistake', $pages['files'] === [['mediaType' => 'application/pdf', 'data' => base64_encode('%PDF-1.7 made')]]
+        && str_contains($pages['text'], '[File 1 is attached as pages.]') && $pages['unread'] === 1 && $pages['ours'] === 1);
+    \core_files\converter::$kinds = [];
     check('assignments that ask for a recording are known', !array_filter(['You may upload an audio recording, video recording, or written transcript', 'Submit a short video or photos showing:',
         'Upload your video or audio presentation', 'Short educational video (2–4 minutes)'], static fn($task) => !grading::recording($task))
         && !array_filter(['New video game ($40)', 'Submit a video game review', 'because a video said it was "the next big thing"', 'showing everyone a video on his phone', 'Record each participant\'s recall score'],

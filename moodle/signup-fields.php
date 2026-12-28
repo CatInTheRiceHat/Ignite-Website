@@ -36,7 +36,8 @@ if (!$lock) {
 
 $grades = ['Kindergarten', '1st Grade', '2nd Grade', '3rd Grade', '4th Grade', '5th Grade', '6th Grade', '7th Grade',
     '8th Grade', '9th Grade', '10th Grade', '11th Grade', '12th Grade',
-    'College Freshman', 'College Sophomore', 'College Junior', 'College Senior', 'Other'];
+    'College Freshman', 'College Sophomore', 'College Junior', 'College Senior', 'College 5th Year or Later',
+    'Master\'s Student', 'PhD Student', 'Trade or Vocational School', 'Gap Year or Not in School'];
 $wanted = [
     'grade' => ['name' => 'Grade', 'datatype' => 'menu', 'param1' => implode("\n", $grades)],
     'school' => ['name' => 'School', 'datatype' => 'text', 'param1' => 30, 'param2' => 120, 'param3' => 0],

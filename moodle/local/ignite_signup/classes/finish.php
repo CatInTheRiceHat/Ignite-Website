@@ -42,8 +42,12 @@ final class finish {
         redirect($url);
     }
 
-    /** The sign-up questions have just been answered. Returns when the person should carry on to the page they wanted. */
-    public static function answered(\stdClass $user): void {
+    /**
+     * The sign-up questions have just been answered. Returns when the person should carry on to the page they wanted.
+     *
+     * @param bool $again they finished signing up long ago and only picked a new grade, so this is no new sign-up to count
+     */
+    public static function answered(\stdClass $user, bool $again = false): void {
         global $SESSION;
         $url = self::url();
         if (self::locked()) {
@@ -51,7 +55,7 @@ final class finish {
             redirect($url !== '' ? $url : new \moodle_url('/login/index.php', [gate::NOTICE => 1]));
         }
         // After launch only a new account goes there. An earlier sign-up was only catching up on new questions.
-        if ($url !== '' && ($user->auth ?? '') === details::PROVIDER_AUTH) {
+        if (!$again && $url !== '' && ($user->auth ?? '') === details::PROVIDER_AUTH) {
             $SESSION->local_ignite_signup_finished = time();
             redirect($url);
         }

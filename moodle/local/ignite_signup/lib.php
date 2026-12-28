@@ -10,6 +10,14 @@ function local_ignite_signup_post_signup_requests($data): void {
     \local_ignite_signup\signup_merge::handle($data);
 }
 
+/** Moodle calls this when the public sign-up form is sent in. The page's own script says the same before that. */
+function local_ignite_signup_validate_extend_signup_form($data): array {
+    $data = (array)$data;
+    $answer = static fn(string $name): string => is_string($data[$name] ?? null) ? $data[$name] : '';
+    return \local_ignite_signup\details::same_email($answer('profile_field_grade'), $answer('email'), $answer('profile_field_parentemail'))
+        ? ['profile_field_parentemail' => get_string('details_parentemail_same', 'local_ignite_signup')] : [];
+}
+
 /**
  * Moodle calls this while it builds the public sign-up form, once its own boxes are on it.
  *

@@ -48,13 +48,30 @@ final class details {
     /** The media permission, by profile field short name. A long drop-down on the sign-up page, two buttons here. */
     public const MEDIA = 'mediapermission';
 
+    /** Answers to Grade that say nothing about the person and are off the list for good. Whoever has one picks again. */
+    public const RETIRED = ['Other'];
+
     /** Pages that have their own job to finish first, or that hand out files: nobody is sent away from them. */
     private const LEFT_ALONE = ['/login/', '/admin/tool/policy/', '/admin/tool/mfa/', '/user/policy.php',
         '/pluginfile.php', '/tokenpluginfile.php', '/draftfile.php', '/webservice/'];
 
     /** Whether Grade names someone the sign-up page asks for no parent or guardian. */
     public static function grown(string $grade): bool {
-        return preg_match('/^(college|adult)/i', trim($grade)) === 1;
+        return preg_match('/^(college|master|phd|adult)/i', trim($grade)) === 1;
+    }
+
+    /** Whether Grade names someone who may be under 13. They are told to sign up with a parent's email, so the two may match. */
+    public static function young(string $grade): bool {
+        return preg_match('/^(kindergarten|[1-7](st|nd|rd|th) grade)/i', trim($grade)) === 1;
+    }
+
+    /**
+     * Whether the parent or guardian's email is only the student's own again. The sign-up page's own script has this
+     * rule too, in the same block as the one above.
+     */
+    public static function same_email(string $grade, string $own, string $parent): bool {
+        $own = strtolower(trim($own));
+        return $own !== '' && $own === strtolower(trim($parent)) && !self::young($grade);
     }
 
     /** Whether an account made by a provider still has no country, which the sign-up page insists on. */
@@ -62,7 +79,18 @@ final class details {
         return ($user->auth ?? '') === self::PROVIDER_AUTH && trim((string)($user->country ?? '')) === '';
     }
 
-    /** Whether someone made their own account and has left a required question of this page empty. */
+    /** Whether someone answered Grade with a choice that has since been taken off the list. Everything else is answered. */
+    public static function repick(\stdClass $user): bool {
+        global $DB;
+        $grade = $DB->get_field_sql(
+            "SELECT d.data
+               FROM {user_info_data} d
+               JOIN {user_info_field} f ON f.id = d.fieldid
+              WHERE f.shortname = 'grade' AND d.userid = :userid", ['userid' => (int)$user->id]);
+        return in_array(trim((string)$grade), self::RETIRED, true);
+    }
+
+    /** Whether someone made their own account and has left a required question of this page empty, or has to pick a grade again. */
     public static function owes(\stdClass $user): bool {
         global $DB;
         $id = (int)($user->id ?? 0);
@@ -72,7 +100,7 @@ final class details {
         if (!in_array($user->auth ?? '', self::SIGNUP_AUTHS, true)) {
             return false; // A staff-made account never saw the sign-up page.
         }
-        if (self::needs_country($user)) {
+        if (self::needs_country($user) || self::repick($user)) {
             return true;
         }
         $empty = $DB->sql_isempty('user_info_data', 'd.data', true, true);
@@ -206,9 +234,10 @@ final class details {
      * What is wrong with the parent or guardian answers, the way the sign-up page judges them.
      *
      * @param array $answers what was typed, by profile field short name; a question the site does not ask is absent
+     * @param string $own the student's own email address
      * @return string[] the name of the message to show, by profile field short name
      */
-    public static function parent_problems(array $answers): array {
+    public static function parent_problems(array $answers, string $own = ''): array {
         if (!array_key_exists('grade', $answers) || self::grown((string)$answers['grade'])) {
             return [];
         }
@@ -222,6 +251,8 @@ final class details {
                 $problems[$name] = "details_{$name}_missing";
             } else if ($name === 'parentemail' && !validate_email($value)) {
                 $problems[$name] = 'details_parentemail_invalid';
+            } else if ($name === 'parentemail' && self::same_email((string)$answers['grade'], $own, $value)) {
+                $problems[$name] = 'details_parentemail_same';
             }
         }
         return $problems;

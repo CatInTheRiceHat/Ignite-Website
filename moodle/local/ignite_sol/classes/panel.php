@@ -25,8 +25,8 @@ final class panel {
             return;
         }
         if (!$context || !in_array($context->contextlevel, [CONTEXT_COURSE, CONTEXT_MODULE], true) ||
-                // Sol waits outside while a quiz is being taken.
-                preg_match('/^mod-quiz-(attempt|summary)/', (string)$PAGE->pagetype) ||
+                // Sol waits outside while a quiz is being taken, and keeps off the page where staff mark work: the button covered its controls.
+                preg_match('/^mod-(quiz-(attempt|summary)|assign-grader$)/', (string)$PAGE->pagetype) ||
                 !access::can_use($context)) {
             return;
         }

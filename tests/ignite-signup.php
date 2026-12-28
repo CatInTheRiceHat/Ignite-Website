@@ -84,6 +84,8 @@ namespace {
         public static ?bool $merges = null;
         /** @var int[] accounts with a required sign-up question left empty */
         public static array $owing = [];
+        /** The answer to Grade on an account, by its id. */
+        public static array $grades = [];
         public static string $sql = '';
         public static array $preferences = [];
         /** where Moodle would send someone with policies still to agree to; null when there are none */
@@ -107,6 +109,7 @@ namespace {
             global $CFG, $SCRIPT, $PAGE, $OUTPUT, $USER, $SESSION, $DB;
             self::$config = ['confirmemail' => 0];
             self::$owing = [];
+            self::$grades = [];
             self::$sql = '';
             self::$preferences = [];
             self::$policyurl = null;
@@ -253,6 +256,10 @@ namespace {
         public function get_field(string $table, string $field, array $where) { return in_array($where['id'], world::$unconfirmed, true) ? '0' : '1'; }
         public function set_field(string $table, string $field, $value, array $where): void { world::$steps[] = "$table $field=$value {$where['id']}"; }
         public function sql_isempty(string $table, string $field, bool $nullable, bool $text): string { return "$field = ''"; }
+        public function get_field_sql(string $sql, array $params) {
+            if (!str_contains($sql, "f.shortname = 'grade'")) { throw new RuntimeException('Unexpected query: ' . $sql); }
+            return world::$grades[$params['userid']] ?? false;
+        }
         public function record_exists_sql(string $sql, array $params): bool {
             world::$steps[] = 'looked up ' . $params['userid'];
             world::$sql = $sql;
@@ -587,7 +594,8 @@ namespace {
     check(visit('/my/index.php') === $page, 'on a site with no policies to agree to, the questions are still asked');
 
     check($details::grown('College Freshman') && $details::grown(' college senior') && $details::grown('Adult (not in school)') &&
-        !$details::grown('9th Grade') && !$details::grown('Kindergarten') && !$details::grown('Other') && !$details::grown(''),
+        $details::grown('College 5th Year or Later') && $details::grown('Master\'s Student') && $details::grown('PhD Student') &&
+        !$details::grown('Trade or Vocational School') && !$details::grown('Gap Year or Not in School') && !$details::grown('9th Grade') && !$details::grown('Kindergarten') && !$details::grown('Other') && !$details::grown(''),
         'college students and adults are the ones not asked for a parent or guardian, as on the sign-up page');
     $minor = ['grade' => '9th Grade', 'school' => 'Lincoln High', 'parentname' => '', 'parentrelationship' => '', 'parentemail' => ' ',
         'parentphone' => ''];
@@ -599,9 +607,23 @@ namespace {
     check($details::parent_problems(['parentemail' => 'pat at home'] + $given) === ['parentemail' => 'details_parentemail_invalid'],
         'an email address that cannot be one is refused');
     foreach (['details_parentname_missing', 'details_parentrelationship_missing', 'details_parentemail_missing',
-            'details_parentemail_invalid'] as $message) {
+            'details_parentemail_invalid', 'details_parentemail_same'] as $message) {
         get_string($message, 'local_ignite_signup'); // Throws when the words are missing.
     }
+    check($details::parent_problems($given, ' Pat@Example.test') === ['parentemail' => 'details_parentemail_same'] &&
+        $details::parent_problems($given, 'student@example.test') === [] && $details::parent_problems($given, '') === [],
+        'the student\'s own email is refused as the parent or guardian\'s, whatever its capitals; another one is fine');
+    foreach (['Kindergarten' => true, '1st Grade' => true, '2nd Grade' => true, '3rd Grade' => true, '7th Grade' => true, '8th Grade' => false,
+            '10th Grade' => false, '11th Grade' => false, '12th Grade' => false, 'Other' => false, 'College Senior' => false, '' => false] as $grade => $young) {
+        check($details::young($grade) === $young && $details::same_email($grade, 'a@example.test', 'a@example.test') === !$young,
+            ($grade ?: 'no grade') . ($young ? ' may use a parent\'s email for both' : ' needs two different emails'));
+    }
+    $sent = ['email' => 'pat@example.test', 'profile_field_grade' => '9th Grade', 'profile_field_parentemail' => 'PAT@example.test '];
+    check(array_keys(local_ignite_signup_validate_extend_signup_form($sent)) === ['profile_field_parentemail'] &&
+        local_ignite_signup_validate_extend_signup_form((object)['profile_field_grade' => '4th Grade'] ) === [] &&
+        local_ignite_signup_validate_extend_signup_form(['profile_field_grade' => '4th Grade'] + $sent) === [] &&
+        local_ignite_signup_validate_extend_signup_form(['profile_field_parentemail' => 'mum@example.test'] + $sent) === [] &&
+        local_ignite_signup_validate_extend_signup_form([]) === [], 'the sign-up page is held to the same rule by the server');
     check($details::parent_problems(['grade' => 'College Junior'] + $minor) === [] &&
         $details::parent_problems(['grade' => 'Adult (not in school)'] + $minor) === [],
         'a college student or an adult is not asked for a parent or guardian');
@@ -643,6 +665,22 @@ namespace {
         world::$saved['parentname'] === '' && world::$saved['parentrelationship'] === '' && world::$saved['parentemail'] === '' &&
         world::$saved['parentphone'] === '' && world::$saved['mediapermission'] === 'No, I do not give permission',
         'a college student saves no parent or guardian, as on the sign-up page');
+
+    // "Other" is off the list of grades.
+    foreach (['email', 'oauth2'] as $auth) {
+        $asking(['auth' => $auth, 'country' => 'US']);
+        world::$owing = [];
+        world::$grades = [251 => 'Other'];
+        check(visit('/my/index.php') === $page && $details::repick($GLOBALS['USER']), "someone who had picked Other is sent to pick again ($auth)");
+        world::$grades = [251 => 'Master\'s Student'];
+        unset($GLOBALS['SESSION']->local_ignite_signup_answered);
+        check(visit('/my/index.php') === null && !$details::repick($GLOBALS['USER']), "and is left alone once they have ($auth)");
+    }
+    $asking(['auth' => 'manual', 'country' => 'US']);
+    world::$owing = [];
+    world::$grades = [251 => 'Other'];
+    check(visit('/my/index.php') === null, 'a staff-made account with Other is never asked');
+    get_string('details_intro_again', 'local_ignite_signup');
 
     // An account made by signing in with Google never saw the sign-up page.
     $google = ['auth' => 'oauth2', 'country' => ''];
@@ -703,6 +741,7 @@ namespace {
         \local_ignite_signup\provider_login::after_login(new \core_user\hook\after_login_completed());
     });
     $asking($google);
+    check($sent(static fn() => $finish::answered($GLOBALS['USER'], true)) === null, 'a Google account that only picked a new grade is not counted as a new sign-up');
     check($answered() === $ready && isloggedin(), 'after launch a new Google account goes to the ready page, still signed in');
     $asking();
     check($answered() === null, 'and an earlier sign-up carries on to the page it wanted');

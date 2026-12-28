@@ -26,7 +26,8 @@ final class reader {
 
     /**
      * @param string[] $typed What the student typed: online text and submission comments.
-     * @param array[] $files Each ['name' => string, 'size' => int, 'read' => callable(): string].
+     * @param array[] $files Each ['name' => string, 'size' => int, 'read' => callable(): string], and 'pdf' => callable(): string
+     *     for the same file as pages, '' when it cannot be turned into pages.
      * @return array ['text' => string, 'files' => [['mediaType' => ..., 'data' => base64]], 'unread' => int, 'closed' => int,
      *     'ours' => int, 'substance' => bool]. unread counts files Sol could not read, closed counts links that are not shared,
      *     and ours counts the unread files that only Sol's own limits kept out: too large, or a spreadsheet.
@@ -59,6 +60,19 @@ final class reader {
                 $substance = $substance || text::units(trim(preg_replace('~https?://\S+~', '', $text) ?? '')) >= 40;
             }
         }
+        // Anything Sol cannot read as it is, such as an old Word file, a spreadsheet or an iPhone photo, is read as pages.
+        $pages = static function (array $file, string $label) use (&$parts, &$substance, &$ours, $attach): bool {
+            $bytes = isset($file['pdf']) ? (string)($file['pdf'])() : '';
+            if ($bytes === '') {
+                return false;
+            }
+            if ($attach('application/pdf', $bytes)) {
+                $parts[] = "[$label is attached as pages.]";
+                return $substance = true;
+            }
+            $ours++;
+            return false;
+        };
         foreach (array_values($files) as $index => $file) {
             $extension = strtolower(pathinfo((string)$file['name'], PATHINFO_EXTENSION));
             $kind = self::KINDS[$extension] ?? 'other';
@@ -66,8 +80,12 @@ final class reader {
             $label = 'File ' . ($index + 1);
             $large = (int)$file['size'] > 25 * 1024 * 1024;
             if ($kind === 'other' || $large) {
+                $before = $ours;
+                if (!$large && $pages($file, $label)) {
+                    continue;
+                }
                 $unread++;
-                $ours += $large || in_array($extension, self::SHEETS, true) ? 1 : 0;
+                $ours = $before + ($large || $ours > $before || in_array($extension, self::SHEETS, true) ? 1 : 0);
                 continue;
             }
             $bytes = (string)($file['read'])();
@@ -84,7 +102,8 @@ final class reader {
             $text = $kind === 'office' ? self::office($bytes, $extension)
                 : ($kind === 'html' ? text::plain(self::utf8($bytes)) : self::utf8($bytes));
             if ($text === null || trim($text) === '') {
-                $unread++;
+                // A document with only pictures in it has no words to take out, but its pages can be looked at.
+                $unread += $pages($file, $label) ? 0 : 1;
                 continue;
             }
             $parts[] = "[$label]\n" . trim($text);

@@ -615,6 +615,7 @@ $string['courses_progress'] = '{$a->done} of {$a->total} activities done';
 $string['courses_complete'] = 'Course Complete';
 $string['courses_lastopened'] = 'Last Opened';
 $string['courses_start'] = 'Start';
+$string['lesson_open'] = 'Open The Lesson';
 $string['courses_jump'] = 'Jump Back In';
 $string['courses_open'] = 'Open Course';
 $string['courses_review'] = 'Review Course';
