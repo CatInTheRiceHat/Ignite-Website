@@ -3,14 +3,14 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { buildHubEmail, buildHubReminder, HUB_REMINDER, HUB_WELCOME, hubEmailFile } from '../../server/email/hubWelcome';
 
-describe('the welcome emails the Learning Hub sends', () => {
+describe('the emails the Learning Hub sends by itself', () => {
   it.each(HUB_WELCOME)('$file is the current $starter email (if not: npm run build:welcome-emails)', ({ starter, audience, file }) => {
     expect(readFileSync(resolve(__dirname, '../..', file), 'utf8')).toBe(hubEmailFile(buildHubEmail(starter, audience)));
   });
 
   it.each(HUB_WELCOME)('$starter leaves only fields the Hub fills in, and offers no unsubscribe link', ({ starter, audience }) => {
     const email = buildHubEmail(starter, audience);
-    expect(Object.keys(email.fallbacks).every((key) => ['first_name', 'student_name', 'dashboard_link'].includes(key))).toBe(true);
+    expect(Object.keys(email.fallbacks).every((key) => ['first_name', 'student_name', 'course_name', 'dashboard_link'].includes(key))).toBe(true);
     expect(email.html).toContain('© {{current_year}} Ignite');
     expect(`${email.html}${email.text}`).not.toMatch(/unsubscribe|2999/i);
     expect(email.html).toContain('1401 21st St');
@@ -31,6 +31,10 @@ describe('the welcome emails the Learning Hub sends', () => {
     expect(email.html).toContain('© {{current_year}} Ignite');
     expect(`${email.html}${email.text}`).not.toMatch(/2999|upload:/);
     expect(email.html).toContain('1401 21st St');
+  });
+
+  it('says that the certificate is attached', () => {
+    expect(buildHubEmail('course-completion', 'student').text).toContain('Your certificate is attached. You earned it!');
   });
 
   it('tells students and parents about safety', () => {

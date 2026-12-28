@@ -32,6 +32,19 @@ namespace core\lock {
     }
 }
 namespace core_user { final class fields { public static function get_name_fields(): array { return ['firstname', 'lastname', 'alternatename']; } } }
+namespace core { final class cron { public static function setup_user($user = null): void { global $USER; $USER = $user ?? (object)['id' => 2, 'username' => 'admin']; } } }
+namespace local_ignite {
+    final class access { public static function enabled(string $feature): bool { return \world::$certificates; } }
+    final class certificate {
+        public const EARNED = 'local_ignite_certificate_';
+        public static function look(int $since): void { \world::$looked[] = $since; }
+        public static function graded(int $courseid, int $userid): bool { return !in_array($userid, \world::$ungraded, true); }
+        public static function file(\stdClass $course): array {
+            global $USER;
+            return \world::$drawn ? ['name' => 'Ignite Certificate - ' . $course->fullname . '.pdf', 'content' => '%PDF of ' . $USER->id . ' for ' . $course->id] : [];
+        }
+    }
+}
 namespace local_ignite_signup { final class gate { public static function launch(): ?\DateTimeImmutable { return \world::$launch; } } }
 namespace local_ignite_signup { final class details { public static function owes(\stdClass $user): bool { return \world::$owes; } } }
 namespace core_privacy\local\metadata {
@@ -42,16 +55,21 @@ namespace core_privacy\local\request { interface user_preference_provider {} fin
 namespace {
     define('MOODLE_INTERNAL', true);
     const SQL_PARAMS_NAMED = 1;
+    const DAYSECS = 86400;
+    const MINSECS = 60;
     const PLUGIN = __DIR__ . '/../moodle/local/ignite_emails';
     final class world {
         public static bool $enabled, $queuefails, $locked, $owes, $refuse;
         public static ?DateTimeImmutable $launch;
         public static array $queue, $sent, $preferences, $users, $profiles, $staff, $refusefor, $asked;
-        public static bool $finish = false;
+        public static bool $finish = false, $certificate = false, $certificates = true, $drawn = true;
+        public static array $looked, $ungraded, $courses;
         public static function reset(): void {
             global $USER, $SESSION, $DB, $CFG;
             [self::$enabled, self::$queuefails, self::$locked, self::$owes, self::$refuse] = [true, false, false, false, false];
             [self::$finish, self::$refusefor, self::$asked] = [false, [], []];
+            [self::$certificate, self::$certificates, self::$drawn, self::$looked, self::$ungraded] = [false, true, true, [], []];
+            self::$courses = [31 => (object)['id' => 31, 'fullname' => 'Marketing &amp; Design'], 22 => (object)['id' => 22, 'fullname' => 'Productivity']];
             self::$launch = new DateTimeImmutable('-1 hour');
             [self::$queue, self::$sent, self::$preferences, self::$staff] = [[], [], [], []];
             \core\session\manager::$as = false;
@@ -65,13 +83,31 @@ namespace {
                 public function get_in_or_equal(array $all, int $type, string $prefix): array { return ['IN (:arch)', ['arch' => $all]]; }
                 public function sql_isnotempty(string $table, string $field, bool $nullable, bool $text): string { return "$field <> ''"; }
                 /** The database's part of the reminder query is checked on a real Moodle. Here it only hands out who is left, in order. */
-                public function get_records_sql(string $sql, array $params, int $from, int $limit): array {
+                public function get_records_sql(string $sql, array $params, int $from = 0, int $limit = 0): array {
+                    // Who has earned a certificate and has not been sent it.
+                    if (isset($params['earned'])) {
+                        $due = [];
+                        foreach (world::$preferences as $id => $all) {
+                            foreach ($all as $name => $value) {
+                                $course = substr($name, strlen(\local_ignite\certificate::EARNED));
+                                if (str_starts_with($name, \local_ignite\certificate::EARNED) && !isset($all[\local_ignite_emails\certificates::SENT . $course])) {
+                                    $due[] = (object)['id' => count($due), 'userid' => $id, 'name' => $name, 'value' => $value];
+                                }
+                            }
+                        }
+                        return $due;
+                    }
                     world::$asked = $params;
                     foreach (world::$users as $id => $user) {
                         if ($id > $params['after'] && empty(world::$preferences[$id][$params['sent']])) { return [$id => $user]; }
                     }
                     return [];
                 }
+                public function sql_like(string $field, string $param): string { return "$field LIKE $param"; }
+                public function sql_like_escape(string $text): string { return $text; }
+                public function sql_concat(string ...$parts): string { return implode(' || ', $parts); }
+                public function sql_substr(string $text, int $start): string { return "SUBSTR($text, $start)"; }
+                public function get_record(string $table, array $where) { return world::$courses[$where['id']] ?? false; }
                 public function record_exists_sql(string $sql, array $params): bool { return in_array($params['userid'], world::$staff, true); }
             };
         }
@@ -91,6 +127,7 @@ namespace {
     function mtrace(string $line): void {}
     function get_config(string $component, string $name) {
         if ($name === 'finish') { return world::$finish ? '1' : '0'; }
+        if ($name === 'certificate') { return world::$certificate ? '1' : '0'; }
         if ($name === 'finishsince') { return false; }
         return $component === 'local_ignite_emails' && $name === 'welcome' && world::$enabled ? '1' : '0';
     }
@@ -103,20 +140,26 @@ namespace {
     function validate_email(string $address): bool { return (bool)filter_var($address, FILTER_VALIDATE_EMAIL); }
     function profile_user_record(int $id, bool $only = true): stdClass { return world::$profiles[$id] ?? new stdClass(); }
     function get_string(string $name, string $component): string { return $name; }
+    function format_string(string $text): string { return $text; }
+    function content_to_text(string $text, $format): string { return html_entity_decode($text); }
+    function make_request_directory(): string { return sys_get_temp_dir() . '/ignite-welcomemail-standin'; }
     function email_to_user($user, $from, $subject, $text, $html = '', $file = '', $filename = '', $true = true, $reply = '', $replyname = ''): bool {
         if (world::$refuse || in_array($user->email, world::$refusefor, true)) { return false; }
         world::$sent[] = ['to' => $user->email, 'subject' => $subject, 'text' => $text, 'html' => $html, 'reply' => $reply,
-            'headers' => $from->customheaders ?? []];
+            'headers' => $from->customheaders ?? [], 'file' => $file === '' ? '' : file_get_contents($file), 'filename' => $filename];
         return true;
     }
     @mkdir(sys_get_temp_dir() . '/ignite-welcomemail-standin/user/profile', 0700, true);
     file_put_contents(sys_get_temp_dir() . '/ignite-welcomemail-standin/user/profile/lib.php', '<?php');
     require PLUGIN . '/classes/mail.php';
     require PLUGIN . '/classes/reminder.php';
+    require PLUGIN . '/classes/certificates.php';
+    require PLUGIN . '/classes/task/certificates.php';
     require PLUGIN . '/classes/task/send.php';
     require PLUGIN . '/classes/task/finish.php';
     require PLUGIN . '/classes/privacy/provider.php';
     require PLUGIN . '/lib.php';
+    use local_ignite_emails\certificates;
     use local_ignite_emails\mail;
     use local_ignite_emails\reminder;
 
@@ -221,10 +264,45 @@ namespace {
     $stopped(9); world::$refuse = true; $remind();
     check(array_filter(world::$preferences) === [], 'the reminder: while the mail server is down nobody is marked as reminded');
 
+    // The email with the certificate.
+    $earned = static function(array $people): void {
+        world::reset(); world::$certificate = true; world::$users = [];
+        foreach ($people as $id => $ago) {
+            world::$users[$id] = (object)['id' => $id, 'firstname' => 'Ada', 'email' => "p$id@example.test"];
+            world::$preferences[$id][\local_ignite\certificate::EARNED . '31'] = (string)(time() - $ago);
+        }
+    };
+    $award = static fn(): int => certificates::run(1000);
+    $earned([11 => 60]); world::$certificate = false; $award();
+    check(world::$sent === [] && world::$looked === [400], 'the certificate: switched off, nobody gets one, but who has finished is still noted');
+    $earned([11 => 60]); world::$certificates = false; $award();
+    check(world::$sent === [] && world::$looked === [], 'the certificate: with certificates off in the Ignite plugin, nothing happens');
+    $earned([11 => 60, 12 => 60]);
+    check($award() === 2 && $award() === 0 && world::to() === ['p11@example.test', 'p12@example.test'], 'the certificate: each student gets one email, and later runs send nothing more');
+    $mail = world::$sent[1];
+    check($mail['subject'] === 'You completed Marketing & Design!' && str_contains($mail['html'], 'Marketing &amp; Design') && !str_contains($mail['html'], '&amp;amp;')
+        && str_contains($mail['text'], 'Your certificate is attached. You earned it!') && !str_contains($mail['html'] . $mail['text'], '{{')
+        && $mail['reply'] === 'contact@ignitefindyourfire.org', 'the certificate: names the course, says it is attached and leaves nothing unfilled');
+    check($mail['file'] === '%PDF of 12 for 31' && $mail['filename'] === 'Ignite Certificate - Marketing &amp; Design.pdf', 'the certificate: each student’s own is attached');
+    world::$preferences[11][\local_ignite\certificate::EARNED . '22'] = (string)time(); $award();
+    check(count(world::$sent) === 3 && world::$sent[2]['subject'] === 'You completed Productivity!', 'the certificate: a second course brings a second email');
+    $earned([11 => 60, 12 => 4 * DAYSECS]); world::$ungraded = [11, 12]; $award();
+    $first = world::to(); world::$ungraded = []; $award();
+    check($first === ['p12@example.test'] && world::to() === ['p12@example.test', 'p11@example.test'], 'the certificate: waits for a grade still to come, for up to three days');
+    $earned([11 => 60, 12 => 60]); world::$refusefor = ['p11@example.test']; $award();
+    $first = world::to(); world::$refusefor = []; $award();
+    check($first === ['p12@example.test'] && world::to() === ['p12@example.test', 'p11@example.test'], 'the certificate: one refused address holds up nobody and is tried again later');
+    $earned(array_fill(11, 9, 60)); world::$refuse = true; $award();
+    check(array_filter(world::$preferences, static fn($all) => count($all) > 1) === [], 'the certificate: while the mail server is down nobody is marked as sent');
+    $earned([11 => 60]); world::$drawn = false; $award();
+    check(world::$sent === [] && count(world::$preferences[11]) === 1, 'the certificate: with none to attach, no email goes out');
+    $earned(array_fill(11, 25, 60));
+    check($award() === certificates::AT_ONCE && $award() === 5, 'the certificate: a rush goes out in parts');
+
     // Who has had which email. These names are in the Hub's database: a new name would send every email again.
     $names = array_keys(\local_ignite_emails\privacy\provider::get_metadata(new \core_privacy\local\metadata\collection())->names);
     check($names === ['local_ignite_welcomemail_queued', 'local_ignite_welcomemail_student', 'local_ignite_welcomemail_parent',
-        'local_ignite_welcomemail_finish'], 'the notes of who has had an email keep the names they have always had');
+        'local_ignite_welcomemail_finish', 'local_ignite_emails_certificate_'], 'the notes of who has had an email keep the names they have always had');
 
     if (($argv[1] ?? '') === '--preview' && is_dir($argv[2] ?? '')) {
         file_put_contents($argv[2] . '/student-welcome.html', mail::compose('student', ['first_name' => 'Elaine', 'dashboard_link' => 'https://learn.ignitefindyourfire.org/my/'])['html']);

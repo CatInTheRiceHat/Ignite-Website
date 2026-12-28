@@ -478,7 +478,7 @@ describe('delivery boundary', () => {
     expect(formatSender('Ignite, Education', 'a@b.org')).toBe('"Ignite, Education" <a@b.org>');
     const ses = buildSesTemplate(starter('course-completion'), 'parent');
     expect(ses.TemplateName).toBe('ignite-course-completion-congratulations-parent');
-    expect(ses.TemplateContent.Subject).toBe('{{#if student_name}}{{student_name}}{{else}}Your student{{/if}} completed {{#if course_name}}{{course_name}}{{else}}your Ignite course{{/if}}!');
+    expect(ses.TemplateContent.Subject).toBe('{{#if student_name}}{{student_name}}{{else}}Your student{{/if}} completed {{#if course_name}}{{course_name}}{{else}}an Ignite course{{/if}}!');
     expect(ses.TemplateContent.Html).toContain('{{unsubscribe_link}}');
   });
 });

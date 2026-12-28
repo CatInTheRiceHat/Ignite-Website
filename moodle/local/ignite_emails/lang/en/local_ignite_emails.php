@@ -31,6 +31,10 @@ $string['finish_desc'] = 'Someone who made an account with Google or Microsoft a
     . 'this is off nothing is sent. When it is switched on again, people who signed up meanwhile and are still not finished get theirs.';
 $string['task'] = 'Send a new student\'s welcome emails';
 $string['task:finish'] = 'Send the Finish Your Account emails';
+$string['certificate'] = 'Send the Course Completion Email';
+$string['certificate_desc'] = 'A student who finishes every activity in a course gets one email with their certificate attached. If work they handed in is still waiting for a grade, the email waits too, for up to three days. Needs Certificates to be on in the Ignite plugin.';
+$string['task:certificates'] = 'Send the course completion emails';
+$string['privacy:certificate'] = 'When the certificate for a course was emailed to this person. The course’s id is at the end of the name.';
 $string['privacy:finish'] = 'When the reminder to finish signing up was sent.';
 $string['privacy:queued'] = 'When the welcome emails were lined up for this person.';
 $string['privacy:student'] = 'When the student welcome email was sent.';

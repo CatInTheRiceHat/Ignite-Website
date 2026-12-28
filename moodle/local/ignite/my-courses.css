@@ -77,6 +77,8 @@
 }
 .ignite-course__step { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: calc(1.125 * var(--u)); font-weight: 700; line-height: 1.4; }
 .ignite-course__step span { display: block; color: var(--hush); font-size: calc(1 * var(--u)); font-weight: 400; }
+/* The buttons, side by side: a finished course has two, its certificate first. */
+.ignite-course__gos { display: flex; flex: none; flex-wrap: wrap; justify-content: flex-end; gap: calc(.6 * var(--u)); max-width: 100%; }
 .ignite-courses a.ignite-course__go {
     display: inline-flex; flex: none; align-items: center; justify-content: center; min-height: calc(3.25 * var(--u)); padding: calc(.5 * var(--u)) calc(1.5 * var(--u));
     border-radius: calc(2 * var(--u)); background: var(--orange); color: #fff; font-size: calc(1.25 * var(--u)); font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none;
@@ -157,7 +159,7 @@ a.ignite-trail__body:hover .ignite-trail__label { text-decoration: underline; te
     .ignite-courses .ignite-course h3 { font-size: 1.375rem; }
     .ignite-course__chips li { padding: .1rem .7rem; font-size: .85rem; }
     .ignite-course__next { padding: 1.25rem 1rem 1rem; }
-    .ignite-courses a.ignite-course__go { flex: 1 1 100%; }
+    .ignite-course__gos, .ignite-courses a.ignite-course__go { flex: 1 1 100%; }
     .ignite-trail__stops { padding-inline: .25rem; }
 }
 
@@ -167,5 +169,6 @@ a.ignite-trail__body:hover .ignite-trail__label { text-decoration: underline; te
 .ignite-grades .ignite-courses + .ignite-courses { margin-top: 2rem; }
 .ignite-grades .ignite-course__scene { flex: 1; }
 .ignite-grades .ignite-course__next { justify-content: flex-end; }
+.ignite-grades .ignite-course__go { margin-inline-end: auto; }
 .ignite-course__grade { min-width: calc(6.5 * var(--u)); padding: calc(.5 * var(--u)) calc(.9 * var(--u)); border-radius: calc(1 * var(--u)); background: var(--orange); color: #fff; font: 400 calc(3 * var(--u))/1 "Rammetto One", Poppins, system-ui, sans-serif; text-align: center; }
 .ignite-course__nograde { color: var(--hush); font-size: calc(1.0625 * var(--u)); font-weight: 700; }

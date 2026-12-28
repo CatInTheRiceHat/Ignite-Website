@@ -21,6 +21,7 @@ if ($hassiteconfig) {
         // Off until someone at Ignite decides the emails may go out.
         $settings->add(new admin_setting_configcheckbox('local_ignite_emails/welcome', $name('welcome'), $name('welcome_desc'), 0));
         $settings->add(new admin_setting_configcheckbox('local_ignite_emails/finish', $name('finish'), $name('finish_desc'), 0));
+        $settings->add(new admin_setting_configcheckbox('local_ignite_emails/certificate', $name('certificate'), $name('certificate_desc'), 0));
     }
     $ADMIN->add('localplugins', $settings);
 }

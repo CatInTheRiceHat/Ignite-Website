@@ -8,6 +8,7 @@ defined('MOODLE_INTERNAL') || die();
 use core_privacy\local\metadata\collection;
 use core_privacy\local\request\transform;
 use core_privacy\local\request\writer;
+use local_ignite_emails\certificates;
 use local_ignite_emails\mail;
 use local_ignite_emails\reminder;
 
@@ -20,6 +21,7 @@ final class provider implements \core_privacy\local\metadata\provider, \core_pri
         foreach (self::NAMES as $name => $about) {
             $collection->add_user_preference($name, $about);
         }
+        $collection->add_user_preference(certificates::SENT, 'privacy:certificate');
         return $collection;
     }
 
@@ -29,6 +31,12 @@ final class provider implements \core_privacy\local\metadata\provider, \core_pri
             if ($value !== null) {
                 writer::export_user_preference('local_ignite_emails', $name, transform::datetime((int)$value),
                     get_string($about, 'local_ignite_emails'));
+            }
+        }
+        foreach (get_user_preferences(null, null, $userid) as $name => $value) {
+            if (str_starts_with($name, certificates::SENT)) {
+                writer::export_user_preference('local_ignite_emails', $name, transform::datetime((int)$value),
+                    get_string('privacy:certificate', 'local_ignite_emails'));
             }
         }
     }

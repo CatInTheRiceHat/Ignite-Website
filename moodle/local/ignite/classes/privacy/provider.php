@@ -14,6 +14,7 @@ defined('MOODLE_INTERNAL') || die();
 
 final class provider implements \core_privacy\local\metadata\provider,
         \core_privacy\local\request\plugin\provider,
+        \core_privacy\local\request\user_preference_provider,
         \core_privacy\local\request\core_userlist_provider {
     public static function get_metadata(collection $collection): collection {
         $collection->add_database_table('local_ignite_prefs', [
@@ -61,7 +62,18 @@ final class provider implements \core_privacy\local\metadata\provider,
             'submissionid' => 'privacy:ballotentry', 'timecreated' => 'privacy:timecreated'], 'privacy:ballot');
         $collection->add_database_table('local_ignite_vote', ['userid' => 'privacy:userid', 'cmid' => 'privacy:cmid',
             'ballotid' => 'privacy:votechoice', 'staff' => 'privacy:votestaff', 'timemodified' => 'privacy:timemodified'], 'privacy:vote');
+        $collection->add_user_preference(\local_ignite\certificate::EARNED, 'privacy:certificate');
         return $collection;
+    }
+
+    /** When the person finished each course they have a certificate for. */
+    public static function export_user_preferences(int $userid): void {
+        foreach (get_user_preferences(null, null, $userid) as $name => $value) {
+            if (str_starts_with($name, \local_ignite\certificate::EARNED)) {
+                writer::export_user_preference('local_ignite', $name, \core_privacy\local\request\transform::datetime((int)$value),
+                    get_string('privacy:certificate', 'local_ignite'));
+            }
+        }
     }
 
     public static function get_contexts_for_userid(int $userid): contextlist {

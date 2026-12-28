@@ -103,6 +103,14 @@ namespace {
     $closed = $card(['id' => 11, 'name' => 'Leadership, Teamwork & Conflict Resolution', 'url' => ''], [], 'leadership.webp', 'B+');
     check(!$closed['haslink'] && !$closed['hasteachers'] && !$closed['haschips'], 'A card copes with no link, no teachers and no facts');
 
+    // The person's own certificate for a course they have finished.
+    $certified = $card($impact + ['certificate' => '#certificate-34'], $facts, 'impact.webp', 'A-');
+    check($certified['certificate'] === ['label' => 'Get Certificate', 'url' => '#certificate-34'] && $graded['certificate'] === false,
+        'A finished course offers its certificate beside the grade');
+    check((bool)preg_match('~<a class="ignite-course__go" href="#certificate-34" target="_blank">Get Certificate</a>\s*<p class="ignite-course__grade">~',
+        mustache(file_get_contents($plugin . '/templates/grades.mustache'), [['groups' => [['key' => 'taking', 'title' => 'Mine', 'courses' => [$certified]]]]])),
+        'Get Certificate is drawn before the grade');
+
     // The page, as the template draws it.
     $html = mustache(file_get_contents($plugin . '/templates/grades.mustache'), [['groups' => [
         ['key' => 'taking', 'title' => 'Courses I am taking', 'courses' => [$graded, $card($impact + [], $facts, 'impact.webp', '-'), $closed]],

@@ -174,6 +174,14 @@ namespace {
     check($finished['progress'] === 'Course Complete' && $finished['complete'] && $finished['step'] === false &&
         $finished['action'] === ['label' => 'Review Course', 'url' => '#course-16', 'quiet' => true],
         'A finished course says so and offers a quiet way back in');
+    check($finished['certificate'] === false, 'A finished course with no certificate of its own offers none');
+    $rewarded = $panel(course(16, 'Intro to Economics & Financial Literacy', ['known' => true, 'complete' => true, 'done' => 54, 'total' => 54]),
+        $facts, $art('Financial Literacy & Economics.webp'), $allofit, null, '#certificate-16');
+    check($rewarded['certificate'] === ['label' => 'Get Certificate', 'url' => '#certificate-16'] && $rewarded['action']['quiet'],
+        'A finished course offers its certificate first');
+    $grown = $panel(course(16, 'Intro to Economics & Financial Literacy', ['known' => true, 'done' => 54, 'total' => 55]),
+        $facts, $art('Financial Literacy & Economics.webp'), $economics, null, '#certificate-16');
+    check($grown['certificate'] && $grown['action']['quiet'] && !$grown['complete'], 'A certificate stays when a lesson is added to the course later');
     check(array_column($finished['stops'], 'label') === ['Week 4', 'Week 5', 'Week 6'] && $finished['before'] && !$finished['after'] &&
         array_column($finished['stops'], 'state') === ['done', 'done', 'done'] && !in_array(true, array_column($finished['stops'], 'here'), true) &&
         array_column($finished['stops'], 'litin') === [true, true, true] && array_column($finished['stops'], 'litout') === [true, true, false],
@@ -277,6 +285,8 @@ namespace {
         str_contains($page([$finished]), '<a class="ignite-course__go is-quiet" href="#course-16">Review Course</a>') &&
         str_contains($page([$finished]), 'class="ignite-course__progress is-complete">Course Complete</p>'),
         'The button and the progress line are drawn as the panel says');
+    check((bool)preg_match('~<a class="ignite-course__go" href="#certificate-16" target="_blank">Get Certificate</a>\s*<a class="ignite-course__go is-quiet" href="#course-16">Review Course</a>~',
+        $page([$rewarded])) && !str_contains($html . $page([$finished]), 'Get Certificate'), 'Get Certificate stands before the other button, and only where there is one to get');
     $emptystop = $page([$long]);
     check(substr_count($emptystop, '<span class="ignite-trail__body">') === 2 && substr_count($emptystop, '<a class="ignite-trail__body"') === 1,
         'Empty sections are drawn as plain text, the rest as links');
@@ -324,7 +334,7 @@ namespace {
     $pages = [
         'index' => ['Two courses', [$midway, $visited]],
         'first-day' => ['First day', [$firstday]],
-        'finished' => ['Finished', [$finished]],
+        'finished' => ['Finished', [$rewarded]],
         'three' => ['Three courses', [$midway, $visited, $long]],
         'none' => ['No courses', []],
     ];

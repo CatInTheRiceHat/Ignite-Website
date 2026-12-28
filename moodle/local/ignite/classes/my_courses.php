@@ -103,8 +103,9 @@ final class my_courses {
      * One course's panel. $course is dashboard::course()'s reading of the course, $facts its catalog card, and
      * $sections its sections in order, each with its counts and the ids of the activities in it. $visited is the
      * activity the learner last opened in the course, where Moodle has a record of one: its cmid, name and url.
+     * $certificate is the address of the learner's certificate, or '' while there is none to get.
      */
-    public static function panel(array $course, array $facts, string $image, array $sections, ?array $visited): array {
+    public static function panel(array $course, array $facts, string $image, array $sections, ?array $visited, string $certificate = ''): array {
         $proof = !empty($course['known']);
         $complete = !empty($course['complete']);
         $next = $proof && !$complete && !empty($course['next']['cmid']) ? $course['next'] : null;
@@ -132,6 +133,8 @@ final class my_courses {
             $action = ['label' => get_string(empty($course['done']) ? 'courses_start' : 'courses_open', 'local_ignite'),
                 'url' => $course['url'], 'quiet' => false];
         }
+        // The certificate is what a learner comes back for, so its button is the one that stands out.
+        $action['quiet'] = $action['quiet'] || $certificate !== '';
         $progress = '';
         if ($complete) {
             $progress = get_string('courses_complete', 'local_ignite');
@@ -152,6 +155,7 @@ final class my_courses {
         return ['id' => $course['id'], 'name' => $course['name'], 'url' => $course['url'], 'image' => $image,
             'teachers' => $teachers, 'hasteachers' => (bool)$teachers, 'chips' => $chips, 'haschips' => (bool)$chips,
             'progress' => $progress, 'complete' => $complete, 'step' => $step, 'action' => $action,
+            'certificate' => $certificate === '' ? false : ['label' => get_string('certificate_get', 'local_ignite'), 'url' => $certificate],
             'stops' => $stops, 'hasstops' => (bool)$stops, 'marked' => $here !== null, 'before' => $before, 'after' => $after,
             'trailname' => get_string('courses_trail', 'local_ignite', $course['name'])];
     }
@@ -244,13 +248,17 @@ final class my_courses {
                     'url' => $format->get_view_url($section)->out(false), 'locked' => !$section->available];
             }
             $last = $modinfo->cms[$visited[$course->id] ?? 0] ?? null;
-            $panels[] = self::panel(dashboard::course($course, $evidence),
+            $reading = dashboard::course($course, $evidence);
+            // Most courses give Moodle no rule for when they are finished: they are when everything in them is done.
+            $reading['complete'] = $reading['complete'] || ($reading['known'] && $reading['done'] === $reading['total']);
+            $panels[] = self::panel($reading,
                 $cards[$course->id] ?? [],
                 \core_course\external\course_summary_exporter::get_course_image($course)
                     ?: $OUTPUT->get_generated_image_for_id($course->id),
                 $sections,
                 $last && $last->uservisible && $last->url ? ['cmid' => (int)$last->id,
-                    'name' => dashboard::plain($last->name), 'url' => $last->url->out(false)] : null);
+                    'name' => dashboard::plain($last->name), 'url' => $last->url->out(false)] : null,
+                certificate::url($course, $reading['complete']));
         }
         $catalog = (new \moodle_url('/course/index.php'))->out(false);
         return ['title' => get_string('yourcourses', 'local_ignite'), 'catalogurl' => $catalog,

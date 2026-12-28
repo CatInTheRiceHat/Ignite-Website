@@ -3,8 +3,8 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildHubEmail, buildHubReminder, HUB_REMINDER, HUB_WELCOME, hubEmailFile } from '../server/email/hubWelcome';
 
-// Draws the welcome emails the Learning Hub sends at a student's first sign-in. Run it after changing the
-// "Student onboarding" or "Parent onboarding" starter, or server/email/finish-account.json (the reminder to finish
+// Draws the emails the Learning Hub sends by itself. Run it after changing the "Student onboarding", "Parent onboarding"
+// or "Course completion congratulations" starter, or server/email/finish-account.json (the reminder to finish
 // signing up): npm run build:welcome-emails. It sends nothing.
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');

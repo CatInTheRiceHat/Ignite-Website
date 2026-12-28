@@ -19,14 +19,16 @@ final class grades {
      * One course's card. $course gives the course's id and name and the url its name opens, which is empty where the
      * viewer may not open it. $facts is its catalog card. $grade is the letter for the course total, or null for a
      * course the person teaches, which has no grade to show. Where Moodle has no letter to give ("-" or nothing),
-     * the card says there is no grade yet.
+     * the card says there is no grade yet. The course may also give a certificate, the address of the person's own.
      */
     public static function card(array $course, array $facts, string $image, ?string $grade): array {
         $chips = my_courses::chips($facts);
         $teachers = array_values($facts['teachers'] ?? []);
         $letter = trim((string)$grade);
         $graded = $letter !== '' && $letter !== '-';
+        $certificate = $course['certificate'] ?? '';
         return ['id' => $course['id'], 'name' => $course['name'], 'url' => $course['url'], 'haslink' => $course['url'] !== '',
+            'certificate' => $certificate === '' ? false : ['label' => get_string('certificate_get', 'local_ignite'), 'url' => $certificate],
             'image' => $image, 'teachers' => $teachers, 'hasteachers' => (bool)$teachers,
             'chips' => $chips, 'haschips' => (bool)$chips,
             'graded' => $graded, 'grade' => $graded ? $letter : '', 'gradelabel' => get_string('grades_label', 'local_ignite'),
@@ -39,7 +41,7 @@ final class grades {
      * grades the viewer may see, and a grade it holds back comes out as none.
      */
     public static function current(int $userid): array {
-        global $CFG, $OUTPUT;
+        global $CFG, $OUTPUT, $USER;
         access::learner('courseview');
         require_once($CFG->libdir . '/gradelib.php');
         require_once($CFG->dirroot . '/grade/lib.php');
@@ -78,7 +80,8 @@ final class grades {
             $cards = [];
             foreach ($rows as [$course, $url, $grade]) {
                 $cards[] = self::card(['id' => (int)$course->id, 'name' => dashboard::plain(get_course_display_name_for_list($course)),
-                    'url' => $url], $facts[$course->id] ?? [],
+                    'url' => $url, 'certificate' => $key === 'taking' && $userid === (int)$USER->id ? certificate::url($course) : ''],
+                    $facts[$course->id] ?? [],
                     \core_course\external\course_summary_exporter::get_course_image($course)
                         ?: $OUTPUT->get_generated_image_for_id($course->id), $grade);
             }

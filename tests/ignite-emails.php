@@ -63,8 +63,8 @@ try {
     check($fields === ['id', 'templateid', 'revision', 'deleted', 'data', 'timecreated', 'timemodified'], 'the table has the fields the code reads and writes');
     check((string)$tables[0]->INDEXES->INDEX['UNIQUE'] === 'true' && (string)$tables[0]->INDEXES->INDEX['FIELDS'] === 'templateid', 'a template id can be stored only once');
     foreach (['pluginname', 'studio', 'ignite_emails:manage', 'back', 'opening', 'needsscript', 'missingapp', 'badaction', 'badtemplate',
-            'templatetoolarge', 'conflict', 'badpicture', 'picturetoolarge', 'pictureinuse', 'studio_desc', 'studio_open', 'heading_automatic', 'welcome', 'welcome_desc', 'finish', 'finish_desc',
-            'task', 'task:finish', 'privacy:queued', 'privacy:student', 'privacy:parent', 'privacy:finish'] as $key) {
+            'templatetoolarge', 'conflict', 'badpicture', 'picturetoolarge', 'pictureinuse', 'studio_desc', 'studio_open', 'heading_automatic', 'welcome', 'welcome_desc', 'finish', 'finish_desc', 'certificate', 'certificate_desc',
+            'task', 'task:finish', 'task:certificates', 'privacy:certificate', 'privacy:queued', 'privacy:student', 'privacy:parent', 'privacy:finish'] as $key) {
         get_string($key, 'local_ignite_emails');
     }
     check(true, 'every message the plugin can show has its words');
@@ -78,9 +78,9 @@ try {
         && $ADMIN->added[0]['page']->req_capability === library::CAPABILITY, 'Email Studio is added to the Email panel of Site administration');
     $automatic = $ADMIN->added[1]['page'];
     check($ADMIN->added[1]['parent'] === 'localplugins' && $automatic->visiblename === 'Ignite Emails'
-        && array_column($automatic->settings, 'default', 'name') === ['local_ignite_emails/welcome' => 0, 'local_ignite_emails/finish' => 0]
+        && array_column($automatic->settings, 'default', 'name') === ['local_ignite_emails/welcome' => 0, 'local_ignite_emails/finish' => 0, 'local_ignite_emails/certificate' => 0]
         && str_contains($automatic->settings[0]->information, '/local/ignite_emails/index.php'),
-        'the settings page leads to Email Studio and has the two automatic emails, both off until someone switches them on');
+        'the settings page leads to Email Studio and has the three automatic emails, all off until someone switches them on');
     $ADMIN = new standin_admin(['server', 'localplugins']);
     require $plugin . '/settings.php';
     check($ADMIN->added[0]['parent'] === 'server', 'on a site with no Email panel it goes under Server instead');

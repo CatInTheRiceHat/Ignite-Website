@@ -12,7 +12,7 @@
      "chips":[{"text":"Grades 4–8","topic":false},{"text":"6 weeks","topic":false},{"text":"Life Skills","topic":true}],"haschips":true,
      "progress":"12 of 51 activities done","complete":false,
      "step":{"label":"Up next","name":"Week 2 Quiz: Communicating Like a Leader"},
-     "action":{"label":"Continue","url":"#","quiet":false},"marked":true,"before":true,"after":true,
+     "action":{"label":"Continue","url":"#","quiet":false},"certificate":false,"marked":true,"before":true,"after":true,
      "trailname":"Your path through Leadership, Teamwork &amp; Conflict Resolution",
      "hasstops":true,"stops":[
       {"label":"Week 2","title":"Communicating Like a Leader","hastitle":true,"url":"#","haslink":true,"state":"partial","note":"3 of 9 done","here":true,"heretext":"You are here","litin":true,"litout":false},
@@ -42,7 +42,10 @@
                     {{#progress}}<p class="ignite-course__progress{{#complete}} is-complete{{/complete}}">{{progress}}</p>{{/progress}}
                     {{#step}}<p class="ignite-course__step"><span>{{label}}</span> {{name}}</p>{{/step}}
                 </div>
-                {{#action}}<a class="ignite-course__go{{#quiet}} is-quiet{{/quiet}}" href="{{url}}">{{label}}</a>{{/action}}
+                <div class="ignite-course__gos">
+                    {{#certificate}}<a class="ignite-course__go" href="{{url}}" target="_blank">{{label}}</a>{{/certificate}}
+                    {{#action}}<a class="ignite-course__go{{#quiet}} is-quiet{{/quiet}}" href="{{url}}">{{label}}</a>{{/action}}
+                </div>
             </div>
             </div>
             {{#hasstops}}

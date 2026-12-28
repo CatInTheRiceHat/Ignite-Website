@@ -7,7 +7,7 @@
      "name":"Social Impact and Project Development","url":"#","haslink":true,"image":"cover.jpg",
      "teachers":[{"name":"Anisa Chandra"}],"hasteachers":true,
      "chips":[{"text":"Grades 9–12","topic":false},{"text":"6 weeks","topic":false},{"text":"Civics & Careers","topic":true}],"haschips":true,
-     "graded":true,"grade":"A-","gradelabel":"Grade:","ungraded":false,"nograde":"No grade yet"}]}]}
+     "certificate":{"label":"Get Certificate","url":"#"},"graded":true,"grade":"A-","gradelabel":"Grade:","ungraded":false,"nograde":"No grade yet"}]}]}
 }}
 <div class="ignite-grades">
     {{#groups}}
@@ -27,6 +27,7 @@
                     {{#haschips}}<ul class="ignite-course__chips">{{#chips}}<li>{{text}}</li>{{/chips}}</ul>{{/haschips}}
                 </div>
                 <div class="ignite-course__next">
+                    {{#certificate}}<a class="ignite-course__go" href="{{url}}" target="_blank">{{label}}</a>{{/certificate}}
                     {{#graded}}<p class="ignite-course__grade"><span class="visually-hidden">{{gradelabel}} </span>{{grade}}</p>{{/graded}}
                     {{#ungraded}}<p class="ignite-course__nograde">{{nograde}}</p>{{/ungraded}}
                 </div>
