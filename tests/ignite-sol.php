@@ -1842,7 +1842,9 @@ namespace {
             'setup', 'locked', 'files', 'onepost', 'closed', 'gone', 'marked', 'help', 'answered', 'hidden', 'ai']),
         ['state_queued', 'state_review', 'state_done', 'verdict_complete', 'verdict_revise', 'verdict_approve', 'verdict_answer', 'verdict_person', 'verdict_skip',
             'kind_assign', 'kind_forum', 'kind_comment', 'kind_answer', 'kind_spark'],
-        ['queue_attention', 'queue_comments', 'queue_assignments', 'queue_ai', 'queue_all', 'panel', 'panel_campfire', 'panel_all', 'panel_more', 'panel_settings']);
+        ['queue_attention', 'queue_comments', 'queue_assignments', 'queue_ai', 'queue_all', 'panel', 'panel_campfire', 'panel_all', 'panel_more', 'panel_settings',
+            'teachers', 'marking', 'marking_intro', 'marking_courses', 'marking_everything', 'marking_none', 'marking_when', 'marking_work',
+            'marking_open', 'marking_sol', 'marking_again']);
     $absent = array_values(array_filter($needed, static fn($key) => !isset($string[$key])));
     check('every label a page asks for by name exists' . ($absent ? ' (missing: ' . implode(', ', $absent) . ')' : ''), $absent === []);
 

@@ -103,3 +103,24 @@ if (has_capability('local/ignite_sol:viewlogs', context_system::instance())) {
     $ADMIN->add('local_ignite_sol_more', $link('logs', $name('logs'), '/local/ignite_sol/logs.php'));
     $ADMIN->add('local_ignite_sol_more', $link('settings', $name('panel_settings'), '/admin/settings.php?section=local_ignite_sol', 'moodle/site:config'));
 }
+
+// A tab for teachers, right after Sol's: the work that waits for a mark in the courses where this person may mark. Course
+// developers can open Site administration, and see this tab without seeing Sol's, which holds every student's chats.
+try {
+    $marking = \local_ignite_sol\marking::courses();
+    $tomark = $marking ? \local_ignite_sol\marking::counts(array_keys($marking)) : [];
+} catch (\Throwable $error) {
+    $marking = []; // Not installed yet.
+}
+if ($marking) {
+    $number = static fn(int $waiting): string => $waiting ? " ($waiting)" : '';
+    $ADMIN->add('root', new admin_category('local_ignite_sol_teachers', get_string('teachers', 'local_ignite_sol')), 'users');
+    $ADMIN->add('local_ignite_sol_teachers', new admin_externalpage('local_ignite_sol_marking', get_string('marking', 'local_ignite_sol')
+        . $number(array_sum($tomark)), new moodle_url('/local/ignite_sol/marking.php'), 'moodle/site:configview'));
+    // The group inside is also what makes Moodle give this a tab of its own.
+    $ADMIN->add('local_ignite_sol_teachers', new admin_category('local_ignite_sol_bycourse', get_string('marking_courses', 'local_ignite_sol')));
+    foreach ($marking as $id => $coursename) {
+        $ADMIN->add('local_ignite_sol_bycourse', new admin_externalpage('local_ignite_sol_marking' . $id, $coursename . $number($tomark[$id] ?? 0),
+            new moodle_url('/local/ignite_sol/marking.php', ['course' => $id]), 'moodle/site:configview'));
+    }
+}

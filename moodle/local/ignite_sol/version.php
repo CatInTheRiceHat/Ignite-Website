@@ -8,4 +8,4 @@ $plugin->version = 2026122800;
 $plugin->requires = 2026042000;
 $plugin->supported = [502, 502];
 $plugin->maturity = MATURITY_BETA;
-$plugin->release = '0.1.12';
+$plugin->release = '0.1.13';
