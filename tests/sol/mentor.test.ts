@@ -194,6 +194,11 @@ describe('mentor endpoint', () => {
       'Level 3 is a worked example']) expect(MENTOR_INSTRUCTIONS).toContain(rule);
   });
 
+  it('keeps messages short: the answer first, and nothing they did not ask for', () => {
+    for (const rule of ['Put the answer in your first sentence', 'under 60 words', 'Answer what they asked and stop']) expect(MENTOR_INSTRUCTIONS).toContain(rule);
+    expect(COMMENT_INSTRUCTIONS).toContain('Under 50 words');
+  });
+
   it('knows the rule about AI and assignments, and where to send a question it cannot settle', () => {
     expect(AI_RULE).toContain('the writing they hand in must be their own');
     for (const words of [MENTOR_INSTRUCTIONS, COMMENT_INSTRUCTIONS]) expect(words).toContain(AI_RULE);
