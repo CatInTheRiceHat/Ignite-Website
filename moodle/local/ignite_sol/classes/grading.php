@@ -80,7 +80,8 @@ final class grading {
         $reply = client::ask(['mode' => 'grade', 'work' => $text, 'files' => $material['files'],
             'place' => array_intersect_key($place, array_flip(place::SENT))]);
         if ((int)$DB->get_field('assign_submission', 'timemodified', ['id' => $submission->id]) !== (int)$submission->timemodified) {
-            return ['state' => 'queued', 'reply' => $reply];
+            // Work a staff member had cleared is new work now.
+            return ['state' => 'queued', 'reply' => $reply] + ($work->note === proof::FINE ? ['note' => ''] : []);
         }
         if ($reply['status'] !== 'ok') {
             return work::person('refused', ['reply' => $reply]);
@@ -92,6 +93,13 @@ final class grading {
         }
         if ($unread) {
             return self::zero($assign, $submission, $cm, $material) + ['concern' => $reply['concern'], 'reply' => $reply];
+        }
+        // Proof of AI is for a person to judge. The student hears nothing until that person has decided.
+        $proof = $work->note === proof::FINE ? [] : proof::find($reply['signs'], $material['text'], (bool)$material['files'],
+            $place['content'] . "\n" . $place['rubric'], $submission, $cm, $context);
+        if ($proof) {
+            return work::person(proof::NOTE, ['reply' => $reply, 'concern' => $reply['concern'], 'verdict' => '',
+                'feedback' => json_encode($proof, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE)]);
         }
         if (!in_array($reply['verdict'], ['complete', 'revise'], true) || !$reply['feedback']) {
             return work::person('unsure', ['reply' => $reply, 'concern' => $reply['concern']]);
@@ -238,6 +246,39 @@ final class grading {
     /** Write Sol's result into the assignment the way a teacher's would be: feedback comment, mark and gradebook. */
     private static function publish(\assign $assign, \stdClass $submission, string $verdict, array $feedback, bool $second,
             bool $unread = false): void {
+        // Complete work gets full marks, and work that cannot be read a 0. Work to revise gets feedback and no mark, so
+        // nothing counts against the student, and an earlier 0 goes.
+        $grade = self::save($assign, $submission, $verdict === 'complete' ? (float)$assign->get_instance()->grade : ($unread ? 0 : -1),
+            self::html($verdict, $feedback, help::human(), $second), $verdict === 'revise' && !$second);
+        // Moodle then sends its own "feedback is ready" notice. Work to revise gets Sol's notice instead, which says what to do next.
+        if ($verdict === 'complete') {
+            $assign->notify_grade_modified($grade, true);
+        }
+    }
+
+    /**
+     * Send work back with a note a staff member has agreed to, and no mark. False when it is no longer the student's latest
+     * work, or somebody has marked it by now.
+     */
+    public static function send_back(\stdClass $work, string $html): bool {
+        global $CFG, $DB;
+        require_once($CFG->dirroot . '/mod/assign/locallib.php');
+        $submission = $DB->get_record('assign_submission', ['id' => $work->itemid]);
+        if (!$submission || $submission->status !== 'submitted' || !$submission->latest) {
+            return false;
+        }
+        [$course, $cm] = get_course_and_cm_from_instance($submission->assignment, 'assign');
+        $assign = new \assign(\context_module::instance($cm->id), $cm, $course);
+        $grade = $assign->get_user_grade($submission->userid, false, $submission->attemptnumber);
+        if ($grade && $grade->grade !== null && (float)$grade->grade >= 0 && !self::placeholder($work, $grade)) {
+            return false;
+        }
+        self::save($assign, $submission, -1, $html, true);
+        return true;
+    }
+
+    /** Save a mark (-1 for none) and what the student reads with it. $again opens work that Moodle locked, so it can be fixed. */
+    private static function save(\assign $assign, \stdClass $submission, float $mark, string $html, bool $again): \stdClass {
         global $USER;
         require_capability('mod/assign:grade', $assign->get_context());
         $comments = $assign->get_feedback_plugin_by_type('comments');
@@ -245,15 +286,12 @@ final class grading {
             throw new \RuntimeException('Feedback comments are switched off for this assignment.');
         }
         $grade = $assign->get_user_grade($submission->userid, true, $submission->attemptnumber);
-        $max = (float)$assign->get_instance()->grade;
-        // Complete work gets full marks, and work that cannot be read a 0. Work to revise gets feedback and no mark, so
-        // nothing counts against the student, and an earlier 0 goes.
-        if ($max > 0) {
-            $grade->grade = $verdict === 'complete' ? $max : ($unread ? 0 : -1);
+        if ((float)$assign->get_instance()->grade > 0) {
+            $grade->grade = $mark;
         }
         $grade->grader = $USER->id;
         $data = (object)['assignfeedbackcomments_editor' =>
-            ['text' => self::html($verdict, $feedback, help::human(), $second), 'format' => FORMAT_HTML]];
+            ['text' => $html, 'format' => FORMAT_HTML]];
         if (!$comments->save($grade, $data)) {
             throw new \RuntimeException('The feedback could not be saved.');
         }
@@ -264,13 +302,10 @@ final class grading {
         }
         // Where students press "Submit" to hand in, Moodle then locks their work. Work to revise is opened again so that
         // it can be fixed. After a second try it stays locked for the person who looks at it.
-        if ($verdict === 'revise' && !$second && !empty($assign->get_instance()->submissiondrafts)) {
+        if ($again && !empty($assign->get_instance()->submissiondrafts)) {
             $assign->revert_to_draft((int)$submission->userid);
         }
-        // Moodle then sends its own "feedback is ready" notice. Work to revise gets Sol's notice instead, which says what to do next.
-        if ($verdict === 'complete') {
-            $assign->notify_grade_modified($grade, true);
-        }
+        return $grade;
     }
 
     /** Tell a student their work needs one more step, and where to read what to fix. */

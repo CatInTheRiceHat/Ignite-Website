@@ -30,6 +30,11 @@ if ($action !== '' && data_submitted() && confirm_sesskey()) {
         \local_ignite_sol\work::again($work);
     } else if (in_array($action, ['show', 'keep'], true)) {
         \local_ignite_sol\work::decide($work, $action === 'show');
+    } else if (in_array($action, ['back', 'fine'], true)) {
+        // Work held as proof of AI: back to the student with a note, or on to a normal check.
+        if (!($action === 'back' ? \local_ignite_sol\proof::send_back($work) : \local_ignite_sol\proof::fine($work))) {
+            redirect($url, $name('queue_changed'), null, \core\output\notification::NOTIFY_WARNING);
+        }
     }
     redirect($url, $name('queue_saved'), null, \core\output\notification::NOTIFY_SUCCESS);
 }
@@ -57,12 +62,13 @@ $rows = $DB->get_records_sql("SELECT w.*, $names, c.fullname AS coursename $from
 if (!$rows) {
     echo $OUTPUT->notification($name('queue_none'), 'info');
 } else {
-    $button = static function (int $item, string $action, string $label, string $class) use ($url): string {
+    $button = static function (int $item, string $action, string $label, string $class, string $sure = '') use ($url): string {
         return html_writer::tag('form', html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'sesskey', 'value' => sesskey()])
             . html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'item', 'value' => $item])
             . html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'action', 'value' => $action])
             . html_writer::tag('button', $label, ['type' => 'submit', 'class' => 'btn btn-sm mb-1 ' . $class]),
-            ['method' => 'post', 'action' => $url->out(false), 'class' => 'd-inline']);
+            ['method' => 'post', 'action' => $url->out(false), 'class' => 'd-inline']
+                + ($sure === '' ? [] : ['onsubmit' => 'return confirm(' . json_encode($sure) . ')']));
     };
     $modinfo = [];
     $table = new html_table();
@@ -114,6 +120,10 @@ if (!$rows) {
         } else if ($row->state === 'review') {
             $result = html_writer::span($name('state_review'), 'badge bg-danger text-white') . ' ' . $name('note_' . $row->note);
         }
+        $proof = $row->state === 'review' && $row->note === \local_ignite_sol\proof::NOTE;
+        if ($proof) {
+            $result .= html_writer::div(\local_ignite_sol\proof::html(\local_ignite_sol\proof::kept($row->feedback)), 'mt-2');
+        }
         if ($row->concern !== 'none') {
             $result .= ' ' . html_writer::span($name('concern_' . $row->concern),
                 'badge ' . ($row->concern === 'urgent' ? 'bg-danger text-white' : 'bg-warning text-dark'));
@@ -123,18 +133,21 @@ if (!$rows) {
         }
         $actions = $open === '' ? '' : html_writer::div($open, 'mb-1');
         if ($canmanage && $row->state !== 'queued') {
-            if (in_array($row->kind, ['forum', 'comment'], true) && $row->verdict !== 'approve') {
+            if ($proof) {
+                $actions .= $button((int)$row->id, 'back', $name('act_back'), 'btn-primary', $name('act_back_sure')) . ' '
+                    . $button((int)$row->id, 'fine', $name('act_fine'), 'btn-secondary');
+            } else if (in_array($row->kind, ['forum', 'comment'], true) && $row->verdict !== 'approve') {
                 $actions .= $button((int)$row->id, 'show', $name('act_show'), 'btn-primary') . ' '
                     . $button((int)$row->id, 'keep', $name('act_keep'), 'btn-secondary') . ' ';
             } else if ($row->kind !== 'spark' && ($row->state === 'review' || (!$row->decidedby && $row->concern !== 'none'))) {
                 $actions .= $button((int)$row->id, 'keep', $name('act_done'), 'btn-secondary') . ' ';
             }
-            if ($row->state === 'review') {
+            if ($row->state === 'review' && !$proof) {
                 $actions .= $button((int)$row->id, 'again', $name('act_again'), 'btn-outline-secondary');
             }
         }
         $table->data[] = [userdate($row->timemodified, get_string('strftimedatetimeshort', 'langconfig')), $student, $place, $result,
-            html_writer::div(nl2br(s((string)$row->feedback)), '', ['dir' => 'auto']), $actions];
+            $proof ? $name('queue_nothing') : html_writer::div(nl2br(s((string)$row->feedback)), '', ['dir' => 'auto']), $actions];
     }
     $table->responsive = false;
     echo html_writer::div(html_writer::table($table), 'table-responsive',

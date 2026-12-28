@@ -23,6 +23,8 @@ if ($hassiteconfig) {
             $name('enabled'), $name('enabled_desc'), 0));
         $settings->add(new admin_setting_configcheckbox('local_ignite_sol/grading',
             $name('grading'), $name('grading_desc'), 0));
+        $settings->add(new admin_setting_configcheckbox('local_ignite_sol/aiproof',
+            $name('aiproof'), $name('aiproof_desc'), 1));
         $settings->add(new admin_setting_configcheckbox('local_ignite_sol/moderation',
             $name('moderation'), $name('moderation_desc'), 0));
         $settings->add(new admin_setting_configcheckbox('local_ignite_sol/answers',

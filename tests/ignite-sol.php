@@ -127,6 +127,13 @@ namespace local_ignite_comments {
     }
 }
 
+namespace local_ignite_welcome {
+    /** The welcome plugin, as far as Sol sees it: where the note that pops up on one person's Home is kept. */
+    final class welcome {
+        public const STOP = 'local_ignite_welcome_stop';
+    }
+}
+
 namespace local_ignite_forum {
     /** The high school forum, as far as Sol's queue sees it. tests/ignite-forum.php checks the forum itself. */
     final class board {
@@ -274,6 +281,41 @@ namespace {
         public function count_records_select(string $table, string $select, array $params = []): int {
             return $this->used;
         }
+        /** Run on a real database too, holding the tables the question names. */
+        public function get_records_sql(string $sql, array $params = []): array {
+            $pdo = new PDO('sqlite::memory:');
+            $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+            foreach (['assign_submission' => ['id', 'assignment', 'userid', 'status', 'latest', 'timemodified'], 'assign' => ['id', 'course'],
+                    'course_modules' => ['id', 'course', 'module', 'instance', 'section'], 'modules' => ['id', 'name'],
+                    'local_ignite_sol_work' => ['id', 'kind', 'itemid', 'note'],
+                    'logstore_standard_log' => ['id', 'userid', 'courseid', 'contextlevel', 'contextinstanceid', 'action', 'realuserid', 'timecreated']] as $table => $fields) {
+                $pdo->exec("CREATE TABLE $table (" . implode(', ', $fields) . ')');
+                foreach ($this->tables[$table] ?? [] as $row) {
+                    $put = $pdo->prepare("INSERT INTO $table VALUES (" . implode(', ', array_fill(0, count($fields), '?')) . ')');
+                    foreach ($fields as $index => $field) {
+                        $value = $row->$field ?? null;
+                        $put->bindValue($index + 1, $value, is_int($value) ? PDO::PARAM_INT : PDO::PARAM_STR);
+                    }
+                    $put->execute();
+                }
+            }
+            $query = $pdo->prepare(preg_replace('/\{(\w+)\}/', '$1', $sql));
+            foreach ($params as $index => $value) {
+                $query->bindValue($index + 1, $value, is_int($value) ? PDO::PARAM_INT : PDO::PARAM_STR);
+            }
+            $query->execute();
+            $rows = [];
+            foreach ($query->fetchAll(PDO::FETCH_OBJ) as $row) {
+                $rows[$row->id] = $row;
+            }
+            return $rows;
+        }
+        public function start_delegated_transaction(): object {
+            return new class {
+                public function allow_commit(): void {
+                }
+            };
+        }
         public function get_field_sql(string $sql, array $params = []) {
             // The two sums the monthly budget is worked out from.
             [$table, $time] = str_contains($sql, '{local_ignite_sol_msg}') ? ['local_ignite_sol_msg', 'timecreated'] : ['local_ignite_sol_work', 'timemodified'];
@@ -311,6 +353,7 @@ namespace {
     final class cm_info {
         public bool $visible = true;
         public bool $uservisible = true;
+        public int $course = 11;
         public function __construct(public int $id, public string $modname, public int $instance, public string $name, public int $sectionnum = 1) {
         }
     }
@@ -480,6 +523,9 @@ namespace {
     /** As Moodle's: a missing string is an error, so a mistyped identifier fails the run. */
     function get_string(string $id, string $component, $a = null): string {
         global $string;
+        if ($component === 'langconfig') {
+            return '';
+        }
         if (!isset($string[$id])) {
             throw new RuntimeException("Missing language string: $id");
         }
@@ -533,11 +579,14 @@ namespace {
     function cohort_is_member(int $cohort, int $userid): bool {
         return $cohort === 3 && $userid === 5;
     }
-    function get_user_preferences(string $name, $default = null) {
+    function get_user_preferences(string $name, $default = null, $user = null) {
         global $preferences;
         return $preferences[$name] ?? $default;
     }
-    function set_user_preference(string $name, $value): void {
+    function userdate(int $time, string $format = ''): string {
+        return gmdate('j/m/y, H:i', $time);
+    }
+    function set_user_preference(string $name, $value, $user = null): void {
         global $preferences;
         $preferences[$name] = $value;
     }
@@ -624,7 +673,7 @@ namespace {
         'secret' => 'test-only-mentor-secret-0123456789abcdef', 'safeguardinglead' => 'lead', 'pilotcohort' => 3, 'helpconfirmed' => 1,
         'monthlybudget' => 50, 'humanhelp' => 'mailto:help@learn.example'];
 
-    use local_ignite_sol\{access, alerts, chat, client, docs, grading, help, limits, moderation, reader, text, work};
+    use local_ignite_sol\{access, alerts, chat, client, docs, grading, help, limits, moderation, proof, reader, text, work};
 
     $failures = [];
     $checks = 0;
@@ -1073,6 +1122,136 @@ namespace {
     work::submitted(hand_in([new fake_file('a.docx', $essay)]));
     check('with checking switched off nothing is queued', \core\task\manager::$queued === [] && $DB->tables['local_ignite_sol_work'] === []);
     $config['grading'] = 1;
+
+    // 13b. Proof of AI: a person sees it and decides, and the student hears nothing before that.
+    $asa = office(['word/document.xml' => '<w:document><w:body><w:p><w:r><w:t>Maya should tell Sam how she feels.</w:t></w:r></w:p>'
+        . '<w:p><w:r><w:t>Review the answers and add any details from Maya’s card if your teacher provided it separately.</w:t></w:r></w:p></w:body></w:document>',
+        'docProps/core.xml' => '<cp:coreProperties><dc:description>generated by python-docx</dc:description></cp:coreProperties>']);
+    $left = "Review the answers and add any details from Maya's card if your teacher provided it separately.";
+    $popup = \local_ignite_welcome\welcome::STOP;
+    $tostudent = static fn(): array => array_filter($sent, static fn($message) => (int)$message->userto->id === 5);
+    check('only sentences that are really in the work count', proof::quotes([$left, 'Here is the completed answer.', 'ok'], "Hi.\n Review the answers and add any  details from Maya’s card if your teacher provided it separately", false, '')
+        === [['text' => $left, 'seen' => true]]);
+    check('our own words are never proof', proof::quotes(['These are suggested answers.'], 'These are suggested answers.', false, 'Note: these are suggested answers!') === []);
+    check('a sentence from a page or a picture is shown with a warning', proof::quotes(['Here is the completed answer.'], '[File 1 is attached as pages.]', true, '') === [['text' => 'Here is the completed answer.', 'seen' => false]]
+        && str_contains(proof::html(['quotes' => [['text' => 'x', 'seen' => false]], 'weeks' => [], 'code' => false]), 'Please find it in the file'));
+    check('half a word is not a match', proof::quotes(['answers and add'], 'Her answers and additions were long', false, '') === []);
+
+    reset_world();
+    $preferences = [];
+    work::submitted(hand_in([new fake_file('a.docx', $asa)]));
+    service(['verdict' => 'complete', 'feedback' => $feedback, 'signs' => [$left, 'Would you like me to shorten it?']]);
+    $row = run_last();
+    $kept = proof::kept($row->feedback);
+    check('work with a chatbot\'s words in it waits for a person, with no mark', $row->state === 'review' && $row->note === 'ai' && $row->verdict === '' && $DB->tables['assign_grades'] === []
+        && $kept === ['quotes' => [['text' => $left, 'seen' => true]], 'weeks' => [], 'code' => true]);
+    check('the student is told nothing, and staff are told why', $tostudent() === [] && $preferences === [] && count($sent) === 1 && $sent[0]->name === 'review'
+        && str_contains($sent[0]->fullmessage, 'because there is proof that AI was used'));
+    $shown = proof::html(proof::kept(json_encode(['quotes' => [['text' => 'Hi <b>you</b>', 'seen' => true]], 'code' => true])));
+    check('staff see the sentence, escaped, and the clue', str_contains($shown, 'Hi &lt;b&gt;you&lt;/b&gt;') && str_contains($shown, 'proves nothing by itself') && !str_contains($shown, 'Please find it'));
+    $USER = (object)['id' => 5, 'country' => ''];
+    $refused = false;
+    try {
+        proof::send_back($row);
+    } catch (RuntimeException $error) {
+        $refused = true;
+    }
+    check('someone who may not mark cannot send work back', $refused && work_row((int)$row->id)->state === 'review' && $preferences === []);
+    $USER = (object)['id' => 2, 'country' => ''];
+    check('Send Back gives the note, no mark and no notice', proof::send_back($row) && $mark() === -1.0 && str_contains($comment(), 'Please do Case Study 1 again in your own words.')
+        && str_contains($comment(), s($left)) && str_contains($comment(), 'mailto:help@learn.example') && count($sent) === 1);
+    check('and the pop-up on Home', str_starts_with($preferences[$popup], 'Hi Ayesha, we read your work for Case Study 1, and parts of it came from an AI chatbot.')
+        && str_ends_with($preferences[$popup], "\n\nOpen Case Study 1 in your course to see what to do."));
+    $row = work_row((int)$row->id);
+    check('the queue keeps what the student was told', $row->state === 'done' && $row->verdict === 'revise' && $row->note === '' && (int)$row->decidedby === 2 && str_contains($row->feedback, 'in your own words'));
+    check('pressing it twice does nothing more', !proof::send_back($row) && !proof::fine($row));
+    work::submitted(hand_in([new fake_file('b.docx', $asa)]));
+    service(['verdict' => 'complete', 'feedback' => $feedback, 'signs' => [$left]]);
+    $row = run_last();
+    check('a second time is held again, and adds to a pop-up nobody has closed', $row->note === 'ai' && proof::send_back($row)
+        && substr_count($preferences[$popup], 'Hi Ayesha') === 1 && str_ends_with($preferences[$popup], "\n\nPlease do Case Study 1 again too."));
+    work::submitted(hand_in([new fake_file('c.docx', $essay)]));
+    service(['verdict' => 'complete', 'feedback' => $feedback]);
+    check('their own work is then marked as usual', run_last()->verdict === 'complete' && $mark() === 100.0);
+
+    reset_world();
+    work::submitted(hand_in([new fake_file('a.docx', $asa)]));
+    service(['verdict' => 'complete', 'feedback' => $feedback, 'signs' => [$left]]);
+    $row = run_last();
+    check('It\'s Fine sends the work on to a normal check', proof::fine($row) && work_row((int)$row->id)->state === 'queued' && work_row((int)$row->id)->feedback === null);
+    $row = run_last();
+    check('which marks it although the sentence is still there', $row->verdict === 'complete' && $row->note === '' && $mark() === 100.0);
+    reset_world();
+    work::submitted(hand_in([new fake_file('a.docx', $asa)]));
+    $row = run_last();
+    proof::fine($row);
+    service(['verdict' => 'complete', 'feedback' => $feedback, 'signs' => [$left]], static function () use ($DB): void {
+        $DB->tables['assign_submission'][900]->timemodified++;
+    });
+    $row = run_last();
+    check('new work handed in meanwhile is not cleared with it', $row->state === 'queued' && $row->note === '');
+    reset_world();
+    work::submitted(hand_in([new fake_file('a.docx', $asa)]));
+    service(['verdict' => 'complete', 'feedback' => $feedback, 'signs' => [$left]]);
+    $row = run_last();
+    $DB->put('assign_grades', ['assignment' => 16, 'userid' => 5, 'attemptnumber' => 0, 'grade' => 70, 'grader' => 6]);
+    check('a mark a person gave meanwhile stands', !proof::send_back($row) && $mark() === 70.0 && $DB->tables['assignfeedback_comments'] === []);
+    reset_world();
+    work::submitted(hand_in([new fake_file('a.docx', $asa)]));
+    service(['verdict' => 'complete', 'feedback' => $feedback, 'signs' => [$left], 'concern' => 'urgent']);
+    check('a student who may be in danger comes before proof of AI', run_last()->note === 'concern');
+    $config['aiproof'] = 0;
+    reset_world();
+    work::submitted(hand_in([new fake_file('a.docx', $asa)]));
+    service(['verdict' => 'complete', 'feedback' => $feedback, 'signs' => [$left]]);
+    check('with the switch off the work is marked as before', run_last()->verdict === 'complete');
+    unset($config['aiproof']);
+
+    // Three assignments opened and handed in within the hour.
+    $quick = static function (array $opened, array $handed, string $earlier = '') use ($DB, $modinfo, $essay, $feedback): stdClass {
+        reset_world();
+        $now = 1800000000;
+        $DB->tables['modules'] = [1 => (object)['id' => 1, 'name' => 'assign']];
+        $DB->set_field('assign', 'course', 11, ['id' => 16]);
+        $DB->tables['course_modules'] = [482 => (object)['id' => 482, 'course' => 11, 'module' => 1, 'instance' => 16, 'section' => 1]];
+        $DB->tables['logstore_standard_log'] = [];
+        $visit = static fn(int $cmid, int $ago): stdClass => $DB->put('logstore_standard_log', ['userid' => 5, 'courseid' => 11, 'contextlevel' => 70,
+            'contextinstanceid' => $cmid, 'action' => 'viewed', 'realuserid' => null, 'timecreated' => $now - $ago * 60]);
+        foreach ([1, 2] as $n) {
+            $DB->tables['assign'][16 + $n] = (object)['id' => 16 + $n, 'course' => 11];
+            $DB->tables['course_modules'][490 + $n] = (object)['id' => 490 + $n, 'course' => 11, 'module' => 1, 'instance' => 16 + $n, 'section' => 1 + $n];
+            $modinfo->cms[490 + $n] ??= new cm_info(490 + $n, 'assign', 16 + $n, 'Submit Case Study ' . (1 + $n));
+            context_module::$all[490 + $n] ??= new context_module(7490 + $n, 490 + $n, CONTEXT_MODULE, context_module::$all[482]->course);
+            $visit(490 + $n, $opened[$n]);
+            $DB->tables['assign_submission'][900 + $n] = (object)['id' => 900 + $n, 'assignment' => 16 + $n, 'userid' => 5, 'status' => 'submitted', 'latest' => 1,
+                'attemptnumber' => 0, 'timemodified' => $now - $handed[$n] * 60];
+        }
+        if ($earlier !== '') {
+            $DB->put('local_ignite_sol_work', ['kind' => 'assign', 'itemid' => 901, 'userid' => 5, 'state' => 'done', 'note' => $earlier, 'costmicros' => 0, 'timemodified' => 1]);
+        }
+        $visit(482, $opened[0]);
+        $event = hand_in([new fake_file('a.docx', $essay)]);
+        $DB->tables['assign_submission'][900]->timemodified = $now;
+        work::submitted($event);
+        service(['verdict' => 'complete', 'feedback' => $feedback]);
+        return run_last();
+    };
+    $row = $quick([4, 36, 20], [0, 25, 10]);
+    $kept = proof::kept($row->feedback);
+    check('three assignments opened and handed in within the hour wait for a person', $row->note === 'ai' && $kept['quotes'] === [] && $kept['code'] === false
+        && array_column($kept['weeks'], 'name') === ['Case Study 2', 'Case Study 3', 'Case Study 1'] && $kept['weeks'][2]['handed'] - $kept['weeks'][2]['opened'] === 240);
+    check('staff see the times', str_contains(proof::html($kept), '3 assignments opened and handed in within 36 minutes:') && substr_count(proof::html($kept), '<li>') === 3);
+    $preferences = [];
+    check('and the student is told about the speed, not about a chatbot', proof::send_back($row) && str_contains($comment(), 'You opened and handed in 3 assignments within 36 minutes.')
+        && !str_contains($comment(), 'chatbot') && !str_contains($preferences[$popup], 'chatbot') && str_contains($preferences[$popup], 'take your time'));
+    check('work that was opened on an earlier day is not fast', $quick([4, 3000, 20], [0, 25, 10])->verdict === 'complete');
+    check('two in an hour are not too many', $quick([4, 95, 20], [0, 80, 10])->verdict === 'complete');
+    check('a slow one is not held because of two fast ones', $quick([3000, 36, 20], [0, 25, 10])->verdict === 'complete');
+    check('links Sol could not read do not count', $quick([4, 36, 20], [0, 25, 10], 'unreadable')->verdict === 'complete');
+    foreach ([491, 492] as $cmid) {
+        unset($modinfo->cms[$cmid], context_module::$all[$cmid]);
+    }
+    $preferences = [];
 
     // 14. Forum posts are held, checked, then shown.
     reset_world();
@@ -1659,7 +1838,7 @@ namespace {
         array_map(static fn($key) => 'ui_' . $key, \local_ignite_sol\panel::TEXT),
         array_map(static fn($key) => 'missing_' . $key, ['backend', 'courses', 'cohort', 'lead', 'help', 'timedposts']),
         array_map(static fn($key) => 'note_' . $key, ['service', 'budget', 'off', 'unreadable', 'refused', 'concern', 'unsure', 'second',
-            'setup', 'locked', 'files', 'onepost', 'closed', 'gone', 'marked', 'help', 'answered', 'hidden']),
+            'setup', 'locked', 'files', 'onepost', 'closed', 'gone', 'marked', 'help', 'answered', 'hidden', 'ai']),
         ['state_queued', 'state_review', 'state_done', 'verdict_complete', 'verdict_revise', 'verdict_approve', 'verdict_answer', 'verdict_person', 'verdict_skip',
             'kind_assign', 'kind_forum', 'kind_comment', 'kind_answer', 'kind_spark'],
         ['queue_attention', 'queue_comments', 'queue_assignments', 'queue_all', 'panel', 'panel_campfire', 'panel_all', 'panel_more', 'panel_settings']);

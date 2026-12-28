@@ -79,6 +79,9 @@ final class client {
             'verdict' => $verdict,
             // What a high school forum post was stopped for, when it pauses its writer at once. Empty from an older service.
             'flag' => in_array($data['flag'] ?? '', ['contact', 'photos', 'sexual'], true) ? $data['flag'] : '',
+            // Sentences a chatbot left in handed-in work. Empty from an older service. proof::quotes() looks for each one in the work.
+            'signs' => array_slice(array_values(array_filter(is_array($data['signs'] ?? null) ? $data['signs'] : [],
+                static fn($sign): bool => is_string($sign) && trim($sign) !== '')), 0, 3),
             'model' => substr((string)($data['model'] ?? ''), 0, 60),
             'inputtokens' => max(0, (int)($usage['input'] ?? 0) + (int)($usage['cacheRead'] ?? 0) + (int)($usage['cacheWrite'] ?? 0)),
             'outputtokens' => max(0, (int)($usage['output'] ?? 0)),

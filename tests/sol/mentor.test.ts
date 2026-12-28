@@ -281,6 +281,17 @@ describe('summaries, handed-in work and forum posts', () => {
     expect(last[2].text).toContain('2 attached');
   });
 
+  it('passes on sentences a chatbot left in the work, for staff only', async () => {
+    const good = { verdict: 'complete', strength: 'a', improve: 'b', question: 'c', concern: 'none' };
+    const ask = async (signs: unknown) => (await post(await start(mockFetch(provider({ ...good, signs }))), envelope({ mode: 'grade', work: 'x' }))).json();
+    expect((await ask([' These are suggested answers. ', '', 7, 'x'.repeat(900), 'c', 'd'])).signs).toEqual(['These are suggested answers.', 'x'.repeat(400), 'c']);
+    for (const none of [[], undefined, 'text']) expect(await ask(none)).not.toHaveProperty('signs');
+    const upstream = mockFetch(provider(good));
+    await post(await start(upstream), envelope({ mode: 'grade', work: 'x' }));
+    expect(sent(upstream).output_config.format.schema.required).toContain('signs');
+    expect(GRADING_INSTRUCTIONS).toContain('How the work sounds is never a sign');
+  });
+
   it('lets Sol hand work to a person without feedback, and refuses an unknown result', async () => {
     const person = mockFetch(provider({ verdict: 'person', strength: '', improve: '', question: '', concern: 'urgent' }));
     const reply = await (await post(await start(person), envelope({ mode: 'grade', work: 'x' }))).json();

@@ -43,7 +43,7 @@
         <FIELD NAME="state" TYPE="char" LENGTH="10" NOTNULL="true" DEFAULT="queued" SEQUENCE="false" COMMENT="queued, done, or review when a person is needed"/>
         <FIELD NAME="verdict" TYPE="char" LENGTH="12" NOTNULL="true" SEQUENCE="false" COMMENT="complete, revise, approve, answer, person, skip, or empty"/>
         <FIELD NAME="note" TYPE="char" LENGTH="20" NOTNULL="true" SEQUENCE="false" COMMENT="Why a person is needed, or why nothing was done"/>
-        <FIELD NAME="feedback" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="What Sol told the student"/>
+        <FIELD NAME="feedback" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="What Sol told the student, or the proof of AI that staff are to judge"/>
         <FIELD NAME="concern" TYPE="char" LENGTH="10" NOTNULL="true" DEFAULT="none" SEQUENCE="false"/>
         <FIELD NAME="attempts" TYPE="int" LENGTH="4" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Tries at the check now waiting"/>
         <FIELD NAME="checks" TYPE="int" LENGTH="4" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Results Sol has given for this item"/>
