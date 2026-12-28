@@ -5,12 +5,25 @@ export const campFirst = ['pine', 'pine-far', 'campfire', 'bench'] as const;
 /** A phone is too narrow to show these, so there they come after the first picture. */
 export const campSides = ['tent', 'backpack', 'lantern', 'crates', 'cooler'] as const;
 
-/**
- * What people see while the 3D camp loads: stills of its first moment, without the words. The first one whose `media` matches is used,
- * because a phone, an upright tablet and a computer each see the camp from their own spot. When the camp changes, take them again.
- */
+// What people see while a 3D scene loads: stills of its first moment, without the words. The first one whose `media` matches is used,
+// because a phone, a tablet and a computer each see the scene from their own spot. When a scene changes, take its stills again.
+/** The camp behind the home title. */
 export const campStills = [
   { media: '(max-width: 767px)', src: '/backgrounds/Camp%20Phone.webp?v=120f0c3f' },
   { media: '(max-aspect-ratio: 4/5)', src: '/backgrounds/Camp%20Tablet.webp?v=32b49643' },
   { media: 'all', src: '/backgrounds/Camp.webp?v=90a4f859' },
 ];
+/** Sol's desk in "Meet Sol" on the home page. */
+export const deskStills = [
+  { media: '(max-width: 437px)', src: '/backgrounds/Desk%20Phone.webp?v=1e17d3a7' },
+  { media: '(max-width: 1279px)', src: '/backgrounds/Desk%20Tablet.webp?v=0e98ecb8' },
+  { media: '(max-width: 1709px)', src: '/backgrounds/Desk%20Laptop.webp?v=43f7ebc3' },
+  { media: 'all', src: '/backgrounds/Desk.webp?v=9104618f' },
+];
+/** The place where Sol walks at the top of /sol, one set for each season, in the order of SolSeasons.tsx. Sol is not in them, because Sol walks in later. */
+export const seasonStills = ['Fall', 'Winter', 'Spring', 'Summer'].map((season) => [
+  { media: '(max-width: 719px)', src: `/backgrounds/Sol%20${season}%20Phone.webp?v=562e754c` },
+  { media: '(max-aspect-ratio: 1/1)', src: `/backgrounds/Sol%20${season}%20Tablet.webp?v=562e754c` },
+  { media: 'all', src: `/backgrounds/Sol%20${season}.webp?v=562e754c` },
+]);
+

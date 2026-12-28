@@ -13,7 +13,7 @@ $course = get_course($courseid);
 $context = context_course::instance($course->id);
 $destination = new moodle_url('/course/view.php', ['id' => $course->id]);
 if (!is_enrolled($context, $USER, '', true)) {
-    $instance = \local_ignite\course_catalog::self_instance($course->id);
+    $instance = \local_ignite\access::previews() ? null : \local_ignite\course_catalog::self_instance($course->id);
     if (!$instance) {
         redirect($destination);
     }

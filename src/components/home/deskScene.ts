@@ -264,6 +264,8 @@ export async function createDesk(canvas: HTMLCanvasElement, wordsFrom: () => num
     if (gone) { one.dispose(); return; }
     sol = one;
     one.root.position.set(SOL.x, -SOL_FLOOR, SOL.z);
+    // Already turned to the card, as in the loading picture.
+    one.root.rotation.y = 0.34;
     one.root.traverse((item) => { if (item instanceof Mesh && item.name) item.castShadow = true; });
     one.glow(0.55, 0.42);
     one.hands[1].add(pencil);

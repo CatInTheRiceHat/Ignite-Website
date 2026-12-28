@@ -65,16 +65,17 @@ final class course_catalog {
         $courses = array_filter(get_courses('all', 'c.sortorder', 'c.id'), fn($c) => $c->visible && $c->id != SITEID);
         $data = $handler->get_instances_data(array_keys($courses), true);
         $facts = [];
+        $previews = access::previews();
         foreach ($courses as $course) {
             $row = self::fields($data[$course->id] ?? []) + ['action' => 'view'];
             $context = \context_course::instance($course->id);
             if (is_enrolled($context, $USER, '', true)) {
                 $row['action'] = 'continue';
             } else if (self::self_instance($course->id)) {
-                $row['action'] = 'enrol';
+                $row['action'] = $previews ? 'view' : 'enrol';
             } else if (!self::takes_new($course->id)) {
                 // Not taking new people: the card shows its enrol button greyed out, and stands below the open courses.
-                $row['action'] = 'closed';
+                $row['action'] = $previews ? 'view' : 'closed';
                 $row['opens'] = self::opens($course->id);
                 $row['group'] = $row['opens'] ? get_string('catalog_coming', 'local_ignite', self::day($row['opens'])) :
                     get_string('catalog_soon', 'local_ignite');
@@ -160,6 +161,14 @@ final class course_catalog {
     /** A date as "January 15", the same for everyone whatever their own timezone, as on the website. */
     private static function day(int $time): string {
         return trim(userdate($time, '%B %d', \core_date::get_server_timezone()));
+    }
+
+    /** Moodle's own enrolment page opens the course itself for someone who only looks round. */
+    public static function look(\core\hook\output\before_http_headers $hook): void {
+        global $PAGE;
+        if ($PAGE->pagetype === 'enrol-index' && access::previews()) {
+            redirect(new \moodle_url('/course/view.php', ['id' => $PAGE->course->id]));
+        }
     }
 
     public static function footer(\core\hook\output\before_footer_html_generation $hook): void {

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
 import { ENROLL_PATH } from '../../lib/links';
 import { RedirectArrow } from '../ui/redirect-arrow';
+import { SceneStill } from '../ui/scene-still';
 import { campStills } from './camp/files';
 import type { Camp } from './campScene';
 
@@ -63,11 +64,7 @@ export default function HomeHero({ play }: { play: boolean }) {
   return (
     <motion.section ref={section} initial={still ? false : 'dark'} animate={state} className="relative isolate flex min-h-[max(32rem,calc(100svh-8.5rem))] md:min-h-[var(--tall)] flex-col [--tall:max(34rem,calc(100svh-9rem))] items-center overflow-hidden bg-[var(--text-charcoal)] px-4 pb-24 pt-6 text-center md:pb-8 md:pt-[min(11.5rem,calc(var(--tall)*.148))]">
       {!still && <>
-        <picture>
-          {campStills.map(({ media, src }) => <source key={src} media={media} srcSet={src} />)}
-          {/* No src: Safari would download it before it looks at the list, which already covers every screen. */}
-          <img alt="" className="absolute inset-0 h-full w-full object-cover" />
-        </picture>
+        <SceneStill stills={campStills} />
         <canvas ref={canvas} aria-hidden="true" className={`absolute inset-0 h-full w-full transition-opacity duration-700 ${ready ? 'opacity-100' : 'opacity-0'}`} />
       </>}
       {still && <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[#1b1645] [container-type:size]">

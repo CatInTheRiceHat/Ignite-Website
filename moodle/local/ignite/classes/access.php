@@ -16,6 +16,18 @@ final class access {
             (bool)get_config('local_ignite', $feature));
     }
 
+    /**
+     * Whether the person signed in only looks round: they are offered no way to join a course, and pressing one opens the
+     * course instead. Account ids, with commas, in the setting previewers. It holds only for staff who can open every
+     * course without joining, so nobody can be shut out of a course by it.
+     */
+    public static function previews(): bool {
+        global $USER;
+        $ids = array_map('intval', explode(',', (string)get_config('local_ignite', 'previewers')));
+        return !empty($USER->id) && in_array((int)$USER->id, $ids, true) &&
+            has_capability('moodle/course:view', \context_system::instance());
+    }
+
     /** No arbitrary learner ID is accepted by learner services. */
     public static function learner(?string $feature = null): int {
         global $USER;

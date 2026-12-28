@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import type { Mood } from '../../data/samples';
+import { SceneStill } from '../ui/scene-still';
 import SolFace from '../ui/sol-face';
+import { deskStills } from './camp/files';
 import { whenNear } from './camp/pace';
 import type { Desk } from './deskScene';
 
@@ -16,7 +18,7 @@ const talents: { label: string; mood: Mood; says: string }[] = [
 /**
  * A short hello from Sol on the home page. The full story is on /sol.
  * Sol stands at a desk drawn in 3D (deskScene.ts), and each button changes the big card and gives Sol something else to do there.
- * The picture of Sol stands in for people who turned motion off and for browsers that cannot draw the desk.
+ * A still of the desk shows while it loads. The picture of Sol stands in for people who turned motion off and for browsers that cannot draw the desk.
  */
 export default function MeetSol() {
   const [talent, setTalent] = useState(0);
@@ -59,7 +61,7 @@ export default function MeetSol() {
 
   return (
     <section ref={section} className={`relative isolate overflow-hidden bg-[var(--primary-orange)] ${picture ? 'py-16 md:py-24' : 'pb-16 xl:flex xl:min-h-[min(44vw+1rem,42rem)] xl:items-center xl:py-16'}`} aria-labelledby="meet-sol-heading">
-      {!picture && <div className="relative h-[23rem] md:h-[31rem] xl:absolute xl:inset-0 xl:h-auto"><canvas ref={canvas} aria-hidden="true" className={`absolute inset-0 h-full w-full transition-opacity duration-500 ${scene === '3d' ? 'opacity-100' : 'opacity-0'}`} /></div>}
+      {!picture && <div className="relative h-[23rem] md:h-[31rem] xl:absolute xl:inset-0 xl:h-auto"><SceneStill stills={deskStills} lazy className="object-bottom" /><canvas ref={canvas} aria-hidden="true" className={`absolute inset-0 h-full w-full transition-opacity duration-500 ${scene === '3d' ? 'opacity-100' : 'opacity-0'}`} /></div>}
       <div className={`relative mx-auto grid w-full max-w-6xl items-center px-4 ${picture ? 'gap-8 md:grid-cols-[1fr_1.3fr] md:gap-14' : 'pt-8 xl:max-w-7xl xl:grid-cols-[1fr_34rem] xl:pt-0'}`}>
         {picture ? <div className="text-center">
           <motion.div animate={still ? undefined : { y: [0, -12, 0] }} transition={{ repeat: Infinity, duration: 2.8, ease: 'easeInOut' }}><SolFace mood={talents[talent].mood} className="h-52 w-52 drop-shadow-[0_18px_24px_rgba(26,26,46,.28)] md:h-80 md:w-80" /></motion.div>

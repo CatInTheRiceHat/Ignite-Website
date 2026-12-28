@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import type { Plugin } from 'vite';
-import { campFirst, campSides, campStills } from '../src/components/home/camp/files';
+import { campFirst, campSides, campStills, seasonStills } from '../src/components/home/camp/files';
 
 const folder = (path: string) => new URL(`../public/${path}/`, import.meta.url);
 
@@ -36,13 +36,14 @@ export function earlyScenes(): Plugin {
           return [chunk.fileName, ...chunk.imports.filter((name) => { const item = bundle[name]; return item?.type === 'chunk' && !item.isEntry; })].map((name) => `/${name}`);
         };
         const pages = {
-          '/': { intro: true, painting: '/backgrounds/Hero.webp?v=4ec25f88', stills: campStills, code: code('campScene'), first: campFirst.map(model), wide: campSides.map(model), after: sol },
-          '/sol': { intro: false, painting: '', stills: [], code: code('seasonScene'), first: sol, wide: [], after: [] },
+          '/': { intro: true, painting: '/backgrounds/Hero.webp?v=4ec25f88', stills: [campStills], code: code('campScene'), first: campFirst.map(model), wide: campSides.map(model), after: sol },
+          '/sol': { intro: false, painting: '', stills: seasonStills, code: code('seasonScene'), first: sol, wide: [], after: [] },
         };
         // It goes first in the head, because a script waits for every stylesheet above it.
         // One group after the other: the code, the models in the first picture, then Sol. All at once would hold up the page itself on a slow phone.
         // A first visit opens with the season intro (src/config/season.ts), so there the models also wait for its pictures.
-        // The still that stands in for the camp comes before all of it, except behind the intro, where nobody sees it.
+        // The still that stands in for the scene comes before all of it, except behind the intro, where nobody sees it.
+        // On /sol there is a set for each season, picked by the month as in SolSeasons.tsx.
         // People who turned motion off get a painting instead, so they download only that.
         const script = `(function(pages){
 var page=pages[location.pathname.replace(/\\/+$/,'')||'/'];
@@ -50,7 +51,7 @@ if(!page)return;
 var intro=false;try{intro=page.intro&&!Object.keys(localStorage).some(function(key){return key.indexOf('ignite:season-')===0})}catch(e){}
 function picture(href){var art=document.createElement('link');art.rel='preload';art.as='image';art.fetchPriority='high';art.href=href;document.head.appendChild(art)}
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){if(page.painting)picture(page.painting);return}
-var still=!intro&&page.stills.filter(function(one){return matchMedia(one.media).matches})[0];
+var still=!intro&&(page.stills[1]?page.stills[(Math.floor((new Date().getMonth()+1)%12/3)+1)%4]:page.stills[0]).filter(function(one){return matchMedia(one.media).matches})[0];
 if(still)picture(still.src);
 var asked=window.igniteScenes={};
 function link(href,rel){return new Promise(function(done){var tag=document.createElement('link');tag.rel=rel;if(rel==='preload')tag.as='image';tag.crossOrigin='anonymous';tag.onload=tag.onerror=done;tag.href=href;document.head.appendChild(tag)})}
