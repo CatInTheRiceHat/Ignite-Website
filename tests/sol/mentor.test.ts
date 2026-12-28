@@ -23,7 +23,7 @@ async function start(fetcher: typeof fetch, config: Record<string, string | unde
 
 function provider(reply: unknown = { answer: 'A boundary is a limit you set for yourself.', concern: 'none' }, extra: Record<string, unknown> = {}) {
   return {
-    id: 'msg_test', type: 'message', role: 'assistant', model: 'claude-opus-5-5', stop_reason: 'end_turn', stop_sequence: null,
+    id: 'msg_test', type: 'message', role: 'assistant', model: 'claude-opus-5-6', stop_reason: 'end_turn', stop_sequence: null,
     content: [{ type: 'text', text: JSON.stringify(reply) }],
     usage: { input_tokens: 1000, output_tokens: 500, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 }, ...extra,
   };
@@ -49,7 +49,7 @@ describe('mentor configuration and input', () => {
     expect(readMentorConfig({})).toBeNull();
     expect(readMentorConfig({ ANTHROPIC_API_KEY: 'k', SOL_MENTOR_SECRET: 'too-short' })).toBeNull();
     expect(readMentorConfig({ SOL_MENTOR_SECRET: secret })).toBeNull();
-    expect(readMentorConfig(env)?.model).toBe('claude-opus-5-5');
+    expect(readMentorConfig(env)?.model).toBe('claude-opus-5-6');
     expect(readMentorConfig({ ...env, SOL_MENTOR_MODEL: 'claude-haiku-5-5' })?.model).toBe('claude-haiku-5-5');
   });
 
@@ -88,8 +88,9 @@ describe('mentor configuration and input', () => {
   });
 
   it('estimates cost in millionths of a dollar and prices unknown models high', () => {
+    expect(estimateCostMicros('claude-opus-5-6', { input: 1000, output: 500, cacheRead: 0, cacheWrite: 0 })).toBe(14000);
     expect(estimateCostMicros('claude-opus-5-5', { input: 1000, output: 500, cacheRead: 0, cacheWrite: 0 })).toBe(14000);
-    expect(estimateCostMicros('claude-opus-5-5', { input: 0, output: 0, cacheRead: 1000, cacheWrite: 1000 })).toBe(5200);
+    expect(estimateCostMicros('claude-opus-5-6', { input: 0, output: 0, cacheRead: 1000, cacheWrite: 1000 })).toBe(5200);
     expect(estimateCostMicros('some-future-model', { input: 1000, output: 0, cacheRead: 0, cacheWrite: 0 })).toBe(8000);
   });
 
@@ -165,13 +166,13 @@ describe('mentor endpoint', () => {
     expect(response.headers.get('cache-control')).toBe('no-store');
     expect(response.headers.get('access-control-allow-origin')).toBeNull();
     expect(await response.json()).toEqual({
-      status: 'ok', answer: 'A boundary is a limit you set for yourself.', feedback: null, concern: 'none', verdict: '', model: 'claude-opus-5-5',
+      status: 'ok', answer: 'A boundary is a limit you set for yourself.', feedback: null, concern: 'none', verdict: '', model: 'claude-opus-5-6',
       usage: { input: 1000, output: 500, cacheRead: 0, cacheWrite: 0 }, costMicros: 14000,
     });
     expect(String(upstream.mock.calls[0][0])).toBe('https://api.anthropic.com/v1/messages');
     expect(new Headers(upstream.mock.calls[0][1].headers).get('anthropic-beta')).toContain('server-side-fallback-2026-07-01');
     const body = sent(upstream);
-    expect(body.model).toBe('claude-opus-5-5'); expect(body.max_tokens).toBe(4096); expect(body.fallbacks).toBe('default');
+    expect(body.model).toBe('claude-opus-5-6'); expect(body.max_tokens).toBe(4096); expect(body.fallbacks).toBe('default');
     expect(body.system).toBe(MENTOR_INSTRUCTIONS);
     expect(body.output_config.effort).toBe('low');
     expect(body.output_config.format.schema.required).toEqual(['answer', 'concern']);
@@ -216,6 +217,7 @@ describe('mentor endpoint', () => {
   it('fails closed on a cut-off, malformed or failed reply and leaks no provider detail', async () => {
     for (const upstream of [
       mockFetch(provider({}, { stop_reason: 'max_tokens' })),
+      mockFetch(provider(undefined, { stop_reason: 'schema_enforcement_failed' })),
       mockFetch(provider({ answer: 'ok', concern: 'panic' })),
       mockFetch(provider({ answer: '', concern: 'none' })),
       mockFetch({ type: 'error', error: { type: 'invalid_request_error', message: 'secret provider detail' } }, 400),

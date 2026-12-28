@@ -61,7 +61,7 @@ export function readMentorConfig(env: Record<string, string | undefined>): Mento
   const apiKey = env.ANTHROPIC_API_KEY?.trim();
   const secret = env.SOL_MENTOR_SECRET?.trim();
   if (!apiKey || !secret || secret.length < 32) return null;
-  return { apiKey, secret, model: env.SOL_MENTOR_MODEL?.trim() || 'claude-opus-5-5' };
+  return { apiKey, secret, model: env.SOL_MENTOR_MODEL?.trim() || 'claude-opus-5-6' };
 }
 
 function text(value: unknown, max: number, name: string) {
@@ -354,7 +354,7 @@ const WEEKLY_SCHEMA = {
 
 // Dollars per million tokens: input, output, cache read. Cache writes cost 1.25 times input. Estimates for the budget only.
 const PRICES: Record<string, [number, number, number]> = {
-  'claude-fable-5-2': [8, 40, 0.2], 'claude-opus-5-5': [4, 20, 0.2], 'claude-opus-5': [5, 25, 0.5], 'claude-opus-4-8': [5, 25, 0.5],
+  'claude-fable-5-2': [8, 40, 0.2], 'claude-opus-5-6': [4, 20, 0.2], 'claude-opus-5-5': [4, 20, 0.2], 'claude-opus-5': [5, 25, 0.5], 'claude-opus-4-8': [5, 25, 0.5],
   'claude-sonnet-5-5': [2, 10, 0.1], 'claude-sonnet-5': [2, 10, 0.2], 'claude-haiku-5-5': [0.1, 0.5, 0.01],
 };
 // An unknown model is priced as the dearest one here, so the budget errs towards stopping early.
@@ -367,7 +367,7 @@ export function estimateCostMicros(model: string, usage: MentorReply['usage']) {
 }
 
 // Models that can hand a declined request to another model inside the same call.
-const FALLBACK_MODELS = new Set(['claude-fable-5-2', 'claude-fable-5-1', 'claude-opus-5-5', 'claude-opus-5', 'claude-sonnet-5-5']);
+const FALLBACK_MODELS = new Set(['claude-fable-5-2', 'claude-fable-5-1', 'claude-opus-5-6', 'claude-opus-5-5', 'claude-opus-5', 'claude-sonnet-5-5']);
 
 const clip = (value: unknown) => {
   if (typeof value !== 'string' || !value.trim()) throw new Error('Invalid reply.');

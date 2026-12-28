@@ -43,6 +43,7 @@ const replies = {
     };
   },
   // "Try Sol" on the website: the same Sol as in the courses, one question at a time, with nothing kept.
+  // It stays on Opus 5.5: the page says the chat is not saved, and Anthropic keeps what is sent to Opus 5.6 for 30 days.
   try: (config: ServerConfig, body: unknown, model?: string) => {
     const input = parseTryInput(body);
     return async (fetcher: typeof fetch) => {
