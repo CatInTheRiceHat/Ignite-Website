@@ -8,6 +8,11 @@ require_once($CFG->libdir . '/adminlib.php');
 $course = optional_param('course', 0, PARAM_INT);
 $page = max(0, optional_param('page', 0, PARAM_INT));
 $perpage = 50;
+if (!\local_ignite_sol\marking::shown()) {
+    require_login();
+    redirect(has_capability('local/ignite_sol:viewlogs', context_system::instance())
+        ? new moodle_url('/local/ignite_sol/queue.php', ['show' => 'assignments']) : new moodle_url('/admin/search.php'));
+}
 // Signs people in, and turns away anyone who may not mark in any course: the page is in nobody else's Site administration.
 admin_externalpage_setup('local_ignite_sol_marking', '', array_filter(['course' => $course]));
 $name = static fn(string $key, $a = null): string => get_string($key, 'local_ignite_sol', $a);

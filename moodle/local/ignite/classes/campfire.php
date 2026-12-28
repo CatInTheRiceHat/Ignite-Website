@@ -207,7 +207,7 @@ final class campfire {
 
     /** A member's own Campfire page for the current month's Heat, or null for someone without a Campfire. */
     public static function home(array $standings): ?array {
-        global $OUTPUT;
+        global $OUTPUT, $USER;
         $rows = array_column($standings['rows'], null, 'code');
         $mine = current(array_filter($rows, static fn($row) => $row['representing']));
         if (!$mine || array_diff(self::ORDER, array_keys($rows))) {
@@ -269,8 +269,10 @@ final class campfire {
                 'last' => userdate(self::period(time())->modify('-1 month')->getTimestamp(), '%B', self::TIMEZONE), 'month' => $month]) : '',
             'heatends' => get_string('home_heatends', 'local_ignite', $month),
             // This month's Campfire badge, beside the countdown. It is earned when the Heat ends, at the grade of the team's place.
+            // The co-founders always see it in Gold.
             'cupbadge' => access::enabled('fuse') ? ['title' => get_string('home_cupbadge', 'local_ignite',
-                userdate(time(), '%B %Y', self::TIMEZONE)), 'state' => get_string('fuse_grade_none', 'local_ignite'),
+                userdate(time(), '%B %Y', self::TIMEZONE)), 'gold' => $gold = fuse::gilded((int)$USER->id),
+                'state' => get_string($gold ? 'fuse_grade_gold' : 'fuse_grade_none', 'local_ignite'),
                 'photo' => fuse::art((int)self::period(time())->format('Ym'), true)] : null,
             'timeleft' => self::timeleft($standings['rolloverseconds']), 'rolloverseconds' => $standings['rolloverseconds'],
             'fires' => $fires, 'contribution' => $contribution, 'learnurl' => $standings['learnurl'],

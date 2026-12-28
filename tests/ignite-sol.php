@@ -1638,6 +1638,16 @@ namespace {
     check('with checks switched off meanwhile, a waiting comment goes to a person and not to the class', $row->state === 'review' && $row->note === 'off'
         && $DB->get_field('local_ignite_comments', 'state', ['id' => 905]) === 'held');
 
+    // The Teachers tab is for when Sol does not check handed-in work.
+    $was = [$config['enabled'] ?? null, $config['grading'] ?? null];
+    [$config['enabled'], $config['grading']] = [1, 1];
+    check('the Teachers tab steps aside while Sol checks handed-in work', !\local_ignite_sol\marking::shown());
+    $config['grading'] = 0;
+    check('and comes back when that is switched off', \local_ignite_sol\marking::shown());
+    [$config['enabled'], $config['grading']] = [0, 1];
+    check('or when Sol is switched off altogether', \local_ignite_sol\marking::shown());
+    [$config['enabled'], $config['grading']] = $was;
+
     // Sol answers a comment once it has checked it.
     $talk = \local_ignite_comments\thread::class;
     reset_world();

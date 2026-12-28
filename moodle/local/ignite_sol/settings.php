@@ -106,9 +106,10 @@ if (has_capability('local/ignite_sol:viewlogs', context_system::instance())) {
 }
 
 // A tab for teachers, right after Sol's: the work that waits for a mark in the courses where this person may mark. Course
-// developers can open Site administration, and see this tab without seeing Sol's, which holds every student's chats.
+// developers can open Site administration, and see this tab without seeing Sol's, which holds every student's chats. While Sol
+// checks handed-in work there is no such tab.
 try {
-    $marking = \local_ignite_sol\marking::courses();
+    $marking = \local_ignite_sol\marking::shown() ? \local_ignite_sol\marking::courses() : [];
     $tomark = $marking ? \local_ignite_sol\marking::counts(array_keys($marking)) : [];
 } catch (\Throwable $error) {
     $marking = []; // Not installed yet.

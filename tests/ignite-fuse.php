@@ -28,6 +28,16 @@ namespace local_ignite {
     }
 }
 
+namespace local_ignite_avatar {
+    /** Stand-in for the avatar plugin's list of co-founders. */
+    final class catalog {
+        public static array $cofounders = [];
+        public static function cofounder(int $userid): bool {
+            return in_array($userid, self::$cofounders, true);
+        }
+    }
+}
+
 namespace core\hook\output {
     /** Stand-in for Moodle's end-of-page hook: it keeps what it is given. */
     final class before_footer_html_generation {
@@ -481,6 +491,25 @@ namespace {
     $SESSION = null;
     check(fuse::current()['xp'] === 0, 'Without a pretend amount the fuse shows real XP again');
 
+    // The co-founders see every badge in Gold, and nothing else of theirs changes.
+    \local_ignite_avatar\catalog::$cofounders = [7];
+    $founder = fuse::current();
+    check($founder['badge']['grade'] === 'gold' && $founder['badge']['gradelabel'] === 'Gold' &&
+        array_column($founder['collection'], 'grade', 'month') === [$month => 'gold'] &&
+        array_column($founder['cupbadges'], 'grade', 'month') === [$month => 'gold'], 'A co-founder sees this month’s two badges in Gold with no XP');
+    check(array_diff_key($founder, ['badge' => 1, 'collection' => 1, 'cupbadges' => 1]) === array_diff_key($unlit, ['badge' => 1, 'collection' => 1, 'cupbadges' => 1])
+        && $founder['badge']['steps'] === $unlit['badge']['steps'], 'and has no Embers, streak or bombs from it');
+    $config['fusegoals'] = json_encode([(int)$two->format('Ym') => 100]);
+    check(array_column(fuse::current()['cupbadges'], 'month') === [$month, (int)$period->modify('-1 month')->format('Ym'), (int)$two->format('Ym')], 'Earlier months are there too, back to the first');
+    $config['fusebadgesfrom'] = $month;
+    check(array_column(fuse::current()['collection'], 'month') === [$month], 'and none from before the badges began');
+    unset($config['fusebadgesfrom']);
+    $config['fusegoals'] = json_encode([$month => 100]);
+    $SESSION = (object)['local_ignite_pretendxp' => 0];
+    check(fuse::current()['badge']['grade'] === 'none', 'A co-founder who pretends to be a learner sees the badge as a learner does');
+    $SESSION = null;
+    \local_ignite_avatar\catalog::$cofounders = [];
+
     // The Shop, with 150 Embers saved.
     $config['fusegoals'] = json_encode([(int)$two->format('Ym') => 100]);
     $awards = [];
@@ -653,7 +682,12 @@ namespace {
     $today = (new DateTimeImmutable('@' . time()))->setTimezone(new DateTimeZone(\local_ignite\campfire::TIMEZONE));
     $was = \local_ignite\access::$fuse;
     \local_ignite\access::$fuse = true;
-    check(\local_ignite\campfire::home($standings)['cupbadge'] === ['title' => $today->format('F Y') . ' Campfire Badge',
+    $USER = (object)['id' => 7];
+    \local_ignite_avatar\catalog::$cofounders = [7];
+    $lit = \local_ignite\campfire::home($standings)['cupbadge'];
+    check($lit['gold'] === true && $lit['state'] === 'Gold', 'A co-founder sees it in Gold on the Campfire page too');
+    \local_ignite_avatar\catalog::$cofounders = [];
+    check(\local_ignite\campfire::home($standings)['cupbadge'] === ['title' => $today->format('F Y') . ' Campfire Badge', 'gold' => false,
         'state' => 'Not Earned Yet', 'photo' => \local_ignite\fuse::art((int)$today->format('Ym'), true)],
         'The Campfire page has this month’s Campfire badge, not earned yet, with the month’s picture where there is one');
     check(\local_ignite\campfire::home($standings)['prizes'] === ((int)$today->format('Ym') < 202701 ? 'Graded activities earn 20 Team XP and readings earn 5.' :

@@ -10,6 +10,11 @@ defined('MOODLE_INTERNAL') || die();
  * own assignment tables, so it is right whether or not Sol checks handed-in work.
  */
 final class marking {
+    /** The tab steps aside while Sol checks handed-in work: what then needs a person is under Assignments to Check. It comes back when that is switched off. */
+    public static function shown(): bool {
+        return !(get_config('local_ignite_sol', 'enabled') && get_config('local_ignite_sol', 'grading'));
+    }
+
     /** The courses with marked assignments where this person may mark, by name, as plain text. Matches sit on the front page and are judged elsewhere. */
     public static function courses(): array {
         global $DB;

@@ -157,6 +157,15 @@ final class fuse {
         }
     }
 
+    /**
+     * Whether this person sees every badge as earned, in Gold: the co-founders, so that they always see the pictures. Only
+     * what they see on their own pages changes, not their XP, Embers or team. While they pretend on the view-as page they see
+     * the badges as a learner would.
+     */
+    public static function gilded(int $userid): bool {
+        return class_exists(\local_ignite_avatar\catalog::class) && \local_ignite_avatar\catalog::cofounder($userid) && self::pretend() === null;
+    }
+
     /** The badge the Ignite block has handed on, to be shown at the end of the Dashboard. */
     public static array $handed = [];
 
@@ -280,6 +289,16 @@ final class fuse {
             }
         }
 
+        // The co-founders have every month's two badges in Gold, back to the first.
+        if ($gilded = self::gilded($userid)) {
+            $grades = [$month => 'gold'];
+            $from = max($first, self::badges_from());
+            for ($at = $period; $from && (int)$at->format('Ym') > $from; $grades[(int)$at->format('Ym')] = 'gold') {
+                $at = $at->modify('-1 month');
+            }
+            $places = access::enabled('houses') ? $grades : [];
+        }
+
         // Every Match the learner entered pays its prize once the winners are picked, by the place they came in.
         $balance += hall::embers($userid);
 
@@ -293,7 +312,7 @@ final class fuse {
         $monthname = userdate($now, '%B', campfire::TIMEZONE);
         // This month's badge: the grade of the latest bomb set off, and the bomb that gives each grade.
         $bombs = self::bombs($xp[$month] ?? 0, $marks);
-        $grade = $bombs ? self::GRADES[$bombs - 1] : 'none';
+        $grade = $gilded ? 'gold' : ($bombs ? self::GRADES[$bombs - 1] : 'none');
         $steps = [];
         foreach (self::GRADES as $index => $name) {
             $steps[] = ['grade' => $index < $bombs ? $name : '', 'drop' => self::DROPS[$index],

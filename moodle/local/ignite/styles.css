@@ -153,3 +153,159 @@
    edge. The rule is here and not in dashboard.css because this file goes out inside the theme's stylesheet, whose
    address changes when it is rebuilt, so no browser is left holding an old copy. */
 #page-my-index:not(.editing):has(.block_ignite .ignite-dashboard) #page.drawers .main-inner { max-width: calc(76rem + 30px); margin-inline: auto; }
+
+/* Course pages (local_ignite\course_pages): what comes next, which step of the week this is, and an assignment that says
+   whether it is handed in. The three colours are those of the Campfire teams: Lanternlings for what is read, watched or
+   practised, Candlelings for written work, Forgelings for a quiz that counts. */
+body.ignite-cp { --cp-read: #ddb75d; --cp-write: #e99a60; --cp-exam: #d97e77; }
+.ignite-cp__box { display: flex; justify-content: space-between; align-items: center; gap: 1.25rem; margin: 0 0 1.5rem; padding: 1.1rem 1.25rem; border-radius: 12px; background: #fff0e2; }
+.ignite-cp__box.is-good { background: #e3f2ea; }
+.ignite-cp__box strong { display: block; color: #1a1a2e; font-size: 1.125rem; }
+.ignite-cp__box p { margin: .15rem 0 0; color: #4a4a5e; }
+.ignite-cp__box > a.btn { white-space: nowrap; }
+.ignite-cp__box > div:first-child { flex: 1 1 0; min-width: 0; }
+.ignite-cp__buttons { flex: 0 0 auto; max-width: 20rem; text-align: center; }
+.ignite-cp__buttons > .d-flex { flex-direction: column; gap: .35rem !important; }
+.ignite-cp__buttons .singlebutton { margin: 0; }
+.ignite-cp__buttons .btn { width: 100%; white-space: normal; }
+/* Changing the work is the button to press. Taking it back is there, but quiet. */
+.ignite-cp__buttons .singlebutton:has(input[value="editsubmission"]) .btn { border-color: #f07b2a; background: #f07b2a; color: #fff; }
+.ignite-cp__buttons .singlebutton:has(input[value="editsubmission"]) .btn:hover { border-color: #d46a20; background: #d46a20; }
+.ignite-cp__buttons .singlebutton:has(input[value="removesubmissionconfirm"]) .btn { padding: .15rem .5rem; border: 0; background: none; color: #4a4a5e; font-size: 1rem; font-weight: 700; text-decoration: underline; }
+.ignite-cp__kinds { display: flex; flex-wrap: wrap; gap: .35rem 1.5rem; margin: 0 0 1.25rem; padding: 0; list-style: none; color: #4a4a5e; font-weight: 700; }
+.ignite-cp__kinds li { display: flex; align-items: center; gap: .5rem; }
+.ignite-cp__kinds li::before { content: ""; width: 22px; height: 4px; border-radius: 2px; background: var(--cp-read); }
+.ignite-cp__kinds .is-write::before { background: var(--cp-write); }
+.ignite-cp__kinds .is-exam::before { background: var(--cp-exam); }
+.ignite-cp__top { margin-bottom: 1.25rem; }
+a.ignite-cp__back, a.ignite-cp__on { color: #4a4a5e; font-weight: 700; text-decoration: none; }
+a.ignite-cp__back:hover, a.ignite-cp__on:hover { color: #1a1a2e; text-decoration: underline; }
+.ignite-cp__line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin: .6rem 0 .5rem; color: #4a4a5e; }
+.ignite-cp__line > :last-child { white-space: nowrap; }
+.ignite-cp__week { color: #1a1a2e; font-weight: 800; }
+/* The step bar: pale is still to do, full is done, and the dark ring is the step on the page. */
+.ignite-cp__bar { --line: var(--cp-read); display: flex; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.ignite-cp__bar.is-many { gap: 6px; }
+.ignite-cp__bar li { --line: var(--cp-read); --soft: #f3e6c6; flex: 1; }
+.ignite-cp__bar .is-write { --line: var(--cp-write); --soft: #f8dec9; }
+.ignite-cp__bar .is-exam { --line: var(--cp-exam); --soft: #f2d3d0; }
+.ignite-cp__bar a { position: relative; display: block; height: 10px; border-radius: 5px; background: var(--soft); }
+/* A taller area to tap than the bar itself. */
+.ignite-cp__bar a::after { content: ""; position: absolute; inset: -8px 0; }
+.ignite-cp__bar :is(.is-done, .is-here) a { background: var(--line); }
+.ignite-cp__bar .is-here a { outline: 2px solid #1a1a2e; outline-offset: 2px; }
+.ignite-cp__bar a:focus-visible { outline: 3px solid #1a1a2e; outline-offset: 3px; }
+.ignite-cp__nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: 2.5rem 0 1rem; padding-top: 1.5rem; border-top: 1px solid #e9e4df; }
+.ignite-cp__nav .btn { padding: .65rem 1.25rem; text-align: left; white-space: normal; }
+.ignite-cp__nav small { display: block; font-size: .8125rem; font-weight: 600; }
+.ignite-cp__on { text-align: right; }
+.ignite-cp__fold { margin: 0 0 1rem; border: 1px solid #e9e4df; border-radius: 12px; }
+.ignite-cp__fold > summary { padding: .9rem 1.25rem; color: #1a1a2e; font-weight: 800; cursor: pointer; }
+.ignite-cp__fold > div { padding: 0 1.25rem 1.25rem; }
+.ignite-cp__fold table.criteria { width: 100%; }
+.ignite-cp__hint { flex: 0 0 100%; margin: 0 0 .5rem; color: #4a4a5e; }
+.ignite-cp__count { align-self: center; margin-left: auto; padding-left: 1rem; color: #4a4a5e; font-weight: 700; white-space: nowrap; }
+/* The step bar says where this is, so the long trail of links above the title can go. */
+body.ignite-cp-step #page-navbar { display: none; }
+body.ignite-cp-step #page-header .page-header-headings h1 { font-size: 1.75rem; line-height: 1.25; }
+body.ignite-cp-step #page-header .page-context-header { flex-wrap: nowrap !important; }
+/* What kind of activity it is, in coloured lines. */
+body.ignite-cp .activityiconcontainer { --line: var(--cp-read); }
+body.ignite-cp .modtype_assign .activityiconcontainer,
+body.ignite-cp.path-mod-assign #page-header .activityiconcontainer,
+body.ignite-cp .modtype_forum .activityiconcontainer,
+body.ignite-cp.path-mod-forum #page-header .activityiconcontainer,
+body.ignite-cp .modtype_wiki .activityiconcontainer,
+body.ignite-cp.path-mod-wiki #page-header .activityiconcontainer,
+body.ignite-cp .modtype_workshop .activityiconcontainer,
+body.ignite-cp.path-mod-workshop #page-header .activityiconcontainer,
+body.ignite-cp .modtype_data .activityiconcontainer,
+body.ignite-cp.path-mod-data #page-header .activityiconcontainer { --line: var(--cp-write); }
+body.ignite-cp .modtype_quiz .activityiconcontainer,
+body.ignite-cp.path-mod-quiz #page-header .activityiconcontainer { --line: var(--cp-exam); }
+body.ignite-cp .modtype_quiz [data-activityname*="Practice"] .activityiconcontainer,
+body.ignite-cp.ignite-cp-practice.path-mod-quiz #page-header .activityiconcontainer { --line: var(--cp-read); }
+body.ignite-cp .modtype_assign .activityiconcontainer, body.ignite-cp.path-mod-assign #page-header .activityiconcontainer { --icon: url([[pix:mod_assign|monologo]]); }
+body.ignite-cp .modtype_forum .activityiconcontainer, body.ignite-cp.path-mod-forum #page-header .activityiconcontainer { --icon: url([[pix:mod_forum|monologo]]); }
+body.ignite-cp .modtype_wiki .activityiconcontainer, body.ignite-cp.path-mod-wiki #page-header .activityiconcontainer { --icon: url([[pix:mod_wiki|monologo]]); }
+body.ignite-cp .modtype_workshop .activityiconcontainer, body.ignite-cp.path-mod-workshop #page-header .activityiconcontainer { --icon: url([[pix:mod_workshop|monologo]]); }
+body.ignite-cp .modtype_data .activityiconcontainer, body.ignite-cp.path-mod-data #page-header .activityiconcontainer { --icon: url([[pix:mod_data|monologo]]); }
+body.ignite-cp .modtype_quiz .activityiconcontainer, body.ignite-cp.path-mod-quiz #page-header .activityiconcontainer { --icon: url([[pix:mod_quiz|monologo]]); }
+body.ignite-cp .modtype_book .activityiconcontainer, body.ignite-cp.path-mod-book #page-header .activityiconcontainer { --icon: url([[pix:mod_book|monologo]]); }
+body.ignite-cp .modtype_choice .activityiconcontainer, body.ignite-cp.path-mod-choice #page-header .activityiconcontainer { --icon: url([[pix:mod_choice|monologo]]); }
+body.ignite-cp .modtype_feedback .activityiconcontainer, body.ignite-cp.path-mod-feedback #page-header .activityiconcontainer { --icon: url([[pix:mod_feedback|monologo]]); }
+body.ignite-cp .modtype_folder .activityiconcontainer, body.ignite-cp.path-mod-folder #page-header .activityiconcontainer { --icon: url([[pix:mod_folder|monologo]]); }
+body.ignite-cp .modtype_glossary .activityiconcontainer, body.ignite-cp.path-mod-glossary #page-header .activityiconcontainer { --icon: url([[pix:mod_glossary|monologo]]); }
+body.ignite-cp .modtype_h5pactivity .activityiconcontainer, body.ignite-cp.path-mod-h5pactivity #page-header .activityiconcontainer { --icon: url([[pix:mod_h5pactivity|monologo]]); }
+body.ignite-cp .modtype_imscp .activityiconcontainer, body.ignite-cp.path-mod-imscp #page-header .activityiconcontainer { --icon: url([[pix:mod_imscp|monologo]]); }
+body.ignite-cp .modtype_lesson .activityiconcontainer, body.ignite-cp.path-mod-lesson #page-header .activityiconcontainer { --icon: url([[pix:mod_lesson|monologo]]); }
+body.ignite-cp .modtype_lti .activityiconcontainer, body.ignite-cp.path-mod-lti #page-header .activityiconcontainer { --icon: url([[pix:mod_lti|monologo]]); }
+body.ignite-cp .modtype_page .activityiconcontainer, body.ignite-cp.path-mod-page #page-header .activityiconcontainer { --icon: url([[pix:mod_page|monologo]]); }
+body.ignite-cp .modtype_resource .activityiconcontainer, body.ignite-cp.path-mod-resource #page-header .activityiconcontainer { --icon: url([[pix:mod_resource|monologo]]); }
+body.ignite-cp .modtype_scorm .activityiconcontainer, body.ignite-cp.path-mod-scorm #page-header .activityiconcontainer { --icon: url([[pix:mod_scorm|monologo]]); }
+body.ignite-cp .modtype_url .activityiconcontainer, body.ignite-cp.path-mod-url #page-header .activityiconcontainer { --icon: url([[pix:mod_url|monologo]]); }
+body.ignite-cp :is(.modtype_assign, .modtype_forum, .modtype_wiki, .modtype_workshop, .modtype_data, .modtype_quiz, .modtype_book, .modtype_choice, .modtype_feedback, .modtype_folder, .modtype_glossary, .modtype_h5pactivity, .modtype_imscp, .modtype_lesson, .modtype_lti, .modtype_page, .modtype_resource, .modtype_scorm, .modtype_url) .activityiconcontainer,
+body.ignite-cp:is(.path-mod-assign, .path-mod-forum, .path-mod-wiki, .path-mod-workshop, .path-mod-data, .path-mod-quiz, .path-mod-book, .path-mod-choice, .path-mod-feedback, .path-mod-folder, .path-mod-glossary, .path-mod-h5pactivity, .path-mod-imscp, .path-mod-lesson, .path-mod-lti, .path-mod-page, .path-mod-resource, .path-mod-scorm, .path-mod-url) #page-header .activityiconcontainer { position: relative; background: none !important; }
+body.ignite-cp :is(.modtype_assign, .modtype_forum, .modtype_wiki, .modtype_workshop, .modtype_data, .modtype_quiz, .modtype_book, .modtype_choice, .modtype_feedback, .modtype_folder, .modtype_glossary, .modtype_h5pactivity, .modtype_imscp, .modtype_lesson, .modtype_lti, .modtype_page, .modtype_resource, .modtype_scorm, .modtype_url) .activityiconcontainer img,
+body.ignite-cp:is(.path-mod-assign, .path-mod-forum, .path-mod-wiki, .path-mod-workshop, .path-mod-data, .path-mod-quiz, .path-mod-book, .path-mod-choice, .path-mod-feedback, .path-mod-folder, .path-mod-glossary, .path-mod-h5pactivity, .path-mod-imscp, .path-mod-lesson, .path-mod-lti, .path-mod-page, .path-mod-resource, .path-mod-scorm, .path-mod-url) #page-header .activityiconcontainer img { opacity: 0; }
+body.ignite-cp :is(.modtype_assign, .modtype_forum, .modtype_wiki, .modtype_workshop, .modtype_data, .modtype_quiz, .modtype_book, .modtype_choice, .modtype_feedback, .modtype_folder, .modtype_glossary, .modtype_h5pactivity, .modtype_imscp, .modtype_lesson, .modtype_lti, .modtype_page, .modtype_resource, .modtype_scorm, .modtype_url) .activityiconcontainer::after,
+body.ignite-cp:is(.path-mod-assign, .path-mod-forum, .path-mod-wiki, .path-mod-workshop, .path-mod-data, .path-mod-quiz, .path-mod-book, .path-mod-choice, .path-mod-feedback, .path-mod-folder, .path-mod-glossary, .path-mod-h5pactivity, .path-mod-imscp, .path-mod-lesson, .path-mod-lti, .path-mod-page, .path-mod-resource, .path-mod-scorm, .path-mod-url) #page-header .activityiconcontainer::after { content: ""; position: absolute; inset: 0; width: 28px; height: 28px; margin: auto; background: var(--line); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+body.ignite-cp-step #page-header .activityiconcontainer::after { width: 42px !important; height: 42px !important; }
+/* The course page: names in plain dark type, each on one line with its icon. */
+body.ignite-cp-course .course-content .sectionname a { text-decoration: none; }
+body.ignite-cp-course .course-content .activityname a { color: #1a1a2e; font-weight: 700; text-decoration: none; }
+body.ignite-cp-course .course-content .activity-item:hover .activityname a { text-decoration: underline; }
+body.ignite-cp-course .course-content .activity-grid { align-items: center; }
+body.ignite-cp-course .course-content .activity-grid > :is(.activity-icon, .activity-name-area) { align-self: center !important; margin-top: 0; margin-bottom: 0; }
+body.ignite-cp-course .course-content .activity-grid :is(.activitytitle, .activityname) { align-self: center; margin: 0; padding-top: 0; padding-bottom: 0; }
+html body.ignite-cp-course .course-content li.activity.ignite-cp__now .activity-item { border-radius: 12px; background: #fff0e2; }
+/* The live footer's "ignite-course-simple" block puts a word such as Read or Quiz on each activity, and a Next bar under it.
+   Here the coloured icon and the button say the same, so those two step aside; its cards, green for done, stay. */
+html.ics body.ignite-cp .ics-tag, html.ics body:has(#ignite-cp-nav) .ics-next { display: none; }
+html.ics body.ignite-cp .course-content li.activity.ics-step .activity-icon { display: flex !important; }
+/* A book ends on the same button as everything else, so its small arrows are left out. */
+body.ignite-cp-step.path-mod-book #mod_book-chaptersnavigation { display: none; }
+/* Assignments. */
+body.ignite-cp-step.path-mod-assign #region-main .activity-header .automatic-completion-conditions { display: none; }
+.ignite-cp__feedback { margin: 0 0 1.25rem; padding: 1.25rem; border: 1px solid #e9e4df; border-radius: 12px; }
+body.ignite-cp .ignite-cp__feedback > h3 { font-size: 1.25rem; }
+body.ignite-cp .ignite-cp__feedback .feedbacktable { padding: 0 !important; }
+/* The live footer's "ignite-sol-assign" block shows the feedback in full, in a box of its own: one box is enough. */
+body.ignite-cp .ignite-cp__feedback .isf-box { max-width: none; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+body.ignite-cp .ignite-cp__feedback .feedbacktable > .table-responsive > table { margin: 0; border: 0; }
+body.ignite-cp .ignite-cp__feedback .feedbacktable > .table-responsive > table > tbody > tr > :is(th, td) { display: block; width: auto; padding: 0; border: 0; background: none; box-shadow: none; }
+body.ignite-cp .ignite-cp__feedback .feedbacktable > .table-responsive > table > tbody > tr { display: block; margin-bottom: .75rem; border: 0; }
+body.ignite-cp-step #id_submissionheader .ftoggler { display: none !important; }
+body.ignite-cp-step.path-mod-assign #id_submissionheader .fitem.row > :is(.col-md-3, .col-md-9) { flex: 0 0 100%; width: 100%; max-width: 100%; }
+body.ignite-cp-step.path-mod-assign #id_submissionheader .col-form-label { padding-left: calc(var(--bs-gutter-x, 1.5rem) * .5) !important; }
+body.ignite-cp-step.path-mod-assign #id_submissionheader .col-form-label :is(label, p) { padding-left: 0; margin-left: 0; color: #1a1a2e; font-size: 1.125rem; font-weight: 800; }
+body.ignite-cp-step.path-mod-assign .filetypes-descriptions-intro, body.ignite-cp-step.path-mod-assign .form-filetypes-descriptions, body.ignite-cp-step.path-mod-assign .form-filetypes-descriptions ul { display: inline; width: auto !important; margin: 0; }
+body.ignite-cp-step.path-mod-assign .form-filetypes-descriptions li { display: inline; font-size: 0; }
+body.ignite-cp-step.path-mod-assign .form-filetypes-descriptions li small { margin-right: .4rem; font-size: 1rem; }
+body.ignite-cp-step.path-mod-assign .felement[data-fieldtype="filemanager"] { display: block !important; }
+body.ignite-cp-step.path-mod-assign .fp-restrictions { text-align: start; }
+body.ignite-cp-step.path-mod-assign #fgroup_id_buttonar > .col-md-3 { display: none; }
+body.ignite-cp-step.path-mod-assign :is(.ignite-cp__box, .ignite-cp__nav) .btn, body.ignite-cp-step.path-mod-assign #id_submitbutton, body.ignite-cp-step .quizstartbuttondiv .btn { text-transform: capitalize; }
+body.ignite-cp-step.path-mod-assign .ignite-cp__nav form { margin: 0; }
+@media (min-width: 768px) {
+    /* Tabs start under the title and not in a narrower column of their own. */
+    body.ignite-cp .secondary-navigation .nav-tabs { max-width: none; margin-left: 0; margin-right: 0; }
+    body.ignite-cp .secondary-navigation .nav-tabs .nav-link { margin-right: 2rem; padding-left: 0; padding-right: 0; }
+    body.ignite-cp-step.path-mod-book #region-main .activity-header { max-width: none; margin: 1rem 15px 0; }
+    body.ignite-cp-step.path-mod-book #region-main .book_content { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
+}
+@media (max-width: 767px) {
+    .ignite-cp__box { flex-direction: column; align-items: stretch; }
+    .ignite-cp__box > div:first-child { flex: none; }
+    .ignite-cp__buttons { max-width: none; }
+    .ignite-cp__box :is(.btn, form, .singlebutton, .d-flex > div) { width: 100%; }
+    .ignite-cp__nav { flex-direction: column-reverse; align-items: stretch; text-align: center; }
+    .ignite-cp__nav .btn { width: 100%; text-align: center; }
+    .ignite-cp__on { text-align: center; }
+    .ignite-cp__count { font-size: .875rem; }
+    body.ignite-cp-step #page-header .page-header-image { display: none; }
+    body.ignite-cp-step #page-header .page-header-headings h1 { font-size: 1.375rem; overflow-wrap: break-word; word-break: normal; }
+    body.ignite-cp-step #page-header .d-flex.align-items-center { flex-wrap: wrap; }
+    body.ignite-cp-step #page-header .header-actions-container { margin-left: 0 !important; }
+    body.ignite-cp-step #page-header .d-flex > .me-auto { flex: 1 1 100%; }
+}
