@@ -27,8 +27,8 @@
 .ignite-comments .ignite-comments-face { display: grid; place-items: center; width: 40px; height: 40px; overflow: hidden; border-radius: 50%; background: var(--ic-line); color: var(--ic-ink);
     font-size: .9375rem; font-weight: 700; line-height: 1; object-fit: cover; }
 .ignite-comments .ignite-comments-reply .ignite-comments-face, .ignite-comments .ignite-comments-form-reply .ignite-comments-face { width: 32px; height: 32px; font-size: .8125rem; }
-/* Sol's own picture is taller than it is wide: the whole flame shows, on cream. */
-.ignite-comments .ignite-comments-face.ignite-comments-sol { padding: 3px; background: var(--ic-cream); object-fit: contain; }
+/* Sol's own picture is the whole flame, with no circle around it. */
+.ignite-comments .ignite-comments-face.ignite-comments-sol { border-radius: 0; background: none; object-fit: contain; }
 /* Changing a comment: the box takes the place of its words, beside the picture that is already there. */
 .ignite-comments .ignite-comments-form-edit { display: block; margin-top: .375rem; }
 .ignite-comments .ignite-comments-field { padding: .625rem .625rem .625rem 1rem; border: 1.5px solid var(--ic-edge); border-radius: 14px; background: #fff; }

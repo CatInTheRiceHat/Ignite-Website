@@ -66,6 +66,14 @@
     var heading = document.querySelector('.page-header-headings h1');
     if (heading && data.text.title) { heading.textContent = data.text.title; }
     var boxes = Array.prototype.slice.call(document.querySelectorAll('.coursebox[data-courseid]'));
+    // Moodle also lists hidden courses, which have no facts, for staff. Here they see the same list as students. A search still finds them.
+    if (document.body.id !== 'page-course-search') {
+        boxes = boxes.filter(function (box) {
+            var known = !!data.facts[box.getAttribute('data-courseid')];
+            if (!known) { box.parentNode.removeChild(box); }
+            return known;
+        });
+    }
     if (!boxes.length) { return; }
     var state = {audience: '', topic: ''};
 

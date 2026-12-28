@@ -92,6 +92,7 @@ if (has_capability('local/ignite_sol:viewlogs', context_system::instance())) {
     $count = static fn(string $what): string => empty($waiting[$what]) ? '' : " ($waiting[$what])";
     $ADMIN->add('root', new admin_category('local_ignite_sol_panel', $name('panel')), 'users');
     $ADMIN->add('local_ignite_sol_panel', $link('comments', $name('queue_comments') . $count('comments'), '/local/ignite_sol/queue.php?show=comments'));
+    $ADMIN->add('local_ignite_sol_panel', $link('aboutai', $name('queue_aboutai') . $count('aboutai'), '/local/ignite_sol/queue.php?show=aboutai'));
     $ADMIN->add('local_ignite_sol_panel', $link('assignments', $name('queue_assignments') . $count('assignments'), '/local/ignite_sol/queue.php?show=assignments'));
     $ADMIN->add('local_ignite_sol_panel', $link('ai', $name('queue_ai') . $count('ai'), '/local/ignite_sol/queue.php?show=ai'));
     if (class_exists(\local_ignite_forum\guard::class)) {

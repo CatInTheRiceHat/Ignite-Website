@@ -60,15 +60,17 @@ final class answering {
         }
         $result = ['verdict' => $reply['verdict'], 'note' => '', 'feedback' => '', 'checks' => $work->checks + 1, 'reply' => $reply,
             'concern' => $reply['concern']];
+        // Staff gather what students dislike about Sol and AI. The comment stays up, and Sol still answers it if it asks something.
+        $unhappy = !empty($reply['aboutai']);
         if ($reply['verdict'] === 'skip') {
-            return $result;
+            return $unhappy ? work::person(work::ABOUT_AI, $result) : $result;
         }
         // A problem or a suggestion that asks nothing comes without words: a person is told, and nothing is posted.
         if ($reply['answer'] !== '') {
             \local_ignite_comments\thread::answer((int)$comment->id, $reply['answer']);
             $result['feedback'] = $reply['answer'];
         }
-        return $reply['verdict'] === 'person' ? work::person('help', $result) : $result;
+        return $unhappy ? work::person(work::ABOUT_AI, $result) : ($reply['verdict'] === 'person' ? work::person('help', $result) : $result);
     }
 
     /** The talk around a comment, the newest part of it when it is long, each comment on lines of its own. */

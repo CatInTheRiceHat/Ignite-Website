@@ -807,7 +807,7 @@ namespace {
     check('Sol answers in the thread of the comment', thread::answer($q, "It goes between the things you print.\r\n") && thread::answer($other, 'See above.'));
     $seen = threads(451)[0]['replies'];
     check('with its own name and picture, and no writer', array_column($seen, 'author') === ['Bilal Aziz', 'Sol', 'Sol'] && $seen[1]['solto'] === $q && $seen[2]['solto'] === $other
-        && $seen[1]['content'] === 'It goes between the things you print.' && str_contains($seen[1]['picture'], 'local_ignite_sol/sol') && $seen[1]['staff'] === false && $seen[1]['tag'] === '');
+        && $seen[1]['content'] === 'It goes between the things you print.' && str_contains($seen[1]['picture'], 'local_ignite_sol/face') && $seen[1]['staff'] === false && $seen[1]['tag'] === '');
     check('students can upvote it, and only staff can delete it', $seen[1]['canvote'] && !$seen[1]['candelete'] && !$seen[1]['canedit'] && !$seen[1]['mine']
         && call(vote::class, $seen[1]['id'], true)['votes'] === 1);
     $heard = call(states::class, at(451)->id, [$q]);
@@ -1026,7 +1026,7 @@ namespace {
     check('a comment cannot break out of the page\'s data', $data['first']['threads'][0]['content'] === $risky);
     check('the first comments have the shape the page script loads later', fit(load::execute_returns(), $data['first'], 'first') === $data['first']);
     check('a student is told that Sol reads comments first', $data['checked'] === true && $data['canpost'] === true && $data['manage'] === false
-        && $data['queue'] === '' && str_contains($data['sol'], 'local_ignite_sol/sol') && $data['contextid'] === 7451 && $data['max'] === 2000
+        && $data['queue'] === '' && str_contains($data['sol'], 'local_ignite_sol/face') && $data['contextid'] === 7451 && $data['max'] === 2000
         && $data['me'] === ['picture' => '', 'initials' => 'AK'] && $data['sesskey'] === 'testsesskey' && abs($data['now'] - time()) < 5);
     check('every word arrives filled in', array_keys($data['text']) === panel::TEXT && !str_contains(implode(' ', $data['text']), '{$a}')
         && str_contains($data['text']['error_toolong'], '2000'));

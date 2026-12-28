@@ -40,7 +40,7 @@ final class panel {
                 'max' => thread::MAX,
                 'now' => time(),
                 'me' => ['picture' => (int)$USER->picture > 0 ? thread::picture($USER) : '', 'initials' => \core_user::get_initials($USER)],
-                'sol' => $sol ? $OUTPUT->image_url('sol', 'local_ignite_sol')->out(false) : '',
+                'sol' => $sol ? $OUTPUT->image_url('face', 'local_ignite_sol')->out(false) : '',
                 // Where staff settle what Sol kept back or could not check.
                 'queue' => $manage && $sol && has_capability('local/ignite_sol:viewlogs', \context_system::instance())
                     ? (new \moodle_url('/local/ignite_sol/queue.php'))->out(false) : '',

@@ -200,7 +200,7 @@ final class thread {
                 'reason' => $row->state === 'hidden' ? (string)$row->reason : '',
                 'author' => $gone ? '' : ($sol ? get_string('sol', 'local_ignite_comments') : ($author ? fullname($author) : get_string('someone', 'local_ignite_comments'))),
                 // Someone with no picture of their own gets their initials, as in the rest of the site.
-                'picture' => $sol ? $OUTPUT->image_url('sol', 'local_ignite_sol')->out(false)
+                'picture' => $sol ? $OUTPUT->image_url('face', 'local_ignite_sol')->out(false)
                     : (!$gone && $author && (int)$author->picture > 0 ? self::picture($author) : ''),
                 'initials' => !$gone && $author ? \core_user::get_initials($author) : '',
                 // The team tag: for staff of this activity when they wrote it, and for course developers wherever they write.

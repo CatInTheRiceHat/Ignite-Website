@@ -34,7 +34,9 @@ if (!$total) {
         $student = s(fullname($row));
         $work = format_string($row->name, true, ['context' => context_module::instance($row->cmid)]);
         $place = html_writer::tag('strong', $work) . html_writer::empty_tag('br') . s($courses[$row->course]);
-        if ((int)$row->grader > 0) {
+        if ($row->solnote === \local_ignite_sol\work::ASKED) {
+            $place .= html_writer::div($name('marking_asked'), 'small text-muted');
+        } else if ((int)$row->grader > 0) {
             $place .= html_writer::div($name($row->timemodified >= $row->replied ? 'marking_again' : 'marking_sol'), 'small text-muted');
         }
         $table->data[] = [userdate($row->timemodified, get_string('strftimedatetimeshort', 'langconfig')),

@@ -454,6 +454,9 @@ namespace {
     }
     /** Stand-in for Moodle's assignment: the calls Sol makes, with the rules Moodle applies to them. */
     final class assign {
+        public function get_course_module(): stdClass {
+            return (object)['id' => 482];
+        }
         public static bool $locked = false;
         public static array $notified = [];
         public function __construct(private context_module $context, private cm_info $cm, private stdClass $course) {
@@ -961,6 +964,34 @@ namespace {
     service(['verdict' => 'complete', 'feedback' => $feedback]);
     $row = run_last();
     check('a later complete gives the mark', $row->verdict === 'complete' && (float)$DB->get_field('assign_grades', 'grade', ['userid' => 5]) === 100.0);
+
+    // 11b. A student who wants a person instead of Sol.
+    reset_world();
+    work::submitted(hand_in([], '<p>' . SHARED . '</p>'));
+    service(['verdict' => 'revise', 'feedback' => $feedback]);
+    check('nobody can ask for a person before Sol has checked the work', !work::ask($DB->get_record('local_ignite_sol_work', ['kind' => 'assign'])));
+    $row = run_last();
+    $told = static fn(): string => (string)$DB->get_field('assignfeedback_comments', 'commenttext', ['grade' => $DB->get_record('assign_grades', ['userid' => 5])->id]);
+    check('work to revise has a button to ask for a person', str_contains($told(), $string['ask']) && str_contains($told(), '/local/ignite_sol/person.php?id=482'));
+    $sent = [];
+    unset($config['reviewnotice']);
+    check('pressing it hands the work to staff, who are told why', work::ask($row) && work_row((int)$row->id)->state === 'review' && work_row((int)$row->id)->note === 'asked'
+        && work_row((int)$row->id)->feedback === $row->feedback && count($sent) === 1 && $sent[0]->name === 'review' && str_contains($sent[0]->fullmessage, $string['note_asked']));
+    check('once is enough', !work::ask(work_row((int)$row->id)) && count($sent) === 1);
+    \core\task\manager::$queued = [];
+    work::submitted(hand_in([], '<p>' . SHARED . ' fixed</p>'));
+    check('what the student hands in next goes to the person and not to Sol', work_row((int)$row->id)->state === 'review' && \core\task\manager::$queued === []);
+    $USER = (object)['id' => 6, 'country' => 'US'];
+    work::decide(work_row((int)$row->id), false);
+    check('staff clear it as they do the rest', work_row((int)$row->id)->state === 'done' && !work::askable(work_row((int)$row->id)));
+    $USER = (object)['id' => 2, 'country' => ''];
+    work::submitted(hand_in([], '<p>' . SHARED . ' fixed again</p>'));
+    check('and later work still goes to a person', work_row((int)$row->id)->state === 'review' && (int)work_row((int)$row->id)->decidedby === 0 && \core\task\manager::$queued === []);
+    work::again(work_row((int)$row->id));
+    service(['verdict' => 'complete', 'feedback' => $feedback]);
+    $row = run_last();
+    check('unless staff send it back to Sol', $row->state === 'done' && $row->verdict === 'complete');
+    check('complete work has no such button, only where to find a person', !str_contains($told(), 'person.php') && str_contains($told(), $string['ui_person']) && !work::askable($row));
 
     // 12. Handed-in work: the cases where Sol must not decide.
     reset_world();
@@ -1672,6 +1703,33 @@ namespace {
     $row = run_last();
     check('a thank-you gets no reply', !isset($talk::$answers[913]) && $row->state === 'done' && $row->verdict === 'skip');
 
+    // A comment that is unhappy with Sol or AI is gathered for staff.
+    reset_world();
+    $talk::$answers = [];
+    $comment(920, 'Why are you answering? Let others talk.')->state = 'visible';
+    work::queue('answer', 920, 5, 11, 481);
+    service(['verdict' => 'skip', 'aboutAi' => true]);
+    $row = run_last();
+    check('a complaint about AI waits in its list, with no reply and no notice', $row->state === 'review' && $row->note === work::ABOUT_AI && $row->verdict === 'skip'
+        && !isset($talk::$answers[920]) && $sent === []);
+    check('and classmates still see it', $DB->get_field('local_ignite_comments', 'state', ['id' => 920]) === 'visible');
+    $USER = (object)['id' => 6, 'country' => 'US'];
+    work::decide($row, false);
+    check('it can still be found once it is dealt with', work_row((int)$row->id)->state === 'done' && work_row((int)$row->id)->note === work::ABOUT_AI
+        && $DB->get_field('local_ignite_comments', 'state', ['id' => 920]) === 'visible');
+    $USER = (object)['id' => 2, 'country' => ''];
+    $comment(921, 'I hate this AI. What is a boundary?')->state = 'visible';
+    work::queue('answer', 921, 5, 11, 481);
+    service(['verdict' => 'answer', 'answer' => 'A boundary is a limit you set.', 'aboutAi' => true]);
+    $row = run_last();
+    check('one that also asks something is answered and gathered', $row->state === 'review' && $row->note === work::ABOUT_AI && isset($talk::$answers[921]) && $sent === []);
+    $comment(922, 'The AI marked me wrong, fix my mark')->state = 'visible';
+    work::queue('answer', 922, 5, 11, 481);
+    service(['verdict' => 'person', 'aboutAi' => true]);
+    $row = run_last();
+    check('one that needs a person is gathered, and staff are told', $row->state === 'review' && $row->note === work::ABOUT_AI && count($sent) === 1
+        && str_contains($sent[0]->fullmessage, $string['note_aboutai']));
+
     // Comments Sol leaves alone.
     reset_world();
     $talk::$answers = [];
@@ -1830,7 +1888,8 @@ namespace {
     // The Sol tab and the queue sort what waits for a person into assignments and everything written for others to read.
     $both = \local_ignite_sol\work::attention();
     check('the lists for comments and assignments are the "Needs a Person" list, split in two',
-        str_starts_with(\local_ignite_sol\work::attention('assignments'), "$both AND w.kind = 'assign' AND NOT (") && str_ends_with(\local_ignite_sol\work::attention('ai'), "w.note = 'ai')") && \local_ignite_sol\work::attention('comments') === "$both AND w.kind <> 'assign'"
+        str_starts_with(\local_ignite_sol\work::attention('assignments'), "$both AND w.kind = 'assign' AND NOT (") && str_ends_with(\local_ignite_sol\work::attention('ai'), "w.note = 'ai')") && \local_ignite_sol\work::attention('comments') === "$both AND w.kind <> 'assign' AND w.note <> 'aboutai'"
+        && \local_ignite_sol\work::attention('aboutai') === "$both AND w.note = 'aboutai'"
         && \local_ignite_sol\work::attention('attention') === $both);
 
     // Labels that pages build from a name: a missing one shows as a warning on a staff page.
@@ -1839,12 +1898,12 @@ namespace {
         array_map(static fn($key) => 'ui_' . $key, \local_ignite_sol\panel::TEXT),
         array_map(static fn($key) => 'missing_' . $key, ['backend', 'courses', 'cohort', 'lead', 'help', 'timedposts']),
         array_map(static fn($key) => 'note_' . $key, ['service', 'budget', 'off', 'unreadable', 'refused', 'concern', 'unsure', 'second',
-            'setup', 'locked', 'files', 'onepost', 'closed', 'gone', 'marked', 'help', 'answered', 'hidden', 'ai']),
+            'setup', 'locked', 'files', 'onepost', 'closed', 'gone', 'marked', 'help', 'answered', 'hidden', 'ai', 'asked', 'aboutai']),
         ['state_queued', 'state_review', 'state_done', 'verdict_complete', 'verdict_revise', 'verdict_approve', 'verdict_answer', 'verdict_person', 'verdict_skip',
             'kind_assign', 'kind_forum', 'kind_comment', 'kind_answer', 'kind_spark'],
-        ['queue_attention', 'queue_comments', 'queue_assignments', 'queue_ai', 'queue_all', 'panel', 'panel_campfire', 'panel_all', 'panel_more', 'panel_settings',
+        ['queue_attention', 'queue_comments', 'queue_assignments', 'queue_ai', 'queue_aboutai', 'queue_aboutai_intro', 'queue_all', 'panel', 'panel_campfire', 'panel_all', 'panel_more', 'panel_settings',
             'teachers', 'marking', 'marking_intro', 'marking_courses', 'marking_everything', 'marking_none', 'marking_when', 'marking_work',
-            'marking_open', 'marking_sol', 'marking_again']);
+            'marking_open', 'marking_sol', 'marking_again', 'marking_asked', 'ask', 'ask_what', 'ask_first', 'ask_yes', 'ask_no', 'ask_done', 'ask_none']);
     $absent = array_values(array_filter($needed, static fn($key) => !isset($string[$key])));
     check('every label a page asks for by name exists' . ($absent ? ' (missing: ' . implode(', ', $absent) . ')' : ''), $absent === []);
 

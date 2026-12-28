@@ -160,8 +160,11 @@ final class grading {
             . 'marked for grades 4–5 are not for them. A part the assignment itself calls optional stays optional.';
     }
 
-    /** What the student reads in the assignment's feedback. Every word of Sol's is escaped. */
-    public static function html(string $verdict, array $feedback, string $human, bool $second): string {
+    /**
+     * What the student reads in the assignment's feedback. Every word of Sol's is escaped. $ask is the page where they can
+     * have a person grade the work instead: work to revise gets a button to it, until a person is looking anyway.
+     */
+    public static function html(string $verdict, array $feedback, string $human, bool $second, string $ask = ''): string {
         $name = static fn(string $key): string => s(get_string($key, 'local_ignite_sol'));
         $part = static fn(string $title, string $body): string => trim($body) === '' ? ''
             : '<p dir="auto"><strong>' . $title . '</strong><br>' . nl2br(s(trim($body))) . '</p>';
@@ -171,7 +174,9 @@ final class grading {
             . $part($name($verdict === 'complete' ? 'ui_improve' : 'grade_fix'), $feedback['improve'])
             . $part($name('ui_question'), $feedback['question'])
             . ($second ? '<p>' . $name('grade_second') . '</p>' : '')
-            . '<p>' . $name('grade_note') . ' <a href="' . s($human) . '">' . $name('ui_person') . '</a></p>';
+            . ($verdict === 'revise' && !$second && $ask !== ''
+                ? '<p>' . $name('grade_ai') . '</p><p><a class="btn btn-primary" href="' . s($ask) . '">' . $name('ask') . '</a></p>'
+                : '<p>' . $name('grade_note') . ' <a href="' . s($human) . '">' . $name('ui_person') . '</a></p>');
     }
 
     /** Everything the student handed in: typed text, comments on their own submission, and files. */
@@ -249,7 +254,9 @@ final class grading {
         // Complete work gets full marks, and work that cannot be read a 0. Work to revise gets feedback and no mark, so
         // nothing counts against the student, and an earlier 0 goes.
         $grade = self::save($assign, $submission, $verdict === 'complete' ? (float)$assign->get_instance()->grade : ($unread ? 0 : -1),
-            self::html($verdict, $feedback, help::human(), $second), $verdict === 'revise' && !$second);
+            self::html($verdict, $feedback, help::human(), $second,
+                (new \moodle_url('/local/ignite_sol/person.php', ['id' => $assign->get_course_module()->id]))->out(false)),
+            $verdict === 'revise' && !$second);
         // Moodle then sends its own "feedback is ready" notice. Work to revise gets Sol's notice instead, which says what to do next.
         if ($verdict === 'complete') {
             $assign->notify_grade_modified($grade, true);

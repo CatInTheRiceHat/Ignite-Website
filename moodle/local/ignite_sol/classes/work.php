@@ -15,6 +15,10 @@ final class work {
     public const TRIES = 4;
     /** Why Sol gave a 0: it could not read the work, or the link was not shared. */
     public const UNREAD = ['unreadable', 'closed'];
+    /** The student wants a person to grade the work, so Sol leaves it alone. */
+    public const ASKED = 'asked';
+    /** A comment that is unhappy with Sol or with AI. These have a list of their own, which keeps them once they are dealt with. */
+    public const ABOUT_AI = 'aboutai';
     /** Work held with proof of AI, as a condition on {local_ignite_sol_work} w. It has a list of its own. */
     private const AI = "(w.kind = 'assign' AND w.state = 'review' AND w.note = 'ai')";
     /** Seconds to wait before each further try. */
@@ -24,26 +28,26 @@ final class work {
      * What waits for a person, as a condition on {local_ignite_sol_work} w: what Sol could not settle, the posts it kept
      * hidden and anything it flagged as a worry, until a staff member has dealt with them.
      *
-     * @param string $which 'ai' (work held with proof of AI), 'assignments' (the other work), 'comments' (everything written for
-     *     others to read) or '' for all of it
+     * @param string $which 'ai' (work held with proof of AI), 'assignments' (the other work), 'aboutai' (comments unhappy with Sol or
+     *     AI), 'comments' (everything else written for others to read) or '' for all of it
      */
     public static function attention(string $which = ''): string {
         return "(w.state = 'review' OR (w.state = 'done' AND w.decidedby = 0 AND w.kind <> 'spark'"
             . " AND ((w.kind IN ('forum', 'comment') AND w.verdict = 'revise') OR w.concern <> 'none')))"
             . (['ai' => ' AND ' . self::AI, 'assignments' => " AND w.kind = 'assign' AND NOT " . self::AI,
-                'comments' => " AND w.kind <> 'assign'"][$which] ?? '');
+                'aboutai' => " AND w.note = 'aboutai'", 'comments' => " AND w.kind <> 'assign' AND w.note <> 'aboutai'"][$which] ?? '');
     }
 
-    /** How many assignments, how many with proof of AI, and how many comments and posts wait for a person. */
+    /** How many assignments, how many with proof of AI, how many comments unhappy with AI, and how many other comments and posts wait for a person. */
     public static function waiting(): array {
         global $DB;
         static $found = null;
         if ($found === null) {
-            $what = 'CASE WHEN ' . self::AI . " THEN 'ai' WHEN w.kind = 'assign' THEN 'assignments' ELSE 'comments' END";
+            $what = 'CASE WHEN ' . self::AI . " THEN 'ai' WHEN w.kind = 'assign' THEN 'assignments' WHEN w.note = 'aboutai' THEN 'aboutai' ELSE 'comments' END";
             $rows = $DB->get_records_sql_menu("SELECT $what AS what, COUNT(1)
                   FROM {local_ignite_sol_work} w WHERE " . self::attention() . " GROUP BY $what");
             $found = ['comments' => (int)($rows['comments'] ?? 0), 'assignments' => (int)($rows['assignments'] ?? 0),
-                'ai' => (int)($rows['ai'] ?? 0)];
+                'ai' => (int)($rows['ai'] ?? 0), 'aboutai' => (int)($rows['aboutai'] ?? 0)];
         }
         return $found;
     }
@@ -95,6 +99,11 @@ final class work {
         $now = time();
         $work = $DB->get_record('local_ignite_sol_work', ['kind' => $kind, 'itemid' => $itemid]);
         if ($work) {
+            if ($kind === 'assign' && $work->note === self::ASKED) {
+                // The student asked for a person, so what they hand in next goes to one too.
+                self::settle($work, self::person(self::ASKED, ['decidedby' => 0]));
+                return;
+            }
             // A check that is still waiting reads the newest version. Work Sol has marked complete is not marked again.
             if ($work->state === 'queued' || ($kind === 'assign' && $work->verdict === 'complete')) {
                 return;
@@ -176,6 +185,20 @@ final class work {
         return ['state' => 'review', 'note' => $note] + $with;
     }
 
+    /** Whether a student can ask for a person: Sol has asked them for changes, and nobody else has looked at the work yet. */
+    public static function askable(?\stdClass $work): bool {
+        return $work && $work->kind === 'assign' && $work->state === 'done' && $work->verdict === 'revise' && !(int)$work->decidedby;
+    }
+
+    /** A student wants a person to grade their work instead of Sol. It waits with staff, who are told. */
+    public static function ask(\stdClass $work): bool {
+        if (!self::askable($work)) {
+            return false;
+        }
+        self::settle($work, self::person(self::ASKED));
+        return true;
+    }
+
     /** Record a check's result, and tell staff when a person is needed. */
     public static function settle(\stdClass $work, array $result): void {
         global $DB;
@@ -200,7 +223,8 @@ final class work {
         $DB->update_record('local_ignite_sol_work', (object)$row);
         if ($result['state'] === 'queued') {
             self::schedule((int)$work->id, $work->kind, (int)$work->cmid);
-        } else if ($result['state'] === 'review') {
+        } else if ($result['state'] === 'review' && (($result['note'] ?? '') !== self::ABOUT_AI || ($result['verdict'] ?? '') === 'person')) {
+            // A comment that is only unhappy with AI waits in its list without a notice: nobody has to act on it.
             alerts::review((int)$work->id, $work->kind, (int)$work->courseid, (string)($result['note'] ?? ''));
         }
     }

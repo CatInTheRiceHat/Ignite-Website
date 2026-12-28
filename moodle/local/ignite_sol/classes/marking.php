@@ -37,12 +37,12 @@ final class marking {
         [$from, $params] = self::from($courseids);
         $names = \core_user\fields::for_name()->get_sql('u', false, '', '', false)->selects;
         return $DB->get_records_sql("SELECT s.id, s.userid, s.timemodified, a.course, a.name, cm.id AS cmid, g.grader,
-            g.timemodified AS replied, $names $from ORDER BY s.timemodified, s.id", $params, $offset, $limit);
+            g.timemodified AS replied, CASE WHEN w.state = 'review' THEN w.note ELSE '' END AS solnote, $names $from ORDER BY s.timemodified, s.id", $params, $offset, $limit);
     }
 
     /**
      * Work waits when nobody has replied to it, when it was handed in again after the last reply, or when the only reply is
-     * Sol asking for changes. A teacher's reply without a mark counts as a reply: then it is the student's turn.
+     * Sol asking for changes, or when the student has asked for a person since the last reply. A teacher's reply without a mark counts as a reply: then it is the student's turn.
      */
     private static function from(array $courseids): array {
         global $DB;
@@ -61,7 +61,8 @@ final class marking {
                   AND NOT EXISTS (SELECT 1 FROM {role_assignments} ra JOIN {role} r ON r.id = ra.roleid
                                WHERE ra.userid = s.userid AND ra.contextid = x.id AND r.archetype IN ('teacher', 'editingteacher'))
                   AND (g.id IS NULL OR g.grade IS NULL OR g.grader < 1 OR s.timemodified >= g.timemodified
-                       OR (g.grade < 0 AND w.state = 'done' AND w.verdict = 'revise' AND w.decidedby = 0 AND g.timemodified <= w.timemodified))",
+                       OR (g.grade < 0 AND w.state = 'done' AND w.verdict = 'revise' AND w.decidedby = 0 AND g.timemodified <= w.timemodified)
+                       OR (w.state = 'review' AND w.note = '" . work::ASKED . "' AND g.timemodified <= w.timemodified))",
             $params];
     }
 }

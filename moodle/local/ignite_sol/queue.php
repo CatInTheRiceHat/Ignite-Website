@@ -40,10 +40,10 @@ if ($action !== '' && data_submitted() && confirm_sesskey()) {
 }
 
 echo $OUTPUT->header();
-echo html_writer::tag('p', $name('queue_intro'));
+echo html_writer::tag('p', $name($show === 'aboutai' && !$id ? 'queue_aboutai_intro' : 'queue_intro'));
 $tabs = [];
 $waiting = \local_ignite_sol\work::waiting();
-foreach (['attention' => array_sum($waiting), 'comments' => $waiting['comments'], 'assignments' => $waiting['assignments'],
+foreach (['attention' => array_sum($waiting), 'aboutai' => $waiting['aboutai'], 'comments' => $waiting['comments'], 'assignments' => $waiting['assignments'],
         'ai' => $waiting['ai'], 'all' => 0] as $key => $count) {
     $label = $name('queue_' . $key) . ($count ? " ($count)" : '');
     $tabs[] = $show === $key && !$id ? html_writer::tag('strong', $label)
@@ -52,7 +52,9 @@ foreach (['attention' => array_sum($waiting), 'comments' => $waiting['comments']
 $tabs[] = html_writer::link(new moodle_url('/local/ignite_sol/logs.php'), $name('logs'));
 echo html_writer::tag('p', implode(' · ', $tabs));
 
-$where = $id ? 'w.id = :id' : ($show === 'all' ? '1 = 1' : \local_ignite_sol\work::attention($show));
+$where = $id ? 'w.id = :id' : ($show === 'all' ? '1 = 1'
+    // This list is for gathering, so it keeps what has been dealt with.
+    : ($show === 'aboutai' ? "w.note = 'aboutai'" : \local_ignite_sol\work::attention($show)));
 $params = $id ? ['id' => $id] : [];
 $from = "FROM {local_ignite_sol_work} w LEFT JOIN {user} u ON u.id = w.userid LEFT JOIN {course} c ON c.id = w.courseid WHERE $where";
 $total = $DB->count_records_sql("SELECT COUNT(1) $from", $params);

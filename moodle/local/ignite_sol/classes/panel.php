@@ -51,7 +51,7 @@ final class panel {
             'hassubmission' => $assignment && place::submission((int)$PAGE->cm->instance, (int)$USER->id) !== '',
             'remaining' => limits::remaining((int)$USER->id),
             'limits' => array_intersect_key(client::LIMITS, array_flip(['message', 'selection', 'draft'])),
-            'mascot' => $OUTPUT->image_url('sol', 'local_ignite_sol')->out(false),
+            'mascot' => $OUTPUT->image_url('face', 'local_ignite_sol')->out(false),
             // Sol moving, for the button. Small enough for phones: the website's own file is forty times the size.
             'idle' => $OUTPUT->image_url('idle', 'local_ignite_sol')->out(false),
             'human' => help::human(),
