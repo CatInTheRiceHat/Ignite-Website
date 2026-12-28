@@ -1664,7 +1664,8 @@ namespace {
     work::queue('answer', 912, 5, 11, 481);
     service(['verdict' => 'person']);
     run_last();
-    check('with no words from the service Sol still tells the student a person will look', $talk::$answers[912] === $string['answer_person']);
+    check('a problem that asks nothing gets no reply, and still goes to a person', !isset($talk::$answers[912]) && work_row((int)$DB->get_field('local_ignite_sol_work', 'id', ['kind' => 'answer', 'itemid' => 912]))->state === 'review'
+        && work_row((int)$DB->get_field('local_ignite_sol_work', 'id', ['kind' => 'answer', 'itemid' => 912]))->feedback === '');
     $comment(913, 'ok thanks', 912)->state = 'visible';
     work::queue('answer', 913, 5, 11, 481);
     service(['verdict' => 'skip']);

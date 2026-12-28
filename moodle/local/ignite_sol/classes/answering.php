@@ -6,8 +6,8 @@ namespace local_ignite_sol;
 defined('MOODLE_INTERNAL') || die();
 
 /**
- * Sol answers the comments students write under an activity (the Ignite comments plugin), once it has checked them and
- * classmates can see them. What needs a person at Ignite goes to the Sol Work Queue, and staff are told, as with
+ * Sol answers the questions students ask in comments under an activity (the Ignite comments plugin), once it has checked
+ * them and classmates can see them. A comment that asks nothing gets no reply. What needs a person at Ignite goes to the Sol Work Queue, and staff are told, as with
  * handed-in work. Comments by staff and course developers are left alone.
  */
 final class answering {
@@ -63,10 +63,11 @@ final class answering {
         if ($reply['verdict'] === 'skip') {
             return $result;
         }
-        $words = $reply['answer'] !== '' ? $reply['answer'] : get_string('answer_person', 'local_ignite_sol');
-        \local_ignite_comments\thread::answer((int)$comment->id, $words);
-        $result['feedback'] = $words;
-        // The student has read that a person will look, so a person is told.
+        // A problem or a suggestion that asks nothing comes without words: a person is told, and nothing is posted.
+        if ($reply['answer'] !== '') {
+            \local_ignite_comments\thread::answer((int)$comment->id, $reply['answer']);
+            $result['feedback'] = $reply['answer'];
+        }
         return $reply['verdict'] === 'person' ? work::person('help', $result) : $result;
     }
 
