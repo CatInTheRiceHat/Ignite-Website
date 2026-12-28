@@ -15,9 +15,10 @@ const groups = navSections.map((section) => ({
 const Footer = () => {
   const onEnrollPage = useLocation().pathname.replace(/\/+$/, '') === ENROLL_PATH;
 
+  // On laptop-height windows the footer ends just short of the menu, which left a thin line of the page showing. The extra 2px tuck under the menu.
   return (
-    <footer className="relative overflow-hidden bg-[var(--primary-orange)] text-white shadow-[0_-16px_40px_rgba(240,123,42,0.12)]">
-      <div className="relative z-10 max-w-7xl mx-auto px-4 py-14 md:py-20">
+    <footer className="relative flex flex-col justify-center overflow-hidden lg:[@media(max-height:900px)]:min-h-[calc(100dvh-9rem+2px)] bg-[var(--primary-orange)] text-white shadow-[0_-16px_40px_rgba(240,123,42,0.12)]">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 py-14 md:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
           <div className="max-w-2xl">
             <Link to="/" className="inline-flex items-center gap-3 text-3xl md:text-4xl font-rammetto text-white">
