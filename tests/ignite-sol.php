@@ -1979,6 +1979,29 @@ namespace {
     check('a comment Sol hid keeps its card and its buttons', $listed('comments', [1, 'comment', 41, 'done', 'revise', '', 'support', 0], [2, 'answer', 41, 'review', 'person', 'help', 'none', 0]) === [1, 2]
         && $listed('comments', [1, 'comment', 41, 'review', 'revise', 'concern', 'urgent', 0], [2, 'answer', 41, 'review', 'person', 'help', 'none', 0]) === [1, 2]);
 
+    // The list of everything has each comment once.
+    $all = static function (array ...$rows) use ($sql): array {
+        $sql->exec('DELETE FROM work');
+        foreach ($rows as $row) {
+            $sql->prepare('INSERT INTO work VALUES (?, ?, ?, ?, ?, ?, ?, ?)')->execute($row);
+        }
+        return array_map('intval', $sql->query('SELECT w.id FROM work w WHERE ' . str_replace('{local_ignite_sol_work}', 'work', work::everything())
+            . ' ORDER BY w.id')->fetchAll(\PDO::FETCH_COLUMN));
+    };
+    $passed = [1, 'comment', 41, 'done', 'approve', '', 'none', 0];
+    check('a comment that passed is listed once, with what Sol did about it', $all($passed, [2, 'answer', 41, 'done', 'skip', '', 'none', 0]) === [2]
+        && $all($passed, [2, 'answer', 41, 'review', 'person', 'help', 'none', 0]) === [2]
+        && $all($flagged, [2, 'answer', 41, 'review', 'person', 'help', 'support', 0]) === [2]);
+    check('a comment stays listed while its answer says nothing', $all($passed) === [1] && $all($passed, [2, 'answer', 41, 'queued', '', '', 'none', 0]) === [1, 2]
+        && $all($passed, [2, 'answer', 41, 'done', '', 'off', 'none', 0]) === [1, 2]);
+    check('one that Sol hid or flagged is never folded away with it', $all([1, 'comment', 41, 'done', 'revise', '', 'none', 0], [2, 'answer', 41, 'done', 'answer', '', 'none', 0]) === [1, 2]
+        && $all($flagged, [2, 'answer', 41, 'done', 'answer', '', 'none', 0]) === [1, 2]);
+    $settled = [1, 'comment', 41, 'done', 'approve', '', 'support', 2];
+    check('one with a worry is listed once when a person has settled it and its answer', $all($settled, [2, 'answer', 41, 'done', 'answer', '', 'support', 2]) === [2]);
+    check('and twice when the answer does not show that worry, or the comment still waits', $all($settled, [2, 'answer', 41, 'done', 'answer', '', 'none', 2]) === [1, 2]
+        && $all($flagged, [2, 'answer', 41, 'done', 'answer', '', 'support', 2]) === [1, 2]);
+    check('work and forum posts are all listed', $all([1, 'assign', 41, 'done', 'complete', '', 'none', 0], [2, 'forum', 41, 'done', 'approve', '', 'none', 0], [3, 'answer', 41, 'done', 'answer', '', 'none', 0]) === [1, 2, 3]);
+
     reset_world();
     $before = $USER;
     $put = static function (int $id, string $kind, array $with) use ($DB): \stdClass {

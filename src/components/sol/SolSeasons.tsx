@@ -49,7 +49,7 @@ export default function SolSeasons() {
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[rgb(26_26_46/0.8)] via-[rgb(26_26_46/0.45)] to-transparent" />
       </> : <>
         {/* Keeps the ground where the scene has it (resize in seasonScene.ts). */}
-        <SceneStill stills={seasonStills[now]} className="object-[50%_69.5%] min-[720px]:object-[50%_82%]" />
+        <SceneStill stills={seasonStills[now]} className="inset-0 h-full w-full object-cover object-[50%_69.5%] min-[720px]:object-[50%_82%]" />
         <canvas ref={canvas} aria-hidden="true" className={`absolute inset-0 h-full w-full transition-opacity duration-700 ${ready ? 'opacity-100' : 'opacity-0'}`} />
       </>}
     </>

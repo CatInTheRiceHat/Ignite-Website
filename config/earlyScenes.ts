@@ -28,7 +28,7 @@ export function earlyScenes(): Plugin {
     config: () => ({ define: { 'import.meta.env.VITE_SCENE_VERSION': JSON.stringify(version) } }),
     transformIndexHtml: {
       order: 'post',
-      handler(_html, { bundle }) {
+      handler(html, { bundle }) {
         if (!bundle) return;
         const code = (scene: string) => {
           const chunk = Object.values(bundle).find((item) => item.type === 'chunk' && item.isDynamicEntry && item.name === scene);
@@ -39,7 +39,7 @@ export function earlyScenes(): Plugin {
           '/': { intro: true, painting: '/backgrounds/Hero.webp?v=4ec25f88', stills: [campStills], code: code('campScene'), first: campFirst.map(model), wide: campSides.map(model), after: sol },
           '/sol': { intro: false, painting: '', stills: seasonStills, code: code('seasonScene'), first: sol, wide: [], after: [] },
         };
-        // It goes first in the head, because a script waits for every stylesheet above it.
+        // It goes high up in the head, because a script waits for every stylesheet above it. But the viewport tag comes first: until a phone has read that, it says it is 980 pixels wide and would pick the tablet still.
         // One group after the other: the code, the models in the first picture, then Sol. All at once would hold up the page itself on a slow phone.
         // A first visit opens with the season intro (src/config/season.ts), so there the models also wait for its pictures.
         // The still that stands in for the scene comes before all of it, except behind the intro, where nobody sees it.
@@ -62,7 +62,9 @@ function all(files){return Promise.all(files.map(ask))}
 new Promise(function(done){page.painting&&document.readyState==='loading'?addEventListener('DOMContentLoaded',done):done()}).then(function(){return all(page.code)}).then(function(){return intro&&document.readyState!=='complete'&&new Promise(function(done){addEventListener('load',done)})})
 .then(function(){return all(page.first.concat(innerWidth<768?[]:page.wide))}).then(function(){return all(page.after)});
 })(${JSON.stringify(pages)})`;
-        return [{ tag: 'script', children: script, injectTo: 'head-prepend' }];
+        const viewport = /<meta name="viewport"[^>]*>/;
+        if (!viewport.test(html)) throw new Error('early-scenes: index.html has no viewport tag any more');
+        return html.replace(viewport, (tag) => `${tag}\n    <script>${script}</script>`);
       },
     },
   };

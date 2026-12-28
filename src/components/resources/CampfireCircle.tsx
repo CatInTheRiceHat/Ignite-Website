@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { HeartHandshake, MessagesSquare, Trophy, Users, type LucideIcon } from 'lucide-react';
+import { campfireStills } from '../home/camp/files';
 import { whenNear } from '../home/camp/pace';
 import BlurFade from '../ui/blur-fade';
+import { SceneStill } from '../ui/scene-still';
 import type { Circle } from './circleScene';
 
 const parts: { icon: LucideIcon; title: string; text: string }[] = [
@@ -102,6 +104,8 @@ export default function CampfireCircle() {
   if (scene === 'plain') return <Plain />;
   return (
     <>
+      {/* A still of the scene while it loads. Like the camera (resize in circleScene.ts) it goes by the frame below: as wide as 1.2 or 2 frames, with the ground at the same height. */}
+      <SceneStill stills={campfireStills} lazy className="left-1/2 top-[31.74rem] -z-10 h-auto w-[calc((100%-2rem)*1.2)] min-w-full max-w-none -translate-x-1/2 -translate-y-[40%] md:top-[36.8rem] md:-translate-y-[55%] min-[1100px]:w-[calc(min(100%-2rem,80rem)*2)]" />
       <canvas ref={canvas} aria-hidden="true" className={`absolute inset-0 -z-10 h-full w-full transition-opacity duration-500 ${scene === '3d' ? 'opacity-100' : 'opacity-0'}`} />
       <div ref={frame} className="relative h-[34rem] md:h-[40rem]">
         {/* On phones one bubble at a time sits at the top. From md up a bubble stays over the head of whoever says it, and from lg up there is room for all three. */}

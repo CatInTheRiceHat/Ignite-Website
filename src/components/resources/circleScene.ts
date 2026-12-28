@@ -249,7 +249,8 @@ export async function createCircle(canvas: HTMLCanvasElement, frame: HTMLElement
       else if (speaker >= 0 && speaker !== i && i < 3) face = MathUtils.clamp((crowd[speaker].at.x - person.at.x) * 0.16, -0.75, 0.75);
       if (i > 2) face = Math.atan2(spare.x, spare.z);
       const turn = Math.atan2(Math.sin(face - person.yaw), Math.cos(face - person.yaw));
-      person.yaw += turn * (1 - Math.exp(-step * 8));
+      // In the first picture everyone already faces the right way, as in the loading picture.
+      person.yaw += turn * (step ? 1 - Math.exp(-step * 8) : 1);
       sol.root.rotation.y = person.yaw;
       sol.root.position.copy(person.at).y -= SOL_FLOOR * person.size;
 
