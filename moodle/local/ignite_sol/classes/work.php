@@ -29,6 +29,9 @@ final class work {
     private const TWICE = "(w.kind = 'comment' AND w.state = 'done' AND w.verdict = 'approve' AND EXISTS (SELECT 1 FROM {local_ignite_sol_work} answer"
         . " WHERE answer.kind = 'answer' AND answer.itemid = w.itemid AND answer.note <> 'aboutai'"
         . " AND (answer.state = 'review' OR (answer.state = 'done' AND answer.decidedby = 0 AND answer.concern <> 'none'))))";
+    /** A comment that passed Sol's check without a worry, when Sol has also settled whether to answer it: that row says all there is to say. */
+    private const PASSED = "(w.kind = 'comment' AND w.state = 'done' AND w.verdict = 'approve' AND w.concern = 'none' AND EXISTS (SELECT 1"
+        . " FROM {local_ignite_sol_work} reply WHERE reply.kind = 'answer' AND reply.itemid = w.itemid AND reply.verdict <> ''))";
     /** Seconds to wait before each further try. */
     private const WAITS = [60, 300, 900];
 
@@ -45,6 +48,11 @@ final class work {
             . ' AND NOT ' . self::TWICE
             . (['ai' => ' AND ' . self::AI, 'assignments' => " AND w.kind = 'assign' AND NOT " . self::AI,
                 'aboutai' => " AND w.note = 'aboutai'", 'comments' => " AND w.kind <> 'assign' AND w.note <> 'aboutai'"][$which] ?? '');
+    }
+
+    /** Everything Sol has checked, as a condition on {local_ignite_sol_work} w, with each comment in it once. */
+    public static function everything(): string {
+        return 'NOT ' . self::TWICE . ' AND NOT ' . self::PASSED;
     }
 
     /** The worry Sol flagged when it checked a comment, which waits on the card of its answer to that comment (see TWICE), or null. */

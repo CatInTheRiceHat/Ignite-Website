@@ -133,7 +133,7 @@ try {
             'preset' => 'theme.scss', 'brandcolor' => '#F07B2A'];
         $desired['preset_content'] = file_get_contents(__DIR__ . '/theme.scss');
         $template = file_get_contents(__DIR__ . '/zero-state.mustache');
-        if (!is_string($template) || !str_contains($template, 'class="ignite-first-course"')) {
+        if (!is_string($template) || !str_contains($template, 'class="ignite-courses is-first"')) {
             throw new RuntimeException('Missing or invalid first-course template.');
         }
         $desired['template_overrides']['block_myoverview/zero-state.mustache'] = $template;

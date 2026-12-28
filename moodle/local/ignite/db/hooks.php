@@ -9,6 +9,8 @@ $callbacks = [
         'callback' => '\local_ignite\first_lesson::open'],
     ['hook' => \core\hook\output\before_http_headers::class,
         'callback' => '\local_ignite\course_pages::mark'],
+    ['hook' => \core\hook\output\before_http_headers::class,
+        'callback' => '\local_ignite\grading_screen::mark'],
     ['hook' => \core\hook\output\before_footer_html_generation::class,
         'callback' => '\local_ignite\first_lesson::footer'],
     ['hook' => \core\hook\output\before_footer_html_generation::class,
@@ -16,6 +18,8 @@ $callbacks = [
     // After an activity's XP line and before its comments: the way to the next step.
     ['hook' => \core\hook\output\before_footer_html_generation::class,
         'callback' => '\local_ignite\course_pages::footer', 'priority' => 150],
+    ['hook' => \core\hook\output\before_footer_html_generation::class,
+        'callback' => '\local_ignite\grading_screen::footer'],
     ['hook' => \core\hook\output\before_footer_html_generation::class,
         'callback' => '\local_ignite\course_catalog::footer'],
     // A higher priority runs first, which puts the course panels above the month's badge.

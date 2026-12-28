@@ -1,7 +1,7 @@
 <?php
 // This file is part of Moodle - https://moodle.org/
 // Licensed under the GNU GPL v3 or later.
-// Needs a Person: the work, comments and posts that Sol has checked, a card for each, with what waits for a person first.
+// Needs a Person: the work, comments and posts that Sol has checked, on one card for each student, with what waits for a person first.
 require_once(__DIR__ . '/../../config.php');
 
 require_login();
@@ -12,7 +12,7 @@ $canmanage = has_capability('local/ignite_sol:manage', $system);
 $id = optional_param('id', 0, PARAM_INT);
 $show = optional_param('show', '', PARAM_ALPHA);
 $page = max(0, optional_param('page', 0, PARAM_INT));
-$perpage = 50;
+$perpage = 25; // Students, who each have one card.
 $name = static fn(string $key, $a = null): string => get_string($key, 'local_ignite_sol', $a);
 $waiting = \local_ignite_sol\work::waiting();
 if ($show === '' && !$id) {
@@ -33,7 +33,7 @@ $PAGE->set_url($url);
 $PAGE->set_pagelayout('report');
 $PAGE->set_title($title);
 $PAGE->set_heading($title);
-$PAGE->requires->css(new moodle_url('/local/ignite_sol/queue.css', ['v' => get_config('local_ignite_sol', 'version')]));
+$PAGE->requires->css(new moodle_url('/local/ignite_sol/queue.css', ['v' => filemtime(__DIR__ . '/queue.css')]));
 
 $action = optional_param('action', '', PARAM_ALPHA);
 if ($action !== '' && data_submitted() && confirm_sesskey()) {
@@ -72,18 +72,25 @@ if (!$id) {
         ['class' => 'ignite-sq__intro']);
 }
 
-$where = $id ? 'w.id = :id' : ($show === 'all' ? '1 = 1'
+$where = $id ? 'w.id = :id' : ($show === 'all' ? \local_ignite_sol\work::everything()
     // This list is for gathering, so it keeps what has been dealt with.
     : ($show === 'aboutai' ? "w.note = 'aboutai'" : \local_ignite_sol\work::attention($show)));
 $params = $id ? ['id' => $id] : [];
 $from = "FROM {local_ignite_sol_work} w LEFT JOIN {user} u ON u.id = w.userid LEFT JOIN {course} c ON c.id = w.courseid
-    LEFT JOIN {assign_submission} s ON s.id = w.itemid AND w.kind = 'assign' WHERE $where";
-$total = $DB->count_records_sql("SELECT COUNT(1) $from", $params);
+    LEFT JOIN {assign_submission} s ON s.id = w.itemid AND w.kind = 'assign' WHERE ($where)";
+$total = $DB->count_records_sql("SELECT COUNT(DISTINCT w.userid) $from", $params);
 $names = \core_user\fields::for_name()->get_sql('u', false, '', '', false)->selects;
 // What waits is read from the longest wait on. The two lists that keep everything start with the newest.
-$order = in_array($show, ['aboutai', 'all'], true) ? 'w.timemodified DESC, w.id DESC' : 'COALESCE(s.timemodified, w.timecreated), w.id';
-$rows = $DB->get_records_sql("SELECT w.*, $names, c.fullname AS coursename, s.timemodified AS handed $from ORDER BY $order",
-    $params, $page * $perpage, $perpage);
+[$order, $first] = in_array($show, ['aboutai', 'all'], true) ? ['w.timemodified DESC, w.id DESC', 'MAX(w.timemodified) DESC']
+    : ['COALESCE(s.timemodified, w.timecreated), w.id', 'MIN(COALESCE(s.timemodified, w.timecreated))'];
+$cards = array_fill_keys(array_keys($DB->get_records_sql("SELECT w.userid, COUNT(1) AS items $from GROUP BY w.userid ORDER BY $first, w.userid",
+    $params, $page * $perpage, $perpage)), '');
+$rows = [];
+if ($cards) {
+    [$insql, $inparams] = $DB->get_in_or_equal(array_keys($cards), SQL_PARAMS_NAMED, 'student');
+    $rows = $DB->get_records_sql("SELECT w.*, $names, c.fullname AS coursename, s.timemodified AS handed $from AND w.userid $insql ORDER BY $order",
+        $params + $inparams);
+}
 
 if (!$rows) {
     echo $OUTPUT->notification($name('queue_none'), 'info', false);
@@ -101,7 +108,8 @@ foreach ($rows as $row) {
     $student = $row->firstname === null ? $name('logs_gone')
         : html_writer::link(new moodle_url('/user/profile.php', ['id' => $row->userid]), s(fullname($row)));
     $where = $row->coursename === null ? $name('logs_gone') : format_string($row->coursename, true, ['context' => $system]);
-    $what = $row->kind === 'assign' ? '' : $name('kind_' . $row->kind);
+    // Sol's check of a comment and its answer to it are one thing here.
+    $what = $row->kind === 'assign' ? '' : $name('kind_' . ($row->kind === 'answer' ? 'comment' : $row->kind));
     $words = $open = $hidden = '';
     if ($row->kind === 'spark') {
         // The high school forum's own page is where an adult settles its posts.
@@ -171,15 +179,21 @@ foreach ($rows as $row) {
 
     $when = userdate((int)($row->handed ?: $row->timecreated), $name('queue_when'));
     $told = trim((string)$row->feedback);
-    echo html_writer::tag('article', html_writer::div(
-        html_writer::div(html_writer::tag('h3', $student) . html_writer::tag('p', $what)
+    if ($cards[$row->userid] === '') {
+        $cards[$row->userid] = html_writer::tag('h3', $student);
+    }
+    $cards[$row->userid] .= html_writer::div(html_writer::div(
+        html_writer::div(html_writer::tag('p', $what, ['class' => 'ignite-sq__what'])
             . html_writer::tag('p', $where . ' · ' . $name($row->kind === 'assign' ? 'queue_handed' : 'queue_wrote', $when))
             . ($words === '' ? '' : html_writer::tag('blockquote', nl2br(s($words)), ['dir' => 'auto']))
             . html_writer::tag('p', $why, ['class' => 'ignite-sq__why'])
             . ($proof ? \local_ignite_sol\proof::html(\local_ignite_sol\proof::kept($row->feedback)) : ''), 'ignite-sq__about')
         . html_writer::div($actions, 'ignite-sq__do'), 'ignite-sq__top')
         . ($proof || $told === '' ? '' : html_writer::tag('details', html_writer::tag('summary', $name('queue_told'))
-            . html_writer::div(nl2br(s($told)), '', ['dir' => 'auto']))), ['class' => 'ignite-sq__card']);
+            . html_writer::div(nl2br(s($told)), '', ['dir' => 'auto']))), 'ignite-sq__item');
+}
+foreach ($cards as $card) {
+    echo html_writer::tag('article', $card, ['class' => 'ignite-sq__card']);
 }
 echo $OUTPUT->paging_bar($total, $page, $perpage, $url);
 echo $OUTPUT->footer();

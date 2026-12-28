@@ -1,25 +1,31 @@
 {{!
-    Ignite's first-course welcome. Moodle renders this template only when the
-    current user has no active enrolled courses; filtered empty lists use
-    core_course/no-courses instead. Preserve the permission-checked buttons.
+    Ignite's first-course welcome on My courses, the same card as at the top of Home (local_ignite/my_courses): the
+    Sols lean in over the words. Moodle renders this template only when the current user has no active enrolled courses;
+    filtered empty lists use core_course/no-courses instead. Preserve the permission-checked buttons.
 }}
 <div class="block-myoverview block-cards" data-region="myoverview">
-    <section class="ignite-first-course" data-region="empty-message" aria-label="Get Started With Your First Course">
-        <img class="ignite-first-course__mascot"
-             src="https://ignitefindyourfire.org/mascots/Puzzled.png"
-             width="220" height="273" alt="">
-        <div class="ignite-first-course__copy">
-            <p class="ignite-first-course__eyebrow">YOUR FIRST SPARK STARTS HERE</p>
-            <h3>Add Your First Course</h3>
-            <p>Not sure where to start? Explore the courses and find something that sparks your curiosity.</p>
-            <div class="ignite-first-course__actions">
-                {{#buttons}}
-                    {{> core/single_button}}
-                {{/buttons}}
-                <a class="btn btn-primary" href="https://learn.ignitefindyourfire.org/course/index.php">
-                    Explore Courses <span class="ignite-redirect-icon" aria-hidden="true">→</span>
-                </a>
-            </div>
+    <link rel="stylesheet" href="{{config.wwwroot}}/local/ignite/my-courses.css?rev={{config.themerev}}">
+    <section class="ignite-courses is-first" data-region="empty-message" aria-labelledby="ignite-course-none">
+        <div class="ignite-courses__list">
+            <article class="ignite-course ignite-course--first" aria-labelledby="ignite-course-none">
+                <div class="ignite-course__scene">
+                    <img class="ignite-course__art" src="{{config.wwwroot}}/local/ignite/pix/first-course.jpg" alt="" decoding="async">
+                    <div class="ignite-course__top">
+                        <p class="ignite-course__eyebrow">{{#str}}courses_first_eyebrow, local_ignite{{/str}}</p>
+                        <h3 id="ignite-course-none">{{#str}}courses_first_title, local_ignite{{/str}}</h3>
+                        <p class="ignite-course__blurb">{{#str}}courses_first_text, local_ignite{{/str}}</p>
+                    </div>
+                    <div class="ignite-course__next">
+                        <a class="ignite-course__go" href="{{config.wwwroot}}/course/index.php">{{#str}}explorecourses, local_ignite{{/str}}</a>
+                        {{#buttons}}
+                            <form method="{{method}}" action="{{url}}">
+                                {{#params}}<input type="hidden" name="{{name}}" value="{{value}}">{{/params}}
+                                <button type="submit" class="ignite-course__go is-quiet">{{label}}</button>
+                            </form>
+                        {{/buttons}}
+                    </div>
+                </div>
+            </article>
         </div>
     </section>
 </div>

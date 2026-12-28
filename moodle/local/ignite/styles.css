@@ -314,3 +314,86 @@ body.ignite-cp-step.path-mod-assign .ignite-cp__nav form { margin: 0; }
     body.ignite-cp-step #page-header .header-actions-container { margin-left: 0 !important; }
     body.ignite-cp-step #page-header .d-flex > .me-auto { flex: 1 1 100%; }
 }
+
+/* The grading screen, by classes/grading_screen.php and grading-screen.js. Moodle's own parts keep working; some are only out of sight. */
+body.ignite-gs { --gs-line: #e9e4df; --gs-ink: #1a1a2e; --gs-soft: #4a4a5e; }
+body.ignite-gs .ignite-gs__moodle { display: none !important; }
+body.ignite-gs [data-region="grading-navigation-panel"] { height: 76px; border-bottom: 1px solid var(--gs-line); background: #fff; }
+body.ignite-gs [data-region="grading-navigation"] { align-items: center; height: 75px; padding: 0 6px; }
+body.ignite-gs [data-region="assignment-info"] { overflow: hidden; }
+body.ignite-gs [data-region="assignment-info"] > :not(.ignite-gs__back) { display: none; }
+body.ignite-gs .ignite-gs__back a { display: block; overflow: hidden; color: var(--gs-soft); text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
+body.ignite-gs .ignite-gs__back a:first-child { width: fit-content; max-width: 100%; color: var(--gs-ink); font-weight: 800; }
+body.ignite-gs .ignite-gs__back a:hover { text-decoration: underline; }
+/* The student is in the middle of the bar, both ways. */
+body.ignite-gs [data-region="user-info"] { display: flex; justify-content: center; align-items: center; height: 75px; padding-top: 0; padding-bottom: 0; }
+body.ignite-gs [data-region="user-info"] h4 { margin: 0; padding: 0; line-height: 1; }
+body.ignite-gs .ignite-gs__who { display: grid; grid-template-columns: auto 1fr; column-gap: .75rem; row-gap: 2px; align-items: center; color: var(--gs-ink); font-size: 1.25rem; line-height: 1.25; text-decoration: none; }
+body.ignite-gs [data-region="user-info"] .ignite-gs__who img { width: 44px; height: 44px; margin: 0; border-radius: 50%; }
+body.ignite-gs .ignite-gs__who--why img { grid-row: 1 / 3; }
+body.ignite-gs [data-region="user-info"] .ignite-gs__who em { display: none; }
+body.ignite-gs .ignite-gs__why { grid-column: 2; color: var(--gs-soft); font: 600 1rem/1.3 Nunito, sans-serif; }
+body.ignite-gs [data-region="user-selector"] .alignment { display: flex; justify-content: flex-end; align-items: center; gap: .75rem; margin: 0; }
+body.ignite-gs:not(.ignite-gs--nobody) [data-region="user-selector"] .alignment > :not([data-action], [data-region="user-count"]) { display: none !important; }
+body.ignite-gs.ignite-gs--nobody [data-region="user-selector"] .alignment > :is(br, [data-region="input-field"]) { display: none; }
+body.ignite-gs [data-region="user-selector"] .alignment > [data-action] { order: 2; display: inline-flex; justify-content: center; align-items: center; width: 40px; height: 40px; margin: 0; border: 1px solid var(--gs-line); border-radius: 12px; color: var(--gs-ink); font-size: 1rem; text-decoration: none; }
+body.ignite-gs [data-region="user-selector"] .alignment > [data-action]:focus { box-shadow: none; background: #fff; }
+body.ignite-gs [data-region="user-selector"] .alignment > [data-action]:focus-visible { outline: 3px solid #f07b2a; outline-offset: 2px; }
+body.ignite-gs [data-region="user-selector"] .alignment > [data-action]:hover { background: #fff0e2; }
+body.ignite-gs [data-region="user-count"] { order: 1; color: var(--gs-soft); font-weight: 700; white-space: nowrap; }
+body.ignite-gs :is([data-region="user-filters"], [data-region="user-resettable"], .expandsummaryicon, .contractsummaryicon), body.ignite-gs :is(.expandsummaryicon, .contractsummaryicon) .icon { color: var(--gs-ink) !important; }
+body.ignite-gs [data-region="user-count"] small { font-size: 1rem; }
+body.ignite-gs :is(.drawingregion, .pageheader) { background: #f6f1ed; }
+body.ignite-gs [data-region="grade-panel"] { padding: 1.25rem; background: #fff; }
+body.ignite-gs [data-region="grade-panel"] h3 { margin: 0 0 .5rem; color: var(--gs-ink); font-size: 1.125rem; }
+body.ignite-gs [data-region="grade-panel"] :is(.submissionstatustable, .gradingform, .gradeform, #id_gradeheader) { margin: 0; padding: 0 !important; border: 0; }
+body.ignite-gs [data-region="grade-panel"] .submissionstatustable { margin-bottom: 1rem; color: var(--gs-soft); }
+body.ignite-gs [data-region="grade-panel"] .assignsubmission { margin: 0 0 1rem; padding: .8rem 1rem; border: 1px solid var(--gs-line); border-radius: 12px; overflow-wrap: anywhere; }
+body.ignite-gs [data-region="grade-panel"] .assignsubmission .box { padding: 0 !important; }
+body.ignite-gs .ignite-gs__file { display: flex; flex-direction: column; gap: .15rem; margin: 0 0 1rem; padding: .8rem 1rem; border: 1px solid var(--gs-line); border-radius: 12px; color: var(--gs-soft); }
+body.ignite-gs .ignite-gs__file a { color: var(--gs-ink); font-weight: 800; overflow-wrap: anywhere; }
+body.ignite-gs .ignite-gs__fold { margin: 0 0 1rem; border: 1px solid var(--gs-line); border-radius: 12px; }
+body.ignite-gs .ignite-gs__fold > summary { padding: .8rem 1rem; color: var(--gs-ink); font-weight: 800; cursor: pointer; }
+body.ignite-gs .ignite-gs__fold > div { padding: 0 1rem 1rem; color: var(--gs-soft); overflow-wrap: anywhere; }
+body.ignite-gs .ignite-gs__fold p:last-child { margin: 0; }
+body.ignite-gs .ignite-gs__scores { margin-top: 1.5rem; }
+/* One number needs no heading above its row. */
+body.ignite-gs .ignite-gs__scores--one { margin-top: 0; }
+body.ignite-gs .ignite-gs__scores--one .ignite-gs__score { border: 0; padding-top: 0; }
+body.ignite-gs .ignite-gs__scores--one strong { font: 700 1.125rem/1.2 Poppins, Nunito, sans-serif; }
+body.ignite-gs .ignite-gs__wrong { color: #b3261e; font-weight: 700; }
+body.ignite-gs .ignite-gs__score { padding: 1rem 0; border-top: 1px solid var(--gs-line); color: var(--gs-soft); }
+body.ignite-gs .ignite-gs__top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+body.ignite-gs .ignite-gs__top strong { color: var(--gs-ink); }
+body.ignite-gs .ignite-gs__top label { display: flex; align-items: center; gap: .5rem; margin: 0; white-space: nowrap; }
+body.ignite-gs input.ignite-gs__input { width: 4rem; min-width: 0; height: 40px; padding: 0 .25rem; border: 1px solid #a9a3b3; border-radius: 8px; color: var(--gs-ink); font-weight: 800; text-align: center; }
+body.ignite-gs .ignite-gs__score p { margin: .25rem 0 0; }
+body.ignite-gs .ignite-gs__score details { margin: .35rem 0 0; }
+body.ignite-gs .ignite-gs__score summary { font-weight: 700; cursor: pointer; }
+body.ignite-gs :is(.ignite-gs__score textarea, .ignite-gs__say) { width: 100%; padding: .75rem; border: 1px solid #a9a3b3; border-radius: 8px; color: var(--gs-ink); }
+body.ignite-gs .ignite-gs__score textarea { margin: .5rem 0 0; }
+body.ignite-gs .ignite-gs__total { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .9rem 1rem; border-radius: 12px; background: #fff0e2; color: var(--gs-ink); font-weight: 800; }
+body.ignite-gs .ignite-gs__total--pass { background: #e3f2ea; }
+body.ignite-gs .ignite-gs__total span { color: var(--gs-soft); font-weight: 600; }
+body.ignite-gs .ignite-gs__feedback { margin: 1.5rem 0 0; color: var(--gs-soft); }
+body.ignite-gs .ignite-gs__feedback p { margin: .35rem 0 0; }
+body.ignite-gs .ignite-gs__say { display: block; min-height: 9rem; }
+body.ignite-gs [data-region="grade-actions-panel"] { border-top: 1px solid var(--gs-line); background: #fff; }
+body.ignite-gs [data-region="grading-actions-form"] :is([name="resetbutton"], .help-icon) { display: none; }
+body.ignite-gs [data-region="grading-actions-form"] [name="savechanges"], body.ignite-gs [data-region="grading-actions-form"] [name="savechanges"]:is(:hover, :focus, :active) { border-color: transparent; background: none; color: var(--gs-soft); text-decoration: underline; }
+@media (min-width: 768px) {
+    body.ignite-gs :is([data-region="review-panel"], [data-region="grade-panel"], [data-region="resizer"]) { top: 76px; }
+    body.ignite-gs [data-region="resizer"] { width: 1px; background: var(--gs-line); }
+    /* The line is thin, and still easy to take hold of. */
+    body.ignite-gs [data-region="resizer"]::before { content: ""; position: absolute; inset: 0 -5px; }
+    /* Moodle's bar of buttons is 3px taller than its place, which made the whole page open 3px down. */
+    body.ignite-gs [data-region="grade-actions"] { position: relative; height: 59px; padding: 0; }
+    body.ignite-gs [data-region="grade-actions"] > .d-flex { align-items: center; height: 100%; }
+    body.ignite-gs [data-region="grading-actions-form"] { margin: 0; text-align: center; }
+    body.ignite-gs [data-region="grade-actions-panel"] [data-region="grade-actions"] .collapse-buttons { position: absolute; top: 50%; right: 10px; margin: 0; transform: translateY(-50%); opacity: .75; }
+}
+@media (max-width: 767px) {
+    body.ignite-gs :is([data-region="grading-navigation-panel"], [data-region="grading-navigation"], [data-region="user-info"]) { height: auto; }
+    body.ignite-gs [data-region="grading-navigation"] { gap: .75rem; padding: .75rem 0; }
+    body.ignite-gs [data-region="user-selector"] .alignment { justify-content: center; margin: 0 auto; }
+}

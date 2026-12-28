@@ -1,16 +1,19 @@
-/* Needs a Person (queue.php): a tab for each list and a card for each thing in it. */
+/* Needs a Person (queue.php): a tab for each list and a card for each student in it, with a line between their things. */
 .ignite-sq__tabs { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; margin: 0 0 1.5rem; padding: 0; border-bottom: 1px solid #e9e4df; list-style: none; }
 .ignite-sq__tabs a { display: block; padding: .5rem 0 .75rem; border-bottom: 3px solid transparent; color: #4a4a5e; font-weight: 700; text-decoration: none; }
 .ignite-sq__tabs a:hover { border-color: #e9e4df; color: #1a1a2e; }
 .ignite-sq__tabs a[aria-current] { border-color: #f07b2a; color: #1a1a2e; }
 .ignite-sq__intro { max-width: 60rem; color: #4a4a5e; }
 .ignite-sq__card { max-width: 60rem; margin: 0 0 1.25rem; padding: 1.25rem; border: 1px solid #e9e4df; border-radius: 12px; }
+.ignite-sq__item { margin: .5rem 0 0; }
+.ignite-sq__item + .ignite-sq__item { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid #e9e4df; }
 .ignite-sq__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.25rem; }
 .ignite-sq__about { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
 .ignite-sq__card h3 { margin: 0; font-size: 1.25rem; }
 .ignite-sq__card h3 a { color: #1a1a2e; text-decoration: none; }
 .ignite-sq__card h3 a:hover { text-decoration: underline; }
 .ignite-sq__about > p { margin: .15rem 0 0; color: #4a4a5e; }
+.ignite-sq__about > p.ignite-sq__what { margin-top: 0; color: #1a1a2e; font-weight: 700; }
 .ignite-sq__about > p.ignite-sq__why { margin-top: .75rem; color: #1a1a2e; font-weight: 700; }
 .ignite-sq__about > blockquote { margin: .75rem 0 0; padding: 0 0 0 .75rem; border-left: 3px solid #e9e4df; font-size: 1rem; }
 .ignite-sq__do { display: flex; flex: 0 0 auto; flex-direction: column; gap: .35rem; text-align: center; }

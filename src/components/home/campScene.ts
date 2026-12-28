@@ -22,7 +22,8 @@ const land = (x: number, z: number) => ground(x, z) * MathUtils.smoothstep(Math.
 export interface Camp {
   /** 0 to 1: how far the page has scrolled past the opening. */
   scroll: (amount: number) => void;
-  light: () => void;
+  /** `settled` skips the opening: the fire already burns and the camera is already back, just like in the loading picture. */
+  light: (settled?: boolean) => void;
   dispose: () => void;
 }
 
@@ -32,12 +33,12 @@ const signal = () => {
   return [new Promise<void>((done) => { keep = done; }), () => keep()] as const;
 };
 
-/** Builds the camp inside `canvas`. The fire stays unlit until `light` is called. Fails when the browser has no WebGL. */
+/** Builds the whole camp inside `canvas`. The fire stays unlit until `light` is called. Fails when the browser has no WebGL. */
 export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
   const stage = createStage(canvas);
   const { scene, camera, small } = stage;
   let gone = false;
-  // Sol moves in right after the first picture, so the picture does not wait for that. On a phone the props at the sides come after Sol.
+  // Sol moves in right after the first picture. On a phone the props at the sides come after Sol.
   const [opened, open] = signal();
   const [settled, settle] = signal();
   // The sky and the hills need no files, so they are built while the models come in.
@@ -274,7 +275,7 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
   const catchMe = createGlow(glow, '#ffe08a', 0.85, false);
   scene.add(catchMe);
   const shades = (one: SolModel) => one.root.traverse((item) => { if (item instanceof Mesh && !(item.material instanceof MeshBasicMaterial)) item.castShadow = true; });
-  void opened.then(() => loadSol()).then(async (one) => {
+  const solIn = opened.then(() => loadSol()).then(async (one) => {
     shades(one);
     await stage.ready(one.root);
     if (gone) { one.dispose(); return; }
@@ -288,7 +289,7 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
     scene.add(one.root);
     stage.stir();
   }).catch(() => { /* The camp still works without Sol. */ }).finally(settle);
-  void opened.then(() => loadSol()).then(async (one) => {
+  const mateIn = opened.then(() => loadSol()).then(async (one) => {
     shades(one);
     await stage.ready(one.root);
     if (gone) { one.dispose(); return; }
@@ -450,10 +451,17 @@ export async function createCamp(canvas: HTMLCanvasElement): Promise<Camp> {
     },
   });
   requestAnimationFrame(() => setTimeout(open));
+  // The loading picture shows both Sols and every prop, so the camp only takes over from it once they are all here.
+  await Promise.all([solIn, mateIn, ...waiting]);
 
   return {
     scroll: (amount) => { scrolled = amount; },
-    light: () => { if (started === null) { started = stage.clock(); stage.stir(); } },
+    light: (settled = false) => {
+      if (started !== null) return;
+      started = stage.clock() - (settled ? 4 : 0);
+      if (settled) for (const spring of [cosy, ...lanterns.map((lamp) => lamp.level)]) spring.value = 1;
+      stage.stir();
+    },
     dispose: () => {
       gone = true;
       sol?.dispose();

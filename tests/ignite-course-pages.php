@@ -77,6 +77,18 @@ namespace {
         same(str_contains($code, "'$key' =>"), true, "The script's words for $key");
     }
     same(str_contains($script, '</'), false, 'The script can stand inside the page');
+    // The grading screen: why a person has to look, and the words its script asks for.
+    require $plugin . '/classes/grading_screen.php';
+    same(array_map(local_ignite\grading_screen::reason(...), ['asked', '', 'unsure']), ['gs_asked', 'gs_waits', 'gs_left'], 'Why a person grades this');
+    $words = (new ReflectionClassConstant(local_ignite\grading_screen::class, 'WORDS'))->getValue();
+    foreach (array_merge($words, ['backqueue', 'back', 'asked', 'waits', 'left']) as $word) {
+        same(isset($string['gs_' . $word]), true, "The words for gs_$word");
+    }
+    $script = file_get_contents($plugin . '/grading-screen.js');
+    preg_match_all('/\btext\.(\w+)/', $script, $wanted);
+    same(array_values(array_diff(array_unique($wanted[1]), $words)), [], 'The grading script gets every word it asks for');
+    same(array_values(array_diff($words, $wanted[1])), [], 'And no word it does not use');
+    same(str_contains($script, '</'), false, 'The grading script can stand inside the page');
     foreach (['course_next', 'course_step'] as $name) {
         $template = file_get_contents("$plugin/templates/$name.mustache");
         same(substr_count(substr($template, 0, strpos($template, "\n}}\n")), '}}'), 0, "The note in $name does not end early");

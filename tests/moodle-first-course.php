@@ -49,18 +49,18 @@ foreach ($cases as $kind => $user) {
     $html = $renderer->render($main);
 
     if ($kind === 'enrolled') {
-        check_first_course(!str_contains($html, 'ignite-first-course'), 'Enrolled users must retain the course list.');
+        check_first_course(!str_contains($html, 'ignite-courses is-first'), 'Enrolled users must retain the course list.');
         check_first_course(str_contains($html, 'data-region="courses-view"'), 'The native enrolled course list is missing.');
     } else {
         check_first_course(str_contains($html, 'Add Your First Course'), 'The empty-course heading is missing.');
-        check_first_course(str_contains($html, '/mascots/Puzzled.png'), 'The question mascot is missing.');
+        check_first_course(str_contains($html, '/local/ignite/pix/first-course.jpg'), 'The picture of the Sols is missing.');
         check_first_course(str_contains($html, $CFG->wwwroot . '/course/index.php'), 'The catalog action is missing.');
         check_first_course(str_contains($html, '/course/edit.php') === ($kind === 'creator'),
             'Course creation must follow the native Moodle capability check.');
     }
 
     $filtered = $renderer->render_from_template('core_course/no-courses', ['nocoursesimg' => '', 'newcourseurl' => '']);
-    check_first_course(!str_contains($filtered, 'ignite-first-course'), 'A filtered empty list must not show onboarding.');
+    check_first_course(!str_contains($filtered, 'ignite-courses is-first'), 'A filtered empty list must not show onboarding.');
 }
 
 $path = \core\output\mustache_template_finder::get_template_filepath('block_myoverview/zero-state', 'boost');
