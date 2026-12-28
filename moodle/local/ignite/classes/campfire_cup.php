@@ -23,7 +23,7 @@ final class campfire_cup {
     public static function result(int $month): array {
         global $DB;
         $codes = array_flip(campfire::ids());
-        $totals = array_fill_keys(array_keys(campfire::TEAMS), 0);
+        $added = array_fill_keys(array_keys(campfire::TEAMS), []);
         $contributions = [];
         [$teamsql, $params] = $DB->get_in_or_equal(array_keys($codes), SQL_PARAMS_NAMED);
         $params['month'] = $month;
@@ -34,7 +34,7 @@ final class campfire_cup {
         try {
             foreach ($records as $record) {
                 $team = $codes[$record->houseid];
-                $totals[$team] += (int)$record->halves;
+                $added[$team][$record->userid] = (int)$record->halves;
                 if (!$record->deleted && $record->halves > 0) {
                     $contributions[$record->userid][$team] = (int)$record->halves;
                 }
@@ -46,12 +46,13 @@ final class campfire_cup {
         foreach (fuse::blasts($month)['users'] as $userid => $blast) {
             if (isset($codes[$blast['houseid']])) {
                 $team = $codes[$blast['houseid']];
-                $totals[$team] += $blast['xp'];
+                $added[$team][$userid] = ($added[$team][$userid] ?? 0) + $blast['xp'];
                 if (isset($contributions[$userid][$team])) {
                     $contributions[$userid][$team] += $blast['xp'];
                 }
             }
         }
+        $totals = array_map(static fn(array $members): int => campfire::total($members, $month), $added);
         foreach (campfire::cuts($month) as $team => $cut) {
             $totals[$team] -= $cut;
         }

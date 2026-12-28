@@ -8,10 +8,13 @@ defined('MOODLE_INTERNAL') || die();
 final class campfire {
     public const TEAMS = ['lanternlings' => 'Lanternlings', 'forgelings' => 'Forgelings', 'candlelings' => 'Candlelings'];
     public const TIMEZONE = 'America/Los_Angeles';
-    /** The order the teams are met in the chooser, which also decides who sits either side of a member's own fire. */
+    /** The usual order of the teams, which also decides who sits either side of a member's own fire. */
     public const ORDER = ['forgelings', 'candlelings', 'lanternlings'];
     /** How far behind a month's winner starts the next month, by the Team XP it won by. The first step it reaches counts. */
     public const CUTS = [150 => 150, 100 => 100, 0 => 50];
+    /** How many of a team's members make its score, so a big team has no head start, and the first month it works that way. */
+    public const TOP = 10;
+    public const TOP_FROM = 202701;
 
     /** Stable house IDs, including installations that already used these names under a custom code. */
     public static function ids(): array {
@@ -71,6 +74,45 @@ final class campfire {
         return $totals ? self::cut(json_decode($totals, true)) : [];
     }
 
+    /** What each member added to each team in a month, by house and user: their XP, and the bonus from a finished fuse. */
+    public static function added(int $month): array {
+        global $DB;
+        $added = [];
+        $records = $DB->get_recordset_sql('SELECT userid, houseid, SUM(regularxp) AS xp FROM {local_ignite_xp}
+            WHERE houseid <> 0 AND earnmonth = ? AND reversed = 0 GROUP BY userid, houseid', [$month]);
+        foreach ($records as $record) {
+            $added[(int)$record->houseid][(int)$record->userid] = (int)$record->xp;
+        }
+        $records->close();
+        foreach (fuse::blasts($month)['users'] as $userid => $blast) {
+            $added[$blast['houseid']][$userid] = ($added[$blast['houseid']][$userid] ?? 0) + $blast['xp'];
+        }
+        return $added;
+    }
+
+    /** A team's score for a month from what each member added: the best ten of them, or everyone before January 2027. */
+    public static function total(array $members, int $month): int {
+        rsort($members);
+        return array_sum($month < self::TOP_FROM ? $members : array_slice($members, 0, self::TOP));
+    }
+
+    /** What the last of a team's best ten has added, which a member must reach to count. 0 while there is room for anyone. */
+    public static function needed(array $members, int $month): int {
+        rsort($members);
+        return $month < self::TOP_FROM ? 0 : $members[self::TOP - 1] ?? 0;
+    }
+
+    /** The teams from the fewest members to the most, so someone picking a team meets the smallest first. */
+    public static function smallest_first(): array {
+        global $DB;
+        $sizes = $DB->get_records_sql_menu('SELECT houseid, COUNT(1) FROM {local_ignite_member} GROUP BY houseid');
+        $ids = self::ids();
+        $order = self::ORDER;
+        usort($order, static fn(string $one, string $other): int =>
+            (int)($sizes[$ids[$one] ?? 0] ?? 0) <=> (int)($sizes[$ids[$other] ?? 0] ?? 0));
+        return $order;
+    }
+
     public static function standings(string $month = ''): array {
         global $DB, $OUTPUT, $CFG;
         $userid = access::learner('passport');
@@ -85,22 +127,16 @@ final class campfire {
             }
         }
         $ids = self::ids();
-        [$teamsql, $params] = $DB->get_in_or_equal(array_values($ids), SQL_PARAMS_NAMED);
-        $params['userid'] = $userid;
-        $params['month'] = (int)$period->format('Ym');
-        $totals = $DB->get_records_sql("SELECT houseid, SUM(regularxp) AS total,
-                SUM(CASE WHEN userid = :userid THEN regularxp ELSE 0 END) AS own
-            FROM {local_ignite_xp} WHERE houseid $teamsql AND earnmonth = :month AND reversed = 0
-            GROUP BY houseid", $params);
-        $published = $period < $current ? $DB->get_record('local_ignite_cup', ['earnmonth' => $params['month']]) : null;
+        $key = (int)$period->format('Ym');
+        $added = self::added($key);
+        $published = $period < $current ? $DB->get_record('local_ignite_cup', ['earnmonth' => $key]) : null;
         $scores = $published ? json_decode($published->totals, true) : [];
         // A finished fuse blasts bonus XP onto the learner's team. Published months already carry theirs.
-        $blasts = fuse::blasts($params['month']);
-        $cuts = self::cuts($params['month']);
+        $blasts = fuse::blasts($key);
+        $cuts = self::cuts($key);
         foreach ($ids as $code => $id) {
-            $scores[$code] ??= (int)($totals[$id]->total ?? 0) + ($blasts['teams'][$id] ?? 0) - ($cuts[$code] ?? 0);
+            $scores[$code] ??= self::total($added[$id] ?? [], $key) - ($cuts[$code] ?? 0);
         }
-        $blast = $blasts['users'][$userid] ?? null;
         $chooseurl = '';
         $houseid = 0;
         if (access::enabled('houses')) {
@@ -113,11 +149,11 @@ final class campfire {
         $rows = [];
         foreach (self::ranks($scores) as $code => $rank) {
             $champion = $published && $rank === 1 && $scores[$code] > 0;
-            $own = (int)($totals[$ids[$code]]->own ?? 0) + ($blast && $blast['houseid'] === (int)$ids[$code] ? $blast['xp'] : 0);
+            $own = $added[$ids[$code]][$userid] ?? 0;
             $rows[] = ['code' => $code, 'name' => self::TEAMS[$code], 'halves' => $scores[$code], 'rank' => $rank,
-                'ownhalves' => $own, 'cut' => $cuts[$code] ?? 0,
+                'ownhalves' => $own, 'needed' => self::needed($added[$ids[$code]] ?? [], $key), 'cut' => $cuts[$code] ?? 0,
                 'representing' => $period == $current && (int)$houseid === (int)$ids[$code],
-                'champion' => $champion, 'trophy' => $champion ? campfire_cup::title($params['month']) : '',
+                'champion' => $champion, 'trophy' => $champion ? campfire_cup::title($key) : '',
                 'total' => xp::team_points($scores[$code]), 'own' => xp::team_points($own),
                 'art' => $OUTPUT->image_url('campfire/' . $code, 'local_ignite')->out(false)];
         }
@@ -184,7 +220,7 @@ final class campfire {
             return $shared[$row['rank']] > 1 ? get_string('home_tied', 'local_ignite', $ordinal) : $ordinal;
         };
         $image = static fn(string $name): string => $OUTPUT->image_url('campfire/' . $name, 'local_ignite')->out(false);
-        // The member's fire burns in the middle, with the other two on the sides they held in the chooser.
+        // The member's fire burns in the middle, with the other two in their usual places beside it.
         $index = array_search($mine['code'], self::ORDER, true);
         $fires = [];
         foreach ([2, 0, 1] as $step) {
@@ -198,7 +234,11 @@ final class campfire {
         // A learner's share is of what the team earned, before the cut for winning last month.
         $earned = $mine['halves'] + $mine['cut'];
         $share = $earned ? (int)round($mine['ownhalves'] / $earned * 100) : 0;
-        if ($mine['ownhalves']) {
+        if ($mine['ownhalves'] < $mine['needed']) {
+            // Ten teammates have added more, so this member's Team XP is not in the fire yet.
+            $contribution = get_string($mine['ownhalves'] ? 'home_outside' : 'home_outsidenone', 'local_ignite',
+                (object)['xp' => $mine['own'], 'top' => self::TOP, 'needed' => xp::team_points($mine['needed'])]);
+        } else if ($mine['ownhalves']) {
             $contribution = get_string($share ? 'home_added' : 'home_addedsmall', 'local_ignite',
                 (object)['xp' => $mine['own'], 'share' => $share, 'team' => $mine['name']]);
         } else {
@@ -207,6 +247,8 @@ final class campfire {
         $month = userdate(time(), '%B', self::TIMEZONE);
         $behind = current(array_filter($rows, static fn($row) => $row['cut'] > 0));
         $started = array_filter($rows, static fn($row) => $row['halves'] + $row['cut'] > 0);
+        $key = (int)self::period(time())->format('Ym');
+        $limit = xp::open_limit($key);
         return ['code' => $mine['code'], 'name' => $mine['name'], 'letters' => \core_text::strlen($mine['name']),
             'line' => get_string('tagline_' . $mine['code'], 'local_ignite'),
             'artlarge' => $image($mine['code'] . '-large'), 'topcrest' => $image($mine['code'] . '-top'),
@@ -216,7 +258,9 @@ final class campfire {
             'unlituntil' => get_string($started ? 'home_untilabove' : 'home_untilfirst', 'local_ignite'),
             'firesheading' => get_string('home_fires', 'local_ignite', $month),
             // How Team XP is earned, and what each place is worth in Embers once the Heat ends.
-            'prizes' => access::enabled('fuse') ? get_string('home_prizes', 'local_ignite', (object)[
+            'prizes' => access::enabled('fuse') ? ($key < self::TOP_FROM ? '' : get_string('home_top', 'local_ignite', self::TOP) . ' ') .
+                get_string($limit ? 'home_prizeslimit' : 'home_prizes', 'local_ignite', (object)[
+                'limit' => $limit,
                 'graded' => (int)(get_config('local_ignite', 'xpaward') ?: xp::DEFAULT_AWARD),
                 'reading' => (int)(($open = get_config('local_ignite', 'xpopen')) === false ? xp::DEFAULT_OPEN : $open),
                 'first' => fuse::PLACES[1], 'second' => fuse::PLACES[2], 'third' => fuse::PLACES[3]]) : '',

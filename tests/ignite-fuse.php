@@ -135,6 +135,11 @@ namespace {
             check($proof && $params === [7], 'Only the learner’s own, standing proof XP is read');
             return $awards;
         }
+        public function get_records_sql_menu(string $sql): array {
+            global $sizes;
+            check(str_contains($sql, '{local_ignite_member} GROUP BY houseid'), 'The teams are ordered by how many members they have');
+            return $sizes;
+        }
         public function get_records_menu(string $table, array $conditions, string $sort, string $fields): array {
             global $cups;
             check($table === 'local_ignite_cup' && $conditions === [] && $fields === 'earnmonth, totals', 'The published Cups are read');
@@ -153,7 +158,9 @@ namespace {
     $wins = []; // The places the learner has in Matches.
     $entered = 0; // The Matches they entered without placing.
     $opened = []; // When the learner's XP for activities without a grade was earned.
+    $openedxp = 0; // The XP the learner has this month from things that are only opened.
     $moved = []; // What was changed when a learner joined a Campfire.
+    define('SQL_PARAMS_QM', 1);
     /** The Shop's packages are kept in $orders. Any other table here means the Shop strayed. */
     trait fixture_orders {
         private static function mine(string $table): void {
@@ -235,6 +242,17 @@ namespace {
                 return count(array_filter($opened, static fn(int $time): bool => $time >= $params[1] && $time < $params[2]));
             }
             throw new RuntimeException("Unexpected count: $sql");
+        }
+        public function get_in_or_equal(array $items, int $type, string $prefix, bool $equal): array {
+            check(!$equal, 'What is written or handed in is left out of the month');
+            return ['NOT IN (' . implode(',', array_fill(0, count($items), '?')) . ')', $items];
+        }
+        public function get_field_sql(string $sql, array $params): int {
+            global $openedxp;
+            check(str_contains($sql, 'SUM(x.regularxp)') && str_contains($sql, 'x.reversed = 0') && str_contains($sql, 'm.name NOT IN (?,?)') &&
+                str_contains($sql, "x.conditiontype = 'complete' AND cm.completiongradeitemnumber IS NULL") && $params === [7, 202701, 'assign', 'forum'],
+                'Only the learner’s own standing XP of that month, from what is only opened, counts against the month');
+            return $openedxp;
         }
         public function get_fieldset_sql(string $sql, array $params): array {
             global $entered;
@@ -331,6 +349,33 @@ namespace {
     check(xp::open_award($reading, 7, $noon) === 0 && xp::open_award($reading, 7, $at('2026-12-26 23:59')) === 0,
         'The sixth reading of the day earns nothing');
     check(xp::open_award($reading, 7, $at('2026-12-27 00:00')) === 5, 'The next day starts afresh at midnight in Campfire time');
+    $opened = [];
+    // From January 2027 what is only opened has a limit for the month. What is handed in or posted has none.
+    $link = (object)['modname' => 'url', 'completion' => 2, 'completiongradeitemnumber' => null];
+    $essay = (object)['modname' => 'assign', 'completion' => 2, 'completiongradeitemnumber' => null];
+    $post = (object)['modname' => 'forum', 'completion' => 2, 'completiongradeitemnumber' => null];
+    $january = $at('2027-01-20 12:00');
+    $openedxp = 95;
+    check(xp::open_award($link, 7, $january) === 5, 'The twentieth link of January still counts');
+    $openedxp = 100;
+    check(xp::open_award($link, 7, $january) === 0, 'At 100 XP a month another link earns nothing');
+    check(xp::open_award($essay, 7, $january) === 5 && xp::open_award($post, 7, $january) === 5, 'An assignment and a forum post still earn theirs');
+    check(xp::open_award($link, 7, $at('2026-12-31 23:59')) === 5, 'December has no monthly limit');
+    check(xp::open_award($link, 7, $at('2027-01-01 00:00')) === 0, 'January has one from its first minute in Campfire time');
+    $config['xpopen'] = '7';
+    $openedxp = 98;
+    check(xp::open_award($link, 7, $january) === 0, 'An award that would pass the limit is not given');
+    unset($config['xpopen']);
+    $config['xpopenmonth'] = '0';
+    $openedxp = 500;
+    check(xp::open_award($link, 7, $january) === 5 && xp::open_limit(202701) === 0, 'Zero switches the monthly limit off');
+    $config['xpopenmonth'] = '150';
+    check(xp::open_limit(202701) === 150 && xp::open_limit(202612) === 0, 'Staff can set another limit, and December has none');
+    unset($config['xpopenmonth']);
+    check(xp::open_limit(202701) === 100, 'Out of the box the limit is 100');
+    $opened = array_fill(0, 5, $january);
+    $openedxp = 25;
+    check(xp::open_award($essay, 7, $january) === 0, 'Five a day still holds for all of them');
     $opened = [];
     $config['xpopen'] = '0';
     check(xp::open_award($reading, 7, $noon) === 0, 'Staff can switch it off with a zero');
@@ -602,7 +647,7 @@ namespace {
 
     // A member's Campfire page shows this month's Campfire badge beside the countdown: not earned until the Heat ends.
     $row = static fn(string $code, bool $mine): array => ['code' => $code, 'name' => \local_ignite\campfire::TEAMS[$code], 'halves' => 0,
-        'rank' => 1, 'ownhalves' => 0, 'cut' => 0, 'representing' => $mine, 'total' => '0', 'own' => '0'];
+        'rank' => 1, 'ownhalves' => 0, 'needed' => 0, 'cut' => 0, 'representing' => $mine, 'total' => '0', 'own' => '0'];
     $standings = ['rows' => [$row('lanternlings', false), $row('forgelings', true), $row('candlelings', false)],
         'rolloverseconds' => 90000, 'learnurl' => '/courses', 'feed' => []];
     $today = (new DateTimeImmutable('@' . time()))->setTimezone(new DateTimeZone(\local_ignite\campfire::TIMEZONE));
@@ -611,7 +656,8 @@ namespace {
     check(\local_ignite\campfire::home($standings)['cupbadge'] === ['title' => $today->format('F Y') . ' Campfire Badge',
         'state' => 'Not Earned Yet', 'photo' => \local_ignite\fuse::art((int)$today->format('Ym'), true)],
         'The Campfire page has this month’s Campfire badge, not earned yet, with the month’s picture where there is one');
-    check(\local_ignite\campfire::home($standings)['prizes'] === 'Graded activities earn 20 Team XP and readings earn 5. When the Heat ends, everyone who passed a quiz or ' .
+    check(\local_ignite\campfire::home($standings)['prizes'] === ((int)$today->format('Ym') < 202701 ? 'Graded activities earn 20 Team XP and readings earn 5.' :
+        'Only each team’s top 10 earners count toward its fire. Graded activities earn 20 Team XP. Readings earn 5, up to 100 a month.') . ' When the Heat ends, everyone who passed a quiz or ' .
         'assignment gets Embers: 100 for 1st, 50 for 2nd, 30 for 3rd. Winners start the next month 50 to 150 Team XP behind.',
         'The Campfire page says how Team XP is earned, what each place is worth and what winning costs');
     check(\local_ignite\campfire::home($standings)['cut'] === '' && \local_ignite\campfire::home($standings)['unlituntil'] === 'until the first Team XP',
@@ -623,6 +669,32 @@ namespace {
     check($behind['cut'] === "The Forgelings won $lastname, so they started " . $today->format('F') . ' 50 Team XP behind.' && !$behind['lit'] &&
         $behind['unlituntil'] === 'until a team is above 0' && $behind['fires'][1]['size'] === '0' && $behind['teamxp'] === '-30' &&
         str_contains($behind['contribution'], '100% of the Forgelings'), 'A team below zero has no flame, and is told why and what it has earned');
+    // From January 2027 a team's score is its best ten members, so 67 members have no head start on 12.
+    $many = array_combine(range(1, 14), [5, 50, 45, 20, 15, 10, 10, 10, 5, 5, 5, 5, 200, 30]);
+    $few = [21 => 45, 22 => 10, 23 => 5];
+    check(\local_ignite\campfire::total($many, 202612) === 415 && \local_ignite\campfire::total($many, 202701) === 395 &&
+        \local_ignite\campfire::total($few, 202612) === 60 && \local_ignite\campfire::total($few, 202701) === 60 &&
+        \local_ignite\campfire::total([], 202701) === 0, 'A team’s ten best members make its score from January, and everyone did before');
+    check(\local_ignite\campfire::total(array_fill(0, 67, 100), 202701) === \local_ignite\campfire::total(array_fill(0, 10, 100), 202701),
+        'Sixty-seven members score no more than ten who earn the same');
+    check(\local_ignite\campfire::needed($many, 202701) === 5 && \local_ignite\campfire::needed($few, 202701) === 0 &&
+        \local_ignite\campfire::needed($many, 202612) === 0, 'A member must reach the tenth, and there is room while fewer than ten have earned XP');
+    $outside = $standings;
+    $outside['rows'][1] = ['halves' => 300, 'total' => '300', 'ownhalves' => 5, 'own' => '5', 'needed' => 20] + $outside['rows'][1];
+    check(\local_ignite\campfire::home($outside)['contribution'] === 'You’ve earned <b>5 Team XP</b> this month. Only your team’s top 10 earners ' .
+        'count toward its fire, and 10th place has 20 right now.', 'A member outside the ten is told so, and what tenth place has');
+    $outside['rows'][1] = ['ownhalves' => 0, 'own' => '0'] + $outside['rows'][1];
+    check(str_starts_with(\local_ignite\campfire::home($outside)['contribution'], 'You haven’t added Team XP yet this month. Only your team’s top 10'),
+        'and so is a member of a full team with no XP yet');
+    $outside['rows'][1] = ['ownhalves' => 20, 'own' => '20'] + $outside['rows'][1];
+    check(str_contains(\local_ignite\campfire::home($outside)['contribution'], '7% of the Forgelings'), 'A member level with tenth place counts');
+    // Someone picking a team meets the smallest first.
+    $sizes = [11 => 67, 10 => 15, 12 => 12];
+    check(\local_ignite\campfire::smallest_first() === ['candlelings', 'lanternlings', 'forgelings'], 'The team with the fewest members comes first');
+    $sizes = [11 => 3];
+    check(\local_ignite\campfire::smallest_first() === ['candlelings', 'lanternlings', 'forgelings'], 'A team nobody has joined counts as the smallest');
+    $sizes = [];
+    check(\local_ignite\campfire::smallest_first() === \local_ignite\campfire::ORDER, 'Teams of the same size keep their usual order');
     \local_ignite\access::$fuse = false;
     check(\local_ignite\campfire::home($standings)['cupbadge'] === null, 'With the fuse switched off the Campfire page has no badge');
     \local_ignite\access::$fuse = $was;

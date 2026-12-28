@@ -12,6 +12,11 @@ final class xp {
     /** What an activity that completes without a grade earns, such as a reading or a link, and how many of them count in a day. */
     public const DEFAULT_OPEN = 5;
     public const OPEN_DAILY = 5;
+    /** The most XP a learner earns in a month from things that are only opened, and the first month with that limit. */
+    public const DEFAULT_OPEN_MONTH = 100;
+    public const OPEN_MONTH_FROM = 202701;
+    /** Kinds of activity a learner writes or hands something in for. The monthly limit leaves them out. */
+    private const DONE = ['assign', 'forum'];
 
     private static function month(int $time): int {
         return (int)campfire::period($time)->format('Ym');
@@ -45,7 +50,8 @@ final class xp {
     /**
      * With the monthly fuse on, work that completes by itself without a grade earns a little XP too, so it feeds the
      * learner's Campfire. fuse::current() and fuse::blasts() leave it out, so it never burns the fuse. Only the first few in a
-     * day count, because a whole course of links can be opened in a minute.
+     * day count, because a whole course of links can be opened in a minute, and what is only opened has a limit for the month too,
+     * so that opening links all month never counts for more than passing quizzes.
      */
     public static function open_award($cm, int $userid, int $when): int {
         global $DB;
@@ -60,7 +66,27 @@ final class xp {
                 WHERE x.userid = ? AND x.timeearned >= ? AND x.timeearned < ?
                       AND x.conditiontype = 'complete' AND cm.completiongradeitemnumber IS NULL",
             [$userid, $day->getTimestamp(), $day->modify('+1 day')->getTimestamp()]);
-        return $today < self::OPEN_DAILY ? $points : 0;
+        if ($today >= self::OPEN_DAILY) {
+            return 0;
+        }
+        $month = self::month($when);
+        if (!($limit = self::open_limit($month)) || in_array($cm->modname, self::DONE, true)) {
+            return $points;
+        }
+        [$not, $params] = $DB->get_in_or_equal(self::DONE, SQL_PARAMS_QM, '', false);
+        $opened = (int)$DB->get_field_sql("SELECT SUM(x.regularxp) FROM {local_ignite_xp} x
+            JOIN {course_modules} cm ON cm.id = x.cmid
+            JOIN {modules} m ON m.id = cm.module
+                WHERE x.userid = ? AND x.earnmonth = ? AND x.reversed = 0
+                      AND x.conditiontype = 'complete' AND cm.completiongradeitemnumber IS NULL AND m.name $not",
+            [$userid, $month, ...$params]);
+        return $opened + $points <= $limit ? $points : 0;
+    }
+
+    /** The most XP that readings and other things that are only opened can earn in a month, or 0 for a month without a limit. */
+    public static function open_limit(int $month): int {
+        $set = get_config('local_ignite', 'xpopenmonth');
+        return $month < self::OPEN_MONTH_FROM ? 0 : ($set === false ? self::DEFAULT_OPEN_MONTH : (int)$set);
     }
 
     public static function observe(\core\event\course_module_completion_updated $event): void {
@@ -256,9 +282,8 @@ final class xp {
             return self::team_points(0);
         }
         $month = self::month(time());
-        $halves = (int)$DB->get_field_sql('SELECT SUM(regularxp) FROM {local_ignite_xp}
-            WHERE houseid = ? AND earnmonth = ? AND reversed = 0', [$houseid, $month]);
+        $total = campfire::total(campfire::added($month)[$houseid] ?? [], $month);
         $cut = campfire::cuts($month)[array_search($houseid, campfire::ids(), true)] ?? 0;
-        return self::team_points($halves + (fuse::blasts($month)['teams'][$houseid] ?? 0) - $cut);
+        return self::team_points($total - $cut);
     }
 }

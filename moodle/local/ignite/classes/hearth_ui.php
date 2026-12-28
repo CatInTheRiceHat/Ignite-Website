@@ -51,18 +51,17 @@ final class hearth_ui {
     }
 
     /**
-     * Preview the available Campfires in reading order, using their stable membership IDs. For someone changing teams
-     * their own comes last, so the card in front is one they can join.
+     * Preview the available Campfires, the one with the fewest members in front, using their stable membership IDs. For
+     * someone changing teams their own comes last, so the card in front is one they can join.
      */
     public static function preview_slides(array $available, ?\stdClass $current = null): array {
         global $OUTPUT;
         $ids = campfire::ids();
         $slides = [];
-        $order = ['forgelings', 'candlelings', 'lanternlings'];
+        $order = campfire::smallest_first();
         $own = $current ? array_search((int)$current->id, array_map('intval', $ids), true) : false;
         if ($own !== false) {
-            $after = array_search($own, $order, true) + 1;
-            $order = array_merge(array_slice($order, $after), array_slice($order, 0, $after));
+            $order = [...array_diff($order, [$own]), $own];
         }
         foreach ($order as $team) {
             $id = $ids[$team] ?? null;
