@@ -201,7 +201,6 @@ body[data-menu-open] sol-widget {
   }
   @media (min-width: 640px) { :root { --header: 8rem; } }
   @media (min-width: 768px) { :root { --header: 9rem; } }
-  @media (min-width: 1024px) { :root { --header: 11rem; } }
 
   body {
     @apply bg-[var(--bg-cream)] text-[var(--text-charcoal)] font-sans;

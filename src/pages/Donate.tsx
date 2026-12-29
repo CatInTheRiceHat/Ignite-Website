@@ -1,13 +1,11 @@
 import { useState } from 'react';
-import DonationModal from '../components/donate/DonationModal';
+import GivebutterCheckout from '../components/donate/GivebutterCheckout';
 import ThermometerJourney from '../components/thermometer/ThermometerJourney';
 import { tierLooks } from '../components/thermometer/tiers';
 import { RedirectArrow } from '../components/ui/redirect-arrow';
 import { DONATION_AMOUNTS, formatDollars, formatEmbers } from '../lib/donations';
 import './donate.css';
 
-/** What Donate Now starts on. Every tier's own button starts on that tier's amount. */
-const USUAL_AMOUNT = 25;
 const descriptions = [
   'Every bright future begins with a little spark. Help a student take the first step into something new.',
   'Give a growing spark the space to shine. Help us build hands-on lessons that students can use in everyday life.',
@@ -17,8 +15,9 @@ const descriptions = [
 ];
 
 export default function Donate() {
-  const [donating, setDonating] = useState<number | null>(null);
-  const donateNow = (className = '') => <button type="button" className={`sponsors-meeting-button ${className}`} onClick={() => setDonating(USUAL_AMOUNT)}>
+  // Donate Now opens the checkout without an amount. Every tier's button opens it on that tier's amount.
+  const [checkout, setCheckout] = useState<{ amount?: number } | null>(null);
+  const donateNow = (className = '') => <button type="button" className={`sponsors-meeting-button ${className}`} onClick={() => setCheckout({})}>
     Donate Now <RedirectArrow size={18} />
   </button>;
 
@@ -46,9 +45,9 @@ export default function Donate() {
       card={(index, visible) => <>
         <p className="donate-embers">{formatEmbers(DONATION_AMOUNTS[index])}</p>
         <p className="sponsor-tier-description">{descriptions[index]}</p>
-        <button type="button" className="sponsors-meeting-button donate-tier-button" tabIndex={visible ? 0 : -1} style={{ pointerEvents: visible ? 'auto' : 'none' }} aria-label={`Donate ${formatDollars(DONATION_AMOUNTS[index])}, ${tierLooks[index].name} Tier`} onClick={() => setDonating(DONATION_AMOUNTS[index])}>Donate {formatDollars(DONATION_AMOUNTS[index])}</button>
+        <button type="button" className="sponsors-meeting-button donate-tier-button" tabIndex={visible ? 0 : -1} style={{ pointerEvents: visible ? 'auto' : 'none' }} aria-label={`Donate ${formatDollars(DONATION_AMOUNTS[index])}, ${tierLooks[index].name} Tier`} onClick={() => setCheckout({ amount: DONATION_AMOUNTS[index] })}>Donate {formatDollars(DONATION_AMOUNTS[index])}</button>
       </>}
     />
-    {donating !== null && <DonationModal amount={donating} onClose={() => setDonating(null)} />}
+    {checkout && <GivebutterCheckout amount={checkout.amount} onClose={() => setCheckout(null)} />}
   </>;
 }
