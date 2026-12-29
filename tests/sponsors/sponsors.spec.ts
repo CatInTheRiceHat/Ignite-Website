@@ -133,7 +133,10 @@ test('the camera climbs through the original PNGs and the five exact tiers', asy
       if (page.viewportSize()!.width >= 640) {
         await expect(page.locator('.sponsor-character').nth(i).locator('.sponsor-mascot-position > div')).toHaveCSS('transform', 'none');
         const settledMascot = await page.locator('.sponsor-character').nth(i).locator('img').boundingBox();
-        expect(box!.x + settledMascot!.x + settledMascot!.width).toBeCloseTo(page.viewportSize()!.width, 0);
+        // The card mirrors the mascot, and moves in only where it would touch the small thermometer.
+        const mirrored = page.viewportSize()!.width - settledMascot!.x - settledMascot!.width;
+        const room = (await page.locator('.sponsors-tier-nav').boundingBox())!.x - 28 - box!.width;
+        expect(box!.x).toBeCloseTo(Math.min(mirrored, room), 0);
       }
       expect((await card.locator('.sponsor-tier-description').innerText()).split(/\s+/).length).toBeGreaterThan(30);
     }
@@ -253,6 +256,22 @@ test('mascots emerge behind the glass and glide aside while the camera stops wit
   expect(early.center).toBeGreaterThan(final.center + 20);
   expect(early.width).toBeLessThan(final.width);
   expect(samples.samples.find((sample) => sample.time > 100)!.camera).toBe(final.camera);
+});
+
+test('no card is under the small thermometer', async ({ page }) => {
+  test.skip(isPhone(page), 'Phones have the thermometer in the header.');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const [width, height] of [[820, 1180], [1024, 768], [1150, 800], [1280, 720]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/sponsors');
+    for (const [i, [name, range]] of tiers.entries()) {
+      await page.getByRole('button', { name: `${name} Tier, ${range}`, exact: true }).click();
+      const card = page.locator('.sponsor-tier-card').nth(i);
+      await expect(card).toHaveCSS('opacity', '1');
+      const box = (await card.boundingBox())!;
+      for (const part of ['.sponsors-current-temperature', '.sponsors-position-arrow--vertical']) expect((await page.locator(part).boundingBox())!.x, `${name} at ${width}`).toBeGreaterThan(box.x + box.width);
+    }
+  }
 });
 
 test('on phones the arrows show one whole card at a time and the page does not scroll', async ({ page }) => {
