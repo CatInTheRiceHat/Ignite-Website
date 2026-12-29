@@ -12,8 +12,14 @@ export interface FixSchoolGuide {
 /** The longest question the search takes. */
 export const GUIDE_QUERY_MAX = 200;
 
-/** What shows before anyone searches. */
-export const featuredGuides = ['hard', 'mentor', 'club'];
+/** The problems a student can tap, each with its picture, what Sol says and the guides that fit, best first. */
+export const guideTopics: { label: string; art: string; message: string; paths: string[] }[] = [
+  { label: 'I got the wrong grade', art: '/assets/Wrong%20Grade.webp', message: 'Mistakes happen, and you can ask about them. Bring your proof and stay calm.', paths: ['grade-appeal', 'hard', 'parents'] },
+  { label: 'My friend is ignoring me', art: '/assets/School%20Hallway.webp', message: 'Being ignored hurts. These can help you find out what is wrong and talk about it.', paths: ['conflict', 'listen'] },
+  { label: 'I need an internship', art: '/assets/Internship%20Flyer.webp', message: 'You do not have to wait for a flyer. You can write to a company first.', paths: ['intern', 'mentor', 'career-clubs'] },
+  { label: 'Too many tests this week', art: '/assets/Calendar.webp', message: 'That is a lot for one week. You can ask to move a test, or ask your school for a limit.', paths: ['test-load', 'reschedule-test', 'extension'] },
+  { label: 'My teacher says I used AI', art: '/assets/AI%20Papers.webp', message: 'If you wrote it yourself, you can show how. Start with your notes and drafts.', paths: ['ai-accusation', 'hard', 'parents'] },
+];
 
 export const fixSchoolGuides: FixSchoolGuide[] = [
   { title: 'Start a Hard Conversation', path: 'hard', text: 'How to bring up a problem with a teacher, with real examples of what to say.', words: 'talk teacher uncomfortable boring class homework feedback awkward complain unfair strict' },
