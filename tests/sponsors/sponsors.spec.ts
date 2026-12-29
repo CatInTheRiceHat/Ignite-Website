@@ -190,7 +190,6 @@ test('Nova looms largest with a bottom fade and the finale holds', async ({ page
   const partnerships = page.getByRole('link', { name: 'Not interested in sponsoring? Check out our partnership options' });
   await expect(partnerships).toHaveAttribute('href', '/partnerships');
   await expect(partnerships).toHaveCSS('color', 'rgb(255, 255, 255)');
-  await expect(partnerships).toHaveCSS('white-space', 'nowrap');
 });
 
 test('the black scroll overlay fades once and the journey stays user-controlled', async ({ page }) => {

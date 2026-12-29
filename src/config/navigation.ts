@@ -29,9 +29,9 @@ export const navSections: { id: string; name: string; path?: string; links?: { n
     id: 'involved',
     name: 'Get Involved',
     links: [
-      { name: 'Partnerships', path: '/partnerships', icon: Handshake },
       { name: 'Donate', path: '/donate', icon: Heart },
       { name: 'Sponsors', path: '/sponsors', icon: HandHeart },
+      { name: 'Partnerships', path: '/partnerships', icon: Handshake },
       { name: 'Hiring', path: '/hiring', icon: Briefcase },
     ],
   },

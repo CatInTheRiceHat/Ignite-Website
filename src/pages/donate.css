@@ -1,6 +1,6 @@
 /* The scene itself is styled in sponsors.css, which both pages share. */
-.sponsors-intro > .donate-lead { font-size: clamp(14px, 1.18vw, 19px); line-height: 1.5; }
-.sponsors-intro > .donate-thanks { font-size: clamp(13px, 1vw, 16px); }
+.sponsors-intro > .donate-lead { line-height: 1.5; text-wrap: pretty; }
+.sponsors-intro > .donate-thanks { font-size: 13px; text-wrap: balance; }
 @media (min-width: 640px) {
   /* The words are longer here than on the Sponsors page, so they run up to the glass and stop above Ember's flame. */
   .sponsors-intro:has(.donate-lead) { top: max(76px, 10%); left: max(5%, var(--intro-left)); right: calc(50% + var(--glass-half) * 0.48 + 24px); gap: 16px; }
@@ -19,24 +19,32 @@
   .sponsors-intro > .donate-lead { font-size: 12px; }
   .sponsors-intro:has(.donate-lead) .sponsors-meeting-button { border-color: var(--primary-orange); background: var(--primary-orange); }
   .sponsor-tier:has(.donate-embers) .sponsor-nova-impact ul { display: none; }
-  .donate-tier-button { min-height: 44px; margin-top: 12px; padding-block: 8px; }
+  .sponsor-tier-card .donate-tier-button { min-height: 44px; margin-top: 12px; padding-block: 8px; }
+}
+@media (min-width: 1000px) and (min-height: 601px) {
+  /* Centered between the logo and Ember. */
+  .sponsors-intro:has(.donate-lead) { top: 78px; bottom: calc(100% - 49svh + 8px); justify-content: safe center; gap: 0.65em; }
+  .sponsors-intro > .donate-lead { line-height: 1.42; }
+  .sponsors-intro > .donate-thanks { font-size: max(13px, 0.8em); }
 }
 .sponsor-tier-card .donate-embers { margin: 2px 0 0; font-size: clamp(16px, 1.4vw, 20px); font-weight: 800; line-height: 1.4; }
 .sponsor-tier-card:has(.donate-embers) .sponsor-tier-description { margin-top: 14px; }
-.donate-tier-button { display: block; width: 100%; min-height: 48px; margin-top: 18px; padding: 10px 20px; border-radius: 999px; background: var(--primary-orange); color: #FFFFFF; font-size: 18px; line-height: 1.4; font-weight: 800; transition: background 0.2s, transform 0.2s; }
-.donate-tier-button:hover { background: var(--primary-orange-dark); transform: translateY(-2px); }
+.sponsor-tier-card .donate-tier-button { width: 100%; margin-top: 18px; font-size: 18px; }
 .donate-hint-button { border-color: var(--primary-orange); background: var(--primary-orange); font-size: 18px; }
 .donate-hint-button:hover { border-color: var(--primary-orange-dark); background: var(--primary-orange-dark); }
 
 .donation-dialog { width: min(560px, calc(100vw - 24px)); max-width: none; max-height: none; margin: auto; padding: 0; border: 0; border-radius: 28px; background: var(--bg-cream); color: #352B29; overflow: hidden; }
 .donation-dialog::backdrop { background: #29213fb3; }
-.donation-form { display: flex; flex-direction: column; max-height: calc(100dvh - 24px); }
-.donation-head { position: relative; display: flex; align-items: center; gap: 16px; padding: 14px 64px 14px 20px; background: var(--tier-color); transition: background 0.3s; }
+.donation-form { display: flex; flex-direction: column; max-height: calc((100dvh - 24px) / var(--donation-zoom, 1)); }
+/* Bigger on computers, as far as the screen is tall enough to show all of it. */
+@media (min-width: 700px) and (min-height: 880px) { .donation-dialog { --donation-zoom: 1.05; zoom: 1.05; } }
+@media (min-width: 700px) and (min-height: 930px) { .donation-dialog { --donation-zoom: 1.1; zoom: 1.1; } }
+.donation-head { position: relative; display: flex; align-items: center; gap: 16px; padding: 14px 64px 14px 20px; background: var(--tier-color); color: #FFFFFF; text-shadow: 0 1px 2px #352b2926; transition: background 0.3s; }
 .donation-head img { flex: none; width: 92px; height: 92px; object-fit: contain; }
 .donation-head h2 { font-family: var(--font-title); font-size: clamp(19px, 5vw, 28px); font-weight: 400; line-height: 1.3; }
 .donation-head p { margin: 4px 0 0; font-size: 18px; font-weight: 800; line-height: 1.4; }
 .donation-close { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; }
-.donation-close:hover { background: #ffffff66; }
+.donation-close:hover { background: #ffffff40; }
 .donation-body { display: grid; gap: 20px; min-height: 0; padding: 20px 24px; overflow-y: auto; overscroll-behavior: contain; }
 .donation-body legend { margin-bottom: 10px; font-family: var(--font-heading); font-size: 17px; font-weight: 700; line-height: 1.4; }
 .donation-amounts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -45,7 +53,7 @@
 .donation-amounts b { font-size: 21px; font-weight: 800; line-height: 1.3; }
 .donation-amounts span { font-size: 14px; font-weight: 700; line-height: 1.4; text-align: center; }
 .donation-amounts label:hover, .donation-gifts label:hover { border-color: #352b2980; }
-.donation-amounts label:has(:checked) { border-color: #352B29; background: var(--tier-color); }
+.donation-amounts label:has(:checked) { border-color: #352B29; background: var(--tier-color); color: #FFFFFF; text-shadow: 0 1px 2px #352b2926; }
 .donation-amounts label:has(:focus-visible), .donation-gifts label:has(:focus-visible) { outline: 3px solid #352B29; outline-offset: 3px; }
 .donation-custom { margin-top: 14px; }
 .donation-custom label { font-size: 15px; font-weight: 800; }
@@ -87,7 +95,7 @@
   .sponsor-tier-card:has(.donate-embers) > :is(h2, .sponsor-tier-description, .donate-tier-button) { grid-column: 1 / -1; }
   .sponsor-tier-card .donate-embers { margin: 0; font-size: 17px; }
   .sponsor-tier-card:has(.donate-embers) .sponsor-tier-description { margin-top: 8px; }
-  .donate-tier-button { margin-top: 12px; }
+  .sponsor-tier-card .donate-tier-button { margin-top: 12px; }
   .donation-head { gap: 12px; padding: 10px 56px 10px 14px; }
   .donation-head img { width: 64px; height: 64px; }
   .donation-head p { font-size: 16px; }

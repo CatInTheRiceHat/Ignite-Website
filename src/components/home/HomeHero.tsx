@@ -62,7 +62,7 @@ export default function HomeHero({ play }: { play: boolean }) {
   }, [still, build]);
   useMotionValueEvent(scrollYProgress, 'change', (amount) => camp.current?.scroll(amount));
   return (
-    <motion.section ref={section} initial={still ? false : 'dark'} animate={state} className="relative isolate flex min-h-[max(32rem,calc(100svh-8.5rem))] md:min-h-[var(--tall)] flex-col [--tall:max(34rem,calc(100svh-9rem))] items-center overflow-hidden bg-[var(--text-charcoal)] px-4 pb-24 pt-6 text-center md:pb-8 md:pt-[min(11.5rem,calc(var(--tall)*.148))]">
+    <motion.section ref={section} initial={still ? false : 'dark'} animate={state} className="relative isolate flex min-h-[max(32rem,calc(100svh-var(--header)))] md:min-h-[var(--tall)] flex-col [--tall:max(34rem,calc(100svh-var(--header)))] items-center overflow-hidden bg-[var(--text-charcoal)] px-4 pb-24 pt-6 text-center md:pb-8 md:pt-[min(11.5rem,calc(var(--tall)*.148))]">
       {!still && <>
         <SceneStill stills={campStills} />
         <canvas ref={canvas} aria-hidden="true" className={`absolute inset-0 h-full w-full transition-opacity duration-700 ${ready ? 'opacity-100' : 'opacity-0'}`} />

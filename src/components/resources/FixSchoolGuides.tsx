@@ -61,7 +61,7 @@ const FixSchoolGuides = () => {
   const mood = asking ? 'thinking' : !reply ? 'normal' : reply.urgent ? 'worried' : reply.guides.length ? 'idea' : 'confused';
 
   return (
-    <section id="guides" className="relative isolate scroll-mt-32 overflow-hidden px-4 py-16 md:py-24" aria-labelledby="guides-heading">
+    <section id="guides" className="relative isolate scroll-mt-[calc(var(--header)-1rem)] overflow-hidden px-4 py-16 md:py-24" aria-labelledby="guides-heading">
       <img src="/backgrounds/Learn%20Young.webp" alt="" width={1920} height={1072} loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_100%]" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#FFF8F0] via-[#FFF8F0]/55 to-transparent" />
       <div className="mx-auto max-w-6xl">

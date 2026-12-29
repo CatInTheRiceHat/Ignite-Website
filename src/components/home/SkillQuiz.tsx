@@ -43,11 +43,11 @@ export default function SkillQuiz() {
   const [winner, second] = finished ? ranked.map(({ pick }) => ({ ...quizCourses[pick], course: developmentCourses.find((course) => course.title === quizCourses[pick].title)! })) : [];
 
   return (
-    <section id="skill-quiz" className="scroll-mt-32 overflow-x-clip bg-[var(--bg-cream)] px-4 py-14 md:py-20" aria-labelledby="skill-quiz-heading">
+    <section id="skill-quiz" className="scroll-mt-[calc(var(--header)-1rem)] overflow-x-clip bg-[var(--bg-cream)] px-4 py-14 md:py-20" aria-labelledby="skill-quiz-heading">
       <div className="mx-auto max-w-6xl">
         <h2 id="skill-quiz-heading" className="text-center font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-5xl/[1.35]">What Should You Learn First?</h2>
         <p className="mx-auto mb-10 mt-4 max-w-3xl text-balance text-center text-xl leading-relaxed text-[var(--text-charcoal)]">Four quick taps and Sol will find your course. There are no wrong answers.</p>
-        <div ref={card} className="relative mx-auto max-w-5xl scroll-mt-40">
+        <div ref={card} className="relative mx-auto max-w-5xl scroll-mt-[calc(var(--header)+1rem)]">
           <div role="progressbar" aria-label="Quiz progress" aria-valuemin={0} aria-valuemax={3} aria-valuenow={Math.min(step, 3)} className={`flex gap-2 ${finished ? 'invisible' : ''}`}>
             {[0, 1, 2].map((dot) => <span key={dot} className="h-2.5 flex-1 overflow-hidden rounded-full bg-[#FFE6CC]"><motion.span className="block h-full rounded-full bg-[var(--primary-orange)]" initial={false} animate={{ width: step > dot ? '100%' : '0%' }} transition={{ duration: 0.35 }} /></span>)}
           </div>

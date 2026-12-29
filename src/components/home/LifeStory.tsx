@@ -221,13 +221,13 @@ function Scroller({ play, onFail }: { play: boolean; onFail: () => void }) {
     ? <h2 id="why-heading" className={heading}>{titles[part]}</h2>
     : <h3 className={heading}>{titles[part]}</h3>);
   return (
-    <section ref={section} style={{ '--computer': SCREENS.computer, '--phone': SCREENS.phone } as CSSProperties} className="relative h-[calc(var(--phone)*100svh)] bg-[var(--text-charcoal)] [--bar:8.5rem] sm:[--bar:8rem] md:h-[calc(var(--computer)*100svh)] md:[--bar:0px]" aria-labelledby="why-heading">
+    <section ref={section} style={{ '--computer': SCREENS.computer, '--phone': SCREENS.phone } as CSSProperties} className="relative h-[calc(var(--phone)*100svh)] bg-[var(--text-charcoal)] [--bar:var(--header)] md:h-[calc(var(--computer)*100svh)] md:[--bar:0px]" aria-labelledby="why-heading">
       {/* Stays in place while the section scrolls by. On a phone that is the space under the menu bar. No parent may hide its overflow, or it stops sticking. */}
       <div ref={stage} className="sticky top-[var(--bar)] h-[calc(100svh-var(--bar))] overflow-hidden">
         <canvas ref={canvas} aria-hidden="true" className={`absolute inset-0 h-full w-full transition-opacity duration-700 ${drawn ? 'opacity-100' : 'opacity-0'}`} />
         <Chapters p={p} go={go} turn={turn} />
         <Skip skip={skip} />
-        <div className="pointer-events-none relative mx-auto grid h-full max-w-7xl grid-cols-[minmax(0,1fr)] grid-rows-[1fr_auto] px-5 pt-14 [@media(max-width:767px)_and_(max-height:719px)]:pt-2 md:grid-cols-2 md:grid-rows-1 md:gap-10 md:pt-36 xl:grid-cols-[3fr_2fr]">
+        <div className="pointer-events-none relative mx-auto grid h-full max-w-7xl grid-cols-[minmax(0,1fr)] grid-rows-[1fr_auto] px-5 pt-14 [@media(max-width:767px)_and_(max-height:719px)]:pt-2 md:grid-cols-2 md:grid-rows-1 md:gap-10 md:pt-[var(--header)] xl:grid-cols-[3fr_2fr]">
           <div className="relative row-start-2 h-[17.5rem] [@media(max-width:374px)]:h-[20rem] md:row-start-1 md:h-auto">
             <Panel p={p} part="school">{title('school')}{words.school}<p className={body}>Scroll to keep going.</p></Panel>
             <Panel p={p} part="gaps">{title('gaps')}{words.gaps}</Panel>

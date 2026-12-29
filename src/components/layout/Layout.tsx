@@ -46,7 +46,7 @@ const Layout = ({ children }: LayoutProps) => {
   return (
     <div className="flex flex-col min-h-screen">
       <Navbar />
-      <main className="flex-grow pt-[8.5rem] sm:pt-32 md:pt-36">
+      <main className="flex-grow pt-[var(--header)]">
         {children}
       </main>
       <Footer />

@@ -37,7 +37,7 @@ const merch = [
 
 function Merch() {
   return (
-    <section id="merch" className="scroll-mt-32 overflow-hidden bg-[var(--bg-cream)] px-4 py-16 md:py-24" aria-labelledby="merch-heading">
+    <section id="merch" className="scroll-mt-[calc(var(--header)-1rem)] overflow-hidden bg-[var(--bg-cream)] px-4 py-16 md:py-24" aria-labelledby="merch-heading">
       <div className="text-center">
         <h2 id="merch-heading" className={`${headingStyles} text-[var(--primary-orange)]`}>Ignite Merch</h2>
         <p className="mx-auto mt-4 max-w-2xl text-xl leading-relaxed text-[var(--text-light)]">Take a little Sol with you. These are on the way. Start learning now to earn Embers, and save them to trade for your favorites.</p>
@@ -83,7 +83,7 @@ const Resources = () => (
 
     <FixSchoolGuides />
 
-    <section id="matches" className="relative isolate flex scroll-mt-32 flex-col justify-center overflow-x-clip bg-[var(--text-charcoal)] px-4 py-16 text-white md:py-24 lg:aspect-[2752/1536] lg:py-12" aria-labelledby="matches-heading">
+    <section id="matches" className="relative isolate flex scroll-mt-[calc(var(--header)-1rem)] flex-col justify-center overflow-x-clip bg-[var(--text-charcoal)] px-4 py-16 text-white md:py-24 lg:aspect-[2752/1536] lg:py-12" aria-labelledby="matches-heading">
       <img src="/backgrounds/Matches.webp" alt="" width={1920} height={1072} loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover" />
       <div className="absolute inset-0 -z-10 hidden bg-black/25 lg:block" />
       <div className="mx-auto grid w-full max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
@@ -99,7 +99,7 @@ const Resources = () => (
       </div>
     </section>
 
-    <section id="campfires" className="scroll-mt-32" aria-labelledby="campfires-heading">
+    <section id="campfires" className="scroll-mt-[calc(var(--header)-1rem)]" aria-labelledby="campfires-heading">
       <div className="px-4 py-16 text-center md:py-20">
         <h2 id="campfires-heading" className={`${headingStyles} text-[var(--primary-orange)]`}>Find Your People at Campfire</h2>
         <p className="mx-auto mt-4 max-w-2xl text-xl leading-relaxed text-[var(--text-light)]">Campfire has two separate moderated forums: one for high school students, and one for college students and adults.</p>
@@ -120,7 +120,7 @@ const Resources = () => (
       </div>
     </section>
 
-    <section id="organizations" className="relative isolate scroll-mt-32 overflow-hidden px-4 py-16 md:py-28" aria-labelledby="organizations-heading">
+    <section id="organizations" className="relative isolate scroll-mt-[calc(var(--header)-1rem)] overflow-hidden px-4 py-16 md:py-28" aria-labelledby="organizations-heading">
       <img src="/backgrounds/Organizations.webp" alt="" width={1920} height={1072} loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover" />
       <div className="mx-auto max-w-4xl rounded-[2.5rem] bg-[var(--bg-cream)] p-7 text-center shadow-2xl sm:p-12">
         <h2 id="organizations-heading" className={`${headingStyles} text-[var(--primary-orange)]`}>Ignite for Organizations</h2>

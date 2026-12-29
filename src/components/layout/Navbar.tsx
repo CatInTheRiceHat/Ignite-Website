@@ -24,6 +24,7 @@ const Navbar = () => {
 
   // On the enrollment page the buttons go on to the sign-up form, because Enroll Now would lead back to the same page.
   const onEnrollPage = location.pathname.replace(/\/+$/, '') === ENROLL_PATH;
+  // Its smallest width fits the longer label, so the menu does not move between pages.
   const enrollLink = onEnrollPage ? LEARNING_HUB_SIGNUP_URL : ENROLL_PATH;
 
   const closeMenus = () => {
@@ -95,12 +96,12 @@ const Navbar = () => {
         style={{ scaleX }}
         className="absolute bottom-0 left-0 right-0 h-[3px] bg-[var(--primary-orange)] origin-left z-50"
       />
-      <div className="max-w-7xl mx-auto px-4 h-20 md:h-[6.5rem] flex items-center justify-between transition-all duration-300">
-        <Link to="/" onClick={closeMenus} aria-label="Ignite home" className={`flex items-center gap-2 rounded-lg text-[1.4rem] md:text-[2.1rem] lg:text-[1.85rem] xl:text-[2.1rem] font-rammetto text-[var(--primary-orange)] group ${focusStyles}`}>
+      <div className="max-w-7xl mx-auto px-4 h-20 md:h-[6.25rem] lg:h-[7.75rem] flex items-center justify-between transition-all duration-300">
+        <Link to="/" onClick={closeMenus} aria-label="Ignite home" className={`flex items-center gap-2 rounded-lg text-[1.4rem] md:text-[2.1rem] lg:text-[length:clamp(1.85rem,calc(4.0625vw_-_0.75rem),2.5rem)] font-rammetto text-[var(--primary-orange)] group ${focusStyles}`}>
           <img
             src="/mascots/Logo.webp"
             alt=""
-            className="w-8 h-8 md:w-11 md:h-11 lg:w-10 lg:h-10 xl:w-11 xl:h-11 object-contain transition-transform group-hover:scale-105"
+            className="w-8 h-8 md:w-11 md:h-11 lg:w-[1.3em] lg:h-[1.3em] object-contain transition-transform group-hover:scale-105"
           />
           Ignite
         </Link>
@@ -122,7 +123,7 @@ const Navbar = () => {
 
         <div
           id="navigation-links"
-          className={`${isOpen ? 'flex' : 'hidden'} absolute left-0 right-0 top-full max-h-[calc(100dvh-8.5rem)] sm:max-h-[calc(100dvh-8rem)] md:max-h-[calc(100dvh-9rem)] flex-col overflow-y-auto border-t border-orange-100 bg-white px-4 py-3 shadow-lg lg:static lg:flex lg:max-h-none lg:flex-row lg:items-center lg:gap-5 lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none font-sans font-bold text-xl`}
+          className={`${isOpen ? 'flex' : 'hidden'} absolute left-0 right-0 top-full max-h-[calc(100dvh-var(--header))] flex-col overflow-y-auto border-t border-orange-100 bg-white px-4 py-3 shadow-lg lg:static lg:flex lg:max-h-none lg:flex-row lg:items-center lg:gap-5 lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none font-sans font-bold text-xl`}
         >
           <ul className="flex flex-col lg:flex-row lg:items-center lg:gap-2">
             {navSections.map((section) => {
@@ -136,7 +137,7 @@ const Navbar = () => {
                       to={section.path}
                       onClick={closeMenus}
                       aria-current={isActive ? 'page' : undefined}
-                      className={`flex min-h-11 w-full items-center rounded-xl px-3 py-2.5 text-xl transition-colors hover:bg-orange-50 hover:text-[var(--primary-orange)] lg:w-auto xl:text-2xl ${focusStyles} ${isActive ? 'text-[var(--primary-orange)]' : 'text-[var(--text-light)]'}`}
+                      className={`flex min-h-11 w-full items-center rounded-xl px-3 py-2.5 text-xl transition-colors hover:bg-orange-50 hover:text-[var(--primary-orange)] lg:w-auto lg:text-[length:clamp(1.3125rem,calc(2.734vw_-_0.4375rem),1.75rem)] ${focusStyles} ${isActive ? 'text-[var(--primary-orange)]' : 'text-[var(--text-light)]'}`}
                     >
                       {section.name}
                     </Link>
@@ -160,10 +161,10 @@ const Navbar = () => {
                     aria-expanded={isExpanded}
                     aria-controls={`nav-${section.id}-links`}
                     onClick={() => setOpenSection(isExpanded ? null : section.id)}
-                    className={`flex min-h-11 w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-xl transition-colors hover:bg-orange-50 hover:text-[var(--primary-orange)] lg:w-auto xl:text-2xl ${focusStyles} ${isActive || isExpanded ? 'text-[var(--primary-orange)]' : 'text-[var(--text-light)]'}`}
+                    className={`flex min-h-11 w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-xl transition-colors hover:bg-orange-50 hover:text-[var(--primary-orange)] lg:w-auto lg:text-[length:clamp(1.3125rem,calc(2.734vw_-_0.4375rem),1.75rem)] ${focusStyles} ${isActive || isExpanded ? 'text-[var(--primary-orange)]' : 'text-[var(--text-light)]'}`}
                   >
                     {section.name}
-                    <ChevronDown className={`h-4 w-4 xl:h-5 xl:w-5 transition-transform motion-reduce:transition-none ${isExpanded ? 'rotate-180' : ''}`} aria-hidden="true" />
+                    <ChevronDown className={`h-4 w-4 xl:h-6 xl:w-6 transition-transform motion-reduce:transition-none ${isExpanded ? 'rotate-180' : ''}`} aria-hidden="true" />
                   </button>
                   <ul
                     id={`nav-${section.id}-links`}
@@ -190,23 +191,23 @@ const Navbar = () => {
               );
             })}
           </ul>
-          <Link to={enrollLink} onClick={closeMenus} className={`mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--primary-orange)] shadow-button-depth px-5 py-2 text-white transition-colors hover:bg-[var(--primary-orange-dark)] font-sans font-bold text-xl lg:mt-0 ${focusStyles}`}>
+          <Link to={enrollLink} onClick={closeMenus} className={`mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--primary-orange)] shadow-button-depth px-5 py-2 text-white transition-colors hover:bg-[var(--primary-orange-dark)] font-sans font-bold text-xl lg:min-h-16 lg:min-w-[calc(7.35em_+_4.25rem)] lg:mt-0 lg:text-[length:clamp(1.25rem,calc(2.344vw_-_0.25rem),1.625rem)] ${focusStyles}`}>
             {onEnrollPage ? 'Create Account' : 'Enroll Now'}
-            <RedirectArrow size={16} />
+            <RedirectArrow size={16} className="lg:h-5 lg:w-5 xl:h-6 xl:w-6" />
           </Link>
         </div>
       </div>
       <Link
         to={enrollLink}
         onClick={closeMenus}
-        className="group flex min-h-14 items-center justify-center bg-[var(--text-charcoal)] px-4 py-2 text-center text-white transition-colors hover:bg-[var(--primary-orange-dark)] sm:min-h-12 md:min-h-10"
+        className="group flex min-h-14 items-center justify-center bg-[var(--text-charcoal)] px-4 py-2 text-center text-white transition-colors hover:bg-[var(--primary-orange-dark)] sm:min-h-12 md:min-h-11 lg:min-h-[3.25rem]"
       >
-        <span className="flex w-full min-w-0 max-w-7xl items-center justify-center gap-2 text-base font-bold leading-tight xl:text-lg xl:leading-tight">
-          <Megaphone className="h-4 w-4 xl:h-5 xl:w-5 flex-none text-white" aria-hidden="true" />
+        <span className="flex w-full min-w-0 max-w-7xl items-center justify-center gap-2 text-base font-bold leading-tight sm:text-lg sm:leading-tight lg:text-xl lg:leading-tight xl:text-[1.375rem] xl:leading-tight">
+          <Megaphone className="h-4 w-4 md:h-5 md:w-5 xl:h-6 xl:w-6 flex-none text-white" aria-hidden="true" />
           <span className="block min-w-0 max-w-[38ch] flex-1 whitespace-normal text-balance text-center sm:max-w-none sm:flex-none">
             {numbers} <span className="hidden lg:inline">The Learning Hub is open! </span>Join now!
           </span>
-          <RedirectArrow size={16} className="hidden transition-transform group-hover:translate-x-1 sm:block xl:h-5 xl:w-5" />
+          <RedirectArrow size={16} className="hidden transition-transform group-hover:translate-x-1 sm:block md:h-5 md:w-5 xl:h-6 xl:w-6" />
         </span>
       </Link>
     </nav>

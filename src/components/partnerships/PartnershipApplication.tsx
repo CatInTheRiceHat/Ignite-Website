@@ -5,7 +5,7 @@ const PartnershipApplication = () => {
   const form = getGoogleFormLinks(PARTNERSHIP_FORM_URL);
 
   return (
-    <section id="partnership-application" tabIndex={-1} className="scroll-mt-44 rounded-t-[4rem] bg-white py-24 focus:outline-none" aria-labelledby="partnership-application-heading">
+    <section id="partnership-application" tabIndex={-1} className="scroll-mt-[calc(var(--header)+2rem)] rounded-t-[4rem] bg-white py-24 focus:outline-none" aria-labelledby="partnership-application-heading">
       <div className="mx-auto max-w-5xl px-4">
         <div className="mx-auto max-w-3xl text-center">
           <h2 id="partnership-application-heading" className="text-balance font-rammetto text-3xl/[1.4] text-[var(--primary-orange)] sm:text-4xl/[1.4] md:text-5xl/[1.4]">Let’s Explore a Partnership.</h2>

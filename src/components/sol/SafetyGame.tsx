@@ -106,7 +106,7 @@ export default function SafetyGame() {
   const card = scene === 'card';
 
   return (
-    <section ref={section} id="safety" className={`relative isolate scroll-mt-36 overflow-hidden px-4 text-white ${card ? 'bg-[var(--text-charcoal)] py-16 md:py-24' : 'bg-[#1b1a45] pb-8 pt-16 md:pb-10 md:pt-20'}`} aria-labelledby="safety-heading">
+    <section ref={section} id="safety" className={`relative isolate scroll-mt-[var(--header)] overflow-hidden px-4 text-white ${card ? 'bg-[var(--text-charcoal)] py-16 md:py-24' : 'bg-[#1b1a45] pb-8 pt-16 md:pb-10 md:pt-20'}`} aria-labelledby="safety-heading">
       {!card && <canvas ref={canvas} aria-hidden="true" className={`absolute inset-0 h-full w-full transition-opacity duration-500 ${scene === '3d' ? 'opacity-100' : 'opacity-0'}`} />}
       <div className={card ? '' : 'pointer-events-none relative'}>
         <h2 id="safety-heading" className="text-balance text-center font-rammetto text-3xl/[1.35] text-white md:text-5xl/[1.35]">What Would Sol Do?</h2>

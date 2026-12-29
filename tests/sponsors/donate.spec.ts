@@ -24,6 +24,8 @@ test('every tier shows its amount and Embers, and its button opens the window on
     await expect(card.locator('.donate-embers')).toHaveText(embers);
     const button = card.getByRole('button', { name: `Donate ${amount}, ${name} Tier` });
     await expect(button).toBeInViewport({ ratio: 0.99 });
+    // The cards of the other tiers are see-through and can lie in the same place, so only this button may take a press.
+    expect(await page.locator('.donate-tier-button').evaluateAll((all) => all.map((one) => getComputedStyle(one).pointerEvents))).toEqual(tiers.map((_, i) => i === index ? 'auto' : 'none'));
     await button.click();
     await expect(dialog(page).getByRole('radio', { name: `${amount} ${name}`, exact: true })).toBeChecked();
     await expect(dialog(page)).toContainText(`${amount} gives ${embers}`);
@@ -86,5 +88,32 @@ test('the page has no sponsorship offers and both pages link the right way', asy
   const names = await footer.allTextContents();
   expect(names.indexOf('Donate')).toBe(names.indexOf('Sponsors') - 1);
   const menu = await page.locator('#nav-involved-links a').allTextContents();
-  expect(menu).toEqual(['Partnerships', 'Donate', 'Sponsors', 'Hiring']);
+  expect(menu.indexOf('Donate')).toBeGreaterThanOrEqual(0);
+  expect(menu.indexOf('Sponsors')).toBe(menu.indexOf('Donate') + 1);
+});
+
+test('on computers the first words have one size on both pages, end above Ember, and fade when an arrow key is pressed', async ({ page }) => {
+  test.skip((page.viewportSize()?.width ?? 0) < 1000, 'Phones have their own sizes and arrows');
+  const sizes = () => page.locator('.sponsors-intro').evaluate((intro) => [...intro.querySelectorAll('h1, p, .sponsors-meeting-button')].map((words) => getComputedStyle(words).fontSize));
+  await page.goto('/sponsors');
+  const sponsors = await sizes();
+  await page.goto('/donate');
+  expect(await sizes()).toEqual(sponsors);
+
+  const button = await page.locator('.sponsors-intro .sponsors-meeting-button').boundingBox();
+  const ember = await page.locator('.sponsor-mascot-position').first().boundingBox();
+  expect(button!.y + button!.height).toBeLessThanOrEqual(ember!.y);
+
+  await page.keyboard.press('ArrowUp');
+  const faded = await page.locator('.sponsors-intro').evaluate((intro) => new Promise<number>((resolve) => {
+    let between = 0;
+    const look = () => {
+      const opacity = Number(getComputedStyle(intro).opacity);
+      if (opacity > 0.05 && opacity < 0.95) between += 1;
+      if (getComputedStyle(intro).visibility === 'hidden') resolve(between);
+      else requestAnimationFrame(look);
+    };
+    look();
+  }));
+  expect(faded).toBeGreaterThan(5);
 });

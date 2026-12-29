@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { animate, motion, transform, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import type { MotionStyle, MotionValue } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUp } from 'lucide-react';
 import { RedirectArrow } from '../ui/redirect-arrow';
@@ -180,8 +180,12 @@ export default function ThermometerJourney({ purpose, ranges, headerLink, intro,
   const climb = useMotionValue(0);
   const progress = phone ? climb : scrollYProgress;
   const camera = useTransform(progress, (p) => cameraAt(p, size.width, size.height));
-  const introOpacity = useTransform(progress, phone ? [0, 0.015, PHONE_INTRO_END] : [0, 0.07, 0.15], [1, 1, 0]);
-  const introVisibility = useTransform(progress, (p): 'visible' | 'hidden' => p < (phone ? PHONE_INTRO_END : 0.15) ? 'visible' : 'hidden');
+  const phoneIntroOpacity = useTransform(climb, [0, 0.015, PHONE_INTRO_END], [1, 1, 0]);
+  // An arrow key passes the first screen in a few frames, so its words start to fade at once and take their own time.
+  const introGoal = useTransform(scrollYProgress, (p) => navigationTarget.current ? 0 : transform(p, [0.07, 0.15], [1, 0]));
+  const introFade = useSpring(introGoal, { stiffness: 90, damping: 20 });
+  const introOpacity = phone ? phoneIntroOpacity : reduced ? introGoal : introFade;
+  const introVisibility = useTransform(introOpacity, (opacity): 'visible' | 'hidden' => opacity > 0.01 ? 'visible' : 'hidden');
   const atmosphereOpacity = useTransform(progress, [0, 0.79, 0.94, 1], [0, 0, 1, 1]);
   const indicatorTop = useTransform(progress, [0, 0.06, 0.25, 0.44, 0.64, 0.92, 1], ['82%', '82%', '67%', '55%', '37%', '15%', '15%']);
   const indicatorLeft = useTransform(progress, [0, 0.06, 0.25, 0.44, 0.64, 0.92, 1], ['18%', '18%', '33%', '45%', '63%', '85%', '85%']);

@@ -79,7 +79,7 @@ const Enroll = () => {
   return (
     <div className="bg-[var(--bg-cream)]">
       {/* The picture reaches the bottom of the screen: the screen's height less the menu bar (Layout.tsx's top padding). */}
-      <section className="relative isolate flex min-h-[calc(100svh-8.5rem)] flex-col justify-center overflow-hidden px-4 py-20 text-center sm:min-h-[calc(100svh-8rem)] md:min-h-[calc(100svh-9rem)] md:py-28" aria-labelledby="enroll-heading">
+      <section className="relative isolate flex min-h-[calc(100svh-var(--header))] flex-col justify-center overflow-hidden px-4 py-20 text-center md:py-28" aria-labelledby="enroll-heading">
         <img src="/backgrounds/Hero.webp?v=4ec25f88" alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" fetchPriority="high" />
         <div className="absolute inset-0 -z-10 bg-[rgb(26_26_46/0.45)]" />
         <div className="mx-auto w-full max-w-4xl text-white">
@@ -132,7 +132,7 @@ const Enroll = () => {
       </section>
 
       {/* Old links to the course list, such as /program#course-catalog and /courses, land here. */}
-      <section id="course-catalog" className="scroll-mt-32 px-4 py-16 md:py-20" aria-labelledby="enroll-courses-heading">
+      <section id="course-catalog" className="scroll-mt-[calc(var(--header)-1rem)] px-4 py-16 md:py-20" aria-labelledby="enroll-courses-heading">
         <div className="mx-auto max-w-7xl">
           <h2 id="enroll-courses-heading" className={`${headingStyles} text-center text-[var(--primary-orange)]`}>{nextOpen ? 'Start with One of These' : open ? 'Six Courses, Open Now' : `Six Courses, Opening ${COURSE_LAUNCH_DAY}`}</h2>
           <p className="mt-4 text-center text-xl font-bold">Each of these is six weeks long, free and for any age.</p>

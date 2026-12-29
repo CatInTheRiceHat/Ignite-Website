@@ -72,7 +72,8 @@ body:has(.sponsors-journey) > sol-widget { display: none !important; }
 .sponsors-header { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; padding: 28px 5%; z-index: 5; }
 .sponsors-brand { display: inline-flex; gap: 10px; align-items: center; font-family: var(--font-title); font-size: 23px; }
 .sponsors-brand img { object-fit: contain; }
-.sponsors-back { display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px; min-height: 44px; color: #FFFFFF; text-align: right; font-size: clamp(11px, 1vw, 14px); line-height: 1.5; font-weight: 800; white-space: nowrap; }
+.sponsors-back { display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px; min-height: 44px; color: #FFFFFF; text-align: right; /* It stays beside the thermometer, on two lines where one has no room. */ max-width: calc(45vw - var(--glass-half) * 0.4805 - 28px); font-size: clamp(13px, 0.7vw + 10px, 21px); line-height: 1.35; font-weight: 800; text-wrap: balance; }
+.sponsors-back svg { flex: none; width: 1.2em; height: 1.2em; }
 .sponsors-intro { position: absolute; left: var(--intro-left); top: 12%; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; pointer-events: none; z-index: 4; }
 .sponsors-intro h1 { font-family: var(--font-title); font-weight: 400; font-size: clamp(29px, 3vw, 46px); line-height: 1.3; letter-spacing: -0.025em; }
 .sponsors-intro > p { margin: 0; font-size: clamp(14px, 1.3vw, 19px); font-weight: 600; line-height: 1.6; }
@@ -98,18 +99,18 @@ body:has(.sponsors-journey) > sol-widget { display: none !important; }
 .sponsor-tier-card:focus-visible, .sponsor-nova-impact:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 
 @media (min-width: 1000px) and (min-height: 601px) {
-  /* The Sponsors words fill the space under the logo: as wide as the thermometer allows and as tall as Ember allows. The longest line is 22.2em wide, and Ember never starts above 49svh. */
-  .sponsors-intro:has(.sponsors-legal) {
+  /* Sponsors and Donate use one text size: the biggest at which the longer Donate words, in three wide lines or four narrow ones, still end above Ember, who never starts above 49svh. */
+  .sponsors-intro {
     left: max(5%, var(--intro-left));
-    --room-width: min(45vw - var(--glass-half) * 0.4805 - 28px, var(--mascot-size) * 0.75 + var(--scene-gap) + var(--tier-width) - var(--glass-half) * 0.4805 - 28px);
-    top: clamp(90px, 49svh - 40px - 14.05em, 12%);
+    --room-width: calc(50vw - var(--glass-half) * 0.4805 - 28px - max(5vw, 47vw - var(--mascot-size) * 0.75 - var(--scene-gap) - var(--tier-width)));
+    top: clamp(90px, 49svh - 40px - 14.5em, 12%);
     gap: 0.65em;
-    font-size: max(14px, min(var(--room-width) / 22.2, (49svh - 130px) / 14.05));
+    font-size: max(13.5px, min(var(--room-width) / 29.2, (49svh - 120px) / 14), min(var(--room-width) / 23.2, (49svh - 120px) / 16.6));
   }
-  .sponsors-intro:has(.sponsors-legal) h1 { font-size: 2.4em; line-height: 1.15; }
-  .sponsors-intro:has(.sponsors-legal) > p { font-size: 1em; line-height: 1.45; }
-  .sponsors-intro:has(.sponsors-legal) > .sponsors-legal { font-size: 0.85em; }
-  .sponsors-intro:has(.sponsors-legal) .sponsors-meeting-button { font-size: 0.8em; }
+  .sponsors-intro h1 { font-size: 2.5em; line-height: 1.1; }
+  .sponsors-intro > p { font-size: 1em; line-height: 1.42; }
+  .sponsors-intro > .sponsors-legal { font-size: max(13px, 0.8em); }
+  .sponsors-intro .sponsors-meeting-button { font-size: max(15px, 0.8em); }
 }
 @media (max-width: 900px) {
   .sponsors-stage { --tier-width: 26vw; --scene-gap: 16px; }

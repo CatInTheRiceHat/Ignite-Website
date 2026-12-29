@@ -17,7 +17,7 @@ export default function Tracks() {
   const track = courseFields[active];
   const courses = developmentCourses.filter((course) => course.field === track.id);
   return (
-    <section id="tracks" className="scroll-mt-32 overflow-hidden px-4 py-20 md:py-24" aria-labelledby="tracks-heading">
+    <section id="tracks" className="scroll-mt-[calc(var(--header)-1rem)] overflow-hidden px-4 py-20 md:py-24" aria-labelledby="tracks-heading">
       <div className="mx-auto max-w-7xl">
         <h2 id="tracks-heading" className="text-center font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-5xl/[1.35]">Four Tracks. Pick Your Path.</h2>
         <p className="mx-auto mt-4 max-w-2xl text-center text-xl leading-relaxed text-[var(--text-light)]">Take one course or follow a whole track. You can switch any time.</p>

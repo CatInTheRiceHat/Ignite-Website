@@ -79,7 +79,7 @@ const Course = () => {
         </div>
       </section>
 
-      <section id="sample" className="scroll-mt-36 px-4 py-16 md:py-20" aria-labelledby="sample-heading">
+      <section id="sample" className="scroll-mt-[var(--header)] px-4 py-16 md:py-20" aria-labelledby="sample-heading">
         <div className="mx-auto max-w-7xl">
           <h2 id="sample-heading" className="text-center font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-5xl/[1.35]">{sample ? 'Try a Lesson' : enrolling ? 'Ready to Start?' : 'Sample Lesson on the Way'}</h2>
           {sample ? (

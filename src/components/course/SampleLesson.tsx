@@ -37,7 +37,7 @@ export default function SampleLesson({ sample, course }: { sample: CourseSample;
     top.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
   };
   return (
-    <div ref={top} className="scroll-mt-40 overflow-clip rounded-[2rem] border-2 border-orange-100 bg-white shadow-sm">
+    <div ref={top} className="scroll-mt-[calc(var(--header)+1rem)] overflow-clip rounded-[2rem] border-2 border-orange-100 bg-white shadow-sm">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 bg-[var(--text-charcoal)] px-5 py-3 text-white">
         <img src="/mascots/Logo.webp" alt="" className="h-8 w-8 object-contain" />
         <p className="min-w-0 flex-1 font-display text-base font-bold leading-snug sm:text-lg">{course}</p>

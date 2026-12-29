@@ -46,7 +46,7 @@ export default function Donate() {
       card={(index, visible) => <>
         <p className="donate-embers">{formatEmbers(DONATION_AMOUNTS[index])}</p>
         <p className="sponsor-tier-description">{descriptions[index]}</p>
-        <button type="button" className="donate-tier-button" tabIndex={visible ? 0 : -1} aria-label={`Donate ${formatDollars(DONATION_AMOUNTS[index])}, ${tierLooks[index].name} Tier`} onClick={() => setDonating(DONATION_AMOUNTS[index])}>Donate {formatDollars(DONATION_AMOUNTS[index])}</button>
+        <button type="button" className="sponsors-meeting-button donate-tier-button" tabIndex={visible ? 0 : -1} style={{ pointerEvents: visible ? 'auto' : 'none' }} aria-label={`Donate ${formatDollars(DONATION_AMOUNTS[index])}, ${tierLooks[index].name} Tier`} onClick={() => setDonating(DONATION_AMOUNTS[index])}>Donate {formatDollars(DONATION_AMOUNTS[index])}</button>
       </>}
     />
     {donating !== null && <DonationModal amount={donating} onClose={() => setDonating(null)} />}
