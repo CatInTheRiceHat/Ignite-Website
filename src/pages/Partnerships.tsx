@@ -32,7 +32,7 @@ const Partnerships = () => (
       <div className="relative mx-auto max-w-4xl rounded-3xl bg-white/90 p-8 shadow-xl backdrop-blur-sm sm:p-10 md:p-14">
           <h2 id="partnership-intro-heading" className="text-balance font-rammetto text-3xl/[1.4] text-[var(--primary-orange)] sm:text-4xl/[1.4]">Bring Practical Learning to Your Community.</h2>
           <p className="mt-8 text-lg leading-relaxed text-[var(--text-light)] md:text-xl">
-            Ignite is a student-led education initiative building free courses in practical life skills. We work with schools, community organizations, nonprofits, educators, and other collaborators to help more students discover learning they can use beyond the classroom.
+            Ignite is a student-led 501(c)(3) nonprofit building free courses in practical life skills. We work with schools, community organizations, nonprofits, educators, and other collaborators to help more students discover learning they can use beyond the classroom.
           </p>
           <p className="mt-6 text-lg leading-relaxed text-[var(--text-light)] md:text-xl">
             Whether you want to introduce Ignite to your community, try a lesson with your students, develop educational resources together, or support our work, we’d love to explore what we can build together.

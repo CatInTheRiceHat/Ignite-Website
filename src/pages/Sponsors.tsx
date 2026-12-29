@@ -222,6 +222,7 @@ export default function Sponsors() {
       <motion.div className="sponsors-intro" style={{ opacity: introOpacity, visibility: introVisibility }}>
         <h1>Help Us Build<br />Free Courses.</h1>
         <p>We’re a student-led team creating lessons<br />in practical life skills. Your support helps us do it.</p>
+        <p className="sponsors-legal">We’re a 501(c)(3) public charity.<br />EIN 43-2286233. Gifts are tax deductible<br />as the law allows.</p>
         <a className="sponsors-meeting-button" href={PARTNERSHIP_MEETING_URL} target="_blank" rel="noopener noreferrer">
           Schedule a meeting <RedirectArrow size={18} />
           <span className="sr-only"> (opens in a new tab)</span>
