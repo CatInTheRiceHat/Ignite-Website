@@ -17,6 +17,7 @@ export const navSections: { id: string; name: string; path?: string; links?: { n
     name: 'Resources',
     links: [
       { name: 'All Resources', path: '/resources' },
+      { name: 'School Guides', path: '/resources#guides' },
       { name: 'Matches', path: '/resources#matches' },
       { name: 'Campfire', path: '/resources#campfires' },
       { name: 'Merch', path: '/resources#merch' },

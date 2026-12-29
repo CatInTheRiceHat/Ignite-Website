@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import BlurFade from '../components/ui/blur-fade';
+import FixSchoolGuides from '../components/resources/FixSchoolGuides';
 import CampfireCircle from '../components/resources/CampfireCircle';
 import { RedirectArrow } from '../components/ui/redirect-arrow';
 import { ENROLL_PATH, PARTNERSHIP_MEETING_URL } from '../lib/links';
@@ -79,6 +80,8 @@ const Resources = () => (
         </ul>
       </div>
     </section>
+
+    <FixSchoolGuides />
 
     <section id="matches" className="relative isolate flex scroll-mt-32 flex-col justify-center overflow-x-clip bg-[var(--text-charcoal)] px-4 py-16 text-white md:py-24 lg:aspect-[2752/1536] lg:py-12" aria-labelledby="matches-heading">
       <img src="/backgrounds/Matches.webp" alt="" width={1920} height={1072} loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover" />
