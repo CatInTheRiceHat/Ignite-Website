@@ -202,6 +202,7 @@ test('the black scroll overlay fades once and the journey stays user-controlled'
   await expect(page.locator('.sponsors-stage')).toHaveAttribute('data-tier', 'Ember');
   if (isPhone(page)) await expect(page.locator('.sponsor-tier-card').first()).toHaveCSS('opacity', '1');
   else expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  await page.evaluate(() => { history.scrollRestoration = 'manual'; });
   await page.reload();
   await expect(page.locator('.sponsors-scroll-overlay')).toHaveCSS('opacity', '1');
   await page.mouse.wheel(0, 200);
