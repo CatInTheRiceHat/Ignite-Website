@@ -7,6 +7,7 @@ import { reserveRequest } from './rate-limit.js';
 import { askClaude } from './anthropic.js';
 import { askMentor } from './mentor.js';
 import { parseTryInput } from './try.js';
+import { askGuides, parseGuideInput } from './guides.js';
 
 type ApiRequest = IncomingMessage & { body?: unknown };
 type Dependencies = {
@@ -42,6 +43,11 @@ const replies = {
       return { ...reply, navigation: reply.destinationIds.map(id => resolveDestination(id, config.websiteBaseUrl)) };
     };
   },
+  // The guide search on the Resources page: one question in, up to three guides out, with nothing kept.
+  guides: (config: ServerConfig, body: unknown) => {
+    const message = parseGuideInput(body);
+    return (fetcher: typeof fetch) => askGuides(config, message, fetcher);
+  },
   // "Try Sol" on the website: the same Sol as in the courses, one question at a time, with nothing kept.
   // It stays on Opus 5.5: the page says the chat is not saved, and Anthropic keeps what is sent to Opus 5.6 for 30 days.
   try: (config: ServerConfig, body: unknown, model?: string) => {
@@ -55,7 +61,7 @@ const replies = {
 
 const UNAVAILABLE = 'Sol’s conversational replies are unavailable. You can still explore Ignite using the links below.';
 
-export function createHandler(endpoint: 'chat' | 'status' | 'try', dependencies: Dependencies = {}) {
+export function createHandler(endpoint: 'chat' | 'status' | 'try' | 'guides', dependencies: Dependencies = {}) {
   return async (req: ApiRequest, res: ServerResponse) => {
     const env = dependencies.env || process.env;
     const fetcher = dependencies.fetcher || fetch;
@@ -108,8 +114,8 @@ export function createHandler(endpoint: 'chat' | 'status' | 'try', dependencies:
     if (!isIP(ip)) return send(503, { error: { code: 'unavailable', message: UNAVAILABLE } });
     try {
       const limit = await reserveRequest(
-        // Its own counters, so visitors trying the sample lessons never use up the website's Ask Sol.
-        endpoint === 'try' ? { ...config, namespace: config.namespace + '-try' } : config, ip, fetcher);
+        // Their own counters, so the sample lessons and the guide search never use up the website's Ask Sol.
+        endpoint === 'chat' ? config : { ...config, namespace: `${config.namespace}-${endpoint}` }, ip, fetcher);
       if (!limit.allowed) {
         res.setHeader('Retry-After', limit.retryAfter);
         return send(429, { error: { code: 'rate_limited', message: 'Sol has reached a request limit. Please try again later; the quick links still work.', retryAfter: limit.retryAfter } });

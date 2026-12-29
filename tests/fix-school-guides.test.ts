@@ -7,6 +7,8 @@ const asks: [string, string][] = [
   ['I got the wrong grade', 'grade-appeal'], ['how do I start a robotics club', 'career-clubs'], ['someone is bullying me online', 'harassment'],
   ['my parents never ask about school', 'parents'], ['can they take my phone', 'student-rights'], ['the bathroom is dirty', 'bathroom-gross'],
   ['I need more time on my essay', 'reschedule-test'], ['I want a mentor', 'mentor'], ['I am always tired', 'naptime'],
+  ['my freind is ignorng me', 'conflict'], ['intership', 'intern'], ['bulyling', 'harassment'], ['got blamed for cheeting with turnitin', 'ai-accusation'],
+  ['cafateria is nasty', 'lunch'], ['no soap ever', 'bathroom-gross'], ['too much homework and exams im overwhelmed', 'test-load'],
 ];
 
 describe('fix.school guides', () => {

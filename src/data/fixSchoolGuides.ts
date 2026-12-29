@@ -9,8 +9,11 @@ export interface FixSchoolGuide {
   words: string;
 }
 
-/** The first nine show before anyone searches. */
-export const FEATURED_GUIDE_COUNT = 9;
+/** The longest question the search takes. */
+export const GUIDE_QUERY_MAX = 200;
+
+/** What shows before anyone searches. */
+export const featuredGuides = ['hard', 'mentor', 'club'];
 
 export const fixSchoolGuides: FixSchoolGuide[] = [
   { title: 'Start a Hard Conversation', path: 'hard', text: 'How to bring up a problem with a teacher, with real examples of what to say.', words: 'talk teacher uncomfortable boring class homework feedback awkward complain unfair strict' },
@@ -70,9 +73,22 @@ const weight = (word: string) => {
   return uses ? Math.log(1 + index.length / uses) : 0;
 };
 
-/** The guides that best match what a student typed, best first. It runs in the browser, so nothing they type is sent anywhere. */
+const known = [...new Set(index.flatMap(({ title, words, text }) => [...title, ...words, ...text]))].filter((word) => word.length > 4);
+
+/** True when two words differ by one letter added, dropped, changed or swapped with its neighbor. */
+const nearly = (a: string, b: string) => {
+  if (a === b || Math.abs(a.length - b.length) > 1) return a === b;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  return a.slice(i + 1) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i) || a.slice(i) === b.slice(i + 1)
+    || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+};
+/** Reads a misspelled word as the closest word in the guides. */
+const spelled = (word: string) => (word.length < 5 || weight(word) ? word : known.find((other) => nearly(word, other)) ?? word);
+
+/** The guides that share the most words with what a student typed, best first. The page uses it when Sol cannot answer. */
 export function findGuides(query: string, limit = 3): FixSchoolGuide[] {
-  const asked = [...new Set(stems(query))].map((word) => ({ word, value: weight(word) }));
+  const asked = [...new Set(stems(query).map(spelled))].map((word) => ({ word, value: weight(word) }));
   return index
     .map(({ guide, title, words, text }) => ({ guide, score: asked.reduce((sum, { word, value }) => sum + value * ((title.has(word) ? 3 : 0) + (words.has(word) ? 2 : 0) + (text.has(word) ? 1 : 0)), 0) }))
     .filter(({ score }) => score > 0)
