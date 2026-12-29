@@ -32,7 +32,12 @@ export const knowledge: KnowledgeEntry[] = [
   {
     id: 'about', destinationIds: ['about'], source: 'src/pages/About.tsx; src/data/program.ts',
     keywords: ['about', 'ignite', 'mission', 'what', 'mentorship', 'free', 'cost', 'price'],
-    facts: `Ignite is a student-led education initiative building free courses in practical life skills. Summer 2026 brought students and high school mentors together. Its mission emphasizes access, connection and practice. ${programCopy.direction} ${programCopy.expansion}`,
+    facts: `Ignite is a student-led nonprofit building free courses in practical life skills. Summer 2026 brought students and high school mentors together. Its mission emphasizes access, connection and practice. ${programCopy.direction} ${programCopy.expansion}`,
+  },
+  {
+    id: 'legal-status', destinationIds: ['faq', 'contact'], source: 'src/data/program.ts; src/pages/Enroll.tsx',
+    keywords: ['nonprofit', 'non-profit', 'charity', '501c3', '501(c)(3)', '501', 'ein', 'tax', 'deductible', 'deduct', 'donate', 'donation', 'donations', 'donor', 'legal', 'status', 'corporation'],
+    facts: 'Ignite Education is a 501(c)(3) public charity and a California nonprofit public benefit corporation. Its EIN is 43-2286233. Donations are tax deductible in the United States as the law allows. Do not give tax advice or say how much someone can deduct; suggest a tax adviser, and use the contact page for questions about donating or receipts.',
   },
   {
     id: 'format', destinationIds: ['program', 'faq'], source: 'src/pages/FAQ.tsx; src/data/program.ts; src/pages/Enroll.tsx',

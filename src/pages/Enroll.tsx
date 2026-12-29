@@ -46,7 +46,7 @@ const parentNotes = [
   { title: 'What Does It Cost?', text: 'Nothing. There is no trial, no card and nothing to cancel.' },
   { title: 'How Do You Keep Students Safe?', text: 'Every student agrees to our safety rules before joining. Sol checks course forum posts before other students see them, and students are told never to share private details like a phone number or address.' },
   { title: 'What Do You Ask For, and Why?', text: 'Name, email, location, school and grade, plus a parent or guardian’s name and email for students under 18. We use it to run the courses, keep students safe and reach you when needed. Our annual impact report uses totals only.' },
-  { title: 'Who Runs Ignite?', text: 'Ignite was started by three high school students and is built by a student team. Ignite Education is a California nonprofit public benefit corporation.' },
+  { title: 'Who Runs Ignite?', text: 'Ignite was started by three high school students and is built by a student team. Ignite Education is a 501(c)(3) public charity and a California nonprofit public benefit corporation.' },
 ];
 
 const extras: { icon: LucideIcon; title: string; text: string }[] = [

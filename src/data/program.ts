@@ -303,5 +303,6 @@ export const programFaqs = [
   { question: 'I Filled Out the Pre-Enrollment Form. Do I Need to Do Anything?', answer: 'Yes. Please create your free account to start. The form saved your interest but did not make an account.' },
   { question: 'How Do You Keep Students Safe?', answer: 'Every student agrees to our safety rules before joining. Sol checks course forum posts before other students see them, and students are told never to share private details.' },
   { question: 'How Is Ignite Expanding?', answer: 'We started with live classes on Zoom in Summer 2026. Now we are adding courses you can take at your own pace, with more on the way, so more students can learn wherever they are.' },
+  { question: 'Is Ignite a Nonprofit?', answer: 'Yes. Ignite Education is a 501(c)(3) public charity, and our EIN is 43-2286233. Donations are tax deductible in the United States as the law allows.' },
   { question: 'How Do I Contact You?', answer: 'Email contact@ignitefindyourfire.org with questions about the program.' },
 ];
