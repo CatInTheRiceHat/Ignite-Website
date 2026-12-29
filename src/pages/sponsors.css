@@ -14,7 +14,9 @@ body:has(.sponsors-journey) > sol-widget { display: none !important; }
   --tier-width: min(26vw, 340px);
   --scene-gap: clamp(12px, 1vw, 16px);
   --card-gap: clamp(48px, 4vw, 80px);
-  --intro-left: calc(50% - var(--mascot-size) * 0.75 - var(--scene-gap) - var(--tier-width));
+  /* The words sit a little left of the scene's edge, but never pass the logo. */
+  --intro-edge: calc(50% - var(--mascot-size) * 0.75 - var(--scene-gap) - var(--tier-width));
+  --intro-left: min(var(--intro-edge), max(5%, var(--intro-edge) - 3vw));
   --scene-left: calc(50% - var(--glass-half) - var(--scene-gap) - var(--tier-width));
   --card-left: min(calc(50% + var(--glass-half) + var(--card-gap)), calc(93% - var(--tier-width)));
   position: sticky;
@@ -95,6 +97,20 @@ body:has(.sponsors-journey) > sol-widget { display: none !important; }
 .sponsors-stage a:focus-visible, .sponsors-stage button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; box-shadow: none; }
 .sponsor-tier-card:focus-visible, .sponsor-nova-impact:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 
+@media (min-width: 1000px) and (min-height: 601px) {
+  /* The Sponsors words fill the space under the logo: as wide as the thermometer allows and as tall as Ember allows. The longest line is 22.2em wide, and Ember never starts above 49svh. */
+  .sponsors-intro:has(.sponsors-legal) {
+    left: max(5%, var(--intro-left));
+    --room-width: min(45vw - var(--glass-half) * 0.4805 - 28px, var(--mascot-size) * 0.75 + var(--scene-gap) + var(--tier-width) - var(--glass-half) * 0.4805 - 28px);
+    top: clamp(90px, 49svh - 40px - 14.05em, 12%);
+    gap: 0.65em;
+    font-size: max(14px, min(var(--room-width) / 22.2, (49svh - 130px) / 14.05));
+  }
+  .sponsors-intro:has(.sponsors-legal) h1 { font-size: 2.4em; line-height: 1.15; }
+  .sponsors-intro:has(.sponsors-legal) > p { font-size: 1em; line-height: 1.45; }
+  .sponsors-intro:has(.sponsors-legal) > .sponsors-legal { font-size: 0.85em; }
+  .sponsors-intro:has(.sponsors-legal) .sponsors-meeting-button { font-size: 0.8em; }
+}
 @media (max-width: 900px) {
   .sponsors-stage { --tier-width: 26vw; --scene-gap: 16px; }
   .sponsor-tier-card { padding: 20px; min-height: 220px; }
@@ -102,30 +118,31 @@ body:has(.sponsors-journey) > sol-widget { display: none !important; }
   .sponsors-intro h1 { font-size: clamp(25px, 3.2vw, 35px); }
 }
 @media (max-width: 639px) {
-  .sponsors-journey { height: 460svh; }
-  /* The tall height keeps the scene behind Safari's toolbar when it slides away; svh keeps the words above it. */
-  .sponsors-stage { height: 100lvh; }
+  /* One screen that does not scroll. The tall height keeps the scene behind Safari's toolbar; svh keeps the words and arrows above it. */
+  html:has(.sponsors-journey) { background: #29213f; overscroll-behavior: none; }
+  .sponsors-journey { --sponsor-ink: #000; --sponsor-box: #ffffffbf; height: 100svh; }
+  .sponsors-stage { position: fixed; inset: 0 0 auto; height: 100lvh; }
   .sponsors-header { padding: 14px 5%; }
   .sponsors-brand { font-size: 19px; gap: 6px; padding: 4px 8px; margin-left: -8px; border-radius: 12px; color: #FFFFFF; }
   .sponsors-brand img { width: 27px; height: 27px; }
   .sponsors-back { font-size: 0; gap: 0; width: 44px; justify-content: flex-end; }
   .sponsors-back svg { width: 20px; height: 20px; }
-  .sponsors-intro { top: 80px; left: 5%; right: 5%; gap: 12px; padding: 20px; border-radius: 24px; background: #fff8f0; color: var(--sponsor-ink); }
+  .sponsors-intro { top: 80px; left: 5%; right: 5%; gap: 12px; padding: 20px; border-radius: 24px; background: var(--sponsor-box); color: var(--sponsor-ink); }
   .sponsors-intro h1 { font-size: clamp(24px, 7.4vw, 34px); line-height: 1.25; }
   .sponsors-intro > p { font-size: clamp(14px, 2.4svh, 17px); line-height: 1.5; text-wrap: balance; }
   .sponsors-intro > .sponsors-legal { font-size: 13px; }
   .sponsors-intro > p br { display: none; }
-  .sponsors-meeting-button { width: 100%; margin-top: 4px; border-color: var(--primary-orange); background: var(--primary-orange); font-size: 16px; }
-  .sponsors-meeting-button:hover { background: var(--primary-orange-dark); border-color: var(--primary-orange-dark); transform: none; }
-  .sponsor-tier { left: 5%; width: 90%; height: 100svh; padding-bottom: 16px; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; }
-  .sponsor-tier-card, .sponsor-tier--nova .sponsor-tier-card, .sponsor-tier--nova .sponsor-nova-impact { position: relative; left: auto; top: auto; translate: none; width: 100%; min-height: 0; border-radius: 24px; padding: 18px 20px; }
+  .sponsors-meeting-button { width: 100%; margin-top: 4px; border-color: var(--sponsor-ink); color: var(--sponsor-ink); font-size: 16px; }
+  .sponsors-meeting-button:hover { background: #0000001a; transform: none; }
+  .sponsor-tier { left: 5%; width: 90%; height: 100svh; padding: 72px 0 76px; display: flex; flex-direction: column; gap: 10px; }
+  .sponsor-tier-card, .sponsor-tier--nova .sponsor-tier-card, .sponsor-tier--nova .sponsor-nova-impact { position: relative; left: auto; top: auto; translate: none; width: 100%; min-height: 0; border-radius: 24px; padding: 18px 20px; overflow-y: auto; background: var(--sponsor-box); backdrop-filter: none; color: var(--sponsor-ink); text-shadow: none; }
   .sponsor-tier-card h2 { font-size: 27px; line-height: 1.3; margin: 0; }
   .sponsor-tier-range { font-size: 19px; }
   .sponsor-tier-description { min-height: 0; margin-top: 10px; font-size: clamp(14px, 2.35svh, 17px); font-weight: 600; line-height: 1.5; text-wrap: pretty; }
   .sponsor-tier--nova .sponsor-tier-card { display: grid; grid-template-columns: 1fr auto; align-items: center; padding-block: 14px; }
   .sponsor-tier--nova .sponsor-tier-card h2 { grid-column: 1 / -1; }
-  .sponsor-founding { margin: 0; padding: 4px 10px; font-size: 13px; white-space: nowrap; }
-  .sponsor-tier--nova .sponsor-nova-impact { order: 1; padding-block: 16px; background: #29213fd9; font-size: clamp(13px, 2.1svh, 16px); line-height: 1.5; }
+  .sponsor-founding { margin: 0; padding: 4px 10px; border: 2px solid var(--sponsor-ink); font-size: 13px; white-space: nowrap; }
+  .sponsor-tier--nova .sponsor-nova-impact { order: 1; padding-block: 16px; font-size: clamp(13px, 2.1svh, 16px); line-height: 1.5; }
   .sponsor-nova-impact h3 { font-size: 16px; }
   .sponsor-nova-impact p { margin-top: 6px; }
   .sponsor-nova-impact ul { margin-top: 8px; }
@@ -138,11 +155,9 @@ body:has(.sponsors-journey) > sol-widget { display: none !important; }
   .sponsors-position-arrow--vertical { display: none; }
   .sponsors-position-arrow--horizontal { display: block; top: 2px; translate: -50% 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 7px solid var(--sponsor-ink); border-bottom: 0; filter: none; }
   .sponsors-current-temperature { bottom: 2px; font-size: 11px; }
-  .sponsors-scroll-overlay { inset: calc(100svh - 64px) 5% auto; height: 48px; padding: 0; background: none; backdrop-filter: none; }
-  .sponsors-scroll-dismiss { flex-direction: row; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 999px; background: #fff8f0; white-space: nowrap; }
-  .sponsors-scroll-dismiss svg { width: 20px; height: 20px; }
-  .sponsors-scroll-dismiss > span { font-size: clamp(13px, 3.8vw, 15px); }
-  .sponsors-scroll-keys, .sponsors-scroll-dismiss br { display: none; }
+  .sponsors-arrows { position: absolute; top: calc(100svh - 68px); left: 5%; right: 5%; display: flex; justify-content: space-between; z-index: 7; pointer-events: none; }
+  .sponsors-arrows button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 52px; height: 52px; padding: 0 12px; border: 2px solid var(--sponsor-ink); border-radius: 999px; background: var(--sponsor-box); color: var(--sponsor-ink); font-size: 16px; font-weight: 800; white-space: nowrap; pointer-events: auto; }
+  .sponsors-arrows button[aria-disabled="true"] { opacity: 0.4; cursor: default; }
 }
 @media (max-height: 600px) and (min-width: 640px) {
   .sponsors-stage { --nova-copy-center: 60svh; }

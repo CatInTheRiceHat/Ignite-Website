@@ -95,12 +95,12 @@ const Navbar = () => {
         style={{ scaleX }}
         className="absolute bottom-0 left-0 right-0 h-[3px] bg-[var(--primary-orange)] origin-left z-50"
       />
-      <div className="max-w-7xl mx-auto px-4 h-20 md:h-24 flex items-center justify-between transition-all duration-300">
-        <Link to="/" onClick={closeMenus} aria-label="Ignite home" className={`flex items-center gap-2 rounded-lg text-[1.4rem] md:text-[1.65rem] font-rammetto text-[var(--primary-orange)] group ${focusStyles}`}>
+      <div className="max-w-7xl mx-auto px-4 h-20 md:h-[6.5rem] flex items-center justify-between transition-all duration-300">
+        <Link to="/" onClick={closeMenus} aria-label="Ignite home" className={`flex items-center gap-2 rounded-lg text-[1.4rem] md:text-[2.1rem] lg:text-[1.85rem] xl:text-[2.1rem] font-rammetto text-[var(--primary-orange)] group ${focusStyles}`}>
           <img
             src="/mascots/Logo.webp"
             alt=""
-            className="w-8 h-8 object-contain transition-transform group-hover:scale-105"
+            className="w-8 h-8 md:w-11 md:h-11 lg:w-10 lg:h-10 xl:w-11 xl:h-11 object-contain transition-transform group-hover:scale-105"
           />
           Ignite
         </Link>
@@ -136,7 +136,7 @@ const Navbar = () => {
                       to={section.path}
                       onClick={closeMenus}
                       aria-current={isActive ? 'page' : undefined}
-                      className={`flex min-h-11 w-full items-center rounded-xl px-3 py-2.5 text-xl transition-colors hover:bg-orange-50 hover:text-[var(--primary-orange)] lg:w-auto ${focusStyles} ${isActive ? 'text-[var(--primary-orange)]' : 'text-[var(--text-light)]'}`}
+                      className={`flex min-h-11 w-full items-center rounded-xl px-3 py-2.5 text-xl transition-colors hover:bg-orange-50 hover:text-[var(--primary-orange)] lg:w-auto xl:text-2xl ${focusStyles} ${isActive ? 'text-[var(--primary-orange)]' : 'text-[var(--text-light)]'}`}
                     >
                       {section.name}
                     </Link>
@@ -160,10 +160,10 @@ const Navbar = () => {
                     aria-expanded={isExpanded}
                     aria-controls={`nav-${section.id}-links`}
                     onClick={() => setOpenSection(isExpanded ? null : section.id)}
-                    className={`flex min-h-11 w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-xl transition-colors hover:bg-orange-50 hover:text-[var(--primary-orange)] lg:w-auto ${focusStyles} ${isActive || isExpanded ? 'text-[var(--primary-orange)]' : 'text-[var(--text-light)]'}`}
+                    className={`flex min-h-11 w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-xl transition-colors hover:bg-orange-50 hover:text-[var(--primary-orange)] lg:w-auto xl:text-2xl ${focusStyles} ${isActive || isExpanded ? 'text-[var(--primary-orange)]' : 'text-[var(--text-light)]'}`}
                   >
                     {section.name}
-                    <ChevronDown className={`h-4 w-4 transition-transform motion-reduce:transition-none ${isExpanded ? 'rotate-180' : ''}`} aria-hidden="true" />
+                    <ChevronDown className={`h-4 w-4 xl:h-5 xl:w-5 transition-transform motion-reduce:transition-none ${isExpanded ? 'rotate-180' : ''}`} aria-hidden="true" />
                   </button>
                   <ul
                     id={`nav-${section.id}-links`}
@@ -177,9 +177,10 @@ const Navbar = () => {
                           to={link.path}
                           onClick={closeMenus}
                           className={({ isActive: isLinkActive }) =>
-                            `block rounded-xl px-3 py-2.5 text-lg transition-colors hover:bg-orange-50 hover:text-[var(--primary-orange)] ${focusStyles} ${isLinkActive && !link.path.includes('#') ? 'bg-orange-50 text-[var(--primary-orange)]' : 'text-[var(--text-light)]'}`
+                            `flex items-center gap-3 rounded-xl px-3 py-2.5 text-lg transition-colors hover:bg-orange-50 hover:text-[var(--primary-orange)] ${focusStyles} ${isLinkActive && !link.path.includes('#') ? 'bg-orange-50 text-[var(--primary-orange)]' : 'text-[var(--text-light)]'}`
                           }
                         >
+                          <link.icon className="h-5 w-5 flex-none text-[var(--primary-orange)]" aria-hidden="true" />
                           {link.name}
                         </NavLink>
                       </li>
@@ -198,14 +199,14 @@ const Navbar = () => {
       <Link
         to={enrollLink}
         onClick={closeMenus}
-        className="group flex min-h-14 items-center justify-center bg-[var(--text-charcoal)] px-4 py-2 text-center text-white transition-colors hover:bg-[var(--primary-orange-dark)] sm:min-h-12"
+        className="group flex min-h-14 items-center justify-center bg-[var(--text-charcoal)] px-4 py-2 text-center text-white transition-colors hover:bg-[var(--primary-orange-dark)] sm:min-h-12 md:min-h-10"
       >
-        <span className="flex w-full min-w-0 max-w-7xl items-center justify-center gap-2 text-base font-bold leading-tight sm:text-lg md:text-xl md:leading-tight xl:text-2xl xl:leading-tight">
-          <Megaphone className="h-4 w-4 md:h-5 md:w-5 xl:h-6 xl:w-6 flex-none text-white" aria-hidden="true" />
+        <span className="flex w-full min-w-0 max-w-7xl items-center justify-center gap-2 text-base font-bold leading-tight xl:text-lg xl:leading-tight">
+          <Megaphone className="h-4 w-4 xl:h-5 xl:w-5 flex-none text-white" aria-hidden="true" />
           <span className="block min-w-0 max-w-[38ch] flex-1 whitespace-normal text-balance text-center sm:max-w-none sm:flex-none">
             {numbers} <span className="hidden lg:inline">The Learning Hub is open! </span>Join now!
           </span>
-          <RedirectArrow size={16} className="hidden transition-transform group-hover:translate-x-1 sm:block md:h-5 md:w-5 xl:h-6 xl:w-6" />
+          <RedirectArrow size={16} className="hidden transition-transform group-hover:translate-x-1 sm:block xl:h-5 xl:w-5" />
         </span>
       </Link>
     </nav>

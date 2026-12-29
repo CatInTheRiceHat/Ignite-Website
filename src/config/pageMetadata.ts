@@ -31,6 +31,7 @@ export const pageMetadata: Record<string, { title: string; description: string }
   '/hiring': { title: 'Hiring | Ignite Education', description: 'See how to help build Ignite Education’s free practical life skills courses. Intern applications are closed, and subject specialist roles come next.' },
   '/partnerships': { title: 'Partnerships | Ignite Education', description: 'Bring practical learning to your community. Explore ways to partner with Ignite Education on free practical life skills learning and start a partnership conversation.' },
   '/sponsors': { title: 'Sponsors | Ignite Education', description: 'Explore Ignite Education’s five sponsorship tiers, from Ember to Nova. Support our student team as we build free courses in practical life skills.' },
+  '/donate': { title: 'Donate | Ignite Education', description: 'Help keep Ignite free for every learner. Give any amount from $1, and pass on Embers to an Ignite learner of your choice as our thank-you.' },
   '/confirmation': confirmationMetadata,
   '/thank-you': confirmationMetadata,
   '/unsubscribe': { title: 'Unsubscribe | Ignite Education', description: 'Stop getting emails from Ignite Education.' },

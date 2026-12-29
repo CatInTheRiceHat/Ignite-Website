@@ -1,9 +1,9 @@
 import { test, expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
 
-// Phones show the introduction first, then one tier at a time in a fixed place.
+// Phones do not scroll. They show the introduction first, then one tier at a time with the arrows.
 const isPhone = (page: Page) => page.viewportSize()!.width < 640;
-const stopsFor = (page: Page) => [isPhone(page) ? 0.12 : 0, 0.25, 0.44, 0.64, 0.96];
+const stops = [0, 0.25, 0.44, 0.64, 0.96];
 
 const tiers = [
   ['Ember', '$250–$999', 'rgb(245, 164, 155)'],
@@ -13,26 +13,28 @@ const tiers = [
   ['Nova', '$50,000+', 'rgb(206, 185, 243)'],
 ];
 
+async function expectSettledAt(page: Page, index: number) {
+  await expect(page.locator('.sponsors-stage')).toHaveAttribute('data-tier', tiers[index][0]);
+  await expect(page.locator('.sponsor-tier-card').nth(index)).toHaveCSS('opacity', '1');
+  if (isPhone(page)) return;
+  await expect.poll(() => page.evaluate((stop) => {
+    const journey = document.querySelector<HTMLElement>('.sponsors-journey')!;
+    const stage = document.querySelector<HTMLElement>('.sponsors-stage')!;
+    return Math.abs(window.scrollY - (journey.offsetTop + stop * (journey.offsetHeight - stage.clientHeight)));
+  }, stops[index])).toBeLessThanOrEqual(1);
+}
+
 test('arrow keys move one tier at a time in thermometer order and stop at each end', async ({ page }) => {
   await page.goto('/sponsors');
-  const stage = page.locator('.sponsors-stage');
-  await expect(stage).toHaveAttribute('data-tier', 'Ember');
-  const stops = stopsFor(page);
-  const settledAt = async (index: number) => {
-    await expect(stage).toHaveAttribute('data-tier', tiers[index][0]);
-    await expect.poll(() => page.evaluate((stop) => {
-      const journey = document.querySelector<HTMLElement>('.sponsors-journey')!;
-      const stage = document.querySelector<HTMLElement>('.sponsors-stage')!;
-      return Math.abs(window.scrollY - (journey.offsetTop + stop * (journey.offsetHeight - stage.clientHeight)));
-    }, stops[index])).toBeLessThanOrEqual(1);
-  };
+  await expect(page.locator('.sponsors-stage')).toHaveAttribute('data-tier', 'Ember');
+  const settledAt = (index: number) => expectSettledAt(page, index);
   await page.keyboard.press(isPhone(page) ? 'ArrowUp' : 'ArrowDown');
   await settledAt(0);
   for (let i = 1; i < tiers.length; i++) {
     await page.keyboard.press('ArrowUp');
     await settledAt(i);
   }
-  await expect(page.locator('.sponsors-scroll-overlay')).toHaveCSS('opacity', '0');
+  if (!isPhone(page)) await expect(page.locator('.sponsors-scroll-overlay')).toHaveCSS('opacity', '0');
   await page.keyboard.press('ArrowUp');
   await settledAt(4);
   for (let i = tiers.length - 2; i >= 0; i--) {
@@ -40,7 +42,8 @@ test('arrow keys move one tier at a time in thermometer order and stop at each e
     await settledAt(i);
   }
   await page.keyboard.press('ArrowDown');
-  await settledAt(0);
+  if (isPhone(page)) await expect(page.locator('.sponsors-intro')).toBeVisible();
+  else await settledAt(0);
 });
 
 test('rapid arrow presses advance to separate tiers and leave text editing alone', async ({ page }) => {
@@ -50,12 +53,7 @@ test('rapid arrow presses advance to separate tiers and leave text editing alone
   await expect(stage).toHaveAttribute('data-tier', 'Ember');
   await page.keyboard.press('ArrowUp');
   await page.keyboard.press('ArrowUp');
-  await expect(stage).toHaveAttribute('data-tier', second);
-  await expect.poll(() => page.evaluate((stop) => {
-    const journey = document.querySelector<HTMLElement>('.sponsors-journey')!;
-    const stage = document.querySelector<HTMLElement>('.sponsors-stage')!;
-    return Math.abs(window.scrollY - (journey.offsetTop + stop * (journey.offsetHeight - stage.clientHeight)));
-  }, isPhone(page) ? 0.25 : 0.44)).toBeLessThanOrEqual(1);
+  await expectSettledAt(page, isPhone(page) ? 1 : 2);
   const repeatedWasAllowed = await page.evaluate(() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', repeat: true, cancelable: true })));
   expect(repeatedWasAllowed).toBe(false);
   await expect(stage).toHaveAttribute('data-tier', second);
@@ -101,9 +99,10 @@ test('the camera climbs through the original PNGs and the five exact tiers', asy
     const tier = page.locator('.sponsor-tier').nth(i);
     const card = tier.locator('.sponsor-tier-card');
     await expect(card).toHaveCSS('opacity', '1');
-    await expect(card).toHaveCSS('background-color', color);
-    await expect(card).toHaveCSS('color', 'rgb(255, 255, 255)');
-    await expect(card.locator('h2')).toHaveCSS('color', 'rgb(255, 255, 255)');
+    const ink = isPhone(page) ? 'rgb(0, 0, 0)' : 'rgb(255, 255, 255)';
+    await expect(card).toHaveCSS('background-color', isPhone(page) ? 'rgba(255, 255, 255, 0.75)' : color);
+    await expect(card).toHaveCSS('color', ink);
+    await expect(card.locator('h2')).toHaveCSS('color', ink);
     await expect(card.locator('h2')).toHaveText(`${name} Tier`);
     await expect(card.locator('.sponsor-tier-range')).toHaveText(range);
     await expect(page.locator('.sponsor-character').nth(i).locator('img')).toHaveAttribute('src', `/sponsors/sponsorship/${name}.png?v=20261106-2046`);
@@ -124,8 +123,10 @@ test('the camera climbs through the original PNGs and the five exact tiers', asy
       }
       previousMascotWidth = mascot!.width;
       if (isPhone(page)) {
-        // The mascot stands on a full-width card, clear of the thermometer's stem.
-        expect(mascot!.y + mascot!.height).toBeLessThanOrEqual(box!.y + mascot!.height * 0.07);
+        // The mascot stands between a full-width card and the arrows, clear of the thermometer's stem.
+        const arrows = (await page.locator('.sponsors-arrows').boundingBox())!;
+        expect(mascot!.y).toBeGreaterThanOrEqual(box!.y + box!.height);
+        expect(mascot!.y + mascot!.height * 0.93).toBeLessThanOrEqual(arrows.y);
         expect(mascot!.x + mascot!.width).toBeLessThan(opening!.x + opening!.width * (0.5 - 247 / 3072));
         expect(box!.width).toBeCloseTo(page.viewportSize()!.width * 0.9, 0);
       } else expect(mascot!.x + mascot!.width).toBeLessThan(box!.x);
@@ -168,7 +169,7 @@ test('Nova looms largest with a bottom fade and the finale holds', async ({ page
   expect(impact!.y + impact!.height).toBeLessThanOrEqual(screen.height);
   if (isPhone(page)) {
     expect(card!.y + card!.height).toBeLessThan(impact!.y);
-    expect(nova!.y + nova!.height).toBeLessThanOrEqual(card!.y + 17);
+    expect(nova!.y).toBeGreaterThanOrEqual(impact!.y + impact!.height - 1);
   } else expect(card!.y + card!.height / 2).toBeCloseTo(impact!.y + impact!.height / 2, 0);
   expect(card!.x).toBeGreaterThanOrEqual(0);
   expect(card!.y).toBeGreaterThanOrEqual(0);
@@ -180,7 +181,7 @@ test('Nova looms largest with a bottom fade and the finale holds', async ({ page
   expect(nova!.y + nova!.height).toBeLessThan(screen.height);
   expect(tip!.y).toBeLessThan(screen.height - 50);
   await expect(finalCard.locator('.sponsor-founding')).toHaveText('Founding Sponsor');
-  await expect(finalCard.locator('.sponsor-founding')).toHaveCSS('border-top-color', 'rgb(252, 248, 255)');
+  await expect(finalCard.locator('.sponsor-founding')).toHaveCSS('border-top-color', isPhone(page) ? 'rgb(0, 0, 0)' : 'rgb(252, 248, 255)');
   expect(await page.locator('.sponsors-glass-layer').evaluate((el) => Number(getComputedStyle(el).zIndex))).toBeGreaterThan(await page.locator('.sponsor-character.sponsor-tier--nova').evaluate((el) => Number(getComputedStyle(el).zIndex)));
   const held = await page.locator('.sponsor-glass').boundingBox();
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
@@ -193,6 +194,7 @@ test('Nova looms largest with a bottom fade and the finale holds', async ({ page
 });
 
 test('the black scroll overlay fades once and the journey stays user-controlled', async ({ page }) => {
+  test.skip(isPhone(page), 'Phones have arrows instead of scrolling.');
   await page.goto('/sponsors');
   await expect(page.locator('.sponsors-scroll-overlay')).toHaveCSS('opacity', '1');
   await expect(page.locator('.sponsors-scroll-overlay')).toHaveCSS('color', 'rgb(0, 0, 0)');
@@ -200,8 +202,7 @@ test('the black scroll overlay fades once and the journey stays user-controlled'
   await page.getByRole('button', { name: 'Dismiss sponsorship navigation instructions' }).click();
   await expect(page.locator('.sponsors-scroll-overlay')).toHaveCSS('opacity', '0');
   await expect(page.locator('.sponsors-stage')).toHaveAttribute('data-tier', 'Ember');
-  if (isPhone(page)) await expect(page.locator('.sponsor-tier-card').first()).toHaveCSS('opacity', '1');
-  else expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
   await page.evaluate(() => { history.scrollRestoration = 'manual'; });
   await page.reload();
   await expect(page.locator('.sponsors-scroll-overlay')).toHaveCSS('opacity', '1');
@@ -220,8 +221,9 @@ test('the black scroll overlay fades once and the journey stays user-controlled'
 });
 
 test('mascots emerge behind the glass and glide aside while the camera stops with the scroll', async ({ page }) => {
+  test.skip(isPhone(page), 'Phones have arrows instead of scrolling.');
   await page.goto('/sponsors');
-  await expect(page.locator('.sponsor-tier-card').first()).toHaveCSS('opacity', isPhone(page) ? '0' : '1');
+  await expect(page.locator('.sponsor-tier-card').first()).toHaveCSS('opacity', '1');
   const samples = await page.evaluate(async (flare) => {
     const journey = document.querySelector<HTMLElement>('.sponsors-journey')!;
     const stage = document.querySelector<HTMLElement>('.sponsors-stage')!;
@@ -243,7 +245,7 @@ test('mascots emerge behind the glass and glide aside while the camera stops wit
       requestAnimationFrame(sample);
     });
     return { samples, castLayer: Number(getComputedStyle(cast).zIndex), glassLayer: Number(getComputedStyle(glass).zIndex) };
-  }, isPhone(page) ? 0.21 : 0.18);
+  }, 0.18);
   const early = samples.samples[0];
   await expect(page.locator('.sponsor-character').nth(1).locator('.sponsor-mascot-position > div')).toHaveCSS('transform', 'none');
   const finalBox = await page.locator('.sponsor-character').nth(1).locator('img').boundingBox();
@@ -254,30 +256,43 @@ test('mascots emerge behind the glass and glide aside while the camera stops wit
   expect(samples.samples.find((sample) => sample.time > 100)!.camera).toBe(final.camera);
 });
 
-test('on phones every scroll position shows one whole card and never the introduction as well', async ({ page }) => {
+test('on phones the arrows show one whole card at a time and the page does not scroll', async ({ page }) => {
   test.skip(!isPhone(page), 'The phone layout is used below 640 pixels.');
   await page.goto('/sponsors');
   const intro = page.locator('.sponsors-intro');
+  const arrows = page.locator('.sponsors-arrows');
+  const [back, next] = [arrows.getByRole('button').first(), arrows.getByRole('button').last()];
+  const { width, height } = page.viewportSize()!;
   await expect(intro).toBeVisible();
   await expect(page.locator('.sponsor-tier-card').first()).toHaveCSS('opacity', '0');
-  const hint = await page.getByRole('button', { name: 'Dismiss sponsorship navigation instructions' }).boundingBox();
-  const introBox = await intro.boundingBox();
-  expect(introBox!.y + introBox!.height).toBeLessThan(hint!.y);
-  const { width, height } = page.viewportSize()!;
-  for (const stop of [0.05, 0.1, 0.17, 0.2, 0.3, 0.36, 0.5, 0.56, 0.7, 0.78, 0.8, 0.9, 1]) {
-    await page.evaluate((p) => window.scrollTo({ top: p * (document.documentElement.scrollHeight - window.innerHeight), behavior: 'instant' }), stop);
-    const index = [0.19, 0.345, 0.54, 0.79].filter((edge) => stop >= edge).length;
-    await expect(page.locator('.sponsors-stage')).toHaveAttribute('data-tier', tiers[index][0]);
-    const card = page.locator('.sponsor-tier-card').nth(index);
-    await expect(card).toHaveCSS('opacity', '1');
-    await expect(card).toHaveCSS('transform', 'none');
+  await expect(back).toHaveAttribute('aria-disabled', 'true');
+  await expect(page.getByRole('link', { name: /Schedule a meeting/ })).toHaveCSS('border-top-color', 'rgb(0, 0, 0)');
+  expect((await intro.boundingBox())!.y + (await intro.boundingBox())!.height).toBeLessThan((await arrows.boundingBox())!.y);
+  await expect(next).toHaveText('See the Tiers');
+  for (let i = 0; i < tiers.length; i++) {
+    await next.click();
+    await expectSettledAt(page, i);
     await expect(intro).toBeHidden();
-    const box = (await card.boundingBox())!;
-    expect(box.x).toBeGreaterThanOrEqual(0);
-    expect(box.y).toBeGreaterThan(60);
-    expect(box.x + box.width).toBeLessThanOrEqual(width);
-    expect(box.y + box.height).toBeLessThanOrEqual(height);
+    await expect(page.locator('.sponsor-tier-card').nth(i)).toHaveCSS('transform', 'none');
+    for (let other = 0; other < tiers.length; other++) if (other !== i) await expect(page.locator('.sponsor-tier-card').nth(other)).toHaveCSS('opacity', '0');
+    for (const box of await page.locator('.sponsor-tier').nth(i).getByRole('region').all()) {
+      const place = (await box.boundingBox())!;
+      expect(place.x).toBeGreaterThanOrEqual(0);
+      expect(place.y).toBeGreaterThan(60);
+      expect(place.x + place.width).toBeLessThanOrEqual(width);
+      expect(place.y + place.height).toBeLessThan((await arrows.boundingBox())!.y);
+      expect(await box.evaluate((element) => element.scrollHeight - element.clientHeight)).toBeLessThanOrEqual(1);
+    }
     // The ground reaches the bottom of the screen, so no background strip shows under it.
     expect(await page.locator('.sponsors-world').first().evaluate((world) => world.getBoundingClientRect().bottom)).toBeGreaterThanOrEqual(height - 1);
   }
+  await expect(next).toHaveAttribute('aria-disabled', 'true');
+  await page.mouse.wheel(0, 600);
+  expect(await page.evaluate(() => [window.scrollY, document.documentElement.scrollHeight])).toEqual([0, height]);
+  for (let i = tiers.length - 2; i >= 0; i--) {
+    await back.click();
+    await expectSettledAt(page, i);
+  }
+  await back.click();
+  await expect(intro).toBeVisible();
 });

@@ -31,6 +31,7 @@ import { EMAIL_STUDIO_ENABLED, isAdminPath } from './config/emailStudio';
 const INTRO_SESSION_KEY = 'ignite:intro-seen';
 const CourseDemo = lazy(() => import('./pages/CourseDemo'));
 const Sponsors = lazy(() => import('./pages/Sponsors'));
+const Donate = lazy(() => import('./pages/Donate'));
 const EmailStudio = lazy(() => import('./pages/admin/EmailStudio'));
 
 function PageRedirect({ to }: { to: string }) {
@@ -48,7 +49,7 @@ function AdminArea({ children }: { children: ReactNode }) {
 function App() {
   const [loading, setLoading] = useState(() => {
     if (EMAIL_STUDIO_ENABLED && isAdminPath(window.location.pathname)) return false;
-    if ([DEMO_PATH, LEGACY_DEMO_PATH, '/sponsors', ENROLL_PATH, '/confirmation', '/thank-you', '/unsubscribe', '/privacy', '/terms'].includes(window.location.pathname.replace(/\/+$/, ''))) return false;
+    if ([DEMO_PATH, LEGACY_DEMO_PATH, '/sponsors', '/donate', ENROLL_PATH, '/confirmation', '/thank-you', '/unsubscribe', '/privacy', '/terms'].includes(window.location.pathname.replace(/\/+$/, ''))) return false;
     if (introBypassed) return false;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
     if (introDebugEnabled) return true;
@@ -99,6 +100,7 @@ function App() {
               <Route path="/hiring" element={<Hiring />} />
               <Route path="/partnerships" element={<Partnerships />} />
               <Route path="/sponsors" element={<Suspense fallback={<p data-page-loading role="status" className="p-12 text-center">A little spark is on its way…</p>}><Sponsors /></Suspense>} />
+              <Route path="/donate" element={<Suspense fallback={<p data-page-loading role="status" className="p-12 text-center">A little spark is on its way…</p>}><Donate /></Suspense>} />
               <Route path="/confirmation" element={<ThankYou />} />
               <Route path="/thank-you" element={<PageRedirect to="/confirmation" />} />
               <Route path="/unsubscribe" element={<Unsubscribe />} />
