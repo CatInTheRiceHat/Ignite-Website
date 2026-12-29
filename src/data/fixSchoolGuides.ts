@@ -24,7 +24,10 @@ export const fixSchoolGuides: FixSchoolGuide[] = [
   { title: 'Start a Club', path: 'club', text: 'Four steps from an idea to a first meeting, with every email you need.', words: 'clubs new activity bored lonely advisor signup make friends hobby group' },
   { title: 'Accused of Using AI', path: 'ai-accusation', text: 'What to gather and how to show a teacher that you wrote your own work.', words: 'chatgpt cheating cheat detector turnitin plagiarism essay blamed fake false' },
   { title: 'Appeal a Grade', path: 'grade-appeal', text: 'Which grades can be fixed, what proof to bring and who to ask next.', words: 'wrong grades unfair marks score gpa zero failing fail report card gradebook' },
-  { title: 'Move a Test', path: 'reschedule-test', text: 'What to write when you need a new date, alone or as a whole class.', words: 'exam tests reschedule quiz postpone date deadline busy extension late assignment due time' },
+  { title: 'Move a Test', path: 'reschedule-test', text: 'What to write when you need a new date, alone or as a whole class.', words: 'exam tests reschedule quiz postpone date busy' },
+  { title: 'Ask for an Extension', path: 'extension', text: 'An email to copy, when to send it and what to do if they say no.', words: 'more time late assignment due deadline homework essay project behind overwhelmed' },
+  { title: 'Fix Unfair Participation Grades', path: 'points', text: 'From one email to a schoolwide push for fairer points.', words: 'participation points shy quiet speak speaking class grade graded' },
+  { title: 'Take a Break From Class', path: 'getout', text: 'Set up a routine with your teacher so you can step out.', words: 'leave walk pass bored restless overwhelmed anxious breathe' },
 
   { title: 'Too Many Tests in One Week', path: 'test-load', text: 'How to ask your school for a limit on tests in the same week.', words: 'exam exams stress workload overwhelmed busy limit' },
   { title: 'Does Your Teacher Care?', path: 'care', text: 'Quick questions to help you see a teacher more clearly.', words: 'hate hates me dislike teacher mean' },
@@ -42,6 +45,7 @@ export const fixSchoolGuides: FixSchoolGuide[] = [
   { title: 'Not Enough Sleep', path: 'naptime', text: 'Small ways to bring rest into the school day.', words: 'tired sleepy nap exhausted rest awake' },
   { title: 'Comments About Your Eating', path: 'food', text: 'Calm answers for when people comment on your plate.', words: 'eat weight body image diet comments plate' },
   { title: 'Fix Gross Bathrooms', path: 'bathroom-gross', text: 'A step by step plan to get soap, locks and stalls fixed.', words: 'toilet restroom dirty soap broken stall smell bathroom' },
+  { title: 'Fix Your Bathrooms', path: 'bathroom', text: 'Passes, no time to go or no privacy: pick the problem and get the fix.', words: 'toilet restroom pass passes locked divider privacy pee' },
   { title: 'Free Period Products', path: 'period-products', text: 'Check the rules where you live and get bathrooms stocked.', words: 'pads tampons menstrual periods girls' },
   { title: 'Better School Lunch', path: 'lunch', text: 'Pick the problem, from bad food to no time, and get a plan.', words: 'cafeteria food hungry gross microwave eat menu' },
   { title: 'Vaping in the Bathrooms', path: 'vaping', text: 'Survey your school and help stop vaping there.', words: 'vape smoke smoking nicotine' },
@@ -56,6 +60,8 @@ export const fixSchoolGuides: FixSchoolGuide[] = [
   { title: 'Start a Mentorship Program', path: 'mentorship', text: 'Match students with adult mentors, with safety built in.', words: 'mentor mentors program organize community' },
   { title: 'Start Peer Mentoring', path: 'peer-mentorship', text: 'Older students guide younger ones, with a plan for the year.', words: 'freshman freshmen tutor tutoring help younger buddy new school' },
   { title: 'Start a Career Club', path: 'career-clubs', text: 'Club plans for healthcare, robotics, AI, the environment and more.', words: 'robotics medicine doctor nurse engineering ai business deca hosa politics science coding environment' },
+  { title: 'High School Life Hacks', path: 'lifehacks', text: 'Small tricks from real students that make school days better.', words: 'tips tricks fun hack easier boring' },
+  { title: 'Attendance as Leverage', path: 'leverage/attendance', text: 'How attendance affects school money in some US states, and how to use that to be heard.', words: 'absent absence attendance funding money skip' },
   { title: 'College Applications', path: 'college', text: 'Essays, recommendations and what helps an application stand out.', words: 'university admissions essay recommendation letter apply application scholarship' },
 ];
 
