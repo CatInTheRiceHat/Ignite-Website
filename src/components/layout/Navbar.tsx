@@ -200,12 +200,12 @@ const Navbar = () => {
         onClick={closeMenus}
         className="group flex min-h-14 items-center justify-center bg-[var(--text-charcoal)] px-4 py-2 text-center text-white transition-colors hover:bg-[var(--primary-orange-dark)] sm:min-h-12"
       >
-        <span className="flex w-full min-w-0 max-w-7xl items-center justify-center gap-2 text-base font-bold leading-tight sm:text-lg">
-          <Megaphone className="h-4 w-4 flex-none text-white" aria-hidden="true" />
+        <span className="flex w-full min-w-0 max-w-7xl items-center justify-center gap-2 text-base font-bold leading-tight sm:text-lg md:text-xl md:leading-tight xl:text-2xl xl:leading-tight">
+          <Megaphone className="h-4 w-4 md:h-5 md:w-5 xl:h-6 xl:w-6 flex-none text-white" aria-hidden="true" />
           <span className="block min-w-0 max-w-[38ch] flex-1 whitespace-normal text-balance text-center sm:max-w-none sm:flex-none">
             {numbers} <span className="hidden lg:inline">The Learning Hub is open! </span>Join now!
           </span>
-          <RedirectArrow size={16} className="hidden transition-transform group-hover:translate-x-1 sm:block" />
+          <RedirectArrow size={16} className="hidden transition-transform group-hover:translate-x-1 sm:block md:h-5 md:w-5 xl:h-6 xl:w-6" />
         </span>
       </Link>
     </nav>

@@ -1,4 +1,9 @@
 import { test, expect } from '@playwright/test';
+import type { Page } from '@playwright/test';
+
+// Phones show the introduction first, then one tier at a time in a fixed place.
+const isPhone = (page: Page) => page.viewportSize()!.width < 640;
+const stopsFor = (page: Page) => [isPhone(page) ? 0.12 : 0, 0.25, 0.44, 0.64, 0.96];
 
 const tiers = [
   ['Ember', '$250–$999', 'rgb(245, 164, 155)'],
@@ -12,7 +17,7 @@ test('arrow keys move one tier at a time in thermometer order and stop at each e
   await page.goto('/sponsors');
   const stage = page.locator('.sponsors-stage');
   await expect(stage).toHaveAttribute('data-tier', 'Ember');
-  const stops = [0, 0.25, 0.44, 0.64, 0.96];
+  const stops = stopsFor(page);
   const settledAt = async (index: number) => {
     await expect(stage).toHaveAttribute('data-tier', tiers[index][0]);
     await expect.poll(() => page.evaluate((stop) => {
@@ -21,7 +26,7 @@ test('arrow keys move one tier at a time in thermometer order and stop at each e
       return Math.abs(window.scrollY - (journey.offsetTop + stop * (journey.offsetHeight - stage.clientHeight)));
     }, stops[index])).toBeLessThanOrEqual(1);
   };
-  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press(isPhone(page) ? 'ArrowUp' : 'ArrowDown');
   await settledAt(0);
   for (let i = 1; i < tiers.length; i++) {
     await page.keyboard.press('ArrowUp');
@@ -41,18 +46,19 @@ test('arrow keys move one tier at a time in thermometer order and stop at each e
 test('rapid arrow presses advance to separate tiers and leave text editing alone', async ({ page }) => {
   await page.goto('/sponsors');
   const stage = page.locator('.sponsors-stage');
+  const second = isPhone(page) ? 'Flare' : 'Solaris';
   await expect(stage).toHaveAttribute('data-tier', 'Ember');
   await page.keyboard.press('ArrowUp');
   await page.keyboard.press('ArrowUp');
-  await expect(stage).toHaveAttribute('data-tier', 'Solaris');
-  await expect.poll(() => page.evaluate(() => {
+  await expect(stage).toHaveAttribute('data-tier', second);
+  await expect.poll(() => page.evaluate((stop) => {
     const journey = document.querySelector<HTMLElement>('.sponsors-journey')!;
     const stage = document.querySelector<HTMLElement>('.sponsors-stage')!;
-    return Math.abs(window.scrollY - (journey.offsetTop + 0.44 * (journey.offsetHeight - stage.clientHeight)));
-  })).toBeLessThanOrEqual(1);
+    return Math.abs(window.scrollY - (journey.offsetTop + stop * (journey.offsetHeight - stage.clientHeight)));
+  }, isPhone(page) ? 0.25 : 0.44)).toBeLessThanOrEqual(1);
   const repeatedWasAllowed = await page.evaluate(() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', repeat: true, cancelable: true })));
   expect(repeatedWasAllowed).toBe(false);
-  await expect(stage).toHaveAttribute('data-tier', 'Solaris');
+  await expect(stage).toHaveAttribute('data-tier', second);
   await page.evaluate(() => {
     const input = document.createElement('input');
     input.setAttribute('aria-label', 'Keyboard editing check');
@@ -62,12 +68,15 @@ test('rapid arrow presses advance to separate tiers and leave text editing alone
   });
   await page.keyboard.press('ArrowUp');
   await page.keyboard.press('ArrowDown');
-  await expect(stage).toHaveAttribute('data-tier', 'Solaris');
+  await expect(stage).toHaveAttribute('data-tier', second);
   await page.getByRole('textbox', { name: 'Keyboard editing check' }).evaluate((input) => input.remove());
   await page.emulateMedia({ reducedMotion: 'reduce' });
+  // Start from the top again instead of where the browser left off.
+  await page.evaluate(() => { history.scrollRestoration = 'manual'; });
   await page.reload();
   await expect(stage).toHaveAttribute('data-tier', 'Ember');
   await page.keyboard.press('ArrowUp');
+  if (isPhone(page)) await page.keyboard.press('ArrowUp');
   await expect(stage).toHaveAttribute('data-tier', 'Flare');
 });
 
@@ -82,7 +91,7 @@ test('the camera climbs through the original PNGs and the five exact tiers', asy
   const original = await glass.locator('img').boundingBox();
   expect(original!.width / original!.height).toBeCloseTo(1536 / 2995, 4);
   await expect(glass.locator('svg')).toHaveCount(0);
-  expect(opening!.x + opening!.width / 2).toBeCloseTo(page.viewportSize()!.width / 2, 0);
+  expect(opening!.x + opening!.width / 2).toBeCloseTo(page.viewportSize()!.width * (isPhone(page) ? 0.74 : 0.5), 0);
   await expect(page.locator('sol-widget')).toBeHidden();
   let previousMascotWidth = 0;
   for (let i = 0; i < tiers.length; i++) {
@@ -107,15 +116,19 @@ test('the camera climbs through the original PNGs and the five exact tiers', asy
       await expect(page.locator('.sponsor-character').nth(i).locator('.sponsor-mascot-position > div')).toHaveCSS('transform', 'none');
       const mascot = await page.locator('.sponsor-character').nth(i).locator('img').boundingBox();
       expect(mascot!.width).toBeGreaterThan(previousMascotWidth);
-      if (i === 0) {
+      if (i === 0 && !isPhone(page)) {
         const { width, height } = page.viewportSize()!;
-        const mobile = width < 640;
         const compact = width <= 900 || height <= 600;
-        const originalSize = Math.min(width * (mobile ? 0.44 : compact ? 0.30 : 0.32), height * (mobile ? 0.34 : compact ? 0.36 : 0.41));
+        const originalSize = Math.min(width * (compact ? 0.30 : 0.32), height * (compact ? 0.36 : 0.41));
         expect(mascot!.width).toBeCloseTo(originalSize, 0);
       }
       previousMascotWidth = mascot!.width;
-      expect(mascot!.x + mascot!.width).toBeLessThan(box!.x);
+      if (isPhone(page)) {
+        // The mascot stands on a full-width card, clear of the thermometer's stem.
+        expect(mascot!.y + mascot!.height).toBeLessThanOrEqual(box!.y + mascot!.height * 0.07);
+        expect(mascot!.x + mascot!.width).toBeLessThan(opening!.x + opening!.width * (0.5 - 247 / 3072));
+        expect(box!.width).toBeCloseTo(page.viewportSize()!.width * 0.9, 0);
+      } else expect(mascot!.x + mascot!.width).toBeLessThan(box!.x);
       if (page.viewportSize()!.width >= 640) {
         await expect(page.locator('.sponsor-character').nth(i).locator('.sponsor-mascot-position > div')).toHaveCSS('transform', 'none');
         const settledMascot = await page.locator('.sponsor-character').nth(i).locator('img').boundingBox();
@@ -144,7 +157,7 @@ test('Nova looms largest with a bottom fade and the finale holds', async ({ page
   const tip = await page.locator('.sponsor-glass').boundingBox();
   const screen = page.viewportSize()!;
   expect(nova!.x + nova!.width / 2).toBeCloseTo(screen.width / 2, 0);
-  expect(tip!.x + tip!.width / 2).toBeCloseTo(screen.width / 2, 0);
+  expect(tip!.x + tip!.width / 2).toBeCloseTo(screen.width * (isPhone(page) ? 0.74 : 0.5), 0);
   const card = await finalCard.boundingBox();
   const impactRegion = page.getByRole('region', { name: 'Nova sponsorship impact' });
   await expect(impactRegion).toContainText('As a Founding Sponsor, you support our free learning mission from the beginning.');
@@ -153,7 +166,10 @@ test('Nova looms largest with a bottom fade and the finale holds', async ({ page
   expect(impact!.x).toBeGreaterThanOrEqual(0);
   expect(impact!.y).toBeGreaterThanOrEqual(0);
   expect(impact!.y + impact!.height).toBeLessThanOrEqual(screen.height);
-  expect(card!.y + card!.height / 2).toBeCloseTo(impact!.y + impact!.height / 2, 0);
+  if (isPhone(page)) {
+    expect(card!.y + card!.height).toBeLessThan(impact!.y);
+    expect(nova!.y + nova!.height).toBeLessThanOrEqual(card!.y + 17);
+  } else expect(card!.y + card!.height / 2).toBeCloseTo(impact!.y + impact!.height / 2, 0);
   expect(card!.x).toBeGreaterThanOrEqual(0);
   expect(card!.y).toBeGreaterThanOrEqual(0);
   expect(card!.y + card!.height).toBeLessThanOrEqual(screen.height);
@@ -184,7 +200,8 @@ test('the black scroll overlay fades once and the journey stays user-controlled'
   await page.getByRole('button', { name: 'Dismiss sponsorship navigation instructions' }).click();
   await expect(page.locator('.sponsors-scroll-overlay')).toHaveCSS('opacity', '0');
   await expect(page.locator('.sponsors-stage')).toHaveAttribute('data-tier', 'Ember');
-  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  if (isPhone(page)) await expect(page.locator('.sponsor-tier-card').first()).toHaveCSS('opacity', '1');
+  else expect(await page.evaluate(() => window.scrollY)).toBe(0);
   await page.reload();
   await expect(page.locator('.sponsors-scroll-overlay')).toHaveCSS('opacity', '1');
   await page.mouse.wheel(0, 200);
@@ -203,8 +220,8 @@ test('the black scroll overlay fades once and the journey stays user-controlled'
 
 test('mascots emerge behind the glass and glide aside while the camera stops with the scroll', async ({ page }) => {
   await page.goto('/sponsors');
-  await expect(page.locator('.sponsor-tier-card').first()).toHaveCSS('opacity', '1');
-  const samples = await page.evaluate(async () => {
+  await expect(page.locator('.sponsor-tier-card').first()).toHaveCSS('opacity', isPhone(page) ? '0' : '1');
+  const samples = await page.evaluate(async (flare) => {
     const journey = document.querySelector<HTMLElement>('.sponsors-journey')!;
     const stage = document.querySelector<HTMLElement>('.sponsors-stage')!;
     const mascot = document.querySelectorAll<HTMLElement>('.sponsor-mascot')[1];
@@ -212,7 +229,7 @@ test('mascots emerge behind the glass and glide aside while the camera stops wit
     const cast = document.querySelector<HTMLElement>('.sponsors-cast')!;
     const glass = document.querySelector<HTMLElement>('.sponsors-glass-layer')!;
     const samples: { center: number; width: number; opacity: number; camera: string; time: number }[] = [];
-    window.scrollTo({ top: journey.offsetTop + (journey.offsetHeight - stage.clientHeight) * 0.18, behavior: 'instant' });
+    window.scrollTo({ top: journey.offsetTop + (journey.offsetHeight - stage.clientHeight) * flare, behavior: 'instant' });
     const started = performance.now();
     await new Promise<void>((resolve) => {
       const sample = () => {
@@ -225,7 +242,7 @@ test('mascots emerge behind the glass and glide aside while the camera stops wit
       requestAnimationFrame(sample);
     });
     return { samples, castLayer: Number(getComputedStyle(cast).zIndex), glassLayer: Number(getComputedStyle(glass).zIndex) };
-  });
+  }, isPhone(page) ? 0.21 : 0.18);
   const early = samples.samples[0];
   await expect(page.locator('.sponsor-character').nth(1).locator('.sponsor-mascot-position > div')).toHaveCSS('transform', 'none');
   const finalBox = await page.locator('.sponsor-character').nth(1).locator('img').boundingBox();
@@ -234,4 +251,32 @@ test('mascots emerge behind the glass and glide aside while the camera stops wit
   expect(early.center).toBeGreaterThan(final.center + 20);
   expect(early.width).toBeLessThan(final.width);
   expect(samples.samples.find((sample) => sample.time > 100)!.camera).toBe(final.camera);
+});
+
+test('on phones every scroll position shows one whole card and never the introduction as well', async ({ page }) => {
+  test.skip(!isPhone(page), 'The phone layout is used below 640 pixels.');
+  await page.goto('/sponsors');
+  const intro = page.locator('.sponsors-intro');
+  await expect(intro).toBeVisible();
+  await expect(page.locator('.sponsor-tier-card').first()).toHaveCSS('opacity', '0');
+  const hint = await page.getByRole('button', { name: 'Dismiss sponsorship navigation instructions' }).boundingBox();
+  const introBox = await intro.boundingBox();
+  expect(introBox!.y + introBox!.height).toBeLessThan(hint!.y);
+  const { width, height } = page.viewportSize()!;
+  for (const stop of [0.05, 0.1, 0.17, 0.2, 0.3, 0.36, 0.5, 0.56, 0.7, 0.78, 0.8, 0.9, 1]) {
+    await page.evaluate((p) => window.scrollTo({ top: p * (document.documentElement.scrollHeight - window.innerHeight), behavior: 'instant' }), stop);
+    const index = [0.19, 0.345, 0.54, 0.79].filter((edge) => stop >= edge).length;
+    await expect(page.locator('.sponsors-stage')).toHaveAttribute('data-tier', tiers[index][0]);
+    const card = page.locator('.sponsor-tier-card').nth(index);
+    await expect(card).toHaveCSS('opacity', '1');
+    await expect(card).toHaveCSS('transform', 'none');
+    await expect(intro).toBeHidden();
+    const box = (await card.boundingBox())!;
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.y).toBeGreaterThan(60);
+    expect(box.x + box.width).toBeLessThanOrEqual(width);
+    expect(box.y + box.height).toBeLessThanOrEqual(height);
+    // The ground reaches the bottom of the screen, so no background strip shows under it.
+    expect(await page.locator('.sponsors-world').first().evaluate((world) => world.getBoundingClientRect().bottom)).toBeGreaterThanOrEqual(height - 1);
+  }
 });
