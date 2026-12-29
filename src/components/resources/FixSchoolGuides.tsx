@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowUp } from 'lucide-react';
-import { FIX_SCHOOL_GUIDES_URL, GUIDE_QUERY_MAX, featuredGuides, findGuides, fixSchoolGuides, needsHelpNow, type FixSchoolGuide } from '../../data/fixSchoolGuides';
+import { ArrowUp, ChevronDown } from 'lucide-react';
+import { FIX_SCHOOL_GUIDES_URL, GUIDE_QUERY_MAX, featuredGuides, findGuides, fixSchoolGuides, guideGroups, needsHelpNow, type FixSchoolGuide } from '../../data/fixSchoolGuides';
 import { RedirectArrow } from '../ui/redirect-arrow';
 import SolFace from '../ui/sol-face';
 
@@ -35,6 +35,8 @@ async function ask(message: string, signal: AbortSignal): Promise<Reply> {
 /** Free guides from Doorstop Education's fix.school. A student tells Sol what is wrong, and Sol picks the guides that fit. */
 const FixSchoolGuides = () => {
   const still = useReducedMotion();
+  const [openGroup, setOpenGroup] = useState('');
+  const [browsing, setBrowsing] = useState(false);
   const [query, setQuery] = useState('');
   const [asking, setAsking] = useState(false);
   const [reply, setReply] = useState<Reply | null>(null);
@@ -66,11 +68,36 @@ const FixSchoolGuides = () => {
         <div className="text-center">
           <h2 id="guides-heading" className="text-balance font-rammetto text-4xl/[1.3] text-[var(--primary-orange)] md:text-6xl/[1.3]">What Do You Want to Fix?</h2>
           <p className="mx-auto mt-4 max-w-2xl text-balance text-xl font-semibold leading-relaxed text-[var(--text-charcoal)]">
-            Tell Sol what is going on at school. Sol finds you a free guide from Doorstop Education’s{' '}
-            <a href="https://fix.school" target="_blank" rel="noopener noreferrer" className="whitespace-nowrap font-bold underline decoration-[var(--primary-orange)] decoration-2 underline-offset-4">fix.school<span className="sr-only"> (opens in a new tab)</span></a>.
+            Get a free guide from Doorstop Education’s{' '}
+            <a href="https://fix.school" target="_blank" rel="noopener noreferrer" className="whitespace-nowrap font-bold underline decoration-[var(--primary-orange)] decoration-2 underline-offset-4">fix.school<span className="sr-only"> (opens in a new tab)</span></a>. Sol can find one for you, or you can look around yourself.
           </p>
+          <div className="mt-8 inline-flex flex-col gap-1 rounded-[2rem] bg-white p-2 shadow-lg sm:flex-row sm:rounded-full" role="group" aria-label="How to find a guide">
+            {[{ name: 'Let Sol Find One', own: false }, { name: 'Find Your Own', own: true }].map(({ name, own }) => (
+              <button key={name} type="button" aria-pressed={browsing === own} onClick={() => setBrowsing(own)} className={`min-h-12 rounded-full px-7 py-2 font-sans text-lg font-bold transition-colors ${browsing === own ? 'bg-[var(--primary-orange)] text-white' : 'text-[var(--text-charcoal)] hover:bg-orange-50'}`}>{name}</button>
+            ))}
+          </div>
         </div>
 
+        {browsing ? (
+          <ul className="mt-10 gap-6 md:columns-2 lg:columns-3">
+            {guideGroups.map((group) => (
+              <li key={group.name} className="mb-3 break-inside-avoid rounded-[1.75rem] bg-white px-6 py-3 shadow-lg md:mb-6 md:rounded-[2rem] md:p-7 md:shadow-xl">
+                {/* On phones each subject opens with a tap, so the list stays short. */}
+                <h3 className="text-xl leading-snug text-[var(--primary-orange-dark)] md:text-2xl">
+                  <span className="hidden md:inline">{group.name}</span>
+                  <button type="button" aria-expanded={openGroup === group.name} onClick={() => setOpenGroup(openGroup === group.name ? '' : group.name)} className="flex min-h-11 w-full items-center justify-between text-left md:hidden">
+                    {group.name}<ChevronDown className={`h-6 w-6 transition-transform ${openGroup === group.name ? 'rotate-180' : ''}`} aria-hidden="true" />
+                  </button>
+                </h3>
+                <ul className={`mt-1 divide-y divide-orange-100 md:mt-3 md:block ${openGroup === group.name ? '' : 'hidden'}`}>
+                  {byPath(group.paths).map((guide) => (
+                    <li key={guide.path}><a href={`${FIX_SCHOOL_GUIDES_URL}/${guide.path}`} target="_blank" rel="noopener noreferrer" className="group flex min-h-12 items-center justify-between gap-3 py-2.5 text-lg font-semibold leading-snug text-[var(--text-charcoal)] hover:text-[var(--primary-orange-dark)]">{guide.title}<RedirectArrow /><span className="sr-only"> (opens fix.school in a new tab)</span></a></li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        ) : (<>
         <div className="mx-auto mt-10 flex max-w-4xl flex-col items-center gap-2 md:flex-row md:gap-6">
           <SolFace mood={mood} className="h-36 w-36 md:h-56 md:w-56" />
           <div className="w-full min-w-0 flex-1">
@@ -133,9 +160,10 @@ const FixSchoolGuides = () => {
             ))}
           </ul>
         )}
+        </>)}
 
         <div className="mt-14 text-center">
-          <a href={FIX_SCHOOL_GUIDES_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-[var(--primary-orange)] px-8 py-4 text-button font-bold text-white shadow-button-depth transition-colors hover:bg-[var(--primary-orange-dark)]">See Every Guide<RedirectArrow /><span className="sr-only"> (opens in a new tab)</span></a>
+          <a href={FIX_SCHOOL_GUIDES_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-[var(--primary-orange)] px-8 py-4 text-button font-bold text-white shadow-button-depth transition-colors hover:bg-[var(--primary-orange-dark)]">Open fix.school<RedirectArrow /><span className="sr-only"> (opens in a new tab)</span></a>
         </div>
       </div>
     </section>

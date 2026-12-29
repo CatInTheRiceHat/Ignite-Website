@@ -65,6 +65,18 @@ export const fixSchoolGuides: FixSchoolGuide[] = [
   { title: 'College Applications', path: 'college', text: 'Essays, recommendations and what helps an application stand out.', words: 'university admissions essay recommendation letter apply application scholarship' },
 ];
 
+/** Every guide by subject, for students who would rather look by themselves. */
+export const guideGroups: { name: string; paths: string[] }[] = [
+  { name: 'Grades and Tests', paths: ['grade-appeal', 'ai-accusation', 'extension', 'reschedule-test', 'test-load', 'points'] },
+  { name: 'Teachers', paths: ['hard', 'care', 'mean', 'boundaries', 'switch-teachers', 'name', 'getout'] },
+  { name: 'Health and Home', paths: ['parents', 'mental-health', 'naptime', 'food'] },
+  { name: 'Friends and Culture', paths: ['conflict', 'listen', 'ref', 'competition', 'fights', 'hate-speech', 'harassment'] },
+  { name: 'Your Building', paths: ['bathroom', 'bathroom-gross', 'period-products', 'vaping', 'lunch', 'youtube'] },
+  { name: 'Your Future', paths: ['mentor', 'intern', 'college', 'lifehacks'] },
+  { name: 'Rules and Rights', paths: ['student-rights', 'dress-code', 'dayoff', 'leverage/attendance', 'budget-cuts', 'curriculum'] },
+  { name: 'Clubs and Programs', paths: ['club', 'club-funding', 'career-clubs', 'career-day', 'mentorship', 'peer-mentorship'] },
+];
+
 const FILLER = new Set('a about am an and any are as at be been but by can cannot cant could did do does doing dont everyone feel for from get gets getting give go going good had has have having help how i id if ill im in is isnt it its ive just keep keeps know learn like make me more my myself need needs no not of on or our out people please really school schools should so some someone something stop student students that the their them there they thing things this to too try up us very want wants was way we what when where which who why will with would you your'.split(' '));
 
 /** A word's stem, so that "tests" finds "test" and "bullying" finds "bully". */

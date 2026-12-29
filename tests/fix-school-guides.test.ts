@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { findGuides, fixSchoolGuides, needsHelpNow } from '../src/data/fixSchoolGuides';
+import { findGuides, fixSchoolGuides, guideGroups, needsHelpNow } from '../src/data/fixSchoolGuides';
 
 const asks: [string, string][] = [
   ['my friend is ignoring me', 'conflict'], ['my teacher thinks I used chatgpt', 'ai-accusation'], ['I need a job', 'intern'],
@@ -17,6 +17,7 @@ describe('fix.school guides', () => {
   });
   it('says so when nothing fits', () => expect(findGuides('zebra')).toEqual([]));
   it('lists every guide once', () => expect(new Set(fixSchoolGuides.map((guide) => guide.path)).size).toBe(fixSchoolGuides.length));
+  it('shows every guide once when students look by themselves', () => expect(guideGroups.flatMap((group) => group.paths).sort()).toEqual(fixSchoolGuides.map((guide) => guide.path).sort()));
   it('puts a helpline first when someone may be in danger', () => {
     expect(needsHelpNow('I want to kill myself')).toBe(true);
     expect(needsHelpNow('I dont feel safe at home')).toBe(true);
