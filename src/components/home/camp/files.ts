@@ -22,9 +22,9 @@ export const deskStills = [
 ];
 /** The Campfire on /resources. They show more than the section does on every side, because its height changes with the width. */
 export const campfireStills = [
-  { media: '(max-width: 767px)', src: '/backgrounds/Campfire%20Phone.webp?v=b564c270' },
-  { media: '(max-width: 1099px)', src: '/backgrounds/Campfire%20Tablet.webp?v=2eb9024e' },
-  { media: 'all', src: '/backgrounds/Campfire.webp?v=ea82f7f0' },
+  { media: '(max-width: 767px)', src: '/backgrounds/Campfire%20Phone.webp?v=819a5009' },
+  { media: '(max-width: 1099px)', src: '/backgrounds/Campfire%20Tablet.webp?v=055e1d0d' },
+  { media: 'all', src: '/backgrounds/Campfire.webp?v=c47f4561' },
 ];
 /** The place where Sol walks at the top of /sol, one set for each season, in the order of SolSeasons.tsx. Sol is not in them, because Sol walks in later. */
 export const seasonStills = ['Fall', 'Winter', 'Spring', 'Summer'].map((season) => [

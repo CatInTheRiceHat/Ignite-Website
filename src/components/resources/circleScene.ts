@@ -264,17 +264,20 @@ export async function createCircle(canvas: HTMLCanvasElement, frame: HTMLElement
       sol.update(clock + i * 1.7, step);
     });
 
-    for (const kite of kites) {
-      const t = (((clock * kite.speed + kite.start) % 1) + 1) % 1;
-      kite.group.position.set(kite.x + Math.sin(clock * 0.2 + kite.seed) * 1.2, 2.6 + t * kite.high, kite.z);
-      kite.group.scale.setScalar(MathUtils.smoothstep(t, 0, 0.12) * (1 - MathUtils.smoothstep(t, 0.9, 1)) * (kite.z < -15 ? 1.7 : 1) + 0.001);
-      kite.group.rotation.z = Math.sin(clock * 0.8 + kite.seed) * 0.07;
-    }
-
     // The camera sways a little around what it looks at.
     camera.position.copy(home).sub(aimAt).applyAxisAngle(UP, Math.sin(clock * 0.16) * 0.01).add(aimAt);
     camera.lookAt(aimAt);
     camera.updateMatrixWorld();
+    for (const kite of kites) {
+      const t = (((clock * kite.speed + kite.start) % 1) + 1) % 1;
+      kite.group.position.set(kite.x + Math.sin(clock * 0.2 + kite.seed) * 1.2, 2.6 + t * kite.high, kite.z);
+      // The title stands above the frame, in the middle. A lantern below it shrinks away before it gets there, so it never shines behind the white words.
+      spare.copy(kite.group.position).project(camera);
+      const aside = MathUtils.smoothstep(Math.abs(spare.x) * 0.5 * size.width, 480, 560);
+      const under = MathUtils.smoothstep((0.5 - spare.y * 0.5) * size.height - size.top, 50, 130);
+      kite.group.scale.setScalar(MathUtils.smoothstep(t, 0, 0.12) * (1 - MathUtils.smoothstep(t, 0.9, 1)) * Math.max(aside, under) * (kite.z < -15 ? 1.7 : 1) + 0.001);
+      kite.group.rotation.z = Math.sin(clock * 0.8 + kite.seed) * 0.07;
+    }
     heads.forEach((head, i) => {
       spare.copy(crowd[i].at).y += 2.42 * crowd[i].size;
       spare.project(camera);
