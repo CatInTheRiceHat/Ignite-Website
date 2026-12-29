@@ -257,7 +257,18 @@ final class course_pages {
                 'again' => get_string('cp_instructions', 'local_ignite'), 'graded' => get_string('cp_graded', 'local_ignite'),
                 'yours' => get_string('cp_yours', 'local_ignite'), 'feedback' => get_string('cp_feedback', 'local_ignite'),
                 'write' => get_string('cp_form_write', 'local_ignite'), 'hint' => get_string('cp_form_hint', 'local_ignite'),
-                'files' => get_string('cp_form_files', 'local_ignite'), 'orfiles' => get_string('cp_form_orfiles', 'local_ignite')]]];
+                'files' => get_string('cp_form_files', 'local_ignite'), 'orfiles' => get_string('cp_form_orfiles', 'local_ignite')],
+                'about' => $hand ? self::about() : null]];
+    }
+
+    /** How Sol grades, for the page to show beside Sol's feedback, which it knows by its first line. Null without Sol's plugin. */
+    private static function about(): ?array {
+        if (!class_exists(\local_ignite_sol\grading::class)) {
+            return null;
+        }
+        $words = static fn(string $key): string => get_string($key, 'local_ignite_sol');
+        return ['by' => $words('grade_by'), 'title' => $words('about'), 'rubric' => $words('about_rubric'), 'task' => $words('about_task'),
+            'more' => [$words('about_how'), $words('about_people'), $words('about_ask')]];
     }
 
     /** The chapters of a book before and after the one on the page, where there are any. */

@@ -964,7 +964,7 @@ body { overscroll-behavior: none; }
     --bs-btn-focus-shadow-rgb: 240, 123, 42;
 }
 
-// A list of links as rows with an arrow at the end: the Preferences page and the list of policies.
+// A list of links as rows with an arrow at the end: the Preferences page.
 @mixin ignite-link-row {
     display: flex;
     align-items: center;
@@ -1043,10 +1043,10 @@ body { overscroll-behavior: none; }
 // Account pages: Preferences and the pages it leads to, and Contact Support. Each is one card, with
 // labels above the boxes like on Log In. authentication.html lists the same pages: it sets the picture
 // and puts the page's own name in the title, where Moodle repeats the person's.
-$ignite-account-pages: "#page-user-preferences, #page-user-edit, #page-user-language, #page-user-forum, #page-user-editor, #page-user-calendar, #page-user-contentbank, #page-user-contactsitesupport, #page-login-change_password, #page-message-edit, #page-message-notificationpreferences, #page-auth-oauth2-linkedlogins, #page-local-ignite_sol-memory, #page-blog-preferences, #page-blog-external_blogs, #page-blog-external_blog_edit, #page-badges-mybadges, #page-badges-preferences, #page-badges-mybackpack";
+$ignite-account-pages: "#page-user-preferences, #page-user-edit, #page-user-language, #page-user-forum, #page-user-editor, #page-user-calendar, #page-user-contentbank, #page-user-contactsitesupport, #page-login-change_password, #page-message-notificationpreferences, #page-auth-oauth2-linkedlogins, #page-local-ignite_sol-memory, #page-badges-mybadges, #page-badges-preferences, #page-badges-mybackpack";
 
 :is(#{$ignite-account-pages}) {
-    @include ignite-season-card(46rem);
+    @include ignite-season-card(60rem);
 
     #page-header h1 { font-size: 2rem; }
     .page-context-header { margin-bottom: 1rem !important; }
@@ -1094,7 +1094,7 @@ $ignite-account-pages: "#page-user-preferences, #page-user-edit, #page-user-lang
         .btn { width: 100%; }
     }
 
-    #sticky-footer .sticky-footer-content { max-width: 46rem; padding-inline: clamp(1.25rem, 3vw, 2.5rem) !important; }
+    #sticky-footer .sticky-footer-content { max-width: 60rem; padding-inline: clamp(1.25rem, 3vw, 2.5rem) !important; }
     #sticky-footer .fitem { margin-bottom: 0 !important; }
     #sticky-footer .fitem .d-flex { gap: .75rem; }
 
@@ -1102,6 +1102,17 @@ $ignite-account-pages: "#page-user-preferences, #page-user-edit, #page-user-lang
     [role="main"] .btn-secondary:not(.btn-sm) { display: inline-flex; align-items: center; min-height: 3rem; border-radius: .75rem; @include ignite-outlined-button; }
     [role="main"] .alert-info { border-color: $ignite-catalog-border; border-radius: .75rem; background: $ignite-catalog-cream; color: $ignite-catalog-ink; }
     .generalbox h2 { font-size: 1.25rem; }
+
+    // Larger words and boxes wherever there is room for them.
+    @media (min-width: 768px) {
+        #page-header h1 { font-size: 2.75rem; }
+        #region-main { font-size: 1.125rem; }
+        .mform .form-control,
+        .mform .form-select,
+        [role="main"] .btn:not(.btn-sm, .btn-icon, .btn-link),
+        #sticky-footer .btn { min-height: 3.5rem; font-size: 1.125rem; }
+        .mform .ftoggler h3 { font-size: 1.5rem; }
+    }
 }
 
 // The end of the form stays clear of the bar with its Save button.
@@ -1117,15 +1128,29 @@ $ignite-account-pages: "#page-user-preferences, #page-user-edit, #page-user-lang
     .form-label-addon > .text-danger { margin-inline-start: .25rem; }
 }
 
+// Pictures are chosen on Customize Your Sol, nobody's email address is shown to other students, and the Hub
+// has no use for extra names, interests, ID numbers, phones or addresses. Answers already saved stay saved.
+#page-user-edit :is(#id_moodle_picture, #id_moodle_additional_names, #id_moodle_interests, #id_moodle_optional, #fitem_id_maildisplay) { display: none; }
+
+// Edit Profile is one plain list: every section is open, with no title, arrow or line of its own.
+#page-user-edit .mform {
+    .collapsible-actions,
+    .collapsible > .d-flex:has(.ftoggler) { display: none !important; }
+    > fieldset.collapsible { margin: 0; padding: 0; border: 0; }
+    .fcontainer { display: block; }
+}
+
 // Edit Profile pairs its short boxes, like Create Account does.
 @media (min-width: 768px) {
-    #page-user-edit #id_moodlecontainer {
+    #page-user-edit .mform .fcontainer {
+        margin-bottom: 1rem;
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 1rem 1.5rem;
 
         > .fitem { margin: 0 !important; align-content: flex-start; }
-        > .fitem:has([data-fieldtype="editor"]) { grid-column: 1 / -1; }
+        > .fitem:has([data-fieldtype="editor"]),
+        > #fitem_id_profile_field_mediapermission { grid-column: 1 / -1; }
     }
 }
 
@@ -1141,13 +1166,23 @@ $ignite-account-pages: "#page-user-preferences, #page-user-edit, #page-user-lang
     .card-text { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: .75rem; margin: 0; }
     .card-text li { margin: 0 !important; }
     .card-text a { @include ignite-link-row; }
+
+    // Nothing the Hub uses: messages, the content bank, Moodle's own badges, and settings nobody needs to change.
+    .card-text li:has(a:is([href*="/message/edit.php"], [href*="/user/language.php"], [href*="/user/forum.php"], [href*="/user/editor.php"], [href*="/user/calendar.php"], [href*="/user/contentbank.php"])),
+    .card:has(a[href*="/badges/"]) { display: none; }
+
+    @media (min-width: 768px) {
+        .card-title { font-size: 1.5rem; }
+        .card-text { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+        .card-text a { min-height: 4.5rem; padding-inline: 1.5rem; font-size: 1.25rem; }
+    }
 }
 
 // The page where a student joins a course: its picture and description, and one button.
 #page-enrol-index {
-    @include ignite-season-card(60rem);
+    @include ignite-season-card(76rem);
 
-    #page-header h1 { font-size: clamp(1.5rem, 3vw, 2rem); }
+    #page-header h1 { font-size: clamp(1.5rem, 3vw, 2.625rem); }
     .page-context-header { margin-bottom: 1rem !important; }
 
     // The course's name is the page's title already.
@@ -1161,7 +1196,7 @@ $ignite-account-pages: "#page-user-preferences, #page-user-edit, #page-user-lang
     [role="main"] > .mb-3:last-child { margin-bottom: 0 !important; }
     .coursebox { margin: 0; padding: 0; border: 0; background: none; }
     .coursebox > .content > .d-flex { gap: 1.5rem; }
-    .courseimage { flex: 0 0 22rem; width: auto; max-width: none; margin: 0; }
+    .courseimage { flex: 0 0 min(32rem, 45%); width: auto; max-width: none; margin: 0; }
     .courseimage img { display: block; width: 100%; max-width: 100%; height: auto; max-height: none; border-radius: 1rem; }
     .summary { margin: 0; }
     .teachers { margin: 1rem 0 0; padding: 0; list-style: none; }
@@ -1175,6 +1210,14 @@ $ignite-account-pages: "#page-user-preferences, #page-user-edit, #page-user-lang
     .enrol-instance .singlebutton form { width: 100%; margin: 0; }
     .enrol-instance .btn-primary { width: 100%; min-height: 3rem; border-radius: .75rem; }
 
+    @media (min-width: 992px) {
+        #region-main { font-size: 1.125rem; }
+        .coursebox > .content > .d-flex { gap: 2.5rem; }
+        .enrol-instance .btn-primary { min-height: 4rem; font-size: 1.375rem; }
+    }
+    @media (min-width: 1400px) {
+        #region-main { font-size: 1.25rem; }
+    }
     @media (max-width: 767.98px) {
         .coursebox > .content > .d-flex { flex-direction: column; }
         .courseimage { flex: none; }
@@ -1184,7 +1227,7 @@ $ignite-account-pages: "#page-user-preferences, #page-user-edit, #page-user-lang
 // Error pages and the list of policies: the white card on the season's picture, like Log In.
 // authentication.html marks them, sets the picture and writes their titles.
 body.ignite-problem {
-    @include ignite-season-card(36rem);
+    @include ignite-season-card(48rem);
 
     .main-inner { text-align: center; }
     #page-navbar,
@@ -1202,6 +1245,12 @@ body.ignite-problem {
     .continuebutton form { width: 100%; margin: 0; }
     .continuebutton .btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 3rem; border-radius: .75rem; }
 
+    @media (min-width: 768px) {
+        #page-header h1 { font-size: 2.75rem; }
+        #region-main { font-size: 1.25rem; }
+        .ignite-problem-art { height: 16rem; }
+        .continuebutton .btn { min-height: 4rem; font-size: 1.25rem; }
+    }
     @media (max-width: 575.98px) {
         // Inside a course the card starts at the top, clear of the Ask Sol button.
         &:not(.course-1) #page.drawers .main-inner { margin-top: 0; }
@@ -1225,7 +1274,7 @@ body.ignite-problem {
     #page-content { margin: 0; padding: 0 !important; }
     #region-main-box { padding: 0; }
     #region-main {
-        max-width: 760px;
+        max-width: 60rem;
         margin-inline: auto;
         padding: clamp(1.5rem, 4vw, 2.5rem);
         border-radius: 1.5rem;
@@ -1245,14 +1294,11 @@ body.ignite-problem {
     .policy_version { display: flow-root; }
     .policy_version h2 { font-size: 1.35rem; }
 
-    // Only the names: "Site policy" and "Authenticated users" mean nothing to a family.
-    #policies_index :is(table, tbody, tr, td) { display: block; border: 0; }
-    #policies_index :is(thead, td + td) { display: none; }
-    #policies_index table { margin: 0; }
-    #policies_index td { padding: 0 0 .75rem; box-shadow: none; }
-    #policies_index a { @include ignite-link-row; }
-
-    // The full text says what the summary above it says.
+    // Just the agreements, one after another: no list of links above them, no way back up to it, and no
+    // summary, because the full text says the same.
+    #policies_index table,
+    #policies_index + hr,
+    .policy_version > .float-end,
     .policy_document_summary,
     .policy_document_content > h3:first-child { display: none; }
 }

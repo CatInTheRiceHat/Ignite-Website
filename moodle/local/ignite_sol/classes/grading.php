@@ -170,12 +170,12 @@ final class grading {
             : '<p dir="auto"><strong>' . $title . '</strong><br>' . nl2br(s(trim($body))) . '</p>';
         return '<p><strong>' . $name('grade_by') . '</strong></p>'
             . '<p>' . $name($verdict === 'complete' ? 'grade_complete' : 'grade_revise') . '</p>'
-            . $part($name('ui_strength'), $feedback['strength'])
-            . $part($name($verdict === 'complete' ? 'ui_improve' : 'grade_fix'), $feedback['improve'])
+            . $part($name('grade_works'), $feedback['strength'])
+            . $part($name($verdict === 'complete' ? 'grade_stronger' : 'grade_fix'), $feedback['improve'])
             . $part($name('ui_question'), $feedback['question'])
             . ($second ? '<p>' . $name('grade_second') . '</p>' : '')
             . ($verdict === 'revise' && !$second && $ask !== ''
-                ? '<p>' . $name('grade_ai') . '</p><p><a class="btn btn-primary" href="' . s($ask) . '">' . $name('ask') . '</a></p>'
+                ? '<p>' . $name('grade_ai') . '</p><p><a class="btn btn-primary mb-2" href="' . s($ask) . '">' . $name('ask') . '</a><br>' . $name('ask_expect') . '</p>'
                 : '<p>' . $name('grade_note') . ' <a href="' . s($human) . '">' . $name('ui_person') . '</a></p>');
     }
 

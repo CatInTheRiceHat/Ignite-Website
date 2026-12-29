@@ -274,6 +274,14 @@ body.ignite-cp-step.path-mod-book #mod_book-chaptersnavigation { display: none; 
 body.ignite-cp-step.path-mod-assign #region-main .activity-header .automatic-completion-conditions { display: none; }
 .ignite-cp__feedback { margin: 0 0 1.25rem; padding: 1.25rem; border: 1px solid #e9e4df; border-radius: 12px; }
 body.ignite-cp .ignite-cp__feedback > h3 { font-size: 1.25rem; }
+/* The three dots that open how Sol grades. */
+.ignite-cp__about { margin: 0 0 1rem; }
+.ignite-cp__about > summary { width: fit-content; color: #4a4a5e; font-weight: 700; list-style: none; cursor: pointer; }
+.ignite-cp__about > summary::-webkit-details-marker { display: none; }
+.ignite-cp__about > summary::before { content: "⋯"; margin-right: .4rem; font-weight: 800; }
+.ignite-cp__about > div { margin-top: .6rem; padding: 1rem 1.25rem; border-radius: 12px; background: #fff0e2; color: #1a1a2e; }
+.ignite-cp__about > div > p { margin: 0 0 .6rem; }
+.ignite-cp__about > div > p:last-child { margin: 0; }
 body.ignite-cp .ignite-cp__feedback .feedbacktable { padding: 0 !important; }
 /* The live footer's "ignite-sol-assign" block shows the feedback in full, in a box of its own: one box is enough. */
 body.ignite-cp .ignite-cp__feedback .isf-box { max-width: none; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }

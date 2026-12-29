@@ -986,6 +986,8 @@ namespace {
     $row = run_last();
     $told = static fn(): string => (string)$DB->get_field('assignfeedback_comments', 'commenttext', ['grade' => $DB->get_record('assign_grades', ['userid' => 5])->id]);
     check('work to revise has a button to ask for a person', str_contains($told(), $string['ask']) && str_contains($told(), '/local/ignite_sol/person.php?id=482'));
+    check('and says under it what to expect from a person', str_contains($told(), '</a><br>' . $string['ask_expect'] . '</p>')
+        && !str_contains(grading::html('complete', $feedback, 'x', false, 'y'), $string['ask_expect']));
     $sent = [];
     unset($config['reviewnotice']);
     check('pressing it hands the work to staff, who are told why', work::ask($row) && work_row((int)$row->id)->state === 'review' && work_row((int)$row->id)->note === 'asked'
@@ -1885,7 +1887,7 @@ namespace {
     $three->cms = [696 => new cm_info(696, 'assign', 1, 'Market Research Report'), 697 => new cm_info(697, 'assign', 2, 'Logo'), 698 => new cm_info(698, 'assign', 3, 'Email')];
     $gave = static fn(int $id, int $cmid, string $told) => $DB->put('local_ignite_sol_work', ['id' => $id, 'kind' => 'assign', 'itemid' => $id, 'userid' => 5,
         'courseid' => 11, 'cmid' => $cmid, 'state' => 'done', 'verdict' => 'revise', 'note' => '', 'feedback' => $told, 'concern' => 'none', 'timemodified' => 1]);
-    $lengthy = str_repeat('You asked real people. ', 35) . "\n\nFirst, add a positioning map. Second, add the four Ps.";
+    $lengthy = str_repeat('You asked real people. ', 110) . "\n\nFirst, add a positioning map. Second, add the four Ps.";
     $gave(850, 696, $lengthy);
     $told = $passed->invoke(null, 11, $three, 5, 0);
     check('feedback as long as Sol writes it reaches the chat whole', str_contains($told, 'add a positioning map. Second, add the four Ps.') && !str_contains($told, 'Cut short'));

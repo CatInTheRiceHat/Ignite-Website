@@ -11,14 +11,14 @@ defined('MOODLE_INTERNAL') || die();
  */
 final class progress {
     /** The most of it that is sent with a question. The service takes no more than this (server/sol/mentor.ts). */
-    public const MAX = 2500;
+    public const MAX = 4500;
     /** Where it helps: a question, a hint and feedback on a draft. The other actions are about the page alone. */
     public const MODES = ['ask', 'stuck', 'draft'];
     /** Unfinished activities named for each week, and how many pieces of feedback are passed on. */
     private const NAMED = 8;
     private const FEEDBACK = 3;
     /** The most of the feedback the student is likely to ask about, which has to arrive whole, and of each other piece. */
-    private const WHOLE = 1200;
+    private const WHOLE = 2800;
     private const OTHER = 200;
     /** Follows words that were cut, so that Sol does not take half a sentence for all of it. */
     private const CUT = ' [Cut short here. The student can read the rest on the page of the assignment.]';

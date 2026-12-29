@@ -109,6 +109,17 @@
         feedback.classList.add('ignite-cp__feedback');
         var heading = find('h3', feedback);
         if (heading) { heading.textContent = data.text.feedback; }
+        // Most assignments have no rubric, so the words about one are only for the pages that show it.
+        if (heading && data.about && feedback.textContent.indexOf(data.about.by) !== -1) {
+            var rubric = find('.gradingform_guide, .gradingform_rubric', status);
+            var how = fold(data.about.title, [rubric ? data.about.rubric : data.about.task].concat(data.about.more).map(function(words) {
+                var line = document.createElement('p');
+                line.textContent = words;
+                return line;
+            }));
+            how.className = 'ignite-cp__about';
+            heading.after(how);
+        }
         before(feedback, about || main);
     }
     var started = data.hand !== 'none';
