@@ -95,7 +95,7 @@ const Navbar = () => {
         style={{ scaleX }}
         className="absolute bottom-0 left-0 right-0 h-[3px] bg-[var(--primary-orange)] origin-left z-50"
       />
-      <div className="max-w-7xl mx-auto px-4 h-20 md:h-[6.5rem] flex items-center justify-between transition-all duration-300">
+      <div className="max-w-7xl mx-auto px-4 h-20 md:h-24 lg:h-[6.5rem] flex items-center justify-between transition-all duration-300">
         <Link to="/" onClick={closeMenus} aria-label="Ignite home" className={`flex items-center gap-2 rounded-lg text-[1.4rem] md:text-[1.65rem] lg:text-[1.85rem] xl:text-[2.1rem] font-rammetto text-[var(--primary-orange)] group ${focusStyles}`}>
           <img
             src="/mascots/Logo.webp"
@@ -200,9 +200,9 @@ const Navbar = () => {
       <Link
         to={enrollLink}
         onClick={closeMenus}
-        className="group flex min-h-14 items-center justify-center bg-[var(--text-charcoal)] px-4 py-2 text-center text-white transition-colors hover:bg-[var(--primary-orange-dark)] sm:min-h-12 md:min-h-10"
+        className="group flex min-h-14 items-center justify-center bg-[var(--text-charcoal)] px-4 py-2 text-center text-white transition-colors hover:bg-[var(--primary-orange-dark)] sm:min-h-12"
       >
-        <span className="flex w-full min-w-0 max-w-7xl items-center justify-center gap-2 text-base font-bold leading-tight lg:text-lg lg:leading-tight">
+        <span className="flex w-full min-w-0 max-w-7xl items-center justify-center gap-2 text-base font-bold leading-tight lg:gap-3 lg:text-lg lg:leading-tight">
           <Megaphone className="h-4 w-4 lg:h-5 lg:w-5 flex-none text-white" aria-hidden="true" />
           <span className="block min-w-0 max-w-[38ch] flex-1 whitespace-normal text-balance text-center sm:max-w-none sm:flex-none">
             {numbers} <span className="hidden lg:inline">The Learning Hub is open! </span>Join now!
