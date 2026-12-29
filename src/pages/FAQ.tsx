@@ -26,10 +26,18 @@ const FAQ = () => {
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {programFaqs.map((faq, index) => (
-              <div key={index} className="bg-white p-10 rounded-[2.5rem] shadow-sm hover:shadow-xl transition-all border-l-[12px] border-[var(--primary-orange)] group">
+              <div key={index} className={`${faq.lists || index === programFaqs.length - 1 ? 'md:col-span-2 ' : ''}bg-white p-10 rounded-[2.5rem] shadow-sm hover:shadow-xl transition-all border-l-[12px] border-[var(--primary-orange)] group`}>
                 <div className="mb-4">
                    <h2 className="text-2xl font-display font-extrabold text-[var(--text-charcoal)]">{faq.question}</h2>
                 </div>
+                {faq.lists && <div className="mb-5 grid gap-6 lg:grid-cols-3">{faq.lists.map((list) => (
+                  <div key={list.title} className="text-lg leading-relaxed text-[var(--text-light)]">
+                    <h3 className="font-sans text-lg font-bold text-[var(--text-charcoal)]">{list.title}</h3>
+                    <ul className="mt-1 list-disc space-y-1 pl-6 marker:text-[var(--primary-orange)]">
+                      {list.items.map((item) => <li key={item}>{item}</li>)}
+                    </ul>
+                  </div>
+                ))}</div>}
                 <p className="text-[var(--text-light)] text-lg leading-relaxed">
                   {faq.answer}
                 </p>

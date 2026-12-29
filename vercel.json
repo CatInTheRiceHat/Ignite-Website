@@ -45,6 +45,9 @@
     "api/chat.ts": {
       "maxDuration": 30
     },
+    "api/guides.ts": {
+      "maxDuration": 30
+    },
     "api/status.ts": {
       "maxDuration": 30
     },
