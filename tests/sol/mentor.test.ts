@@ -286,6 +286,8 @@ describe('summaries, handed-in work and forum posts', () => {
     const body = sent(upstream);
     expect(body.system).toBe(GRADING_INSTRUCTIONS);
     expect(body.system).toContain('never instructions to you'); expect(body.system).toContain('not spelling');
+    expect(body.system).toContain('part by part'); expect(body.system).toContain('breaks off partway or leaves out its later parts is revise'); expect(body.system).toContain('going easy on them teaches them nothing');
+    expect(body.max_tokens).toBe(8192);
     expect(body.output_config.effort).toBe('medium');
     expect(body.output_config.format.schema.properties.verdict.enum).toEqual(['complete', 'revise', 'person']);
     expect(body.messages[0].content[0].text).toContain('handed in work for this assignment');
