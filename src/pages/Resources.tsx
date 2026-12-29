@@ -83,16 +83,14 @@ const Resources = () => (
 
     <FixSchoolGuides />
 
-    <section id="matches" className="relative isolate flex scroll-mt-[calc(var(--header)-1rem)] flex-col justify-center overflow-x-clip bg-[var(--text-charcoal)] px-4 py-16 text-white md:py-24 lg:aspect-[2752/1536] lg:py-12" aria-labelledby="matches-heading">
-      <img src="/backgrounds/Matches.webp" alt="" width={1920} height={1072} loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover" />
-      <div className="absolute inset-0 -z-10 hidden bg-black/25 lg:block" />
+    <section id="matches" className="scroll-mt-[calc(var(--header)-1rem)] overflow-x-clip bg-[var(--bg-cream)] px-4 py-16 text-[var(--text-charcoal)] md:py-24" aria-labelledby="matches-heading">
       <div className="mx-auto grid w-full max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
-        <div className="[text-shadow:0_2px_8px_rgb(0_0_0/0.6)]">
-          <h2 id="matches-heading" className="font-rammetto text-5xl/[1.3] text-white md:text-7xl/[1.3]">Matches</h2>
+        <div>
+          <h2 id="matches-heading" className="font-rammetto text-5xl/[1.3] text-[var(--primary-orange)] md:text-7xl/[1.3]">Matches</h2>
           <p className="mt-5 text-xl font-semibold leading-relaxed md:text-2xl/[1.6]">Pick a challenge, make something and send it in. Everyone votes, and the top three win Embers and a spot in the Hall of Flame.</p>
           <p className="mt-4 text-xl font-semibold leading-relaxed md:text-2xl/[1.6]">A new season of Matches starts four times a year.</p>
         </div>
-        <motion.div initial={{ rotate: 6, y: -30, opacity: 0 }} whileInView={{ rotate: -2, y: 0, opacity: 1 }} viewport={{ once: true, margin: '-80px' }} transition={{ type: 'spring', stiffness: 90, damping: 7 }} style={{ transformOrigin: '50% 0' }} className="rounded-lg bg-[var(--bg-cream)] p-4 pb-6 text-[var(--text-charcoal)] shadow-2xl">
+        <motion.div initial={{ rotate: 6, y: -30, opacity: 0 }} whileInView={{ rotate: -2, y: 0, opacity: 1 }} viewport={{ once: true, margin: '-80px' }} transition={{ type: 'spring', stiffness: 90, damping: 7 }} style={{ transformOrigin: '50% 0' }} className="rounded-lg bg-white p-4 pb-6 shadow-2xl">
           <img src="/matches/Hoodie1.webp" alt="Three flame mascots sewing a hoodie in a cozy workshop" width={1376} height={768} loading="lazy" className="h-auto w-full rounded" />
           <h3 className="mt-4 px-2 text-2xl">Design the Next Ignite Hoodie</h3>
         </motion.div>
@@ -100,12 +98,12 @@ const Resources = () => (
     </section>
 
     <section id="campfires" className="scroll-mt-[calc(var(--header)-1rem)]" aria-labelledby="campfires-heading">
-      <div className="px-4 py-16 text-center md:py-20">
-        <h2 id="campfires-heading" className={`${headingStyles} text-[var(--primary-orange)]`}>Find Your People at Campfire</h2>
-        <p className="mx-auto mt-4 max-w-2xl text-xl leading-relaxed text-[var(--text-light)]">Campfire has two separate moderated forums: one for high school students, and one for college students and adults.</p>
-      </div>
-      <div className="relative isolate overflow-hidden bg-[#2a2050] px-4 py-10 text-white md:py-16">
-        <div className="mx-auto max-w-7xl"><CampfireCircle /></div>
+      <div className="relative isolate overflow-hidden bg-[#2a2050] px-4 py-14 text-white md:py-20">
+        <div className="text-center">
+          <h2 id="campfires-heading" className={headingStyles}>Find Your People at Campfire</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-xl leading-relaxed">Campfire has two separate moderated forums: one for high school students, and one for college students and adults.</p>
+        </div>
+        <div className="mx-auto mt-6 max-w-7xl"><CampfireCircle /></div>
       </div>
     </section>
 

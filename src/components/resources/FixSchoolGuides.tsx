@@ -79,23 +79,28 @@ const FixSchoolGuides = () => {
           <ArrowUp className="h-6 w-6" aria-hidden="true" />
         </button>
       </div>
-      <p className="mt-3 text-center text-base text-[var(--text-light)]">Sol is an AI. Leave out names and private details.</p>
+      <p className={`mt-3 text-base font-semibold text-[var(--text-charcoal)] ${reply ? 'px-2' : 'text-center'}`}>Sol is an AI. Leave out names and private details.</p>
     </form>
   );
 
   return (
-    <section id="guides" className="scroll-mt-[calc(var(--header)-1rem)] overflow-x-clip bg-[var(--bg-cream)] px-4 py-14 md:py-20" aria-labelledby="guides-heading">
-      <div className="mx-auto max-w-6xl">
-        <div className="text-center">
+    <section id="guides" className="scroll-mt-[calc(var(--header)-1rem)]" aria-labelledby="guides-heading">
+      <div className="bg-[var(--bg-cream)] px-4 pb-10 pt-14 text-center md:pb-12 md:pt-20">
           <h2 id="guides-heading" className="text-balance font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-5xl/[1.35]">What Do You Want to Fix?</h2>
           <div className="mt-5 flex flex-col items-center justify-center gap-3 md:flex-row md:gap-5">
-            <img src="/partnerships/Doorstop.svg" alt="Doorstop Education logo" width={256} height={256} loading="lazy" className="h-24 w-24 shrink-0" />
-            <p className="max-w-xl text-balance text-xl leading-relaxed text-[var(--text-charcoal)] md:text-left">
+            <img src="/partnerships/Doorstop.svg" alt="Doorstop Education logo" width={256} height={256} loading="lazy" className="h-24 w-24 shrink-0 -translate-x-2 md:translate-x-0" />
+            <p className="text-balance text-xl leading-relaxed text-[var(--text-charcoal)] md:text-left">
               Get a free guide from Doorstop Education’s{' '}
-              <a href="https://fix.school" target="_blank" rel="noopener noreferrer" className="whitespace-nowrap font-bold underline decoration-[var(--primary-orange)] decoration-2 underline-offset-4">fix.school<span className="sr-only"> (opens in a new tab)</span></a>. Sol can find one for you, or you can look around yourself.
+              <a href="https://fix.school" target="_blank" rel="noopener noreferrer" className="whitespace-nowrap font-bold underline decoration-[var(--primary-orange)] decoration-2 underline-offset-4">fix.school<span className="sr-only"> (opens in a new tab)</span></a>. <br className="hidden md:inline" />Sol can find one for you, or you can look around yourself.
             </p>
           </div>
-          <div className="mt-8 inline-flex flex-col gap-1 rounded-[2rem] border-2 border-[#FFE6CC] bg-white p-1.5 sm:flex-row sm:rounded-full" role="group" aria-label="How to find a guide">
+      </div>
+
+      <div className="relative isolate overflow-x-clip px-4 py-12 md:py-16">
+        <img src="/backgrounds/Learn%20Young.webp" alt="" width={1920} height={1072} loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover object-[50%_100%]" />
+        <div className="mx-auto max-w-6xl">
+        <div className="text-center">
+          <div className="inline-flex flex-col gap-1 rounded-[2rem] border-2 border-[#FFE6CC] bg-white p-1.5 sm:flex-row sm:rounded-full" role="group" aria-label="How to find a guide">
             {[{ name: 'Let Sol Find One', own: false }, { name: 'Find Your Own', own: true }].map(({ name, own }) => (
               <button key={name} type="button" aria-pressed={browsing === own} onClick={() => { moved.current = false; setBrowsing(own); }} className={`min-h-12 rounded-full px-7 py-2 font-sans text-lg font-bold transition-colors ${browsing === own ? 'bg-[var(--primary-orange)] text-white' : 'text-[var(--text-charcoal)] hover:bg-orange-50'}`}>{name}</button>
             ))}
@@ -107,7 +112,7 @@ const FixSchoolGuides = () => {
             {guideGroups.map((group) => (
               <li key={group.name} className="mb-3 break-inside-avoid rounded-2xl border-2 border-[#FFE6CC] bg-white px-6 py-3 md:mb-6 md:p-7">
                 {/* On phones each subject opens with a tap, so the list stays short. */}
-                <h3 className="text-xl leading-snug text-[var(--primary-orange-dark)] md:text-2xl">
+                <h3 className="text-xl leading-snug text-[var(--primary-orange)] md:text-2xl">
                   <span className="hidden md:inline">{group.name}</span>
                   <button type="button" aria-expanded={openGroup === group.name} onClick={() => setOpenGroup(openGroup === group.name ? '' : group.name)} className="flex min-h-11 w-full items-center justify-between text-left md:hidden">
                     {group.name}<ChevronDown className={`h-6 w-6 transition-transform ${openGroup === group.name ? 'rotate-180' : ''}`} aria-hidden="true" />
@@ -115,7 +120,7 @@ const FixSchoolGuides = () => {
                 </h3>
                 <ul className={`mt-1 divide-y divide-orange-100 md:mt-3 md:block ${openGroup === group.name ? '' : 'hidden'}`}>
                   {byPath(group.paths).map((guide) => (
-                    <li key={guide.path}><a href={`${FIX_SCHOOL_GUIDES_URL}/${guide.path}`} target="_blank" rel="noopener noreferrer" className="group flex min-h-12 items-center justify-between gap-3 py-2.5 text-lg font-semibold leading-snug text-[var(--text-charcoal)] hover:text-[var(--primary-orange-dark)]">{guide.title}<RedirectArrow /><span className="sr-only"> (opens fix.school in a new tab)</span></a></li>
+                    <li key={guide.path}><a href={`${FIX_SCHOOL_GUIDES_URL}/${guide.path}`} target="_blank" rel="noopener noreferrer" className="group flex min-h-12 items-center justify-between gap-3 py-2.5 text-lg font-semibold leading-snug text-[var(--text-charcoal)] hover:text-[var(--primary-orange)]">{guide.title}<RedirectArrow /><span className="sr-only"> (opens fix.school in a new tab)</span></a></li>
                   ))}
                 </ul>
               </li>
@@ -124,7 +129,7 @@ const FixSchoolGuides = () => {
         ) : (
           <div ref={card} className="mt-10 scroll-mt-[calc(var(--header)+1rem)]">
             <AnimatePresence mode="wait" initial={false}>
-              <motion.div key={asking || reply ? 'answer' : 'start'} initial={{ opacity: 0, x: still ? 0 : 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: still ? 0 : -40 }} transition={{ duration: 0.2 }} className="flex flex-col justify-center md:min-h-[26rem]">
+              <motion.div key={asking || reply ? 'answer' : 'start'} initial={{ opacity: 0, x: still ? 0 : 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: still ? 0 : -40 }} transition={{ duration: 0.2 }} className="flex flex-col justify-center md:min-h-[31rem]">
                 {!asking && !reply ? <>
                   <h3 ref={arrive} tabIndex={-1} className="text-center text-2xl leading-snug outline-none sm:text-3xl">What Is Bugging You?</h3>
                   <ul className="mb-8 mt-5 flex flex-wrap justify-center gap-x-3 gap-y-5 sm:gap-x-6">
@@ -167,6 +172,7 @@ const FixSchoolGuides = () => {
 
         <div className="mt-12 text-center">
           <a href={FIX_SCHOOL_GUIDES_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-[var(--primary-orange)] px-8 py-4 text-button font-bold text-white shadow-button-depth transition-colors hover:bg-[var(--primary-orange-dark)]">Open fix.school<RedirectArrow /><span className="sr-only"> (opens in a new tab)</span></a>
+        </div>
         </div>
       </div>
     </section>
