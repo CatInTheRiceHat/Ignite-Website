@@ -20,14 +20,14 @@ const Footer = () => {
   return (
     <footer className="relative flex flex-col justify-center overflow-hidden lg:[@media(max-height:900px)]:min-h-[calc(100dvh-9rem+2px)] bg-[var(--primary-orange)] text-white shadow-[0_1px_0_var(--primary-orange),0_-16px_40px_rgba(240,123,42,0.12)]">
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 py-14 md:py-20">
-        <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
+        <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
           <div className="max-w-2xl">
             <Link to="/" className="inline-flex items-center gap-3 text-3xl md:text-4xl font-rammetto text-white">
               <img src="/mascots/Logo.webp" alt="Ignite" className="w-12 h-12 object-contain drop-shadow-md" />
               Ignite
             </Link>
             <p className="mt-5 text-xl md:text-2xl font-semibold leading-relaxed text-white/90">
-              Building free live and independent courses that help students practice life skills, ask better questions, and find their fire.
+              A 501(c)(3) nonprofit building free live and independent courses that help students practice life skills, ask better questions, and find their fire.
             </p>
 
             <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-4">
@@ -47,7 +47,7 @@ const Footer = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:pt-3">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10">
             {groups.map((group) => (
               <div key={group.id}>
                 <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-white/70">{group.name}</h2>
