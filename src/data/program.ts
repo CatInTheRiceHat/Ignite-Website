@@ -292,10 +292,19 @@ export const programCopy = {
   proposals: 'Professional curriculum review, new partnerships, and broader reach are proposals. Their launch, approval, and growth targets have not been confirmed.',
 };
 
-export const programFaqs = [
+/** `lists` show as bullet points above the answer. */
+export const programFaqs: { question: string; answer: string; lists?: { title: string; items: string[] }[] }[] = [
   { question: 'Is It Free?', answer: 'Yes. Every Ignite course is free, and we never ask for a card.' },
   { question: 'How Do I Start?', answer: 'Press any Enroll Now button, create a free account, choose a course and begin with Week 1. You can take more than one course at a time. Our first six courses are open now.' },
-  { question: 'Which Courses Open First?', answer: `${launchCourses.map((course) => course.title).join('; ')}. Six more are available from January 15, 2027: ${nextCourses.map((course) => course.title).join('; ')}. Three live courses are planned for summer 2027: ${liveCourses.map((course) => course.title).join('; ')}. The rest are in development.` },
+  {
+    question: 'Which Courses Open First?',
+    answer: 'The rest of our courses are in development.',
+    lists: [
+      { title: 'Open now', items: launchCourses.map((course) => course.title) },
+      { title: 'From January 15, 2027', items: nextCourses.map((course) => course.title) },
+      { title: 'Live classes in summer 2027', items: liveCourses.map((course) => course.title) },
+    ],
+  },
   { question: 'How Long Does a Course Take?', answer: 'Each of the first six courses is six weeks, at about 4 to 5 hours a week. You can go faster or slower.' },
   { question: 'Who Are the Courses For?', answer: 'Anyone. Every Ignite course is for any age, and you do not need any experience.' },
   { question: 'Who Helps Me When I Am Stuck?', answer: 'Sol, our AI mentor, is inside every course. Sol gives hints, explains things more simply and checks your drafts. Sol is in beta and can make mistakes, so you can also write to our team.' },
