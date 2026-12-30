@@ -48,6 +48,9 @@
     "api/guides.ts": {
       "maxDuration": 30
     },
+    "api/suggest.ts": {
+      "maxDuration": 30
+    },
     "api/status.ts": {
       "maxDuration": 30
     },

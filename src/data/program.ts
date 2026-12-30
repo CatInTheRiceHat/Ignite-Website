@@ -293,7 +293,7 @@ export const programCopy = {
 };
 
 /** `lists` show as bullet points above the answer. */
-export const programFaqs: { question: string; answer: string; lists?: { title: string; items: string[] }[] }[] = [
+export const programFaqs: { question: string; answer: string; lists?: { title: string; items: string[] }[]; link?: { to: string; label: string } }[] = [
   { question: 'Is It Free?', answer: 'Yes. Every Ignite course is free, and we never ask for a card.' },
   { question: 'How Do I Start?', answer: 'Press any Enroll Now button, create a free account, choose a course and begin with Week 1. You can take more than one course at a time. Our first six courses are open now.' },
   {
@@ -313,5 +313,6 @@ export const programFaqs: { question: string; answer: string; lists?: { title: s
   { question: 'How Do You Keep Students Safe?', answer: 'Every student agrees to our safety rules before joining. Sol checks course forum posts before other students see them, and students are told never to share private details.' },
   { question: 'How Is Ignite Expanding?', answer: 'We started with live classes on Zoom in Summer 2026. Now we are adding courses you can take at your own pace, with more on the way, so more students can learn wherever they are.' },
   { question: 'Is Ignite a Nonprofit?', answer: 'Yes. Ignite Education is a 501(c)(3) public charity, and our EIN is 43-2286233. Donations are tax deductible in the United States as the law allows.' },
+  { question: 'Can I Suggest a Course?', answer: 'Yes. Tell us what you want to learn in the short form on our Overview page. You don’t need an account.', link: { to: '/overview#suggest', label: 'Suggest a Course' } },
   { question: 'How Do I Contact You?', answer: 'Email contact@ignitefindyourfire.org with questions about the program.' },
 ];
