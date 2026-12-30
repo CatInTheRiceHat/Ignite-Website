@@ -349,15 +349,12 @@
       '.login-container[dir="rtl"] .femptylabel{padding-right:0}' +
       '[dir="rtl"] .float-start{float:right!important}' +
       '[data-ignite-list]{padding-left:0!important;padding-right:1.5rem!important}' + // The bullets are on the right now.
-      // On the Hub it is an outlined button, like Sign up, so that nobody has to look for it.
+      // On the Hub the menu lies over its own globe, so a tap on the globe opens it too.
       '.ignite-language--card,.ignite-language--bar{position:relative}' +
       '.ignite-language--card{display:flex;width:fit-content;margin-block-start:-8px;margin-inline-start:auto}' +
       '@media(max-width:369px){.ignite-language--card{margin-inline-end:15px}}' +
-      '.ignite-language--card select,.ignite-language--bar select{min-height:44px;max-width:none;padding:0;padding-inline:38px 30px;' +
-      'border:2px solid #f07b2a;border-radius:12px;background:#fff;color:#f07b2a}' +
-      '.ignite-language--card svg,.ignite-language--bar svg{position:absolute;top:50%;inset-inline-start:12px;margin-top:-10px;color:#f07b2a;pointer-events:none}' +
-      '.ignite-language--card::after,.ignite-language--bar::after{content:"";position:absolute;top:50%;inset-inline-end:14px;width:8px;height:8px;margin-top:-6px;' +
-      'border:solid #f07b2a;border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}' +
+      '.ignite-language--card select,.ignite-language--bar select{max-width:none;padding:0;padding-inline:26px 2px}' +
+      '.ignite-language--card svg,.ignite-language--bar svg{position:absolute;top:50%;inset-inline-start:0;margin-top:-10px;pointer-events:none}' +
       // While signing up the language is asked like the first question of the form.
       '.ignite-language--ask{position:relative;display:block;margin:0 0 24px;text-align:start;font-weight:400;color:inherit}' +
       '@media(max-width:767px){.login-container .ignite-language--ask{margin-inline:15px}}' + // In line with the form's own boxes.
@@ -369,13 +366,13 @@
       '.ignite-language--ask[data-rtl] svg{right:auto;left:14px}' +
       '.ignite-language--bar{align-self:center;margin-inline-end:8px;white-space:nowrap}' +
       // Between a phone and a computer the logo leaves room for the globe alone; the name is cut off, and the list still opens.
-      '@media(min-width:768px) and (max-width:991px){.ignite-language--bar::after{display:none}' +
-      '.ignite-language--bar select{width:44px;padding:0;padding-inline-start:44px;text-overflow:clip}}' +
+      '@media(min-width:768px) and (max-width:991px){.ignite-language--bar{margin-inline-end:2px}.ignite-language--bar svg{inset-inline-start:10px}' +
+      '.ignite-language--bar select{width:40px;padding:0;padding-inline-start:40px;text-overflow:clip}}' +
       // A phone's top bar has two rows, and the corner beside the logo is empty.
-      '@media(max-width:767px){.ignite-language--bar{position:absolute;top:4px;inset-inline-end:8px;min-height:40px;margin:0}.ignite-language--bar::after{display:none}' +
-      '.ignite-language--bar select{min-height:40px;max-width:calc(50vw - 79px);padding-inline:30px 8px;font-size:14px}' +
-      '.ignite-language--bar svg{inset-inline-start:7px}}' +
-      '@media(max-width:349px){.ignite-language--bar select{padding-inline:24px 4px;font-size:12px}.ignite-language--bar svg{inset-inline-start:4px;width:16px;height:16px;margin-top:-8px}}';
+      '@media(max-width:767px){.ignite-language--bar{position:absolute;top:2px;inset-inline-end:12px;margin:0}' +
+      '.ignite-language--bar select{max-width:calc(50vw - 81px)}}' +
+      '@media(max-width:389px){.ignite-language--bar select{font-size:14px}}' +
+      '@media(max-width:349px){.ignite-language--bar select{font-size:12px}}';
     document.head.appendChild(s);
   }
 
