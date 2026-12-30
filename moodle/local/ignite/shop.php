@@ -16,7 +16,11 @@ $PAGE->set_title(get_string('shop', 'local_ignite'));
 $PAGE->set_heading(get_string('shop', 'local_ignite'));
 $PAGE->requires->css(new moodle_url('/local/ignite/shop.css', ['rev' => filemtime(__DIR__ . '/shop.css')]));
 // The address page sends a learner back here with the reason when their package cannot go through.
-$data = \local_ignite\shop::data(optional_param('why', '', PARAM_ALPHA));
+// So does a gift code, with what happened to it.
+$data = \local_ignite\shop::data(optional_param('why', '', PARAM_ALPHA), optional_param('gift', '', PARAM_ALPHA));
+if ($data['gift']) {
+    $PAGE->requires->js(new moodle_url('/local/ignite/shop-gift.js', ['rev' => filemtime(__DIR__ . '/shop-gift.js')]));
+}
 echo $OUTPUT->header();
 echo $OUTPUT->render_from_template('local_ignite/shop', $data);
 echo $OUTPUT->footer();

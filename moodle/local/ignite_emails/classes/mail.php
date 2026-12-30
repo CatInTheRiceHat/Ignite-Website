@@ -111,7 +111,17 @@ final class mail {
         return $people;
     }
 
-    /** A parent has no Hub account, and Moodle's mailer only takes accounts. This one is never saved. */
+    /**
+     * A donor's gift code, which the Ignite plugin (\local_ignite\gifts) made once Givebutter confirmed the donation. The
+     * words are drawn from server/email/giftCode.ts into mail/gift.json. Whether the mail server took it.
+     */
+    public static function gift(string $address, array $values): bool {
+        $email = self::compose('gift', $values);
+        return (bool)email_to_user(self::stand_in($address), \core_user::get_support_user(), $email['subject'], $email['text'],
+            $email['html'], '', '', false, self::REPLY_TO, 'Ignite Education');
+    }
+
+    /** A parent or a donor has no Hub account, and Moodle's mailer only takes accounts. This one is never saved. */
     private static function stand_in(string $address): \stdClass {
         $person = (object)['id' => -99, 'username' => 'ignite-parent', 'email' => $address, 'auth' => 'manual',
             'mailformat' => 1, 'maildisplay' => 0, 'deleted' => 0, 'suspended' => 0, 'confirmed' => 1, 'emailstop' => 0];

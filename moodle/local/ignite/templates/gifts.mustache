@@ -1,0 +1,156 @@
+{{!
+    @template local_ignite/gifts
+    Staff: make codes to hand out, how the link with Givebutter is doing, the names for the Wall of Supporters, and the latest
+    donations with their gift codes. A code made here is shown until it is used. A donor's code is never shown. Example context (json):
+    {"mostembers":5000,"mostcodes":100,"new":"ABCD-EFGH-JKMN","newrows":1,"hasmade":true,"made":[{"id":2,"when":"29/12/26, 12:00",
+      "embers":"250 Embers","code":"ABCD-EFGH-JKMN","state":"Not used yet","learner":null,"cancancel":true}],
+     "on":true,"ready":true,"problem":"","refused":"","seen":"Donations last checked: today.","called":"Last webhook: today.","webhook":"#",
+     "url":"#","sesskey":"x","hasnames":true,"names":[{"id":1,"name":"The Rivera Family","label":"Waiting for you","canshow":true,"canhide":true}],
+     "hasgifts":true,"gifts":[{"id":1,"when":"29/12/26, 12:00","txn":"459oGBTylHk8laDF","amount":"$25.00","refunded":false,"embers":"250 Embers",
+      "code":"Not used yet","attention":false,"mail":"Sent today","learner":null,"canresend":true,"cancancel":true,"cangrant":false}]}
+}}
+{{^on}}<p class="alert alert-info">{{#str}}gift_desk_off, local_ignite{{/str}}</p>{{/on}}
+{{#on}}
+<h3>{{#str}}gift_desk_make, local_ignite{{/str}}</h3>
+<p>{{#str}}gift_desk_make_intro, local_ignite{{/str}}</p>
+<form method="post" action="{{url}}" class="d-flex flex-wrap align-items-end gap-3">
+    <input type="hidden" name="sesskey" value="{{sesskey}}">
+    <div>
+        <label for="ignite-make-embers">{{#str}}gift_desk_make_embers, local_ignite{{/str}}</label>
+        <input id="ignite-make-embers" class="form-control" type="number" name="embers" min="1" max="{{mostembers}}" step="1" required>
+    </div>
+    <div>
+        <label for="ignite-make-count">{{#str}}gift_desk_make_count, local_ignite{{/str}}</label>
+        <input id="ignite-make-count" class="form-control" type="number" name="count" min="1" max="{{mostcodes}}" step="1" value="1" required>
+    </div>
+    <button type="submit" name="do" value="make" class="btn btn-primary">{{#str}}gift_desk_make, local_ignite{{/str}}</button>
+</form>
+{{/on}}
+{{#new}}
+<div class="mt-4">
+    <label for="ignite-made"><strong>{{#str}}gift_desk_new, local_ignite{{/str}}</strong></label>
+    <textarea id="ignite-made" class="form-control font-monospace" rows="{{newrows}}" style="max-width: 24rem" readonly>{{new}}</textarea>
+    <button type="button" id="ignite-made-copy" class="btn btn-secondary mt-2" data-done="{{#str}}gift_desk_copied, local_ignite{{/str}}">{{#str}}gift_desk_copy, local_ignite{{/str}}</button>
+</div>
+{{/new}}
+{{#hasmade}}
+<table class="generaltable table mt-4">
+    <thead><tr>
+        <th scope="col">{{#str}}gift_desk_when, local_ignite{{/str}}</th>
+        <th scope="col">{{#str}}gift_desk_code, local_ignite{{/str}}</th>
+        <th scope="col">{{#str}}gift_desk_learner, local_ignite{{/str}}</th>
+        <th scope="col"><span class="visually-hidden">{{#str}}actions{{/str}}</span></th>
+    </tr></thead>
+    <tbody>
+        {{#made}}
+        <tr>
+            <td>{{when}}</td>
+            <td>{{#code}}<span class="font-monospace">{{code}}</span><br>{{/code}}{{embers}}<br>{{state}}</td>
+            <td>{{#learner}}{{#url}}<a href="{{url}}">{{name}}</a>{{/url}}{{^url}}{{name}}{{/url}}{{/learner}}</td>
+            <td>
+                {{#cancancel}}
+                <form method="post" action="{{url}}">
+                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                    <input type="hidden" name="id" value="{{id}}">
+                    <button type="submit" name="do" value="cancel" class="btn btn-secondary" data-confirm="{{#str}}gift_desk_cancelconfirm, local_ignite{{/str}}">{{#str}}gift_desk_cancel, local_ignite{{/str}}</button>
+                </form>
+                {{/cancancel}}
+            </td>
+        </tr>
+        {{/made}}
+    </tbody>
+</table>
+{{/hasmade}}
+<h3 class="mt-5">{{#str}}gift_desk_givebutter, local_ignite{{/str}}</h3>
+{{#on}}{{^ready}}<p class="alert alert-warning">{{#str}}gift_desk_notready, local_ignite{{/str}}</p>{{/ready}}{{/on}}
+{{#problem}}<p class="alert alert-warning">{{problem}}</p>{{/problem}}
+{{#refused}}<p class="alert alert-warning">{{refused}}</p>{{/refused}}
+<ul>
+    <li>{{seen}}</li>
+    <li>{{called}}</li>
+    <li>{{webhook}}</li>
+</ul>
+<h3 class="mt-5">{{#str}}gift_desk_names, local_ignite{{/str}}</h3>
+<p>{{#str}}gift_desk_names_intro, local_ignite{{/str}}</p>
+{{^hasnames}}<p>{{#str}}gift_desk_nonames, local_ignite{{/str}}</p>{{/hasnames}}
+{{#hasnames}}
+<table class="generaltable table">
+    <thead><tr>
+        <th scope="col">{{#str}}gift_desk_name, local_ignite{{/str}}</th>
+        <th scope="col">{{#str}}gift_desk_where, local_ignite{{/str}}</th>
+        <th scope="col"><span class="visually-hidden">{{#str}}actions{{/str}}</span></th>
+    </tr></thead>
+    <tbody>
+        {{#names}}
+        <tr>
+            <td>{{name}}</td>
+            <td>{{label}}</td>
+            <td>
+                <form method="post" action="{{url}}" class="d-flex flex-wrap gap-2">
+                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                    <input type="hidden" name="id" value="{{id}}">
+                    {{#canshow}}<button type="submit" name="do" value="show" class="btn btn-primary">{{#str}}gift_desk_show, local_ignite{{/str}}</button>{{/canshow}}
+                    {{#canhide}}<button type="submit" name="do" value="hide" class="btn btn-secondary">{{#str}}gift_desk_hide, local_ignite{{/str}}</button>{{/canhide}}
+                </form>
+            </td>
+        </tr>
+        {{/names}}
+    </tbody>
+</table>
+{{/hasnames}}
+<h3 class="mt-5">{{#str}}gift_desk_donations, local_ignite{{/str}}</h3>
+{{^hasgifts}}<p>{{#str}}gift_desk_none, local_ignite{{/str}}</p>{{/hasgifts}}
+{{#hasgifts}}
+<table class="generaltable table">
+    <thead><tr>
+        <th scope="col">{{#str}}gift_desk_when, local_ignite{{/str}}</th>
+        <th scope="col">{{#str}}gift_desk_amount, local_ignite{{/str}}</th>
+        <th scope="col">{{#str}}gift_desk_code, local_ignite{{/str}}</th>
+        <th scope="col">{{#str}}gift_desk_mail, local_ignite{{/str}}</th>
+        <th scope="col">{{#str}}gift_desk_learner, local_ignite{{/str}}</th>
+        <th scope="col"><span class="visually-hidden">{{#str}}actions{{/str}}</span></th>
+    </tr></thead>
+    <tbody>
+        {{#gifts}}
+        <tr>
+            <td>{{when}}<br><span class="text-muted small">{{#str}}gift_desk_txn, local_ignite{{/str}}: {{txn}}</span></td>
+            <td>{{amount}}{{#refunded}}<br><strong>{{#str}}gift_desk_refundedtag, local_ignite{{/str}}</strong>{{/refunded}}</td>
+            <td>{{#embers}}{{embers}}<br>{{/embers}}{{#attention}}<strong>{{code}}</strong>{{/attention}}{{^attention}}{{code}}{{/attention}}</td>
+            <td>{{mail}}</td>
+            <td>{{#learner}}{{#url}}<a href="{{url}}">{{name}}</a>{{/url}}{{^url}}{{name}}{{/url}}{{/learner}}</td>
+            <td>
+                <form method="post" action="{{url}}" class="d-flex flex-wrap gap-2">
+                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                    <input type="hidden" name="id" value="{{id}}">
+                    {{#cangrant}}<button type="submit" name="do" value="grant" class="btn btn-primary">{{#str}}gift_desk_grant, local_ignite{{/str}}</button>{{/cangrant}}
+                    {{#canresend}}<button type="submit" name="do" value="resend" class="btn btn-secondary">{{#str}}gift_desk_resend, local_ignite{{/str}}</button>{{/canresend}}
+                    {{#cancancel}}<button type="submit" name="do" value="cancel" class="btn btn-secondary" data-confirm="{{#str}}gift_desk_cancelconfirm, local_ignite{{/str}}">{{#str}}gift_desk_cancel, local_ignite{{/str}}</button>{{/cancancel}}
+                </form>
+            </td>
+        </tr>
+        {{/gifts}}
+    </tbody>
+</table>
+{{/hasgifts}}
+{{#js}}
+const copy = document.getElementById('ignite-made-copy');
+copy?.addEventListener('click', async () => {
+    const list = document.getElementById('ignite-made');
+    list.select();
+    try {
+        await navigator.clipboard.writeText(list.value);
+        copy.textContent = copy.dataset.done;
+    } catch {
+        // The browser would not copy: the codes are selected, ready to copy by hand.
+        list.focus();
+    }
+});
+// Cancelling cannot be undone, so it asks first.
+document.querySelectorAll('button[data-confirm]').forEach(button => {
+    button.addEventListener('click', event => {
+        if (!window.confirm(button.dataset.confirm)) {
+            event.preventDefault();
+        }
+    });
+});
+{{/js}}

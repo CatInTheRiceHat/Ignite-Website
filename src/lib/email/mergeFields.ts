@@ -4,7 +4,7 @@ import type { MergeValues } from './types';
 export interface MergeField {
   key: string;
   label: string;
-  group: 'Recipient' | 'Course' | 'Links' | 'Campfire and progress';
+  group: 'Recipient' | 'Course' | 'Links' | 'Campfire and progress' | 'Donations';
   description: string;
   /** Shown when a recipient has no value. Write {{key|other words}} in a template to use different words in one place. */
   fallback: string;
@@ -28,6 +28,9 @@ export const MERGE_FIELDS: MergeField[] = [
   { key: 'team_xp', label: 'Team XP', group: 'Campfire and progress', description: 'Team XP the student’s Campfire team earned in the period.', fallback: '–', kind: 'text' },
   { key: 'team_rank', label: 'Team rank', group: 'Campfire and progress', description: 'Where the student’s team finished, such as 1st.', fallback: '–', kind: 'text' },
   { key: 'champion_team', label: 'Champion team', group: 'Campfire and progress', description: 'The team that won the month’s Campfire Cup.', fallback: 'the winning team', kind: 'text' },
+  { key: 'ember_count', label: 'Embers in the gift', group: 'Donations', description: 'The Embers a donor’s gift code is worth, such as 250. Only the Learning Hub fills it in.', fallback: 'your', kind: 'text' },
+  { key: 'gift_code', label: 'Gift code', group: 'Donations', description: 'A donor’s own gift code. Only the Learning Hub fills it in, after the donation is confirmed.', fallback: 'your gift code', kind: 'text' },
+  { key: 'redeem_link', label: 'Redeem link', group: 'Donations', description: 'The box in the Learning Hub Shop where a learner types a gift code.', fallback: `${ORGANIZATION.learningHub}/local/ignite/shop.php#gift-code`, kind: 'url' },
 ];
 
 const FIELD_BY_KEY = new Map(MERGE_FIELDS.map((field) => [field.key, field]));

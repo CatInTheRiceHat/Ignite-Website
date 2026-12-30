@@ -9,16 +9,12 @@ const tiers = [
   ['Cobalt', '$50', '500 Embers'],
   ['Nova', '$100', '1,000 Embers'],
 ];
-const dialog = (page: Page) => page.getByRole('dialog', { name: /^Donate/ });
-const widget = (page: Page) => dialog(page).locator('givebutter-widget');
-/** Stands in for Givebutter's library, so that the tests never open a real checkout. */
-const library = (found = true) => `customElements.define('givebutter-widget', class extends HTMLElement {
-  connectedCallback() { if (${found}) this.attachShadow({ mode: 'open' }).innerHTML = '<div style="height: 500px; background: #fff"></div>'; }
-});`;
-const givebutter = (page: Page, body = library()) => page.route('https://widgets.givebutter.com/**', (route) => route.fulfill({ contentType: 'text/javascript', body }));
+const dialog = (page: Page) => page.getByRole('dialog', { name: 'Make a Donation' });
+const pay = (page: Page) => dialog(page).locator('.donation-pay');
+// The end is a random label for this checkout. It says nothing about the donor or the Embers.
+const givebutter = (amount: number) => new RegExp(`^https://givebutter\\.com/support-ignite-education\\?amount=${amount}&utm_source=ignite-website&utm_content=[0-9a-f]{32}$`);
 
-test('every tier shows its amount and Embers, and its button opens the checkout on that amount', async ({ page }) => {
-  await givebutter(page);
+test('every tier shows its amount and Embers, and its button opens the window on that amount', async ({ page }) => {
   await page.goto('/donate');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Keep the FireBurning.');
   for (const [index, [name, amount, embers]] of tiers.entries()) {
@@ -35,25 +31,20 @@ test('every tier shows its amount and Embers, and its button opens the checkout 
     expect(await page.locator('.donate-tier-button').evaluateAll((all) => all.map((one) => getComputedStyle(one).pointerEvents))).toEqual(tiers.map((_, i) => i === index ? 'auto' : 'none'));
     const place = await page.evaluate(() => window.scrollY);
     await button.click();
-    await expect(dialog(page)).toHaveAccessibleName(`Donate ${amount}`);
-    await expect(widget(page)).toHaveCount(1);
-    await expect(widget(page)).toHaveAttribute('id', 'LqbGPG');
-    await expect(widget(page)).toHaveAttribute('amount', amount.slice(1));
-    await expect(widget(page)).toHaveAttribute('frequency', 'once');
-    await expect(dialog(page).getByRole('status')).toHaveCount(0);
+    await expect(dialog(page).getByRole('radio', { name: `${amount} ${name}`, exact: true })).toBeChecked();
+    await expect(dialog(page)).toContainText(`${amount} gives ${embers}`);
+    await expect(pay(page)).toHaveText(`Donate ${amount}`);
+    await expect(pay(page)).toHaveAttribute('href', givebutter(Number(amount.slice(1))));
     await page.keyboard.press('Escape');
-    await expect(page.locator('givebutter-widget')).toHaveCount(0);
+    await expect(dialog(page)).toHaveCount(0);
     expect(await page.evaluate(() => window.scrollY)).toBe(place);
-    await expect(page.locator('.sponsors-stage')).toHaveAttribute('data-tier', name);
   }
 });
 
-test('Donate Now works before any scrolling, and the arrow keys leave the page alone while the checkout is open', async ({ page }) => {
-  await givebutter(page);
+test('Donate Now works before any scrolling, and the arrow keys leave the page alone while the window is open', async ({ page }) => {
   await page.goto('/donate');
   await page.getByRole('button', { name: 'Donate Now' }).last().click();
-  await expect(widget(page)).toBeVisible();
-  expect(await widget(page).getAttribute('amount')).toBeNull();
+  await expect(dialog(page)).toBeVisible();
   await page.keyboard.press('ArrowUp');
   await page.keyboard.press('ArrowUp');
   await expect(page.locator('.sponsors-stage')).toHaveAttribute('data-tier', 'Ember');
@@ -65,34 +56,37 @@ test('Donate Now works before any scrolling, and the arrow keys leave the page a
   else await expect(page.locator('.sponsor-tier-card').first()).toHaveCSS('opacity', '1');
 });
 
-test('the library loads once and the checkout still opens after moving between pages', async ({ page }) => {
-  const loads: string[] = [];
-  page.on('request', (request) => { if (request.url().startsWith('https://widgets.givebutter.com/')) loads.push(request.url()); });
-  await givebutter(page);
-  await page.goto('/faq');
-  await page.locator('footer').getByRole('link', { name: 'Donate' }).click();
-  await expect(page).toHaveURL(/\/donate$/);
+test('a custom amount gives 10 Embers a dollar, and the window says where to ask for them', async ({ page }) => {
+  await page.goto('/donate');
   await page.getByRole('button', { name: 'Donate Now' }).last().click();
-  await expect(widget(page)).toBeVisible();
-  expect(loads).toHaveLength(1);
+  await dialog(page).getByText('Other', { exact: true }).click();
+  const amount = dialog(page).getByLabel('Your Amount');
+  await expect(amount).toBeFocused();
+  await amount.fill('175');
+  await expect(dialog(page)).toContainText('$175 gives 1,750 Embers');
+  await expect(pay(page)).toHaveText('Donate $175');
+  await expect(pay(page)).toHaveAttribute('href', givebutter(175));
+  await expect(dialog(page)).toContainText('On Givebutter, check “I would like to receive a gift code for Embers.” We’ll email you a single-use code for 1,750 Embers');
+  await amount.fill('12.50');
+  await expect(dialog(page).getByRole('alert')).toContainText('Enter whole dollars');
+  await expect(pay(page)).toHaveText('Donate');
+  await expect(pay(page)).not.toHaveAttribute('href');
 });
 
-test('a checkout that cannot open says so and never pretends to take a payment', async ({ page }) => {
-  await page.route('https://widgets.givebutter.com/**', (route) => route.abort());
+test('the button and the Enter key open Givebutter in a new tab, and Ignite stays open', async ({ page, context }) => {
+  // Stands in for Givebutter, so that the tests never open a real checkout.
+  await context.route('https://givebutter.com/**', (route) => route.fulfill({ contentType: 'text/html', body: 'Givebutter' }));
   await page.goto('/donate');
   await page.getByRole('button', { name: 'Donate Now' }).last().click();
-  await expect(dialog(page).getByRole('alert')).toContainText('Nothing was charged');
-  await expect(dialog(page).getByRole('link', { name: 'contact@ignitefindyourfire.org' })).toBeVisible();
-
-  // The library loads, but Givebutter does not know the widget and draws nothing.
-  await page.unroute('https://widgets.givebutter.com/**');
-  await givebutter(page, library(false));
-  await page.goto('/donate');
-  await page.getByRole('button', { name: 'Donate Now' }).last().click();
-  await expect(dialog(page).getByRole('status')).toHaveText('Opening the checkout…');
-  await expect(dialog(page).getByRole('alert')).toContainText('Nothing was charged', { timeout: 12_000 });
-  await dialog(page).getByRole('button', { name: 'Close' }).click();
-  await expect(dialog(page)).toHaveCount(0);
+  const [first] = await Promise.all([context.waitForEvent('page'), pay(page).click()]);
+  await expect(first).toHaveURL(givebutter(25));
+  await first.close();
+  await dialog(page).getByText('Other', { exact: true }).click();
+  await dialog(page).getByLabel('Your Amount').fill('40');
+  const [second] = await Promise.all([context.waitForEvent('page'), page.keyboard.press('Enter')]);
+  await expect(second).toHaveURL(givebutter(40));
+  await expect(page).toHaveURL(/\/donate$/);
+  await expect(dialog(page)).toBeVisible();
 });
 
 test('the page has no sponsorship offers and both pages link the right way', async ({ page }) => {

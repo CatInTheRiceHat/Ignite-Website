@@ -4,6 +4,8 @@ import { pageMetadata } from '../src/config/pageMetadata';
 // Canonical pages get their own metadata before JavaScript executes.
 // Reuse Vite's emitted shell so script hashes and the existing app stay identical.
 const escape = (value: string) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
+// Pages people reach from an email or after a form. Search engines leave them out.
+const unlisted = ['/confirmation', '/thank-you', '/donate/thank-you', '/unsubscribe'];
 const shell = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8');
 for (const [path, metadata] of Object.entries(pageMetadata)) {
   if (path === '/' || path === '/thank-you') continue;
@@ -19,13 +21,13 @@ for (const [path, metadata] of Object.entries(pageMetadata)) {
     html = html.replace(new RegExp(`<meta\\s+${attribute}="${key}"[^>]*>`), `<meta ${attribute}="${key}" content="${escape(value)}" />`);
   }
   html = html.replace(/<link\s+rel="canonical"[^>]*>/, `<link rel="canonical" href="https://ignitefindyourfire.org${path}" />`);
-  if (path === '/confirmation' || path === '/unsubscribe') html = html.replace('</head>', '<meta name="robots" content="noindex" />\n  </head>');
+  if (unlisted.includes(path)) html = html.replace('</head>', '<meta name="robots" content="noindex" />\n  </head>');
   const directory = new URL(`../dist${path}/`, import.meta.url);
   await mkdir(directory, { recursive: true });
   await writeFile(new URL('index.html', directory), html);
 }
 
-const publicPaths = Object.keys(pageMetadata).filter(path => !['/confirmation', '/thank-you', '/unsubscribe'].includes(path));
+const publicPaths = Object.keys(pageMetadata).filter(path => !unlisted.includes(path));
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${publicPaths.map(path => `  <url><loc>https://ignitefindyourfire.org${escape(path)}</loc></url>`).join('\n')}

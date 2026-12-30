@@ -2,7 +2,7 @@ import { BookOpen, Briefcase, Building2, ChartColumn, CircleHelp, Compass, Flame
 import { ENROLL_PATH } from '../lib/links';
 import { RECORDS_PAGE } from './records';
 
-/** The groups of pages in the top menu. The footer shows the same ones, without the icons. */
+/** The groups of pages in the top menu, and single pages with a place of their own there. The footer shows the same ones, without the icons. */
 export const navSections: { id: string; name: string; path?: string; links?: { name: string; path: string; icon: LucideIcon }[] }[] = [
   {
     id: 'program',
@@ -46,4 +46,5 @@ export const navSections: { id: string; name: string; path?: string; links?: { n
       { name: 'Terms of Service', path: '/terms', icon: ScrollText },
     ],
   },
+  { id: 'supporters', name: 'Supporters', path: '/supporters' },
 ];

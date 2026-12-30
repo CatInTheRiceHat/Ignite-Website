@@ -225,8 +225,11 @@ final class shop {
         return count($late);
     }
 
-    /** The Shop page for the signed-in learner. $problem is why the package they just tried was refused, if one was. */
-    public static function data(string $problem = ''): array {
+    /**
+     * The Shop page for the signed-in learner. $problem is why the package they just tried was refused, if one was, and $gift
+     * is what happened to the gift code they just typed, if they did.
+     */
+    public static function data(string $problem = '', string $gift = ''): array {
         global $DB, $OUTPUT;
         $userid = access::learner('fuse');
         $now = time();
@@ -277,6 +280,7 @@ final class shop {
             'pretending' => $pretending ? get_string('shop_error_pretend', 'local_ignite') : '',
             'problem' => $open && in_array($problem, self::EXPLAINED, true) ? get_string('shop_error_' . $problem, 'local_ignite') : '',
             'notice' => $open ? self::notice($orders, $standing, $now) : null,
+            'gift' => gifts::box($userid, $gift),
             'rules' => $open && $limits !== '' ? get_string('shop_rules_' . $limits, 'local_ignite', (object)$rules) : '',
             'basket' => !$picking ? null : ['url' => (new \moodle_url('/local/ignite/checkout.php'))->out(false),
                 'sesskey' => sesskey(), 'balance' => $balance, 'minimum' => $rules['minimum'],

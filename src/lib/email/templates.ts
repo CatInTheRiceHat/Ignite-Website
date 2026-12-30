@@ -1,6 +1,6 @@
 import { brandAsset } from './assets';
 import { createBlock, createTemplate, HEADING_PRESETS } from './blocks';
-import { ORGANIZATION } from './brand';
+import { BRAND, ORGANIZATION } from './brand';
 import { paragraphs } from './richText';
 import type { Audience, BlockType, EmailBlock, EmailTemplate, TemplateAudience, TemplateCategory } from './types';
 
@@ -260,6 +260,37 @@ const starters: Starter[] = [
       button('Explore more courses', '{{dashboard_link}}'),
       end(),
       footer(REASON.learning),
+    ],
+  },
+  {
+    // The Hub sends this one by itself, once Givebutter has confirmed the donation, and only to donors who asked for Embers.
+    // Givebutter's own receipt already says thank you, so this is only about the code.
+    id: 'gift-code',
+    name: 'Gift code for a donor',
+    description: 'Sent by the Learning Hub to a donor who asked for Embers, with the code a learner redeems.',
+    category: 'Account',
+    audience: 'both',
+    subject: 'Your Ignite Embers Are Here! 🔥',
+    preheader: 'Your gift code for {{ember_count}} Embers, and how to share it.',
+    replyTo: ORGANIZATION.contactEmail,
+    blocks: [
+      logo(),
+      banner('/email/Donation.jpg'),
+      title('Your Embers Are Here!'),
+      text('Your gift code is worth <strong>{{ember_count}} Embers</strong> for an Ignite learner of your choice.'),
+      // Big, on its own line and plain text, so it can be selected and copied in every email app.
+      make('heading', { ...HEADING_PRESETS.heading, text: '{{gift_code}}', size: 28, align: 'center', background: BRAND.orangeTint, paddingTop: 24, paddingBottom: 24 }),
+      heading('How to Share It'),
+      text('Send the code to one learner: your child, a student you know, or anyone who learns with Ignite. The code works once, for the first learner who types it in, so share it privately. You don’t need an Ignite account yourself.'),
+      heading('How the Learner Redeems It'),
+      steps('number',
+        ['Open the Shop', 'Sign in to the Ignite Learning Hub, then open the Shop. An account is free.'],
+        ['Type the Code', 'It goes in the box called “Have a Gift Code?”'],
+        ['Press Add Embers', 'The Embers are added to the learner’s count right away.']),
+      button('Redeem in the Shop', '{{redeem_link}}'),
+      text(`Is something wrong with your code? Email us at ${CONTACT}.`),
+      end(),
+      footer('You’re receiving this email because you donated to Ignite Education and asked for a gift code for Embers.', { showUnsubscribe: false }),
     ],
   },
   {

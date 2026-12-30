@@ -3,6 +3,7 @@
     The Shop: a learner's saved Embers and the prizes they can be cashed in for. While cashing in is open, each prize the
     learner can afford has a "how many" box, and the package they fill is sent to the address page. Example context (json):
     {"balance":650,"saved":"Embers saved","ember":"#","desk":null,"pretending":"","problem":"","notice":null,
+     "gift":{"url":"#","sesskey":"x","added":"","problem":"","desk":null},
      "rules":"A package needs at least 500 Embers of prizes in it.",
      "tiers":[{"name":"Kindling","price":50,"saved":50,"pricelabel":"50 Embers each",
      "progresslabel":"Embers saved towards Kindling","status":"You have enough for one of these!",
@@ -46,6 +47,22 @@
             {{#next}}<p>{{next}}</p>{{/next}}
         </section>
         {{/notice}}
+        {{#gift}}
+        {{#desk}}
+        <p class="ignite-shop__desk"><a class="ignite-shop__button" href="{{url}}">{{label}}</a></p>
+        {{/desk}}
+        <form id="gift-code" class="ignite-shop__notice ignite-shop__gift" method="post" action="{{url}}"{{#added}} data-added{{/added}}>
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            <h2>{{#str}}gift_title, local_ignite{{/str}}</h2>
+            <p>{{#str}}gift_lead, local_ignite{{/str}}</p>
+            <div class="ignite-shop__gift-row">
+                <label class="visually-hidden" for="ignite-shop-code">{{#str}}gift_code, local_ignite{{/str}}</label>
+                <input id="ignite-shop-code" type="text" name="code" maxlength="24" placeholder="XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" required aria-describedby="ignite-shop-code-said"{{#problem}} aria-invalid="true"{{/problem}}>
+                <button type="submit" class="ignite-shop__button">{{#str}}gift_add, local_ignite{{/str}}</button>
+                <p id="ignite-shop-code-said" class="ignite-shop__gift-said{{#problem}} ignite-shop__gift-said--problem{{/problem}}" role="status">{{problem}}{{added}}</p>
+            </div>
+        </form>
+        {{/gift}}
         {{#rules}}
         <p class="ignite-shop__rules">{{rules}}</p>
         {{/rules}}
@@ -94,8 +111,7 @@
 </div>
 {{#js}}
 // The package adds itself up as the learner picks, and the button wakes once it can be cashed in. Moodle checks it all again.
-const basket = document.getElementById('ignite-shop-basket');
-if (basket) {
+const fill = basket => {
     const boxes = Array.from(document.querySelectorAll('input[form="ignite-shop-basket"]'));
     const balance = Number(basket.dataset.balance);
     const minimum = Number(basket.dataset.minimum);
@@ -125,5 +141,14 @@ if (basket) {
         box.addEventListener('input', show);
     });
     show();
-}
+};
+const start = () => {
+    const basket = document.getElementById('ignite-shop-basket');
+    if (basket) {
+        fill(basket);
+    }
+};
+start();
+// A gift code changes the Embers without loading the page again.
+document.addEventListener('ignite-shop:changed', start);
 {{/js}}

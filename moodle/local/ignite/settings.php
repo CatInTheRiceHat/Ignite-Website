@@ -56,6 +56,16 @@ if ($hassiteconfig && has_capability('local/ignite:configure', context_system::i
         \local_ignite\onboarding_policy::EMPTY,PARAM_RAW,80,12);
     $policy->set_updatedcallback('\\local_ignite\\reports::invalidate');
     $settings->add($policy);
+    // Donations: the two secrets from Givebutter are kept encrypted. The rest only changes when the campaign's form does.
+    $settings->add(new admin_setting_encryptedpassword('local_ignite/givebuttersecret',
+        get_string('givebuttersecret', 'local_ignite'), get_string('givebuttersecret_desc', 'local_ignite',
+            (new moodle_url('/local/ignite/givebutter.php'))->out(false))));
+    $settings->add(new admin_setting_encryptedpassword('local_ignite/givebutterkey',
+        get_string('givebutterkey', 'local_ignite'), get_string('givebutterkey_desc', 'local_ignite')));
+    foreach (\local_ignite\givebutter::DEFAULTS as $key => $default) {
+        $settings->add(new admin_setting_configtext('local_ignite/' . $key, get_string($key, 'local_ignite'),
+            get_string($key . '_desc', 'local_ignite'), $default, '/^[A-Za-z0-9]{1,20}$/', 12));
+    }
     $ADMIN->add('localplugins', $settings);
     $ADMIN->add('reports',new admin_externalpage('local_ignite_report',get_string('report_title','local_ignite'),
         new moodle_url('/local/ignite/report.php'),'local/ignite:viewreport'));
@@ -71,6 +81,9 @@ if ($hassiteconfig && has_capability('local/ignite:configure', context_system::i
         ['moodle/site:config', 'local/ignite:configure']));
     $ADMIN->add('localplugins', new admin_externalpage('local_ignite_orders',
         get_string('shop_orders', 'local_ignite'), new moodle_url('/local/ignite/orders.php'),
+        ['moodle/site:config', 'local/ignite:configure']));
+    $ADMIN->add('localplugins', new admin_externalpage('local_ignite_gifts',
+        get_string('gift_desk', 'local_ignite'), new moodle_url('/local/ignite/gifts.php'),
         ['moodle/site:config', 'local/ignite:configure']));
     $ADMIN->add('localplugins', new admin_externalpage('local_ignite_viewas',
         get_string('viewas', 'local_ignite'), new moodle_url('/local/ignite/viewas.php'),

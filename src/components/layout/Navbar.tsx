@@ -136,7 +136,7 @@ const Navbar = () => {
                       to={section.path}
                       onClick={closeMenus}
                       aria-current={isActive ? 'page' : undefined}
-                      className={`flex min-h-11 w-full items-center rounded-xl px-3 py-2.5 text-xl transition-colors hover:bg-orange-50 hover:text-[var(--primary-orange)] lg:w-auto xl:text-2xl ${focusStyles} ${isActive ? 'text-[var(--primary-orange)]' : 'text-[var(--text-light)]'}`}
+                      className={`flex min-h-11 w-full items-center rounded-xl px-3 py-2.5 text-xl transition-colors hover:bg-orange-50 hover:text-[var(--primary-orange)] lg:w-auto lg:whitespace-nowrap lg:px-2 lg:text-lg min-[1100px]:px-3 min-[1100px]:text-xl xl:text-2xl ${focusStyles} ${isActive ? 'text-[var(--primary-orange)]' : 'text-[var(--text-light)]'}`}
                     >
                       {section.name}
                     </Link>
@@ -160,7 +160,7 @@ const Navbar = () => {
                     aria-expanded={isExpanded}
                     aria-controls={`nav-${section.id}-links`}
                     onClick={() => setOpenSection(isExpanded ? null : section.id)}
-                    className={`flex min-h-11 w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-xl transition-colors hover:bg-orange-50 hover:text-[var(--primary-orange)] lg:w-auto xl:text-2xl ${focusStyles} ${isActive || isExpanded ? 'text-[var(--primary-orange)]' : 'text-[var(--text-light)]'}`}
+                    className={`flex min-h-11 w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-xl transition-colors hover:bg-orange-50 hover:text-[var(--primary-orange)] lg:w-auto lg:whitespace-nowrap lg:px-2 lg:text-lg min-[1100px]:px-3 min-[1100px]:text-xl xl:text-2xl ${focusStyles} ${isActive || isExpanded ? 'text-[var(--primary-orange)]' : 'text-[var(--text-light)]'}`}
                   >
                     {section.name}
                     <ChevronDown className={`h-4 w-4 xl:h-5 xl:w-5 transition-transform motion-reduce:transition-none ${isExpanded ? 'rotate-180' : ''}`} aria-hidden="true" />

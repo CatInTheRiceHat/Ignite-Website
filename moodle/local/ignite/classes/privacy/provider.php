@@ -56,6 +56,13 @@ final class provider implements \core_privacy\local\metadata\provider,
             'status' => 'privacy:orderstatus', 'address' => 'privacy:orderaddress',
             'timecreated' => 'privacy:timecreated', 'timemodified' => 'privacy:timemodified',
         ], 'privacy:order');
+        $collection->add_database_table('local_ignite_gift', ['redeemedby' => 'privacy:userid', 'embers' => 'privacy:giftembers',
+            'timeredeemed' => 'privacy:gifttime'], 'privacy:gift');
+        // A donor has no account here. The name is the one they asked to have on the website.
+        $collection->add_database_table('local_ignite_supporter', ['name' => 'privacy:supportername',
+            'timecreated' => 'privacy:timecreated'], 'privacy:supporter');
+        $collection->add_external_location_link('givebutter', ['transaction' => 'privacy:givebutterid'], 'privacy:givebutter');
+        $collection->add_user_preference('local_ignite_gifttries', 'privacy:gifttries');
         $collection->add_database_table('local_ignite_winner', ['userid' => 'privacy:userid', 'cmid' => 'privacy:cmid',
             'place' => 'privacy:winnerplace', 'title' => 'privacy:winnertitle', 'timecreated' => 'privacy:timecreated'], 'privacy:winner');
         $collection->add_database_table('local_ignite_ballot', ['userid' => 'privacy:userid', 'cmid' => 'privacy:cmid',
@@ -88,6 +95,7 @@ final class provider implements \core_privacy\local\metadata\provider,
                 $DB->record_exists('local_ignite_credit', ['userid' => $userid]) ||
                 (\local_ignite\hall::installed() && $DB->record_exists('local_ignite_winner', ['userid' => $userid])) ||
                 \local_ignite\ballot::has($userid) ||
+                \local_ignite\gifts::has($userid) ||
                 (\local_ignite\shop::installed() && $DB->record_exists('local_ignite_order', ['userid' => $userid]))) {
             $list->add_user_context($userid);
         }
@@ -108,6 +116,7 @@ final class provider implements \core_privacy\local\metadata\provider,
                 (\local_ignite\hall::installed() &&
                     $DB->record_exists('local_ignite_winner', ['userid' => $context->instanceid])) ||
                 \local_ignite\ballot::has((int)$context->instanceid) ||
+                \local_ignite\gifts::has((int)$context->instanceid) ||
                 (\local_ignite\shop::installed() &&
                     $DB->record_exists('local_ignite_order', ['userid' => $context->instanceid])))) {
             $userlist->add_user($context->instanceid);
@@ -153,6 +162,9 @@ final class provider implements \core_privacy\local\metadata\provider,
                 $order->address = json_decode((string)$order->address, true);
             }
             $data->orders = array_values($orders);
+        }
+        if (\local_ignite\gifts::installed()) {
+            $data->giftcodes = array_values($DB->get_records('local_ignite_gift', ['redeemedby' => $userid], 'id', 'timeredeemed, embers'));
         }
         // The picture on the wall is a copy of the entry, which Moodle exports with the assignment.
         if (\local_ignite\hall::installed()) {
@@ -209,6 +221,7 @@ final class provider implements \core_privacy\local\metadata\provider,
                 }
                 \local_ignite\hall::clear(['userid' => $userid]);
                 \local_ignite\ballot::erase($userid);
+                \local_ignite\gifts::erase($userid);
                 // Do not serve stale totals containing erased contributions. The next task republishes totals.
                 $DB->delete_records('local_ignite_total');
                 \local_ignite\reports::invalidate();

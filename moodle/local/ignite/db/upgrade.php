@@ -228,5 +228,22 @@ function xmldb_local_ignite_upgrade(int $oldversion): bool {
         set_config('matchvotes', 1, 'local_ignite');
         upgrade_plugin_savepoint(true, 2026122302, 'local', 'ignite');
     }
+    if ($oldversion < 2026122901) {
+        // Donations on Givebutter: the gift codes they pay for, and the names for the website's Wall of Supporters. It starts
+        // switched off, and the code leaves the tables alone until this has run.
+        $file = new xmldb_file(__DIR__ . '/install.xml');
+        $file->loadXMLStructure();
+        foreach (['local_ignite_gift', 'local_ignite_supporter'] as $name) {
+            $table = $file->getStructure()->getTable($name);
+            if (!$DB->get_manager()->table_exists($table)) {
+                $DB->get_manager()->create_table($table);
+            }
+        }
+        if (get_config('local_ignite', 'gifts') === false) {
+            set_config('gifts', 0, 'local_ignite');
+        }
+        set_config('gifttables', 1, 'local_ignite');
+        upgrade_plugin_savepoint(true, 2026122901, 'local', 'ignite');
+    }
     return true;
 }

@@ -26,6 +26,17 @@ namespace local_ignite {
             };
         }
     }
+
+    /** Stand-in for gift codes, which tests/ignite-gifts.php checks: what the learner has redeemed, and the Shop's box for a code. */
+    final class gifts {
+        public static int $embers = 0;
+        public static function embers(int $userid): int {
+            return self::$embers;
+        }
+        public static function box(int $userid, string $result = ''): ?array {
+            return $result === '' ? null : ['result' => $result];
+        }
+    }
 }
 
 namespace local_ignite_avatar {
@@ -645,6 +656,10 @@ namespace {
     check(fuse::current()['balance'] === 50, 'Wins are not counted before the winners’ table is there');
     $config['hallwinners'] = '1';
     check(fuse::current()['balance'] === 550 && shop::data()['balance'] === 550, 'A first place, a third place and three other entries add 500 Embers, in the Shop too');
+    \local_ignite\gifts::$embers = 250;
+    check(fuse::current()['balance'] === 800 && shop::data()['balance'] === 800, 'Embers from gift codes are added too');
+    \local_ignite\gifts::$embers = 0;
+    check(shop::data('', 'added')['gift'] === ['result' => 'added'], 'The Shop says what became of a gift code');
     $wins = [];
     $entered = 0;
     check(fuse::current()['balance'] === 50, 'A win taken back takes its Embers with it');

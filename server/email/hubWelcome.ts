@@ -6,7 +6,7 @@ import { STARTER_TEMPLATES } from '../../src/lib/email/templates';
 import type { Audience, EmailTemplate } from '../../src/lib/email/types';
 
 // The emails the Learning Hub sends by itself, drawn ahead of time: the two welcome emails for a student's first visit,
-// and the one that comes with a certificate.
+// the one that comes with a certificate, and the one that brings a donor their gift code.
 //
 // Moodle cannot run the email renderer, so each email is drawn here with its {{merge fields}} left in, and the
 // plugin (moodle/local/ignite_emails) fills them in for one person when it sends.
@@ -15,6 +15,7 @@ export const HUB_WELCOME: { starter: string; audience: Audience; file: string }[
   { starter: 'student-onboarding', audience: 'student', file: 'moodle/local/ignite_emails/mail/student.json' },
   { starter: 'parent-onboarding', audience: 'parent', file: 'moodle/local/ignite_emails/mail/parent.json' },
   { starter: 'course-completion', audience: 'student', file: 'moodle/local/ignite_emails/mail/certificate.json' },
+  { starter: 'gift-code', audience: 'student', file: 'moodle/local/ignite_emails/mail/gift.json' },
 ];
 
 /**

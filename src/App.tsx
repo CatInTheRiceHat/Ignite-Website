@@ -17,8 +17,10 @@ import FAQ from './pages/FAQ';
 import Hiring from './pages/Hiring';
 import Partnerships from './pages/Partnerships';
 import Records from './pages/Records';
+import Supporters from './pages/Supporters';
 import NotFound from './pages/NotFound';
 import ThankYou from './pages/ThankYou';
+import DonationThankYou from './pages/DonationThankYou';
 import Unsubscribe from './pages/Unsubscribe';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
@@ -59,7 +61,7 @@ function AdminArea({ children }: { children: ReactNode }) {
 function App() {
   const [loading, setLoading] = useState(() => {
     if (EMAIL_STUDIO_ENABLED && isAdminPath(window.location.pathname)) return false;
-    if ([DEMO_PATH, LEGACY_DEMO_PATH, '/sponsors', '/donate', ENROLL_PATH, '/confirmation', '/thank-you', '/unsubscribe', '/privacy', '/terms'].includes(window.location.pathname.replace(/\/+$/, ''))) return false;
+    if ([DEMO_PATH, LEGACY_DEMO_PATH, '/sponsors', '/donate', '/donate/thank-you', ENROLL_PATH, '/confirmation', '/thank-you', '/unsubscribe', '/privacy', '/terms'].includes(window.location.pathname.replace(/\/+$/, ''))) return false;
     if (introBypassed) return false;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
     if (introDebugEnabled) return true;
@@ -111,6 +113,8 @@ function App() {
               <Route path="/partnerships" element={<Partnerships />} />
               <Route path="/sponsors" element={<Suspense fallback={spinningFlame}><Sponsors /></Suspense>} />
               <Route path="/donate" element={<Suspense fallback={spinningFlame}><Donate /></Suspense>} />
+              <Route path="/supporters" element={<Supporters />} />
+              <Route path="/donate/thank-you" element={<DonationThankYou />} />
               <Route path="/confirmation" element={<ThankYou />} />
               <Route path="/thank-you" element={<PageRedirect to="/confirmation" />} />
               <Route path="/unsubscribe" element={<Unsubscribe />} />

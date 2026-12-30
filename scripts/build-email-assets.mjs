@@ -67,6 +67,7 @@ const photos = [
 // [source in public/, output in public/email/, top edge of the band to keep, as a share of the picture's height]
 const banners = [
   ['backgrounds/Launch.jpg', 'Launch.jpg', 0.18],
+  ['backgrounds/Donation.jpg', 'Donation.jpg', 0.195],
 ];
 
 const cutouts = [

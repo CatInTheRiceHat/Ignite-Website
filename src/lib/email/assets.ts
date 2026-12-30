@@ -71,6 +71,7 @@ export const BRAND_ASSETS: BrandAsset[] = [
   { id: 'banner-continue', group: 'Email banners', label: 'Continue', src: '/email/Continue.jpg', alt: 'Sol holding a long checklist at a cozy desk on a snowy evening.' },
   { id: 'banner-last-reminder', group: 'Email banners', label: 'Last reminder', src: '/email/Last_Reminder.jpg', alt: 'Sol leaping through the snow after a checklist that is blowing toward a winter village.' },
   { id: 'banner-course-completion', group: 'Email banners', label: 'Course completion', src: '/email/Course Completion.jpg', alt: 'Ignite’s flame mascots gathered in a wide circle on a curved landscape under a blue sky full of clouds.' },
+  { id: 'banner-donation', group: 'Email banners', label: 'Donation', src: '/email/Donation.jpg', alt: 'Sol leaping in a party hat among cheering flame mascots, with balloons, confetti and string lights.' },
   { id: 'banner-unsubscribe', group: 'Email banners', label: 'Unsubscribe', src: '/email/Unsubscribe.jpg', alt: 'Sol waving beside a snowy mailbox as a sealed letter flies off at sunset.' },
 
   scene('launch', 'Launch party', 'Sol bursting through confetti in a snowy holiday market, with fireworks overhead and other flame mascots celebrating.'),

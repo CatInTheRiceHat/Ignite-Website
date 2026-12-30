@@ -17,22 +17,25 @@ const sampleProgress = {
   champion_team: 'Lanternlings',
 };
 
+// A made-up code. It opens nothing.
+const sampleGift = { ember_count: '250', gift_code: 'SAMP-LE23-CODE' };
+
 export const SAMPLE_RECIPIENTS: Recipient[] = [
   {
     id: 'elaine', label: 'Elaine', note: 'Student', audience: 'student', email: 'elaine@example.com',
-    values: { first_name: 'Elaine', student_name: 'Elaine', parent_name: 'Michael', course_name: 'Productivity, Time Management & Organization', team_name: 'Forgelings', ...sampleLinks, ...sampleProgress },
+    values: { first_name: 'Elaine', student_name: 'Elaine', parent_name: 'Michael', course_name: 'Productivity, Time Management & Organization', team_name: 'Forgelings', ...sampleLinks, ...sampleProgress, ...sampleGift },
   },
   {
     id: 'michael', label: 'Michael', note: 'Parent', audience: 'parent', email: 'michael@example.com',
-    values: { first_name: 'Michael', student_name: 'Elaine', parent_name: 'Michael', course_name: 'Productivity, Time Management & Organization', team_name: 'Forgelings', ...sampleLinks, ...sampleProgress },
+    values: { first_name: 'Michael', student_name: 'Elaine', parent_name: 'Michael', course_name: 'Productivity, Time Management & Organization', team_name: 'Forgelings', ...sampleLinks, ...sampleProgress, ...sampleGift },
   },
   {
     id: 'austin', label: 'Austin', note: 'Student with a long course name', audience: 'student', email: 'austin@example.com',
-    values: { first_name: 'Austin', student_name: 'Austin', parent_name: 'Michael', course_name: 'Entrepreneurship Essentials: Planning, Record-Keeping & Financial Tracking', team_name: 'Candlelings', ...sampleLinks, ...sampleProgress, team_rank: '1st', champion_team: 'Candlelings' },
+    values: { first_name: 'Austin', student_name: 'Austin', parent_name: 'Michael', course_name: 'Entrepreneurship Essentials: Planning, Record-Keeping & Financial Tracking', team_name: 'Candlelings', ...sampleLinks, ...sampleProgress, ...sampleGift, team_rank: '1st', champion_team: 'Candlelings' },
   },
   {
     id: 'michael-long-course', label: 'Michael', note: 'Parent with a long course name', audience: 'parent', email: 'michael@example.com',
-    values: { first_name: 'Michael', student_name: 'Austin', parent_name: 'Michael', course_name: 'Entrepreneurship Essentials: Planning, Record-Keeping & Financial Tracking', team_name: 'Candlelings', ...sampleLinks, ...sampleProgress, team_rank: '1st', champion_team: 'Candlelings' },
+    values: { first_name: 'Michael', student_name: 'Austin', parent_name: 'Michael', course_name: 'Entrepreneurship Essentials: Planning, Record-Keeping & Financial Tracking', team_name: 'Candlelings', ...sampleLinks, ...sampleProgress, ...sampleGift, team_rank: '1st', champion_team: 'Candlelings' },
   },
   // Only an email address and an unsubscribe link: shows how each email reads when details are missing.
   { id: 'blank-student', label: 'Missing details', note: 'Student with no saved details', audience: 'student', email: 'student@example.com', values: { unsubscribe_link: sampleLinks.unsubscribe_link } },
