@@ -8,6 +8,7 @@ function local_ignite_signup_post_signup_requests($data): void {
     \local_ignite_signup\instant::handle($data);
     // Still here, so Moodle makes the account. A repeat sign-up may belong to a staff-made one instead.
     \local_ignite_signup\signup_merge::handle($data);
+    \local_ignite_signup\finish::sent($data);
 }
 
 /** Moodle calls this when the public sign-up form is sent in. The page's own script says the same before that. */

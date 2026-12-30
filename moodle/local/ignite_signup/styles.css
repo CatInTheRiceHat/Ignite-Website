@@ -30,6 +30,18 @@
 @media (max-width: 767.98px) {
     #ignite-signup-providers { margin-inline: 15px; }
 }
+/* Check Your Email, after the sign-up form: a card as wide as the one on the login page, with a button like Log in. */
+#page-login-signup #page-content #region-main.login-layout-right:has(.ignite-email-sent) { flex-basis: 32rem; }
+#page-login-signup .ignite-email-sent .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    border-radius: .75rem;
+}
+@media (max-width: 369.98px) {
+    #page-login-signup .ignite-email-sent { padding-inline: 1rem; }
+}
 /* The agreements page opens without its red warning. It shows once Next is pressed with a box left unchecked. */
 #page-admin-tool-policy-index.ignite-agreements-fresh [role="main"] > .alert-danger { display: none; }
 /* Cancel sat beside Next and led to the Log In page, where most people who pressed it stopped. */

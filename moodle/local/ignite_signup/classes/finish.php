@@ -30,6 +30,36 @@ final class finish {
         return gate::applies() && !gate::allowed();
     }
 
+    /**
+     * Sign-up page entry point: Moodle makes the account and sends its confirmation email, then a card like the one on
+     * the login page says to look for it. Moodle's own page has no card, and the name of the site for a title.
+     */
+    public static function sent(\stdClass $data): void {
+        global $CFG, $OUTPUT, $PAGE, $SCRIPT;
+        if (($SCRIPT ?? '') !== '/login/signup.php' || ($CFG->registerauth ?? '') !== 'email') {
+            return;
+        }
+        // An email that cannot be sent ends here, on Moodle's own error page.
+        get_auth_plugin('email')->user_signup($data, false);
+
+        $title = get_string('sent_title', 'local_ignite_signup');
+        $PAGE->set_pagelayout('login');
+        $PAGE->set_title($title);
+        $PAGE->set_heading($PAGE->course->fullname);
+        echo $OUTPUT->header();
+        $logo = $OUTPUT->get_logo_url(null, 200);
+        echo \html_writer::div(
+            ($logo ? \html_writer::empty_tag('img', ['id' => 'logoimage', 'class' => 'img-fluid mb-4', 'src' => $logo, 'alt' => '']) : '') .
+            \html_writer::tag('h1', $title, ['class' => 'h2 mb-3']) .
+            \html_writer::tag('p', get_string('sent_link', 'local_ignite_signup', s($data->email)), ['class' => 'text-break']) .
+            \html_writer::tag('p', get_string('sent_help', 'local_ignite_signup'), ['class' => 'text-muted small mb-4']) .
+            \html_writer::link(new \moodle_url('/login/index.php'), get_string('sent_back', 'local_ignite_signup'), ['class' => 'btn btn-primary w-100']),
+            'ignite-email-sent text-center');
+        echo $OUTPUT->footer();
+        // The request ends here, so Moodle does not make the account a second time.
+        exit;
+    }
+
     /** The link in the confirmation email has just been accepted. Moodle's own page follows when no address is set. */
     public static function confirmed(): void {
         $url = self::url();

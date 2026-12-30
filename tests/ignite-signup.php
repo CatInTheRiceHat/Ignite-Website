@@ -173,6 +173,7 @@ namespace {
             world::$steps[] = 'continue ' . $link->out(false);
             return '';
         }
+        public function get_logo_url(?int $maxwidth = null, int $maxheight = 200): string { return "/logo.png?h=$maxheight"; }
         /** The last thing on a page: the plugin ends the request right after it. */
         public function footer(): string { throw new page_ended($this->words); }
     }
@@ -185,6 +186,10 @@ namespace {
             $html = "<$tag";
             foreach ($attributes as $name => $value) { $html .= " $name=\"" . s($value) . '"'; }
             return "$html>$text</$tag>";
+        }
+        public static function div(string $text, string $class = ''): string { return self::tag('div', $text, ['class' => $class]); }
+        public static function link(moodle_url $url, string $text, array $attributes = []): string {
+            return self::tag('a', $text, ['href' => $url->out(false)] + $attributes);
         }
         public static function empty_tag(string $tag, array $attributes = []): string { return "<$tag src=\"" . s($attributes['src']) . '">'; }
     }
@@ -232,7 +237,16 @@ namespace {
     function optional_param(string $name, $default, string $type) { return $_GET[$name] ?? $default; }
     function is_enabled_auth(string $auth): bool { return $auth === 'oauth2' && world::$providers !== null; }
     function get_auth_plugin(string $auth): object {
-        return new class { public function loginpage_idp_list($wantsurl): array { return world::$providers; } };
+        return new class($auth) {
+            public function __construct(private string $auth) {}
+            public function loginpage_idp_list($wantsurl): array { return world::$providers; }
+            /** Moodle's email sign-up: it makes the account, sends the email, and prints its own page unless told not to. */
+            public function user_signup(stdClass $user, bool $notify = true): bool {
+                if (world::$createfails) { throw new RuntimeException('The email could not be sent'); }
+                world::$steps[] = "$this->auth sign-up of $user->username" . ($notify ? ', with a page' : '');
+                return true;
+            }
+        };
     }
     function confirm_sesskey(string $key): bool { return $key === 'good'; }
     function require_logout(): void { global $USER, $SESSION; world::$steps[] = 'signed out'; $USER = new stdClass(); $SESSION = new stdClass(); }
@@ -434,7 +448,30 @@ namespace {
     // When it steps aside, Moodle's own sign-up carries on untouched.
     world::reset();
     world::$config['confirmemail'] = 1;
-    check(signup() === null && world::$steps === [], 'switched off, it does nothing');
+    $page = signup();
+    check($page !== null && world::$accounts === [] && world::$steps[0] === 'email sign-up of newstudent',
+        'with the confirmation email on, Moodle makes the account and sends the email itself, once');
+    check(array_slice(world::$steps, 1) === ['layout login', 'title Check Your Email', 'heading Ignite Learning', 'header', 'h1 Check Your Email',
+        'p We sent a link to <strong>new@example.test</strong>. Open it to finish making your account.',
+        'p Can\'t find it? Look in your spam folder, or write to <a href="mailto:contact@ignitefindyourfire.org">contact@ignitefindyourfire.org</a>.',
+        'a Back to Log In', 'div <img src="/logo.png?h=200">'], 'then a card like the login page\'s says to look for it');
+    world::reset();
+    world::$config['confirmemail'] = 1;
+    $data = form();
+    $data->email = '"<b>"@example.test';
+    signup($data);
+    check(in_array('p We sent a link to <strong>&quot;&lt;b&gt;&quot;@example.test</strong>. Open it to finish making your account.', world::$steps, true),
+        'where the address is shown as text, never as markup');
+    world::reset();
+    world::$config['confirmemail'] = 1;
+    world::$createfails = true;
+    $error = null;
+    try {
+        signup();
+    } catch (RuntimeException $caught) {
+        $error = $caught;
+    }
+    check($error !== null && world::$steps === [], 'an email that cannot be sent shows the error, and nothing says to look for it');
     world::reset();
     $SCRIPT = '/lib/ajax/service.php';
     check(signup() === null && world::$steps === [], 'a sign-up from the app or a web service is left to Moodle');
@@ -477,7 +514,8 @@ namespace {
     world::reset();
     world::$merges = false;
     world::$config['confirmemail'] = 1;
-    check(signup() === null && world::$steps === ['merge asked'], 'and any other sign-up goes on to Moodle, which sends the email');
+    check(signup() !== null && array_slice(world::$steps, 0, 2) === ['merge asked', 'email sign-up of newstudent'],
+        'and any other sign-up goes on to Moodle\'s own, which sends the email');
     world::reset();
     world::$merges = null;
     world::$config = [];
