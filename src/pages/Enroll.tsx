@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { MessagesSquare, ShoppingBag, Trophy, Zap, type LucideIcon } from 'lucide-react';
 import { RedirectArrow } from '../components/ui/redirect-arrow';
+import SuggestCourse from '../components/courses/SuggestCourse';
 import SummerResults from '../components/program/SummerResults';
 import { sampleWeek } from '../config/courseDemo';
 import { COURSE_LAUNCH_DAY, coursesAreOpen, LIVE_COURSES_SEASON, NEXT_COURSES_DAY, nextCoursesAreOpen } from '../config/launch';
@@ -152,6 +153,7 @@ const Enroll = () => {
           <MoreCourses id="enroll-next-heading" title={nextOpen ? 'Six More, Also Open Now' : `Six More Open ${NEXT_COURSES_DAY}`} courses={nextCourses} />
           <MoreCourses id="enroll-later-heading" title={nextOpen ? 'More Courses Coming Soon' : 'And More Coming Soon After That'} courses={laterCourses} compact />
           <MoreCourses id="enroll-live-heading" title={`Live Classes in ${LIVE_COURSES_SEASON}`} courses={liveCourses} />
+          <p className="mt-12 text-center text-xl leading-relaxed">Don’t see what you want to learn? <Link to="#suggest" className="rounded font-bold underline decoration-[var(--primary-orange)] decoration-2 underline-offset-4">Suggest a course</Link></p>
         </div>
       </section>
 
@@ -234,6 +236,8 @@ const Enroll = () => {
           <p className="mt-6 text-center text-lg"><Link to="/faq" className="rounded font-bold underline decoration-[var(--primary-orange)] decoration-2 underline-offset-4">Read all our answers</Link></p>
         </div>
       </section>
+
+      <SuggestCourse />
 
       <section className="bg-[var(--text-charcoal)] px-4 py-20 text-center text-white" aria-labelledby="enroll-start-heading">
         <h2 id="enroll-start-heading" className={`${headingStyles} text-white`}>Your First Lesson Is Waiting</h2>
