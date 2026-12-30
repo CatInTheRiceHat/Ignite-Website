@@ -3,7 +3,7 @@ import { SUGGESTION_LIMITS } from '../../lib/suggestion';
 
 const field = 'mt-2 block w-full rounded-2xl border-2 border-[#BFA58E] bg-[var(--bg-cream)] px-5 py-3 text-lg leading-relaxed outline-none placeholder:text-[#626271] focus:border-[var(--primary-orange)] focus:shadow-[0_0_0_2px_rgba(240,123,42,.25)]';
 
-/** Two questions and no personal details, because many visitors are children. The team gets each idea by email. */
+/** Two questions and no personal details, because many visitors are children. Each idea goes to a private list that only the team can open. */
 const SuggestCourse = () => {
   const [idea, setIdea] = useState('');
   const [details, setDetails] = useState('');
@@ -33,8 +33,8 @@ const SuggestCourse = () => {
 
   return (
     <section id="suggest" className="scroll-mt-[calc(var(--header)-1rem)] bg-white px-4 py-20 md:py-24" aria-labelledby="suggest-heading">
-      <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-[2fr_3fr] md:gap-12">
-        <img src="/mascots/Lightbulb.webp" alt="" loading="lazy" className="mx-auto h-48 w-auto object-contain md:h-auto md:w-full" />
+      <div className="mx-auto grid max-w-5xl items-center gap-8 md:grid-cols-[18rem_1fr] md:gap-12 lg:gap-16">
+        <img src="/sol/idea.webp" alt="" width={1000} height={1000} loading="lazy" className="mx-auto h-auto w-44 md:w-full" />
         <div>
           <h2 id="suggest-heading" className="text-balance text-center font-rammetto text-3xl/[1.35] text-[var(--primary-orange)] md:text-left md:text-5xl/[1.35]">Suggest a Course</h2>
           {state === 'sent' ? (

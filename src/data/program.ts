@@ -293,9 +293,8 @@ export const programCopy = {
 };
 
 /** `lists` show as bullet points above the answer. */
-// The Suggest a Course form is hidden until the website's Amazon key is allowed to send email. Set to true to bring back
-// the form, its link under the course list and its FAQ question together.
-export const SUGGESTIONS_OPEN: boolean = false;
+// Set to false to hide the Suggest a Course form, its link under the course list and its FAQ question together.
+export const SUGGESTIONS_OPEN: boolean = true;
 
 export const programFaqs: { question: string; answer: string; lists?: { title: string; items: string[] }[]; link?: { to: string; label: string } }[] = [
   { question: 'Is It Free?', answer: 'Yes. Every Ignite course is free, and we never ask for a card.' },
