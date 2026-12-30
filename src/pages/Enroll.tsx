@@ -6,7 +6,7 @@ import SummerResults from '../components/program/SummerResults';
 import { sampleWeek } from '../config/courseDemo';
 import { COURSE_LAUNCH_DAY, coursesAreOpen, LIVE_COURSES_SEASON, NEXT_COURSES_DAY, nextCoursesAreOpen } from '../config/launch';
 import { coursePath } from '../data/courseDetails';
-import { courseFormats, developmentCourses, launchCourses, liveCourses, nextCourses, type DevelopmentCourse } from '../data/program';
+import { courseFormats, developmentCourses, launchCourses, liveCourses, nextCourses, SUGGESTIONS_OPEN, type DevelopmentCourse } from '../data/program';
 import { LEARNING_HUB_SIGNUP_URL, LEARNING_HUB_URL } from '../lib/links';
 
 const headingStyles = 'text-balance font-rammetto text-3xl/[1.35] md:text-5xl/[1.35]';
@@ -153,7 +153,7 @@ const Enroll = () => {
           <MoreCourses id="enroll-next-heading" title={nextOpen ? 'Six More, Also Open Now' : `Six More Open ${NEXT_COURSES_DAY}`} courses={nextCourses} />
           <MoreCourses id="enroll-later-heading" title={nextOpen ? 'More Courses Coming Soon' : 'And More Coming Soon After That'} courses={laterCourses} compact />
           <MoreCourses id="enroll-live-heading" title={`Live Classes in ${LIVE_COURSES_SEASON}`} courses={liveCourses} />
-          <p className="mt-12 text-center text-xl leading-relaxed">Don’t see what you want to learn? <Link to="#suggest" className="rounded font-bold underline decoration-[var(--primary-orange)] decoration-2 underline-offset-4">Suggest a course</Link></p>
+          {SUGGESTIONS_OPEN && <p className="mt-12 text-center text-xl leading-relaxed">Don’t see what you want to learn? <Link to="#suggest" className="rounded font-bold underline decoration-[var(--primary-orange)] decoration-2 underline-offset-4">Suggest a course</Link></p>}
         </div>
       </section>
 
@@ -237,7 +237,7 @@ const Enroll = () => {
         </div>
       </section>
 
-      <SuggestCourse />
+      {SUGGESTIONS_OPEN && <SuggestCourse />}
 
       <section className="bg-[var(--text-charcoal)] px-4 py-20 text-center text-white" aria-labelledby="enroll-start-heading">
         <h2 id="enroll-start-heading" className={`${headingStyles} text-white`}>Your First Lesson Is Waiting</h2>
