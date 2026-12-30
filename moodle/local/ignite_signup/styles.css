@@ -53,9 +53,9 @@
 #agreedocsform .ignite-agree { margin: 0 0 .75rem; }
 #agreedocsform .ignite-agree label { display: flex; align-items: flex-start; gap: .75rem; margin: 0; cursor: pointer; }
 #agreedocsform .ignite-agree input { flex: none; width: 1.5rem; height: 1.5rem; margin: 0; }
-#agreedocsform .ignite-agree ul { margin: .25rem 0 0; padding: 0 0 0 2.25rem; list-style: none; }
+#agreedocsform .ignite-agree ul { margin: .25rem 0 0; padding: 0; padding-inline-start: 2.25rem; list-style: none; }
 #agreedocsform .ignite-agree li a { display: inline-block; padding: .125rem 0; color: #F07B2A; }
-#agreedocsform .ignite-agree .ignite-agreements-missed { padding-left: 2.25rem; }
+#agreedocsform .ignite-agree .ignite-agreements-missed { padding-inline-start: 2.25rem; }
 #agreedocsform.ignite-agree-short > .btn { width: 100%; min-height: 3rem; border-radius: .75rem; }
 /* The same card as Create Account, which comes next: its width, edges, flame and title (moodle/raw.scss, #page-login-signup). */
 #page-admin-tool-policy-index #page #region-main-box { padding-inline: 0; }

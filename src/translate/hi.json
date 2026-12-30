@@ -2935,5 +2935,8 @@
 "You're part of a global learning community": "आप दुनिया भर के सीखने वालों की कम्युनिटी का हिस्सा हैं",
 "Sorry, but you do not currently have permissions to do that ({name}).": "माफ़ कीजिए, आपको अभी यह करने की अनुमति नहीं है ({name})।",
 "More information about this error": "इस गड़बड़ी के बारे में और जानकारी",
-"Choose Your Language": "अपनी भाषा चुनें"
+"Choose Your Language": "अपनी भाषा चुनें",
+"Before You Continue": "आगे बढ़ने से पहले",
+"I agree to:": "मैं इनसे सहमत हूँ:",
+"Policies and agreements": "पॉलिसी और समझौते"
 }

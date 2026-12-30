@@ -2935,5 +2935,8 @@
 "You're part of a global learning community": "আপনি সারা বিশ্বের শিক্ষার্থীদের একটি কমিউনিটির অংশ",
 "Sorry, but you do not currently have permissions to do that ({name}).": "দুঃখিত, এই মুহূর্তে আপনার এটি করার অনুমতি নেই ({name})।",
 "More information about this error": "এই ত্রুটি সম্পর্কে আরও তথ্য",
-"Choose Your Language": "আপনার ভাষা বেছে নিন"
+"Choose Your Language": "আপনার ভাষা বেছে নিন",
+"Before You Continue": "এগিয়ে যাওয়ার আগে",
+"I agree to:": "আমি এগুলোতে সম্মত:",
+"Policies and agreements": "নীতি ও চুক্তি"
 }
