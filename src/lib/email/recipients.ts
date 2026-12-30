@@ -18,7 +18,7 @@ const sampleProgress = {
 };
 
 // A made-up code. It opens nothing.
-const sampleGift = { ember_count: '250', gift_code: 'SAMP-LE23-CODE' };
+const sampleGift = { ember_count: '250', gift_code: 'SAMP-LE67-CODE' };
 
 export const SAMPLE_RECIPIENTS: Recipient[] = [
   {
