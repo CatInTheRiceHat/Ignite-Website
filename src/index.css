@@ -199,7 +199,6 @@ body[data-menu-open] sol-widget {
     /* How tall the menu with its dark bar is. The rows in Navbar.tsx add up to this, and every page keeps clear of it. */
     --header: 8.5rem;
   }
-  @media (min-width: 640px) { :root { --header: 8rem; } }
   @media (min-width: 768px) { :root { --header: 9rem; } }
   @media (min-width: 1024px) { :root { --header: 9.5rem; } }
 

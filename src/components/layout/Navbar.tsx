@@ -2,7 +2,7 @@ import { RedirectArrow } from '../ui/redirect-arrow';
 import { useEffect, useRef, useState } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { motion, useScroll, useSpring } from 'framer-motion';
-import { ChevronDown, Megaphone, Menu, X } from 'lucide-react';
+import { ChevronDown, Heart, Megaphone, Menu, X } from 'lucide-react';
 import { navSections } from '../../config/navigation';
 import { ENROLL_PATH, LEARNING_HUB_SIGNUP_URL } from '../../lib/links';
 
@@ -10,6 +10,7 @@ import { ENROLL_PATH, LEARNING_HUB_SIGNUP_URL } from '../../lib/links';
 const ENROLLMENT = { signedUp: '3,400+', inProcess: '35,000+' };
 
 const focusStyles = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-orange)] focus-visible:ring-offset-2';
+const barFocus = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--primary-orange)]';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -197,19 +198,28 @@ const Navbar = () => {
           </Link>
         </div>
       </div>
-      <Link
-        to={enrollLink}
-        onClick={closeMenus}
-        className="group flex min-h-14 items-center justify-center bg-[var(--text-charcoal)] px-4 py-2 text-center text-white transition-colors hover:bg-[var(--primary-orange-dark)] sm:min-h-12"
-      >
-        <span className="flex w-full min-w-0 max-w-7xl items-center justify-center gap-2 text-base font-bold leading-tight lg:gap-3 lg:text-lg lg:leading-tight">
-          <Megaphone className="h-4 w-4 lg:h-5 lg:w-5 flex-none text-white" aria-hidden="true" />
-          <span className="block min-w-0 max-w-[38ch] flex-1 whitespace-normal text-balance text-center sm:max-w-none sm:flex-none">
+      {/* The dark bar: joining on the left, donating on the right. Together they fill it, and their words meet in the middle. */}
+      <div className="flex min-h-14 bg-[var(--text-charcoal)] text-sm font-bold leading-tight text-white min-[390px]:text-base min-[390px]:leading-tight md:min-h-12 lg:text-lg lg:leading-tight">
+        <Link
+          to={enrollLink}
+          onClick={closeMenus}
+          className={`group flex min-w-0 flex-auto items-center justify-center gap-2 px-2 py-2 text-center transition-colors hover:bg-[var(--primary-orange-dark)] min-[350px]:px-3 md:justify-end lg:gap-3 lg:px-4 ${barFocus}`}
+        >
+          <Megaphone className="hidden h-4 w-4 flex-none md:block lg:h-5 lg:w-5" aria-hidden="true" />
+          <span className="min-w-0 text-balance">
             {numbers} <span className="hidden lg:inline">The Learning Hub is open! </span>Join now!
           </span>
-          <RedirectArrow size={16} className="hidden transition-transform group-hover:translate-x-1 sm:block lg:h-5 lg:w-5" />
-        </span>
-      </Link>
+          <RedirectArrow size={16} className="hidden transition-transform group-hover:translate-x-1 md:block lg:h-5 lg:w-5" />
+        </Link>
+        <Link
+          to="/donate"
+          onClick={closeMenus}
+          className={`flex flex-none items-center gap-2 px-2 py-2 transition-colors hover:bg-[var(--primary-orange-dark)] min-[350px]:px-3 md:flex-auto lg:px-4 ${barFocus}`}
+        >
+          <Heart className="hidden h-4 w-4 flex-none min-[350px]:block lg:h-5 lg:w-5" aria-hidden="true" />
+          <span><span className="hidden xl:inline">Help keep Ignite free. </span>Donate<span className="hidden xl:inline">!</span></span>
+        </Link>
+      </div>
     </nav>
   );
 };
