@@ -85,12 +85,68 @@
     // "Grade" is a school year where a student's details are asked for, and a mark everywhere else on the Hub.
     if (n.key === 'Grade' && /^page-/.test(document.body.id) && !/signup|user-edit|user-profile/.test(document.body.id)) n.key = 'Grade (mark)';
     var hit = words && words[hash(n.key)];
+    // "January 15" and "January 2027" are filed as the same text, and only the second one is meant.
+    if (hit && MONTH_DAY.test(text.trim())) hit = null;
     if (!hit) {
-      var filled = fill(text.replace(/[\s\u00a0]+/g, ' ').trim());
+      var plain = text.replace(/[\s\u00a0]+/g, ' ').trim();
+      var filled = words ? timeText(plain) : null;
+      if (filled === null) filled = fill(plain);
       if (filled === null && !quiet) missing[n.key] = 1;
       return filled;
     }
     return hit.replace(/\{(\d+)\}/g, function (all, i) { return n.numbers[i - 1] === undefined ? all : n.numbers[i - 1]; });
+  }
+
+  var DAYS = 'Sunday Monday Tuesday Wednesday Thursday Friday Saturday'.split(' ');
+  var MONTHS = 'January February March April May June July August September October November December'.split(' ');
+  var DAY_OR_MONTH = new RegExp('\\b(' + DAYS.concat(MONTHS).join('|') + ')\\b', 'g');
+  var DATE = new RegExp('^(?:(?:' + DAYS.join('|') + '),? ?)?(?:\\d{1,2} )?(?:(?:' + MONTHS.join('|') + ')(?: \\d{1,2})?)?(?:,? \\d{4})?(?:(?:,| at)? \\d{1,2}:\\d{2}(?: ?[AP]M)?(?: PT)?)?$');
+  var MONTH_DAY = new RegExp('^(' + MONTHS.join('|') + ') (\\d{1,2})$');
+  // Many phones have no Nepali calendar.
+  var NEPALI = 'जनवरी फेब्रुअरी मार्च अप्रिल मे जुन जुलाई अगस्ट सेप्टेम्बर अक्टोबर नोभेम्बर डिसेम्बर'.split(' ');
+  // Arabic has its own words for two of something and for 3 to 10.
+  var ARABIC_TWO = { year: 'سنتين', month: 'شهرين', week: 'أسبوعين', day: 'يومين', hour: 'ساعتين', minute: 'دقيقتين', min: 'دقيقتين', second: 'ثانيتين', sec: 'ثانيتين' };
+  var ARABIC = { year: 'سنوات', month: 'أشهر', week: 'أسابيع', day: 'أيام', hour: 'ساعات', minute: 'دقائق', min: 'دقائق', second: 'ثوانٍ', sec: 'ثوانٍ' };
+  var LENGTH = /^(?:\d+ (?:year|month|week|day|hour|minute|min|second|sec)s? ?)+$/;
+
+  /** Day and month names come from the browser, like the countries. The numbers stay where they are. */
+  function dates(text) {
+    text = text.replace(' at ', ', ');
+    // Most of our languages write the day before the month.
+    if (language !== 'am' && language !== 'fil') text = text.replace(new RegExp('\\b(' + MONTHS.join('|') + ') (\\d{1,2})(?![\\d:])(?:,( \\d{4}))?'), function (all, month, day, year) { return day + ' ' + month + (year || ''); });
+    if (language === 'es') text = text.replace(new RegExp('(\\d )?\\b(' + MONTHS.join('|') + ')( \\d{4})?'), function (all, day, month, year) { return (day ? day + 'de ' : '') + month + (year ? ' de' + year : ''); });
+    return text.replace(DAY_OR_MONTH, function (name) {
+      var day = DAYS.indexOf(name), month = MONTHS.indexOf(name);
+      if (language === 'ne') return day > -1 ? words[hash(name)] || name : NEPALI[month];
+      try {
+        if (!Intl.DateTimeFormat.supportedLocalesOf(language).length) return name;
+        // January 1, 2023 was a Sunday.
+        return new Intl.DateTimeFormat(language + '-u-ca-gregory-nu-latn', day > -1 ? { weekday: 'long', timeZone: 'UTC' } : { month: 'long', timeZone: 'UTC' })
+          .format(new Date(Date.UTC(2023, day > -1 ? 0 : month, day > -1 ? day + 1 : 1, 12)));
+      } catch (e) { return name; }
+    });
+  }
+
+  /** "1 day 10 hours" and "Thursday, 31 December 2026, 11:59 PM", or null when the text is neither. */
+  function timeText(text) {
+    if (LENGTH.test(text)) {
+      return text.replace(/(\d+) ([a-z]+)/g, function (all, n, unit) {
+        if (language === 'ar' && +n === 2) return ARABIC_TWO[unit.replace(/s$/, '')];
+        if (language === 'ar' && n > 2 && n < 11) return n + ' ' + ARABIC[unit.replace(/s$/, '')];
+        return (words[hash('{1} ' + unit)] || all).replace('{1}', n);
+      });
+    }
+    return /\d/.test(text) && DATE.test(text) ? dates(text) : null;
+  }
+
+  /** What stands in a gap: a time, one of our own texts, or a name that stays as it is. A bare "May" is a month only where a month is expected. */
+  function inGap(gap, text) {
+    if (!LETTERS.test(text)) return text;
+    var time = timeText(text);
+    if (time !== null) return time;
+    if (/month|date|next|last/.test(gap) && DATE.test(text)) return dates(text);
+    var n = normal(text), hit = words[hash(n.key)];
+    return hit ? hit.replace(/\{(\d+)\}/g, function (all, i) { return n.numbers[i - 1] === undefined ? all : n.numbers[i - 1]; }) : text;
   }
 
   /** "Hi, {name}!" is kept with its gap, and whatever stands there is carried over, translated if it is a text of ours. */
@@ -106,8 +162,7 @@
     for (var i = 0; i < patterns.length; i++) {
       var m = patterns[i][0].exec(text);
       if (m) return patterns[i][2].reduce(function (out, gap, g) {
-        var n = normal(m[g + 1]), hit = LETTERS.test(m[g + 1]) && words[hash(n.key)];
-        return out.split(gap).join(hit && !n.numbers.length ? hit : m[g + 1]);
+        return out.split(gap).join(inGap(gap, m[g + 1]));
       }, patterns[i][1]);
     }
     return null;
@@ -173,6 +228,8 @@
       }
     }
     if (!done) list.forEach(function (n) {
+      // A lone linking word stays with the rest of a sentence we do not have, such as one in a lesson.
+      if (list.length > 1 && /^\s*(and|or|to|with|no)\s*$/.test(source(n))) return put(n, null);
       var t = lookup(source(n), list.length > 1);
       put(n, t);
       if (t !== null) done = true;

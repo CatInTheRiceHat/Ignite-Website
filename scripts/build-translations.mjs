@@ -39,6 +39,9 @@ for (const file of readdirSync(`${root}src/translate`).filter((name) => name !==
     if (/\{[a-z]\w*\}/.test(english)) (out['*'] ??= []).push([english, words]);
     else out[key(english)] = words;
   }
+  // The page takes the first sentence that fits, so the ones with the most words of their own go first.
+  const own = ([english]) => english.replace(/\{\w+\}/g, '').length;
+  out['*']?.sort((a, b) => own(b) - own(a));
   writeFileSync(`${root}public/translate/${file}`, JSON.stringify(out));
   console.log(`${file}: ${Object.keys(out).length} translated, ${missing.length} left in English`);
   if (process.argv.includes('--report')) missing.forEach((text) => console.log(`  ${text}`));
