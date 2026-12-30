@@ -204,6 +204,10 @@ a.ignite-cp__back:hover, a.ignite-cp__on:hover { color: #1a1a2e; text-decoration
 .ignite-cp__nav .btn { padding: .65rem 1.25rem; text-align: left; white-space: normal; }
 .ignite-cp__nav small { display: block; font-size: .8125rem; font-weight: 600; }
 .ignite-cp__on { text-align: right; }
+/* Under a finished opening lesson or its quiz: the way to the card for inviting friends. */
+.ignite-cp__friend { margin: 0 0 1rem; text-align: right; }
+.ignite-cp__friend a { color: #4a4a5e; }
+.ignite-cp__friend a:hover { color: #1a1a2e; }
 .ignite-cp__fold { margin: 0 0 1rem; border: 1px solid #e9e4df; border-radius: 12px; }
 .ignite-cp__fold > summary { padding: .9rem 1.25rem; color: #1a1a2e; font-weight: 800; cursor: pointer; }
 .ignite-cp__fold > div { padding: 0 1.25rem 1.25rem; }
@@ -314,7 +318,7 @@ body.ignite-cp-step.path-mod-assign .ignite-cp__nav form { margin: 0; }
     .ignite-cp__box :is(.btn, form, .singlebutton, .d-flex > div) { width: 100%; }
     .ignite-cp__nav { flex-direction: column-reverse; align-items: stretch; text-align: center; }
     .ignite-cp__nav .btn { width: 100%; text-align: center; }
-    .ignite-cp__on { text-align: center; }
+    .ignite-cp__on, .ignite-cp__friend { text-align: center; }
     .ignite-cp__count { font-size: .875rem; }
     body.ignite-cp-step #page-header .page-header-image { display: none; }
     body.ignite-cp-step #page-header .page-header-headings h1 { font-size: 1.375rem; overflow-wrap: break-word; word-break: normal; }

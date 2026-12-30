@@ -1,0 +1,85 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    @template local_ignite/bring_friend
+    The card for inviting friends on the Campfire page: a fuse like the one on Home, drawn by the same script, with a bomb for each
+    milestone. All of its numbers are the signed-in learner's own.
+    Example context (json):
+    {"ember":"#","lead":"Share your link.","welcome":"","won":"","link":"https://hub.example.org/local/ignite/refer.php?ref=EXAMPLE",
+     "burnt":2.5,"bombs":7,"marks":"1,2,3,4,5,6,7","drops":"10,30,50,100,250,500,1000","key":"friends-7",
+     "friends":"4 friends","waiting":"2 pending","remaining":"50","total":"40 Embers earned from milestones",
+     "progress":"4 of 5 friends · 1 more for 50 Embers.","legend":"The bombs go off at 1, 3, 5, 10, 25, 50 and 100 friends.",
+     "milestones":[{"friends":"1 friend","embers":"+10","state":"Earned","reached":true},{"friends":"5 friends","embers":"+50","state":"Next","reached":false}]}
+}}
+<section class="fuse-home camp-friends" id="bring-a-friend" aria-labelledby="camp-friends-title" data-xp="{{burnt}}" data-goal="{{bombs}}"
+    data-award="1" data-marks="{{marks}}" data-drops="{{drops}}" data-key="{{key}}">
+    <div class="fuse-home__head">
+        <div>
+            <h2 id="camp-friends-title">{{#str}}referral_card, local_ignite{{/str}}</h2>
+            <p class="fuse-home__sub">{{lead}}</p>
+        </div>
+        <ul class="fuse-home__chips">
+            <li class="fuse-chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#ffd36b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 14.6c2.1.9 3.5 2.8 3.5 5.4"/></svg>
+                <strong>{{friends}}</strong>
+                <span>{{waiting}}</span>
+            </li>
+            <li class="fuse-chip">
+                <svg viewBox="0 0 138 160" aria-hidden="true"><image href="{{ember}}" width="138" height="160"/></svg>
+                <strong>{{remaining}}</strong>
+                <span>{{#str}}referral_remaining, local_ignite{{/str}}</span>
+            </li>
+        </ul>
+    </div>
+
+    <div class="fuse">
+        <svg class="fuse__svg" role="img" aria-labelledby="camp-friends-progress"></svg>
+        {{#won}}<p class="camp-friends__won">{{won}}</p>{{/won}}
+        <p id="camp-friends-progress" class="camp-friends__progress">{{progress}}</p>
+        <p class="fuse__summary">{{total}}</p>
+    </div>
+
+    <div class="camp-friends__share">
+        <label for="camp-friends-link">{{#str}}referral_link, local_ignite{{/str}}</label>
+        <input id="camp-friends-link" type="text" readonly value="{{link}}">
+        <button type="button" class="fuse-home__go" data-copied="{{#str}}referral_copied, local_ignite{{/str}}" data-failed="{{#str}}referral_copyfailed, local_ignite{{/str}}">{{#str}}referral_copy, local_ignite{{/str}}</button>
+        <p role="status"></p>
+    </div>
+    <details>
+        <summary>{{#str}}referral_milestones, local_ignite{{/str}}</summary>
+        <ul>
+            {{#milestones}}<li{{#reached}} class="is-reached"{{/reached}}><span>{{friends}}</span><span><img src="{{ember}}" alt="" width="138" height="160">{{embers}} {{#str}}referral_embers, local_ignite{{/str}}</span><span>{{state}}</span></li>
+            {{/milestones}}
+        </ul>
+    </details>
+    {{#welcome}}<p class="fuse-home__cup">{{welcome}}</p>{{/welcome}}
+    <p class="fuse-home__legend">{{legend}}</p>
+</section>
+{{#js}}
+(() => {
+    const card = document.getElementById('bring-a-friend');
+    const link = card.querySelector('input');
+    const button = card.querySelector('button');
+    const said = card.querySelector('[role="status"]');
+    link.addEventListener('focus', () => link.select());
+    button.addEventListener('click', async() => {
+        said.textContent = '';
+        let copied = false;
+        try {
+            await navigator.clipboard.writeText(link.value);
+            copied = true;
+        } catch (error) {
+            // Older browsers, and browsers inside other apps. The link stays selected, so it can also be copied by hand.
+            link.focus();
+            link.select();
+            link.setSelectionRange(0, link.value.length);
+            try {
+                copied = document.execCommand('copy');
+            } catch (refused) {
+                copied = false;
+            }
+        }
+        said.textContent = copied ? button.dataset.copied : button.dataset.failed;
+    });
+})();
+{{/js}}

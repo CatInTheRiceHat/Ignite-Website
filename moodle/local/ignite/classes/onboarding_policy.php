@@ -30,19 +30,25 @@ final class onboarding_policy {
     /** Internal eligibility only, never an endpoint accepting another learner ID. */
     public static function eligible(\stdClass $user): bool {
         global $DB;
-        if ($user->deleted || $user->suspended || !$user->confirmed || isguestuser($user) || is_siteadmin($user->id) ||
-                !has_capability('local/ignite:use', \context_system::instance(), $user->id)) { return false; }
-        foreach (['moodle/course:update','moodle/course:create','moodle/grade:edit','moodle/site:config','mod/assign:grade','mod/quiz:grade'] as $capability) {
-            if (has_capability($capability, \context_system::instance(), $user->id)) { return false; }
-            [$categories,$courses] = get_user_capability_contexts($capability, true, $user->id, true, '', '', '', '', 1);
-            if ($categories || $courses) { return false; }
-        }
+        if (!self::learner($user)) { return false; }
         $policy = self::get();
         if ($policy['cohortids'] && !$DB->record_exists_select('cohort_members',
                 'userid = ? AND cohortid IN (' . implode(',', array_map('intval', $policy['cohortids'])) . ')', [$user->id])) { return false; }
         if ($policy['requireenrolment']) {
             $courses = enrol_get_users_courses($user->id, true, 'id');
             if (!$courses) { return false; }
+        }
+        return true;
+    }
+
+    /** An open, confirmed account that is a learner's: no administrator, and nobody who teaches or edits anywhere. */
+    public static function learner(\stdClass $user): bool {
+        if ($user->deleted || $user->suspended || !$user->confirmed || isguestuser($user) || is_siteadmin($user->id) ||
+                !has_capability('local/ignite:use', \context_system::instance(), $user->id)) { return false; }
+        foreach (['moodle/course:update','moodle/course:create','moodle/grade:edit','moodle/site:config','mod/assign:grade','mod/quiz:grade'] as $capability) {
+            if (has_capability($capability, \context_system::instance(), $user->id)) { return false; }
+            [$categories,$courses] = get_user_capability_contexts($capability, true, $user->id, true, '', '', '', '', 1);
+            if ($categories || $courses) { return false; }
         }
         return true;
     }

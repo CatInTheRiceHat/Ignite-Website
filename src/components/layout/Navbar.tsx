@@ -197,7 +197,7 @@ const Navbar = () => {
           </Link>
         </div>
       </div>
-      {/* Two bars in two blues, joining and then donating. Their heights are part of --header in index.css. */}
+      {/* Two bars in the same dark blue, joining and then donating. Their heights are part of --header in index.css. */}
       <div className="text-sm font-bold leading-tight text-white min-[390px]:text-base min-[390px]:leading-tight lg:text-lg lg:leading-tight">
         <Link
           to={enrollLink}
@@ -213,7 +213,7 @@ const Navbar = () => {
         <Link
           to="/donate"
           onClick={closeMenus}
-          className={`group flex h-11 items-center justify-center gap-2 bg-[#2B6CB0] px-4 text-center transition-colors hover:bg-[var(--primary-orange-dark)] md:h-9 lg:h-10 lg:gap-3 ${barFocus}`}
+          className={`group flex h-11 items-center justify-center gap-2 bg-[#17375E] px-4 text-center transition-colors hover:bg-[var(--primary-orange-dark)] md:h-9 lg:h-10 lg:gap-3 ${barFocus}`}
         >
           <Heart className="hidden h-4 w-4 flex-none md:block lg:h-5 lg:w-5" aria-hidden="true" />
           <span className="min-w-0 text-balance">

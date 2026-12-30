@@ -245,5 +245,22 @@ function xmldb_local_ignite_upgrade(int $oldversion): bool {
         set_config('gifttables', 1, 'local_ignite');
         upgrade_plugin_savepoint(true, 2026122901, 'local', 'ignite');
     }
+    if ($oldversion < 2026123000) {
+        // Bring a Friend to Campfire: the invite codes, who came through them, and the Embers given. It starts switched off,
+        // and the code leaves the tables alone until this has run.
+        $file = new xmldb_file(__DIR__ . '/install.xml');
+        $file->loadXMLStructure();
+        foreach (['local_ignite_refcode', 'local_ignite_referral', 'local_ignite_refgrant'] as $name) {
+            $table = $file->getStructure()->getTable($name);
+            if (!$DB->get_manager()->table_exists($table)) {
+                $DB->get_manager()->create_table($table);
+            }
+        }
+        if (get_config('local_ignite', 'referrals') === false) {
+            set_config('referrals', 0, 'local_ignite');
+        }
+        set_config('referraltables', 1, 'local_ignite');
+        upgrade_plugin_savepoint(true, 2026123000, 'local', 'ignite');
+    }
     return true;
 }

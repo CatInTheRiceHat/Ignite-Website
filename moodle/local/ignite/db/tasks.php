@@ -17,4 +17,7 @@ $tasks = [[
 ],[
     'classname' => '\local_ignite\task\gifts', 'blocking' => 0,
     'minute' => '*', 'hour' => '*', 'day' => '*', 'month' => '*', 'dayofweek' => '*',
+],[
+    'classname' => '\local_ignite\task\referrals', 'blocking' => 0,
+    'minute' => '*/5', 'hour' => '*', 'day' => '*', 'month' => '*', 'dayofweek' => '*',
 ]];

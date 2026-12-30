@@ -35,6 +35,7 @@ final class setup_review {
             if (!$badge->is_active()) { $messages[]='Badge '.$id.' is disabled. Enable it through native badge management after reviewing its criteria; existing ownership is preserved.'; }
             if (!$badge || count($badge->criteria)<2) { $messages[]='Badge '.$id.' has no configured native award criteria. Configure and enable it in Moodle; mission metadata never awards a badge.'; }
         }
+        foreach (referrals::installed() ? referral_proof::review() : [] as $message) { $messages[]=$message; }
         $messages[]='Availability is learner-specific. Date, group, prerequisite and assessment access rules are checked at each learner request. Use the native activity restriction/feedback screens for exact requirements.';
         $messages[]='Run Moodle cron every minute. Hearth reconciliation runs every minute; requested aggregate reports refresh every five minutes. Native completion and badge issuance may be delayed until their tasks run.';
         return $messages;

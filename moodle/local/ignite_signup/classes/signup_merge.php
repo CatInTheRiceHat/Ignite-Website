@@ -32,6 +32,10 @@ final class signup_merge {
         if (!$account) {
             return;
         }
+        // No account was made here, so a friend's invite link must not wait for the next one.
+        if (is_callable([\local_ignite\referral_signup::class, 'forget'])) {
+            \local_ignite\referral_signup::forget();
+        }
         $PAGE->set_title(get_string('signupmerged_title', 'local_ignite_signup'));
         $PAGE->set_heading($PAGE->course->fullname);
         echo $OUTPUT->header();

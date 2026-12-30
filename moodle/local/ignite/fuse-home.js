@@ -1,4 +1,5 @@
-// Fuse home: draws a month's rope and bombs, and burns the rope on from where the learner last saw it.
+// The fuse: draws a rope and its bombs, and burns the rope on from where the learner last saw it. Home has the month's fuse
+// with three bombs; the card for inviting friends has one with a bomb for each of its milestones.
 (function() {
     const NS = 'http://www.w3.org/2000/svg';
     const GRADES = ['bronze', 'silver', 'gold'];
@@ -23,7 +24,7 @@
 
     /**
      * Take charge of one fuse. Its length, bombs and messages are read from the element's data attributes
-     * each time it is laid out, and all amounts are in XP.
+     * each time it is laid out. Amounts are in XP on Home, and in milestones on the card for inviting friends.
      */
     function fuse(home) {
         const svg = home.querySelector('.fuse__svg');
@@ -32,19 +33,43 @@
         let goal;
         let shown = 0; // How far along the fuse the flame is drawn.
         let burning = 0;
+        /** Say what a bomb gave, where the fuse has a place for it. */
+        const say = words => {
+            if (toast) {
+                toast.textContent = words;
+            }
+        };
 
-        /** Draw the fuse to fit its box: one straight, unbroken rope ending at the big bomb, with the bombs sitting on it. */
+        /**
+         * Draw the fuse to fit its box: one unbroken rope ending at the big bomb, with the bombs sitting on it. It is straight,
+         * but more than three bombs do not fit on a phone that way: there the rope turns back once, with the middle bomb on the turn.
+         */
         function layout() {
             const width = Math.max(300, Math.round(svg.parentElement.clientWidth));
             const wide = width >= 640;
             // The drawing is just tall enough for a bomb, its tip and the badge it leaves, with no empty band above or below.
             const [left, right, level] = wide ? [30, width - 70, 62] : [14, width - 40, 41];
-            const total = right - left;
+            const marks = home.dataset.marks.split(',').map(Number);
             const drops = home.dataset.drops.split(',').map(Number);
+            const many = marks.length > 3;
+            const bend = many && !wide ? 37 : 0; // How wide the turn is.
+            const turn = right - bend - left; // The rope's length before it.
+            const half = bend * Math.PI / 2;
+            const total = bend ? (turn + half) * marks.length / Math.ceil(marks.length / 2) : turn;
+            const radius = Math.min(wide ? 40 : 26, many ? total / marks.length * .33 : Infinity);
+            /** Where a length along the rope is. */
+            const place = along => {
+                const past = along - turn;
+                if (!bend || past <= 0) {
+                    return [left + along, level];
+                }
+                return past < 2 * half ? [left + turn + bend * Math.sin(past / bend), level + bend - bend * Math.cos(past / bend)] :
+                    [left + turn - past + 2 * half, level + 2 * bend];
+            };
             goal = Number(home.dataset.goal);
             svg.replaceChildren();
-            svg.setAttribute('viewBox', `0 0 ${width} ${wide ? 124 : 82}`);
-            const d = `M${left} ${level}H${right}`;
+            svg.setAttribute('viewBox', `0 0 ${width} ${(wide ? 124 : 82) + 2 * bend}`);
+            const d = `M${left} ${level}H${left + turn}` + (bend ? `a${bend} ${bend} 0 0 1 0 ${2 * bend}H${place(total)[0]}` : '');
             draw(svg, 'path', { class: 'fuse__rope', d });
             draw(svg, 'path', { class: 'fuse__sheen', d });
             const ash = draw(svg, 'path', { class: 'fuse__ash', d });
@@ -61,12 +86,14 @@
             draw(flame, 'path', { class: 'fuse__flame-shape', d: 'M0 7C-13 7-17-6-9-17-6-11-3-14 0-33 7-20 17-11 13 0 11 7 6 7 0 7Z' });
             draw(flame, 'path', { class: 'fuse__flame-shape fuse__flame-core', d: 'M0 6C-7 6-9-1-4-9-3-6-1-7 0-17 4-10 9-4 7 1 6 6 3 6 0 6Z' });
 
-            const bombs = home.dataset.marks.split(',').map(Number).map((at, index) => {
-                // All three bombs are drawn the same size; the last one is the big bomb, with the louder blast.
-                const big = index === 2;
-                const radius = wide ? 40 : 26;
+            const bombs = marks.map((at, index) => {
+                // All bombs are drawn the same size; the last one is the big bomb, with the louder blast.
+                const big = index === marks.length - 1;
                 const along = total * at / goal;
-                const centre = [left + along, level];
+                const centre = place(along);
+                const embers = drops[index].toLocaleString('en-US');
+                // Numbers of three digits and more are written smaller where they would not fit.
+                const size = (usual, room) => radius * Math.min(usual, room / embers.length);
                 const group = draw(svg, 'g', { class: 'fuse__bomb', transform: `translate(${centre[0]} ${centre[1]})` });
                 const body = draw(group, 'g', { class: 'fuse__body' });
                 // The tip that makes it a bomb: a cap on top, with a short wick and its spark.
@@ -79,38 +106,44 @@
                 draw(body, 'ellipse', { class: 'fuse__shine', cx: -radius * .35, cy: -radius * .4, rx: radius * .28, ry: radius * .17,
                     transform: `rotate(-35 ${-radius * .35} ${-radius * .4})` });
                 // The Embers it drops are written on the bomb, and on the star it leaves behind.
-                draw(body, 'text', { class: 'fuse__count', 'font-size': radius * .8 }).textContent = drops[index];
-                const medal = draw(group, 'g', { class: 'fuse__medal', 'data-grade': GRADES[index] });
+                draw(body, 'text', { class: 'fuse__count', 'font-size': size(.8, 2.7) }).textContent = embers;
+                // Bronze, silver and gold are the month's badge. Milestones are no badge, so all of theirs are gold.
+                const medal = draw(group, 'g', { class: 'fuse__medal', 'data-grade': many ? 'gold' : GRADES[index] });
                 draw(medal, 'polygon', { class: 'fuse__burst', points: star(12, radius * 1.5, radius * 1.12) });
                 draw(medal, 'circle', { r: radius * .92 });
                 draw(medal, 'polygon', { class: 'fuse__star', points: star(5, radius * .84, radius * .44) });
-                draw(medal, 'text', { class: 'fuse__count', 'font-size': radius * .6 }).textContent = drops[index];
+                draw(medal, 'text', { class: 'fuse__count', 'font-size': size(.6, 2.2) }).textContent = embers;
                 return { at, big, group, centre, radius, along, says: home.dataset['boom' + (index + 1)] };
             });
-            scene = { left, level, ash, bombs, flame, total, fx: draw(svg, 'g') };
+            scene = { place, many, ash, bombs, flame, total, fx: draw(svg, 'g') };
             paint(shown);
         }
 
         /** Show the fuse burnt as far as the given XP. */
         function paint(value) {
-            const { left, level, ash, bombs, flame, total } = scene;
+            const { place, many, ash, bombs, flame, total } = scene;
             let burnt = total * Math.min(value, goal) / goal;
             // Just past an earlier bomb that has gone off, the flame stands clear of the badge it left on the rope.
             const cleared = bombs.find(bomb => !bomb.big && value >= bomb.at && burnt - bomb.along < bomb.radius + 10);
             if (cleared) {
                 burnt = Math.min(total, cleared.along + cleared.radius + 10);
             }
+            // With many bombs the gaps are short, so the flame also waits in front of the next one and never hides under it.
+            const ahead = many && bombs.find(bomb => value < bomb.at);
+            if (ahead && value > 0) {
+                burnt = Math.max(cleared ? burnt : 0, Math.min(burnt, ahead.along - ahead.radius - 10));
+            }
             const alight = value > 0 && value < goal;
             ash.style.strokeDasharray = `${burnt} ${total}`;
             ash.style.visibility = burnt ? '' : 'hidden';
-            flame.setAttribute('transform', `translate(${left + burnt} ${level})`);
+            flame.setAttribute('transform', `translate(${place(burnt).join(' ')})`);
             flame.classList.toggle('is-out', !alight);
             bombs.forEach(bomb => bomb.group.classList.toggle('is-exploded', value >= bomb.at));
         }
 
         /** A bomb going off: say what it gave, then flash, throw sparks and, for the big one, shake the fuse. */
         function boom(bomb) {
-            toast.textContent = bomb.says;
+            say(bomb.says);
             if (calm) {
                 return;
             }
@@ -157,7 +190,7 @@
         function show(value) {
             cancelAnimationFrame(burning);
             shown = value;
-            toast.textContent = '';
+            say('');
             layout();
         }
 
@@ -174,21 +207,38 @@
     // The preview page drives a fuse by hand.
     window.igniteFuse = fuse;
 
-    // On a learner's Home, pick up where they last saw this month's fuse on this device.
+    // Pick up where the learner last saw this fuse on this device.
     document.querySelectorAll('.fuse-home[data-key]').forEach(home => {
         const xp = Number(home.dataset.xp);
         const slot = 'ignite-fuse-' + home.dataset.key;
         let seen = xp;
         try {
             seen = Math.min(xp, Number(localStorage.getItem(slot)) || 0);
-            localStorage.setItem(slot, xp);
         } catch (error) {
             // Without storage there is nothing to compare with, so the fuse is simply shown as it stands.
         }
         const control = fuse(home);
         control.show(seen);
-        if (seen < xp) {
-            control.burn(xp);
+        const start = () => {
+            try {
+                localStorage.setItem(slot, xp);
+            } catch (error) {
+                // It simply burns the same way next time.
+            }
+            if (seen < xp) {
+                control.burn(xp);
+            }
+        };
+        // Home's fuse is at the top of its page. The one for inviting friends is further down, so it waits until it can be seen.
+        if (home.matches('.camp-friends')) {
+            new IntersectionObserver((entries, watch) => {
+                if (entries.some(entry => entry.isIntersecting)) {
+                    watch.disconnect();
+                    start();
+                }
+            }, { threshold: .6 }).observe(home.querySelector('.fuse__svg'));
+        } else {
+            start();
         }
     });
 })();

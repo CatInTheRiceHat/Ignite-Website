@@ -9,7 +9,7 @@ defined('MOODLE_INTERNAL') || die();
  * Three things people run into on the Log In page.
  *
  * - Many people who have no account yet try to log in. Moodle only tells them that their login info may be incorrect,
- *   so under that message comes a line that says to make an account first, with a button that goes there.
+ *   so a line above the Sign up button at the bottom of the card then says to make an account first.
  * - Someone already signed in who opens the page is offered a Log Out button, and people pressed it. They go to Home.
  * - A second quick tap on Log In sent the form again. On an iPhone that could refuse the right password.
  */
@@ -43,7 +43,7 @@ final class login_page {
         self::$refused = self::$message && !empty($CFG->registerauth) && (int)($SESSION->loginerrorcode ?? 0) === self::REFUSED;
     }
 
-    /** Hook: the end of a page. Sends the form once, and puts the way to make an account under a refused login. */
+    /** Hook: the end of a page. Sends the form once, and says to make an account first after a refused login. */
     public static function finish(\core\hook\output\before_footer_html_generation $hook): void {
         global $PAGE;
         if ($PAGE->pagetype === 'login-index') {
@@ -65,12 +65,10 @@ final class login_page {
             })();');
     }
 
-    /** The line and its button, which the script moves up to the message. */
+    /** The line, out of sight until the script has put it above Moodle's own Sign up button. */
     private static function sign_up(): string {
-        $link = \html_writer::tag('a', get_string('login_signup', 'local_ignite_signup'),
-            ['class' => 'btn btn-primary w-100', 'href' => (new \moodle_url('/login/signup.php'))->out(false)]);
-        return \html_writer::tag('div', \html_writer::tag('p', get_string('login_new', 'local_ignite_signup'), ['class' => 'mb-2']) .
-            $link, ['id' => 'ignite-login-signup', 'class' => 'text-center mb-3']);
+        return \html_writer::tag('p', get_string('login_new', 'local_ignite_signup'),
+            ['id' => 'ignite-login-new', 'class' => 'mb-2', 'hidden' => 'hidden']);
     }
 
     /**
@@ -79,9 +77,9 @@ final class login_page {
      */
     private static function script(): string {
         return \html_writer::tag('script', '(function () {
-                var box = document.getElementById("ignite-login-signup"), message = document.getElementById("loginerrormessage"),
-                    name = document.getElementById("username");
-                if (box && message) { message.after(box); }
+                var line = document.getElementById("ignite-login-new"), name = document.getElementById("username"),
+                    button = document.querySelector(".loginform a[href*=\'/login/signup.php\']");
+                if (line && button) { button.before(line); line.hidden = false; }
                 if (name) { name.focus = function () { HTMLElement.prototype.focus.call(name, {preventScroll: true}); }; }
             })();');
     }

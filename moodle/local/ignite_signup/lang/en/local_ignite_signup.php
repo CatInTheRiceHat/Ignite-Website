@@ -37,7 +37,6 @@ $string['details_parentemail_same'] = 'This is the same as the student\'s email.
 $string['details_school_hint'] = 'Homeschool or none is okay';
 $string['agreements_missed'] = 'Check this box to continue.';
 $string['login_new'] = 'New here? Create an account first.';
-$string['login_signup'] = 'Sign Up';
 $string['provider_again'] = 'That didn\'t go through. Please choose Google or Microsoft again.';
 $string['provider_signup'] = 'Sign Up with {$a}';
 $string['provider_sharedemail'] = 'More than one account uses that email address. Please log in with your own username and password.';

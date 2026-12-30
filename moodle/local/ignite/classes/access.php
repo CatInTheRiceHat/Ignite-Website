@@ -6,7 +6,7 @@ namespace local_ignite;
 defined('MOODLE_INTERNAL') || die();
 
 final class access {
-    public const FEATURES = ['onboarding', 'houses', 'passport', 'levels', 'dashboard', 'missions', 'fuse', 'courseview', 'shop', 'shopcashin', 'torchboard', 'certificates', 'coursepages', 'gradingscreen', 'gifts'];
+    public const FEATURES = ['onboarding', 'houses', 'passport', 'levels', 'dashboard', 'missions', 'fuse', 'courseview', 'shop', 'shopcashin', 'torchboard', 'certificates', 'coursepages', 'gradingscreen', 'gifts', 'referrals'];
 
     public static function enabled(?string $feature = null): bool {
         if (!get_config('local_ignite', 'enabled')) {
@@ -23,9 +23,13 @@ final class access {
      */
     public static function previews(): bool {
         global $USER;
-        $ids = array_map('intval', explode(',', (string)get_config('local_ignite', 'previewers')));
-        return !empty($USER->id) && in_array((int)$USER->id, $ids, true) &&
+        return !empty($USER->id) && self::previewer((int)$USER->id) &&
             has_capability('moodle/course:view', \context_system::instance());
+    }
+
+    /** Whether an account is on the list of those that only look round. */
+    public static function previewer(int $userid): bool {
+        return in_array($userid, array_map('intval', explode(',', (string)get_config('local_ignite', 'previewers'))), true);
     }
 
     /** No arbitrary learner ID is accepted by learner services. */

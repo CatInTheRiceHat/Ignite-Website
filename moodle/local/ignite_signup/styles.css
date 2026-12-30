@@ -17,6 +17,9 @@
 #page-login-signup .login-identityprovider-btn:hover { background: #f8f9fa; }
 #page-login-index .login-identityprovider-btn:focus-visible,
 #page-login-signup .login-identityprovider-btn:focus-visible { outline: 0; box-shadow: 0 0 0 .25rem rgba(240, 123, 42, .5); }
+/* Google's picture has an empty edge around the G. Drawn a third bigger, the G is as big as Microsoft's logo. */
+#page-login-index .login-identityprovider-btn img[src*="accounts.google.com"],
+#page-login-signup .login-identityprovider-btn img[src*="accounts.google.com"] { transform: scale(1.3334); }
 /* On the login page the button is moved above the form (provider_login.php), with the same gaps as on sign-up. */
 #page-login-index .login-identityprovider-btn { margin-bottom: 0 !important; }
 #page-login-index .login-identityproviders + .login-separator { margin-block: 1.5rem !important; }

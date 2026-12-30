@@ -9,9 +9,13 @@ if ($hassiteconfig && has_capability('local/ignite:configure', context_system::i
     $settings->add(new admin_setting_configcheckbox('local_ignite/enabled',
         get_string('enabled', 'local_ignite'), get_string('enabled_desc', 'local_ignite'), 0));
     foreach (\local_ignite\access::FEATURES as $feature) {
-        $settings->add(new admin_setting_configcheckbox('local_ignite/' . $feature,
+        $type = $feature === 'referrals' ? \local_ignite\admin\referrals_setting::class : admin_setting_configcheckbox::class;
+        $settings->add(new $type('local_ignite/' . $feature,
             get_string($feature, 'local_ignite'), get_string($feature . '_desc', 'local_ignite'), 0));
     }
+    $settings->add(new \local_ignite\admin\referralpairs_setting('local_ignite/referralpairs',
+        get_string('referralpairs', 'local_ignite'), get_string('referralpairs_desc', 'local_ignite'),
+        \local_ignite\referral_proof::EMPTY, PARAM_RAW, 80, 6));
     $settings->add(new \local_ignite\admin\catalog_setting('local_ignite/catalog',
         get_string('catalog', 'local_ignite'), get_string('catalog_desc', 'local_ignite'),
         \local_ignite\catalog::EMPTY, PARAM_RAW, 80, 16));

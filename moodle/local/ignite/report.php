@@ -39,4 +39,14 @@ else {
     foreach ($data['challenges'] as $item) { $table->data[]=[s($item['name']),s($item['hearth']),$item['count'],$item['target']]; }
     echo $rendertable($table,get_string('hearthchallenges','local_ignite'));
 }
+if (\local_ignite\referrals::installed()) {
+    // Counts only, and always of the whole program: these do not follow the dates above.
+    echo $OUTPUT->heading(get_string('referral_card', 'local_ignite'), 3);
+    $table = new html_table();
+    $table->head = [get_string('report_metric', 'local_ignite'), get_string('report_count', 'local_ignite')];
+    foreach (\local_ignite\referrals::totals() as $key => $count) {
+        $table->data[] = [get_string('referral_report_' . $key, 'local_ignite'), $count];
+    }
+    echo html_writer::div(html_writer::table($table), 'table-responsive');
+}
 echo $OUTPUT->footer();

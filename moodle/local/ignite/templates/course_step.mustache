@@ -3,7 +3,7 @@
 
     @template local_ignite/course_step
     Which step of its week an activity is, where a learner's work stands, and the way to the next step.
-    Example context (json): {"course":{"name":"Marketing","url":"#"},"section":"Week 1","count":"Step 1 of 2","steps":{"many":false,"bar":[{"url":"#","kind":"","done":true,"here":true,"label":"Step 1: Reader, done"},{"url":"#","kind":"exam","done":false,"here":false,"label":"Step 2: Quiz"}]},"hand":{"title":"Not Handed In Yet","text":"There is no deadline.","good":false },"nav":{"back":"#","backtext":"Back","url":"#","name":"Quiz","lead":"Next","quiet":false} }
+    Example context (json): {"course":{"name":"Marketing","url":"#"},"section":"Week 1","count":"Step 1 of 2","steps":{"many":false,"bar":[{"url":"#","kind":"","done":true,"here":true,"label":"Step 1: Reader, done"},{"url":"#","kind":"exam","done":false,"here":false,"label":"Step 2: Quiz"}]},"hand":{"title":"Not Handed In Yet","text":"There is no deadline.","good":false },"nav":{"back":"#","backtext":"Back","url":"#","name":"Quiz","lead":"Next","quiet":false,"friend":false} }
 }}
 <div id="ignite-cp-top" class="ignite-cp__top header-maxwidth">
 <a class="ignite-cp__back" href="{{course.url}}"><span aria-hidden="true">←</span> {{course.name}}</a>
@@ -11,4 +11,4 @@
 {{#steps}}<ul class="ignite-cp__bar{{#many}} is-many{{/many}}">{{#bar}}<li class="{{#kind}}is-{{kind}}{{/kind}}{{#done}} is-done{{/done}}{{#here}} is-here{{/here}}"><a href="{{url}}" title="{{label}}" aria-label="{{label}}"{{#here}} aria-current="step"{{/here}}></a></li>{{/bar}}</ul>{{/steps}}
 </div>
 {{#hand}}<div id="ignite-cp-hand" class="ignite-cp__box{{#good}} is-good{{/good}}"><div><strong>{{title}}</strong><p>{{text}}</p></div></div>{{/hand}}
-{{#nav}}<nav id="ignite-cp-nav" class="ignite-cp__nav" aria-label="{{lead}}"><a class="ignite-cp__back" href="{{back}}"><span aria-hidden="true">←</span> {{backtext}}</a><a class="{{#quiet}}ignite-cp__on{{/quiet}}{{^quiet}}btn btn-primary{{/quiet}}" href="{{url}}"><small>{{lead}}</small>{{name}}</a></nav>{{/nav}}
+{{#nav}}<nav id="ignite-cp-nav" class="ignite-cp__nav" aria-label="{{lead}}"><a class="ignite-cp__back" href="{{back}}"><span aria-hidden="true">←</span> {{backtext}}</a><a class="{{#quiet}}ignite-cp__on{{/quiet}}{{^quiet}}btn btn-primary{{/quiet}}" href="{{url}}"><small>{{lead}}</small>{{name}}</a></nav>{{#friend}}<p class="ignite-cp__friend"><a href="{{url}}">{{text}}</a></p>{{/friend}}{{/nav}}

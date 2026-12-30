@@ -61,13 +61,22 @@ if (!$browse && $month === '' && ($changing || $data['standings']['chooseurl']))
 // The high school forum is the last part of this page. It gives nothing for someone it is not for.
 $forum = $month === '' && !$changing && class_exists(\local_ignite_forum\page::class) ?
     \local_ignite_forum\page::section(optional_param('post', 0, PARAM_INT)) : '';
+$hasforum = $forum !== '';
+// The card for inviting friends comes before the forum, also for a learner who has no team yet.
+$card = $month === '' && !$browse && !$changing ? \local_ignite\referrals::card() : null;
+if ($card) {
+    // It is drawn like the month's fuse on Home.
+    $PAGE->requires->css(new moodle_url('/local/ignite/fuse-home.css', ['rev' => filemtime(__DIR__ . '/fuse-home.css')]));
+    $PAGE->requires->js('/local/ignite/fuse-home.js');
+}
+$forum = ($card ? $OUTPUT->render_from_template('local_ignite/bring_friend', $card) : '') . $forum;
 if ($template === 'local_ignite/campfire_home') {
-    // A member's own page has a background of its own, so the forum goes inside it.
+    // A member's own page has a background of its own, so the card and the forum go inside it.
     $data['forum'] = $forum;
     $forum = '';
 }
 $intro = $template === 'local_ignite/campfire_chooser' && !$changing && class_exists(\local_ignite_forum\page::class) ?
-    \local_ignite_forum\page::intro($forum !== '') : '';
+    \local_ignite_forum\page::intro($hasforum) : '';
 echo $OUTPUT->header();
 echo $intro . $OUTPUT->render_from_template($template, $data) . $forum;
 echo $OUTPUT->footer();

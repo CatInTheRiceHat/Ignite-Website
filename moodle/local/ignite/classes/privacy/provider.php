@@ -69,12 +69,23 @@ final class provider implements \core_privacy\local\metadata\provider,
             'submissionid' => 'privacy:ballotentry', 'timecreated' => 'privacy:timecreated'], 'privacy:ballot');
         $collection->add_database_table('local_ignite_vote', ['userid' => 'privacy:userid', 'cmid' => 'privacy:cmid',
             'ballotid' => 'privacy:votechoice', 'staff' => 'privacy:votestaff', 'timemodified' => 'privacy:timemodified'], 'privacy:vote');
+        $collection->add_database_table('local_ignite_refcode', ['userid' => 'privacy:userid', 'code' => 'privacy:refcode',
+            'timecreated' => 'privacy:timecreated'], 'privacy:refcodes');
+        $collection->add_database_table('local_ignite_referral', ['userid' => 'privacy:userid', 'inviterid' => 'privacy:inviterid',
+            'state' => 'privacy:referralstate', 'courseid' => 'privacy:referralcourse', 'timeverified' => 'privacy:referralverified',
+            'timequalified' => 'privacy:timequalified', 'timecreated' => 'privacy:timecreated'], 'privacy:referral');
+        $collection->add_database_table('local_ignite_refgrant', ['userid' => 'privacy:userid', 'friends' => 'privacy:refgrantfriends',
+            'embers' => 'privacy:refgrantembers', 'timecreated' => 'privacy:timecreated'], 'privacy:refgrant');
+        $collection->add_user_preference(\local_ignite\referrals::SEEN, 'privacy:refseen');
         $collection->add_user_preference(\local_ignite\certificate::EARNED, 'privacy:certificate');
         return $collection;
     }
 
     /** When the person finished each course they have a certificate for. */
     public static function export_user_preferences(int $userid): void {
+        if ($seen = get_user_preferences(\local_ignite\referrals::SEEN, null, $userid)) {
+            writer::export_user_preference('local_ignite', \local_ignite\referrals::SEEN, $seen, get_string('privacy:refseen', 'local_ignite'));
+        }
         foreach (get_user_preferences(null, null, $userid) as $name => $value) {
             if (str_starts_with($name, \local_ignite\certificate::EARNED)) {
                 writer::export_user_preference('local_ignite', $name, \core_privacy\local\request\transform::datetime((int)$value),
@@ -96,6 +107,7 @@ final class provider implements \core_privacy\local\metadata\provider,
                 (\local_ignite\hall::installed() && $DB->record_exists('local_ignite_winner', ['userid' => $userid])) ||
                 \local_ignite\ballot::has($userid) ||
                 \local_ignite\gifts::has($userid) ||
+                \local_ignite\referrals::has($userid) ||
                 (\local_ignite\shop::installed() && $DB->record_exists('local_ignite_order', ['userid' => $userid]))) {
             $list->add_user_context($userid);
         }
@@ -117,6 +129,7 @@ final class provider implements \core_privacy\local\metadata\provider,
                     $DB->record_exists('local_ignite_winner', ['userid' => $context->instanceid])) ||
                 \local_ignite\ballot::has((int)$context->instanceid) ||
                 \local_ignite\gifts::has((int)$context->instanceid) ||
+                \local_ignite\referrals::has((int)$context->instanceid) ||
                 (\local_ignite\shop::installed() &&
                     $DB->record_exists('local_ignite_order', ['userid' => $context->instanceid])))) {
             $userlist->add_user($context->instanceid);
@@ -165,6 +178,9 @@ final class provider implements \core_privacy\local\metadata\provider,
         }
         if (\local_ignite\gifts::installed()) {
             $data->giftcodes = array_values($DB->get_records('local_ignite_gift', ['redeemedby' => $userid], 'id', 'timeredeemed, embers'));
+        }
+        if (\local_ignite\referrals::installed()) {
+            $data->referrals = \local_ignite\referrals::export($userid);
         }
         // The picture on the wall is a copy of the entry, which Moodle exports with the assignment.
         if (\local_ignite\hall::installed()) {
@@ -222,6 +238,7 @@ final class provider implements \core_privacy\local\metadata\provider,
                 \local_ignite\hall::clear(['userid' => $userid]);
                 \local_ignite\ballot::erase($userid);
                 \local_ignite\gifts::erase($userid);
+                \local_ignite\referrals::erase($userid);
                 // Do not serve stale totals containing erased contributions. The next task republishes totals.
                 $DB->delete_records('local_ignite_total');
                 \local_ignite\reports::invalidate();

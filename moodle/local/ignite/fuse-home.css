@@ -21,7 +21,7 @@
     container: fuse-home / inline-size;
 }
 .fuse-home p { margin: 0; }
-.fuse-home a:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
+.fuse-home :is(a, button):focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
 
 /* Heading on the left; the streak and the embers saved so far on the right. */
 .fuse-home__head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 1rem 2rem; }
@@ -106,12 +106,13 @@ a.fuse-chip span { text-decoration: underline; text-underline-offset: .2em; }
 
 /* The button row has the same space above it as below. */
 .fuse-home__foot { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1rem; }
-.fuse-home a.fuse-home__go {
+.fuse-home :is(a, button).fuse-home__go {
     display: inline-flex;
     align-items: center;
     gap: .6rem;
     min-height: 48px;
     padding: .7rem 1.4rem;
+    border: 0;
     border-radius: 2rem;
     background: var(--orange);
     color: #fff;
@@ -120,7 +121,7 @@ a.fuse-chip span { text-decoration: underline; text-underline-offset: .2em; }
     line-height: 1.4;
     text-decoration: none;
 }
-.fuse-home a.fuse-home__go:hover { background: #d46a20; }
+.fuse-home :is(a, button).fuse-home__go:hover { background: #d46a20; }
 .fuse-home__go svg { width: 1.25rem; height: 1.25rem; }
 .fuse-home__next { color: var(--cream); }
 /* What last month's Campfire Cup gave, in the gold of a bomb's own message. */

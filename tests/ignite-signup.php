@@ -940,23 +940,23 @@ namespace {
     check($arriving($sam, [], ['testsession' => 7]) === null && $arriving($sam, [], ['testsession' => 8]) === '/',
         'the stop Moodle makes there right after a sign-in is left alone');
     check($arriving($sam, [], [], 'POST') === null && $arriving($sam, [], [], 'GET', '/login/signup.php') === null, 'so are a login being sent and every other page');
-    check($arriving([]) === null && !str_contains($ending(), 'Sign Up') && !str_contains($ending(), 'preventScroll') && !isset($SESSION->loginerrormsg),
+    check($arriving([]) === null && !str_contains($ending(), 'New here?') && !str_contains($ending(), 'preventScroll') && !isset($SESSION->loginerrormsg),
         'a visitor sees the login page as before');
     check(str_contains($ending(), 'if (sent) { event.preventDefault(); return; }') && $ending('login-signup') === '', 'where a second quick tap does not send the login again');
     check($arriving([], $wrong) === null && (array)$SESSION === $wrong && str_contains($ending(), 'New here? Create an account first.</p>'),
         'a refused login says to make an account first');
-    check(str_contains($ending(), 'href="/login/signup.php">Sign Up</a>') && str_contains($ending(), 'message.after(box)') &&
-        $ending('login-signup') === '', 'with a button that goes there, on that page only');
+    check(str_contains($ending(), 'button.before(line)') && !str_contains($ending(), '<a ') && $ending('login-signup') === '',
+        'above the one Sign up button at the bottom, with no second button, on that page only');
     check($arriving([], ['loginerrormsg' => 'access_denied']) === null && $SESSION->loginerrormsg === 'access_denied' &&
-        !str_contains($ending(), 'Sign Up') && str_contains($ending(), 'preventScroll'), 'any other message stays as it is, in view');
+        !str_contains($ending(), 'New here?') && str_contains($ending(), 'preventScroll'), 'any other message stays as it is, in view');
     $arriving(['id' => 1, 'username' => 'guest'], $wrong);
-    check(str_contains($ending(), 'Sign Up'), 'a guest who is refused sees it too');
+    check(str_contains($ending(), 'New here?'), 'a guest who is refused sees it too');
     $CFG->registerauth = '';
     $_SERVER['REQUEST_METHOD'] = 'GET';
     $SESSION = (object)$wrong;
     $page::arrive(new \core\hook\after_config());
     unset($_SERVER['REQUEST_METHOD']);
-    check(!str_contains($ending(), 'Sign Up'), 'and nobody is sent to a sign-up page that is switched off');
+    check(!str_contains($ending(), 'New here?'), 'and nobody is sent to a sign-up page that is switched off');
 
     // The button on the sign-up page.
     world::reset();
