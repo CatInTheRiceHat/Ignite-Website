@@ -178,10 +178,9 @@ const Navbar = () => {
                           to={link.path}
                           onClick={closeMenus}
                           className={({ isActive: isLinkActive }) =>
-                            `flex items-center gap-3 rounded-xl px-3 py-2.5 text-lg transition-colors hover:bg-orange-50 hover:text-[var(--primary-orange)] ${focusStyles} ${isLinkActive && !link.path.includes('#') ? 'bg-orange-50 text-[var(--primary-orange)]' : 'text-[var(--text-light)]'}`
+                            `flex items-center rounded-xl px-3 py-2.5 text-lg transition-colors hover:bg-orange-50 hover:text-[var(--primary-orange)] ${focusStyles} ${isLinkActive && !link.path.includes('#') ? 'bg-orange-50 text-[var(--primary-orange)]' : 'text-[var(--text-light)]'}`
                           }
                         >
-                          <link.icon className="h-5 w-5 flex-none text-[var(--primary-orange)]" aria-hidden="true" />
                           {link.name}
                         </NavLink>
                       </li>
@@ -214,10 +213,13 @@ const Navbar = () => {
         <Link
           to="/donate"
           onClick={closeMenus}
-          className={`flex h-9 items-center justify-center gap-2 bg-[#2B6CB0] px-4 transition-colors hover:bg-[var(--primary-orange-dark)] lg:h-10 lg:gap-3 ${barFocus}`}
+          className={`group flex h-11 items-center justify-center gap-2 bg-[#2B6CB0] px-4 text-center transition-colors hover:bg-[var(--primary-orange-dark)] md:h-9 lg:h-10 lg:gap-3 ${barFocus}`}
         >
-          <Heart className="h-4 w-4 flex-none lg:h-5 lg:w-5" aria-hidden="true" />
-          Help keep Ignite free. Donate!
+          <Heart className="hidden h-4 w-4 flex-none md:block lg:h-5 lg:w-5" aria-hidden="true" />
+          <span className="min-w-0 text-balance">
+            Every student learns here for free. Even $5 helps<span className="hidden md:inline"> the next one find their fire</span>. Give today
+          </span>
+          <RedirectArrow size={16} className="hidden transition-transform group-hover:translate-x-1 md:block lg:h-5 lg:w-5" />
         </Link>
       </div>
     </nav>
