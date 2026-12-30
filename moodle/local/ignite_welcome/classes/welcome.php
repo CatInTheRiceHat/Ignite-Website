@@ -13,6 +13,10 @@ final class welcome {
     public const NUMBER = 'local_ignite_welcome_number';
     /** A note staff have left for this one person. It pops up on their Home, with Sol holding a stop sign, until they close it. */
     public const STOP = 'local_ignite_welcome_stop';
+    /** The last announcement the person has closed. The next one gets another name, and so is shown to everyone again. */
+    public const NEWS = 'local_ignite_welcome_news';
+    /** The announcement there is now: inviting friends. */
+    private const LATEST = 'friends';
     /** The prizes the Shop's step shows, by the names of their pictures. */
     private const PRIZES = ['notebook', 'sol-mate', 'tote'];
     /** The hats Sol's step shows him in, by their ids in the avatar plugin. Each has its picture in pix, drawn by that plugin. */
@@ -27,6 +31,7 @@ final class welcome {
                 return;
             }
             if (!self::due()) {
+                $hook->add_html(self::home() ? self::news() : '');
                 return;
             }
             $steps = self::steps();
@@ -68,17 +73,44 @@ final class welcome {
         }
     }
 
+    /** The announcement, once for every learner while inviting friends is switched on. Anyone can look at it again with /my/?news=1. */
+    private static function news(): string {
+        global $DB, $USER;
+        $asked = optional_param('news', false, PARAM_BOOL);
+        if (!$asked && get_user_preferences(self::NEWS, '') === self::LATEST || !class_exists(\local_ignite\referrals::class)
+                || !\local_ignite\referrals::on() || !\local_ignite\access::enabled('passport')) {
+            return '';
+        }
+        $user = $DB->get_record('user', ['id' => $USER->id], '*', MUST_EXIST);
+        $member = \local_ignite\referrals::invites($user);
+        if (!$asked && !$member && !\local_ignite\referrals::eligible($user)) {
+            return '';
+        }
+        $text = static fn(string $key, $a = null): string => s(get_string($key, 'local_ignite_welcome', $a));
+        $kind = $member ? 'news_member' : 'news_noteam';
+        return self::popup('news', self::NEWS, self::LATEST, 'aria-labelledby="ignite-news-title"',
+            '<div class="iw-news__picture"></div><h2 id="ignite-news-title">' . s(get_string('referral_card', 'local_ignite')) . '</h2><p>'
+            . $text($kind, (object)['welcome' => \local_ignite\referrals::WELCOME, 'first' => \local_ignite\referrals::MILESTONES[1]]) . '</p>'
+            . '<form method="dialog"><a class="iw-go" href="' . s((new \moodle_url('/local/ignite/passport.php#bring-a-friend'))->out(false)) . '">'
+            . $text($kind . '_go') . '</a><button class="iw-quiet">' . $text('news_close') . '</button></form>');
+    }
+
     /** The pop-up with a note from staff. */
     private static function stop(string $note): string {
-        $base = (new \moodle_url('/local/ignite_welcome/'))->out(false);
-        $rev = max(array_map(static fn(string $file): int => (int)@filemtime(dirname(__DIR__) . '/' . $file),
-            ['stop.js', 'welcome.css', 'pix/sol-stop.webp']));
-        return '<link rel="stylesheet" href="' . $base . 'welcome.css?v=' . $rev . '">'
-            . '<dialog class="iw-stop" id="ignite-stop" tabindex="-1" aria-describedby="ignite-stop-note" data-name="' . self::STOP . '" data-sesskey="' . s(sesskey())
-            . '" data-service="' . s((new \moodle_url('/lib/ajax/service.php'))->out(false)) . '">'
-            . '<img src="' . $base . 'pix/sol-stop.webp?v=' . $rev . '" width="720" height="720" alt="' . s(get_string('stop_alt', 'local_ignite_welcome')) . '">'
+        $image = (new \moodle_url('/local/ignite_welcome/pix/sol-stop.webp'))->out(false) . '?v=' . (int)@filemtime(dirname(__DIR__) . '/pix/sol-stop.webp');
+        return self::popup('stop', self::STOP, '', 'aria-describedby="ignite-stop-note"',
+            '<img src="' . $image . '" width="720" height="720" alt="' . s(get_string('stop_alt', 'local_ignite_welcome')) . '">'
             . '<p id="ignite-stop-note" dir="auto">' . nl2br(s($note)) . '</p>'
-            . '<form method="dialog"><button class="iw-go">' . s(get_string('stop_close', 'local_ignite_welcome')) . '</button></form></dialog>'
+            . '<form method="dialog"><button class="iw-go">' . s(get_string('stop_close', 'local_ignite_welcome')) . '</button></form>');
+    }
+
+    /** A pop-up on Home. Closing it saves $value under the preference $name, so that it does not come back. */
+    private static function popup(string $kind, string $name, string $value, string $label, string $inside): string {
+        $base = (new \moodle_url('/local/ignite_welcome/'))->out(false);
+        $rev = max(array_map(static fn(string $file): int => (int)@filemtime(dirname(__DIR__) . '/' . $file), ['stop.js', 'welcome.css']));
+        return '<link rel="stylesheet" href="' . $base . 'welcome.css?v=' . $rev . '">'
+            . '<dialog class="iw-pop iw-' . $kind . '" id="ignite-' . $kind . '" tabindex="-1" ' . $label . ' data-name="' . $name . '" data-value="' . $value
+            . '" data-sesskey="' . s(sesskey()) . '" data-service="' . s((new \moodle_url('/lib/ajax/service.php'))->out(false)) . '">' . $inside . '</dialog>'
             . '<script src="' . $base . 'stop.js?v=' . $rev . '" defer></script>';
     }
 

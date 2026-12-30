@@ -296,6 +296,9 @@ export const programCopy = {
 // Set to false to hide the Suggest a Course form, its link under the course list and its FAQ question together.
 export const SUGGESTIONS_OPEN: boolean = true;
 
+/** The place of a question on the FAQ page, so the search can lead straight to it. */
+export const faqAnchor = (question: string) => question.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 export const programFaqs: { question: string; answer: string; lists?: { title: string; items: string[] }[]; link?: { to: string; label: string } }[] = [
   { question: 'Is It Free?', answer: 'Yes. Every Ignite course is free, and we never ask for a card.' },
   { question: 'How Do I Start?', answer: 'Press any Enroll Now button, create a free account, choose a course and begin with Week 1. You can take more than one course at a time. Our first six courses are open now.' },

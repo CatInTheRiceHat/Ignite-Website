@@ -4,7 +4,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 /**
- * The page script may mark a person's own welcome as finished, and clear a note staff left them. Their number is not listed,
+ * The page script may mark a person's own welcome as finished, put an announcement away, and clear a note staff left them. Their number is not listed,
  * so no browser can change it.
  */
 function local_ignite_welcome_user_preferences(): array {
@@ -13,6 +13,12 @@ function local_ignite_welcome_user_preferences(): array {
             'type' => PARAM_BOOL,
             'null' => NULL_NOT_ALLOWED,
             'default' => 0,
+            'permissioncallback' => [\core_user::class, 'is_current_user'],
+        ],
+        \local_ignite_welcome\welcome::NEWS => [
+            'type' => PARAM_ALPHA,
+            'null' => NULL_NOT_ALLOWED,
+            'default' => '',
             'permissioncallback' => [\core_user::class, 'is_current_user'],
         ],
         \local_ignite_welcome\welcome::STOP => [

@@ -80,16 +80,16 @@ export default function HomeHero({ play }: { play: boolean }) {
         </div>
       </div>}
       <div className="pointer-events-none relative w-full">
-        <h1 aria-label="Find Your Fire. Build Skills for Life." className="font-rammetto md:whitespace-nowrap leading-[1.14] [font-size:min(10.2vw,6.9svh)] text-white drop-shadow-[0_5px_0_rgb(26_26_46/0.55)] md:leading-[1.12] md:[font-size:min(7.2vw,calc(var(--tall)*.119))]">
+        <h1 aria-label="Find Your Fire. Build Skills for Life." className="font-rammetto md:whitespace-nowrap leading-[1.14] [font-size:min(10.2vw,6.9svh)] text-white drop-shadow-[0_5px_0_rgb(26_26_46/0.55)] md:leading-[1.12] md:[font-size:min(7.2vw,calc(var(--tall)*.119))] md:[html:not([lang=en])_&]:whitespace-normal md:[html:not([lang=en])_&]:text-balance md:[html:not([lang=en])_&]:[font-size:min(3.9vw,calc(var(--tall)*.119))]">
           {words.map((line, row) => (
             <span key={line[0]} aria-hidden="true" className="block">
               {line.map((word, i) => (
-                <motion.span key={word} variants={{ dark: { opacity: 0, y: 60, scale: 0.8 }, lit: { opacity: 1, y: 0, scale: 1, transition: { type: 'spring', stiffness: 170, damping: 14, delay: (row * 3 + i) * 0.06 } } }} className={`inline-block ${i < line.length - 1 ? 'mr-[0.26em]' : ''}`}>{word}</motion.span>
+                <motion.span key={word} variants={{ dark: { opacity: 0, y: 60, scale: 0.8 }, lit: { opacity: 1, y: 0, scale: 1, transition: { type: 'spring', stiffness: 170, damping: 14, delay: (row * 3 + i) * 0.06 } } }} className={`inline-block ${i < line.length - 1 ? 'me-[0.26em]' : ''}`}>{word}</motion.span>
               ))}
             </span>
           ))}
         </h1>
-        <motion.p variants={{ dark: { opacity: 0, y: 20 }, lit: { opacity: 1, y: 0, transition: { delay: 0.2, duration: 0.4 } } }} className="mt-3 text-balance md:whitespace-nowrap text-xl/snug font-bold text-white drop-shadow-[0_2px_6px_rgb(26_26_46/0.9)] md:[font-size:min(2.2rem,calc(var(--tall)*.036),2.7vw)]">Free life skills courses for any age. Learn what school leaves out.</motion.p>
+        <motion.p variants={{ dark: { opacity: 0, y: 20 }, lit: { opacity: 1, y: 0, transition: { delay: 0.2, duration: 0.4 } } }} className="mt-3 text-balance md:whitespace-nowrap md:[html:not([lang=en])_&]:whitespace-normal text-xl/snug font-bold text-white drop-shadow-[0_2px_6px_rgb(26_26_46/0.9)] md:[font-size:min(2.2rem,calc(var(--tall)*.036),2.7vw)]">Free life skills courses for any age. Learn what school leaves out.</motion.p>
       </div>
       <motion.div variants={{ dark: { opacity: 0, y: 30 }, lit: { opacity: 1, y: 0, transition: { delay: 0.2, duration: 0.4 } } }} className="relative mt-5 grid w-full grid-cols-2 gap-3 md:mt-[min(1.75rem,calc(var(--tall)*.025))] sm:flex sm:justify-center sm:gap-5">
         <Link to={ENROLL_PATH} className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--primary-orange)] px-2 py-4 font-sans text-base min-[380px]:text-lg font-bold text-white shadow-button-depth transition-transform hover:scale-105 hover:bg-[var(--primary-orange-dark)] active:scale-95 sm:px-12 sm:text-xl md:px-[clamp(3rem,min(calc(var(--tall)*.07),6vw),5rem)] md:py-[clamp(.85rem,calc(var(--tall)*.021),1.5rem)] md:leading-[1.4] md:[font-size:clamp(1.25rem,min(calc(var(--tall)*.035),3vw),2.25rem)]">Enroll Now<RedirectArrow className="md:h-[1em] md:w-[1em]" /></Link>

@@ -7,7 +7,7 @@
     Example context (json):
     {"ember":"#","lead":"Share your link.","welcome":"","won":"","link":"https://hub.example.org/local/ignite/refer.php?ref=EXAMPLE",
      "burnt":2.5,"bombs":7,"marks":"1,2,3,4,5,6,7","drops":"10,30,50,100,250,500,1000","key":"friends-7",
-     "friends":"4 friends","waiting":"2 pending","remaining":"50","total":"40 Embers earned from milestones",
+     "friends":"4 friends","waiting":"2 pending","total":"50",
      "progress":"4 of 5 friends · 1 more for 50 Embers.","legend":"The bombs go off at 1, 3, 5, 10, 25, 50 and 100 friends.",
      "milestones":[{"friends":"1 friend","embers":"+10","state":"Earned","reached":true},{"friends":"5 friends","embers":"+50","state":"Next","reached":false}]}
 }}
@@ -26,8 +26,8 @@
             </li>
             <li class="fuse-chip">
                 <svg viewBox="0 0 138 160" aria-hidden="true"><image href="{{ember}}" width="138" height="160"/></svg>
-                <strong>{{remaining}}</strong>
-                <span>{{#str}}referral_remaining, local_ignite{{/str}}</span>
+                <strong>{{total}}</strong>
+                <span>{{#str}}referral_earned, local_ignite{{/str}}</span>
             </li>
         </ul>
     </div>
@@ -36,7 +36,6 @@
         <svg class="fuse__svg" role="img" aria-labelledby="camp-friends-progress"></svg>
         {{#won}}<p class="camp-friends__won">{{won}}</p>{{/won}}
         <p id="camp-friends-progress" class="camp-friends__progress">{{progress}}</p>
-        <p class="fuse__summary">{{total}}</p>
     </div>
 
     <div class="camp-friends__share">
@@ -55,6 +54,8 @@
     {{#welcome}}<p class="fuse-home__cup">{{welcome}}</p>{{/welcome}}
     <p class="fuse-home__legend">{{legend}}</p>
 </section>
+{{! Deferred: a script in the footer holds the page up there, and Moodle's messages may then start before their panel exists. }}
+<script src="{{script}}" defer></script>
 {{#js}}
 (() => {
     const card = document.getElementById('bring-a-friend');

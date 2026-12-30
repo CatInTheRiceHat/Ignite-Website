@@ -33,9 +33,6 @@ $callbacks = [
         'callback' => '\local_ignite\grades::footer'],
     ['hook' => \core_completion\hook\after_cm_completion_updated::class,
         'callback' => '\local_ignite\xp::completion_updated'],
-    // Grades changed in bulk send no event, so a referral is looked at again from here.
-    ['hook' => \core_completion\hook\after_cm_completion_updated::class,
-        'callback' => '\local_ignite\referrals::completion_updated'],
     // The start of the pages where a sign-up is cancelled or an email address is confirmed.
     ['hook' => \core\hook\after_config::class,
         'callback' => '\local_ignite\referral_signup::page'],

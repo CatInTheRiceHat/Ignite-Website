@@ -13,12 +13,8 @@ $observers = [
     ['eventname' => '\core\event\user_created', 'callback' => '\local_ignite\referral_signup::created'],
 ];
 
-// What may finish a referral: a lesson done, a grade, answered sign-up questions. Not internal, so each waits until its change
-// is saved for good. Whose work it is comes from the event, never from who is signed in.
-foreach (['course_module_completion_updated', 'user_graded', 'user_updated'] as $eventname) {
-    $observers[] = ['eventname' => '\\core\\event\\' . $eventname,
-        'callback' => '\\local_ignite\\referrals::observe', 'internal' => false];
-}
+// Answered sign-up questions may finish a referral. Not internal, so it waits until the answers are saved for good.
+$observers[] = ['eventname' => '\core\event\user_updated', 'callback' => '\local_ignite\referrals::observe', 'internal' => false];
 
 // Request caches never survive a response. These also refresh read-after-write within one request.
 foreach (['course_module_completion_updated', 'course_completion_updated', 'course_reset_ended',

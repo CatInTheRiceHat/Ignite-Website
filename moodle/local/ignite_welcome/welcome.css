@@ -20,14 +20,21 @@
 .iw-go:focus-visible, .iw-quiet:focus-visible { outline: 3px solid #1a1a2e; outline-offset: 2px; }
 .iw-hello .iw-go:focus-visible, .iw-hello .iw-quiet:focus-visible { outline-color: #fff; }
 
-/* A note from staff to one person, under Sol with his stop sign. */
-.iw-stop { box-sizing: border-box; width: min(460px, calc(100vw - 32px)); max-height: calc(100vh - 32px); margin: auto; padding: 28px 24px; overflow-y: auto;
+/* A pop-up on Home: a note from staff to one person, under Sol with his stop sign, or an announcement. */
+.iw-pop { box-sizing: border-box; width: min(460px, calc(100vw - 32px)); max-height: calc(100vh - 32px); margin: auto; padding: 28px 24px; overflow-y: auto;
     border: 0; border-radius: 20px; background: #fff; color: #1a1a2e; text-align: center; }
-.iw-stop:focus { outline: none; }
-.iw-stop::backdrop { background: rgba(12, 18, 37, .84); }
+.iw-pop:focus { outline: none; }
+.iw-pop::backdrop { background: rgba(12, 18, 37, .84); }
 /* The sign takes up the right of the picture, so the picture moves over until Sol himself is in the middle. */
 .iw-stop img { display: block; width: min(260px, 60vw, 40vh); height: auto; margin: 0 auto 18px; transform: translateX(9%); }
-.iw-stop p { margin: 0 0 20px; font-size: 1.05rem; line-height: 1.5; }
+.iw-pop p { margin: 0 0 20px; font-size: 1.05rem; line-height: 1.5; }
+/* The announcement has the picture of the card it leads to along its top, close up on the three flames. */
+.iw-news { padding-top: 0; }
+.iw-news__picture { aspect-ratio: 23 / 10; margin: 0 -24px 22px; background: #0a1024 url("../ignite/pix/campfire/hero-3.jpg") right bottom / 283% auto no-repeat; }
+.iw-news h2 { margin: 0 0 10px; color: inherit; font: 400 1.5rem/1.25 "Rammetto One", Poppins, sans-serif; text-wrap: balance; }
+.iw-news form { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.iw-news .iw-go { display: inline-flex; align-items: center; min-height: 52px; padding: 6px 28px; font-size: 1.15rem; text-decoration: none; }
+.iw-news .iw-go:is(:hover, :focus) { color: #fff; }
 
 .iw-card { position: fixed; top: 0; left: 0; z-index: 1101; width: min(480px, calc(100vw - 32px)); border-radius: 20px; background: #fff;
     color: #1a1a2e; box-shadow: 0 12px 44px rgba(26, 26, 46, .35); }

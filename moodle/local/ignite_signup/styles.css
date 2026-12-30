@@ -39,6 +39,7 @@
     min-height: 3rem;
     border-radius: .75rem;
 }
+#page-login-signup .ignite-email-sent a:not(.btn) { color: #f07b2a; }
 @media (max-width: 369.98px) {
     #page-login-signup .ignite-email-sent { padding-inline: 1rem; }
 }
@@ -47,6 +48,16 @@
 /* Cancel sat beside Next and led to the Log In page, where most people who pressed it stopped. */
 #agreedocsform input[name="cancel"] { display: none; }
 #agreedocsform .ignite-agreements-missed { font-weight: 700; }
+/* Two boxes in place of four. The page waits the moment it takes its script to do that, so the long one never flashes by. */
+.jsenabled.ignite-agreements-fresh #agreedocsform:not([data-ignite-ready]) { visibility: hidden; }
+#page-admin-tool-policy-index #region-main .ignite-agree-title { margin: 0 0 .75rem; font-size: 1.25rem; }
+#agreedocsform .ignite-agree { margin: 0 0 .75rem; }
+#agreedocsform .ignite-agree label { display: flex; align-items: flex-start; gap: .75rem; margin: 0; cursor: pointer; }
+#agreedocsform .ignite-agree input { flex: none; width: 1.5rem; height: 1.5rem; margin: 0; }
+#agreedocsform .ignite-agree ul { margin: .25rem 0 0; padding: 0 0 0 2.25rem; list-style: none; }
+#agreedocsform .ignite-agree li a { display: inline-block; padding: .125rem 0; color: #F07B2A; }
+#agreedocsform .ignite-agree .ignite-agreements-missed { padding-left: 2.25rem; }
+#agreedocsform.ignite-agree-short > .btn { width: 100%; min-height: 3rem; border-radius: .75rem; }
 /* The white box sits in the middle of the background. Its row was moved left by its gutter without getting any wider. */
 #page-admin-tool-policy-index #page-wrapper #page #page-content,
 #page-admin-tool-policy-view #page-wrapper #page #page-content { width: calc(100% + var(--bs-gutter-x)); }

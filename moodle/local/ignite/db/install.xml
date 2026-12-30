@@ -381,7 +381,6 @@
         <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="The new friend. Minus the row's own id once that account is erased"/>
         <FIELD NAME="inviterid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="0 once the inviter's account is erased"/>
         <FIELD NAME="state" TYPE="char" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="pending, qualified or void"/>
-        <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
         <FIELD NAME="timeverified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="When the link in the confirmation email was opened"/>
         <FIELD NAME="timequalified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
         <FIELD NAME="timenext" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="When the task looks at a pending row again"/>
@@ -394,7 +393,7 @@
         <INDEX NAME="statenext" UNIQUE="false" FIELDS="state, timenext"/>
       </INDEXES>
     </TABLE>
-    <TABLE NAME="local_ignite_refgrant" COMMENT="Embers from referrals, for Sol accessories only: each milestone, and the welcome of a new friend, once">
+    <TABLE NAME="local_ignite_refgrant" COMMENT="Embers from referrals: each milestone, and the welcome of a new friend, once">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>

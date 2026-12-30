@@ -62,13 +62,14 @@ if (!$browse && $month === '' && ($changing || $data['standings']['chooseurl']))
 $forum = $month === '' && !$changing && class_exists(\local_ignite_forum\page::class) ?
     \local_ignite_forum\page::section(optional_param('post', 0, PARAM_INT)) : '';
 $hasforum = $forum !== '';
-// The card for inviting friends comes before the forum, also for a learner who has no team yet.
+// The card for inviting friends comes before the forum. It is for members; above the teams to choose from it says so.
 $card = $month === '' && !$browse && !$changing ? \local_ignite\referrals::card() : null;
 if ($card) {
     // It is drawn like the month's fuse on Home.
     $PAGE->requires->css(new moodle_url('/local/ignite/fuse-home.css', ['rev' => filemtime(__DIR__ . '/fuse-home.css')]));
-    $PAGE->requires->js('/local/ignite/fuse-home.js');
+    $card['script'] = (new moodle_url('/local/ignite/fuse-home.js', ['rev' => filemtime(__DIR__ . '/fuse-home.js')]))->out(false);
 }
+$join = $template === 'local_ignite/campfire_chooser' && !$changing ? \local_ignite\referrals::join() : null;
 $forum = ($card ? $OUTPUT->render_from_template('local_ignite/bring_friend', $card) : '') . $forum;
 if ($template === 'local_ignite/campfire_home') {
     // A member's own page has a background of its own, so the card and the forum go inside it.
@@ -77,6 +78,7 @@ if ($template === 'local_ignite/campfire_home') {
 }
 $intro = $template === 'local_ignite/campfire_chooser' && !$changing && class_exists(\local_ignite_forum\page::class) ?
     \local_ignite_forum\page::intro($hasforum) : '';
+$intro .= $join ? $OUTPUT->render_from_template('local_ignite/bring_friend_join', $join) : '';
 echo $OUTPUT->header();
 echo $intro . $OUTPUT->render_from_template($template, $data) . $forum;
 echo $OUTPUT->footer();

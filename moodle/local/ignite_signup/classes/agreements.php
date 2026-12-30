@@ -9,8 +9,9 @@ defined('MOODLE_INTERNAL') || die();
  * All the agreements on one page.
  *
  * Moodle first walks a person through every agreement on a page of its own, then asks for the check marks on one more
- * page. That last page already has each agreement's short version, a link to its full text and its check box, so
- * people go straight there. Every box still has to be checked, and Moodle records the answers as before.
+ * page. People go straight to that last page, and its script makes it short enough for a phone: one box for the
+ * agreements, one for the parent or guardian's permission, and a link to each full text. Both boxes have to be checked,
+ * and Moodle still records an answer for each agreement.
  */
 final class agreements {
     /** Moodle's page with the check boxes. */
@@ -52,19 +53,68 @@ final class agreements {
         }
     }
 
-    /** Puts a note under each unchecked box and brings the first one into view. */
+    /**
+     * Makes four boxes into two, puts a note under each unchecked box and brings the first one into view.
+     *
+     * Moodle's own boxes stay in the form, out of sight, and follow the new one, so each agreement is still sent and
+     * recorded by itself. A page that is not as expected here is left as Moodle drew it: an agreement that may be
+     * declined, no parent or guardian agreement, all of them accepted already, or staff answering for someone else.
+     */
     public static function missed_script(): string {
         return \html_writer::tag('script', '(function () {
                 var form = document.getElementById("agreedocsform");
                 if (!form) { return; }
-                var boxes = Array.prototype.slice.call(form.querySelectorAll(".agreedoc-checkbox input[type=checkbox]"));
+                form.setAttribute("data-ignite-ready", "1"); // Shown from here on (styles.css).
+                var make = function (tag, name, parts) {
+                    var item = document.createElement(tag);
+                    if (name) { item.className = name; }
+                    item.append.apply(item, parts || []);
+                    return item;
+                };
+                var shorten = function () {
+                    var docs = Array.prototype.map.call(form.querySelectorAll(".agreedoc-policy"), function (doc) {
+                        return {name: doc.querySelector("h3"), box: doc.querySelector(".agreedoc-checkbox input[type=checkbox]"),
+                            link: doc.querySelector("a[data-action=view]"), summary: doc.querySelector(".agreedoc-summary")};
+                    });
+                    var next = form.querySelector("input[name=submit]");
+                    var isParent = function (doc) { return /parent|guardian/i.test(doc.name.textContent); };
+                    if (!next || /[?&](behalfid|userid)=/.test(location.search) ||
+                            !docs.every(function (doc) { return doc.name && doc.box && doc.link && doc.summary; })) { return; }
+                    var parent = docs.filter(isParent), rest = docs.filter(function (doc) { return !isParent(doc); });
+                    if (parent.length !== 1 || rest.length < 2 || docs.every(function (doc) { return doc.box.defaultChecked; })) { return; }
+                    var all = make("input");
+                    all.type = "checkbox";
+                    all.id = "ignite-agree-all";
+                    all.autocomplete = "off";
+                    // Again once the page is up: after the Back button the browser fills in Moodle\'s own boxes, but not this one.
+                    var match = function () { all.checked = rest.every(function (doc) { return doc.box.checked; }); };
+                    match();
+                    window.addEventListener("pageshow", match);
+                    var follow = function () { rest.forEach(function (doc) { doc.box.checked = all.checked; }); };
+                    all.addEventListener("change", follow);
+                    form.addEventListener("submit", follow);
+                    var part = function (box, words, list) {
+                        return make("div", "agreedoc-policy ignite-agree", [
+                            make("div", "agreedoc-checkbox", [make("label", "", [box, make("span", "", [words])])]),
+                            make("ul", "", list.map(function (doc) { return make("li", "", [doc.link]); }))]);
+                    };
+                    var old = make("div", "", Array.prototype.slice.call(form.childNodes));
+                    old.hidden = true;
+                    form.append(old, make("h2", "ignite-agree-title", [' . json_encode(get_string('agreements_title', 'local_ignite_signup')) . ']),
+                        part(all, ' . json_encode(get_string('agreements_all', 'local_ignite_signup')) . ', rest),
+                        part(parent[0].box, parent[0].summary.textContent.trim(), parent), next);
+                    form.classList.add("ignite-agree-short");
+                };
+                shorten();
+                var boxes = Array.prototype.slice.call(form.querySelectorAll(".agreedoc-checkbox input[type=checkbox]"))
+                    .filter(function (box) { return !box.closest("[hidden]"); });
                 var mark = function (box) {
                     var row = box.closest(".agreedoc-checkbox"), note = row.querySelector(".ignite-agreements-missed");
                     if (box.checked && note) { note.remove(); box.removeAttribute("aria-describedby"); }
                     if (box.checked || note) { return; }
                     note = document.createElement("div");
                     note.className = "ignite-agreements-missed text-danger";
-                    note.id = "ignite-missed-" + box.name;
+                    note.id = "ignite-missed-" + (box.name || box.id);
                     note.textContent = ' . json_encode(get_string('agreements_missed', 'local_ignite_signup')) . ';
                     row.append(note);
                     box.setAttribute("aria-describedby", note.id);

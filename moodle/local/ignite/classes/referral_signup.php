@@ -81,12 +81,8 @@ final class referral_signup {
     public static function signed_in(\core_user\hook\after_login_completed $hook): void {
         global $USER;
         self::forget();
-        try {
-            // Signing in with Google may be what was missing.
-            referrals::soon((int)$USER->id);
-        } catch (\Throwable $problem) {
-            error_log('Ignite referrals: a sign-in could not be noted (' . get_class($problem) . ').');
-        }
+        // For most new friends this is the last step.
+        referrals::look((int)$USER->id);
     }
 
     /** Hook: the start of every page. */

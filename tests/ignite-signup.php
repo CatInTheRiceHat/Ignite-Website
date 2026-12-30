@@ -519,7 +519,7 @@ namespace {
     world::reset();
     world::$merges = null;
     world::$config = [];
-    check(signup() === null && world::$steps === [], 'a switch that was never set counts as on, so nobody skips the email by accident');
+    check(signup() !== null && world::$steps[0] === 'email sign-up of newstudent', 'a switch that was never set counts as on, so nobody skips the email by accident');
 
     // A required drop-down profile field starts on "Choose..." on the sign-up form, where Moodle drops that choice.
     $grades = ['Kindergarten' => 'Kindergarten', '1st grade' => '1st grade', 'Other' => 'Other'];

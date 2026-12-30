@@ -8,8 +8,8 @@ defined('MOODLE_INTERNAL') || die();
 /**
  * Bring a Friend to Campfire: a learner's own invite link, the friends who came through it, and the Embers for them.
  *
- * These Embers are for Sol accessories only. fuse::current() never reads them, so they are no part of the balance the Shop
- * mails prizes for, and they change no XP, team score, badge or grade.
+ * They are Embers like any others: fuse::current() counts them, so the Shop takes them too. They change no XP, team score,
+ * badge or grade.
  */
 final class referrals {
     /**
@@ -21,8 +21,6 @@ final class referrals {
     public const WELCOME = 10;
     /** The last milestone someone has been congratulated on. */
     public const SEEN = 'local_ignite_refseen';
-    /** The class that lets learners use these Embers. See redeemable(). */
-    private const REDEMPTION = '\local_ignite_avatar\redemption';
     /** The task looks at a pending friend after this many seconds at the soonest and at the latest: less often as time goes by. */
     private const SOONEST = 300;
     private const LATEST = 86400;
@@ -32,24 +30,20 @@ final class referrals {
         return (bool)get_config('local_ignite', 'referraltables');
     }
 
-    /**
-     * Whether learners have somewhere to use these Embers. The avatar plugin has no accessory that costs Embers yet, so this is
-     * false and the program cannot be switched on. Whoever builds that adds local_ignite_avatar\redemption with open(): bool,
-     * and spent(int $userid): int for the Embers an account has used. It asks remaining() what is left before taking any.
-     */
-    public static function redeemable(): bool {
-        return is_callable([self::REDEMPTION, 'open']) && is_callable([self::REDEMPTION, 'spent']) &&
-            (bool)call_user_func([self::REDEMPTION, 'open']);
-    }
-
     /** Whether the program runs. Off, nobody is invited and nothing is given; what was given before stays. */
     public static function on(): bool {
-        return access::enabled('referrals') && self::installed() && self::redeemable();
+        return access::enabled('referrals') && self::installed();
     }
 
-    /** Who may invite and who may be a new friend: a learner's own open account. */
+    /** Who may be a new friend: a learner's own open account. */
     public static function eligible(\stdClass $user): bool {
         return onboarding_policy::learner($user) && !access::previewer((int)$user->id);
+    }
+
+    /** Who may invite: such a learner who is in a Campfire team. Which team it is, and changing it, makes no difference. */
+    public static function invites(\stdClass $user): bool {
+        global $DB;
+        return self::eligible($user) && $DB->record_exists('local_ignite_member', ['userid' => $user->id]);
     }
 
     /** A learner's own code, made the first time it is asked for. It says nothing about them. */
@@ -78,7 +72,7 @@ final class referrals {
         global $DB;
         $user = $code === '' ? false : $DB->get_record_sql('SELECT u.* FROM {local_ignite_refcode} r JOIN {user} u ON u.id = r.userid
             WHERE r.code = ?', [$code]);
-        return $user && self::eligible($user) ? (int)$user->id : 0;
+        return $user && self::invites($user) ? (int)$user->id : 0;
     }
 
     /** Note who invited an account that has just been made. Once written it is never changed. Returns whether it was. */
@@ -97,19 +91,15 @@ final class referrals {
         return true;
     }
 
-    /** Event: something changed for a learner. The event says whose it is; whoever is signed in may be the teacher who graded it. */
-    public static function observe(\core\event\base $event): void {
-        self::try_recheck((int)$event->relateduserid);
+    /** Event: an account changed, maybe with the last of its questions answered. */
+    public static function observe(\core\event\user_updated $event): void {
+        self::look((int)$event->relateduserid);
     }
 
-    /** Hook: a completion changed, also when grades change in bulk and no event is sent. */
-    public static function completion_updated(\core_completion\hook\after_cm_completion_updated $hook): void {
-        self::try_recheck((int)$hook->data->userid);
-    }
-
-    /** A lesson, a grade or a profile must be saved whatever happens here. The task tries again. */
-    private static function try_recheck(int $userid): void {
+    /** Look at someone who has just signed in or changed their account. Neither may ever fail here. The task tries again. */
+    public static function look(int $userid): void {
         try {
+            self::soon($userid);
             self::recheck($userid);
         } catch (\Throwable $problem) {
             error_log('Ignite referrals: a check failed and will be tried again (' . get_class($problem) . ').');
@@ -130,7 +120,7 @@ final class referrals {
             self::soon($userid);
             return false;
         }
-        return referral_proof::course($row) !== 0 && self::qualify($row);
+        return referral_proof::ready($row) && self::qualify($row);
     }
 
     /**
@@ -143,13 +133,12 @@ final class referrals {
             $now = time();
             // Everything is read again now that nobody else can change it.
             $row = $DB->get_record('local_ignite_referral', ['id' => $seen->id, 'inviterid' => $seen->inviterid, 'state' => 'pending']);
-            $courseid = $row && self::on() ? referral_proof::course($row) : 0;
-            if (!$courseid) {
+            if (!$row || !self::on() || !referral_proof::ready($row)) {
                 return false;
             }
             $same = ['id' => $row->id, 'userid' => $row->userid, 'inviterid' => $row->inviterid];
-            $DB->execute("UPDATE {local_ignite_referral} SET state = 'qualified', courseid = :courseid, timequalified = :now
-                WHERE id = :id AND userid = :userid AND inviterid = :inviterid AND state = 'pending'", ['courseid' => $courseid, 'now' => $now] + $same);
+            $DB->execute("UPDATE {local_ignite_referral} SET state = 'qualified', timequalified = :now
+                WHERE id = :id AND userid = :userid AND inviterid = :inviterid AND state = 'pending'", ['now' => $now] + $same);
             if (!$DB->record_exists('local_ignite_referral', $same + ['state' => 'qualified'])) {
                 return false; // One of the two accounts was erased meanwhile.
             }
@@ -209,15 +198,9 @@ final class referrals {
         return $done;
     }
 
-    /** All the Embers an account has been given here, its welcome included. */
-    public static function earned(int $userid): int {
+    /** All the Embers an account has been given here, its welcome included. They stay when the program is switched off. */
+    public static function embers(int $userid): int {
         return array_sum(self::grants($userid));
-    }
-
-    /** What is left of them for Sol accessories. Nothing else may spend them. */
-    public static function remaining(int $userid): int {
-        $spent = is_callable([self::REDEMPTION, 'spent']) ? (int)call_user_func([self::REDEMPTION, 'spent'], $userid) : 0;
-        return max(0, self::earned($userid) - $spent);
     }
 
     /** The first milestone this many friends have not reached yet, or 0 past the last. */
@@ -230,6 +213,16 @@ final class referrals {
         return 0;
     }
 
+    /** Above the teams to choose from: what joining one opens, and the welcome of someone a friend brought. Null for everyone else. */
+    public static function join(): ?array {
+        global $DB, $USER;
+        if (!self::on() || !self::eligible($user = $DB->get_record('user', ['id' => $USER->id], '*', MUST_EXIST)) || self::invites($user)) {
+            return null;
+        }
+        $welcome = self::grants((int)$user->id)[0] ?? 0;
+        return ['welcome' => $welcome ? get_string('referral_welcomed', 'local_ignite', $welcome) : ''];
+    }
+
     /** The card for the Campfire page, about the signed-in learner alone. Null for everyone it is not for. */
     public static function card(): ?array {
         global $DB, $OUTPUT;
@@ -237,7 +230,7 @@ final class referrals {
             return null;
         }
         $userid = access::learner('referrals');
-        if (!self::eligible($DB->get_record('user', ['id' => $userid], '*', MUST_EXIST))) {
+        if (!self::invites($DB->get_record('user', ['id' => $userid], '*', MUST_EXIST))) {
             return null;
         }
         $given = self::grants($userid);
@@ -247,16 +240,15 @@ final class referrals {
         if ($won && !\core\session\manager::is_loggedinas()) {
             set_user_preference(self::SEEN, $latest, $userid);
         }
-        return self::view(self::count($userid, 'qualified'), self::count($userid, 'pending'), $given, self::remaining($userid), $won) + [
+        return self::view(self::count($userid, 'qualified'), self::count($userid, 'pending'), $given, $won) + [
             'link' => self::link(self::code($userid)), 'key' => 'friends-' . $userid,
             'ember' => $OUTPUT->image_url('ember', 'local_ignite')->out(false)];
     }
 
     /** The numbers and words of the card. $given is what grants() gives, and $won the Embers to congratulate on, if any. */
-    public static function view(int $count, int $pending, array $given, int $remaining, int $won = 0): array {
+    public static function view(int $count, int $pending, array $given, int $won = 0): array {
         $text = static fn(string $key, $a = null): string => get_string('referral_' . $key, 'local_ignite', $a);
         $welcome = $given[0] ?? 0;
-        unset($given[0]);
         $next = self::next($count);
         $people = static fn(int $friends): string => $text($friends === 1 ? 'friend' : 'friends', number_format($friends));
         $list = [];
@@ -274,7 +266,7 @@ final class referrals {
         $steps = array_keys(self::MILESTONES);
         $last = array_pop($steps);
         return ['lead' => $text('lead', self::WELCOME), 'friends' => $people($count), 'waiting' => $text('pending', number_format($pending)),
-            'total' => $text('earned', number_format(array_sum($given))), 'remaining' => number_format($remaining),
+            'total' => number_format(array_sum($given)),
             'welcome' => $welcome ? $text('welcomed', $welcome) : '', 'won' => $won ? $text('won', number_format($won)) : '',
             'burnt' => round($burnt, 3), 'bombs' => count(self::MILESTONES), 'marks' => implode(',', range(1, count(self::MILESTONES))),
             'drops' => implode(',', self::MILESTONES), 'legend' => $text('note', (object)['steps' => implode(', ', $steps), 'last' => $last]),
@@ -283,15 +275,10 @@ final class referrals {
             'milestones' => $list];
     }
 
-    /** On the opening lesson or its quiz, once it is done: the way to the card. Null everywhere else. */
-    public static function nudge(\cm_info $cm): ?array {
+    /** Under a course's first lesson, once it is done: the way to the card, for someone who has one. */
+    public static function nudge(): ?array {
         global $DB, $USER;
-        if (!self::on() || !access::enabled('passport')) {
-            return null;
-        }
-        $pair = referral_proof::pair($cm->get_course());
-        if (!$pair || !in_array((int)$cm->id, [(int)$pair[0]->id, (int)$pair[1]->id], true) ||
-                !self::eligible($DB->get_record('user', ['id' => $USER->id], '*', MUST_EXIST))) {
+        if (!self::on() || !access::enabled('passport') || !self::invites($DB->get_record('user', ['id' => $USER->id], '*', MUST_EXIST))) {
             return null;
         }
         return ['url' => (new \moodle_url('/local/ignite/passport.php', null, 'bring-a-friend'))->out(false),
@@ -336,7 +323,7 @@ final class referrals {
             return;
         }
         $DB->delete_records('local_ignite_referral', ['userid' => $userid, 'state' => 'pending']);
-        $DB->execute('UPDATE {local_ignite_referral} SET userid = -id, courseid = 0, timeverified = 0 WHERE userid = ?', [$userid]);
+        $DB->execute('UPDATE {local_ignite_referral} SET userid = -id, timeverified = 0 WHERE userid = ?', [$userid]);
         $DB->execute("UPDATE {local_ignite_referral} SET inviterid = 0, state = CASE WHEN state = 'pending' THEN 'void' ELSE state END
             WHERE inviterid = ?", [$userid]);
         $DB->delete_records('local_ignite_refcode', ['userid' => $userid]);

@@ -33,9 +33,11 @@ $string['details_parentname_missing'] = 'Please enter a parent or guardian\'s na
 $string['details_parentrelationship_missing'] = 'Please choose one.';
 $string['details_parentemail_missing'] = 'Please enter a parent or guardian\'s email.';
 $string['details_parentemail_invalid'] = 'Please check this email address.';
-$string['details_parentemail_same'] = 'This is the same as the student\'s email. Please enter a different one.';
+$string['details_parentemail_same'] = 'That\'s your email. Enter your parent or guardian\'s email.';
 $string['details_school_hint'] = 'Homeschool or none is okay';
 $string['agreements_missed'] = 'Check this box to continue.';
+$string['agreements_title'] = 'Before You Continue';
+$string['agreements_all'] = 'I agree to:';
 $string['sent_title'] = 'Check Your Email';
 $string['sent_link'] = 'We sent a link to <strong>{$a}</strong>. Open it to finish making your account.';
 $string['sent_help'] = 'Can\'t find it? Look in your spam folder, or write to <a href="mailto:contact@ignitefindyourfire.org">contact@ignitefindyourfire.org</a>.';

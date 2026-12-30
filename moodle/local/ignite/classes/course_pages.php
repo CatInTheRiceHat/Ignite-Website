@@ -250,7 +250,7 @@ final class course_pages {
             'nav' => $form ? false : ['back' => ($back ?? $found['before'])['url'] ?? $courseurl, 'backtext' => get_string('cp_back', 'local_ignite'),
                 'url' => $next['url'], 'name' => $next['name'], 'lead' => get_string($end ? 'cp_last' : 'cp_nextup', 'local_ignite'),
                 'quiet' => $here['tracked'] && !$here['done'] && in_array($cm->modname, self::STARTED, true),
-                'friend' => $here['done'] ? referrals::nudge($cm) ?? false : false],
+                'friend' => $here['done'] && !$found['before'] ? referrals::nudge() ?? false : false],
             'hand' => $hand && !$form ? $hand : false]),
             ['form' => $form, 'hand' => $hand ? $hand['standing'] : '', 'grade' => $hand['grade'] ?? '', 'text' => [
                 'see' => get_string('cp_see', 'local_ignite'), 'summary' => get_string('cp_summary', 'local_ignite'),

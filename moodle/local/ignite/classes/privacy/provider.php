@@ -72,7 +72,7 @@ final class provider implements \core_privacy\local\metadata\provider,
         $collection->add_database_table('local_ignite_refcode', ['userid' => 'privacy:userid', 'code' => 'privacy:refcode',
             'timecreated' => 'privacy:timecreated'], 'privacy:refcodes');
         $collection->add_database_table('local_ignite_referral', ['userid' => 'privacy:userid', 'inviterid' => 'privacy:inviterid',
-            'state' => 'privacy:referralstate', 'courseid' => 'privacy:referralcourse', 'timeverified' => 'privacy:referralverified',
+            'state' => 'privacy:referralstate', 'timeverified' => 'privacy:referralverified',
             'timequalified' => 'privacy:timequalified', 'timecreated' => 'privacy:timecreated'], 'privacy:referral');
         $collection->add_database_table('local_ignite_refgrant', ['userid' => 'privacy:userid', 'friends' => 'privacy:refgrantfriends',
             'embers' => 'privacy:refgrantembers', 'timecreated' => 'privacy:timecreated'], 'privacy:refgrant');

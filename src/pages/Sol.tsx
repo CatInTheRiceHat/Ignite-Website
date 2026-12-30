@@ -54,7 +54,7 @@ const Sol = () => {
       <section className="relative isolate min-h-[var(--room)] overflow-hidden px-4 pt-[max(2.5rem,calc(var(--room)*0.345-18.1vw-6rem))] text-center text-white [--room:max(38rem,calc(100svh-var(--header)))] md:pt-[max(2.5rem,calc(var(--room)*0.4075-min(var(--room)*0.155,11.1vw)-6.75rem))]" aria-labelledby="sol-heading">
         <SolSeasons />
         <div className="pointer-events-none relative mx-auto max-w-6xl">
-          <h1 id="sol-heading" className="font-rammetto text-[clamp(3rem,16vw,3.75rem)]/[1.25] text-white drop-shadow-[0_5px_0_rgb(26_26_46/0.55)] md:text-8xl/[1.2]">Meet Sol</h1>
+          <h1 id="sol-heading" className="font-rammetto text-[clamp(3rem,16vw,3.75rem)]/[1.25] max-md:[html:not([lang=en])_&]:text-[clamp(2.25rem,12.5vw,3.25rem)] text-white drop-shadow-[0_5px_0_rgb(26_26_46/0.55)] md:text-8xl/[1.2]">Meet Sol</h1>
           <p className="mx-auto mt-3 max-w-4xl text-balance text-xl font-bold leading-relaxed drop-shadow-[0_2px_6px_rgb(26_26_46/0.9)] md:text-3xl/snug">Sol is the AI mentor inside every Ignite course. Sol helps you think instead of thinking for you.</p>
         </div>
       </section>

@@ -86,7 +86,7 @@ export const guideGroups: { name: string; paths: string[] }[] = [
 const FILLER = new Set('a about am an and any are as at be been but by can cannot cant could did do does doing dont everyone feel for from get gets getting give go going good had has have having help how i id if ill im in is isnt it its ive just keep keeps know learn like make me more my myself need needs no not of on or our out people please really school schools should so some someone something stop student students that the their them there they thing things this to too try up us very want wants was way we what when where which who why will with would you your'.split(' '));
 
 /** A word's stem, so that "tests" finds "test" and "bullying" finds "bully". */
-const stem = (word: string) => word.replace(/(ing|ed|es|s)$/, (ending) => (word.length - ending.length >= 3 ? '' : ending));
+export const stem = (word: string) => word.replace(/(ing|ed|es|s)$/, (ending) => (word.length - ending.length >= 3 ? '' : ending));
 const stems = (text: string) => text.toLowerCase().replace(/[’']/g, '').split(/[^a-z0-9]+/).filter((word) => word.length > 1 && !FILLER.has(word)).map(stem);
 
 const index = fixSchoolGuides.map((guide) => ({ guide, title: new Set(stems(guide.title)), words: new Set(stems(guide.words)), text: new Set(stems(guide.text)) }));
@@ -100,7 +100,7 @@ const weight = (word: string) => {
 const known = [...new Set(index.flatMap(({ title, words, text }) => [...title, ...words, ...text]))].filter((word) => word.length > 4);
 
 /** True when two words differ by one letter added, dropped, changed or swapped with its neighbor. */
-const nearly = (a: string, b: string) => {
+export const nearly = (a: string, b: string) => {
   if (a === b || Math.abs(a.length - b.length) > 1) return a === b;
   let i = 0;
   while (i < a.length && a[i] === b[i]) i++;

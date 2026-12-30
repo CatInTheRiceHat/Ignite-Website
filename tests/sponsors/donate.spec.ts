@@ -129,3 +129,21 @@ test('on computers the first words have one size on both pages, end above Ember,
   }));
   expect(faded).toBeGreaterThan(5);
 });
+
+test('an amount in the top menu opens the donation window on that amount', async ({ page }) => {
+  await page.goto('/about');
+  const menu = page.getByRole('navigation', { name: 'Main navigation' });
+  const amounts = menu.getByRole('link', { name: /^Donate \$/ });
+  await expect(amounts).toHaveText(['$5', '$10', '$25', '$50', '$100']);
+  const colors = await amounts.locator('span').evaluateAll((all) => all.map((one) => getComputedStyle(one).backgroundColor));
+  expect(new Set(colors).size).toBe(5);
+  await amounts.nth(1).click();
+  await expect(page).toHaveURL(/\/donate\?amount=10$/);
+  await expect(dialog(page).getByRole('radio', { name: /\$10 / })).toBeChecked();
+  await dialog(page).getByRole('button', { name: 'Close' }).click();
+  await expect(dialog(page)).toHaveCount(0);
+  await expect(page).toHaveURL(/\/donate$/);
+  await page.goto('/donate?amount=7');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(dialog(page)).toHaveCount(0);
+});

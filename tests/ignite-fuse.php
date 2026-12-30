@@ -27,6 +27,14 @@ namespace local_ignite {
         }
     }
 
+    /** Stand-in for inviting friends, which tests/moodle-referrals.php checks: the Embers it gave the learner. */
+    final class referrals {
+        public static int $embers = 0;
+        public static function embers(int $userid): int {
+            return self::$embers;
+        }
+    }
+
     /** Stand-in for gift codes, which tests/ignite-gifts.php checks: what the learner has redeemed, and the Shop's box for a code. */
     final class gifts {
         public static int $embers = 0;
@@ -658,6 +666,9 @@ namespace {
     check(fuse::current()['balance'] === 550 && shop::data()['balance'] === 550, 'A first place, a third place and three other entries add 500 Embers, in the Shop too');
     \local_ignite\gifts::$embers = 250;
     check(fuse::current()['balance'] === 800 && shop::data()['balance'] === 800, 'Embers from gift codes are added too');
+    \local_ignite\referrals::$embers = 90;
+    check(fuse::current()['balance'] === 890 && shop::data()['balance'] === 890, 'So are Embers for inviting friends');
+    \local_ignite\referrals::$embers = 0;
     \local_ignite\gifts::$embers = 0;
     check(shop::data('', 'added')['gift'] === ['result' => 'added'], 'The Shop says what became of a gift code');
     $wins = [];

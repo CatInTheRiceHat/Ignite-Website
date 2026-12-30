@@ -5,6 +5,9 @@ export default {
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
+    // Tailwind's own sizes, with two for the top menu: `menu` is where the whole menu fits on one line instead of
+    // behind the phone button, and `bar` is where the search bar fits beside it.
+    screens: { sm: '640px', md: '768px', lg: '1024px', menu: '1160px', xl: '1280px', '2xl': '1536px', bar: '1570px' },
     extend: {
       fontSize: {
         button: ['var(--button-font-size)', { lineHeight: '1.4' }],

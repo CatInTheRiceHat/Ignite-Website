@@ -1,7 +1,6 @@
 <?php
-// Bring a Friend to Campfire against a real Moodle: real lessons, quiz attempts, sign-ups, locks and Shop orders, with made-up
-// people. Never run it on the real Hub. The private site needs tests/moodle/referral-redemption.php copied to
-// local/ignite_avatar/classes/redemption.php, and a database of its own for each part that runs at the same time.
+// Bring a Friend to Campfire against a real Moodle: real sign-ups, sign-ins, teams, locks and Shop orders,
+// with made-up people. Never run it on the real Hub. Parts that run at the same time each need a database of their own.
 // Usage: php tests/moodle-referrals.php PRIVATE_MOODLE_ROOT proof|rewards|race|shop|privacy|signup
 if (PHP_SAPI === 'cli-server') {
     // The sign-up part starts this file as a pretend Google: whoever the test says is signing in, it vouches for.
@@ -30,7 +29,6 @@ foreach (['/user/lib.php', '/course/lib.php', '/mod/quiz/locallib.php', '/lib/co
     require_once $CFG->dirroot . $file;
 }
 
-use local_ignite\referral_proof;
 use local_ignite\referrals;
 use mod_quiz\quiz_attempt;
 
@@ -83,43 +81,44 @@ function verify(stdClass $user): void {
     global $DB;
     $DB->set_field('local_ignite_referral', 'timeverified', time(), ['userid' => $user->id]);
 }
-/** A new friend of $inviter, by default with a proven address and a place in the course. */
-function friend(stdClass $inviter, ?stdClass $course, bool $verified = true, array $change = []): stdClass {
-    global $gen;
+/** Put someone in a Campfire team, the way the button does it. */
+function member(stdClass $user, int $team = 0): stdClass {
+    as_user($user);
+    \local_ignite\houses::set_current((int)array_keys(\local_ignite\houses::available())[$team]);
+    return $user;
+}
+/** A new friend of $inviter, by default with a proven address. */
+function friend(stdClass $inviter, bool $verified = true, array $change = []): stdClass {
     $friend = person($change);
     check(referrals::attribute((int)$friend->id, referrals::code((int)$inviter->id)), "New account {$friend->firstname} is noted for its inviter");
     if ($verified) {
         verify($friend);
     }
-    if ($course) {
-        $gen->enrol_user($friend->id, $course->id, 'student');
-    }
     return $friend;
 }
-/**
- * A course whose first week has a reading, which is done when opened, and quizzes that need 70%. Returns the course, the
- * reading and the quizzes. $pair saves the reading and the last quiz as the pair that counts.
- */
-function course(bool $pair = true, int $quizzes = 1, string $qtype = 'truefalse', array $lesson = []): array {
+/** What Moodle does when someone signs in, except for the browser session. The sign-up part does it with real pages. */
+function sign_in(stdClass $user): void {
+    as_user(get_complete_user_data('id', $user->id));
+    update_user_login_times();
+    \core\di::get(\core\hook\manager::class)->dispatch(new \core_user\hook\after_login_completed());
+}
+/** The same without anybody noticing, for the tests that decide themselves when a friend is looked at. */
+function was_here(stdClass $user): void {
+    global $DB;
+    $DB->set_field('user', 'currentlogin', time(), ['id' => $user->id]);
+}
+/** A course with a reading and a quiz that needs 70%. */
+function course(): array {
     global $gen;
     $course = $gen->create_course(['enablecompletion' => 1, 'numsections' => 2]);
-    $read = $gen->create_module($lesson['module'] ?? 'page', ['course' => $course->id, 'section' => 1, 'completion' => 2, 'completionview' => 1] + ($lesson['set'] ?? []));
-    $made = [];
+    $read = $gen->create_module('page', ['course' => $course->id, 'section' => 1, 'completion' => 2, 'completionview' => 1]);
     $questions = $gen->get_plugin_generator('core_question');
-    for ($i = 0; $i < $quizzes; $i++) {
-        $quiz = $gen->create_module('quiz', ['course' => $course->id, 'section' => 1, 'grade' => 100, 'sumgrades' => 1, 'gradepass' => 70, 'attempts' => 0,
-            'completion' => 2, 'completionusegrade' => 1, 'completionpassgrade' => 1, 'preferredbehaviour' => 'deferredfeedback']);
-        $category = $questions->create_question_category(['contextid' => context_module::instance($quiz->cmid)->id]);
-        quiz_add_quiz_question($questions->create_question($qtype, null, ['category' => $category->id])->id, $quiz);
-        \mod_quiz\quiz_settings::create($quiz->id)->get_grade_calculator()->recompute_quiz_sumgrades();
-        $made[] = $quiz;
-    }
-    if ($pair) {
-        $pairs = referral_proof::pairs() + [(int)$course->id => ['lesson' => (int)$read->cmid, 'quiz' => (int)end($made)->cmid]];
-        $setting = new \local_ignite\admin\referralpairs_setting('local_ignite/referralpairs', 'x', 'x', '{}', PARAM_RAW);
-        check($setting->write_setting(json_encode($pairs)) === '', 'The lesson and quiz of a course are saved after a look at both');
-    }
-    return [get_course($course->id), $read, ...$made];
+    $quiz = $gen->create_module('quiz', ['course' => $course->id, 'section' => 1, 'grade' => 100, 'sumgrades' => 1, 'gradepass' => 70, 'attempts' => 0,
+        'completion' => 2, 'completionusegrade' => 1, 'completionpassgrade' => 1, 'preferredbehaviour' => 'deferredfeedback']);
+    $category = $questions->create_question_category(['contextid' => context_module::instance($quiz->cmid)->id]);
+    quiz_add_quiz_question($questions->create_question('truefalse', null, ['category' => $category->id])->id, $quiz);
+    \mod_quiz\quiz_settings::create($quiz->id)->get_grade_calculator()->recompute_quiz_sumgrades();
+    return [get_course($course->id), $read, $quiz];
 }
 function open_lesson(stdClass $user, stdClass $course, stdClass $lesson): void {
     as_user($user);
@@ -141,7 +140,7 @@ function state(stdClass $user): string {
     return row($user)->state ?? '';
 }
 function embers(stdClass $user): int {
-    return referrals::earned((int)$user->id);
+    return referrals::embers((int)$user->id);
 }
 /** Two processes that do the same kind of thing at the same moment. Gives what each printed. */
 function both(string $what, int $one, int $two): array {
@@ -158,20 +157,6 @@ function both(string $what, int $one, int $two): array {
         return trim($said);
     }, $running);
 }
-/** Everything a friend must do, written straight to Moodle's tables, for the tests that need a hundred of them. The grade comes last and by itself sets things off. */
-function finish_fast(stdClass $user, array $course): void {
-    global $DB;
-    [$site, $read, $quiz] = $course;
-    $now = time();
-    foreach ([[$read->cmid, 1], [$quiz->cmid, 2]] as [$cmid, $done]) {
-        $DB->insert_record('course_modules_completion', (object)['coursemoduleid' => $cmid, 'userid' => $user->id, 'completionstate' => $done, 'timemodified' => $now]);
-    }
-    $usage = $DB->insert_record('question_usages', (object)['contextid' => context_module::instance($quiz->cmid)->id, 'component' => 'mod_quiz', 'preferredbehaviour' => 'deferredfeedback']);
-    $DB->insert_record('quiz_attempts', (object)['quiz' => $quiz->id, 'userid' => $user->id, 'attempt' => 1, 'uniqueid' => $usage, 'layout' => '1,0', 'preview' => 0,
-        'state' => 'finished', 'timestart' => $now, 'timefinish' => $now, 'timemodified' => $now, 'sumgrades' => 1]);
-    grade_update('mod/quiz', $site->id, 'mod', 'quiz', $quiz->id, 0, ['userid' => $user->id, 'rawgrade' => 100]);
-}
-
 as_user(get_admin());
 $PAGE->set_context(context_system::instance());
 $PAGE->set_url('/local/ignite/passport.php');
@@ -180,21 +165,13 @@ $CFG->enablecompletion = 1;
 foreach (['enabled', 'houses', 'passport'] as $name) {
     set_config($name, 1, 'local_ignite');
 }
-set_config('referralpairs', '{}', 'local_ignite');
 set_config('referrals', 0, 'local_ignite');
-$switch = new \local_ignite\admin\referrals_setting('local_ignite/referrals', 'x', 'x', 0);
-set_config('referralstandin', 0, 'local_ignite');
-check($switch->write_setting('1') !== '' && !get_config('local_ignite', 'referrals'), 'The switch cannot be turned on while there is nowhere to use the Embers');
+check(!referrals::on(), 'Switched off, the program does not run');
 set_config('referrals', 1, 'local_ignite');
-check(!referrals::on(), 'Turned on behind the settings page, the program still does not run');
-set_config('referralstandin', 1, 'local_ignite');
-set_config('referrals', 0, 'local_ignite');
-check($switch->write_setting('1') === '' && referrals::on(), 'With somewhere to use them, the switch turns the program on');
-$inviter = person();
+check(referrals::on(), 'The switch turns it on');
+$inviter = member(person());
 
 if ($argv[2] === 'proof') {
-    $main = course();
-    [$course, $read, $quiz] = $main;
     $code = referrals::code((int)$inviter->id);
     check(preg_match('/^[A-Za-z0-9]{24}$/', $code) === 1 && referrals::code((int)$inviter->id) === $code, 'A learner keeps one random code');
     check(referrals::link($code) === $CFG->wwwroot . '/local/ignite/refer.php?ref=' . $code, 'The link has the site’s own address and nothing but the code');
@@ -204,107 +181,96 @@ if ($argv[2] === 'proof') {
     check(!$try($inviter, $code), 'Nobody can invite themselves');
     check(!$try(person(['auth' => 'manual']), $code), 'A staff-made or imported account is no new friend');
     check(!$try(person(), 'nobodyscode'), 'An unknown code is ignored');
-    $staff = person();
+    $loner = person();
+    check(!$try(person(), referrals::code((int)$loner->id)), 'A learner without a Campfire team cannot invite');
+    member($loner);
+    check($try(person(), referrals::code((int)$loner->id)), 'As soon as they have joined one they can');
+    $staff = member(person());
     role_assign($DB->get_field('role', 'id', ['shortname' => 'manager']), $staff->id, context_system::instance());
     check(!$try(person(), referrals::code((int)$staff->id)), 'Staff cannot invite');
     check(!$try(person(), referrals::code((int)get_admin()->id)), 'An administrator cannot invite');
-    $looker = person();
+    $looker = member(person());
     set_config('previewers', (string)$looker->id, 'local_ignite');
     check(!$try(person(), referrals::code((int)$looker->id)), 'An account that only looks round cannot invite');
-    $gone = person(['suspended' => 1]);
+    $gone = member(person());
+    $DB->set_field('user', 'suspended', 1, ['id' => $gone->id]);
     check(!$try(person(), referrals::code((int)$gone->id)), 'A suspended learner cannot invite');
     $same = ['firstname' => $inviter->firstname, 'lastname' => $inviter->lastname, 'email' => $inviter->email];
     check(!$try(person($same), $code), 'The inviter’s own second account, with the same name and address, is refused');
     check(!$try(person(['email' => str_replace('@', '+two@', $inviter->email)] + $same), $code), 'So is one with a tag in the address');
+    $dots = member(person(['email' => "dot.$tag@gmail.com"]));
+    check(!$try(person(['firstname' => $dots->firstname, 'lastname' => $dots->lastname, 'email' => "d.o.t$tag+me@googlemail.com"]), referrals::code((int)$dots->id)), 'and one with other dots in a Gmail address');
     check($try(person(['email' => $inviter->email]), $code), 'A brother or sister with the same family address counts');
     $again = person(['confirmed' => 0]);
     $retry = person(['firstname' => $again->firstname, 'lastname' => $again->lastname, 'email' => $again->email]);
     check($try($again, $code) && $try($retry, $code), 'Someone whose first sign-up was never confirmed can start again');
-    $other = person();
-    $first = friend($inviter, null);
+    $other = member(person());
+    $first = friend($inviter);
     check(!$try($first, referrals::code((int)$other->id)) && (int)row($first)->inviterid === (int)$inviter->id, 'The first inviter stays, whatever code comes later');
     set_config('referrals', 0, 'local_ignite');
     check(!$try(person(), $code), 'With the program off nobody is noted');
     set_config('referrals', 1, 'local_ignite');
 
     // One step at a time.
-    $friend = friend($inviter, $course);
-    check(!referrals::recheck((int)$friend->id) && state($friend) === 'pending', 'Being in the course is not enough');
-    open_lesson($friend, $course, $read);
-    check(state($friend) === 'pending', 'The lesson without the quiz is not enough');
-    (new completion_info($course))->set_module_viewed(get_fast_modinfo($course)->get_cm($quiz->cmid));
-    check(state($friend) === 'pending', 'Opening the quiz is not enough');
-    take_quiz($friend, $quiz, 'False');
-    check(state($friend) === 'pending' && !embers($friend) && !embers($inviter), 'A failed try at a quiz that has to be passed is not enough');
-    take_quiz($friend, $quiz, 'True');
-    check(state($friend) === 'qualified' && embers($friend) === 10 && embers($inviter) === 10, 'A pass after a failed try rewards both, at once');
-    check((int)row($friend)->courseid === (int)$course->id, 'The course it happened in is kept');
-    take_quiz($friend, $quiz, 'True');
-    $DB->delete_records('course_modules_completion', ['userid' => $friend->id]);
-    open_lesson($friend, $course, $read);
-    take_quiz($friend, $quiz, 'True');
+    $friend = friend($inviter, false);
+    check(!referrals::recheck((int)$friend->id) && state($friend) === 'pending', 'An account alone is not enough');
+    verify($friend);
+    check(!referrals::recheck((int)$friend->id), 'Nor is one whose email address is proven but that nobody has signed in to');
+    sign_in($friend);
+    check(state($friend) === 'qualified' && embers($friend) === 10 && embers($inviter) === 10, 'Signing in rewards both, at once');
+    check(!$DB->record_exists('local_ignite_member', ['userid' => $friend->id]) && !enrol_get_users_courses($friend->id), 'without a team or a course');
+    sign_in($friend);
     referrals::tick(time() + 1e6);
-    check(embers($friend) === 10 && embers($inviter) === 10, 'Starting over and doing it all again pays nothing more');
+    check(embers($friend) === 10 && embers($inviter) === 10, 'Signing in again pays nothing more');
+    $early = person();
+    was_here($early);
+    $DB->set_field('user', 'currentlogin', time() - 100, ['id' => $early->id]);
+    check($try($early, $code), 'An account is noted');
+    verify($early);
+    check(!referrals::recheck((int)$early->id), 'A sign-in from before the invitation does not count');
 
-    $reverse = friend($inviter, $course);
-    take_quiz($reverse, $quiz, 'True');
-    check(state($reverse) === 'pending', 'The quiz without the lesson is not enough');
-    open_lesson($reverse, $course, $read);
-    check(state($reverse) === 'qualified' && embers($reverse) === 10, 'The quiz first and the lesson second works as well');
+    // The inviter's team.
+    $moving = member(person());
+    $link = referrals::link(referrals::code((int)$moving->id));
+    $theirs = friend($moving);
+    sign_in($theirs);
+    member($moving, 1);
+    as_user($moving);
+    $shown = referrals::card();
+    check($shown['link'] === $link && $shown['friends'] === '1 friend' && embers($moving) === 10, 'Changing teams changes neither the link nor the friends nor the Embers');
+    $waits = friend($moving);
+    $kept = $DB->get_record('local_ignite_member', ['userid' => $moving->id]);
+    $DB->delete_records('local_ignite_member', ['id' => $kept->id]);
+    sign_in($waits);
+    check(state($waits) === 'pending' && !referrals::inviter(referrals::code((int)$moving->id)), 'An inviter who is in no team any more gets nothing, and their link rests');
+    unset($kept->id);
+    $DB->insert_record('local_ignite_member', $kept);
+    check(referrals::tick(time() + 301) === 1 && state($waits) === 'qualified', 'Back in a team they do');
 
-    // Two courses never add up to one.
-    $second = course();
-    $split = friend($inviter, $course);
-    $gen->enrol_user($split->id, $second[0]->id, 'student');
-    open_lesson($split, $course, $read);
-    take_quiz($split, $second[2], 'True');
-    check(state($split) === 'pending', 'The lesson of one course and the quiz of another do not count together');
-    open_lesson($split, $second[0], $second[1]);
-    check(state($split) === 'qualified' && (int)row($split)->courseid === (int)$second[0]->id, 'Finishing the pair of the second course does');
-    take_quiz($split, $quiz, 'True');
-    check(embers($split) === 10, 'A second finished course pays nothing more');
-
-    // Work that was not the learner's own.
-    $ticked = friend($inviter, $course);
-    take_quiz($ticked, $quiz, 'True');
+    // What each learner sees on the Campfire page.
+    $new = person();
+    as_user($new);
+    check(referrals::card() === null && referrals::join() === ['welcome' => ''] && referrals::nudge() === null, 'Without a team there is no card and no link, only the way to them');
+    as_user($friend);
+    check(referrals::card() === null && str_contains(referrals::join()['welcome'], '10 welcome Embers'), 'A friend without a team is told about the welcome');
+    member($friend);
+    as_user($friend);
+    check(referrals::join() === null && str_contains(referrals::card()['welcome'], '10 welcome Embers') && str_ends_with(referrals::nudge()['url'], '/local/ignite/passport.php#bring-a-friend'), 'In a team they have a card of their own');
     as_user(get_admin());
-    (new completion_info($course))->update_state(get_fast_modinfo($course)->get_cm($read->cmid), COMPLETION_COMPLETE, $ticked->id, true);
-    check(state($ticked) === 'pending', 'A lesson that staff ticked off does not count');
-    $preview = friend($inviter, $course);
-    open_lesson($preview, $course, $read);
-    set_config('referrals', 0, 'local_ignite');
-    $attempt = take_quiz($preview, $quiz, 'True');
-    set_config('referrals', 1, 'local_ignite');
-    $DB->set_field('quiz_attempts', 'preview', 1, ['id' => $attempt]);
-    check(!referrals::recheck((int)$preview->id), 'A practice preview does not count');
-    $DB->set_field('quiz_attempts', 'preview', 0, ['id' => $attempt]);
-    check(referrals::recheck((int)$preview->id), 'The same try as a real one does, also when it was made while the program was off');
+    check(referrals::join() === null && referrals::nudge() === null, 'Staff see none of it');
 
-    // A person grades the quiz days later, signed in as themselves.
-    $essay = course(true, 1, 'essay');
-    $late = friend($inviter, $essay[0]);
-    open_lesson($late, $essay[0], $essay[1]);
-    $id = take_quiz($late, $essay[2], 'My answer');
-    check(state($late) === 'pending', 'A quiz that waits for a grade is not enough');
-    $teacher = person(['auth' => 'manual']);
-    $gen->enrol_user($teacher->id, $essay[0]->id, 'editingteacher');
-    as_user($teacher);
-    $attempt = quiz_attempt::create($id);
-    $usage = question_engine::load_questions_usage_by_activity($attempt->get_uniqueid());
-    $usage->manual_grade(1, 'Well done', $usage->get_question_max_mark(1), FORMAT_HTML);
-    question_engine::save_questions_usage_by_activity($usage);
-    $DB->set_field('quiz_attempts', 'sumgrades', $usage->get_total_mark(), ['id' => $id]);
-    $attempt->get_quizobj()->get_grade_calculator()->recompute_final_grade((int)$late->id);
-    check(state($late) === 'qualified' && embers($late) === 10 && !row($teacher) && !embers($teacher), 'A late grade rewards the learner it is for, and not the teacher who gave it');
+    // One email address for a crowd of friends.
+    $family = [];
+    foreach (range(1, 4) as $i) {
+        $family[] = $one = friend($inviter, true, ['email' => $i === 1 ? "fam.ily$tag@gmail.com" : "family$tag+$i@gmail.com"]);
+        sign_in($one);
+    }
+    check(array_map('state', $family) === ['qualified', 'qualified', 'qualified', 'pending'], 'Three friends can share an email address, a fourth does not count');
+    $cousin = friend($other, true, ['email' => "family$tag@gmail.com"]);
+    sign_in($cousin);
+    check(state($cousin) === 'qualified', 'For another inviter it counts from the start');
 
     // Whose email address it is.
-    $ready = static function(array $change = []) use ($inviter, $course, $read, $quiz): stdClass {
-        $friend = friend($inviter, $course, false, $change);
-        open_lesson($friend, $course, $read);
-        take_quiz($friend, $quiz, 'True');
-        check(state($friend) === 'pending', 'A confirmed account whose address nobody has checked stays pending');
-        return $friend;
-    };
     $issuer = static fn(int $confirm): int => (int)$DB->insert_record('oauth2_issuer', (object)['name' => 'Pretend', 'image' => '', 'baseurl' => '', 'clientid' => 'x', 'clientsecret' => 'x',
         'loginscopes' => 'openid', 'loginscopesoffline' => 'openid', 'loginparams' => '', 'loginparamsoffline' => '', 'alloweddomains' => '', 'enabled' => 1,
         'showonloginpage' => 1, 'basicauth' => 0, 'sortorder' => 0, 'requireconfirmation' => $confirm, 'servicetype' => '', 'loginpagename' => 'Pretend',
@@ -312,7 +278,9 @@ if ($argv[2] === 'proof') {
     $join = static fn(stdClass $user, int $issuer, string $email) => $DB->insert_record('auth_oauth2_linked_login', (object)['userid' => $user->id, 'issuerid' => $issuer,
         'username' => $email, 'email' => $email, 'confirmtoken' => '', 'confirmtokenexpires' => 0, 'timecreated' => time(), 'timemodified' => time(), 'usermodified' => 0]);
     [$trusted, $asks] = [$issuer(0), $issuer(1)];
-    $instant = $ready();
+    $instant = friend($inviter, false);
+    sign_in($instant);
+    check(state($instant) === 'pending', 'A confirmed account whose address nobody has checked stays pending');
     $join($instant, $trusted, 'someone-else@example.invalid');
     check(!referrals::recheck((int)$instant->id), 'A provider that vouches for another address proves nothing');
     $join($instant, $asks, $instant->email);
@@ -323,97 +291,63 @@ if ($argv[2] === 'proof') {
     // Required details, and policies.
     $field = $gen->create_custom_profile_field(['datatype' => 'text', 'shortname' => 'refschool' . $tag, 'name' => 'School', 'required' => 1, 'signup' => 1, 'visible' => 2, 'locked' => 1]);
     set_config('askdetails', 1, 'local_ignite_signup');
-    $owing = friend($inviter, $course);
-    open_lesson($owing, $course, $read);
-    take_quiz($owing, $quiz, 'True');
+    $owing = friend($inviter);
+    sign_in($owing);
     check(state($owing) === 'pending', 'With a required question unanswered it stays pending');
     $DB->insert_record('user_info_data', (object)['userid' => $owing->id, 'fieldid' => $field->id, 'data' => 'Lincoln High', 'dataformat' => 0]);
     \core\event\user_updated::create_from_userid((int)$owing->id)->trigger();
     check(state($owing) === 'qualified', 'Answering it finishes the referral');
     set_config('askdetails', 0, 'local_ignite_signup');
     $DB->delete_records('user_info_field', ['id' => $field->id]);
+    set_config('sitepolicy', 'https://example.invalid/policy');
+    $reading = friend($inviter, true, ['policyagreed' => 0]);
+    sign_in($reading);
+    check(state($reading) === 'pending', 'So it does until the site’s policy is agreed to');
+    $DB->set_field('user', 'policyagreed', 1, ['id' => $reading->id]);
+    check(referrals::tick(time()) === 1 && state($reading) === 'qualified', 'The next run of the task notices that it was');
+    set_config('sitepolicy', '');
 
     // Accounts that change on the way.
-    $paused = friend($inviter, $course);
-    open_lesson($paused, $course, $read);
+    $paused = friend($inviter);
     $DB->set_field('user', 'suspended', 1, ['id' => $inviter->id]);
-    take_quiz($paused, $quiz, 'True');
+    sign_in($paused);
     check(state($paused) === 'pending', 'While the inviter is suspended nothing is given');
     $DB->set_field('user', 'suspended', 0, ['id' => $inviter->id]);
-    check(referrals::tick(time() + 301) === 1 && state($paused) === 'qualified', 'The task finds it afterwards');
-    $promoted = friend($inviter, $course);
-    $gen->enrol_user($promoted->id, $second[0]->id, 'editingteacher');
-    open_lesson($promoted, $course, $read);
-    take_quiz($promoted, $quiz, 'True');
+    check(referrals::tick(time()) === 1 && state($paused) === 'qualified', 'The task finds it afterwards');
+    $promoted = friend($inviter);
+    $gen->enrol_user($promoted->id, $gen->create_course()->id, 'editingteacher');
+    sign_in($promoted);
     check(state($promoted) === 'pending', 'Someone who teaches a course is no new learner');
     // Of the two accounts one person made above, only one counts.
     foreach ([$again, $retry] as $twin) {
         $DB->set_field('user', 'confirmed', 1, ['id' => $twin->id]);
         verify($twin);
-        $gen->enrol_user($twin->id, $course->id, 'student');
     }
-    open_lesson($retry, $course, $read);
-    take_quiz($retry, $quiz, 'True');
-    open_lesson($again, $course, $read);
-    take_quiz($again, $quiz, 'True');
+    sign_in($retry);
+    sign_in($again);
     check([state($again), state($retry)] === ['qualified', 'pending'], 'Of two accounts one person made, one counts');
 
-    // Which lesson and quiz.
-    $two = course(false, 2);
-    check(referral_proof::pair($two[0]) === null, 'A first week with two quizzes is not guessed at');
-    $waiting = friend($inviter, $two[0]);
-    open_lesson($waiting, $two[0], $two[1]);
-    take_quiz($waiting, $two[3], 'True');
-    check(state($waiting) === 'pending', 'Friends in such a course stay pending');
-    $setting = new \local_ignite\admin\referralpairs_setting('local_ignite/referralpairs', 'x', 'x', '{}', PARAM_RAW);
-    $kept = get_config('local_ignite', 'referralpairs');
-    foreach (['not JSON' => '{', 'a quiz of another course' => [(int)$two[1]->cmid, (int)$quiz->cmid], 'two quizzes' => [(int)$two[2]->cmid, (int)$two[3]->cmid],
-            'an activity that does not exist' => [(int)$two[1]->cmid, 99999999]] as $what => $pair) {
-        $json = is_string($pair) ? $pair : json_encode([$two[0]->id => ['lesson' => $pair[0], 'quiz' => $pair[1]]]);
-        check($setting->write_setting($json) !== '' && get_config('local_ignite', 'referralpairs') === $kept, "The setting refuses $what");
-    }
-    check($setting->write_setting(json_encode(referral_proof::pairs() + [$two[0]->id => ['lesson' => (int)$two[1]->cmid, 'quiz' => (int)$two[3]->cmid]])) === '',
-        'An administrator can say which two are meant');
-    check(referrals::tick(time() + 301) === 1 && state($waiting) === 'qualified', 'Friends who were waiting for that are found by the task');
-    check(referral_proof::pair(course(false)[0]) === null, 'A lesson that only has to be opened needs an administrator’s word');
-    $plain = course(false, 1, 'truefalse', ['module' => 'assign', 'set' => ['completionview' => 0, 'completionsubmit' => 1]]);
-    $found = referral_proof::pair($plain[0]);
-    check($found && (int)$found[0]->id === (int)$plain[1]->cmid && (int)$found[1]->id === (int)$plain[2]->cmid, 'A course that leaves no doubt needs no setting');
-    $tick = $gen->create_module('page', ['course' => $plain[0]->id, 'section' => 1, 'completion' => 1]);
-    check($setting->write_setting(json_encode([$plain[0]->id => ['lesson' => (int)$tick->cmid, 'quiz' => (int)$plain[2]->cmid]])) !== '', 'A lesson the learner ticks off by hand is refused');
-    check(count(array_filter(referral_proof::review(), static fn(string $line): bool => str_contains($line, 'course ' . $course->id . ' '))) === 1, 'The setup page says what each course uses');
-
-    // Grades that change in bulk send no event, only Moodle's hook.
-    $bulk = friend($inviter, $course);
-    take_quiz($bulk, $quiz, 'True');
-    as_user(get_admin());
-    $cm = get_fast_modinfo($course)->get_cm($read->cmid);
-    $DB->insert_record('course_modules_viewed', (object)['coursemoduleid' => $read->cmid, 'userid' => $bulk->id, 'timecreated' => time()]);
-    (new completion_info($course))->update_state($cm, COMPLETION_COMPLETE, $bulk->id, false, true);
-    check(state($bulk) === 'qualified', 'A completion changed in bulk is noticed');
-
     // Nothing is given for a change that has not been saved for good.
-    $inside = friend($inviter, $course);
-    open_lesson($inside, $course, $read);
+    $inside = friend($inviter);
     $transaction = $DB->start_delegated_transaction();
-    take_quiz($inside, $quiz, 'True');
+    was_here($inside);
+    referrals::look((int)$inside->id);
     check(state($inside) === 'pending', 'Inside an open transaction nothing is given yet');
     $transaction->allow_commit();
-    check(state($inside) === 'qualified', 'Once it is saved, it is');
-    $many = [friend($inviter, null), friend($inviter, null), friend($inviter, null)];
+    check(referrals::tick(time()) === 1 && state($inside) === 'qualified', 'Once it is saved, the next run of the task gives it');
+    $many = [friend($inviter), friend($inviter), friend($inviter)];
     $DB->set_field('local_ignite_referral', 'timenext', 1, ['state' => 'pending']);
     referrals::tick(time(), 2);
     check($DB->count_records_select('local_ignite_referral', "state = 'pending' AND timenext > 1") === 2, 'The task looks at a limited number at a time');
 }
 
 if ($argv[2] === 'rewards') {
-    $main = course();
-    $more = static function(int $to) use ($inviter, $main, $DB): void {
+    $more = static function(int $to) use ($inviter, $DB): void {
         while ($DB->count_records('local_ignite_referral', ['inviterid' => $inviter->id, 'state' => 'qualified']) < $to) {
             ob_start();
-            $friend = friend($inviter, $main[0]);
+            $friend = friend($inviter);
             ob_end_clean();
-            finish_fast($friend, $main);
+            sign_in($friend);
             if (state($friend) !== 'qualified' || embers($friend) !== 10) {
                 throw new RuntimeException('FAIL A friend did not qualify with 10 Embers');
             }
@@ -431,16 +365,16 @@ if ($argv[2] === 'rewards') {
         return referrals::card();
     };
     $shown = $card();
-    check([$shown['friends'], $shown['total'], $shown['won'], $shown['progress']] === ['0 friends', '0 Embers earned from milestones', '', '0 of 1 friend · 1 more for 10 Embers.'], 'The card starts at nothing');
+    check([$shown['friends'], $shown['total'], $shown['won'], $shown['progress']] === ['0 friends', '0', '', '0 of 1 friend · 1 more for 10 Embers.'], 'The card starts at nothing');
     foreach ([1, 2, 3, 4, 5, 9, 10, 11, 24, 25, 26, 49, 50, 51, 99, 100, 101] as $count) {
         $more($count);
         check(embers($inviter) === $expected($count), "$count friends give the inviter {$expected($count)} Embers");
         $shown = $card();
         if ($count === 4) {
-            check($shown['progress'] === '4 of 5 friends · 1 more for 50 Embers.' && str_starts_with($shown['total'], '40 '), 'At four the card says how far five is');
+            check($shown['progress'] === '4 of 5 friends · 1 more for 50 Embers.' && $shown['total'] === '40', 'At four the card says how far five is');
         }
         if ($count === 5) {
-            check($shown['won'] === 'You earned 50 Embers!' && str_starts_with($shown['total'], '90 ') && str_starts_with($shown['progress'], '5 of 10 friends'), 'At five it congratulates, shows 90 and points to ten');
+            check($shown['won'] === 'You earned 50 Embers!' && $shown['total'] === '90' && str_starts_with($shown['progress'], '5 of 10 friends'), 'At five it congratulates, shows 90 and points to ten');
             check($card()['won'] === '', 'It congratulates once');
             check((int)$DB->get_field_sql('SELECT SUM(g.embers) FROM {local_ignite_refgrant} g JOIN {local_ignite_referral} r ON r.userid = g.userid WHERE r.inviterid = ?', [$inviter->id]) === 50,
                 'The five friends have 50 between them');
@@ -456,42 +390,39 @@ if ($argv[2] === 'rewards') {
             $late = person();
             ob_end_clean();
             check(!referrals::attribute((int)$late->id, referrals::code((int)$inviter->id)) && referrals::card() === null, 'Switched off, it notes nobody and shows no card');
-            check(embers($inviter) === 90 && referrals::remaining((int)$inviter->id) === 90, 'Switched off, what was earned stays');
+            check(embers($inviter) === 90 && referrals::embers((int)$inviter->id) === 90, 'Switched off, what was earned stays');
             set_config('referrals', 1, 'local_ignite');
             check(embers($inviter) === 90 && $card()['friends'] === '5 friends', 'Switched on again, it goes on from there and pays nothing twice');
         }
     }
-    check($shown['progress'] === 'All rewards earned' && $shown['burnt'] == $shown['bombs'] && $shown['friends'] === '101 friends' && str_starts_with($shown['total'], '1,940 '), 'Past a hundred it keeps counting and all rewards are earned');
+    check($shown['progress'] === 'All rewards earned' && $shown['burnt'] == $shown['bombs'] && $shown['friends'] === '101 friends' && $shown['total'] === '1,940', 'Past a hundred it keeps counting and all rewards are earned');
     check($DB->count_records('local_ignite_refgrant', ['userid' => $inviter->id]) === 7, 'Seven milestones, seven grants');
-    set_user_preference('local_ignite_referralspent', 440, $inviter);
     $shown = $card();
-    check(str_starts_with($shown['total'], '1,940 ') && $shown['remaining'] === '1,500', 'What was earned and what is left are two numbers');
     // The page of the card itself, for this learner.
     $html = $OUTPUT->render_from_template('local_ignite/bring_friend', $shown);
     check(substr_count($html, 'is-reached') === 7 && !str_contains($html, '@example.invalid') && !str_contains($html, 'Test2'), 'The card names nobody');
 
     // Staff who sign in as a learner do not use up the congratulations, and staff have no card of their own.
-    $other = person();
+    $other = member(person());
     as_user(get_admin());
     check(referrals::card() === null, 'Staff have no card');
 
     // From two to five at once: the grants of three and five were never written, as after a restore.
     foreach (range(1, 2) as $i) {
-        finish_fast(friend($other, $main[0]), $main);
+        sign_in(friend($other));
     }
     check(embers($other) === 10, 'Two friends give 10');
-    $batch = [friend($other, $main[0], false), friend($other, $main[0], false), friend($other, $main[0], false)];
-    array_map(static fn(stdClass $friend) => finish_fast($friend, $main), $batch);
+    $batch = [friend($other, false), friend($other, false), friend($other, false)];
+    array_map('sign_in', $batch);
     check(embers($other) === 10, 'Three more wait for their addresses to be proven');
     array_map('verify', $batch);
     $before = embers($other);
     check(referrals::tick(time() + 301) === 3 && embers($other) - $before === 80, 'From two to five in one run gives exactly 80 more');
 
     // Something fails half way: nothing of it stays, and the next try gives everything.
-    $third = person();
-    $friend = friend($third, $main[0], false);
-    finish_fast($friend, $main);
-    verify($friend);
+    $third = member(person());
+    $friend = friend($third);
+    was_here($friend);
     $block = $DB->insert_record('local_ignite_refgrant', (object)['userid' => $third->id, 'friends' => 1, 'embers' => 0, 'timecreated' => 0]);
     $DB->execute('ALTER TABLE {local_ignite_refgrant} ADD CONSTRAINT refteststop CHECK (friends <> 0 OR userid <> ' . (int)$friend->id . ')');
     try {
@@ -507,21 +438,19 @@ if ($argv[2] === 'rewards') {
     check(!referrals::recheck((int)$friend->id) && embers($third) === 10, 'And the one after that nothing');
     // What was given keeps its worth, and XP, teams and badges never move.
     $DB->set_field('local_ignite_refgrant', 'embers', 7, ['userid' => $third->id, 'friends' => 1]);
-    finish_fast(friend($third, $main[0]), $main);
+    sign_in(friend($third));
     check(embers($third) === 7, 'What a milestone was worth on its day stays as it is');
-    check(!$DB->count_records('local_ignite_xp', ['userid' => $inviter->id]) && !$DB->count_records('local_ignite_member') && !$DB->count_records('badge_issued'), 'No XP, team or badge comes of it');
+    check(!$DB->count_records('local_ignite_xp', ['userid' => $inviter->id]) && $DB->count_records('local_ignite_member') === 3 && !$DB->count_records('badge_issued'), 'No XP, team or badge comes of it');
 }
 
 if ($argv[2] === 'race') {
-    $main = course();
-    $prepare = static function(stdClass $inviter) use ($main): stdClass {
-        $friend = friend($inviter, $main[0], false);
-        finish_fast($friend, $main);
-        verify($friend);
+    $prepare = static function(stdClass $inviter): stdClass {
+        $friend = friend($inviter);
+        was_here($friend);
         return $friend;
     };
     foreach (range(1, 5) as $round) {
-        $inviter = person();
+        $inviter = member(person());
         foreach (range(1, 4) as $i) {
             referrals::recheck((int)$prepare($inviter)->id);
         }
@@ -547,48 +476,51 @@ if ($argv[2] === 'shop') {
     }
     $main = course();
     foreach (range(1, 5) as $i) {
-        finish_fast(friend($inviter, $main[0]), $main);
+        sign_in(friend($inviter));
     }
     $gift = static fn(int $embers) => $DB->insert_record('local_ignite_gift', (object)['txn' => 'TEST' . random_string(10), 'cents' => $embers * 10, 'embers' => $embers, 'wants' => 1, 'state' => 'paid',
         'redeemedby' => $inviter->id, 'timeredeemed' => time(), 'timecreated' => time(), 'timemodified' => time()]);
-    $gift(450);
+    $gift(400);
     as_user($inviter);
+    $balance = static fn(): int => \local_ignite\fuse::current()['balance'];
     $address = ['name' => 'Test Person', 'line1' => '1 Test Street', 'line2' => '', 'city' => 'Testville', 'region' => 'CA', 'postcode' => '90000', 'country' => 'US'];
     $tote = \local_ignite\shop::basket(['tote' => 1]);
-    check(\local_ignite\fuse::current()['balance'] === 450 && referrals::remaining((int)$inviter->id) === 90, '450 ordinary Embers and 90 from friends stay apart');
-    check(\local_ignite\shop::total($tote) === 500 && \local_ignite\shop::problem($tote) === 'toomuch', 'The basket does not reach 500 with both together');
-    check(\local_ignite\shop::place($tote, $address) === 'toomuch' && !$DB->count_records('local_ignite_order'), 'Nor does the checkout, which makes no order');
-    check(\local_ignite\shop::data()['balance'] === 450, 'The Shop page counts 450 too');
-    $gift(50);
-    check(\local_ignite\shop::problem($tote) === '' && \local_ignite\shop::place($tote, $address) === '', 'With 500 ordinary Embers the order goes through');
-    check(\local_ignite\fuse::current()['balance'] === 0 && referrals::remaining((int)$inviter->id) === 90, 'It uses the ordinary ones only');
+    check($balance() === 490 && \local_ignite\shop::data()['balance'] === 490, '400 Embers and 90 from friends are one count of 490, on Home and in the Shop');
+    check(\local_ignite\shop::total($tote) === 500 && \local_ignite\shop::problem($tote) === 'toomuch', 'That is too little for a prize of 500');
+    check(\local_ignite\shop::place($tote, $address) === 'toomuch' && !$DB->count_records('local_ignite_order'), 'also at the checkout, which makes no order');
+    $gift(10);
+    check(\local_ignite\shop::problem($tote) === '' && \local_ignite\shop::place($tote, $address) === '', 'With 500 in all the order goes through');
+    check($balance() === 0 && \local_ignite\shop::place($tote, $address) !== '' && $DB->count_records('local_ignite_order') === 1, 'They are used once: nothing is left for a second one');
+    check(referrals::card()['total'] === '90', 'The card still says how many came from friends');
+    set_config('referrals', 0, 'local_ignite');
     $order = $DB->get_record('local_ignite_order', ['userid' => $inviter->id], '*', MUST_EXIST);
     as_user(get_admin());
     \local_ignite\shop::cancel((int)$order->id);
     as_user($inviter);
-    check(\local_ignite\fuse::current()['balance'] === 500 && referrals::remaining((int)$inviter->id) === 90, 'A cancelled order gives back its 500 and nothing else');
-    set_user_preference('local_ignite_referralspent', 60, $inviter);
-    check(\local_ignite\fuse::current()['balance'] === 500 && referrals::remaining((int)$inviter->id) === 30 && embers($inviter) === 90, 'Using some for Sol leaves the Shop’s count alone');
+    check($balance() === 500, 'A cancelled order gives all 500 back, also with the program switched off');
+    set_config('referrals', 1, 'local_ignite');
     // Ordinary rewards for the same lesson and quiz are what they were.
     set_config('xpstart', 1, 'local_ignite');
-    [$with, $without] = [friend($inviter, $main[0]), person()];
-    $gen->enrol_user($without->id, $main[0]->id, 'student');
+    [$with, $without] = [friend($inviter), person()];
     foreach ([$with, $without] as $learner) {
+        $gen->enrol_user($learner->id, $main[0]->id, 'student');
+        sign_in($learner);
         open_lesson($learner, $main[0], $main[1]);
         take_quiz($learner, $main[2], 'True');
     }
     $xp = static fn(stdClass $user): array => $DB->get_records_menu('local_ignite_xp', ['userid' => $user->id], 'cmid', 'cmid, regularxp');
     check(state($with) === 'qualified' && $xp($with) && $xp($with) === $xp($without), 'An invited learner earns the same XP as anyone');
     as_user($with);
-    check(\local_ignite\fuse::current()['balance'] === 0, 'The welcome Embers are not in the Shop’s count either');
+    check($balance() === 10, 'The welcome Embers of a new friend count too');
+    as_user($without);
+    check($balance() === 0, 'and nobody else gets any');
     check(!$DB->count_records_select('local_ignite_gift', "txn NOT LIKE 'TEST%'"), 'No gift code was made');
 }
 
 if ($argv[2] === 'privacy') {
-    $main = course();
-    [$one, $two, $three] = [friend($inviter, $main[0]), friend($inviter, $main[0]), friend($inviter, $main[0])];
-    finish_fast($one, $main);
-    finish_fast($two, $main);
+    [$one, $two, $three] = [friend($inviter), friend($inviter), friend($inviter)];
+    sign_in($one);
+    sign_in($two);
     as_user($inviter);
     referrals::card();
     $context = context_user::instance($inviter->id);
@@ -622,8 +554,8 @@ if ($argv[2] === 'privacy') {
     delete_user($DB->get_record('user', ['id' => $three->id]));
     check(referrals::card()['waiting'] === '0 pending', 'A friend deleted while pending is gone from the count');
     $code = referrals::code((int)$inviter->id);
-    $last = friend($inviter, $main[0], false);
-    finish_fast($last, $main);
+    $last = friend($inviter, false);
+    sign_in($last);
     as_user(get_admin());
     \local_ignite\privacy\provider::erase_user((int)$inviter->id);
     check(!referrals::has((int)$inviter->id) && embers($two) === 10 && (int)row($two)->inviterid === 0, 'An erased inviter leaves nothing, and the friends keep their welcome');
@@ -718,7 +650,7 @@ if ($argv[2] === 'signup') {
     };
     $confirm = static fn(Closure $visit, stdClass $user) => $visit('/login/confirm.php?data=' . $user->secret . '/' . rawurlencode($user->username));
     $code = referrals::code((int)$inviter->id);
-    $second = person();
+    $second = member(person());
 
     // The link itself.
     $visit = $browser();
@@ -740,6 +672,7 @@ if ($argv[2] === 'signup') {
     check(!row($new)->timeverified, 'A wrong confirmation link proves nothing');
     $confirm($browser(), $new);
     check((bool)row($new)->timeverified && $DB->get_field('user', 'confirmed', ['id' => $new->id]), 'The link in the email, opened on another device, proves the address');
+    check(state($new) === 'qualified' && embers($new) === 10 && embers($inviter) === 10, 'and signs the friend in, which is all it takes: both have their Embers at once');
     $next = $register($visit);
     check(!row($next), 'The next account made in the same browser was not invited');
 
@@ -816,17 +749,19 @@ if ($argv[2] === 'signup') {
     $browser()('/auth/oauth2/confirm-account.php?' . http_build_query(['token' => $microsoft->secret, 'username' => $microsoft->username]));
     check((bool)row($microsoft)->timeverified, 'The link in that email proves the address');
 
-    // All the way: the friends finish the lesson and the quiz.
-    $main = course();
-    foreach (['by email' => $new, 'with Google' => $google, 'by email with Microsoft' => $microsoft, 'without a proven address' => $instant] as $how => $friend) {
-        $friend = $DB->get_record('user', ['id' => $friend->id]);
-        $DB->set_field('user', 'policyagreed', 1, ['id' => $friend->id]);
-        $gen->enrol_user($friend->id, $main[0]->id, 'student');
-        open_lesson($friend, $main[0], $main[1]);
-        take_quiz($friend, $main[2], 'True');
-        check(state($friend) === ($friend->id === $instant->id ? 'pending' : 'qualified'), "A friend who signed up $how " . ($friend->id === $instant->id ? 'stays pending' : 'qualifies'));
-    }
-    check(embers($inviter) === 40, 'Three friends give the inviter 40 Embers');
+    // All the way to the reward.
+    check(state($google) === 'qualified' && embers($google) === 10, 'The friend who came with Google has qualified by signing in');
+    check(state($microsoft) === 'pending', 'The one with Microsoft has not signed in since the email');
+    $visit = $browser();
+    $with($visit, 'microsoft', $who('mia'));
+    check(state($microsoft) === 'qualified', 'and qualifies by doing so');
+    preg_match('/name="logintoken" value="(\w+)"/', ($visit = $browser())('/login/index.php')->body, $token);
+    $visit('/login/index.php', ['username' => $instant->username, 'password' => 'FixtureOnly!4829aZ', 'logintoken' => $token[1] ?? '']);
+    check($DB->get_field('user', 'currentlogin', ['id' => $instant->id]) > 0 && state($instant) === 'pending', 'Signing in to an account without a proven address is not enough');
+    preg_match('/name="logintoken" value="(\w+)"/', ($visit = $browser())('/login/index.php')->body, $token);
+    $visit('/login/index.php', ['username' => $helped->username, 'password' => 'FixtureOnly!4829aZ', 'logintoken' => $token[1] ?? '']);
+    check(state($helped) === 'qualified', 'The normal sign-in page counts as well');
+    check(embers($inviter) === 40, 'Four friends give the inviter 40 Embers');
 
     // Staff who once opened a link and then import accounts invite nobody.
     as_user(get_admin());

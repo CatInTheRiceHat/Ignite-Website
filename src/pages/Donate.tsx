@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import DonationModal from '../components/donate/DonationModal';
 import ThermometerJourney from '../components/thermometer/ThermometerJourney';
 import { tierLooks } from '../components/thermometer/tiers';
@@ -17,7 +18,13 @@ const descriptions = [
 ];
 
 export default function Donate() {
-  const [donating, setDonating] = useState<number | null>(null);
+  // An amount in the top menu's dark bar leads to /donate?amount=10, which opens the window on that amount.
+  const [params, setParams] = useSearchParams();
+  const [donating, setDonating] = useState<number | null>(() => DONATION_AMOUNTS.find((amount) => String(amount) === params.get('amount')) ?? null);
+  const close = () => {
+    setDonating(null);
+    if (params.has('amount')) setParams({}, { replace: true, preventScrollReset: true });
+  };
   const donateNow = (className = '') => <button type="button" className={`sponsors-meeting-button ${className}`} onClick={() => setDonating(USUAL_AMOUNT)}>
     Donate Now <RedirectArrow size={18} />
   </button>;
@@ -49,6 +56,6 @@ export default function Donate() {
         <button type="button" className="sponsors-meeting-button donate-tier-button" tabIndex={visible ? 0 : -1} style={{ pointerEvents: visible ? 'auto' : 'none' }} aria-label={`Donate ${formatDollars(DONATION_AMOUNTS[index])}, ${tierLooks[index].name} Tier`} onClick={() => setDonating(DONATION_AMOUNTS[index])}>Donate {formatDollars(DONATION_AMOUNTS[index])}</button>
       </>}
     />
-    {donating !== null && <DonationModal amount={donating} onClose={() => setDonating(null)} />}
+    {donating !== null && <DonationModal amount={donating} onClose={close} />}
   </>;
 }

@@ -48,6 +48,15 @@ $string['step_sol_text'] = 'Your profile picture can be a Sol in any hat you lik
 // A note staff left for one person.
 $string['stop_alt'] = 'Sol sighing and holding up a stop sign';
 $string['stop_close'] = 'Got It';
+// The announcement about inviting friends.
+$string['news_member'] = 'You have your own invite link now! When a new friend uses it to make an account and signs in, they get {$a->welcome} Embers. '
+    . 'You get {$a->first} Embers for your first friend, and more as you bring more.';
+$string['news_member_go'] = 'Get My Invite Link';
+$string['news_noteam'] = 'Join a Campfire team to get your own invite link. When a new friend uses it to make an account and signs in, they get {$a->welcome} Embers. '
+    . 'You get {$a->first} Embers for your first friend, and more as you bring more.';
+$string['news_noteam_go'] = 'Pick a Campfire';
+$string['news_close'] = 'Close';
 $string['privacy:done'] = 'Whether the person has finished or skipped the welcome screen and tour.';
 $string['privacy:number'] = 'The person’s member number, which is their place in the order accounts were made.';
+$string['privacy:news'] = 'The last announcement on Home that the person has closed.';
 $string['privacy:stop'] = 'A note from Ignite staff that pops up on the person’s Home until they close it.';

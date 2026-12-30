@@ -5,7 +5,7 @@ namespace local_ignite\task;
 
 defined('MOODLE_INTERNAL') || die();
 
-/** Every five minutes: look again at invited friends whose grade came late or whose last step was missed. */
+/** Every five minutes: look again at invited friends whose last step was missed. */
 final class referrals extends \core\task\scheduled_task {
     public function get_name(): string {
         return get_string('referral_task', 'local_ignite');

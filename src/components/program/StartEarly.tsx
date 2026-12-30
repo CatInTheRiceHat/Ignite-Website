@@ -21,7 +21,7 @@ export default function StartEarly() {
             <img src={step.art} alt="" loading="lazy" className="mx-auto h-36 w-36 object-contain drop-shadow-[0_6px_10px_rgb(0_0_0/0.5)] -translate-y-2 lg:h-[15vw] lg:w-[15vw] lg:-translate-y-[1vw]" />
             <div className="relative mt-3 lg:mt-[0.8vw]">
               {i < steps.length - 1 && <span aria-hidden="true" className="absolute left-1/2 top-1/2 hidden h-1 w-[calc(100%+1rem)] -translate-y-1/2 bg-[#FFE6CC] md:block lg:w-[calc(100%+2vw)]" />}
-              <p className="relative mx-auto w-fit whitespace-nowrap rounded-full bg-[#FFE6CC] px-5 py-2 text-lg font-bold text-[var(--text-charcoal)] [text-shadow:none] md:px-3 md:text-base lg:px-[1.5vw] lg:py-[0.5vw] lg:text-[max(1.125rem,1.45vw)]/[1.4]">{step.when}</p>
+              <p className="relative mx-auto w-fit whitespace-nowrap [html:not([lang=en])_&]:whitespace-normal rounded-full bg-[#FFE6CC] px-5 py-2 text-lg font-bold text-[var(--text-charcoal)] [text-shadow:none] md:px-3 md:text-base lg:px-[1.5vw] lg:py-[0.5vw] lg:text-[max(1.125rem,1.45vw)]/[1.4]">{step.when}</p>
             </div>
             <h3 className="mt-3 text-balance text-2xl text-white lg:mt-[0.9vw] lg:text-[max(1.375rem,1.8vw)]/[1.3]">{step.title}</h3>
             <p className="mx-auto mt-1 max-w-sm text-balance text-lg/normal font-semibold lg:max-w-none lg:text-[max(1.125rem,1.35vw)]/[1.45]">{step.text}</p>

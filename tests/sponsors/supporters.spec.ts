@@ -45,10 +45,10 @@ test('the wall has its own place in the menu, on one line and inside the screen,
   await page.goto('/about');
   const menu = page.getByRole('navigation', { name: 'Main navigation' });
   const link = menu.getByRole('link', { name: 'Supporters', exact: true });
-  if (page.viewportSize()!.width < 1024) await menu.getByRole('button', { name: 'Open menu' }).click();
-  else for (const width of [1024, 1100, 1279, 1280, 1366, 1512, 1920]) {
+  if (page.viewportSize()!.width < 1160) await menu.getByRole('button', { name: 'Open menu' }).click();
+  else for (const width of [1160, 1279, 1280, 1366, 1420, 1512, 1570, 1920]) {
     await page.setViewportSize({ width, height: 800 });
-    const items = await menu.locator('#navigation-links > ul > li, #navigation-links > a, a[aria-label="Ignite home"]').evaluateAll((all) => all.map((item) => item.getBoundingClientRect()).map(({ left, right, height }) => ({ left, right, height })).sort((a, b) => a.left - b.left));
+    const items = await menu.locator('#navigation-links > ul > li, #navigation-links [data-site-search], #navigation-links > a, a[aria-label="Ignite home"]').evaluateAll((all) => all.map((item) => item.getBoundingClientRect()).map(({ left, right, height }) => ({ left, right, height })).sort((a, b) => a.left - b.left));
     items.forEach((item, index) => {
       expect(item.height, `one line at ${width}`).toBeLessThan(60);
       if (index) expect(item.left, `no overlap at ${width}`).toBeGreaterThanOrEqual(items[index - 1].right);

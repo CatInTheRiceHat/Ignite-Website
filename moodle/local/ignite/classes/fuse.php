@@ -305,6 +305,9 @@ final class fuse {
         // Embers someone gave them: every gift code the learner has redeemed.
         $balance += gifts::embers($userid);
 
+        // Embers for inviting friends, and the welcome of someone a friend brought.
+        $balance += referrals::embers($userid);
+
         // Embers cashed in at the Shop are gone from the count; a cancelled package gives its own back.
         $balance = max(0, $balance - shop::spent(shop::orders($userid)));
 

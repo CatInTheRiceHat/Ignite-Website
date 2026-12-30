@@ -32,6 +32,17 @@ namespace core_course\external {
     }
 }
 namespace local_ignite {
+    /** Stands in for inviting friends, whose own checks are in ignite-referrals.php. */
+    final class referrals {
+        public const WELCOME = 10;
+        public const MILESTONES = [1 => 10, 3 => 30];
+        public static bool $on = false;
+        public static array $learners = [];
+        public static array $members = [];
+        public static function on(): bool { return self::$on; }
+        public static function eligible(\stdClass $user): bool { return in_array((int)$user->id, self::$learners, true); }
+        public static function invites(\stdClass $user): bool { return self::eligible($user) && in_array((int)$user->id, self::$members, true); }
+    }
     /** Stands in for the Matches page, whose cards are Moodle activities. Its own checks are in ignite-torchboard.php. */
     final class torchboard {
         public static function data(): array { global $matches; return ['open' => $matches]; }
@@ -59,6 +70,8 @@ namespace {
     define('MOODLE_INTERNAL', true);
     define('PARAM_BOOL', 'bool');
     define('PARAM_TEXT', 'text');
+    define('PARAM_ALPHA', 'alpha');
+    define('MUST_EXIST', 2);
     define('NULL_NOT_ALLOWED', false);
     define('URL_MATCH_BASE', 0);
     const PLUGIN = __DIR__ . '/../moodle/local/ignite_welcome';
@@ -99,6 +112,7 @@ namespace {
             $query->execute($params);
             return $query;
         }
+        public function get_record(string $table, array $match, string $fields, int $strict): \stdClass { return (object)$match; }
         public function count_records_select(string $table, string $select, array $params): int {
             return (int)$this->run("SELECT COUNT(1) FROM $table WHERE $select", $params)->fetchColumn();
         }
@@ -288,7 +302,8 @@ namespace {
     $mine = [];
 
     $listed = local_ignite_welcome_user_preferences();
-    check(array_keys($listed) === [welcome::DONE, welcome::STOP], 'a browser may set only the finished mark and the note, never the number');
+    check(array_keys($listed) === [welcome::DONE, welcome::NEWS, welcome::STOP], 'a browser may set only the finished mark, the announcement and the note, never the number');
+    check(!($listed[welcome::NEWS]['permissioncallback'])((object)['id' => 7]), 'and the announcement only for oneself');
     check(($listed[welcome::STOP]['cleancallback'])('Hello') === '' && !($listed[welcome::STOP]['permissioncallback'])((object)['id' => 7]),
         'a browser can only clear its own person’s note, never write one');
 
@@ -304,6 +319,47 @@ namespace {
     $hidden('a note waits until the person is on Home themselves', static function () {
         set_user_preference(welcome::STOP, 'Stop'); \core\session\manager::$loginas = true;
     });
+
+    // The announcement about inviting friends.
+    $news = static fn(): bool => str_contains(html(), 'id="ignite-news"');
+    visit(5);
+    $config['local_ignite']['enabled'] = $config['local_ignite']['passport'] = 1;
+    \local_ignite\referrals::$learners = [5, 6];
+    \local_ignite\referrals::$members = [5];
+    \local_ignite\referrals::$on = true;
+    check(!$news() && data() !== [], 'on a first visit the welcome comes alone, without the announcement');
+    set_user_preference(welcome::DONE, 1);
+    $shown = html();
+    check($news() && str_contains($shown, 'You have your own invite link now!') && str_contains($shown, 'they get 10 Embers') && str_contains($shown, 'passport.php#bring-a-friend') && str_contains($shown, 'Get My Invite Link'),
+        'after that, someone in a team is told about their link');
+    set_user_preference(welcome::STOP, 'Stop');
+    check(!$news() && substr_count(html(), '<dialog') === 1, 'a note from staff comes before the announcement');
+    set_user_preference(welcome::STOP, '');
+    preg_match('/data-name="(\w+)" data-value="(\w+)"/', $shown, $saved);
+    check($saved[1] === welcome::NEWS && array_key_exists($saved[1], $listed), 'closing it saves a mark a browser may set');
+    set_user_preference($saved[1], $saved[2]);
+    check(!$news(), 'and then it does not come back');
+    $query['news'] = true;
+    check($news(), 'unless they ask for it');
+    unset($query['news']);
+    be(6);
+    set_user_preference(welcome::DONE, 1);
+    check($news() && str_contains(html(), 'Join a Campfire team') && str_contains(html(), 'Pick a Campfire') && !str_contains(html(), 'You have your own'), 'someone without a team is told to pick one');
+    \core\session\manager::$loginas = true;
+    check(html() === '', 'staff looking at the site as them do not see it');
+    \core\session\manager::$loginas = false;
+    \local_ignite\referrals::$on = false;
+    $query['news'] = true;
+    check(html() === '', 'switched off, there is no announcement for anyone');
+    unset($query['news']);
+    \local_ignite\referrals::$on = true;
+    be(7);
+    set_user_preference(welcome::DONE, 1);
+    check(html() === '', 'staff are not told to invite anybody');
+    \local_ignite\referrals::$on = false;
+    be(5);
+
+    check(is_file(PLUGIN . '/../ignite/pix/campfire/hero-3.jpg'), 'the announcement’s picture is there');
     check(is_file(PLUGIN . '/stop.js') && is_file(PLUGIN . '/pix/sol-stop.webp'), 'the note’s script and picture are there');
     check(($listed[welcome::DONE]['permissioncallback'])((object)['id' => 5]) && !($listed[welcome::DONE]['permissioncallback'])((object)['id' => 7]),
         'the mark can be set only for oneself');
