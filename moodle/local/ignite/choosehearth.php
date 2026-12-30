@@ -48,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $selected && !$confirm) {
 } else if (!$current && $available) {
     $data['carousel'] = true;
     $data['slides'] = \local_ignite\hearth_ui::preview_slides($available);
-    $PAGE->requires->js(new moodle_url('/local/ignite/hearth-carousel.js', ['rev' => filemtime(__DIR__ . '/hearth-carousel.js')]));
+    $data['script'] = (new moodle_url('/local/ignite/hearth-carousel.js', ['rev' => filemtime(__DIR__ . '/hearth-carousel.js')]))->out(false);
 } else {
     $data['cards'] = \local_ignite\hearth_ui::choice_cards($available, $current);
 }

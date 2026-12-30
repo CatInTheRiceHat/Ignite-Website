@@ -58,19 +58,6 @@ body.ignite-campfire-choosing,
     .campfire-chooser-screen .hearth-slide form { margin-top: 1rem; }
     /* A slightly smaller card leaves room for the way back under it. */
     .campfire-chooser-screen:has(.campfire-chooser-keep) .hearth-carousel { --hearth-width: clamp(var(--hearth-smallest), calc(155svh - 34rem), 85rem); }
-    /* With words above them the cards are smaller, so that the Join button still shows without scrolling. */
-    .ignite-campfire-choosing .ignite-forum-intro { padding-block: 1rem .5rem; }
-    :is(.ignite-forum-intro, .camp-friends-join) ~ .campfire-chooser-screen { padding-top: 0; }
-    :is(.ignite-forum-intro, .camp-friends-join) ~ .campfire-chooser-screen .hearth-carousel { --hearth-width: clamp(var(--hearth-smallest), calc(200svh - 57rem), 85rem); }
-    .ignite-forum-intro ~ .camp-friends-join ~ .campfire-chooser-screen .hearth-carousel { --hearth-width: clamp(var(--hearth-smallest), calc(200svh - 63.5rem), 85rem); }
-}
-/* On a laptop the words above the cards move up and closer together, so that the Join button still shows under the bigger cards. */
-@media (min-width: 601px) and (max-height: 880px) {
-    .ignite-campfire-choosing .ignite-forum-intro { padding-block: .75rem .25rem; }
-    .ignite-campfire-choosing .ignite-forum-intro h2 { font-size: 2rem; }
-    .ignite-campfire-choosing .ignite-forum-intro p { margin-top: .1rem; }
-    .ignite-campfire-choosing .ignite-forum-intro + .camp-friends-join { padding-bottom: 0; }
-    .campfire-chooser-screen .hearth-slide form { margin-top: .75rem; }
 }
 
 /* The card for inviting friends. It is a fuse like the one on Home, which fuse-home.css draws; this is only what Home does not have. */
@@ -85,13 +72,6 @@ body.ignite-campfire-choosing,
     /* The link to it stops below the bar at the top. */
     scroll-margin-top: 5rem;
 }
-/* Above the teams to choose from, under the forum's heading if there is one: inviting friends comes with a team. The cards keep their size. */
-.camp-friends-join { padding: 2.25rem 1rem .5rem; color: #fff; font: 700 1.125rem/1.5 Nunito, system-ui, sans-serif; text-align: center; scroll-margin-top: 5rem; }
-.camp-friends-join p { margin: 0; }
-.camp-friends-join__welcome { color: #ffd36b; }
-.ignite-forum-intro + .camp-friends-join { padding-top: 0; }
-.camp-friends-join ~ .campfire-chooser-screen .hearth-carousel { min-height: calc(100svh - 15rem); }
-.ignite-forum-intro ~ .camp-friends-join ~ .campfire-chooser-screen .hearth-carousel { min-height: calc(100svh - 23.5rem); }
 /* The heading keeps to its own column, so the two chips stay beside it, and fits on one line there. */
 .camp-friends .fuse-home__head > div { flex: 1 1 24rem; }
 .camp-friends.fuse-home h2 { font-size: clamp(1.5rem, 5cqi, 2.375rem); }

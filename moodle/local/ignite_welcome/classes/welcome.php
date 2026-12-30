@@ -91,7 +91,7 @@ final class welcome {
         return self::popup('news', self::NEWS, self::LATEST, 'aria-labelledby="ignite-news-title"',
             '<div class="iw-news__picture"></div><h2 id="ignite-news-title">' . s(get_string('referral_card', 'local_ignite')) . '</h2><p>'
             . $text($kind, (object)['welcome' => \local_ignite\referrals::WELCOME, 'first' => \local_ignite\referrals::MILESTONES[1]]) . '</p>'
-            . '<form method="dialog"><a class="iw-go" href="' . s((new \moodle_url('/local/ignite/passport.php#bring-a-friend'))->out(false)) . '">'
+            . '<form method="dialog"><a class="iw-go" href="' . s((new \moodle_url('/local/ignite/passport.php' . ($member ? '#bring-a-friend' : '')))->out(false)) . '">'
             . $text($kind . '_go') . '</a><button class="iw-quiet">' . $text('news_close') . '</button></form>');
     }
 

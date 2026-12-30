@@ -1,4 +1,4 @@
-// Moodle loads this script in the footer, after the chooser has rendered.
+// This script runs once the page has been read, so the chooser is there.
 for (const carousel of document.querySelectorAll('.hearth-carousel')) {
     const viewport = carousel.querySelector('.hearth-carousel__viewport');
     const slides = Array.from(viewport.children);

@@ -100,8 +100,9 @@ final class agreements {
                     };
                     var old = make("div", "", Array.prototype.slice.call(form.childNodes));
                     old.hidden = true;
-                    form.append(old, make("h2", "ignite-agree-title", [' . json_encode(get_string('agreements_title', 'local_ignite_signup')) . ']),
-                        part(all, ' . json_encode(get_string('agreements_all', 'local_ignite_signup')) . ', rest),
+                    // Before the form, so that the language box, which is put right above the form, comes under the title.
+                    form.before(make("h2", "ignite-agree-title", [' . json_encode(get_string('agreements_title', 'local_ignite_signup')) . ']));
+                    form.append(old, part(all, ' . json_encode(get_string('agreements_all', 'local_ignite_signup')) . ', rest),
                         part(parent[0].box, parent[0].summary.textContent.trim(), parent), next);
                     form.classList.add("ignite-agree-short");
                 };

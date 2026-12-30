@@ -50,7 +50,6 @@
 #agreedocsform .ignite-agreements-missed { font-weight: 700; }
 /* Two boxes in place of four. The page waits the moment it takes its script to do that, so the long one never flashes by. */
 .jsenabled.ignite-agreements-fresh #agreedocsform:not([data-ignite-ready]) { visibility: hidden; }
-#page-admin-tool-policy-index #region-main .ignite-agree-title { margin: 0 0 .75rem; font-size: 1.25rem; }
 #agreedocsform .ignite-agree { margin: 0 0 .75rem; }
 #agreedocsform .ignite-agree label { display: flex; align-items: flex-start; gap: .75rem; margin: 0; cursor: pointer; }
 #agreedocsform .ignite-agree input { flex: none; width: 1.5rem; height: 1.5rem; margin: 0; }
@@ -58,6 +57,39 @@
 #agreedocsform .ignite-agree li a { display: inline-block; padding: .125rem 0; color: #F07B2A; }
 #agreedocsform .ignite-agree .ignite-agreements-missed { padding-left: 2.25rem; }
 #agreedocsform.ignite-agree-short > .btn { width: 100%; min-height: 3rem; border-radius: .75rem; }
+/* The same card as Create Account, which comes next: its width, edges, flame and title (moodle/raw.scss, #page-login-signup). */
+#page-admin-tool-policy-index #page #region-main-box { padding-inline: 0; }
+#page-admin-tool-policy-index #page #region-main {
+    --ignite-card-gap: clamp(1rem, 3vw, 2.5rem);
+    width: min(32rem, 100% - 2 * var(--ignite-card-gap));
+    max-width: none;
+    margin: 0 auto;
+    padding: 2.5rem calc(2.5rem + 15px);
+    border: 0;
+}
+#page-admin-tool-policy-index #page #region-main::before {
+    width: 7rem;
+    height: 7rem;
+    margin-bottom: 1.5rem;
+    background: url("https://ignitefindyourfire.org/mascots/Logo.png") center / contain no-repeat;
+}
+#page-admin-tool-policy-index #page #region-main .ignite-agree-title { margin: 0 -15px 1.5rem; font-size: 2rem; font-weight: 400; line-height: 1.2; }
+@media (min-width: 768px) {
+    #page-admin-tool-policy-index #page #region-main { width: min(56rem, 100% - 2 * var(--ignite-card-gap)); padding: 2rem; }
+    #page-admin-tool-policy-index #page #region-main::before { width: 5rem; height: 5rem; margin-bottom: 1rem; }
+    #page-admin-tool-policy-index #page #region-main .ignite-agree-title { margin-inline: 0; }
+}
+/* On a phone the title is smaller than Create Account's, to stay on one line, and Next stays on the first screen. */
+@media (max-width: 575.98px) {
+    #page-admin-tool-policy-index #page-wrapper #page { padding-block: 1rem; }
+    #page-admin-tool-policy-index #page #region-main { --ignite-card-gap: 1rem; padding: 1.5rem calc(1rem + 15px); }
+    #page-admin-tool-policy-index #page #region-main .ignite-agree-title { margin-bottom: .75rem; font-size: 1.5rem; }
+    #agreedocsform .ignite-agree { margin-bottom: .5rem; }
+}
+@media (max-width: 369.98px) {
+    #page-admin-tool-policy-index #page-wrapper #page { padding-block: .5rem; }
+    #page-admin-tool-policy-index #page #region-main { --ignite-card-gap: .5rem; padding-inline: 15px; box-shadow: none; }
+}
 /* The white box sits in the middle of the background. Its row was moved left by its gutter without getting any wider. */
 #page-admin-tool-policy-index #page-wrapper #page #page-content,
 #page-admin-tool-policy-view #page-wrapper #page #page-content { width: calc(100% + var(--bs-gutter-x)); }

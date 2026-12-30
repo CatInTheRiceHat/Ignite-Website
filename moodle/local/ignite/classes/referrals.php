@@ -213,16 +213,6 @@ final class referrals {
         return 0;
     }
 
-    /** Above the teams to choose from: what joining one opens, and the welcome of someone a friend brought. Null for everyone else. */
-    public static function join(): ?array {
-        global $DB, $USER;
-        if (!self::on() || !self::eligible($user = $DB->get_record('user', ['id' => $USER->id], '*', MUST_EXIST)) || self::invites($user)) {
-            return null;
-        }
-        $welcome = self::grants((int)$user->id)[0] ?? 0;
-        return ['welcome' => $welcome ? get_string('referral_welcomed', 'local_ignite', $welcome) : ''];
-    }
-
     /** The card for the Campfire page, about the signed-in learner alone. Null for everyone it is not for. */
     public static function card(): ?array {
         global $DB, $OUTPUT;

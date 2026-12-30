@@ -88,7 +88,7 @@ namespace {
     $read = static fn(string $file): string => file_get_contents($plugin . '/' . $file);
     $all = '';
     foreach (['templates/bring_friend.mustache', 'templates/campfire_home.mustache', 'report.php', 'settings.php', 'classes/referrals.php',
-            'templates/bring_friend_join.mustache', 'classes/task/referrals.php'] as $file) {
+            'classes/task/referrals.php'] as $file) {
         $all .= $read($file);
     }
     preg_match_all('/\{\{#str\}\}\s*(\w+), local_ignite\s*\{\{\/str\}\}|get_string\(\'(referral\w*)\'/', $all, $used);

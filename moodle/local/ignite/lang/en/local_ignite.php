@@ -1057,7 +1057,6 @@ $string['cachedef_referraltries'] = 'Unknown invite codes tried from an internet
 $string['referral_task'] = 'Look again at invited friends';
 $string['referral_card'] = 'Bring a Friend to Campfire';
 $string['referral_lead'] = 'Share your link. When a new friend makes an account and signs in, they get {$a} Embers. You earn Embers at each milestone.';
-$string['referral_join'] = 'Join a Campfire to get your own invite link. Bring a friend and you both get Embers.';
 $string['referral_welcomed'] = 'You joined with a friend’s link, so you got {$a} welcome Embers.';
 $string['referral_won'] = 'You earned {$a} Embers!';
 $string['referral_link'] = 'Your Invite Link';

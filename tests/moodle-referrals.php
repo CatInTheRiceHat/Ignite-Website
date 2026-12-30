@@ -250,14 +250,14 @@ if ($argv[2] === 'proof') {
     // What each learner sees on the Campfire page.
     $new = person();
     as_user($new);
-    check(referrals::card() === null && referrals::join() === ['welcome' => ''] && referrals::nudge() === null, 'Without a team there is no card and no link, only the way to them');
+    check(referrals::card() === null && referrals::nudge() === null, 'Without a team there is no card and no link');
     as_user($friend);
-    check(referrals::card() === null && str_contains(referrals::join()['welcome'], '10 welcome Embers'), 'A friend without a team is told about the welcome');
+    check(referrals::card() === null && embers($friend) === 10, 'A friend without a team has their welcome Embers already');
     member($friend);
     as_user($friend);
-    check(referrals::join() === null && str_contains(referrals::card()['welcome'], '10 welcome Embers') && str_ends_with(referrals::nudge()['url'], '/local/ignite/passport.php#bring-a-friend'), 'In a team they have a card of their own');
+    check(str_contains(referrals::card()['welcome'], '10 welcome Embers') && str_ends_with(referrals::nudge()['url'], '/local/ignite/passport.php#bring-a-friend'), 'In a team they have a card of their own');
     as_user(get_admin());
-    check(referrals::join() === null && referrals::nudge() === null, 'Staff see none of it');
+    check(referrals::nudge() === null, 'Staff see none of it');
 
     // One email address for a crowd of friends.
     $family = [];
