@@ -116,7 +116,9 @@ final class givebutter {
                 }
             }
         }
-        $stated = [self::cents($transaction['donated'] ?? null), self::cents($transaction['amount'] ?? null)];
+        // "Donated" is what is left after a card fee the donor did not cover. The gift is what the donor gave, so that fee counts.
+        $fee = max(0, self::cents($transaction['fee'] ?? null) - self::cents($transaction['fee_covered'] ?? null));
+        $stated = [self::cents($transaction['donated'] ?? null) + $fee, self::cents($transaction['amount'] ?? null)];
         $answers = [];
         foreach (array_filter((array)($transaction['custom_fields'] ?? []), 'is_array') as $field) {
             $answers[(string)($field['field_id'] ?? $field['id'] ?? '')] = $field['value'] ?? '';

@@ -79,6 +79,12 @@ namespace {
     // What was given, in cents, without fees and tips.
     check(donation()['cents'] === 2500, 'An amount is read in cents');
     check(donation(['amount' => 28.5, 'fee_covered' => 1.25])['cents'] === 2500, 'Fees and tips the donor covers do not count');
+    // The numbers of the first real donation, 2026-12-30: $5, with Givebutter's fee taken out of it.
+    $five = ['amount' => 5, 'fee' => 0.45, 'fee_covered' => 0, 'donated' => 4.55, 'payout' => 5, 'transactions' => [['captured' => true, 'refunded' => false,
+        'line_items' => [['type' => 'donation', 'subtype' => 'donation', 'quantity' => 1, 'price' => 5, 'discount' => 0, 'total' => 5]]]]];
+    check(donation($five)['cents'] === 500 && gifts::embers_for(donation($five)['cents']) === 50, 'A fee taken out of the gift does not cost the learner Embers');
+    check(donation(['fee' => 1.03, 'donated' => 23.97])['cents'] === 2500, 'A fee taken out of the gift does not cost the donor a tier');
+    check(donation(['fee' => 1.03, 'donated' => 13.97])['cents'] === 1500, 'What was given back does not count');
     check(array_map([gifts::class, 'embers_for'], [500, 1000, 2500, 5000, 10000, 1279, 5]) === [50, 100, 250, 500, 1000, 127, 0],
         'Every $1 gives 10 Embers, and part of an Ember is dropped');
     check(str_contains(file_get_contents(__DIR__ . '/../src/lib/donations.ts'), 'EMBERS_PER_DOLLAR = ' . gifts::EMBERS_PER_DOLLAR . ';'),
