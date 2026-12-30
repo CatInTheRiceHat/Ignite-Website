@@ -40,7 +40,7 @@ export function createSuggestHandler(dependencies: Dependencies = {}) {
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     res.setHeader('X-Content-Type-Options', 'nosniff');
     const send = (status: number, body: unknown) => { res.statusCode = status; res.end(JSON.stringify(body)); };
-    const fail = (status: number, code: string) => send(status, { error: { code } });
+    const fail = (status: number, code: string, detail?: string) => send(status, { error: { code, detail } });
     if (req.method !== 'POST') {
       res.setHeader('Allow', 'POST');
       return fail(405, 'method_not_allowed');
@@ -69,8 +69,9 @@ export function createSuggestHandler(dependencies: Dependencies = {}) {
       await emailSuggestion(ses, suggestion, fetcher);
       return send(200, { sent: true });
     } catch (error) {
-      console.error(error instanceof Error ? error.message : 'SES SendEmail failed.');
-      return fail(502, 'failed');
+      const reason = error instanceof Error ? error.message : 'SES SendEmail failed.';
+      console.error(reason);
+      return fail(502, 'failed', reason);
     }
   };
 }
