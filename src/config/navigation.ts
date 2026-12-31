@@ -28,8 +28,8 @@ export const navSections: { id: string; name: string; path?: string; links?: { n
     id: 'involved',
     name: 'Get Involved',
     links: [
-      { name: 'Donate', path: '/donate' },
       ...(REFERRALS_PAGE_OPEN ? [{ name: 'Referrals', path: '/referrals' }] : []),
+      { name: 'Donate', path: '/donate' },
       { name: 'Sponsors', path: '/sponsors' },
       { name: 'Partnerships', path: '/partnerships' },
       { name: 'Hiring', path: '/hiring' },
