@@ -197,10 +197,10 @@ body[data-menu-open] sol-widget {
     --font-heading: 'Poppins', sans-serif;
     --font-title: 'Rammetto One', sans-serif;
     /* How tall the menu with its dark bar is. The rows in Navbar.tsx add up to this, and every page keeps clear of it. */
-    --header: 10.625rem;
+    --header: 10.75rem;
   }
-  @media (min-width: 768px) { :root { --header: 11.3125rem; } }
-  @media (min-width: 1024px) { :root { --header: 11.8125rem; } }
+  @media (min-width: 768px) { :root { --header: 11.5rem; } }
+  @media (min-width: 1024px) { :root { --header: 12rem; } }
 
   body {
     @apply bg-[var(--bg-cream)] text-[var(--text-charcoal)] font-sans;
