@@ -578,7 +578,8 @@ if ($argv[2] === 'rewards') {
     check($first === '' && array_keys($last) === [5, 30], 'Staff change the milestones, and leave one out');
     check((int)cards($student)[5]->amount === 5 && cards($student)[5]->currency === 'USD', 'What is unlocked keeps its worth');
     $page = family_page::data($parent, 1);
-    check($page['message'] === '4 more referrals to unlock your €40 gift card.' && array_column($page['gifts'], 'ready', 'gift') === ['$5' => true, '$10' => true, '$25' => true, '€40' => false], 'The page shows both the old and the new');
+    check($page['message'] === '4 more referrals to unlock your €40 gift card.' && array_column($page['gifts'], 'ready', 'gift') === ['$5' => true, '$10' => true, '$25' => true, '€40' => false] &&
+        array_column($page['gifts'], 'look') === ['green', 'green', 'green', 'orange'], 'The page shows both the old and the new, green when there is one to redeem');
     check($page['labels'] === '$5|$10|$25|€40' && $page['burnt'] === 3.2, 'and so do the bombs, with the three that went off');
     $kept = get_config('local_ignite', 'giftmilestones');
     set_config('giftmilestones', json_encode([['friends' => 50, 'amount' => 20, 'currency' => 'USD', 'on' => true]]), 'local_ignite');

@@ -125,7 +125,7 @@ final class family_page {
                 continue;
             }
             $gifts[] = ['gift' => family_rewards::money((int)$one['amount'], $one['currency']), 'friends' => $friends, 'ready' => $ready,
-                'look' => ['sent' => 'green', 'coming' => 'orange', 'available' => 'plain', 'rejected' => 'plain'][$state] ?? 'yellow',
+                'look' => ['sent' => 'green', 'available' => 'green', 'coming' => 'orange', 'rejected' => 'plain'][$state] ?? 'yellow',
                 'state' => $ready ? '' : self::say('state_' . $state), 'rejected' => $state === 'rejected',
                 'note' => match ($state) {
                     'coming', 'available', 'rejected' => '',
