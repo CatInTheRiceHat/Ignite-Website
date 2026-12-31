@@ -404,5 +404,77 @@
       <KEYS><KEY NAME="primary" TYPE="primary" FIELDS="id"/></KEYS>
       <INDEXES><INDEX NAME="useronce" UNIQUE="true" FIELDS="userid, friends"/></INDEXES>
     </TABLE>
+    <TABLE NAME="local_ignite_refparent" COMMENT="A parent or guardian's address that was asked to follow a learner's referrals, and the answer. They have no account">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="The learner"/>
+        <FIELD NAME="email" TYPE="char" LENGTH="100" NOTNULL="true" SEQUENCE="false" COMMENT="In lower case. It only opens anything while it is the address on the learner's account"/>
+        <FIELD NAME="state" TYPE="char" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="asked, joined or declined"/>
+        <FIELD NAME="mail" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="1" SEQUENCE="false" COMMENT="0 once they asked for no more emails"/>
+        <FIELD NAME="asks" TYPE="int" LENGTH="4" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="How often a learner had them asked"/>
+        <FIELD NAME="timeasked" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timejoined" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="When they opened the link in their email and said yes"/>
+        <FIELD NAME="timewelcomed" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS><KEY NAME="primary" TYPE="primary" FIELDS="id"/></KEYS>
+      <INDEXES>
+        <INDEX NAME="useremail" UNIQUE="true" FIELDS="userid, email"/>
+        <INDEX NAME="email" UNIQUE="false" FIELDS="email"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="local_ignite_reftoken" COMMENT="The private links sent to parents. Only a fingerprint of each is kept, and deleting a row ends its link">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="parentid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="purpose" TYPE="char" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="verify, view, claim or stop"/>
+        <FIELD NAME="rewardid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="The gift card a claim link is for"/>
+        <FIELD NAME="tokenhash" TYPE="char" LENGTH="64" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="timeexpires" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="parent" TYPE="foreign" FIELDS="parentid" REFTABLE="local_ignite_refparent" REFFIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="tokenhash" UNIQUE="true" FIELDS="tokenhash"/>
+        <INDEX NAME="timeexpires" UNIQUE="false" FIELDS="timeexpires"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="local_ignite_refreward" COMMENT="A family's gift card for a referral milestone, once in a lifetime whichever parent claims it">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="The learner whose friends earned it. Minus the row's own id once that account is erased"/>
+        <FIELD NAME="friends" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="The milestone"/>
+        <FIELD NAME="amount" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="What it was worth on the day it was unlocked, in whole units"/>
+        <FIELD NAME="currency" TYPE="char" LENGTH="3" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="state" TYPE="char" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="available, review, approved, sending, pending, unsure, sent, failed or rejected"/>
+        <FIELD NAME="email" TYPE="char" LENGTH="100" NOTNULL="false" SEQUENCE="false" COMMENT="The address that claimed it, which is where it goes"/>
+        <FIELD NAME="flags" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" COMMENT="What looked unusual when it was claimed"/>
+        <FIELD NAME="requestkey" TYPE="char" LENGTH="64" NOTNULL="false" SEQUENCE="false" COMMENT="Our number for the order, the same for every try at the same gift card"/>
+        <FIELD NAME="route" TYPE="char" LENGTH="30" NOTNULL="false" SEQUENCE="false" COMMENT="The provider it was sent with"/>
+        <FIELD NAME="txn" TYPE="char" LENGTH="100" NOTNULL="false" SEQUENCE="false" COMMENT="The provider's number for the order"/>
+        <FIELD NAME="problem" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false"/>
+        <FIELD NAME="tries" TYPE="int" LENGTH="4" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timenext" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="When the task looks at it again, or 0"/>
+        <FIELD NAME="timenotified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timeclaimed" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="When the link in the claim email was opened and they said they are an adult and the parent or guardian"/>
+        <FIELD NAME="approvedby" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="The member of staff who approved it, if one had to"/>
+        <FIELD NAME="timeapproved" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timespent" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="When it was ordered. It counts in that month's limit"/>
+        <FIELD NAME="timesent" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timemailed" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS><KEY NAME="primary" TYPE="primary" FIELDS="id"/></KEYS>
+      <INDEXES>
+        <INDEX NAME="useronce" UNIQUE="true" FIELDS="userid, friends"/>
+        <INDEX NAME="requestkey" UNIQUE="true" FIELDS="requestkey"/>
+        <INDEX NAME="statenext" UNIQUE="false" FIELDS="state, timenext"/>
+      </INDEXES>
+    </TABLE>
   </TABLES>
 </XMLDB>
