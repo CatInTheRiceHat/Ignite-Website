@@ -13,12 +13,13 @@ const TIERS = [
         ['Ink-ferno Pen', 'pen', 'An amber click pen with a cream grip and a tiny Sol charm swinging from the clip. This pen will get you 100s on all your tests (no guarantees).'],
     ] },
     { name: 'Blaze', price: 250, prizes: [
-        ['Matchbox Pencil Pouch', 'pencil-pouch', 'A cream canvas pouch with an orange zipper and the Ignite logo in the corner. Holds all your pens, highlighters, and that one eraser you use for fortune-telling.'],
+        ['Matchbox Pencil Pouch', 'pencil-pouch', 'A cream canvas pouch with a white zipper and the Ignite logo in the corner. Holds all your pens, highlighters, and that one eraser you use for fortune-telling.'],
         ['Burning Questions Notebook', 'notebook', 'A cream leatherette notebook with the Ignite logo and an orange elastic band. For class notes, project plans, and all your burning questions.'],
         ['Sol Mate', 'sol-mate', 'A soft, palm-sized Sol plush with embroidered eyes and a silver bead chain. Take him everywhere.'],
     ] },
-    { name: 'Bonfire', price: 500, prizes: [
+    { name: 'Bonfire', price: 500, undecided: true, prizes: [
         ['Carry the Torch Tote', 'tote', 'A cream canvas tote with orange handles and the full Ignite logo. Carry it by hand or on your shoulder. You earned this one.'],
+        ['Sol’s Thinking Cap', 'baseball-cap', 'A cream baseball cap with Sol embroidered on the front. Wear it on sunny days, bad hair days, and every day in between.'],
     ] },
 ];
 const controls = document.querySelector('.preview-controls');
@@ -45,6 +46,12 @@ function show() {
             item.querySelector('p').textContent = words;
             return item;
         }));
+        if (tier.undecided) {
+            const card = document.createElement('li');
+            card.className = 'ignite-shop__prize ignite-shop__prize--undecided';
+            card.textContent = '?';
+            section.querySelector('.ignite-shop__prizes').append(card);
+        }
         return section;
     }));
 }

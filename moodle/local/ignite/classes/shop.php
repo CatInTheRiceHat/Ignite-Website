@@ -12,8 +12,10 @@ final class shop {
         'kindling' => [50, ['button-pin', 'sticky-notes', 'sticker']],
         'flame' => [100, ['enamel-pin', 'keychain', 'pen']],
         'blaze' => [250, ['pencil-pouch', 'notebook', 'sol-mate']],
-        'bonfire' => [500, ['tote']],
+        'bonfire' => [500, ['tote', 'baseball-cap']],
     ];
+    /** Tiers with a prize still to be decided. It shows as a card with a question mark that nobody can pick. */
+    private const UNDECIDED = ['bonfire'];
     /** Out of the box a package holds at least this many Embers of prizes, so nobody is mailed one small prize at a time. */
     public const DEFAULT_MINIMUM = 500;
     /**
@@ -252,7 +254,7 @@ final class shop {
                 'progresslabel' => get_string('shop_progress', 'local_ignite', get_string('shop_tier_' . $code, 'local_ignite')),
                 'status' => $balance >= $price ? get_string($several ? 'shop_enoughone' : 'shop_enough', 'local_ignite') :
                     get_string('shop_togo', 'local_ignite', $price - $balance),
-                'prizes' => []];
+                'prizes' => [], 'undecided' => in_array($code, self::UNDECIDED, true)];
             foreach ($prizes as $prize) {
                 $name = self::name($prize);
                 $tier['prizes'][] = ['name' => $name,

@@ -9,7 +9,7 @@
      "progresslabel":"Embers saved towards Kindling","status":"You have enough for one of these!",
      "prizes":[{"name":"Fired Up Button Pin","description":"A glossy cream button of Sol.","photo":"#",
       "pick":{"code":"button-pin","price":50,"most":5,"label":"How many?","which":"How many: Fired Up Button Pin",
-       "fewer":"One fewer: Fired Up Button Pin","more":"One more: Fired Up Button Pin"} }]}],
+       "fewer":"One fewer: Fired Up Button Pin","more":"One more: Fired Up Button Pin"} }],"undecided":true}],
      "basket":{"url":"#","sesskey":"x","balance":650,"minimum":500,"of":"of your 650 Embers",
       "empty":"Pick your prizes, then cash in for all of them at once.","toolittle":"Add {n} more Embers of prizes to fill a package.",
       "toomuch":"That is more Embers than you have saved. Take something out.","ready":"Ready to cash in. You’ll have {n} Embers left."} }
@@ -93,6 +93,9 @@
                     </div>
                 </li>
                 {{/prizes}}
+                {{#undecided}}
+                <li class="ignite-shop__prize ignite-shop__prize--undecided">?</li>
+                {{/undecided}}
             </ul>
         </section>
         {{/tiers}}

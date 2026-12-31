@@ -543,9 +543,10 @@ namespace {
         array_column($shop['tiers'], 'price') === [50, 100, 250, 500], 'The Shop lists four tiers at 50, 100, 250 and 500 Embers');
     check(array_column($shop['tiers'], 'status') === ['You have enough for one of these!', 'You have enough for one of these!',
         '100 more to go', '350 more to go'], 'Each tier says whether the learner can afford it');
-    check(array_map(static fn($tier) => count($tier['prizes']), $shop['tiers']) === [3, 3, 3, 1] &&
-        $shop['tiers'][3]['prizes'][0]['name'] === 'Carry the Torch Tote' && $shop['tiers'][3]['pricelabel'] === '500 Embers',
-        'All ten prizes are listed, with the tote alone in Bonfire');
+    check(array_map(static fn($tier) => count($tier['prizes']), $shop['tiers']) === [3, 3, 3, 2] &&
+        $shop['tiers'][3]['prizes'][0]['name'] === 'Carry the Torch Tote' && $shop['tiers'][3]['prizes'][1]['name'] === 'Sol’s Thinking Cap' && $shop['tiers'][3]['pricelabel'] === '500 Embers each',
+        'All eleven prizes are listed, with the tote and the cap in Bonfire');
+    check(array_column($shop['tiers'], 'undecided') === [false, false, false, true], 'Only Bonfire has a prize still to be decided');
     foreach ($shop['tiers'] as $tier) {
         foreach ($tier['prizes'] as $prize) {
             $file = $plugin . '/pix/' . substr($prize['photo'], strlen('http://127.0.0.1:8765/local/ignite/pix/'));

@@ -29,10 +29,11 @@ const merch = [
   { name: 'Sol-id Gold Pin', art: 'Enamel Pin', text: 'Enamel with shiny gold lines' },
   { name: 'Sol on the Go Keychain', art: 'Keychain', text: 'A clear acrylic Sol charm' },
   { name: 'Ink-ferno Pen', art: 'Pen', text: 'With a tiny Sol charm' },
-  { name: 'Matchbox Pencil Pouch', art: 'Pencil Case', text: 'Canvas with an orange zipper' },
+  { name: 'Matchbox Pencil Pouch', art: 'Pencil Case', text: 'Canvas with a white zipper' },
   { name: 'Burning Questions Notebook', art: 'Notebook', text: 'For notes and big ideas' },
   { name: 'Sol Mate', art: 'Plush Keychain', text: 'A tiny Sol plush' },
   { name: 'Carry the Torch Tote', art: 'Tote Bag', text: 'A cream canvas bag' },
+  { name: 'Sol’s Thinking Cap', art: 'Baseball Cap', text: 'With Sol on the front' },
 ];
 
 function Merch() {
@@ -50,6 +51,8 @@ function Merch() {
             <p className="px-2 pb-4 pt-1 text-base leading-snug text-[var(--text-light)]">{item.text}</p>
           </BlurFade></li>
         ))}
+        {/* A prize still to be decided, as in the shop. */}
+        <li className="w-[calc(50%-.375rem)] sm:w-[calc(33.333%-.75rem)] lg:w-[calc(20%-.8rem)]"><BlurFade delay={(merch.length % 5) * 0.06} className="flex h-full items-center justify-center rounded-3xl bg-[var(--primary-orange)] py-12 font-rammetto text-8xl text-white transition-transform duration-300 hover:-translate-y-2 hover:rotate-0 rotate-1">?</BlurFade></li>
       </ul>
     </section>
   );

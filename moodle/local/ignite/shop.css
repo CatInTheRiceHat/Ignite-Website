@@ -84,6 +84,8 @@ body:has(.ignite-shop) { overscroll-behavior: none; }
 .ignite-shop__photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: #e8732a; }
 .ignite-shop__body { display: grid; align-content: start; gap: .35rem; padding: 1rem 1.25rem 1.25rem; }
 .ignite-shop__body p { color: #4a4a5e; font-size: .9375rem; }
+/* A prize still to be decided: a question mark on the orange of the photos. */
+.ignite-shop__prize--undecided { place-items: center; grid-template: minmax(15rem, 1fr) / 1fr; background: #f07b2a; color: #fff8f0; font: 400 8rem/1 "Rammetto One", Poppins, system-ui, sans-serif; }
 /* On a phone the progress line gets a row to itself under the tier's name. */
 @container ignite-shop (max-width: 34rem) {
     .ignite-shop__togo { width: 100%; margin-left: 0 !important; }
