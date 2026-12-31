@@ -65,11 +65,12 @@ main { display: grid; gap: 1.25rem; width: min(100% - 2rem, 64rem); margin: 0 au
 .gifts .is-yellow { background: #fff1b8; }
 .gifts .is-orange { background: var(--peach); }
 .gifts span { text-wrap: balance; }
-.gifts :is(form, .gifts__state) { width: 100%; margin-top: .75rem; }
+.gifts :is(form, .gifts__state) { width: 100%; }
+.gifts form { margin-top: .35rem; }
 .gifts .button { width: 100%; padding-inline: .75rem; }
 .gifts__state :is(b, span, a) { display: block; }
-.gifts__state b { font-weight: 800; }
-.gifts__state span { font-size: 1rem; line-height: 1.4; }
+.gifts__state b { font-weight: 800; line-height: 1.35; }
+.gifts__state span { font-size: 1rem; line-height: 1.35; }
 
 .faq details { border-top: 2px solid var(--cream); }
 .faq h2 { margin-bottom: .75rem; }

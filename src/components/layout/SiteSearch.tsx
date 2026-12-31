@@ -8,8 +8,8 @@ import { SEARCH_MAX, searchSite } from '../../lib/siteSearch';
 const focusStyles = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-orange)]';
 
 /**
- * The search over the page: a see-through white layer under the top menu, with the bar at the top of it.
- * It is on the page only while it is open. The menu above it stays as it is.
+ * The search bar under the top menu, with its results. It is on the page only while it is open.
+ * The page around it stays as it is and can still be scrolled and pressed, which closes the search.
  */
 const SearchLayer = ({ onClose }: { onClose: () => void }) => {
   const [query, setQuery] = useState('');
@@ -24,16 +24,7 @@ const SearchLayer = ({ onClose }: { onClose: () => void }) => {
   useLayoutEffect(() => input.current?.focus({ preventScroll: true }), []);
 
   useEffect(() => {
-    const page = document.documentElement;
-    const overflow = page.style.overflow;
-    // The space of a scroll bar stays, so that the menu does not move.
-    const gutter = page.style.scrollbarGutter;
-    if (window.innerWidth > page.clientWidth) page.style.scrollbarGutter = 'stable';
-    page.style.overflow = 'hidden';
-    // The Ask Sol button would sit on top of the layer.
-    document.body.dataset.menuOpen = 'true';
-
-    // The results end above a phone's keyboard. The white goes on behind it.
+    // The results end above a phone's keyboard.
     const seen = window.visualViewport;
     const fit = () => {
       if (!room.current || !seen) return;
@@ -43,18 +34,22 @@ const SearchLayer = ({ onClose }: { onClose: () => void }) => {
     seen?.addEventListener('resize', fit);
     seen?.addEventListener('scroll', fit);
     return () => {
-      page.style.overflow = overflow;
-      page.style.scrollbarGutter = gutter;
-      delete document.body.dataset.menuOpen;
       seen?.removeEventListener('resize', fit);
       seen?.removeEventListener('scroll', fit);
     };
   }, []);
 
-  // Anything pressed in the menu above closes the search. The magnifying glass does that itself.
+  // The Ask Sol button would sit on top of the results.
+  useEffect(() => {
+    if (!searched) return;
+    document.body.dataset.menuOpen = 'true';
+    return () => { delete document.body.dataset.menuOpen; };
+  }, [searched]);
+
+  // Anything pressed outside the bar and its results closes the search. The magnifying glass does that itself.
   useEffect(() => {
     const handlePointerDown = (event: PointerEvent) => {
-      if (event.target instanceof Element && !layer.current?.contains(event.target) && !event.target.closest('[data-site-search]')) onClose();
+      if (event.target instanceof Element && !event.target.closest('[data-search-layer], [data-site-search]')) onClose();
     };
     document.addEventListener('pointerdown', handlePointerDown);
     return () => document.removeEventListener('pointerdown', handlePointerDown);
@@ -74,15 +69,12 @@ const SearchLayer = ({ onClose }: { onClose: () => void }) => {
       ref={layer}
       data-search-layer
       onKeyDown={handleKeyDown}
-      onClick={(event) => {
-        if (event.target instanceof Element && !event.target.closest('form, [data-search-panel]')) onClose();
-      }}
-      className="absolute inset-x-0 top-full h-dvh bg-white/80 text-left font-sans"
+      className="pointer-events-none absolute inset-x-0 top-full text-left font-sans"
     >
       <div ref={room} className="flex h-[calc(100dvh-var(--header))] flex-col px-4 pt-4 md:pt-6">
         <form
           role="search"
-          className="relative mx-auto w-full max-w-2xl flex-none"
+          className="pointer-events-auto relative mx-auto w-full max-w-2xl flex-none"
           onSubmit={(event) => {
             event.preventDefault();
             layer.current?.querySelector<HTMLElement>('[data-search-result]')?.click();
@@ -105,7 +97,7 @@ const SearchLayer = ({ onClose }: { onClose: () => void }) => {
 
         <div className="mx-auto min-h-0 w-full max-w-2xl flex-1 pb-4 pt-3">
           {searched && (
-            <div data-search-panel className="max-h-full overflow-y-auto overscroll-contain rounded-2xl border border-orange-100 bg-white p-2 shadow-[0_12px_36px_rgba(26,26,46,0.12)]">
+            <div data-search-panel className="pointer-events-auto max-h-full overflow-y-auto overscroll-contain rounded-2xl border border-orange-100 bg-white p-2 shadow-[0_12px_36px_rgba(26,26,46,0.12)]">
               {urgent && (
                 <p className="mb-2 rounded-xl bg-[#FFE6CC] p-4 text-lg font-normal leading-relaxed text-[var(--text-charcoal)]">
                   If you are in danger, contact local emergency services now. You can also talk to someone for free through{' '}
@@ -141,9 +133,9 @@ const SearchLayer = ({ onClose }: { onClose: () => void }) => {
   );
 };
 
-/** The website's search: a magnifying glass in the top menu that opens the search over the page. */
+/** The website's search: a magnifying glass in the top menu that opens the search bar under it. */
 const SiteSearch = ({ onOpen }: { onOpen: () => void }) => {
-  // The menu the layer hangs under, while the search is open.
+  // The menu the bar hangs under, while the search is open.
   const [menu, setMenu] = useState<HTMLElement | null>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const { pathname } = useLocation();
@@ -167,7 +159,7 @@ const SiteSearch = ({ onOpen }: { onOpen: () => void }) => {
     <div
       data-site-search
       onBlur={(event) => {
-        // The layer counts as part of this in React, but not on the page.
+        // The bar counts as part of this in React, but not on the page.
         const next = event.relatedTarget;
         if (next instanceof Element && !next.closest('[data-site-search], [data-search-layer]')) close();
       }}

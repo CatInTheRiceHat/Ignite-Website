@@ -79,6 +79,10 @@ test('the search opens under the menu, which stays as it is, and a click beside 
     expect(box.y - bottom, `just under the menu at ${width}`).toBeLessThan(40);
     // Everything in the menu can still be pressed.
     await logo.click({ trial: true });
+    // Nothing lies over the page beside the bar, and it still scrolls.
+    expect(await page.evaluate((y) => !document.elementFromPoint(4, y)?.closest('nav'), box.y + box.height / 2)).toBe(true);
+    await page.mouse.wheel(0, 200);
+    if (size.width >= 1160) await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
     await page.mouse.click(4, box.y + box.height / 2);
     await expect(bar(page)).toHaveCount(0);
     await expect(page).toHaveURL(/\/about$/);
