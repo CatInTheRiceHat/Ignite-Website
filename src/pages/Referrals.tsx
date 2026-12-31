@@ -14,11 +14,12 @@ const heading = 'text-balance font-rammetto text-3xl/[1.35] md:text-4xl/[1.35]';
 const onPicture = 'text-white [text-shadow:0_2px_8px_rgb(0_0_0/0.6)]';
 
 /** What each milestone gives, and what that makes in all. It is scrolled by hand, and always shows three, five or seven whole ones, so that
- * one stands in the middle, under the heading. The room for a scroll bar does not count as space below. */
+ * one stands in the middle, under the heading. On phones the room for a scroll bar does not count as
+ * space below; on computers the bar shows, so there is as much space above the heading as below the bar. */
 const Rewards = () => {
   let total = 0;
   return (
-    <ol tabIndex={0} aria-labelledby="rewards-heading" className="-mb-6 mt-10 flex snap-x snap-mandatory overflow-x-auto pb-6 [scrollbar-color:rgb(255_255_255/0.6)_transparent] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-200">
+    <ol tabIndex={0} aria-labelledby="rewards-heading" className="-mb-6 mt-10 flex md:-mb-3 snap-x snap-mandatory overflow-x-auto pb-6 [scrollbar-color:rgb(255_255_255/0.6)_transparent] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-200">
       {REFERRAL_MILESTONES.map(({ students, gift }, index) => {
         total += gift;
         return (
@@ -76,7 +77,7 @@ const Referrals = () => (
       </div>
     </section>
 
-    <section className={`relative isolate overflow-hidden bg-[var(--text-charcoal)] px-4 py-14 md:py-20 ${onPicture}`} aria-labelledby="rewards-heading">
+    <section className={`relative isolate overflow-hidden bg-[var(--text-charcoal)] px-4 py-14 md:pb-20 md:pt-[4.25rem] ${onPicture}`} aria-labelledby="rewards-heading">
       <img src="/backgrounds/Milestone.webp" alt="" width={1376} height={768} loading="lazy" className="absolute inset-x-0 top-0 -z-20 h-[135%] w-full object-cover object-top md:h-full" />
       <div className="absolute inset-0 -z-10 bg-black/35" />
       <div className="mx-auto max-w-6xl">
@@ -91,7 +92,7 @@ const Referrals = () => (
         <h2 id="code-heading" className={`${heading} text-[var(--primary-orange)]`}>Did Someone Give You a Code?</h2>
         <p className="mt-4 text-xl leading-relaxed">New to Ignite? Enter their 6-digit code, then make your free account.</p>
         <div className="mt-6 grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
-          <input type="text" name="ref" inputMode="numeric" pattern="[0-9]{6}" maxLength={6} title="6 digits" autoComplete="off" required aria-label="6-Digit Code" className={`${input} text-center tracking-[0.2em]`} />
+          <input type="text" name="ref" inputMode="numeric" pattern="[0-9]{6}" maxLength={6} title="6 digits" autoComplete="off" placeholder="123456" required aria-label="6-Digit Code" className={`${input} text-center tracking-[0.2em]`} />
           <button type="submit" className={button}>Create Account<RedirectArrow /></button>
         </div>
       </form>
