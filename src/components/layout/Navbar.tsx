@@ -144,7 +144,7 @@ const Navbar = () => {
                       to={section.path}
                       onClick={closeMenus}
                       aria-current={isActive ? 'page' : undefined}
-                      className={`flex min-h-11 w-full items-center rounded-xl px-3 py-2.5 text-xl transition-colors hover:bg-orange-50 hover:text-[var(--primary-orange)] menu:w-auto menu:whitespace-nowrap menu:px-2 menu:text-lg min-[1400px]:px-2.5 ${focusStyles} ${isActive ? 'text-[var(--primary-orange)]' : 'text-[var(--text-light)]'}`}
+                      className={`flex min-h-11 w-full items-center rounded-xl px-3 py-2.5 text-xl transition-colors hover:bg-orange-50 hover:text-[var(--primary-orange)] menu:w-auto menu:whitespace-nowrap menu:px-2 menu:text-lg xl:text-xl min-[1400px]:px-2.5 ${focusStyles} ${isActive ? 'text-[var(--primary-orange)]' : 'text-[var(--text-light)]'}`}
                     >
                       {section.name}
                     </Link>
@@ -168,7 +168,7 @@ const Navbar = () => {
                     aria-expanded={isExpanded}
                     aria-controls={`nav-${section.id}-links`}
                     onClick={() => setOpenSection(isExpanded ? null : section.id)}
-                    className={`flex min-h-11 w-full items-center justify-between gap-1.5 menu:gap-1 rounded-xl px-3 py-2.5 text-xl transition-colors hover:bg-orange-50 hover:text-[var(--primary-orange)] menu:w-auto menu:whitespace-nowrap menu:px-2 menu:text-lg min-[1400px]:px-2.5 ${focusStyles} ${isActive || isExpanded ? 'text-[var(--primary-orange)]' : 'text-[var(--text-light)]'}`}
+                    className={`flex min-h-11 w-full items-center justify-between gap-1.5 menu:gap-1 rounded-xl px-3 py-2.5 text-xl transition-colors hover:bg-orange-50 hover:text-[var(--primary-orange)] menu:w-auto menu:whitespace-nowrap menu:px-2 menu:text-lg xl:text-xl min-[1400px]:px-2.5 ${focusStyles} ${isActive || isExpanded ? 'text-[var(--primary-orange)]' : 'text-[var(--text-light)]'}`}
                   >
                     {section.name}
                     <ChevronDown className={`h-4 w-4 transition-transform motion-reduce:transition-none ${isExpanded ? 'rotate-180' : ''}`} aria-hidden="true" />
@@ -198,15 +198,15 @@ const Navbar = () => {
             })}
           </ul>
           <div className="hidden flex-none menu:block"><SiteSearch onOpen={closeMenus} /></div>
-          <div className="hidden text-base menu:ml-1 menu:block [&_.ignite-language]:!text-[var(--text-light)]"><div data-ignite-language /></div>
+          <div className="hidden text-base menu:ml-1 menu:block xl:text-lg [&_.ignite-language]:!text-[var(--text-light)]"><div data-ignite-language /></div>
           {/* One width on every page, so the menu links stay in place. */}
-          <Link to={enrollLink} onClick={closeMenus} className={`mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--primary-orange)] shadow-button-depth px-5 py-2 text-white transition-colors hover:bg-[var(--primary-orange-dark)] font-sans font-bold text-xl menu:ml-3 menu:mt-0 menu:min-w-[10.6rem] menu:px-2 menu:text-lg xl:ml-5 ${focusStyles}`}>
+          <Link to={enrollLink} onClick={closeMenus} className={`mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--primary-orange)] shadow-button-depth px-5 py-2 text-white transition-colors hover:bg-[var(--primary-orange-dark)] font-sans font-bold text-xl menu:ml-3 menu:mt-0 menu:min-w-[10.6rem] menu:px-2 menu:text-lg xl:ml-5 xl:min-w-[11.6rem] xl:text-xl ${focusStyles}`}>
             {onEnrollPage ? 'Create Account' : 'Enroll Now'}
             <RedirectArrow size={16} />
           </Link>
         </div>
       </div>
-      {/* The dark bar: joining on the first line, donating on the second, with a thin line between them. Only the line being pointed at turns orange. Their heights are part of --header in index.css. */}
+      {/* The dark bar: joining on the first line, donating on the second, with a thin line between them, about as wide as the words. Only the line being pointed at turns orange. Their heights are part of --header in index.css. */}
       <div className="bg-[var(--text-charcoal)] text-sm font-bold leading-tight text-white min-[390px]:text-base min-[390px]:leading-tight xl:text-lg xl:leading-tight">
         <Link
           to={enrollLink}
@@ -219,7 +219,7 @@ const Navbar = () => {
           </span>
           <RedirectArrow size={16} className="hidden transition-transform group-hover:translate-x-1 md:block lg:h-5 lg:w-5" />
         </Link>
-        <div className="flex h-11 items-center justify-center border-t border-white/25 transition-colors hover:bg-[var(--primary-orange-dark)]">
+        <div className="relative flex h-11 items-center justify-center transition-colors before:absolute before:inset-x-0 before:top-0 before:mx-auto before:h-px before:w-4/5 before:max-w-[52rem] before:bg-white/25 before:content-[''] hover:bg-[var(--primary-orange-dark)]">
           <Link to="/donate" onClick={closeMenus} className={`flex h-full items-center gap-2 px-2 decoration-2 underline-offset-4 hover:underline lg:gap-3 ${barFocus}`}>
             <Heart className="hidden h-4 w-4 flex-none min-[350px]:block lg:h-5 lg:w-5" aria-hidden="true" />
             <span><span className="hidden md:inline">Help keep Ignite free. </span>Donate<span className="hidden md:inline">!</span></span>
