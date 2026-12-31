@@ -207,11 +207,11 @@ const Navbar = () => {
         </div>
       </div>
       {/* The dark bar: joining on the first line, donating on the second. Their heights are part of --header in index.css. */}
-      <div className="bg-[var(--text-charcoal)] text-sm font-bold leading-tight text-white min-[390px]:text-base min-[390px]:leading-tight xl:text-lg xl:leading-tight">
+      <div className="bg-[var(--text-charcoal)] text-sm font-bold leading-tight text-white transition-colors hover:bg-[var(--primary-orange-dark)] min-[390px]:text-base min-[390px]:leading-tight xl:text-lg xl:leading-tight">
         <Link
           to={enrollLink}
           onClick={closeMenus}
-          className={`group flex h-12 items-center justify-center gap-2 px-3 pt-1.5 text-center transition-colors hover:bg-[var(--primary-orange-dark)] md:h-10 md:pt-2 lg:gap-3 max-[359px]:[html:not([lang=en])_&]:text-xs ${barFocus}`}
+          className={`group flex h-12 items-center justify-center gap-2 px-3 pt-1.5 text-center decoration-2 underline-offset-4 hover:underline md:h-10 md:pt-2 lg:gap-3 max-[359px]:[html:not([lang=en])_&]:text-xs ${barFocus}`}
         >
           <Megaphone className="hidden h-4 w-4 flex-none md:block lg:h-5 lg:w-5" aria-hidden="true" />
           <span className="min-w-0 text-balance">
