@@ -1,6 +1,8 @@
 // Turns src/translate/<language>.json (English text -> translation) into the small files translate.js loads.
 // Run: node scripts/build-translations.mjs   Add --report to list what each language is missing.
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+// Add --courses <folder> to write the lesson files of the Learning Hub's courses there too, as <folder>/<course id>/<language>.json.
+// They are only for the Hub, so they stay out of public/.
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 
@@ -34,9 +36,10 @@ for (const file of readdirSync(`${root}src/translate`).filter((name) => name !==
       console.error(`${file}: numbers or pieces do not match\n  ${english}\n  ${words}`);
       continue;
     }
-    if (words === english) continue;
-    // A sentence with a name in it, such as "Hi, {name}!", keeps its English so the page can find it.
+    // A sentence with a name in it, such as "Hi, {name}!", keeps its English so the page can find it. It stays even when a
+    // language words it the same, because the name itself may be translated.
     if (/\{[a-z]\w*\}/.test(english)) (out['*'] ??= []).push([english, words]);
+    else if (words === english) continue;
     else out[key(english)] = words;
   }
   // The page takes the first sentence that fits, so the ones with the most words of their own go first.
@@ -45,5 +48,43 @@ for (const file of readdirSync(`${root}src/translate`).filter((name) => name !==
   writeFileSync(`${root}public/translate/${file}`, JSON.stringify(out));
   console.log(`${file}: ${Object.keys(out).length} translated, ${missing.length} left in English`);
   if (process.argv.includes('--report')) missing.forEach((text) => console.log(`  ${text}`));
+}
+
+const folder = process.argv.includes('--courses') && process.argv[process.argv.indexOf('--courses') + 1];
+if (folder) {
+  const from = `${root}src/translate/courses/`;
+  const { courses, unlinked } = JSON.parse(readFileSync(`${from}texts.json`, 'utf8'));
+  // Moodle links the name of an activity only for students who can open it, so such a sentence is filed without its link as well.
+  const plain = (text) => text.split('¦').reduce((all, piece) => all + (/^[\s.,:;!?)\]’”»…।۔؟،؛።፣፤፥]/.test(piece) || /[\s(\[‘“«]$/.test(all) ? '' : ' ') + piece);
+  for (const file of readdirSync(from).filter((name) => name !== 'texts.json' && name.endsWith('.json')).sort()) {
+    const translated = JSON.parse(readFileSync(from + file, 'utf8'));
+    for (const [id, texts] of Object.entries(courses)) {
+      const out = {};
+      const filed = new Map();
+      let missing = 0;
+      const add = (english, words) => {
+        const code = key(english);
+        if (filed.has(code) && filed.get(code) !== english) throw new Error(`Two texts share a code: ${english}`);
+        filed.set(code, english);
+        if (words !== english) out[code] = words;
+      };
+      for (const english of texts) {
+        const words = translated[english];
+        if (!words) { missing += 1; continue; }
+        if (words.split('¦').length !== english.split('¦').length) {
+          bad += 1;
+          console.error(`courses/${file}: pieces do not match\n  ${english}\n  ${words}`);
+          continue;
+        }
+        add(english, words);
+      }
+      for (const [english, linked] of Object.entries(unlinked)) {
+        if (texts.includes(linked) && translated[linked]) add(english, plain(translated[linked]));
+      }
+      mkdirSync(`${folder}/${id}`, { recursive: true });
+      writeFileSync(`${folder}/${id}/${file}`, JSON.stringify(out));
+      if (missing) console.log(`course ${id}, ${file}: ${missing} of ${texts.length} left in English`);
+    }
+  }
 }
 if (bad) process.exitCode = 1;

@@ -1,0 +1,25 @@
+# Translating Ignite's course lessons
+
+Ignite is a US student-run nonprofit with free online life skills courses. The readers are students aged 10 to 22, mostly on phones in Pakistan, India, Nigeria, Bangladesh, Ethiopia, Egypt and similar places, who find English hard. They must be able to learn the lesson and pass the quiz from your words alone.
+
+Folder: `tr` in the work folder. For part `P` and language `L`:
+- Input: `P.src.tsv`, lines of `number<TAB>English`, in the order of the course page. Neighbouring lines give context: a question is followed by its answer choices, then the feedback.
+- `words/L-P.tsv`: words the site already uses, `English<TAB>translation`. Use exactly these for the same button, activity type or course name.
+- Output: `out/L/P.tsv`, `number<TAB>translation`, one line for every input line, same numbers.
+
+Rules
+1. Say what the English says, the way a good teacher who grew up with the language would write it for teenagers: short, plain, warm. No word-for-word copies of English idioms, nothing added, nothing left out.
+2. Polite, friendly "you": Hindi आप, Urdu آپ, Bengali আপনি, Nepali तपाईं, Persian شما, French vous, Spanish tú, Indonesian kamu, Filipino ikaw/mo (everyday Taglish is fine), Swahili wewe, Arabic أنت (neutral wording where easy), Amharic እርስዎ.
+3. Quizzes: the right answer must stay right and the wrong ones wrong. Do not make the right one stand out, and use the same term in the question, the answers, the feedback and the reading. If a sentence is an answer choice, keep it a choice of the same kind.
+4. Subject terms (dividend, opportunity cost, boundary): use the usual word in your language. Where a line defines or introduces the term, or is only the term itself, add the English in brackets, because the videos and slides are in English. Pick one word per term and keep to it.
+5. Numbers, money, percentages, dates, web and email addresses stay exactly as written, with the digits 0-9.
+6. `¦` marks where a sentence passes through bold words or a link. Keep the same number of `¦` in the same order, no empty piece. Word it so the piece that was bold or a link still holds the matching words, and the whole reads naturally. No spaces are needed beside `¦`, and a piece may start with a full stop or comma where your sentence needs one.
+7. Keep in English: Ignite, Sol, Campfire, Embers, XP, Moodle, Google, Kahoot, Khan Academy, YouTube, companies, products, people's names, stock tickers, web addresses. Names of made-up people in stories stay too (write them in your script if your language does so, the same way every time). Titles of videos and of pages on other sites: translate, with the English title in brackets.
+8. Buttons on other sites, such as Google Docs' "File > Make a copy": keep the English and add the meaning in brackets.
+9. Bracketed blanks, "(4 points)", list numbers like "2." keep their place. In "Step 3:" and "Week 3 |" translate the word and keep the number and the sign.
+10. Safety, health, law and money warnings must say exactly what the English says.
+11. A line that should stay English (only a name, a code, a formula): copy it.
+
+How to work: read the input in pieces with `sed -n`, translate yourself, and write the output with the Write tool, in files of up to 350 lines named `out/L/P.1.tsv`, `out/L/P.2.tsv` and so on. Then run `python3 <repo>/scripts/course-translations/4-check.py L P`, which joins the pieces and lists what is missing or broken; fix that and run it again until it says OK. No online translator, no translation script, no other agents, and touch nothing outside `out/L/`.
+
+Report back only: the last line of the check, and at most 5 doubts (number, your words, the doubt).

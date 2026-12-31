@@ -5,6 +5,10 @@
  * filed under a short code of its English text, so anything without a translation simply stays in English, and
  * nothing a student writes or reads is sent anywhere.
  *
+ * On the Learning Hub, a course has its own file of lesson and quiz texts, courses/<course id>/<language>.json. Those texts
+ * are filed whole, numbers included. The courses that have one are listed on the script tag: data-courses="1 31". Course 1 is
+ * the Hub itself: the names of all lessons, for Home and other pages outside a course.
+ *
  * Text is changed inside the text nodes that are already there, never by adding or moving elements, so React and
  * Moodle's own scripts keep working. Form values stay in English; only the words on screen change.
  */
@@ -32,8 +36,10 @@
   var script = document.currentScript;
   var base = script ? script.src.replace(/[^/]*$/, '') : '/translate/';
   var version = script ? (script.src.split('?')[1] || '') : '';
+  var courses = ((script && script.getAttribute('data-courses')) || '').split(' ');
   var language = 'en';
   var words = null;
+  var lessons = {}; // The texts of the course on screen.
   var patterns = null; // Sentences with a name or other words in them: [RegExp, translation, the names of the gaps].
   var nodes = new WeakMap(); // Text node -> { source, shown }
   var attributes = new WeakMap(); // Element -> { name: { source, shown } }
@@ -81,6 +87,9 @@
 
   function lookup(text, quiet) {
     if (!LETTERS.test(text)) return null;
+    text = text.replace(/&amp;/g, '&'); // Moodle writes this into the names screen readers read out.
+    var lesson = lessons[hash(text.replace(/[\s\u00a0]+/g, ' ').trim())];
+    if (lesson) return lesson;
     var n = normal(text);
     // "Grade" is a school year where a student's details are asked for, and a mark everywhere else on the Hub.
     if (n.key === 'Grade' && /^page-/.test(document.body.id) && !/signup|user-edit|user-profile/.test(document.body.id)) n.key = 'Grade (mark)';
@@ -91,6 +100,9 @@
       var plain = text.replace(/[\s\u00a0]+/g, ' ').trim();
       var filled = words ? timeText(plain) : null;
       if (filled === null) filled = fill(plain);
+      // Moodle writes a number before the name of a book's chapter: "2. What risk means".
+      var chapter = filled === null && /^(\d+(?:\.\d+)*\.? )([^¦]+)$/.exec(plain);
+      if (chapter) { filled = lookup(chapter[2], true); if (filled !== null) filled = chapter[1] + filled; }
       if (filled === null && !quiet) missing[n.key] = 1;
       return filled;
     }
@@ -142,6 +154,8 @@
   /** What stands in a gap: a time, one of our own texts, or a name that stays as it is. A bare "May" is a month only where a month is expected. */
   function inGap(gap, text) {
     if (!LETTERS.test(text)) return text;
+    var lesson = lessons[hash(text)];
+    if (lesson) return lesson;
     var time = timeText(text);
     if (time !== null) return time;
     if (/month|date|next|last/.test(gap) && DATE.test(text)) return dates(text);
@@ -204,8 +218,8 @@
 
   function turn(block, on) {
     if (!block || block === document.body) return;
-    // A sign-in card turns as a whole, so its labels and boxes line up. Elsewhere each paragraph or list turns by itself.
-    var e = block.closest('.login-container,#page-admin-tool-policy-index #region-main,#page-admin-tool-policy-view #region-main') ||
+    // A sign-in card and the choices of a quiz question turn as a whole, so their labels and boxes line up. Elsewhere each paragraph or list turns by itself.
+    var e = block.closest('.login-container,#page-admin-tool-policy-index #region-main,#page-admin-tool-policy-view #region-main,.que .answer') ||
       (block.tagName === 'LI' && block.parentElement ? block.parentElement : block);
     if (e.tagName === 'OPTION') return;
     if (!on || e.hasAttribute('dir')) return;
@@ -352,12 +366,23 @@
     watch();
   }
 
+  function load(path) {
+    return fetch(base + path + '.json' + (version ? '?' + version : ''))
+      .then(function (r) { if (!r.ok) throw new Error('No ' + path + ' translation'); return r.json(); });
+  }
+
+  /** The course on screen, if its lessons are translated. Signed-out pages show no lessons. */
+  function course() {
+    var id = (document.body.className.match(/(?:^| )course-(\d+)(?: |$)/) || [])[1];
+    return id && courses.indexOf(id) > -1 && !document.body.classList.contains('notloggedin') ? id : '';
+  }
+
   function use(code) {
-    if (code === 'en') { words = {}; patterns = null; show('en'); return Promise.resolve(); }
-    return fetch(base + code + '.json' + (version ? '?' + version : ''))
-      .then(function (r) { if (!r.ok) throw new Error('No ' + code + ' translation'); return r.json(); })
-      .then(function (w) { words = w; patterns = null; show(code); })
-      .catch(function () { words = {}; patterns = null; show('en'); });
+    if (code === 'en') { words = {}; lessons = {}; patterns = null; show('en'); return Promise.resolve(); }
+    var id = course();
+    return Promise.all([load(code), id ? load('courses/' + id + '/' + code).catch(function () { return {}; }) : {}])
+      .then(function (w) { words = w[0]; lessons = w[1]; patterns = null; show(code); })
+      .catch(function () { words = {}; lessons = {}; patterns = null; show('en'); });
   }
 
   /** Puts the menu in an empty element. A plain <select>, so a phone opens its own list. */
@@ -405,6 +430,7 @@
       '.ignite-language option{color:#1a1a2e;background:#fff}' +
       '.login-container[dir="rtl"] .femptylabel{padding-right:0}' +
       '[dir="rtl"] .float-start{float:right!important}' +
+      '.que .answer[dir="rtl"] .answernumber{margin-inline-end:.4rem}' +
       '[data-ignite-list]{padding-left:0!important;padding-right:1.5rem!important}' + // The bullets are on the right now.
       // On the Hub the menu lies over its own globe, so a tap on the globe opens it too.
       '.ignite-language--card,.ignite-language--bar{position:relative}' +

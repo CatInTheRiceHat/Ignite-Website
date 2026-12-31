@@ -11,7 +11,7 @@ use local_ignite_welcome\welcome;
 
 final class provider implements \core_privacy\local\metadata\provider, \core_privacy\local\request\user_preference_provider {
     private const NAMES = [welcome::DONE => 'privacy:done', welcome::NUMBER => 'privacy:number', welcome::STOP => 'privacy:stop',
-        welcome::NEWS => 'privacy:news'];
+        welcome::NOTE => 'privacy:stop', welcome::NEWS => 'privacy:news'];
 
     public static function get_metadata(collection $collection): collection {
         foreach (self::NAMES as $name => $about) {

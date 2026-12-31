@@ -47,6 +47,7 @@ $string['step_sol_text'] = 'Your profile picture can be a Sol in any hat you lik
     . 'then choose Customize Your Sol.';
 // A note staff left for one person.
 $string['stop_alt'] = 'Sol sighing and holding up a stop sign';
+$string['note_alt'] = 'Sol waving, with a tool belt and a toolbox';
 $string['stop_close'] = 'Got It';
 // The announcement about inviting friends.
 $string['news_member'] = 'You have your own invite link now! When a new friend uses it to make an account and signs in, they get {$a->welcome} Embers. '

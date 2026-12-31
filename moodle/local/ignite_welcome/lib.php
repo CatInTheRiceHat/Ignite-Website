@@ -21,13 +21,12 @@ function local_ignite_welcome_user_preferences(): array {
             'default' => '',
             'permissioncallback' => [\core_user::class, 'is_current_user'],
         ],
-        \local_ignite_welcome\welcome::STOP => [
-            'type' => PARAM_TEXT,
-            'null' => NULL_NOT_ALLOWED,
-            'default' => '',
-            // Whatever a browser sends, the note is only ever cleared. Staff write it on the server.
-            'cleancallback' => static fn(): string => '',
-            'permissioncallback' => [\core_user::class, 'is_current_user'],
-        ],
-    ];
+    ] + array_fill_keys([\local_ignite_welcome\welcome::STOP, \local_ignite_welcome\welcome::NOTE], [
+        'type' => PARAM_TEXT,
+        'null' => NULL_NOT_ALLOWED,
+        'default' => '',
+        // Whatever a browser sends, the note is only ever cleared. Staff write it on the server.
+        'cleancallback' => static fn(): string => '',
+        'permissioncallback' => [\core_user::class, 'is_current_user'],
+    ]);
 }

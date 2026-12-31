@@ -302,10 +302,12 @@ namespace {
     $mine = [];
 
     $listed = local_ignite_welcome_user_preferences();
-    check(array_keys($listed) === [welcome::DONE, welcome::NEWS, welcome::STOP], 'a browser may set only the finished mark, the announcement and the note, never the number');
+    check(array_keys($listed) === [welcome::DONE, welcome::NEWS, welcome::STOP, welcome::NOTE], 'a browser may set only the finished mark, the announcement and the notes, never the number');
     check(!($listed[welcome::NEWS]['permissioncallback'])((object)['id' => 7]), 'and the announcement only for oneself');
     check(($listed[welcome::STOP]['cleancallback'])('Hello') === '' && !($listed[welcome::STOP]['permissioncallback'])((object)['id' => 7]),
         'a browser can only clear its own person’s note, never write one');
+    check(($listed[welcome::NOTE]['cleancallback'])('Hello') === '' && !($listed[welcome::NOTE]['permissioncallback'])((object)['id' => 7]),
+        'and the same goes for a note with good news');
 
     visit(5);
     set_user_preference(welcome::STOP, "Please stop.\n<b>Now</b>");
@@ -316,6 +318,12 @@ namespace {
     be(5);
     set_user_preference(welcome::STOP, '');
     check(!str_contains(html(), '<dialog') && data() !== [], 'once closed the note is gone, and the welcome shows as usual');
+    set_user_preference(welcome::NOTE, 'We fixed <it>!');
+    check(str_contains(html(), 'pix/sol-note.webp') && str_contains(html(), 'We fixed &lt;it&gt;!') && str_contains(html(), 'data-name="' . welcome::NOTE . '" data-value=""')
+        && !str_contains(html(), 'sol-stop'), 'good news comes with the waving Sol, and closing it clears that note');
+    set_user_preference(welcome::STOP, 'Stop');
+    check(str_contains(html(), 'sol-stop.webp') && substr_count(html(), '<dialog') === 1, 'with both kinds waiting, they come one at a time');
+    set_user_preference(welcome::STOP, ''); set_user_preference(welcome::NOTE, '');
     $hidden('a note waits until the person is on Home themselves', static function () {
         set_user_preference(welcome::STOP, 'Stop'); \core\session\manager::$loginas = true;
     });
@@ -360,7 +368,7 @@ namespace {
     be(5);
 
     check(is_file(PLUGIN . '/../ignite/pix/campfire/hero-3.jpg'), 'the announcement’s picture is there');
-    check(is_file(PLUGIN . '/stop.js') && is_file(PLUGIN . '/pix/sol-stop.webp'), 'the note’s script and picture are there');
+    check(is_file(PLUGIN . '/stop.js') && is_file(PLUGIN . '/pix/sol-stop.webp') && is_file(PLUGIN . '/pix/sol-note.webp'), 'the notes’ script and pictures are there');
     check(($listed[welcome::DONE]['permissioncallback'])((object)['id' => 5]) && !($listed[welcome::DONE]['permissioncallback'])((object)['id' => 7]),
         'the mark can be set only for oneself');
     check(is_file(PLUGIN . '/welcome.js') && is_file(PLUGIN . '/welcome.css'), 'the page’s script and stylesheet are there');

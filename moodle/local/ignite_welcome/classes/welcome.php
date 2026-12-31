@@ -13,6 +13,8 @@ final class welcome {
     public const NUMBER = 'local_ignite_welcome_number';
     /** A note staff have left for this one person. It pops up on their Home, with Sol holding a stop sign, until they close it. */
     public const STOP = 'local_ignite_welcome_stop';
+    /** The same kind of note, for good news: Sol waves in his tool belt instead. */
+    public const NOTE = 'local_ignite_welcome_note';
     /** The last announcement the person has closed. The next one gets another name, and so is shown to everyone again. */
     public const NEWS = 'local_ignite_welcome_news';
     /** The announcement there is now: inviting friends. */
@@ -26,9 +28,11 @@ final class welcome {
         global $USER;
         try {
             // A note from staff comes first. The welcome can wait until they have read it.
-            if (self::home() && ($note = trim((string)get_user_preferences(self::STOP, ''))) !== '') {
-                $hook->add_html(self::stop($note));
-                return;
+            foreach (self::home() ? ['stop' => self::STOP, 'note' => self::NOTE] : [] as $kind => $name) {
+                if (($note = trim((string)get_user_preferences($name, ''))) !== '') {
+                    $hook->add_html(self::note($kind, $name, $note));
+                    return;
+                }
             }
             if (!self::due()) {
                 $hook->add_html(self::home() ? self::news() : '');
@@ -95,12 +99,13 @@ final class welcome {
             . $text($kind . '_go') . '</a><button class="iw-quiet">' . $text('news_close') . '</button></form>');
     }
 
-    /** The pop-up with a note from staff. */
-    private static function stop(string $note): string {
-        $image = (new \moodle_url('/local/ignite_welcome/pix/sol-stop.webp'))->out(false) . '?v=' . (int)@filemtime(dirname(__DIR__) . '/pix/sol-stop.webp');
-        return self::popup('stop', self::STOP, '', 'aria-describedby="ignite-stop-note"',
-            '<img src="' . $image . '" width="720" height="720" alt="' . s(get_string('stop_alt', 'local_ignite_welcome')) . '">'
-            . '<p id="ignite-stop-note" dir="auto">' . nl2br(s($note)) . '</p>'
+    /** The pop-up with a note from staff. Its kind picks the picture of Sol. */
+    private static function note(string $kind, string $name, string $note): string {
+        $picture = 'pix/sol-' . $kind . '.webp';
+        $image = (new \moodle_url('/local/ignite_welcome/' . $picture))->out(false) . '?v=' . (int)@filemtime(dirname(__DIR__) . '/' . $picture);
+        return self::popup($kind, $name, '', 'aria-describedby="ignite-' . $kind . '-text"',
+            '<img src="' . $image . '" width="720" height="720" alt="' . s(get_string($kind . '_alt', 'local_ignite_welcome')) . '">'
+            . '<p id="ignite-' . $kind . '-text" dir="auto">' . nl2br(s($note)) . '</p>'
             . '<form method="dialog"><button class="iw-go">' . s(get_string('stop_close', 'local_ignite_welcome')) . '</button></form>');
     }
 
