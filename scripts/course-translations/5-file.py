@@ -18,7 +18,7 @@ for c,(a,_) in SHORT.items():
     if c in texts: texts[c].append(a)
 texts[1]=list(dict.fromkeys(texts.get(1,[]))); need=set(t for v in texts.values() for t in v)
 json.dump({'courses':{str(k):texts[k] for k in sorted(texts)},'unlinked':used},open(O+'texts.json','w'),ensure_ascii=False,indent=0)
-for L in 'ar bn es fa fil fr hi id ne sw ur am'.split():
+for L in 'ar bn es fa fil fr hi id ja ne sw ur zh am'.split():
     got={}
     for f in glob.glob(f'{D}tr/out/{L}/*.tsv'):
         if os.path.basename(f).count('.')==1: got.update(tsv(f))

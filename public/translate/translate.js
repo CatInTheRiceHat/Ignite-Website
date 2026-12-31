@@ -18,10 +18,12 @@
 
   var LANGUAGES = [
     ['en', 'English'], ['ar', 'العربية'], ['bn', 'বাংলা'], ['es', 'Español'], ['fa', 'فارسی'], ['fil', 'Filipino'],
-    ['fr', 'Français'], ['hi', 'हिन्दी'], ['id', 'Indonesia'], ['ne', 'नेपाली'], ['sw', 'Kiswahili'], ['ur', 'اردو'],
-    ['am', 'አማርኛ']
+    ['fr', 'Français'], ['hi', 'हिन्दी'], ['id', 'Indonesia'], ['ja', '日本語'], ['ne', 'नेपाली'], ['sw', 'Kiswahili'],
+    ['ur', 'اردو'], ['zh', '简体中文'], ['am', 'አማርኛ']
   ];
   var RTL = { ar: 1, fa: 1, ur: 1 };
+  // Chinese and Japanese write no spaces between words, put the largest part of a date first, and count the weekdays from Sunday like this.
+  var SPACELESS = { zh: ['星期', '日一二三四五六', '', '上午', '下午'], ja: ['', '日月火水木金土', '曜日', '午前', '午後'] };
   var COOKIE = 'ignite_lang';
   var ASK = 'Choose Your Language';
   var INLINE = {};
@@ -121,8 +123,23 @@
   var ARABIC = { year: 'سنوات', month: 'أشهر', week: 'أسابيع', day: 'أيام', hour: 'ساعات', minute: 'دقائق', min: 'دقائق', second: 'ثوانٍ', sec: 'ثوانٍ' };
   var LENGTH = /^(?:\d+ (?:year|month|week|day|hour|minute|min|second|sec)s? ?)+$/;
 
+  /** "Thursday, 31 December 2026, 11:59 PM" as "2026年12月31日 星期四 下午11:59". */
+  function bigFirst(text, names) {
+    var time = /(\d{1,2}:\d{2})(?: ?([AP])M)?( PT)?$/.exec(text);
+    var date = time ? text.slice(0, time.index) : text;
+    var year = /\d{4}/.exec(date), day = /\b\d{1,2}\b/.exec(date), month = -1, weekday = -1;
+    MONTHS.forEach(function (name, i) { if (date.indexOf(name) > -1) month = i; });
+    DAYS.forEach(function (name, i) { if (date.indexOf(name) > -1) weekday = i; });
+    return [
+      (year ? year[0] + '年' : '') + (month > -1 ? month + 1 + '月' : '') + (day ? day[0] + '日' : ''),
+      weekday > -1 ? names[0] + names[1].charAt(weekday) + names[2] : '',
+      time ? (time[2] ? names[time[2] === 'A' ? 3 : 4] : '') + time[1] + (time[3] || '') : ''
+    ].filter(Boolean).join(' ');
+  }
+
   /** Day and month names come from the browser, like the countries. The numbers stay where they are. */
   function dates(text) {
+    if (SPACELESS[language]) return bigFirst(text, SPACELESS[language]);
     text = text.replace(' at ', ', ');
     // Most of our languages write the day before the month.
     if (language !== 'am' && language !== 'fil') text = text.replace(new RegExp('\\b(' + MONTHS.join('|') + ') (\\d{1,2})(?![\\d:])(?:,( \\d{4}))?'), function (all, month, day, year) { return day + ' ' + month + (year || ''); });
@@ -187,9 +204,9 @@
     return kept && kept.shown === node.nodeValue ? kept.source : node.nodeValue;
   }
 
-  function put(node, text) {
+  function put(node, text, tight) {
     var from = source(node);
-    var shown = text === null ? from : from.match(/^\s*/)[0] + text + from.match(/\s*$/)[0];
+    var shown = text === null ? from : tight ? text : from.match(/^\s*/)[0] + text + from.match(/\s*$/)[0];
     nodes.set(node, { source: from, shown: shown });
     if (node.nodeValue !== shown) node.nodeValue = shown;
   }
@@ -237,7 +254,7 @@
       var whole = lookup(list.map(function (n) { return source(n).replace(/[\s\u00a0]+/g, ' ').trim(); }).join('¦'));
       var parts = whole && whole.split('¦');
       if (parts && parts.length === list.length) {
-        list.forEach(function (n, i) { put(n, parts[i].trim()); });
+        list.forEach(function (n, i) { put(n, SPACELESS[language] ? parts[i] : parts[i].trim(), SPACELESS[language]); });
         done = true;
       }
     }
@@ -431,6 +448,7 @@
       '.login-container[dir="rtl"] .femptylabel{padding-right:0}' +
       '[dir="rtl"] .float-start{float:right!important}' +
       '.que .answer[dir="rtl"] .answernumber{margin-inline-end:.4rem}' +
+      ':is(h1,h2,h3):lang(ja){word-break:auto-phrase}' + // Headings break between words where the browser can tell them apart.
       '[data-ignite-list]{padding-left:0!important;padding-right:1.5rem!important}' + // The bullets are on the right now.
       // On the Hub the menu lies over its own globe, so a tap on the globe opens it too.
       '.ignite-language--card,.ignite-language--bar{position:relative}' +

@@ -1,7 +1,7 @@
 # Step 3. python3 3-split.py <course> ...: numbers the texts that are not translated yet, about 8000 words a part, and
 # lists beside each part the words the site already uses: tr/<part>.src.tsv and tr/words/<language>-<part>.tsv.
 import glob,json,os,re,sys
-R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../src/translate/'); LANGS='ar bn es fa fil fr hi id ne sw ur am'.split()
+R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../src/translate/'); LANGS='ar bn es fa fil fr hi id ja ne sw ur zh am'.split()
 done=set(json.load(open(R+'courses/hi.json'))); os.makedirs('tr/words',exist_ok=True); n=0
 for f in glob.glob('tr/*.src.tsv'): n=max([n]+[int(l.split('\t')[0]) for l in open(f)])
 K=[k for k in json.load(open(R+'strings.json')) if 3<len(k)<70 and '¦' not in k and '{' not in k and k[0].isupper() and k not in ('With','Your','This','That','From','Have','Then','They','There','What','When')]

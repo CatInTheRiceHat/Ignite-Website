@@ -51,7 +51,7 @@ $string['note_alt'] = 'Sol waving, with a tool belt and a toolbox';
 $string['stop_close'] = 'Got It';
 // The announcement of the translated courses.
 $string['languages_title'] = 'Courses in Your Language';
-$string['languages_text'] = 'The lessons and quizzes in our six open courses now come in 12 more languages. Press the globe at the top of the page to pick yours.';
+$string['languages_text'] = 'The lessons and quizzes in our six open courses now come in 14 more languages. Press the globe at the top of the page to pick yours.';
 $string['languages_left'] = 'Slides, videos, Kahoots, Quizlets and Google Docs are still in English for now.';
 $string['languages_alt'] = 'Sol reading a book';
 // The announcement about inviting friends.

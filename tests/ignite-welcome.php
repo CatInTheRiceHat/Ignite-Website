@@ -339,7 +339,7 @@ namespace {
     check(!$news() && !$languages() && data() !== [], 'on a first visit the welcome comes alone, without an announcement');
     set_user_preference(welcome::DONE, 1);
     $shown = html();
-    check($languages() && substr_count($shown, '<dialog') === 1 && str_contains($shown, 'Courses in Your Language') && str_contains($shown, 'sol-reading.webp') && substr_count($shown, '<bdi lang=') === 12 && str_contains($shown, '<bdi lang="ar">العربية</bdi> ·</span> ') && str_contains($shown, 'data-value="languages"'),
+    check($languages() && substr_count($shown, '<dialog') === 1 && str_contains($shown, 'Courses in Your Language') && str_contains($shown, 'sol-reading.webp') && substr_count($shown, '<bdi lang=') === 14 && str_contains($shown, '<bdi lang="ar">العربية</bdi> ·</span> ') && str_contains($shown, 'data-value="languages"'),
         'after that, the translated courses are announced first, alone');
     set_user_preference(welcome::NEWS, 'friends');
     check(str_contains(html(), 'data-value="friendslanguages"'), 'someone who has closed the older announcement still gets it');

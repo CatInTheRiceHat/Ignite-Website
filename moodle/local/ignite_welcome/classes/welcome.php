@@ -21,7 +21,7 @@ final class welcome {
     private const LATEST = ['languages', 'friends'];
     /** The languages the courses are translated into, as the language menu names them (public/translate/translate.js), in its order. */
     private const LANGUAGES = ['ar' => 'العربية', 'bn' => 'বাংলা', 'es' => 'Español', 'fa' => 'فارسی', 'fil' => 'Filipino', 'fr' => 'Français',
-        'hi' => 'हिन्दी', 'id' => 'Indonesia', 'ne' => 'नेपाली', 'sw' => 'Kiswahili', 'ur' => 'اردو', 'am' => 'አማርኛ'];
+        'hi' => 'हिन्दी', 'id' => 'Indonesia', 'ja' => '日本語', 'ne' => 'नेपाली', 'sw' => 'Kiswahili', 'ur' => 'اردو', 'zh' => '简体中文', 'am' => 'አማርኛ'];
     /** The prizes the Shop's step shows, by the names of their pictures. */
     private const PRIZES = ['notebook', 'sol-mate', 'tote'];
     /** The hats Sol's step shows him in, by their ids in the avatar plugin. Each has its picture in pix, drawn by that plugin. */

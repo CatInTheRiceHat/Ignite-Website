@@ -10,14 +10,14 @@ def load(f):
 src=load(f'{D}/{P}.src.tsv'); tr={}
 for f in sorted(glob.glob(f'{D}/out/{L}/{P}.[0-9]*.tsv'),key=lambda f:int(f.split('.')[-2])): tr.update(load(f))
 nums=lambda t:sorted(x.rstrip('.,:') for x in re.findall(r'\d[\d.,:]*',t))
-script={'hi':'\u0900-\u097f','ne':'\u0900-\u097f','bn':'\u0980-\u09ff','ar':'\u0600-\u06ff','fa':'\u0600-\u06ff','ur':'\u0600-\u06ff','am':'\u1200-\u137f'}.get(L)
+script={'hi':'\u0900-\u097f','ne':'\u0900-\u097f','bn':'\u0980-\u09ff','ar':'\u0600-\u06ff','fa':'\u0600-\u06ff','ur':'\u0600-\u06ff','am':'\u1200-\u137f','zh':'\u4e00-\u9fff','ja':'\u3040-\u30ff\u4e00-\u9fff'}.get(L)
 bad=[];warn=[]
 for n,s in src.items():
     t=tr.get(n)
     if not t: bad.append((n,'MISSING',s,'')); continue
     if t.count('¦')!=s.count('¦'): bad.append((n,'PIECES',s,t))
     elif any(not p.strip() for p in t.split('¦')): bad.append((n,'EMPTY PIECE',s,t))
-    if re.search('[\u0660-\u0669\u06f0-\u06f9\u0966-\u096f\u09e6-\u09ef]',t): bad.append((n,'DIGITS',s,t))
+    if re.search('[\u0660-\u0669\u06f0-\u06f9\u0966-\u096f\u09e6-\u09ef\uff10-\uff19]',t): bad.append((n,'DIGITS',s,t))
     elif nums(t)!=nums(s): warn.append((n,'NUMBERS DIFFER',s,t))
     if script and len(s.split())>4 and not re.search(f'[{script}]',t): warn.append((n,'STILL ENGLISH',s,t))
     elif not script and len(s.split())>5 and s==t: warn.append((n,'STILL ENGLISH',s,t))
