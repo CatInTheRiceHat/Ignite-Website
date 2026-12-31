@@ -85,9 +85,10 @@ final class first_lesson {
         if (!in_array($PAGE->pagetype, ['mod-url-view', 'mod-resource-view'], true) || !$PAGE->cm) {
             return;
         }
-        $slides = $PAGE->cm->modname === 'url'
-            ? self::slides((string)$DB->get_field('url', 'externalurl', ['id' => $PAGE->cm->instance])) : '';
-        $data = json_encode(['slides' => $slides, 'name' => dashboard::plain($PAGE->cm->name),
+        $address = $PAGE->cm->modname === 'url' ? (string)$DB->get_field('url', 'externalurl', ['id' => $PAGE->cm->instance]) : '';
+        // A worksheet to copy and fill in keeps its button, which opens the version in the learner's language.
+        $versions = documents::versions($address);
+        $data = json_encode(['slides' => $versions ? '' : self::slides($address), 'versions' => $versions, 'name' => dashboard::plain($PAGE->cm->name),
             'open' => get_string('lesson_open', 'local_ignite')], JSON_HEX_TAG | JSON_HEX_AMP);
         $hook->add_html('<style>.ignite-slides{display:block;width:100%;aspect-ratio:16/10.4;border:0;border-radius:1rem;background:#1a1a2e}' .
             '.ignite-open{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.5rem 2rem;border-radius:99px;' .
@@ -97,7 +98,14 @@ final class first_lesson {
             '<script>(function(data){var place=document.querySelector(".urlworkaround,.resourceworkaround");if(!place)return;' .
             'if(data.slides){var frame=document.createElement("iframe");frame.className="ignite-slides";frame.title=data.name;' .
             'frame.allowFullscreen=true;frame.src=data.slides;place.replaceChildren(frame);return;}' .
-            'var link=place.querySelector("a");if(link){link.className="ignite-open";link.textContent=data.open;place.replaceChildren(link);}})(' .
+            'var link=place.querySelector("a");if(link){link.className="ignite-open";link.textContent=data.open;place.replaceChildren(link);' .
+            // translate.js keeps the page's language here, also when the learner picks another one.
+            // The script "ignite-translated-links" in the site's footer has copies of these files too. It notes the address it started
+            // from and the language it is done with on the link: with this address there, it leaves the link alone.
+            'if(data.versions.en){var page=document.documentElement,mark=link.dataset,set=function(){var own=data.versions[page.lang];' .
+            'if(!own&&mark.itlLang===page.lang)return;link.href=own||data.versions.en;if(mark.itlHref){mark.itlHref=link.href;' .
+            'delete mark.itlLang;document.querySelectorAll(".itl-box").forEach(function(box){box.remove();});}};' .
+            'set();new MutationObserver(set).observe(page,{attributes:true,attributeFilter:["lang"]});}}})(' .
             $data . ');</script>');
     }
 }
