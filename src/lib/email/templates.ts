@@ -45,7 +45,6 @@ const REASON = {
 };
 /** What inviting new students earns, from the same list as the Referrals page. */
 const REFERRAL_REWARDS = `You get a $${REFERRAL_MILESTONES[0].gift} gift card after ${REFERRAL_MILESTONES[0].students} new students join, and another at every milestone after that, up to $${REFERRAL_MOST.toLocaleString('en-US')} in total.`;
-/** Sol with a letter, for the emails that are only about a link. */
 
 interface Starter {
   id: string;
@@ -423,7 +422,7 @@ const starters: Starter[] = [
     replyTo: ORGANIZATION.contactEmail,
     blocks: [
       logo(),
-      banner('/email/Lanterns.jpg'),
+      banner('/email/Gift Card.jpg'),
       title('It’s on Its Way!'),
       text('Your <strong>{{gift_reward}}</strong> comes in a separate email from {{gift_sender}}. If it isn’t there within a day, look in your spam folder first.'),
       text('Thank you for helping more students find Ignite.'),

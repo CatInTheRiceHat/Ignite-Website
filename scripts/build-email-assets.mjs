@@ -64,15 +64,16 @@ const photos = [
 ];
 
 // Wide artwork cut down to the email banner size, 1120 x 320 (shown at 560 x 160).
-// [source in public/, output in public/email/, top edge of the band to keep, as a share of the picture's height]
+// [source in public/, output in public/email/, top edge of the band to keep, as a share of the picture's height.
+// A picture that is flatter than a banner already keeps its full height, and has the side to keep there instead.]
 const banners = [
   ['backgrounds/Launch.jpg', 'Launch.jpg', 0.18],
   ['backgrounds/Donation.jpg', 'Donation.jpg', 0.195],
   ['backgrounds/Practical Learning.jpg', 'Village.jpg', 0.4],
   ['backgrounds/Thank You.jpg', 'Lanterns.jpg', 0.4],
-  // These two are flatter than a banner already, so their right side is kept, where the campfire and the letter are.
-  ['backgrounds/Referrals.jpg', 'Referrals.jpg', 0],
-  ['backgrounds/Referral Link.jpg', 'Referral Link.jpg', 0],
+  ['backgrounds/Referrals.jpg', 'Referrals.jpg', 'right'],
+  ['backgrounds/Referral Link.jpg', 'Referral Link.jpg', 'right'],
+  ['backgrounds/Gift Card.jpg', 'Gift Card.jpg', 'left'],
 ];
 
 const cutouts = [
@@ -98,12 +99,12 @@ let total = 0;
 for (const [from, to, width = 1200] of photos) {
   total += await write(sharp(source(from)).resize({ width, withoutEnlargement: true }).flatten({ background: '#FFF8F0' }).jpeg({ quality: 80, mozjpeg: true }), to);
 }
-for (const [from, to, top] of banners) {
+for (const [from, to, keep] of banners) {
   const { width, height } = await sharp(source(from)).metadata();
   const band = Math.round(width * 320 / 1120);
-  const image = band > height
-    ? sharp(source(from)).resize(1120, 320, { fit: 'cover', position: 'right' })
-    : sharp(source(from)).extract({ left: 0, top: Math.min(height - band, Math.round(height * top)), width, height: band }).resize(1120, 320);
+  const image = typeof keep === 'string'
+    ? sharp(source(from)).resize(1120, 320, { fit: 'cover', position: keep })
+    : sharp(source(from)).extract({ left: 0, top: Math.min(height - band, Math.round(height * keep)), width, height: band }).resize(1120, 320);
   total += await write(image.jpeg({ quality: 82, mozjpeg: true }), to);
 }
 for (const [from, to, width] of cutouts) {
