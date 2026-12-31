@@ -74,7 +74,7 @@ const SearchLayer = ({ onClose }: { onClose: () => void }) => {
       <div ref={room} className="flex h-[calc(100dvh-var(--header))] flex-col px-4 pt-4 md:pt-6">
         <form
           role="search"
-          className="pointer-events-auto relative mx-auto w-full max-w-2xl flex-none"
+          className="pointer-events-auto relative mx-auto w-full max-w-2xl flex-none animate-fade-in motion-reduce:animate-none"
           onSubmit={(event) => {
             event.preventDefault();
             layer.current?.querySelector<HTMLElement>('[data-search-result]')?.click();
@@ -97,7 +97,7 @@ const SearchLayer = ({ onClose }: { onClose: () => void }) => {
 
         <div className="mx-auto min-h-0 w-full max-w-2xl flex-1 pb-4 pt-3">
           {searched && (
-            <div data-search-panel className="pointer-events-auto max-h-full overflow-y-auto overscroll-contain rounded-2xl border border-orange-100 bg-white p-2 shadow-[0_12px_36px_rgba(26,26,46,0.12)]">
+            <div data-search-panel className="pointer-events-auto animate-fade-in motion-reduce:animate-none max-h-full overflow-y-auto overscroll-contain rounded-2xl border border-orange-100 bg-white p-2 shadow-[0_12px_36px_rgba(26,26,46,0.12)]">
               {urgent && (
                 <p className="mb-2 rounded-xl bg-[#FFE6CC] p-4 text-lg font-normal leading-relaxed text-[var(--text-charcoal)]">
                   If you are in danger, contact local emergency services now. You can also talk to someone for free through{' '}

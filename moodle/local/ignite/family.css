@@ -67,7 +67,7 @@ main { display: grid; gap: 1.25rem; width: min(100% - 2rem, 64rem); margin: 0 au
 .gifts span { text-wrap: balance; }
 .gifts :is(form, .gifts__state) { width: 100%; }
 .gifts form { margin-top: .35rem; }
-.gifts .button { width: 100%; padding-inline: .75rem; }
+.gifts .button { width: 100%; min-height: 2.75rem; padding: .4rem .75rem; }
 .gifts__state :is(b, span, a) { display: block; }
 .gifts__state b { font-weight: 800; line-height: 1.35; }
 .gifts__state span { font-size: 1rem; line-height: 1.35; }
