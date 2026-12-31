@@ -206,12 +206,12 @@ const Navbar = () => {
           </Link>
         </div>
       </div>
-      {/* The dark bar: joining on the first line, donating on the second, with a thin line between them. Their heights are part of --header in index.css. */}
-      <div className="bg-[var(--text-charcoal)] text-sm font-bold leading-tight text-white transition-colors hover:bg-[var(--primary-orange-dark)] min-[390px]:text-base min-[390px]:leading-tight xl:text-lg xl:leading-tight">
+      {/* The dark bar: joining on the first line, donating on the second, with a thin line between them. Only the line being pointed at turns orange. Their heights are part of --header in index.css. */}
+      <div className="bg-[var(--text-charcoal)] text-sm font-bold leading-tight text-white min-[390px]:text-base min-[390px]:leading-tight xl:text-lg xl:leading-tight">
         <Link
           to={enrollLink}
           onClick={closeMenus}
-          className={`group flex h-12 items-center justify-center gap-2 px-3 text-center decoration-2 underline-offset-4 hover:underline md:h-11 lg:gap-3 max-[359px]:[html:not([lang=en])_&]:text-xs ${barFocus}`}
+          className={`group flex h-12 items-center justify-center gap-2 px-3 text-center decoration-2 underline-offset-4 transition-colors hover:bg-[var(--primary-orange-dark)] hover:underline md:h-11 lg:gap-3 max-[359px]:[html:not([lang=en])_&]:text-xs ${barFocus}`}
         >
           <Megaphone className="hidden h-4 w-4 flex-none md:block lg:h-5 lg:w-5" aria-hidden="true" />
           <span className="min-w-0 text-balance">
@@ -219,7 +219,7 @@ const Navbar = () => {
           </span>
           <RedirectArrow size={16} className="hidden transition-transform group-hover:translate-x-1 md:block lg:h-5 lg:w-5" />
         </Link>
-        <div className="flex h-11 items-center justify-center border-t border-white/25">
+        <div className="flex h-11 items-center justify-center border-t border-white/25 transition-colors hover:bg-[var(--primary-orange-dark)]">
           <Link to="/donate" onClick={closeMenus} className={`flex h-full items-center gap-2 px-2 decoration-2 underline-offset-4 hover:underline lg:gap-3 ${barFocus}`}>
             <Heart className="hidden h-4 w-4 flex-none min-[350px]:block lg:h-5 lg:w-5" aria-hidden="true" />
             <span><span className="hidden md:inline">Help keep Ignite free. </span>Donate<span className="hidden md:inline">!</span></span>
