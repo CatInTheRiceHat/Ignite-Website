@@ -131,7 +131,7 @@ final class family_page {
                     'coming', 'available', 'rejected' => '',
                     'sent' => self::say('note_sent', self::date((int)$one['timesent'])),
                     'failed' => self::say('note_failed'),
-                    default => self::date((int)$one['timeclaimed']),
+                    default => self::date((int)$one['timeclaimed'] ?: (int)$one['timecreated']),
                 }];
         }
         return ['gifts' => $gifts, 'hasgifts' => (bool)$gifts, 'hasready' => in_array(true, array_column($gifts, 'ready'), true), 'offers' => (bool)$offered];

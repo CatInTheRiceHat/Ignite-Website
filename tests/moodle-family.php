@@ -284,6 +284,14 @@ function cards(stdClass $student): array {
     global $DB;
     return array_column($DB->get_records('local_ignite_refreward', ['userid' => $student->id], 'friends'), null, 'friends');
 }
+/** Staff approve what a learner has waiting. */
+function approve(stdClass $student): void {
+    foreach (cards($student) as $card) {
+        if ($card->state === 'review' && !family_rewards::approve((int)$card->id)) {
+            throw new RuntimeException('It was not approved');
+        }
+    }
+}
 /** Claim a gift card the whole way through the email. Gives the result. */
 function claim(stdClass $parent, int $friends): string {
     if (family_rewards::start($parent, $friends) !== 'sent') {
@@ -369,7 +377,9 @@ if ($argv[2] === 'join') {
     check(family::of((int)$student->id)->state === family::JOINED && family_links::read($token, 'verify') === null, 'Saying yes takes part, and the link is used up');
     check(array_keys(cards($student)) === [5], 'Friends from before count: the $5 gift card is there');
     $mails = post();
-    check(count($mails) === 2 && count(array_filter($mails, static fn($mail) => str_starts_with($mail->subject, 'Welcome'))) === 1, 'They get the welcome, and one email about the gift card');
+    check(count($mails) === 1 && str_starts_with($mails[0]->subject, 'Welcome'), 'They get the welcome');
+    approve($student);
+    check(count(post()) === 1, 'and one email about the gift card once staff approve it');
     [$welcome] = array_values(array_filter($mails, static fn($mail) => str_starts_with($mail->subject, 'Welcome')));
     as_user($student);
     $public = referrals::card()['link'];
@@ -403,7 +413,8 @@ if ($argv[2] === 'join') {
     // Unsubscribing.
     family::stop('parent.one@example.test');
     friends($student, 5);
-    check(array_keys(cards($student)) === [5, 10] && !post(), 'Without emails a new gift card is still there, and nothing is sent about it');
+    approve($student);
+    check(array_keys(cards($student)) === [5, 10] && cards($student)[10]->state === 'available' && !post(), 'Without emails a new gift card is still there, and nothing is sent about it');
     $DB->delete_records_select('local_ignite_reftoken', "purpose = 'view'");
     family::requested('parent.one@example.test');
     check(count(post()) === 1, 'A link they ask for themselves still comes');
@@ -490,7 +501,7 @@ if ($argv[2] === 'rewards') {
     check($page['labels'] === '10|30|50|100|250|500|1,000' && (float)$page['burnt'] === 3.0 && str_contains($page['legend'], 'Embers for your student'), 'and its bombs are the learner’s, with Embers');
     set_config('giftcards', 1, 'local_ignite');
     family_rewards::tick(time());
-    check(array_keys(cards($student)) === [5] && count(post()) === 1, 'Switched on later, the task makes the one that was reached');
+    check(array_keys(cards($student)) === [5] && cards($student)[5]->state === 'review' && !post(), 'Switched on later, the task makes the one that was reached');
     // The usual way, friend by friend.
     $student = student('p2@example.test');
     $parent = joined($student);
@@ -507,12 +518,22 @@ if ($argv[2] === 'rewards') {
     check($card['friends'] === '4 friends' && $card['waiting'] === '1 pending' && $card['link'] === $page['link'], 'The learner’s card has the same count and the same link');
     $before = $DB->get_field('local_ignite_refgrant', 'SUM(embers)', ['userid' => $student->id]);
     friends($student, 1);
-    $mails = post();
-    check(count($mails) === 1 && $mails[0]->subject === 'You unlocked your $5 gift card! 🎉' && str_contains($mails[0]->text, '5 qualified referrals'), 'The fifth unlocks it, with one email');
+    check(cards($student)[5]->state === 'review' && cards($student)[5]->flags === 'burst' && !post(), 'The fifth puts it in review by itself, with what is unusual, and sends no email yet');
     check((int)$before === 40 && referrals::embers((int)$student->id) === 90, 'and the learner has the 50 Embers for it as always');
     $have = cards($student);
-    check(count($have) === 1 && $have[5]->state === 'available' && (int)$have[5]->amount === 5 && $have[5]->currency === 'USD' && !$have[5]->email, 'One gift card of $5, not claimed');
+    check(count($have) === 1 && (int)$have[5]->amount === 5 && $have[5]->currency === 'USD' && !$have[5]->email && !(int)$have[5]->timeclaimed, 'One gift card of $5, not claimed');
     check(family_rewards::unlock((int)$student->id) === 0 && count(cards($student)) === 1, 'Asking again makes no second one');
+    $page = family_page::data($parent, 1);
+    check(array_column($page['gifts'], 'state') === ['In Review', 'Pending', 'Pending', 'Pending', 'Pending'] && array_column($page['gifts'], 'look') === ['yellow', 'orange', 'orange', 'orange', 'orange'] && !$page['hasready'] && $page['goal'] === '10' && $page['burnt'] === 1.0, 'The page has it in review, in yellow, the others pending, and counts to the next');
+    $DB->set_field('local_ignite_refreward', 'timecreated', make_timestamp(2026, 9, 3, 12), ['id' => $have[5]->id]);
+    check(family_page::data($parent, 1)['gifts'][0]['note'] === '9/3/26', 'The date on it is short: month, day, year');
+    check(family_rewards::start($parent, 5) === 'closed' && !post(), 'In review it cannot be claimed');
+    check(family_rewards::reject((int)$have[5]->id) && family_page::data($parent, 1)['gifts'][0]['state'] === 'Not Approved' && family_rewards::start($parent, 5) === 'closed' && !post(), 'nor when staff turn it down');
+    check(family_rewards::approve((int)$have[5]->id) && cards($student)[5]->state === 'available' && !(int)cards($student)[5]->timenext, 'Staff can change their mind and approve it, and then the parent can claim it');
+    $mails = post();
+    check(count($mails) === 1 && $mails[0]->subject === 'You unlocked your $5 gift card! 🎉' && str_contains($mails[0]->text, '5 qualified referrals') && str_contains($mails[0]->text, 'ready to redeem'), 'That is when they get the one email');
+    $page = family_page::data($parent, 1);
+    check($page['hasready'] && $page['gifts'][0]['ready'] && $page['gifts'][0]['look'] === 'green', 'and the button, in green');
     // Claiming. Whoever opens links by themselves claims nothing.
     check(family_rewards::start($parent, 5) === 'sent' && cards($student)[5]->state === 'available', 'Pressing Claim only sends an email');
     [$mail] = post();
@@ -524,17 +545,15 @@ if ($argv[2] === 'rewards') {
     check(family_rewards::claim($view, true) === 'gone' && cards($student)[5]->state === 'available', 'The link to the page cannot claim');
     check(family_rewards::claim($token, true) === 'claimed', 'With it, it is');
     $card = cards($student)[5];
-    check($card->state === 'review' && $card->email === 'p2@example.test' && $card->timeclaimed > 0 && str_starts_with($card->requestkey, 'ignite-'), 'It waits for staff, with the address and an order number of its own');
+    check($card->state === 'approved' && $card->email === 'p2@example.test' && $card->timeclaimed > 0 && str_starts_with($card->requestkey, 'ignite-'), 'It is about to be sent and staff are not asked again. It has the address and an order number of its own');
     check(!$DB->record_exists('local_ignite_reftoken', ['purpose' => 'claim']), 'The claim link is used up');
     check(family_rewards::claim($token, true) === 'gone' && family_rewards::start($parent, 5) === 'closed' && cards($student)[5]->requestkey === $card->requestkey, 'A second claim is not possible, by link or by button');
     check(referrals::embers((int)$student->id) === 90 && referrals::numbers((int)$student->id) === [5, 1], 'Claiming takes no Embers and starts no count over');
     $page = family_page::data($parent, 1);
-    check(array_column($page['gifts'], 'state') === ['In Review', 'Pending', 'Pending', 'Pending', 'Pending'] && array_column($page['gifts'], 'look') === ['yellow', 'orange', 'orange', 'orange', 'orange'] && !$page['hasready'] && $page['goal'] === '10', 'The page has it in review, in yellow, the others pending, and counts to the next');
-    $DB->set_field('local_ignite_refreward', 'timeclaimed', make_timestamp(2026, 9, 3, 12), ['userid' => $student->id, 'friends' => 5]);
-    check(family_page::data($parent, 1)['gifts'][0]['note'] === '9/3/26', 'The date on it is short: month, day, year');
-    $DB->set_field('local_ignite_refreward', 'timeclaimed', time(), ['userid' => $student->id, 'friends' => 5]);
+    check($page['gifts'][0]['state'] === 'Processing' && $page['gifts'][0]['look'] === 'yellow' && !$page['hasready'], 'The page says that it is processing');
     // Not every link is as good as another.
     friends($student, 5);
+    approve($student);
     post();
     family_rewards::start($parent, 10);
     $token = token(post()[0], 'claim');
@@ -547,7 +566,8 @@ if ($argv[2] === 'rewards') {
     $new = joined($student);
     check(family_rewards::unlock((int)$student->id) === 0 && array_keys(cards($student)) === [5, 10] && family_rewards::start($new, 5) === 'closed', 'A new address resets nothing: what was claimed stays claimed');
     check(claim($new, 10) === 'claimed' && cards($student)[10]->email === 'p2new@example.test', 'and can claim what was not');
-    check(in_array('moved', explode(',', cards($student)[10]->flags), true), 'Staff are told that another address was there before');
+    check(cards($student)[10]->state === 'review' && in_array('moved', explode(',', cards($student)[10]->flags), true), 'Staff see that one again, because another address was there when they approved it');
+    check(family_rewards::approve((int)cards($student)[10]->id) && cards($student)[10]->state === 'approved' && !post(), 'After that it goes out, and need not be claimed twice');
     $other = student('p3@example.test');
     $others = joined($other);
     check(family_rewards::start($others, 5) === 'closed' && family_rewards::start($others, 10) === 'closed', 'Nobody can claim another family’s milestone');
@@ -567,7 +587,7 @@ if ($argv[2] === 'rewards') {
     check(claim($parent, 5) === 'claimed' && cards($student)[5]->state === 'approved', 'Without staff in between, a claim with nothing unusual is approved');
     profile($student, 'parentemail', 'p5@example.test');
     family_rewards::tick(time());
-    check(cards($student)[5]->state === 'review' && str_contains(cards($student)[5]->flags, 'changed') && !mock::orders(), 'A changed address stops it before it is ordered, and staff decide');
+    check(cards($student)[5]->state === 'review' && str_contains(cards($student)[5]->flags, 'changed') && !isset(mock::orders()[cards($student)[5]->requestkey]), 'A changed address stops it before it is ordered, and staff decide');
     // Several at once, and other amounts.
     $student = student('p6@example.test');
     crowd($student, 26);
@@ -596,18 +616,17 @@ if ($argv[2] === 'rewards') {
     $parent = joined($twin);
     crowd($twin, 5);
     family_rewards::tick(time());
+    check(cards($twin)[5]->state === 'review' && cards($twin)[5]->flags === 'same' && !post(), 'A parent’s address that is the learner’s own waits for staff');
+    approve($twin);
     post();
-    claim($parent, 5);
-    check(cards($twin)[5]->state === 'review' && cards($twin)[5]->flags === 'same', 'A parent’s address that is the learner’s own waits for staff');
+    check(claim($parent, 5) === 'claimed' && cards($twin)[5]->state === 'approved', 'Once they have seen it, it goes on');
     $fast = student('fast@example.test');
     $parent = joined($fast);
     friends($fast, 3);
     foreach (['fast@example.test', 'fast+b@example.test'] as $i => $email) {
         referrals::recheck((int)newcomer($fast, ['email' => $i ? $email : 'kid.' . $email])->id);
     }
-    post();
-    claim($parent, 5);
-    check(!array_diff(['household', 'burst'], explode(',', cards($fast)[5]->flags)), 'So do friends in the parent’s inbox and five within an hour');
+    check(cards($fast)[5]->state === 'review' && !array_diff(['household', 'burst'], explode(',', cards($fast)[5]->flags)), 'So do friends in the parent’s inbox and five within an hour');
     // Trouble with gift cards never reaches the learner.
     $safe = student('safe@example.test');
     joined($safe);
@@ -851,7 +870,9 @@ if ($argv[2] === 'race') {
         friends($student, 4);
         $said = together([['recheck', newcomer($student)->id], ['recheck', newcomer($student)->id]]);
         check($said === ['1', '1'] && referrals::numbers((int)$student->id)[0] === 6 && referrals::embers((int)$student->id) === 90, 'Two friends at the same moment make six, with the Embers for five once');
-        check(count(cards($student)) === 1 && count(post()) === 1, 'and one gift card with one email');
+        check(count(cards($student)) === 1 && cards($student)[5]->state === 'review' && !post(), 'and one gift card, in review');
+        approve($student);
+        check(count(post()) === 1, 'Approved, there is one email');
         // Two claim emails, both pressed at the same moment, and one of them twice.
         family_rewards::start($parent, 5);
         $one = token(post()[0], 'claim');
@@ -910,23 +931,28 @@ if ($argv[2] === 'desk') {
     $parent = joined($student);
     friends($student, 5);
     post();
-    claim($parent, 5);
     $quiet = student('quiet@example.test');
     family::ask($quiet);
     post();
     $data = family_desk::data('', '');
     $numbers = array_column($data['numbers'], 'value', 'label');
     check($numbers['Qualified referrals'] === '5' && $numbers['Parents taking part'] === '1' && $numbers['Parents asked, no answer yet'] === '1' && $numbers['Processing'] === '1' && $numbers['Outstanding: unlocked or claimed, not yet paid'] === '$5', 'The numbers are there');
-    check($data['rewards'][0]['actions'][0]['do'] === 'approve' && $data['rewards'][0]['flags'] === ['Five or more friends qualified within an hour.'], 'A claim to decide on, with what is unusual');
+    check($data['rewards'][0]['actions'][0]['do'] === 'approve' && $data['rewards'][0]['flags'] === ['Five or more friends qualified within an hour.'], 'A gift card to decide on as soon as it is reached, with what is unusual');
+    check($data['rewards'][0]['email'] === 'desk@example.test' && $data['rewards'][0]['claimed'] === '', 'with the parent’s address, though nothing is claimed yet');
     check(count(family_desk::data('review', '')['rewards']) === 1 && !family_desk::data('fulfilled', '')['rewards'] && count(family_desk::data('nonsense', '')['rewards']) === 1, 'Staff can look at one kind');
     check(count(family_desk::data('', 'QUIET@')['families']) === 1 && !family_desk::data('', '%')['families'], 'and look for a family');
     $page = $OUTPUT->render_from_template('local_ignite/family_desk', $data);
     check(str_contains($page, '&lt;b&gt;Bold') && !str_contains($page, '<b>Bold') && !str_contains($page, '[['), 'The page is drawn, and a name is only a name');
     check((bool)preg_grep('/practice setup/', $data['warnings']), 'It says that this is practice');
     family_rewards::approve((int)cards($student)[5]->id);
+    check(family_desk::data('available', '')['rewards'][0]['state'] === 'Approved, not claimed yet' && family_rewards::tick(time()) === 0, 'Approving sends nothing until the parent claims it');
+    post();
+    claim($parent, 5);
     family_rewards::tick(time());
     $data = array_column(family_desk::data('', '')['numbers'], 'value', 'label');
     check($data['Fulfilled'] === '1' && $data['Spent this month'] === '$5' && $data['Spent in total'] === '$5' && $data['Outstanding: unlocked or claimed, not yet paid'] === '$0', 'After sending, it is spent and no longer owed');
+    $DB->set_field('local_ignite_refreward', 'timeclaimed', make_timestamp(2026, 12, 30, 14, 5), ['id' => cards($student)[5]->id]);
+    check(family_desk::data('', '')['rewards'][0]['claimed'] === '12/30/26, 14:05', 'Dates are month, day, year');
     check(family_desk::cell('=1+1') === "'=1+1" && family_desk::cell(' @x') === "' @x" && family_desk::cell('-5') === "'-5" && family_desk::cell('Ana') === 'Ana' && family_desk::cell(null) === '', 'A name cannot be a formula in the spreadsheet');
     // The file itself, from another process because it ends the page.
     $csv = shell_exec(escapeshellarg(PHP_BINARY) . ' -d error_reporting=0 -d display_errors=0 -r ' . escapeshellarg('define("CLI_SCRIPT", true); require ' . var_export($argv[1] . '/config.php', true) .
@@ -1057,7 +1083,10 @@ if ($argv[2] === 'page') {
     check(!preg_match('/\b(id|userid)=\d/', $page->body) && !str_contains($page->body, '[['), 'nor an account number, and no text is missing');
     friends($student, 1);
     $page = $visit($base);
-    check(substr_count($page->body, 'value="start"') === 1 && preg_match('~name="friends" value="5">\s*<button[^>]*>Redeem<~', $page->body) === 1 && str_contains($page->words, '5 / 10'), 'The fifth: one gift card has a button to redeem it');
+    check(str_contains($page->words, 'In Review') && !str_contains($page->body, 'value="start"') && str_contains($page->words, '5 / 10'), 'The fifth: the gift card is in review by itself');
+    approve($student);
+    $page = $visit("$base?live=1&child=1");
+    check(substr_count($page->body, 'value="start"') === 1 && preg_match('~name="friends" value="5">\s*<button[^>]*>Redeem<~', $page->body) === 1 && str_contains($page->words, '5 / 10'), 'Once staff approve it, the page has a button to redeem it');
     post();
 
     // Claiming.
@@ -1073,12 +1102,11 @@ if ($argv[2] === 'page') {
     $page = $visit($base, ['do' => 'claim', 'claim' => $claim]);
     check(str_contains($page->words, 'Please tick the box') && cards($student)[5]->state === 'available', 'Without the box nothing is claimed');
     $page = $visit($base, ['do' => 'claim', 'claim' => $claim, 'adult' => 1]);
-    check(str_contains($page->words, 'We have your request') && str_contains($page->words, 'In Review') && cards($student)[5]->state === 'review', 'With it, it is, and the page shows it');
+    check(str_contains($page->words, 'We have your request') && str_contains($page->words, 'Processing') && cards($student)[5]->state === 'approved', 'With it, it is, and the page shows it');
     check(str_contains($visit($base, ['do' => 'claim', 'claim' => $claim, 'adult' => 1])->words, 'This Link No Longer Works') && count(cards($student)) === 1, 'Pressing twice changes nothing');
     check(str_contains($browser()("$base?claim=$claim")->words, 'No Longer Works'), 'The link is used up');
-    family_rewards::approve((int)cards($student)[5]->id);
     family_rewards::tick(time());
-    check(str_contains($visit($base)->words, 'Sent on') && count(mock::orders()) === 1, 'Approved by staff, it is sent, and the page says so');
+    check(str_contains($visit($base)->words, 'Sent on') && count(mock::orders()) === 1, 'It is sent, and the page says so');
     post();
 
     // Out.

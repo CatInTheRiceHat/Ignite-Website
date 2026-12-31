@@ -7,7 +7,7 @@ defined('MOODLE_INTERNAL') || die();
 
 /**
  * What looks unusual about a family's referrals, for staff to look at before a gift card goes out. None of it proves anything:
- * a school shares one internet address, and brothers and sisters share an inbox. So a claim with one of these waits for a
+ * a school shares one internet address, and brothers and sisters share an inbox. So a gift card with one of these waits for a
  * person, and nothing is ever refused by itself. Which friends count at all is decided before this, in referral_proof.
  */
 final class family_signals {

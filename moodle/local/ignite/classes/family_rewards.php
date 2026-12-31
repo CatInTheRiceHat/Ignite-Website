@@ -32,7 +32,7 @@ final class family_rewards {
     public const SPENT = ['sending', 'pending', 'unsure', 'sent'];
     /** Gift cards that may still have to be paid for. */
     public const OWED = ['available', 'review', 'approved'];
-    /** What staff see as one: it was claimed, and it has not arrived yet. */
+    /** What staff see as one: it was reached or claimed, and somebody or something still has to deal with it. */
     public const PROCESSING = ['review', 'approved', 'sending', 'pending', 'unsure'];
     /** An order without an answer for this long had its process die under it. */
     private const LOST = 600;
@@ -86,7 +86,7 @@ final class family_rewards {
         return (new \DateTimeImmutable('@' . $now))->setTimezone(\core_date::get_server_timezone_object())->modify('first day of this month midnight')->getTimestamp();
     }
 
-    /** Whether staff approve every claim by hand. Without the setting they do. A claim that looks unusual always waits for them. */
+    /** Whether staff approve every gift card by hand. Without the setting they do. One that looks unusual always waits for them. */
     public static function reviewed(): bool {
         return get_config('local_ignite', 'giftreview') !== '0';
     }
@@ -104,7 +104,7 @@ final class family_rewards {
 
     /**
      * Make the gift cards a learner's count has reached, if a parent has joined. It can be called any number of times. Each keeps
-     * what it was worth on its day. Returns how many are new.
+     * what it was worth on its day. They go to staff first, and the parent can claim them once staff approve. Returns how many are new.
      */
     public static function unlock(int $userid): int {
         global $DB;
@@ -113,24 +113,36 @@ final class family_rewards {
             return 0;
         }
         // The lock a new friend is counted under, so that the count cannot move meanwhile.
-        $new = access::locked('referral:' . $userid, static function() use ($DB, $userid): int {
+        $new = access::locked('referral:' . $userid, static function() use ($DB, $userid, $parent): int {
             $count = referrals::numbers($userid)[0];
             $have = $DB->get_records_menu('local_ignite_refreward', ['userid' => $userid], '', 'friends, id');
             $new = 0;
             foreach (self::milestones() as $friends => $one) {
                 if ($friends <= $count && !isset($have[$friends])) {
+                    $flags = family_signals::of($userid, $friends, $parent->email);
+                    $state = $flags || self::reviewed() ? 'review' : 'available';
                     $id = $DB->insert_record('local_ignite_refreward', (object)['userid' => $userid, 'friends' => $friends, 'amount' => $one['amount'],
-                        'currency' => $one['currency'], 'state' => 'available', 'timecreated' => time(), 'timemodified' => time()]);
-                    self::log((int)$id, $userid, '', 'available');
+                        'currency' => $one['currency'], 'state' => $state, 'flags' => implode(',', $flags), 'timecreated' => time(), 'timemodified' => time()]);
+                    self::log((int)$id, $userid, '', $state);
                     $new++;
                 }
             }
             return $new;
         });
-        if ($new && $parent->mail) {
-            family_mail::queue('milestone', (int)$parent->id);
+        if ($new) {
+            self::tell($userid);
         }
         return $new;
+    }
+
+    /** One email about the gift cards that can be claimed now and were not in an email before. Without any, none is sent. */
+    private static function tell(int $userid): void {
+        global $DB;
+        $parent = family::of($userid);
+        if ($parent && $parent->state === family::JOINED && $parent->mail &&
+                $DB->record_exists('local_ignite_refreward', ['userid' => $userid, 'state' => 'available', 'timenotified' => 0])) {
+            family_mail::queue('milestone', (int)$parent->id);
+        }
     }
 
     // Claiming.
@@ -175,10 +187,13 @@ final class family_rewards {
             if (!$reward = self::claimable($row)) {
                 return 'gone';
             }
-            $flags = family_signals::of((int)$reward->userid, (int)$reward->friends, $row->parent->email);
+            // Staff have approved it already. They see it again if something is unusual now that was not then.
+            $known = array_filter(explode(',', (string)$reward->flags));
+            $flags = array_unique([...$known, ...family_signals::of((int)$reward->userid, (int)$reward->friends, $row->parent->email)]);
+            $again = array_diff($flags, $known) || (self::reviewed() && !$reward->approvedby);
             $key = 'ignite-' . bin2hex(random_bytes(16));
             $now = time();
-            $moved = self::move($reward, ['available'], $flags || self::reviewed() ? 'review' : 'approved', ['email' => $row->parent->email,
+            $moved = self::move($reward, ['available'], $again ? 'review' : 'approved', ['email' => $row->parent->email,
                 'flags' => implode(',', $flags), 'requestkey' => $key, 'timeclaimed' => $now, 'timenext' => $now]);
             family_links::end((int)$row->parent->id, 'claim', (int)$reward->id);
             return $moved ? 'claimed' : 'gone';
@@ -376,10 +391,17 @@ final class family_rewards {
         return self::alone($id, static fn(): bool => self::move($reward, $from, $to, $fields($reward)));
     }
 
-    /** Let a claim go out, also one that was turned down before. */
+    /** Let the parent claim a gift card or, if they have done that, let it go out. Also one that was turned down before. */
     public static function approve(int $id): bool {
-        global $USER;
-        return self::decide($id, ['review', 'rejected'], 'approved', static fn(): array => ['approvedby' => $USER->id, 'timeapproved' => time(), 'timenext' => time(), 'problem' => null]);
+        global $DB, $USER;
+        $reward = $DB->get_record('local_ignite_refreward', ['id' => $id], 'id, userid, timeclaimed', MUST_EXIST);
+        $claimed = (int)$reward->timeclaimed > 0;
+        $done = self::decide($id, ['review', 'rejected'], $claimed ? 'approved' : 'available', static fn(): array => ['approvedby' => $USER->id,
+            'timeapproved' => time(), 'timenext' => $claimed ? time() : 0, 'problem' => null]);
+        if ($done && !$claimed) {
+            self::tell((int)$reward->userid);
+        }
+        return $done;
     }
 
     public static function reject(int $id): bool {

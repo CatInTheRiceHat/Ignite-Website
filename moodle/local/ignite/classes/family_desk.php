@@ -22,7 +22,7 @@ final class family_desk {
     }
 
     private static function date(int $time): string {
-        return $time > 0 ? userdate($time, get_string('strftimedatetimeshort', 'langconfig')) : '';
+        return $time > 0 ? (new \DateTime('@' . $time))->setTimezone(\core_date::get_user_timezone_object())->format('n/j/y, H:i') : '';
     }
 
     /** "$25" or "$25 and €10", and "$0" for nothing. */
@@ -108,13 +108,13 @@ final class family_desk {
             $actions = match ($row->state) {
                 'review' => ['approve', 'reject'],
                 'approved' => ['reject'],
-                'rejected' => $row->email ? ['approve'] : [],
+                'rejected' => $row->email || !$row->timeclaimed ? ['approve'] : [],
                 'failed' => $row->email ? ['retry', 'reject'] : ['reject'],
                 'pending', 'unsure' => ['look', 'lost'],
                 default => [],
             };
             $list[] = ['id' => $row->id, 'gift' => family_rewards::money((int)$row->amount, $row->currency), 'friends' => number_format($row->friends),
-                'student' => self::student($row), 'email' => (string)$row->email, 'state' => self::say('state_' . $row->state), 'attention' => in_array($row->state, ['review', 'unsure', 'failed'], true),
+                'student' => self::student($row), 'email' => (string)($row->email ?? ($row->userid > 0 ? family::of((int)$row->userid)?->email : '')), 'state' => self::say('state_' . $row->state), 'attention' => in_array($row->state, ['review', 'unsure', 'failed'], true),
                 'flags' => family_signals::words(explode(',', (string)$row->flags)), 'problem' => self::problem((string)$row->problem),
                 'claimed' => self::date((int)$row->timeclaimed), 'sent' => self::date((int)$row->timesent), 'route' => $row->route ? get_string('giftroute_' . str_replace('-', '_', $row->route), 'local_ignite') : '',
                 'txn' => (string)$row->txn, 'key' => (string)$row->requestkey,
