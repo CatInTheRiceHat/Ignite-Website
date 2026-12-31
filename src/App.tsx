@@ -3,6 +3,7 @@ import { AnimatePresence } from 'framer-motion';
 import { BrowserRouter as Router, Navigate, Routes, Route, useLocation } from 'react-router-dom';
 import LoadingScreen from './components/LoadingScreen';
 import PageLoader from './components/PageLoader';
+import SceneLoader from './components/SceneLoader';
 import IntroDebug from './components/IntroDebug';
 import { introBypassed, introDebugEnabled, recordIntroEvent } from './lib/introDebug';
 import Layout from './components/layout/Layout';
@@ -33,19 +34,9 @@ import { EMAIL_STUDIO_ENABLED, isAdminPath } from './config/emailStudio';
 
 const INTRO_SESSION_KEY = 'ignite:intro-seen';
 const CourseDemo = lazy(() => import('./pages/CourseDemo'));
-const Sponsors = lazy(() => import('./pages/Sponsors'));
-const Donate = lazy(() => import('./pages/Donate'));
+const loadSponsors = () => import('./pages/Sponsors');
+const loadDonate = () => import('./pages/Donate');
 const EmailStudio = lazy(() => import('./pages/admin/EmailStudio'));
-
-/** The spinning flame in the middle of the screen while a page is on its way. */
-const spinningFlame = (
-  <div data-page-loading role="status" aria-label="Loading" className="fixed inset-0 grid place-items-center">
-    <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcSet="/mascots/Logo.webp" />
-      <img src="/backgrounds/Loading.webp" alt="" width={144} height={144} />
-    </picture>
-  </div>
-);
 
 function PageRedirect({ to }: { to: string }) {
   const { search, hash } = useLocation();
@@ -112,8 +103,8 @@ function App() {
               <Route path="/statistics" element={<Navigate to={RECORDS_PAGE.path} replace />} />
               <Route path="/hiring" element={<Hiring />} />
               <Route path="/partnerships" element={<Partnerships />} />
-              <Route path="/sponsors" element={<Suspense fallback={spinningFlame}><Sponsors /></Suspense>} />
-              <Route path="/donate" element={<Suspense fallback={spinningFlame}><Donate /></Suspense>} />
+              <Route path="/sponsors" element={<SceneLoader key="sponsors" load={loadSponsors} />} />
+              <Route path="/donate" element={<SceneLoader key="donate" load={loadDonate} />} />
               {REFERRALS_PAGE_OPEN && <Route path="/referrals" element={<Referrals />} />}
               <Route path="/supporters" element={<Supporters />} />
               <Route path="/donate/thank-you" element={<DonationThankYou />} />

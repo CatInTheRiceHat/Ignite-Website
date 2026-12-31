@@ -65,6 +65,7 @@
 }
 
 body[data-page-loading] sol-widget { visibility: hidden !important; }
+body:has(.scene-loader) > sol-widget { visibility: hidden !important; }
 
 @media (prefers-reduced-motion: reduce) {
   .page-loader { transition: none; }
