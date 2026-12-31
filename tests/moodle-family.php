@@ -1466,7 +1466,7 @@ if ($argv[2] === 'page') {
     $page = $visit("$base?key=" . token($mails[0], 'key'));
     check(count($mails) === 1 && str_starts_with($mails[0]->subject, 'Welcome') && str_contains($page->words, '0 / 5') && !str_contains($page->words, 'Zebulon'), 'The page opens at once, and does not say whose parent it is for');
     check(!str_contains($page->at, 'key=') && preg_match('/IgniteFamily=[0-9a-f]{64}/', implode(';', array_map(static fn($n, $v) => "$n=$v", array_keys($page->cookies), $page->cookies))) === 1, 'The private link is in a cookie and not in the address bar');
-    check(str_contains($page->body, 'value="' . $public . '"') && substr_count($page->body, 'refer.php') === 1, 'The box to copy has the public link');
+    check(str_contains($page->body, 'value="' . $public . '"') && preg_match_all('~refer\.php(?:\?|%3F)ref(?:=|%3D)' . substr($public, -6) . '(?!\d)~', $page->body) === substr_count($page->body, 'refer.php'), 'The box to copy has the public link, and so has every message');
     check(str_contains($page->body, 'fuse-home.js') && str_contains($page->body, 'fuse-home.css') && !preg_match('/<style| style=|<script(?! src)/i', $page->body), 'The fuse comes with its script and styles, and the page has none written into it, which it would refuse');
     check(!str_contains($page->body, $page->cookies['IgniteFamily']), 'The private link is nowhere on the page');
     // Another browser, with the link from the welcome email.
@@ -1618,6 +1618,91 @@ if ($argv[2] === 'page') {
     check($page->status === 200 && str_contains($page->words, '0 / 5') && str_contains($page->words, referrals::code((int)$guest->userid)) && !preg_match('/your famil|your student|parent|guardian|Ember/i', $words($page)) && !str_contains($page->body, '[['), 'Their page has their link and code, and nothing about a student or Embers');
     $live = $visit("$base?live=1");
     check($live->status === 200 && !str_contains($live->words, 'Ember'), 'Nor has the part that is asked for again');
+
+    // The ready-made messages, and what an app draws of a link.
+    $sent = static function(stdClass $page): array {
+        preg_match_all('~<a href="((?:https|sms|mailto):[^"]*)"~', substr($page->body, (int)strpos($page->body, 'id="family-send"')), $found);
+        preg_match('/data-message="([^"]*)"/', $page->body, $message);
+        return [html_entity_decode($message[1] ?? '', ENT_QUOTES), array_map(static fn(string $one): string => html_entity_decode($one, ENT_QUOTES), $found[1])];
+    };
+    $public = referrals::link(referrals::code((int)$guest->userid));
+    [$message, $apps] = $sent($page);
+    // The whole message, word for word, as it was asked for. The number is always the one of the moment.
+    $first = ['parent' => 'Hi! My child has been using Ignite, and I thought your family might be interested as well. Ignite offers free online courses that teach practical life skills, including financial literacy, leadership, and building healthy friendships. These are things I wish I had learned at their age.',
+        'college' => 'Hi! I’ve been using Ignite, and I thought you might find it helpful too. Ignite offers free online courses on practical life skills, including financial literacy, leadership, and building healthy friendships. Being in college has made me realize how important these skills are as we become more independent.',
+        'guest' => 'Hi! I wanted to share Ignite with you because I thought it might be helpful to you or someone you know. Ignite offers free online courses on practical life skills, including financial literacy, leadership, and building healthy friendships. I especially appreciate that anyone can learn these skills at their own pace, regardless of their background.'];
+    $whole = static fn(string $who, string $link, bool $gifts = true): string => $first[$who] . "\n\n" . match ($open = \local_ignite\course_catalog::open()) {
+        0 => '', 1 => 'There is currently 1 course available, completely free. ', default => "There are currently $open courses available, all completely free. "}
+        . 'Feel free to take a look!' . ($gifts ? "\n\nI can also earn rewards for referring new students, and you can too!" : '') . "\n\n$link";
+    check($message === $whole('guest', $public) && substr_count($message, 'http') === 1, 'Somebody who isn’t on Ignite says nothing about a child, and the message ends with their public link');
+    check(array_map(static fn(string $one): string => strtok($one, '?'), array_slice($apps, 0, 6)) === ['https://wa.me/', 'https://www.facebook.com/sharer/sharer.php', 'https://www.instagram.com/direct/inbox/', 'https://x.com/intent/post', 'sms:', 'mailto:'], 'The apps are there');
+    foreach ([0 => 'text', 3 => 'text', 4 => 'body', 5 => 'body'] as $at => $name) {
+        parse_str(ltrim(strstr($apps[$at], '?'), '?&'), $given);
+        // An email's line breaks are two characters each.
+        check(($given[$name] ?? '') === ($at === 5 ? str_replace("\n", "\r\n", $message) : $message) && strlen($apps[$at]) < 2000, "The message arrives whole, with its paragraphs ($name $at)");
+    }
+    check(($given['subject'] ?? '') === 'Free Life Skills Courses for Students', 'The email has its subject');
+    parse_str((string)parse_url($apps[1], PHP_URL_QUERY), $given);
+    check($given === ['u' => $public] && !str_contains(implode(' ', $apps), 'key='), 'Facebook gets the link, and no app the private one');
+    set_config('giftcards', 0, 'local_ignite');
+    check($sent($visit($base))[0] === $whole('guest', $public, false), 'Without gift cards the message doesn’t mention rewards');
+    set_config('giftcards', 1, 'local_ignite');
+    $parent = student('says.mum@example.test');
+    $college = student(null, ['email' => 'says.college@example.test']);
+    profile($college, 'grade', 'College Freshman');
+    $people = ['parent' => joined($parent), 'college' => joined($college), 'guest' => $guest];
+    $right = static function() use ($people, $whole): bool {
+        foreach ($people as $who => $row) {
+            $send = \local_ignite\family_page::data($row)['send'];
+            if ($send['message'] !== $whole($who, referrals::link(referrals::code((int)$row->userid))) || !str_starts_with($send['message'], $send['text'])) {
+                return false;
+            }
+        }
+        return true;
+    };
+    check($right(), 'A parent speaks of their child, a college student of themselves, anybody else of neither, each with their own link');
+    // The courses that are open are counted, and only those that anyone new can join now.
+    $course = static function(array $change = [], bool $visible = true) use ($DB): int {
+        static $number = 0;
+        $made = create_course((object)['fullname' => 'Open ' . ++$number, 'shortname' => "open$number", 'category' => 1, 'visible' => (int)$visible]);
+        $self = enrol_get_plugin('self');
+        $id = $DB->get_field('enrol', 'id', ['courseid' => $made->id, 'enrol' => 'self']) ?: $self->add_instance($made, $self->get_instance_defaults());
+        $DB->update_record('enrol', (object)($change + ['id' => $id, 'status' => ENROL_INSTANCE_ENABLED, 'customint6' => 1, 'password' => '', 'enrolstartdate' => 0, 'enrolenddate' => 0]));
+        return (int)$id;
+    };
+    require_once($CFG->dirroot . '/course/lib.php');
+    // All of them closed, then one open, two, and one again: nothing but the courses themselves changes in between.
+    $DB->set_field('enrol', 'customint6', 0, ['enrol' => 'self']);
+    check(\local_ignite\course_catalog::open() === 0 && $right() && str_contains($sent($visit($base))[0], "background.\n\nFeel free to take a look!\n\nI can"), 'Without an open course no message has a number');
+    $course();
+    check(\local_ignite\course_catalog::open() === 1 && $right() && str_contains($sent($visit($base))[0], "\n\nThere is currently 1 course available, completely free. Feel free"), 'One course is one course, in all three messages');
+    $second = $course();
+    check(\local_ignite\course_catalog::open() === 2 && $right() && str_contains($sent($visit($base))[0], "\n\nThere are currently 2 courses available, all completely free. Feel free"), 'A course that opens is counted at once, in all three messages');
+    $DB->set_field('enrol', 'customint6', 0, ['id' => $second]);
+    check(\local_ignite\course_catalog::open() === 1 && $right() && str_contains($sent($visit($base))[0], 'There is currently 1 course '), 'and one that closes is not');
+    $before = \local_ignite\course_catalog::open();
+    foreach ([[], ['enrolstartdate' => time() - 60], [], ['customint6' => 0], ['password' => 'key'], ['enrolstartdate' => time() + DAYSECS], ['enrolenddate' => time() - 60], ['status' => ENROL_INSTANCE_DISABLED]] as $change) {
+        $course($change);
+    }
+    $course([], false);
+    $open = $before + 3;
+    check(\local_ignite\course_catalog::open() === $open && $right() && str_contains($sent($visit($base))[0], "There are currently $open courses available"), 'Only the courses that anyone new can join now are counted');
+    $draw = static function(string $agent) use ($public): array {
+        $curl = curl_init($public);
+        curl_setopt_array($curl, [CURLOPT_RETURNTRANSFER => true, CURLOPT_HEADER => true, CURLOPT_USERAGENT => $agent]);
+        return [(string)curl_exec($curl), curl_getinfo($curl, CURLINFO_RESPONSE_CODE)];
+    };
+    foreach (['facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)', 'WhatsApp/2.23.20.0 A', 'Mozilla/5.0 (Macintosh) facebookexternalhit/1.1 Facebot Twitterbot/1.0'] as $agent) {
+        [$drawn, $status] = $draw($agent);
+        check($status === 200 && str_contains($drawn, '<meta property="og:title" content="You’re Invited to Ignite">') && str_contains($drawn, '<meta property="og:url" content="' . s($public) . '">') && !str_contains($drawn, 'IgniteInvite'), "An app sees the invite ($agent)");
+    }
+    preg_match('/property="og:image" content="([^"]*)"/', $drawn, $picture);
+    check(getimagesizefromstring((string)file_get_contents(html_entity_decode($picture[1])))[0] === 1200, 'with its picture');
+    set_config('registerauth', 'email');
+    foreach (['Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) AppleWebKit/605.1.15 [FBAN/FBIOS;FBAV/500.0]', 'Mozilla/5.0 (iPhone) MicroMessenger/8.0', 'Mozilla/5.0 (Linux; Android 15) Instagram 300.0'] as $agent) {
+        [$drawn, $status] = $draw($agent);
+        check($status === 303 && str_contains($drawn, '/login/signup.php') && preg_match('/^Set-Cookie: [^=]+=' . referrals::code((int)$guest->userid) . ';/mi', $drawn), "A person goes to sign up with the code kept ($agent)");
+    }
     $friend = $browser();
     $friend('/local/ignite/refer.php?ref=' . referrals::code((int)$guest->userid));
     check(!str_contains($visit("$base")->words, 'Not on Ignite'), 'What staff read is not on it');

@@ -63,8 +63,29 @@ final class family_page {
         }
         $guest = family::guest($userid);
         return self::progress($qualified, $offered, $have, $own, $guest) + self::fuse($qualified, $offered, $have, $own, $guest) + ['qualified' => number_format($qualified), 'pending' => number_format($pending),
-            'link' => referrals::link(referrals::code($userid)), 'code' => referrals::code($userid), 'key' => 'family-' . substr(hash('sha256', referrals::code($userid)), 0, 12), 'form' => family_links::form(), 'url' => family_links::url(),
+            'link' => referrals::link(referrals::code($userid)), 'send' => self::send(referrals::link(referrals::code($userid)), $own, $guest, (bool)$offered), 'code' => referrals::code($userid), 'key' => 'family-' . substr(hash('sha256', referrals::code($userid)), 0, 12), 'form' => family_links::form(), 'url' => family_links::url(),
             'milestones' => self::milestones($qualified, $offered, $have, $own || !family::siblings($userid) ? 'studentembers' : 'eachembers', $own, $guest), 'words' => self::words($account), 'mail' => (bool)$parent->mail] + self::cards($offered, $have);
+    }
+
+    /**
+     * The ready-made message and the addresses that open an app with it. It says about the sender only what is true: a parent's
+     * child is on Ignite, a college student is there themselves, and of anybody else we don't know. The courses are counted each
+     * time, and without any the message has no number. Whoever can earn gift cards says so, because it is an advertisement then.
+     * The link comes last, in a paragraph of its own, so that no app takes a full stop for a part of it.
+     */
+    private static function send(string $link, bool $own, bool $guest, bool $gifts): array {
+        $open = course_catalog::open();
+        $text = implode("\n\n", array_filter([self::say($guest ? 'send_guest' : ($own ? 'send_own' : 'send_parent')),
+            ($open ? self::say($open === 1 ? 'send_open1' : 'send_open', $open) . ' ' : '') . self::say('send_look'), $gifts ? self::say('send_gift') : ''])) . "\n\n";
+        $message = $text . $link;
+        $to = static fn(string $address, array $fields): string => $address . http_build_query($fields, '', '&', PHP_QUERY_RFC3986);
+        return ['text' => $text, 'message' => $message, 'whatsapp' => $to('https://wa.me/?', ['text' => $message]),
+            // Facebook takes the link alone, and shows the picture and words that refer.php gives it.
+            'facebook' => $to('https://www.facebook.com/sharer/sharer.php?', ['u' => $link]), 'x' => $to('https://x.com/intent/post?', ['text' => $message]),
+            // iPhones want the & and Androids the ?, and each skips the other's.
+            'sms' => $to('sms:?&', ['body' => $message]),
+            // Mail programs only know a line break by both of its characters.
+            'email' => $to('mailto:?', ['subject' => self::say('send_subject'), 'body' => str_replace("\n", "\r\n", $message)])];
     }
 
     /**

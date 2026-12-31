@@ -12,11 +12,14 @@ for c in ids:
     # A sentence with an automatic link in it looks different to a student who cannot open that activity yet.
     for r in rows:
         if r.get('plain'): used[r['plain']]=r['text']
-        if r['area'].endswith('name') and 'chapter' not in r['area'] and 'page' not in r['area'].split('/')[-1]: texts.setdefault(1,[]).append(r['text'])
+        # Home and the course list show every course's name and description.
+        if r['area']=='coursesummary' or r['area'].endswith('name') and 'chapter' not in r['area'] and 'page' not in r['area'].split('/')[-1]: texts.setdefault(1,[]).append(r['text'])
 SHORT={31:('Intro to investing','Introduction to the Stock Market and Investing'),22:('Productivity & Time Management','Productivity, Time Management & Organization')}
 for c,(a,_) in SHORT.items():
     if c in texts: texts[c].append(a)
-texts[1]=list(dict.fromkeys(texts.get(1,[]))); need=set(t for v in texts.values() for t in v)
+# The words on the course cards: the choices of the course settings Audience and Topic, and the line with the developer's name.
+CARDS=['For everyone','Technology & Design','Science','Money & Business','Civics & Careers','Life Skills','Course Developer:']
+texts[1]=list(dict.fromkeys(texts.get(1,[])+CARDS)); need=set(t for v in texts.values() for t in v)
 json.dump({'courses':{str(k):texts[k] for k in sorted(texts)},'unlinked':used},open(O+'texts.json','w'),ensure_ascii=False,indent=0)
 for L in 'ar bn es fa fil fr hi id ja ne sw ur zh am'.split():
     got={}

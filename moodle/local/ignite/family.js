@@ -1,6 +1,6 @@
 // This file is part of Moodle - https://moodle.org/
 // Licensed under the GNU GPL v3 or later.
-/* Ignite Family Referrals: the copy button, and the numbers that keep themselves up to date. Without this script the page still works. */
+/* Ignite Family Referrals: the copy and share buttons, and the numbers that keep themselves up to date. Without this script the page still works. */
 (() => {
     const link = document.getElementById('family-link');
     const button = document.getElementById('family-copy');
@@ -25,6 +25,46 @@
             }
         }
         said.textContent = copied ? button.dataset.copied : button.dataset.failed;
+    });
+
+    const send = document.getElementById('family-send');
+    const sent = document.getElementById('family-send-said');
+    const more = document.getElementById('send-more');
+    // At once and not a moment later, because a link opens its app right after this, and then this page may not copy any more.
+    const copy = (text) => {
+        const box = document.createElement('textarea');
+        const from = document.activeElement;
+        box.value = text;
+        box.readOnly = true;
+        box.className = 'hidden';
+        document.body.append(box);
+        box.focus({preventScroll: true});
+        box.setSelectionRange(0, text.length);
+        let copied = false;
+        try {
+            copied = document.execCommand('copy');
+        } catch (refused) {
+            copied = false;
+        }
+        box.remove();
+        from?.focus({preventScroll: true});
+        return copied;
+    };
+    send.addEventListener('click', () => {
+        sent.textContent = '';
+    }, true);
+    // These apps take no words from a website, so the message is copied for them.
+    send.querySelectorAll('[data-copied]').forEach((to) => {
+        to.closest('li').hidden = false;
+        to.addEventListener('click', async() => {
+            const copied = copy(send.dataset.message) || await navigator.clipboard?.writeText(send.dataset.message).then(() => true, () => false);
+            sent.textContent = copied ? to.dataset.copied : send.dataset.failed;
+        });
+    });
+    // The phone's own list of apps.
+    more.closest('li').hidden = !navigator.share;
+    more.addEventListener('click', () => {
+        navigator.share({text: send.dataset.text, url: send.dataset.link}).catch(() => {});
     });
 
     const parts = [...document.querySelectorAll('.live')];

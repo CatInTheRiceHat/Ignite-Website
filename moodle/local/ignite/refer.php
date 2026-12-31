@@ -12,6 +12,15 @@ $PAGE->set_url('/local/ignite/refer.php');
 header('Cache-Control: no-store, private');
 header('Referrer-Policy: no-referrer');
 header('X-Robots-Tag: noindex, nofollow');
+// Facebook, WhatsApp, iMessage and other apps fetch a link to draw its picture and words. They would find the sign-up page's
+// first step, so they get a small page of their own. A person's browser never names itself like this.
+if (preg_match('~facebookexternalhit|Facebot|^WhatsApp/|Twitterbot|TelegramBot|Slackbot|Discordbot|LinkedInBot|Pinterestbot|redditbot|SkypeUriPreview|Google-PageRenderer~i', $_SERVER['HTTP_USER_AGENT'] ?? '')) {
+    header('Content-Type: text/html; charset=utf-8');
+    echo $OUTPUT->render_from_template('local_ignite/invite', ['link' => \local_ignite\referrals::link(optional_param('ref', '', PARAM_ALPHANUM)),
+        'picture' => (new moodle_url('/local/ignite/pix/invite.jpg', ['v' => filemtime(__DIR__ . '/pix/invite.jpg')]))->out(false),
+        'signup' => (new moodle_url('/login/signup.php'))->out(false)]);
+    exit;
+}
 if (isloggedin() && !isguestuser()) {
     redirect(new moodle_url(\local_ignite\access::enabled('passport') ? '/local/ignite/passport.php' : '/'));
 }

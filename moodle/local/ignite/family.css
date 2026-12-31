@@ -51,6 +51,18 @@ main { display: grid; gap: 1.25rem; width: min(100% - 2rem, 64rem); margin: 0 au
 .share input, .one input[type="email"] { width: 100%; min-width: 0; min-height: 3.25rem; padding: .5rem 1.25rem; border: 2px solid var(--orange); border-radius: 2rem; background: #fff; color: var(--ink); font: inherit; text-overflow: ellipsis; }
 .share__said { font-weight: 700; }
 .share__said:not(:empty) { margin-top: .5rem; }
+/* The apps to share it with. Four in a row on a phone. */
+.send { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.4rem, 1fr)); gap: .9rem .25rem; margin-top: .9rem; }
+.send [hidden] { display: none; }
+.send :is(a, button) { display: grid; justify-items: center; gap: .35rem; width: 100%; padding: 0; border: 0; border-radius: 1rem; background: none; color: var(--ink); font: 700 .9375rem/1.4 Nunito, 'Trebuchet MS', sans-serif; text-decoration: none; cursor: pointer; }
+.send i { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: var(--orange); }
+.send svg { width: 1.6rem; height: 1.6rem; fill: #fff; }
+.send .is-line { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.send :is(a, button):hover i { background: var(--orange-dark); }
+.send__how { margin-top: .75rem; font-size: 1rem; }
+@media (max-width: 400px) { .send :is(a, button) { font-size: .875rem; } }
+/* A computer has no text messages of its own. */
+@media (hover: hover) and (pointer: fine) { .send__text { display: none; } }
 /* The same space above and below the words, which stand a little high in their line. */
 .share__code { margin: 1.1rem 0 -.1rem; }
 .share__code strong { vertical-align: -.138em; font: 700 1.75rem/1.3 Poppins, sans-serif; letter-spacing: .08em; white-space: nowrap; }
@@ -90,6 +102,7 @@ main { display: grid; gap: 1.25rem; width: min(100% - 2rem, 64rem); margin: 0 au
 /* A page with a single box is one screen, with everything in its middle. All of it grows and shrinks with the screen, and it only
    scrolls where it would become too small to read. */
 @media (min-width: 601px) {
+    .send { display: flex; flex-wrap: wrap; gap: 1rem 1.75rem; }
     html:has(.one) { font-size: clamp(100%, min(2.4svh, 2.2vw), 150%); }
     /* These two have more to say. */
     html:has(.one .check) { font-size: clamp(100%, min(2.1svh, 2.2vw), 150%); }

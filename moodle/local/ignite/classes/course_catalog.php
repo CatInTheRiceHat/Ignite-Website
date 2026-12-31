@@ -136,6 +136,14 @@ final class course_catalog {
         return null;
     }
 
+    /** How many courses anyone new can join right now, for somebody who has no account to ask about. */
+    public static function open(): int {
+        global $DB;
+        return enrol_is_enabled('self') ? $DB->count_records_sql("SELECT COUNT(DISTINCT c.id) FROM {course} c JOIN {enrol} e ON e.courseid = c.id
+            WHERE c.visible = 1 AND e.enrol = 'self' AND e.status = :on AND e.customint6 = 1 AND COALESCE(e.password, '') = '' AND COALESCE(e.customint1, 0) = 0
+              AND e.enrolstartdate <= :now1 AND (e.enrolenddate = 0 OR e.enrolenddate > :now2)", ['on' => ENROL_INSTANCE_ENABLED, 'now1' => time(), 'now2' => time()]) : 0;
+    }
+
     /** Whether a self-enrolment of the course is taking new people at all, with or without an enrolment key. */
     private static function takes_new(int $courseid): bool {
         $plugin = enrol_get_plugin('self');

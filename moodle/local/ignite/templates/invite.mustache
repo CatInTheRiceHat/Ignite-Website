@@ -1,0 +1,30 @@
+{{!
+    @template local_ignite/invite
+    What Facebook, WhatsApp and other apps show for an invite link. Only they get this page, see refer.php.
+    Example context (json):
+    {"link":"#","picture":"#","signup":"#"}
+}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{#str}}invite_title, local_ignite{{/str}}</title>
+<meta name="description" content="{{#str}}invite_text, local_ignite{{/str}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ignite Education">
+<meta property="og:url" content="{{link}}">
+<meta property="og:title" content="{{#str}}invite_title, local_ignite{{/str}}">
+<meta property="og:description" content="{{#str}}invite_text, local_ignite{{/str}}">
+<meta property="og:image" content="{{picture}}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{#str}}invite_picture, local_ignite{{/str}}">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<h1>{{#str}}invite_title, local_ignite{{/str}}</h1>
+<p>{{#str}}invite_text, local_ignite{{/str}}</p>
+<p><a href="{{signup}}">{{#str}}invite_button, local_ignite{{/str}}</a></p>
+</body>
+</html>
