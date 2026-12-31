@@ -133,7 +133,7 @@ const SearchLayer = ({ onClose }: { onClose: () => void }) => {
   );
 };
 
-/** The website's search: a magnifying glass in the top menu that opens the search bar under it. */
+/** The website's search: a magnifying glass with the word Search in the top menu that opens the search bar under it. */
 const SiteSearch = ({ onOpen }: { onOpen: () => void }) => {
   // The menu the bar hangs under, while the search is open.
   const [menu, setMenu] = useState<HTMLElement | null>(null);
@@ -174,9 +174,11 @@ const SiteSearch = ({ onOpen }: { onOpen: () => void }) => {
           onOpen();
           flushSync(() => setMenu(toggle.current!.closest('nav')));
         }}
-        className={`flex h-11 w-11 items-center justify-center rounded-full text-[var(--text-light)] transition-colors hover:bg-orange-50 hover:text-[var(--primary-orange)] ${focusStyles}`}
+        className={`flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-full text-base font-bold text-[var(--text-light)] md:px-2 xl:text-lg transition-colors hover:bg-orange-50 hover:text-[var(--primary-orange)] ${focusStyles}`}
       >
         {open ? <X className="h-6 w-6 menu:h-5 menu:w-5" aria-hidden="true" /> : <Search className="h-6 w-6 menu:h-5 menu:w-5" aria-hidden="true" />}
+        {/* No room for the word on phones, nor beside the long menus in Filipino and French. */}
+        <span className="hidden md:inline menu:[html:is([lang=fil],[lang=fr])_&]:hidden">Search</span>
       </button>
       {menu && createPortal(<SearchLayer onClose={close} />, menu)}
     </div>
