@@ -336,7 +336,7 @@ const starters: Starter[] = [
   {
     id: 'family-verify',
     name: 'Family referrals: join',
-    description: 'Asks a parent or guardian whether they want to take part, and proves that the address is theirs.',
+    description: 'Asks a parent or guardian whether they want to take part, when staff invite them. Whoever types their address on the page gets the welcome instead.',
     category: 'Account',
     audience: 'both',
     subject: 'Would you like to join Ignite Referrals?',
@@ -346,7 +346,7 @@ const starters: Starter[] = [
     replyTo: ORGANIZATION.contactEmail,
     blocks: [
       logo(),
-      banner('/email/scenes/village.jpg'),
+      banner('/email/Village.jpg'),
       title('Share Ignite Together'),
       only('parent', text('{{student_name|Your student}} uses Ignite, a free place to learn new skills, and has a link for inviting new students. As a parent or guardian, you can share the same link and see how many have joined.')),
       only('student', text('You can invite other students to Ignite, a free place to learn new skills. You get your own link to share, and a private page that shows how many have joined.')),
@@ -362,7 +362,7 @@ const starters: Starter[] = [
   {
     id: 'family-welcome',
     name: 'Family referrals: welcome',
-    description: 'Explains the program to a parent or guardian who joined, with the link to share.',
+    description: 'What everyone gets first after typing their address on the page: how it works, and the link to share.',
     category: 'Account',
     audience: 'both',
     subject: 'Welcome to Ignite Referrals',
@@ -372,7 +372,7 @@ const starters: Starter[] = [
     replyTo: ORGANIZATION.contactEmail,
     blocks: [
       logo(),
-      banner('/email/scenes/together.jpg'),
+      banner('/email/Village.jpg'),
       title('Welcome, {{first_name|friend}}!'),
       text('Thank you for helping more students find Ignite. Here’s how it works.'),
       only('parent', steps('number',
@@ -473,7 +473,7 @@ const starters: Starter[] = [
     replyTo: ORGANIZATION.contactEmail,
     blocks: [
       logo(),
-      banner('/email/scenes/lanterns.jpg'),
+      banner('/email/Lanterns.jpg'),
       title('It’s on Its Way!'),
       text('Your <strong>{{gift_reward}}</strong> comes in a separate email from {{gift_sender}}. If it isn’t there within a day, look in your spam folder first.'),
       text('Thank you for helping more students find Ignite.'),

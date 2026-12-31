@@ -225,12 +225,19 @@ final class family {
         if (!$row && ($students = self::students($email))) {
             $row = access::locked('family:' . sha1($email), static fn(): \stdClass => self::row((int)$students[0]->id, $email));
         }
-        if ($row) {
-            family_mail::send($row->state === self::JOINED ? 'access' : 'verify', $row);
+        if (!$row) {
+            return;
         }
+        if ($row->state !== self::JOINED && !self::quiet($email)) {
+            // Typing the address is their yes. The welcome goes to that address only, so nobody else can open the page with it.
+            self::join($row);
+            return;
+        }
+        // Whoever asked for no more emails is asked first, because somebody else may have typed their address.
+        family_mail::send($row->state === self::JOINED ? 'access' : 'verify', $row);
     }
 
-    /** They opened the link in their email and said yes. Returns their account's row, which is what their page opens with. */
+    /** They said yes: they typed their address on the page, or pressed the button behind the link of an invitation. Returns their account's row. */
     public static function join(\stdClass $parent): \stdClass {
         global $DB;
         $row = access::locked('family:' . sha1($parent->email), static function() use ($DB, $parent): \stdClass {

@@ -68,6 +68,8 @@ const photos = [
 const banners = [
   ['backgrounds/Launch.jpg', 'Launch.jpg', 0.18],
   ['backgrounds/Donation.jpg', 'Donation.jpg', 0.195],
+  ['backgrounds/Practical Learning.jpg', 'Village.jpg', 0.4],
+  ['backgrounds/Thank You.jpg', 'Lanterns.jpg', 0.4],
   ['backgrounds/Referrals.jpg', 'Referrals.jpg', 0], // Flatter than a banner already, so its right side is kept, where the campfire is.
 ];
 

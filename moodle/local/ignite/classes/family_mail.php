@@ -12,8 +12,8 @@ defined('MOODLE_INTERNAL') || die();
  * They go out from a task a minute later, never from a page: a page would have to wait for the mail server, and how long it took
  * would tell whether an address is known here.
  *
- *   verify     asks a parent whether they want to take part
- *   welcome    after they said yes: how it works, and the link to share
+ *   verify     asks a parent whether they want to take part, when it was not them who asked for the page
+ *   welcome    after they said yes or typed their address on the page: how it works, and the link to share
  *   access     a fresh private link they asked for
  *   milestone  a gift card is waiting. There is no email for each single friend
  *   claim      proves once more that the address is theirs, for one gift card

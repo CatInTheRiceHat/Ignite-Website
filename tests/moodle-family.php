@@ -232,10 +232,12 @@ function crowd(stdClass $inviter, int $count): void {
 }
 /** What Moodle's cron does with the waiting emails. Gives the messages that arrived. */
 function post(): array {
-    foreach (\core\task\manager::get_adhoc_tasks('\local_ignite\task\family_mail') as $task) {
-        global $DB;
-        $task->execute();
-        $DB->delete_records('task_adhoc', ['id' => $task->get_id()]);
+    global $DB;
+    while ($tasks = \core\task\manager::get_adhoc_tasks('\local_ignite\task\family_mail')) { // One can ask for another.
+        foreach ($tasks as $task) {
+            $task->execute();
+            $DB->delete_records('task_adhoc', ['id' => $task->get_id()]);
+        }
     }
     return arrived();
 }
@@ -418,10 +420,25 @@ if ($argv[2] === 'join') {
     family::requested('stranger@example.test');
     family::requested($student->email);
     check(!post(), 'An address that is nobody’s parent gets nothing, and nor does the learner’s own');
+    // Someone who was never asked types their address: that is their yes.
+    $typed = student('typed@example.test');
+    \local_ignite\family_mail::request('typed@example.test');
+    $mails = post();
+    check(count($mails) === 1 && $mails[0]->to === 'typed@example.test' && $mails[0]->subject === 'Welcome to Ignite Family Referrals', 'A parent who types their address gets the welcome, with no question first');
+    check(family_links::read(token($mails[0], 'key'), 'view')?->parent->state === family::JOINED && family::of((int)$typed->id)->state === family::JOINED, 'and its link opens their page');
+    \local_ignite\family_mail::request('typed@example.test');
+    check(count($mails = post()) === 1 && $mails[0]->subject === 'Your link to Ignite Family Referrals', 'Typing it again brings a new link and no second welcome');
+    $no = student('saidno@example.test');
+    family::ask($no);
+    post();
+    family::stop('saidno@example.test');
+    \local_ignite\family_mail::request('saidno@example.test');
+    $mails = post();
+    check(count($mails) === 1 && str_starts_with($mails[0]->subject, 'Would you like') && family::of((int)$no->id)->state === family::DECLINED && !(int)family::of((int)$no->id)->mail, 'One who said no is asked first, whoever typed the address');
     for ($i = 0; $i < 10; $i++) {
         family::requested('parent.one@example.test');
     }
-    check(count(post()) < 6 && $DB->count_records('local_ignite_reftoken', ['purpose' => 'view']) === 6, 'At most six an hour are made for one parent');
+    check(count(post()) < 6 && $DB->count_records('local_ignite_reftoken', ['purpose' => 'view', 'parentid' => family::of((int)$student->id)->id]) === 6, 'At most six an hour are made for one parent');
     // Unsubscribing.
     family::stop('parent.one@example.test');
     friends($student, 5);
@@ -556,10 +573,8 @@ if ($argv[2] === 'college') {
         \local_ignite\family_mail::request(family::normal($email));
         return post();
     };
-    $yes = static function(stdClass $mail): stdClass {
-        $row = family::join(family_links::read(token($mail, 'key'), 'verify')->parent);
-        return $row;
-    };
+    /** Who the private link in the welcome is for. */
+    $in = static fn(stdClass $mail): stdClass => family_links::read(token($mail, 'key'), 'view')->parent;
     $college = static function(array $change = [], ?string $parent = null, string $grade = 'College Freshman'): stdClass {
         $user = person($change);
         profile($user, 'grade', $grade);
@@ -573,11 +588,10 @@ if ($argv[2] === 'college') {
     // Joining with their own address.
     $sam = $college(['email' => 'Sam@example.test', 'firstname' => 'Sam']);
     $mails = $type(' SAM@example.test');
-    check(count($mails) === 1 && $mails[0]->to === 'sam@example.test' && $mails[0]->subject === 'Would you like to join Ignite Referrals?', 'A college student who types their own address gets the email');
-    check(!preg_match($family, $plain($mails[0]->subject . $mails[0]->text)), 'and it does not speak of a parent or a family');
-    $row = $yes($mails[0]);
-    check((int)$row->userid === (int)$sam->id && $row->state === family::JOINED, 'They say yes for themselves');
-    [$welcome] = post();
+    check(count($mails) === 1 && $mails[0]->to === 'sam@example.test' && $mails[0]->subject === 'Welcome to Ignite Referrals', 'A college student who types their own address gets the welcome, with no question first');
+    [$welcome] = $mails;
+    $row = $in($welcome);
+    check((int)$row->userid === (int)$sam->id && $row->state === family::JOINED, 'They take part for themselves');
     check(str_contains($welcome->text, 'Welcome, Sam!') && str_contains($welcome->text, referrals::code((int)$sam->id)) && !preg_match($family, $plain($welcome->subject . $welcome->text)), 'The welcome is for them, with their own link');
     check($type('sam@example.test')[0]->subject === 'Your link to Ignite Referrals', 'and typing it again brings a new link');
     check(family::card((int)$sam->id) === null, 'Their own card says nothing about a parent');
@@ -633,33 +647,28 @@ if ($argv[2] === 'college') {
     check(family::current($row) && count(cards($sam)) === 1, 'and back in college it goes on where it was');
     $DB->set_field('user', 'email', 'sam.new@example.test', ['id' => $sam->id]);
     check(!family::current($row), 'With another address on the account the old one is out');
-    $new = $yes($type('sam.new@example.test')[0]);
-    post();
+    $new = $in($type('sam.new@example.test')[0]);
     check((int)$new->userid === (int)$sam->id && count(cards($sam)) === 1 && family_page::data($new)['qualified'] === '5', 'The new one goes on with the same count, and nothing is unlocked twice');
     crowd($sam, 5);
     family_rewards::unlock((int)$sam->id);
     check(array_keys(cards($sam)) === [5, 10] && in_array('moved', explode(',', cards($sam)[10]->flags), true), 'The next gift card tells staff that another address took part before');
 
-    // A parent on the account as well: whoever says yes first.
+    // A parent on the account as well: whoever asks first.
     $alex = $college(['email' => 'alex@example.test'], 'alexs.parent@example.test');
-    $own = $type('alex@example.test');
-    $theirs = $type('alexs.parent@example.test');
-    check(count($own) === 1 && count($theirs) === 1 && $theirs[0]->subject === 'Would you like to join Ignite Family Referrals?', 'With a parent on the account either of them can ask');
-    $keys = [token($own[0], 'key'), token($theirs[0], 'key')];
-    $first = $yes($own[0]);
-    post();
-    check(family_links::read($keys[1], 'verify') === null && !$type('alexs.parent@example.test') && family::ask($alex) === 'joined', 'Once the student is in, the parent’s link is over and nobody asks them again');
+    check(family::ask($alex, true, 'alexs.parent@example.test') === 'sent' && count($theirs = post()) === 1 && $theirs[0]->subject === 'Would you like to join Ignite Family Referrals?', 'With a parent on the account staff can ask the parent');
+    check(count($type('alex@example.test')) === 1, 'and the student can ask for their own page');
+    check(family_links::read(token($theirs[0], 'key'), 'verify') === null && !$type('alexs.parent@example.test') && family::ask($alex) === 'joined', 'Once the student is in, the parent’s link is over and nobody asks them again');
     crowd($alex, 5);
     family_rewards::unlock((int)$alex->id);
     check(count(cards($alex)) === 1 && in_array('grade', explode(',', cards($alex)[5]->flags), true), 'One gift card for the same friends, and staff read that a parent is on the account');
     $robin = $college(['email' => 'robin@example.test'], 'robins.parent@example.test');
-    $parent = $yes($type('robins.parent@example.test')[0]);
-    post();
+    $parent = $in($type('robins.parent@example.test')[0]);
     check(!$type('robin@example.test') && family_page::data($parent)['words']['title'] === 'Ignite Family Referrals', 'Once the parent is in, the student’s own address opens nothing');
     // Both at the very same moment.
     $both = $college(['email' => 'both.own@example.test'], 'both.parent@example.test');
-    $type('both.own@example.test');
-    $type('both.parent@example.test');
+    family::ask($both, true, 'both.own@example.test');
+    family::ask($both, true, 'both.parent@example.test');
+    post();
     $rows = $DB->get_records('local_ignite_refparent', ['userid' => $both->id]);
     check(together(array_map(static fn(stdClass $one): array => ['join', $one->id], array_values($rows))) === ['joined', 'joined'] &&
         count(array_filter($DB->get_records('local_ignite_refparent', ['userid' => $both->id]), [family::class, 'current'])) === 1, 'Two who say yes in the same moment: one is in');
@@ -671,9 +680,8 @@ if ($argv[2] === 'college') {
     // One address that is a college student's own and the parent's on a younger child's account.
     $child = student('casey@example.test', ['email' => 'child@example.test']);
     $casey = $college(['email' => 'casey@example.test', 'firstname' => 'Casey']);
-    check(count($mails = $type('casey@example.test')) === 1 && $mails[0]->subject === 'Would you like to join Ignite Referrals?', 'One address that is both gets one email, as the student');
-    $row = $yes($mails[0]);
-    post();
+    check(count($mails = $type('casey@example.test')) === 1 && $mails[0]->subject === 'Welcome to Ignite Referrals', 'One address that is both gets one email, as the student');
+    $row = $in($mails[0]);
     check((int)$row->userid === (int)$casey->id && $DB->count_records('local_ignite_refparent', ['email' => 'casey@example.test']) === 1 && family::account('casey@example.test')->id === $row->id, 'and has one account');
     crowd($casey, 5);
     crowd($child, 5);
@@ -1295,16 +1303,19 @@ if ($argv[2] === 'page') {
     foreach (['Cache-Control: no-store', 'Referrer-Policy: no-referrer', 'X-Robots-Tag: noindex', "frame-ancestors 'none'"] as $line) {
         check(stripos($page->head, $line) !== false, "It says $line");
     }
-    $known = $visit($base, ['do' => 'request', 'email' => 'page@example.test'], false);
+    $typed = student('typed.page@example.test');
+    $known = $visit($base, ['do' => 'request', 'email' => 'typed.page@example.test'], false);
     $unknown = $visit($base, ['do' => 'request', 'email' => 'nobody@example.test'], false);
     $nonsense = $visit($base, ['do' => 'request', 'email' => '<script>'], false);
     check($known->to === $unknown->to && $known->to === $nonsense->to && $known->to !== '', 'The answer is the same for a parent, a stranger and nonsense');
     check(str_contains($visit($known->to)->words, 'Check Your Email'), 'and says to look in the inbox');
     $mails = post();
-    check(count($mails) === 1 && $mails[0]->to === 'page@example.test', 'Only the parent gets an email');
+    check(count($mails) === 1 && $mails[0]->to === 'typed.page@example.test' && str_starts_with($mails[0]->subject, 'Welcome'), 'Only the parent gets an email, the welcome');
+    check(str_contains($browser()("$base?key=" . token($mails[0], 'key'))->words, '0 / 5') && family::of((int)$typed->id)->state === family::JOINED, 'Its link opens their page, with nothing to confirm');
 
-    // The parent opens it and says yes.
-    $key = token($mails[0], 'key');
+    // A parent who was invited opens the email and says yes.
+    family::ask($student);
+    $key = token(post()[0], 'key');
     $page = $visit("$base?key=$key");
     check(str_contains($page->words, 'Yes, I’d Like to Join') && family::of((int)$student->id)->state === family::ASKED, 'Opening the link shows a button and joins nobody');
     check($field($page, 'key') === $key && !str_contains($page->words, 'Zebulon'), 'The page does not say whose parent it is for');
@@ -1437,11 +1448,14 @@ if ($argv[2] === 'page') {
     $visit = $browser();
     check(str_contains($visit($base)->words, 'College students: use the email you sign in with.'), 'The page says which address a college student uses');
     cache_helper::purge_by_definition('local_ignite', 'familytries'); // Further up this internet address used up its links for the hour.
+    post();
+    family::ask($casey, true);
+    $page = $visit("$base?key=" . token(post()[0], 'key'));
+    check(str_contains($page->words, 'You earn Embers when new students join with it.') && !preg_match($about, $words($page)), 'When staff invite them, joining speaks to them');
     $visit($base, ['do' => 'request', 'email' => 'casey.page@example.test']);
-    $key = token(array_values(array_filter(post(), static fn($mail): bool => $mail->to === 'casey.page@example.test'))[0], 'key');
-    $page = $visit("$base?key=$key");
-    check(str_contains($page->words, 'You earn Embers when new students join with it.') && !preg_match($about, $words($page)), 'Joining speaks to them');
-    $page = $visit($base, ['do' => 'join', 'key' => $key]);
+    [$mail] = array_values(array_filter(post(), static fn($mail): bool => $mail->to === 'casey.page@example.test'));
+    check($mail->subject === 'Welcome to Ignite Referrals', 'When they type their address the welcome comes at once');
+    $page = $visit("$base?key=" . token($mail, 'key'));
     check(str_contains($page->words, 'Your Referral Link and Code') && str_contains($page->words, 'Does My Gift Card Take Away My Embers?') && !preg_match($about, $words($page)), 'and so does their page, all of it');
     post();
     crowd($casey, 5);
