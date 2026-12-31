@@ -121,6 +121,19 @@ final class mail {
             $email['html'], '', '', false, self::REPLY_TO, 'Ignite Education');
     }
 
+    /**
+     * One of the emails of Ignite Family Referrals, to a learner's parent or guardian. The Ignite plugin (\local_ignite\family_mail)
+     * decides who gets which. The words are Email Studio's "Family referrals" starters, drawn into mail/family-*.json. $stop is the
+     * page that ends these emails. Mail programs show their own unsubscribe button for it, which works with one press (RFC 8058).
+     */
+    public static function family(string $kind, string $address, array $values, string $stop): bool {
+        $email = self::compose('family-' . $kind, $values + ['unsubscribe_link' => $stop]);
+        $from = clone \core_user::get_support_user();
+        $from->customheaders = ['List-Unsubscribe: <' . $stop . '>', 'List-Unsubscribe-Post: List-Unsubscribe=One-Click'];
+        return (bool)email_to_user(self::stand_in($address), $from, $email['subject'], $email['text'],
+            $email['html'], '', '', false, self::REPLY_TO, 'Ignite Education');
+    }
+
     /** A parent or a donor has no Hub account, and Moodle's mailer only takes accounts. This one is never saved. */
     private static function stand_in(string $address): \stdClass {
         $person = (object)['id' => -99, 'username' => 'ignite-parent', 'email' => $address, 'auth' => 'manual',

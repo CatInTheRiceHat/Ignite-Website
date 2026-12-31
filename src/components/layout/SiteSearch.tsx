@@ -1,6 +1,6 @@
-import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import { flushSync } from 'react-dom';
-import { Link } from 'react-router-dom';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { createPortal, flushSync } from 'react-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Search, X } from 'lucide-react';
 import { needsHelpNow } from '../../data/fixSchoolGuides';
 import { SEARCH_MAX, searchSite } from '../../lib/siteSearch';
@@ -8,58 +8,61 @@ import { SEARCH_MAX, searchSite } from '../../lib/siteSearch';
 const focusStyles = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-orange)]';
 
 /**
- * The website's search. On a wide screen the bar is always in the top menu and its results drop down under it.
- * On a smaller screen a magnifying glass opens the bar under the menu.
+ * The search over the page: a see-through white layer under the top menu, with the bar at the top of it.
+ * It is on the page only while it is open. The menu above it stays as it is.
  */
-const SiteSearch = ({ onOpen }: { onOpen: () => void }) => {
-  const [open, setOpen] = useState(false);
+const SearchLayer = ({ onClose }: { onClose: () => void }) => {
   const [query, setQuery] = useState('');
-  const root = useRef<HTMLDivElement>(null);
+  const layer = useRef<HTMLDivElement>(null);
+  const room = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
-  const toggle = useRef<HTMLButtonElement>(null);
-  const barId = useId();
   const results = useMemo(() => searchSite(query), [query]);
   const searched = query.trim().length > 1;
   const urgent = needsHelpNow(query);
 
-  const close = () => setOpen(false);
-  const show = () => {
-    onOpen();
-    // The bar has to be on the page before it can take the cursor, and a phone only opens its keyboard during the tap itself.
-    flushSync(() => setOpen(true));
-    input.current?.focus();
-  };
-  const choose = () => {
-    setQuery('');
-    close();
-  };
+  // Before the browser draws: a phone only opens its keyboard during the tap itself.
+  useLayoutEffect(() => input.current?.focus({ preventScroll: true }), []);
 
   useEffect(() => {
-    if (!open) return;
+    const page = document.documentElement;
+    const overflow = page.style.overflow;
+    // The space of a scroll bar stays, so that the menu does not move.
+    const gutter = page.style.scrollbarGutter;
+    if (window.innerWidth > page.clientWidth) page.style.scrollbarGutter = 'stable';
+    page.style.overflow = 'hidden';
+    // The Ask Sol button would sit on top of the layer.
+    document.body.dataset.menuOpen = 'true';
+
+    // The results end above a phone's keyboard. The white goes on behind it.
+    const seen = window.visualViewport;
+    const fit = () => {
+      if (!room.current || !seen) return;
+      room.current.style.height = `${Math.max(140, seen.offsetTop + seen.height - room.current.getBoundingClientRect().top)}px`;
+    };
+    fit();
+    seen?.addEventListener('resize', fit);
+    seen?.addEventListener('scroll', fit);
+    return () => {
+      page.style.overflow = overflow;
+      page.style.scrollbarGutter = gutter;
+      delete document.body.dataset.menuOpen;
+      seen?.removeEventListener('resize', fit);
+      seen?.removeEventListener('scroll', fit);
+    };
+  }, []);
+
+  // Anything pressed in the menu above closes the search. The magnifying glass does that itself.
+  useEffect(() => {
     const handlePointerDown = (event: PointerEvent) => {
-      if (event.target instanceof Node && !root.current?.contains(event.target)) setOpen(false);
+      if (event.target instanceof Element && !layer.current?.contains(event.target) && !event.target.closest('[data-site-search]')) onClose();
     };
     document.addEventListener('pointerdown', handlePointerDown);
     return () => document.removeEventListener('pointerdown', handlePointerDown);
-  }, [open]);
-
-  // The Ask Sol button would sit on top of the results.
-  useEffect(() => {
-    if (!open || !searched) return;
-    document.body.dataset.menuOpen = 'true';
-    return () => { delete document.body.dataset.menuOpen; };
-  }, [open, searched]);
+  }, [onClose]);
 
   const handleKeyDown = (event: KeyboardEvent) => {
-    if (event.key === 'Escape' && open) {
-      // Chrome empties a search box on Escape, which would count as typing and open the results again.
-      event.preventDefault();
-      close();
-      // On a wide screen the magnifying glass is not there, and the cursor stays in the bar.
-      toggle.current?.focus();
-    }
     if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
-    const stops = [input.current, ...(root.current?.querySelectorAll<HTMLElement>('[data-search-result]') ?? [])];
+    const stops = [input.current, ...(layer.current?.querySelectorAll<HTMLElement>('[data-search-result]') ?? [])];
     const next = stops[stops.indexOf(document.activeElement as HTMLInputElement) + (event.key === 'ArrowDown' ? 1 : -1)];
     if (!next) return;
     event.preventDefault();
@@ -68,11 +71,105 @@ const SiteSearch = ({ onOpen }: { onOpen: () => void }) => {
 
   return (
     <div
-      ref={root}
-      data-site-search
+      ref={layer}
+      data-search-layer
       onKeyDown={handleKeyDown}
+      onClick={(event) => {
+        if (event.target instanceof Element && !event.target.closest('form, [data-search-panel]')) onClose();
+      }}
+      className="absolute inset-x-0 top-full h-dvh bg-white/80 text-left font-sans"
+    >
+      <div ref={room} className="flex h-[calc(100dvh-var(--header))] flex-col px-4 pt-4 md:pt-6">
+        <form
+          role="search"
+          className="relative mx-auto w-full max-w-2xl flex-none"
+          onSubmit={(event) => {
+            event.preventDefault();
+            layer.current?.querySelector<HTMLElement>('[data-search-result]')?.click();
+          }}
+        >
+          <Search className="pointer-events-none absolute left-5 top-4 h-6 w-6 text-[var(--text-light)]" aria-hidden="true" />
+          <input
+            ref={input}
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            maxLength={SEARCH_MAX}
+            placeholder="Search"
+            aria-label="Search the website"
+            autoComplete="off"
+            enterKeyHint="search"
+            className="h-14 w-full rounded-full border-2 border-[var(--text-charcoal)] bg-white pl-14 pr-5 text-xl font-semibold text-[var(--text-charcoal)] placeholder:text-[var(--text-light)] focus:outline-none [&::-webkit-search-cancel-button]:grayscale"
+          />
+        </form>
+
+        <div className="mx-auto min-h-0 w-full max-w-2xl flex-1 pb-4 pt-3">
+          {searched && (
+            <div data-search-panel className="max-h-full overflow-y-auto overscroll-contain rounded-2xl border border-orange-100 bg-white p-2 shadow-[0_12px_36px_rgba(26,26,46,0.12)]">
+              {urgent && (
+                <p className="mb-2 rounded-xl bg-[#FFE6CC] p-4 text-lg font-normal leading-relaxed text-[var(--text-charcoal)]">
+                  If you are in danger, contact local emergency services now. You can also talk to someone for free through{' '}
+                  <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-4">findahelpline.com<span className="sr-only"> (opens in a new tab)</span></a>.
+                </p>
+              )}
+              <ul>
+                {results.map(({ title, path, kind, text }) => {
+                  const inside = <>
+                    <span className="flex items-baseline justify-between gap-3">
+                      <span className="text-lg font-bold leading-snug">{title}</span>
+                      <span className="flex-none text-sm font-semibold text-[var(--text-light)]">{kind}</span>
+                    </span>
+                    <span className="mt-0.5 line-clamp-2 text-base font-normal leading-snug text-[var(--text-light)]">{text}</span>
+                  </>;
+                  const styles = `block rounded-xl px-3 py-2.5 text-[var(--text-charcoal)] transition-colors hover:bg-orange-50 hover:text-[var(--primary-orange)] ${focusStyles} focus-visible:ring-inset`;
+                  return (
+                    <li key={path}>
+                      {path.startsWith('http')
+                        ? <a data-search-result href={path} target="_blank" rel="noopener noreferrer" onClick={onClose} className={styles}>{inside}<span className="sr-only"> (opens in a new tab)</span></a>
+                        : <Link data-search-result to={path} onClick={onClose} className={styles}>{inside}</Link>}
+                    </li>
+                  );
+                })}
+              </ul>
+              {!results.length && !urgent && <p className="px-3 py-2.5 text-lg font-normal text-[var(--text-light)]">Nothing found. Try another word.</p>}
+            </div>
+          )}
+          <p role="status" className="sr-only">{searched ? `${results.length} results` : ''}</p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/** The website's search: a magnifying glass in the top menu that opens the search over the page. */
+const SiteSearch = ({ onOpen }: { onOpen: () => void }) => {
+  // The menu the layer hangs under, while the search is open.
+  const [menu, setMenu] = useState<HTMLElement | null>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const { pathname } = useLocation();
+  const open = menu !== null;
+  const close = useCallback(() => setMenu(null), []);
+
+  useEffect(close, [close, pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const handleEscape = (event: globalThis.KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      toggle.current?.focus();
+      close();
+    };
+    document.addEventListener('keydown', handleEscape);
+    return () => document.removeEventListener('keydown', handleEscape);
+  }, [close, open]);
+
+  return (
+    <div
+      data-site-search
       onBlur={(event) => {
-        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) close();
+        // The layer counts as part of this in React, but not on the page.
+        const next = event.relatedTarget;
+        if (next instanceof Element && !next.closest('[data-site-search], [data-search-layer]')) close();
       }}
     >
       <button
@@ -80,77 +177,16 @@ const SiteSearch = ({ onOpen }: { onOpen: () => void }) => {
         type="button"
         aria-label={open ? 'Close search' : 'Open search'}
         aria-expanded={open}
-        aria-controls={barId}
-        onClick={() => (open ? close() : show())}
-        className={`flex h-11 w-11 items-center justify-center rounded-full text-[var(--text-light)] transition-colors hover:bg-orange-50 hover:text-[var(--primary-orange)] bar:hidden ${focusStyles}`}
+        onClick={() => {
+          if (open) return close();
+          onOpen();
+          flushSync(() => setMenu(toggle.current!.closest('nav')));
+        }}
+        className={`flex h-11 w-11 items-center justify-center rounded-full text-[var(--text-light)] transition-colors hover:bg-orange-50 hover:text-[var(--primary-orange)] ${focusStyles}`}
       >
         {open ? <X className="h-6 w-6 menu:h-5 menu:w-5" aria-hidden="true" /> : <Search className="h-6 w-6 menu:h-5 menu:w-5" aria-hidden="true" />}
       </button>
-
-      <div id={barId} className={`${open ? 'block' : 'hidden'} absolute inset-x-0 top-full max-h-[calc(100dvh-var(--header))] overflow-y-auto border-t border-orange-100 bg-white px-4 py-3 text-left font-sans shadow-lg bar:static bar:block bar:max-h-none bar:overflow-visible bar:border-0 bar:bg-transparent bar:p-0 bar:shadow-none`}>
-        <div className="relative mx-auto max-w-2xl">
-          <form
-            role="search"
-            onSubmit={(event) => {
-              event.preventDefault();
-              root.current?.querySelector<HTMLElement>('[data-search-result]')?.click();
-            }}
-          >
-            <Search className="pointer-events-none absolute left-3.5 top-3 h-5 w-5 text-[var(--text-light)]" aria-hidden="true" />
-            <input
-              ref={input}
-              type="search"
-              value={query}
-              onChange={(event) => {
-                setQuery(event.target.value);
-                setOpen(true);
-              }}
-              onFocus={() => {
-                if (open) return;
-                onOpen();
-                setOpen(true);
-              }}
-              maxLength={SEARCH_MAX}
-              placeholder="Search"
-              aria-label="Search the website"
-              autoComplete="off"
-              enterKeyHint="search"
-              className="h-11 w-full rounded-full border-2 border-orange-100 bg-white pl-11 pr-3 text-lg font-semibold bar:text-xl text-[var(--text-charcoal)] placeholder:text-[var(--text-light)] focus:border-[var(--primary-orange)] focus:outline-none [&::-webkit-search-cancel-button]:grayscale"
-            />
-          </form>
-
-          <div className={`${open && searched ? 'block' : 'hidden'} pt-2 bar:absolute bar:right-0 bar:top-[calc(100%+0.75rem)] bar:z-[60] bar:max-h-[calc(100dvh-var(--header))] bar:w-[30rem] bar:overflow-y-auto bar:rounded-2xl bar:border bar:border-orange-100 bar:bg-white bar:p-2 bar:shadow-[0_12px_36px_rgba(26,26,46,0.12)]`}>
-            {urgent && (
-              <p className="mb-2 rounded-xl bg-[#FFE6CC] p-4 text-lg font-normal leading-relaxed text-[var(--text-charcoal)]">
-                If you are in danger, contact local emergency services now. You can also talk to someone for free through{' '}
-                <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-4">findahelpline.com<span className="sr-only"> (opens in a new tab)</span></a>.
-              </p>
-            )}
-            <ul>
-              {results.map(({ title, path, kind, text }) => {
-                const outside = path.startsWith('http');
-                const inside = <>
-                  <span className="flex items-baseline justify-between gap-3">
-                    <span className="text-lg font-bold leading-snug">{title}</span>
-                    <span className="flex-none text-sm font-semibold text-[var(--text-light)]">{kind}</span>
-                  </span>
-                  <span className="mt-0.5 line-clamp-2 text-base font-normal leading-snug text-[var(--text-light)]">{text}</span>
-                </>;
-                const styles = `block rounded-xl px-3 py-2.5 text-[var(--text-charcoal)] transition-colors hover:bg-orange-50 hover:text-[var(--primary-orange)] ${focusStyles} focus-visible:ring-inset`;
-                return (
-                  <li key={path}>
-                    {outside
-                      ? <a data-search-result href={path} target="_blank" rel="noopener noreferrer" onClick={choose} className={styles}>{inside}<span className="sr-only"> (opens in a new tab)</span></a>
-                      : <Link data-search-result to={path} onClick={choose} className={styles}>{inside}</Link>}
-                  </li>
-                );
-              })}
-            </ul>
-            {!results.length && !urgent && <p className="px-3 py-2.5 text-lg font-normal text-[var(--text-light)]">Nothing found. Try another word.</p>}
-          </div>
-          <p role="status" className="sr-only">{open && searched ? `${results.length} results` : ''}</p>
-        </div>
-      </div>
+      {menu && createPortal(<SearchLayer onClose={close} />, menu)}
     </div>
   );
 };

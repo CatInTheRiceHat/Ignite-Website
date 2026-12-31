@@ -15,8 +15,10 @@ final class family_links {
     public const PAGE = '/local/ignite/family.php';
     /** How long each kind lasts. "stop" is the unsubscribe link, which has to go on working in an old email. */
     private const LAST = ['verify' => 7 * DAYSECS, 'view' => 30 * DAYSECS, 'claim' => HOURSECS, 'stop' => 400 * DAYSECS];
-    /** At most this many links of a kind for one parent in an hour, whoever asks. */
-    private const HOURLY = 3;
+    /** At most this many links of a kind for one parent in an hour, whoever asks. Every email has one to the page in it, so those are more. */
+    private const HOURLY = ['verify' => 3, 'view' => 6, 'claim' => 3];
+    /** From one internet address this many can be asked for in an hour. A school or a library shares one. */
+    private const TRIES = 20;
     private const COOKIE = 'IgniteFamily';
 
     /** Make a link. This is the only moment the link itself is known. */
@@ -36,7 +38,19 @@ final class family_links {
     public static function busy(int $parentid, string $purpose, int $rewardid = 0): bool {
         global $DB;
         return $DB->count_records_select('local_ignite_reftoken', 'parentid = ? AND purpose = ? AND rewardid = ? AND timecreated > ?',
-            [$parentid, $purpose, $rewardid, time() - HOURSECS]) >= self::HOURLY;
+            [$parentid, $purpose, $rewardid, time() - HOURSECS]) >= self::HOURLY[$purpose];
+    }
+
+    /** Whether this internet address may ask for one more link. It is told nothing either way. */
+    public static function may_ask(): bool {
+        $cache = \cache::make('local_ignite', 'familytries');
+        $key = sha1(get_site_identifier() . getremoteaddr());
+        [$from, $tries] = $cache->get($key) ?: [time(), 0];
+        if ($from < time() - HOURSECS) {
+            [$from, $tries] = [time(), 0];
+        }
+        $cache->set($key, [$from, $tries + 1]);
+        return $tries < self::TRIES;
     }
 
     /**

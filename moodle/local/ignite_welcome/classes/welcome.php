@@ -15,10 +15,13 @@ final class welcome {
     public const STOP = 'local_ignite_welcome_stop';
     /** The same kind of note, for good news: Sol waves in his tool belt instead. */
     public const NOTE = 'local_ignite_welcome_note';
-    /** The last announcement the person has closed. The next one gets another name, and so is shown to everyone again. */
+    /** The names of the announcements the person has closed, one after the other. A new one gets another name, and so is shown to everyone. */
     public const NEWS = 'local_ignite_welcome_news';
-    /** The announcement there is now: inviting friends. */
-    private const LATEST = 'friends';
+    /** The announcements there are now, the newest first: the translated courses, and inviting friends. */
+    private const LATEST = ['languages', 'friends'];
+    /** The languages the courses are translated into, as the language menu names them (public/translate/translate.js), in its order. */
+    private const LANGUAGES = ['ar' => 'العربية', 'bn' => 'বাংলা', 'es' => 'Español', 'fa' => 'فارسی', 'fil' => 'Filipino', 'fr' => 'Français',
+        'hi' => 'हिन्दी', 'id' => 'Indonesia', 'ne' => 'नेपाली', 'sw' => 'Kiswahili', 'ur' => 'اردو', 'am' => 'አማርኛ'];
     /** The prizes the Shop's step shows, by the names of their pictures. */
     private const PRIZES = ['notebook', 'sol-mate', 'tote'];
     /** The hats Sol's step shows him in, by their ids in the avatar plugin. Each has its picture in pix, drawn by that plugin. */
@@ -77,11 +80,46 @@ final class welcome {
         }
     }
 
-    /** The announcement, once for every learner while inviting friends is switched on. Anyone can look at it again with /my/?news=1. */
+    /** The newest announcement the person has not closed yet, one a visit. Anyone can look at one again with /my/?news= and its name. */
     private static function news(): string {
+        $asked = optional_param('news', '', PARAM_ALPHA);
+        $closed = (string)get_user_preferences(self::NEWS, '');
+        foreach (self::LATEST as $name) {
+            if ($asked !== '' ? $asked === $name : !str_contains($closed, $name)) {
+                $shown = $name === 'languages' ? self::languages($closed) : self::friends($closed, $asked !== '');
+                if ($shown !== '') {
+                    return $shown;
+                }
+            }
+        }
+        return '';
+    }
+
+    /** What is kept once the announcement $name is closed too. */
+    private static function closed(string $closed, string $name): string {
+        return str_contains($closed, $name) ? $closed : $closed . $name;
+    }
+
+    /** The announcement of the translated courses, for everyone. */
+    private static function languages(string $closed): string {
+        $text = static fn(string $key): string => s(get_string('languages_' . $key, 'local_ignite_welcome'));
+        $image = (new \moodle_url('/local/ignite_welcome/pix/sol-reading.webp'))->out(false) . '?v=' . (int)@filemtime(dirname(__DIR__) . '/pix/sol-reading.webp');
+        // Each language in its own writing, so that someone who reads no English still finds theirs.
+        $names = [];
+        foreach (self::LANGUAGES as $code => $name) {
+            // The dot stays with the name before it when the line breaks.
+            $names[] = '<span><bdi lang="' . $code . '">' . $name . '</bdi>' . ($code === array_key_last(self::LANGUAGES) ? '' : ' ·') . '</span>';
+        }
+        return self::popup('languages', self::NEWS, self::closed($closed, 'languages'), 'aria-labelledby="ignite-languages-title"',
+            '<img src="' . $image . '" width="720" height="720" alt="' . $text('alt') . '"><h2 id="ignite-languages-title">' . $text('title') . '</h2><p class="iw-languages__names" dir="ltr" translate="no">'
+            . implode(' ', $names) . '</p><p>' . $text('text') . '</p><p>' . $text('left') . '</p><form method="dialog"><button class="iw-go">'
+            . s(get_string('stop_close', 'local_ignite_welcome')) . '</button></form>');
+    }
+
+    /** The announcement about inviting friends, for every learner while that is switched on. */
+    private static function friends(string $closed, bool $asked): string {
         global $DB, $USER;
-        $asked = optional_param('news', false, PARAM_BOOL);
-        if (!$asked && get_user_preferences(self::NEWS, '') === self::LATEST || !class_exists(\local_ignite\referrals::class)
+        if (!class_exists(\local_ignite\referrals::class)
                 || !\local_ignite\referrals::on() || !\local_ignite\access::enabled('passport')) {
             return '';
         }
@@ -92,7 +130,7 @@ final class welcome {
         }
         $text = static fn(string $key, $a = null): string => s(get_string($key, 'local_ignite_welcome', $a));
         $kind = $member ? 'news_member' : 'news_noteam';
-        return self::popup('news', self::NEWS, self::LATEST, 'aria-labelledby="ignite-news-title"',
+        return self::popup('news', self::NEWS, self::closed($closed, 'friends'), 'aria-labelledby="ignite-news-title"',
             '<div class="iw-news__picture"></div><h2 id="ignite-news-title">' . s(get_string('referral_card', 'local_ignite')) . '</h2><p>'
             . $text($kind, (object)['welcome' => \local_ignite\referrals::WELCOME, 'first' => \local_ignite\referrals::MILESTONES[1]]) . '</p>'
             . '<form method="dialog"><a class="iw-go" href="' . s((new \moodle_url('/local/ignite/passport.php' . ($member ? '#bring-a-friend' : '')))->out(false)) . '">'

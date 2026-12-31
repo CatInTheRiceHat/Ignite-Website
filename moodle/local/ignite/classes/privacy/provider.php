@@ -77,6 +77,13 @@ final class provider implements \core_privacy\local\metadata\provider,
         $collection->add_database_table('local_ignite_refgrant', ['userid' => 'privacy:userid', 'friends' => 'privacy:refgrantfriends',
             'embers' => 'privacy:refgrantembers', 'timecreated' => 'privacy:timecreated'], 'privacy:refgrant');
         $collection->add_user_preference(\local_ignite\referrals::SEEN, 'privacy:refseen');
+        $collection->add_database_table('local_ignite_refparent', ['userid' => 'privacy:userid', 'email' => 'privacy:refparentemail',
+            'state' => 'privacy:refparentstate', 'mail' => 'privacy:refparentmail', 'timejoined' => 'privacy:refparentjoined',
+            'timecreated' => 'privacy:timecreated'], 'privacy:refparent');
+        $collection->add_database_table('local_ignite_refreward', ['userid' => 'privacy:userid', 'friends' => 'privacy:refrewardfriends',
+            'amount' => 'privacy:refrewardamount', 'state' => 'privacy:refrewardstate', 'email' => 'privacy:refrewardemail', 'flags' => 'privacy:refrewardflags',
+            'timeclaimed' => 'privacy:refrewardclaimed', 'timecreated' => 'privacy:timecreated'], 'privacy:refreward');
+        $collection->add_external_location_link('giftogram', ['email' => 'privacy:giftogramemail', 'amount' => 'privacy:giftogramamount'], 'privacy:giftogram');
         $collection->add_user_preference(\local_ignite\certificate::EARNED, 'privacy:certificate');
         return $collection;
     }
@@ -108,6 +115,7 @@ final class provider implements \core_privacy\local\metadata\provider,
                 \local_ignite\ballot::has($userid) ||
                 \local_ignite\gifts::has($userid) ||
                 \local_ignite\referrals::has($userid) ||
+                \local_ignite\family::has($userid) ||
                 (\local_ignite\shop::installed() && $DB->record_exists('local_ignite_order', ['userid' => $userid]))) {
             $list->add_user_context($userid);
         }
@@ -130,6 +138,7 @@ final class provider implements \core_privacy\local\metadata\provider,
                 \local_ignite\ballot::has((int)$context->instanceid) ||
                 \local_ignite\gifts::has((int)$context->instanceid) ||
                 \local_ignite\referrals::has((int)$context->instanceid) ||
+                \local_ignite\family::has((int)$context->instanceid) ||
                 (\local_ignite\shop::installed() &&
                     $DB->record_exists('local_ignite_order', ['userid' => $context->instanceid])))) {
             $userlist->add_user($context->instanceid);
@@ -181,6 +190,9 @@ final class provider implements \core_privacy\local\metadata\provider,
         }
         if (\local_ignite\referrals::installed()) {
             $data->referrals = \local_ignite\referrals::export($userid);
+        }
+        if (\local_ignite\family::installed()) {
+            $data->familyreferrals = \local_ignite\family::export($userid);
         }
         // The picture on the wall is a copy of the entry, which Moodle exports with the assignment.
         if (\local_ignite\hall::installed()) {
@@ -239,6 +251,7 @@ final class provider implements \core_privacy\local\metadata\provider,
                 \local_ignite\ballot::erase($userid);
                 \local_ignite\gifts::erase($userid);
                 \local_ignite\referrals::erase($userid);
+                \local_ignite\family::erase($userid);
                 // Do not serve stale totals containing erased contributions. The next task republishes totals.
                 $DB->delete_records('local_ignite_total');
                 \local_ignite\reports::invalidate();

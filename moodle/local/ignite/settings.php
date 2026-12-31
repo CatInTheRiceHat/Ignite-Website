@@ -66,6 +66,25 @@ if ($hassiteconfig && has_capability('local/ignite:configure', context_system::i
         $settings->add(new admin_setting_configtext('local_ignite/' . $key, get_string($key, 'local_ignite'),
             get_string($key . '_desc', 'local_ignite'), $default, '/^[A-Za-z0-9]{1,20}$/', 12));
     }
+    // Gift cards for parents: who sends them. What they are worth and how much may be spent is on their own page.
+    $settings->add(new admin_setting_configcheckbox('local_ignite/giftreview',
+        get_string('giftreview', 'local_ignite'), get_string('giftreview_desc', 'local_ignite'), 1));
+    $settings->add(new admin_setting_configcheckbox('local_ignite/familyauto',
+        get_string('familyauto', 'local_ignite'), get_string('familyauto_desc', 'local_ignite'), 0));
+    $settings->add(new admin_setting_configcheckbox('local_ignite/giftreal',
+        get_string('giftreal', 'local_ignite'), get_string('giftreal_desc', 'local_ignite'), 0));
+    $routes = ['' => get_string('giftroute_none', 'local_ignite')];
+    foreach (\local_ignite\giftcards\routes::choices() as $route) {
+        $routes[$route] = get_string('giftroute_' . str_replace('-', '_', $route), 'local_ignite');
+    }
+    $settings->add(new admin_setting_configselect('local_ignite/giftroute',
+        get_string('giftroute', 'local_ignite'), get_string('giftroute_desc', 'local_ignite'), '', $routes));
+    foreach (['sandbox', 'production'] as $mode) {
+        $settings->add(new admin_setting_encryptedpassword('local_ignite/giftogram' . $mode . 'key',
+            get_string('giftogramkey_' . $mode, 'local_ignite'), get_string('giftogramkey_desc_' . $mode, 'local_ignite')));
+        $settings->add(new admin_setting_configtextarea('local_ignite/giftogram' . $mode . 'campaigns',
+            get_string('giftogramcampaigns_' . $mode, 'local_ignite'), get_string('giftogramcampaigns_desc', 'local_ignite'), '', PARAM_TEXT, 60, 3));
+    }
     $ADMIN->add('localplugins', $settings);
     $ADMIN->add('reports',new admin_externalpage('local_ignite_report',get_string('report_title','local_ignite'),
         new moodle_url('/local/ignite/report.php'),'local/ignite:viewreport'));
@@ -84,6 +103,9 @@ if ($hassiteconfig && has_capability('local/ignite:configure', context_system::i
         ['moodle/site:config', 'local/ignite:configure']));
     $ADMIN->add('localplugins', new admin_externalpage('local_ignite_gifts',
         get_string('gift_desk', 'local_ignite'), new moodle_url('/local/ignite/gifts.php'),
+        ['moodle/site:config', 'local/ignite:configure']));
+    $ADMIN->add('localplugins', new admin_externalpage('local_ignite_family',
+        get_string('familydesk', 'local_ignite'), new moodle_url('/local/ignite/familydesk.php'),
         ['moodle/site:config', 'local/ignite:configure']));
     $ADMIN->add('localplugins', new admin_externalpage('local_ignite_viewas',
         get_string('viewas', 'local_ignite'), new moodle_url('/local/ignite/viewas.php'),

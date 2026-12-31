@@ -1,0 +1,21 @@
+{{!
+    @template local_ignite/family_milestones
+    Ignite Family Referrals: every milestone, with the student's Embers and the parent's gift card. Kept up to date like family_now.
+    Example context (json):
+    {"milestones":[{"friends":"5","one":false,"reached":false,"embers":"50","gift":"$5","state":"Next"}]}
+}}
+<div id="family-milestones" class="live">
+<section class="card" aria-labelledby="steps-title">
+    <h2 id="steps-title">{{#str}}family_milestones, local_ignite{{/str}}</h2>
+    <ol class="line">
+        {{#milestones}}
+        <li{{#reached}} class="is-reached"{{/reached}}>
+            <strong>{{friends}} {{#one}}{{#str}}family_referral, local_ignite{{/str}}{{/one}}{{^one}}{{#str}}family_referrals, local_ignite{{/str}}{{/one}}</strong>
+            {{#embers}}<span>{{#str}}family_studentembers, local_ignite, {{embers}}{{/str}}</span>{{/embers}}
+            {{#gift}}<span class="line__gift">{{#str}}family_yourgift, local_ignite, {{gift}}{{/str}}</span>{{/gift}}
+            <em>{{state}}</em>
+        </li>
+        {{/milestones}}
+    </ol>
+</section>
+</div>

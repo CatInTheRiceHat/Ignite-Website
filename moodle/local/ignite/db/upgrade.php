@@ -262,5 +262,24 @@ function xmldb_local_ignite_upgrade(int $oldversion): bool {
         set_config('referraltables', 1, 'local_ignite');
         upgrade_plugin_savepoint(true, 2026123000, 'local', 'ignite');
     }
+    if ($oldversion < 2026123100) {
+        // Ignite Family Referrals: the parents who were asked, their private links, and their gift cards. Both switches start
+        // off, and the code leaves the tables alone until this has run.
+        $file = new xmldb_file(__DIR__ . '/install.xml');
+        $file->loadXMLStructure();
+        foreach (['local_ignite_refparent', 'local_ignite_reftoken', 'local_ignite_refreward'] as $name) {
+            $table = $file->getStructure()->getTable($name);
+            if (!$DB->get_manager()->table_exists($table)) {
+                $DB->get_manager()->create_table($table);
+            }
+        }
+        foreach (['familyreferrals', 'giftcards'] as $name) {
+            if (get_config('local_ignite', $name) === false) {
+                set_config($name, 0, 'local_ignite');
+            }
+        }
+        set_config('familytables', 1, 'local_ignite');
+        upgrade_plugin_savepoint(true, 2026123100, 'local', 'ignite');
+    }
     return true;
 }

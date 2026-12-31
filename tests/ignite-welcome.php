@@ -263,7 +263,7 @@ namespace {
     visit(5, '</script><b>&');
     check(substr_count(html(), '</script>') === 2 && data()['hello'] === 'Welcome to Ignite, </script><b>&!', 'a name cannot break out of the page data');
 
-    $hidden = static function (string $what, callable $change): void { visit(5); $change(); check(html() === '', $what); };
+    $hidden = static function (string $what, callable $change): void { visit(5); set_user_preference(welcome::NEWS, 'friendslanguages'); $change(); check(html() === '', $what); };
     $hidden('nothing is shown once it is finished or skipped', static fn() => set_user_preference(welcome::DONE, 1));
     $hidden('nothing is shown while the plugin is switched off', static function () { global $config; $config['local_ignite_welcome']['enabled'] = 0; });
     $hidden('nothing is shown on another page', static function () { global $PAGE; $PAGE->url = new moodle_url('/my/courses.php'); });
@@ -328,15 +328,24 @@ namespace {
         set_user_preference(welcome::STOP, 'Stop'); \core\session\manager::$loginas = true;
     });
 
-    // The announcement about inviting friends.
+    // The announcements: the translated courses first, then inviting friends.
+    $languages = static fn(): bool => str_contains(html(), 'id="ignite-languages"');
     $news = static fn(): bool => str_contains(html(), 'id="ignite-news"');
     visit(5);
     $config['local_ignite']['enabled'] = $config['local_ignite']['passport'] = 1;
     \local_ignite\referrals::$learners = [5, 6];
     \local_ignite\referrals::$members = [5];
     \local_ignite\referrals::$on = true;
-    check(!$news() && data() !== [], 'on a first visit the welcome comes alone, without the announcement');
+    check(!$news() && !$languages() && data() !== [], 'on a first visit the welcome comes alone, without an announcement');
     set_user_preference(welcome::DONE, 1);
+    $shown = html();
+    check($languages() && substr_count($shown, '<dialog') === 1 && str_contains($shown, 'Courses in Your Language') && str_contains($shown, 'sol-reading.webp') && substr_count($shown, '<bdi lang=') === 12 && str_contains($shown, '<bdi lang="ar">العربية</bdi> ·</span> ') && str_contains($shown, 'data-value="languages"'),
+        'after that, the translated courses are announced first, alone');
+    set_user_preference(welcome::NEWS, 'friends');
+    check(str_contains(html(), 'data-value="friendslanguages"'), 'someone who has closed the older announcement still gets it');
+    set_user_preference(welcome::NEWS, 'friendslanguages');
+    check(html() === '', 'and with both closed nothing comes back');
+    set_user_preference(welcome::NEWS, 'languages');
     $shown = html();
     check($news() && str_contains($shown, 'You have your own invite link now!') && str_contains($shown, 'they get 10 Embers') && str_contains($shown, 'passport.php#bring-a-friend') && str_contains($shown, 'Get My Invite Link'),
         'after that, someone in a team is told about their link');
@@ -347,28 +356,32 @@ namespace {
     check($saved[1] === welcome::NEWS && array_key_exists($saved[1], $listed), 'closing it saves a mark a browser may set');
     set_user_preference($saved[1], $saved[2]);
     check(!$news(), 'and then it does not come back');
-    $query['news'] = true;
+    $query['news'] = 'friends';
     check($news(), 'unless they ask for it');
+    $query['news'] = 'languages';
+    check($languages(), 'and the same goes for the other one');
     unset($query['news']);
     be(6);
     set_user_preference(welcome::DONE, 1);
+    set_user_preference(welcome::NEWS, 'languages');
     check($news() && str_contains(html(), 'Join a Campfire team') && str_contains(html(), 'Pick a Campfire') && !str_contains(html(), 'You have your own'), 'someone without a team is told to pick one');
     \core\session\manager::$loginas = true;
     check(html() === '', 'staff looking at the site as them do not see it');
     \core\session\manager::$loginas = false;
     \local_ignite\referrals::$on = false;
-    $query['news'] = true;
-    check(html() === '', 'switched off, there is no announcement for anyone');
+    $query['news'] = 'friends';
+    check(html() === '', 'switched off, there is no invitation for anyone');
     unset($query['news']);
     \local_ignite\referrals::$on = true;
     be(7);
     set_user_preference(welcome::DONE, 1);
+    set_user_preference(welcome::NEWS, 'languages');
     check(html() === '', 'staff are not told to invite anybody');
     \local_ignite\referrals::$on = false;
     be(5);
 
     check(is_file(PLUGIN . '/../ignite/pix/campfire/hero-3.jpg'), 'the announcement’s picture is there');
-    check(is_file(PLUGIN . '/stop.js') && is_file(PLUGIN . '/pix/sol-stop.webp') && is_file(PLUGIN . '/pix/sol-note.webp'), 'the notes’ script and pictures are there');
+    check(is_file(PLUGIN . '/stop.js') && is_file(PLUGIN . '/pix/sol-stop.webp') && is_file(PLUGIN . '/pix/sol-note.webp') && is_file(PLUGIN . '/pix/sol-reading.webp'), 'the notes’ script and pictures are there');
     check(($listed[welcome::DONE]['permissioncallback'])((object)['id' => 5]) && !($listed[welcome::DONE]['permissioncallback'])((object)['id' => 7]),
         'the mark can be set only for oneself');
     check(is_file(PLUGIN . '/welcome.js') && is_file(PLUGIN . '/welcome.css'), 'the page’s script and stylesheet are there');

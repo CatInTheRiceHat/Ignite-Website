@@ -19,6 +19,13 @@ export const HUB_WELCOME: { starter: string; audience: Audience; file: string }[
 ];
 
 /**
+ * The emails of Ignite Family Referrals. The Hub sends them to a parent or guardian, who can ask for no more of them, so these keep
+ * their unsubscribe link. The Ignite plugin (local_ignite, family_mail) decides who gets which.
+ */
+export const HUB_FAMILY: { starter: string; audience: Audience; file: string }[] = ['verify', 'welcome', 'access', 'milestone', 'claim', 'sent']
+  .map((kind) => ({ starter: `family-${kind}`, audience: 'parent', file: `moodle/local/ignite_emails/mail/family-${kind}.json` }));
+
+/**
  * The reminder the Hub sends an hour after someone stopped halfway through signing up. It is no starter: finish-account.json is a
  * copy of the "Finish your account reminder" saved in the Hub's Email Studio, so a change made there has to be copied here.
  */
@@ -33,6 +40,7 @@ const markYear = (text: string) => text.replaceAll(YEAR, '{{current_year}}');
 export function buildHubEmail(starter: string, audience: Audience): HubEmail {
   const found = STARTER_TEMPLATES.find((template) => template.id === starter);
   if (!found) throw new Error(`There is no starter email called ${starter}`);
+  if (HUB_FAMILY.some((email) => email.starter === starter)) return drawHubEmail(starter, found, audience);
   // These go out once each and are about the person's own account, so there is no list to unsubscribe from.
   const template: EmailTemplate = {
     ...found,

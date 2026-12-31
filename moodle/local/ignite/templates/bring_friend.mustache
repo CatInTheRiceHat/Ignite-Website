@@ -8,6 +8,7 @@
     {"ember":"#","lead":"Share your link.","welcome":"","won":"","link":"https://hub.example.org/local/ignite/refer.php?ref=EXAMPLE",
      "burnt":2.5,"bombs":7,"marks":"1,2,3,4,5,6,7","drops":"10,30,50,100,250,500,1000","key":"friends-7",
      "friends":"4 friends","waiting":"2 pending","total":"50",
+     "family":{"text":"We emailed p•••@example.org. Ask them to open the email and say yes.","ask":null},
      "progress":"4 of 5 friends · 1 more for 50 Embers.","legend":"The bombs go off at 1, 3, 5, 10, 25, 50 and 100 friends.",
      "milestones":[{"friends":"1 friend","embers":"+10","state":"Earned","reached":true},{"friends":"5 friends","embers":"+50","state":"Next","reached":false}]}
 }}
@@ -44,6 +45,18 @@
         <button type="button" class="fuse-home__go" data-copied="{{#str}}referral_copied, local_ignite{{/str}}" data-failed="{{#str}}referral_copyfailed, local_ignite{{/str}}">{{#str}}referral_copy, local_ignite{{/str}}</button>
         <p role="status"></p>
     </div>
+    {{#family}}
+    <div class="camp-friends__family">
+        <h3>{{#str}}family_card, local_ignite{{/str}}</h3>
+        <p>{{text}}</p>
+        {{#ask}}
+        <form method="post" action="{{url}}">
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            <button type="submit" class="fuse-home__go">{{#str}}family_card_button, local_ignite{{/str}}</button>
+        </form>
+        {{/ask}}
+    </div>
+    {{/family}}
     <details>
         <summary>{{#str}}referral_milestones, local_ignite{{/str}}</summary>
         <ul>
@@ -59,9 +72,9 @@
 {{#js}}
 (() => {
     const card = document.getElementById('bring-a-friend');
-    const link = card.querySelector('input');
-    const button = card.querySelector('button');
-    const said = card.querySelector('[role="status"]');
+    const link = card.querySelector('.camp-friends__share input');
+    const button = card.querySelector('.camp-friends__share button');
+    const said = card.querySelector('.camp-friends__share [role="status"]');
     link.addEventListener('focus', () => link.select());
     button.addEventListener('click', async() => {
         said.textContent = '';

@@ -32,9 +32,12 @@ final class family {
         return (bool)get_config('local_ignite', 'familytables');
     }
 
-    /** Whether parents can take part. It needs Bring a Friend to be on, because there is only that one program. */
+    /**
+     * Whether parents can take part. It needs Bring a Friend to be on, because there is only that one program, and an emails
+     * plugin (local_ignite_emails) that is new enough to have these emails.
+     */
     public static function on(): bool {
-        return access::enabled('familyreferrals') && self::installed() && referrals::on();
+        return access::enabled('familyreferrals') && self::installed() && referrals::on() && method_exists('\local_ignite_emails\mail', 'family');
     }
 
     /** An address as it is kept and compared, or nothing if it is not one. */
@@ -214,13 +217,18 @@ final class family {
 
     /** What the learner's own card says about their parent or guardian. Null when parents cannot take part. */
     public static function card(int $userid): ?array {
+        global $DB;
         if (!self::on()) {
             return null;
         }
         $say = static fn(string $key, $a = null): string => get_string('family_card_' . $key, 'local_ignite', $a);
         $email = self::address($userid);
         if ($email === '') {
-            return ['text' => $say('address'), 'ask' => null];
+            // The sign-up page asks college students and older for no parent, so they are not told that one is missing.
+            $grade = (string)$DB->get_field_sql('SELECT d.data FROM {user_info_data} d JOIN {user_info_field} f ON f.id = d.fieldid
+                WHERE f.shortname = ? AND d.userid = ?', ['grade', $userid]);
+            $details = '\local_ignite_signup\details';
+            return class_exists($details) && $details::grown($grade) ? null : ['text' => $say('address'), 'ask' => null];
         }
         // Enough of the address to know it by, on a screen that others may see.
         $masked = \core_text::substr($email, 0, 1) . '•••' . strstr($email, '@');
@@ -260,8 +268,8 @@ final class family {
         }
         $DB->delete_records_select('local_ignite_reftoken', 'parentid IN (SELECT id FROM {local_ignite_refparent} WHERE userid = ?)', [$userid]);
         $DB->delete_records('local_ignite_refparent', ['userid' => $userid]);
-        [$ordered, $params] = $DB->get_in_or_equal([...family_rewards::SPENT, 'failed']);
-        $DB->execute("UPDATE {local_ignite_refreward} SET userid = -id, email = NULL, flags = NULL WHERE userid = ? AND timespent > 0 AND state $ordered", [$userid, ...$params]);
+        [$spent, $params] = $DB->get_in_or_equal(family_rewards::SPENT);
+        $DB->execute("UPDATE {local_ignite_refreward} SET userid = -id, email = NULL, flags = NULL WHERE userid = ? AND state $spent", [$userid, ...$params]);
         $DB->delete_records('local_ignite_refreward', ['userid' => $userid]);
     }
 }

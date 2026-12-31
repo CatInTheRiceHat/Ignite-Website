@@ -1,5 +1,6 @@
 // The fuse: draws a rope and its bombs, and burns the rope on from where the learner last saw it. Home has the month's fuse
 // with three bombs; the card for inviting friends has a longer one, which shows three at a time and scrolls on to the next three.
+// The page for parents, Ignite Family Referrals, has that one too, with gift cards on its bombs.
 (function() {
     const NS = 'http://www.w3.org/2000/svg';
     const GRADES = ['bronze', 'silver', 'gold'];
@@ -8,7 +9,12 @@
     function draw(parent, name, attributes = {}) {
         const node = document.createElementNS(NS, name);
         for (const [key, value] of Object.entries(attributes)) {
-            node.setAttribute(key, value);
+            if (key === 'style') {
+                // The page for parents allows no style attributes, only styles that a script sets.
+                node.style.cssText = value;
+            } else {
+                node.setAttribute(key, value);
+            }
         }
         return parent.appendChild(node);
     }
@@ -44,7 +50,7 @@
         /** Where the three bombs on show begin: once all three have gone off, with the next one. At the end it is always the last three. */
         const rowat = value => {
             const gone = scene.bombs.filter(bomb => value >= bomb.at).length;
-            return Math.min(scene.bombs.length - 3, 3 * Math.floor(gone / 3));
+            return Math.max(0, Math.min(scene.bombs.length - 3, 3 * Math.floor(gone / 3)));
         };
 
         /**
@@ -57,9 +63,11 @@
             // The drawing is just tall enough for a bomb, its tip and the badge it leaves, with no empty band above or below.
             const [left, right, level] = wide ? [30, width - 70, 62] : [14, width - 40, 41];
             const marks = home.dataset.marks.split(',').map(Number);
-            const drops = home.dataset.drops.split(',').map(Number);
-            const many = marks.length > 3;
-            const total = (right - left) * marks.length / 3;
+            // What is written on the bombs: words of their own, such as $5, or else the Embers they drop.
+            const words = home.dataset.labels ? home.dataset.labels.split('|') :
+                home.dataset.drops.split(',').map(drop => Number(drop).toLocaleString('en-US'));
+            const many = marks.length > 3 || Boolean(home.dataset.labels);
+            const total = (right - left) * marks.length / Math.min(3, marks.length);
             goal = Number(home.dataset.goal);
             svg.replaceChildren();
             const d = `M${left} ${level}H${left + total}`;
@@ -85,9 +93,9 @@
                 const radius = wide ? 40 : 26;
                 const along = total * at / goal;
                 const centre = [left + along, level];
-                const embers = drops[index].toLocaleString('en-US');
+                const word = words[index];
                 // Numbers of three digits and more are written smaller where they would not fit.
-                const size = (usual, room) => radius * Math.min(usual, room / embers.length);
+                const size = (usual, room) => radius * Math.min(usual, room / word.length);
                 const group = draw(svg, 'g', { class: 'fuse__bomb', transform: `translate(${centre[0]} ${centre[1]})` });
                 const body = draw(group, 'g', { class: 'fuse__body' });
                 // The tip that makes it a bomb: a cap on top, with a short wick and its spark.
@@ -99,14 +107,14 @@
                 draw(body, 'circle', { r: radius });
                 draw(body, 'ellipse', { class: 'fuse__shine', cx: -radius * .35, cy: -radius * .4, rx: radius * .28, ry: radius * .17,
                     transform: `rotate(-35 ${-radius * .35} ${-radius * .4})` });
-                // The Embers it drops are written on the bomb, and on the star it leaves behind.
-                draw(body, 'text', { class: 'fuse__count', 'font-size': size(.8, 2.7) }).textContent = embers;
+                // What it drops is written on the bomb, and on the star it leaves behind.
+                draw(body, 'text', { class: 'fuse__count', 'font-size': size(.8, 2.7) }).textContent = word;
                 // Bronze, silver and gold are the month's badge. Milestones are no badge, so all of theirs are gold.
                 const medal = draw(group, 'g', { class: 'fuse__medal', 'data-grade': many ? 'gold' : GRADES[index] });
                 draw(medal, 'polygon', { class: 'fuse__burst', points: star(12, radius * 1.5, radius * 1.12) });
                 draw(medal, 'circle', { r: radius * .92 });
                 draw(medal, 'polygon', { class: 'fuse__star', points: star(5, radius * .84, radius * .44) });
-                draw(medal, 'text', { class: 'fuse__count', 'font-size': size(.6, 2.2) }).textContent = embers;
+                draw(medal, 'text', { class: 'fuse__count', 'font-size': size(.6, 2.2) }).textContent = word;
                 return { at, big, group, centre, radius, along, says: home.dataset['boom' + (index + 1)] };
             });
             scene = { width, height: wide ? 124 : 82, left, level, many, ash, bombs, flame, total, fx: draw(svg, 'g') };
@@ -228,8 +236,8 @@
     // The preview page drives a fuse by hand.
     window.igniteFuse = fuse;
 
-    // Pick up where the learner last saw this fuse on this device.
-    document.querySelectorAll('.fuse-home[data-key]').forEach(home => {
+    /** Pick up where this fuse was last seen on this device. */
+    fuse.resume = home => {
         const xp = Number(home.dataset.xp);
         const slot = 'ignite-fuse-' + home.dataset.key;
         let seen = xp;
@@ -251,7 +259,7 @@
             }
         };
         // Home's fuse is at the top of its page. The one for inviting friends is further down, so it waits until it can be seen.
-        if (home.matches('.camp-friends')) {
+        if (home.matches('.camp-friends, .family-fuse')) {
             new IntersectionObserver((entries, watch) => {
                 if (entries.some(entry => entry.isIntersecting)) {
                     watch.disconnect();
@@ -261,5 +269,6 @@
         } else {
             start();
         }
-    });
+    };
+    document.querySelectorAll('.fuse-home[data-key]').forEach(fuse.resume);
 })();

@@ -6,7 +6,8 @@ namespace local_ignite;
 defined('MOODLE_INTERNAL') || die();
 
 final class access {
-    public const FEATURES = ['onboarding', 'houses', 'passport', 'levels', 'dashboard', 'missions', 'fuse', 'courseview', 'shop', 'shopcashin', 'torchboard', 'certificates', 'coursepages', 'gradingscreen', 'gifts', 'referrals'];
+    public const FEATURES = ['onboarding', 'houses', 'passport', 'levels', 'dashboard', 'missions', 'fuse', 'courseview', 'shop', 'shopcashin', 'torchboard', 'certificates', 'coursepages', 'gradingscreen', 'gifts', 'referrals',
+        'familyreferrals', 'giftcards'];
 
     public static function enabled(?string $feature = null): bool {
         if (!get_config('local_ignite', 'enabled')) {

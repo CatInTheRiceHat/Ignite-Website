@@ -17,13 +17,14 @@ final class routes {
     }
 
     /**
-     * Whether a way may be used on this site. A practice provider sends nothing, but parents would be told that their gift card
-     * is on its way, so practice needs $CFG->ignite_giftcard_testing = true in config.php. No page can switch that on.
+     * Whether a way may be used on this site. Real gift cards need the giftreal setting, which staff tick by itself before they
+     * can choose one. A practice provider sends nothing, but parents would be told that their gift card is on its way, so
+     * practice needs $CFG->ignite_giftcard_testing = true in config.php. No page can switch that on.
      */
     public static function allowed(string $name): bool {
         global $CFG;
         $provider = self::get($name);
-        return $provider !== null && ($provider->real() || !empty($CFG->ignite_giftcard_testing));
+        return $provider !== null && (bool)($provider->real() ? get_config('local_ignite', 'giftreal') : $CFG->ignite_giftcard_testing ?? false);
     }
 
     /** @return string[] the names that may be chosen on this site */

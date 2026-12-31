@@ -1,0 +1,161 @@
+{{!
+    @template local_ignite/family_desk
+    Staff: Ignite Family Referrals. What stops gift cards from going out, the numbers, every gift card with what can be done
+    about it, the parents who were asked, and the settings. Example context (json):
+    {"url":"#","sesskey":"x","export":"#","provider":"#","warnings":["No gift card provider is chosen."],
+     "numbers":[{"label":"Qualified referrals","value":"12"}],"views":[{"label":"All","url":"#","current":true}],
+     "rewards":[{"id":1,"gift":"$5","friends":"5","student":{"name":"Maya Rivera","url":"#"},"email":"parent@example.org","state":"Waiting for you","attention":true,
+      "flags":["Several friends share one inbox."],"problem":"","claimed":"30/12/26, 12:00","sent":"","route":"","txn":"","key":"ignite-1","found":false,
+      "actions":[{"do":"approve","label":"Approve","main":true,"confirm":"Sure?"}]}],
+     "search":"","families":[{"id":1,"student":{"name":"Maya Rivera","url":"#"},"email":"parent@example.org","qualified":"5","pending":"1","state":"Taking part","flags":[],
+      "canresend":true,"canrevoke":true,"resend":"Email Private Link"}],
+     "familyreferrals":true,"giftcards":true,"giftreview":true,"familyauto":false,"mostfriends":100000,"mostamount":500,"mostlimit":100000,
+     "milestones":[{"i":0,"n":1,"friends":5,"amount":5,"on":true,"currencies":[{"code":"USD","chosen":true}]}],"limits":[{"code":"USD","value":0}]}
+}}
+{{#warnings}}<p class="alert alert-warning">{{.}}</p>{{/warnings}}
+<ul class="list-unstyled d-flex flex-wrap gap-3">
+    {{#numbers}}<li class="border rounded p-3"><strong class="d-block h4 mb-0">{{value}}</strong>{{label}}</li>
+    {{/numbers}}
+</ul>
+
+<h3 id="rewards" class="mt-5">{{#str}}familydesk_rewards, local_ignite{{/str}}</h3>
+<ul class="nav nav-pills mb-3">
+    {{#views}}<li class="nav-item"><a class="nav-link{{#current}} active{{/current}}" href="{{url}}"{{#current}} aria-current="page"{{/current}}>{{label}}</a></li>
+    {{/views}}
+</ul>
+{{^rewards.0}}<p>{{#str}}familydesk_norewards, local_ignite{{/str}}</p>{{/rewards.0}}
+{{#rewards.0}}
+<div class="table-responsive">
+<table class="generaltable table">
+    <thead><tr>
+        <th scope="col">{{#str}}familydesk_gift, local_ignite{{/str}}</th>
+        <th scope="col">{{#str}}familydesk_family, local_ignite{{/str}}</th>
+        <th scope="col">{{#str}}familydesk_status, local_ignite{{/str}}</th>
+        <th scope="col"><span class="visually-hidden">{{#str}}actions{{/str}}</span></th>
+    </tr></thead>
+    <tbody>
+        {{#rewards}}
+        <tr>
+            <td><strong>{{gift}}</strong><br>{{#str}}familydesk_friends, local_ignite, {{friends}}{{/str}}</td>
+            <td>{{#student}}{{#url}}<a href="{{url}}" dir="auto">{{name}}</a>{{/url}}{{^url}}{{name}}{{/url}}{{/student}}{{#email}}<br>{{email}}{{/email}}</td>
+            <td>
+                {{#attention}}<strong>{{state}}</strong>{{/attention}}{{^attention}}{{state}}{{/attention}}
+                {{#claimed}}<br>{{#str}}familydesk_claimed, local_ignite, {{claimed}}{{/str}}{{/claimed}}
+                {{#sent}}<br>{{#str}}familydesk_sent, local_ignite, {{sent}}{{/str}}{{/sent}}
+                {{#problem}}<br>{{problem}}{{/problem}}
+                {{#route}}<br>{{route}}{{/route}}{{#txn}}<br><span class="font-monospace small">{{txn}}</span>{{/txn}}
+                {{#key}}<br><span class="font-monospace small text-muted">{{key}}</span>{{/key}}
+                {{#flags.0}}<ul class="mb-0">{{#flags}}<li>{{.}}</li>{{/flags}}</ul>{{/flags.0}}
+            </td>
+            <td>
+                <form method="post" action="{{url}}" class="d-flex flex-wrap gap-2">
+                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                    <input type="hidden" name="id" value="{{id}}">
+                    {{#actions}}<button type="submit" name="do" value="{{do}}" class="btn {{#main}}btn-primary{{/main}}{{^main}}btn-secondary{{/main}}"{{#confirm}} data-confirm="{{confirm}}"{{/confirm}}>{{label}}</button>
+                    {{/actions}}
+                </form>
+                {{#found}}
+                <form method="post" action="{{url}}" class="d-flex flex-wrap gap-2 mt-2">
+                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                    <input type="hidden" name="id" value="{{id}}">
+                    <label class="visually-hidden" for="ignite-txn-{{id}}">{{#str}}familydesk_txn, local_ignite{{/str}}</label>
+                    <input id="ignite-txn-{{id}}" class="form-control w-auto" type="text" name="txn" maxlength="100" placeholder="{{#str}}familydesk_txn, local_ignite{{/str}}" required>
+                    <button type="submit" name="do" value="found" class="btn btn-secondary">{{#str}}familydesk_do_found, local_ignite{{/str}}</button>
+                </form>
+                {{/found}}
+            </td>
+        </tr>
+        {{/rewards}}
+    </tbody>
+</table>
+</div>
+{{/rewards.0}}
+<p><a class="btn btn-secondary" href="{{export}}">{{#str}}familydesk_export, local_ignite{{/str}}</a></p>
+
+<h3 id="families" class="mt-5">{{#str}}familydesk_families, local_ignite{{/str}}</h3>
+<form method="get" action="{{url}}#families" class="d-flex flex-wrap gap-2 mb-3">
+    <label class="visually-hidden" for="ignite-family-search">{{#str}}familydesk_search, local_ignite{{/str}}</label>
+    <input id="ignite-family-search" class="form-control w-auto" type="search" name="search" value="{{search}}" placeholder="{{#str}}familydesk_search, local_ignite{{/str}}">
+    <button type="submit" class="btn btn-secondary">{{#str}}search{{/str}}</button>
+</form>
+{{^families.0}}<p>{{#str}}familydesk_nofamilies, local_ignite{{/str}}</p>{{/families.0}}
+{{#families.0}}
+<div class="table-responsive">
+<table class="generaltable table">
+    <thead><tr>
+        <th scope="col">{{#str}}familydesk_family, local_ignite{{/str}}</th>
+        <th scope="col">{{#str}}familydesk_n_qualified, local_ignite{{/str}}</th>
+        <th scope="col">{{#str}}familydesk_n_pending, local_ignite{{/str}}</th>
+        <th scope="col">{{#str}}familydesk_status, local_ignite{{/str}}</th>
+        <th scope="col"><span class="visually-hidden">{{#str}}actions{{/str}}</span></th>
+    </tr></thead>
+    <tbody>
+        {{#families}}
+        <tr>
+            <td>{{#student}}<a href="{{url}}" dir="auto">{{name}}</a>{{/student}}<br>{{email}}</td>
+            <td>{{qualified}}</td>
+            <td>{{pending}}</td>
+            <td>{{state}}{{#flags.0}}<ul class="mb-0">{{#flags}}<li>{{.}}</li>{{/flags}}</ul>{{/flags.0}}</td>
+            <td>
+                <form method="post" action="{{url}}" class="d-flex flex-wrap gap-2">
+                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                    <input type="hidden" name="id" value="{{id}}">
+                    {{#canresend}}<button type="submit" name="do" value="resend" class="btn btn-secondary">{{resend}}</button>{{/canresend}}
+                    {{#canrevoke}}<button type="submit" name="do" value="revoke" class="btn btn-secondary">{{#str}}familydesk_do_revoke, local_ignite{{/str}}</button>{{/canrevoke}}
+                </form>
+            </td>
+        </tr>
+        {{/families}}
+    </tbody>
+</table>
+</div>
+{{/families.0}}
+
+<h3 id="settings" class="mt-5">{{#str}}familydesk_settings, local_ignite{{/str}}</h3>
+<form method="post" action="{{url}}">
+    <input type="hidden" name="sesskey" value="{{sesskey}}">
+    <div class="form-check"><input id="ignite-set-family" class="form-check-input" type="checkbox" name="familyreferrals" value="1"{{#familyreferrals}} checked{{/familyreferrals}}>
+        <label for="ignite-set-family"><strong>{{#str}}familyreferrals, local_ignite{{/str}}</strong><br>{{#str}}familyreferrals_desc, local_ignite{{/str}}</label></div>
+    <div class="form-check"><input id="ignite-set-gifts" class="form-check-input" type="checkbox" name="giftcards" value="1"{{#giftcards}} checked{{/giftcards}}>
+        <label for="ignite-set-gifts"><strong>{{#str}}giftcards, local_ignite{{/str}}</strong><br>{{#str}}giftcards_desc, local_ignite{{/str}}</label></div>
+    <div class="form-check"><input id="ignite-set-review" class="form-check-input" type="checkbox" name="giftreview" value="1"{{#giftreview}} checked{{/giftreview}}>
+        <label for="ignite-set-review"><strong>{{#str}}giftreview, local_ignite{{/str}}</strong><br>{{#str}}giftreview_desc, local_ignite{{/str}}</label></div>
+    <div class="form-check"><input id="ignite-set-auto" class="form-check-input" type="checkbox" name="familyauto" value="1"{{#familyauto}} checked{{/familyauto}}>
+        <label for="ignite-set-auto"><strong>{{#str}}familyauto, local_ignite{{/str}}</strong><br>{{#str}}familyauto_desc, local_ignite{{/str}}</label></div>
+
+    <h4 class="mt-4">{{#str}}familydesk_milestones, local_ignite{{/str}}</h4>
+    <p>{{#str}}familydesk_milestones_desc, local_ignite{{/str}}</p>
+    <table class="table w-auto">
+        <thead><tr>
+            <th scope="col">{{#str}}familydesk_n_qualified, local_ignite{{/str}}</th>
+            <th scope="col">{{#str}}familydesk_amount, local_ignite{{/str}}</th>
+            <th scope="col">{{#str}}familydesk_currency, local_ignite{{/str}}</th>
+            <th scope="col">{{#str}}familydesk_offered, local_ignite{{/str}}</th>
+        </tr></thead>
+        <tbody>
+            {{#milestones}}
+            <tr>
+                <td><input class="form-control" type="number" name="friends[{{i}}]" value="{{friends}}" min="1" max="{{mostfriends}}" step="1" aria-label="{{#str}}familydesk_row_friends, local_ignite, {{n}}{{/str}}"></td>
+                <td><input class="form-control" type="number" name="amount[{{i}}]" value="{{amount}}" min="1" max="{{mostamount}}" step="1" aria-label="{{#str}}familydesk_row_amount, local_ignite, {{n}}{{/str}}"></td>
+                <td><select class="form-select" name="currency[{{i}}]" aria-label="{{#str}}familydesk_row_currency, local_ignite, {{n}}{{/str}}">{{#currencies}}<option{{#chosen}} selected{{/chosen}}>{{code}}</option>{{/currencies}}</select></td>
+                <td class="text-center"><input type="checkbox" name="on[{{i}}]" value="1"{{#on}} checked{{/on}} aria-label="{{#str}}familydesk_row_on, local_ignite, {{n}}{{/str}}"></td>
+            </tr>
+            {{/milestones}}
+        </tbody>
+    </table>
+    <h4 class="mt-4">{{#str}}familydesk_limits, local_ignite{{/str}}</h4>
+    <p>{{#str}}familydesk_limits_desc, local_ignite{{/str}}</p>
+    <div class="d-flex flex-wrap gap-3">
+        {{#limits}}<div><label for="ignite-limit-{{code}}">{{code}}</label><input id="ignite-limit-{{code}}" class="form-control" type="number" name="limit[{{code}}]" value="{{value}}" min="0" max="{{mostlimit}}" step="1"></div>
+        {{/limits}}
+    </div>
+    <p class="mt-4"><button type="submit" name="do" value="save" class="btn btn-primary">{{#str}}savechanges{{/str}}</button>
+        <a class="btn btn-secondary" href="{{provider}}">{{#str}}familydesk_provider, local_ignite{{/str}}</a></p>
+</form>
+{{#js}}
+document.querySelectorAll('[data-confirm]').forEach((button) => button.addEventListener('click', (event) => {
+    if (!window.confirm(button.dataset.confirm)) {
+        event.preventDefault();
+    }
+}));
+{{/js}}

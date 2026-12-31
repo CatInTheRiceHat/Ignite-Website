@@ -297,7 +297,7 @@
         body.classList.add('ignite-plain', 'ignite-problem');
         const art = document.createElement('img');
         art.className = 'ignite-problem-art';
-        art.src = `https://ignitefindyourfire.org/mascots/${picture}`;
+        art.src = `/ignite-assets/${picture}`;
         art.alt = '';
         document.getElementById('page-header')?.before(art);
         if (title) title.textContent = words;
@@ -305,7 +305,7 @@
 
     if (body.id === 'page-error') {
         // The website's own 404 page: the same picture and words.
-        problem('404%20Error.webp', 'This Page Is Not Here.');
+        problem('not-here-b9adc1f4037d.webp', 'This Page Is Not Here.');
         const words = document.createElement('p');
         words.className = 'errorbox';
         words.textContent = 'The link may be old, or the page may have moved. You can head back home from here.';
@@ -320,7 +320,7 @@
         return;
     }
     if (main.querySelector('[data-rel="fatalerror"]')) {
-        problem('Puzzled.webp', 'Something Went Wrong');
+        problem('puzzled-9d5b7276a94e.webp', 'Something Went Wrong');
         main.querySelector('[data-rel="fatalerror"]').classList.remove('alert', 'alert-danger');
         return;
     }

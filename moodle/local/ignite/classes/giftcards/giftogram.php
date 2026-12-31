@@ -78,8 +78,14 @@ final class giftogram implements provider {
         global $CFG;
         require_once($CFG->libdir . '/filelib.php');
         try {
+            $key = \core\encryption::decrypt($this->setting('key'));
+        } catch (\Throwable $problem) {
+            // Giftogram was not asked at all.
+            return $body === null ? outcome::unsure('key') : outcome::later('key');
+        }
+        try {
             $curl = new \curl();
-            $curl->setHeader(['Authorization: ' . \core\encryption::decrypt($this->setting('key')), 'Accept: application/json', 'Content-Type: application/json']);
+            $curl->setHeader(['Authorization: ' . $key, 'Accept: application/json', 'Content-Type: application/json']);
             $options = ['CURLOPT_TIMEOUT' => self::PATIENCE, 'CURLOPT_CONNECTTIMEOUT' => self::PATIENCE, 'CURLOPT_FOLLOWLOCATION' => 0];
             $answer = $body === null ? $curl->get($this->address() . $path, [], $options) :
                 $curl->post($this->address() . $path, json_encode($body, JSON_THROW_ON_ERROR), $options);

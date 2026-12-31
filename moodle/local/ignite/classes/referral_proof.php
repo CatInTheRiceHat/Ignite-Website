@@ -55,7 +55,7 @@ final class referral_proof {
     }
 
     /** The inbox an address is delivered to: name+anything@ goes to name@, and Gmail takes no notice of dots. */
-    private static function mailbox(string $email): string {
+    public static function mailbox(string $email): string {
         [$name, $domain] = explode('@', \core_text::strtolower(trim($email)), 2) + [1 => ''];
         $name = explode('+', $name, 2)[0];
         return in_array($domain, ['gmail.com', 'googlemail.com'], true) ? str_replace('.', '', $name) . '@gmail.com' : $name . '@' . $domain;

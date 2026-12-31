@@ -8,7 +8,7 @@
 #page-local-ignite_signup-details #region-main.login-layout-right { flex: 0 1 32rem; width: 100%; min-width: 0; min-height: 0; padding: 0; }
 #page-local-ignite_signup-details .login-layout-right-content { width: 100%; max-width: none; margin: 0; }
 #page-local-ignite_signup-details .login-container { padding: 2.5rem; border-radius: 1.5rem; background: #fff; box-shadow: 0 8px 32px rgba(78, 42, 18, .07); }
-.ignite-details::before { content: ""; display: block; width: 7rem; height: 7rem; margin: 0 auto 1.5rem; background: url("https://ignitefindyourfire.org/mascots/Logo.png") center / contain no-repeat; }
+.ignite-details::before { content: ""; display: block; width: 7rem; height: 7rem; margin: 0 auto 1.5rem; background: url("https://learn.ignitefindyourfire.org/ignite-assets/logo-84cc3a44330f.png") center / contain no-repeat; }
 .ignite-details-title { margin-bottom: .75rem; font-size: 2rem; text-align: center; }
 .ignite-details-intro { margin-bottom: .25rem; text-align: center; }
 .ignite-details-required { margin-bottom: 1.5rem; color: #5b6270; font-size: .875rem; text-align: center; }

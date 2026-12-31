@@ -10,7 +10,7 @@ async function openEditor(page: Page, path = REMINDER) {
 
 test('the library lists the starter templates and filters them', async ({ page }) => {
   await page.goto('/admin/emails');
-  await expect(page.locator('.es-card')).toHaveCount(8);
+  await expect(page.locator('.es-card')).toHaveCount(15);
   await expect(page.locator('sol-widget')).toBeHidden();
   // A category with no templates in it has no chip.
   await expect(page.getByRole('button', { name: /^Progress/ })).toHaveCount(0);
@@ -27,7 +27,7 @@ test('a card’s menu duplicates, renames, marks ready for review and deletes', 
   const menu = (name: string) => page.locator('.es-card', { hasText: name }).locator('.es-menu button').first();
   await menu('Holiday launch announcement').click();
   await page.getByRole('menuitem', { name: 'Duplicate' }).click();
-  await expect(page.locator('.es-card')).toHaveCount(9);
+  await expect(page.locator('.es-card')).toHaveCount(16);
   await menu('Holiday launch announcement copy').click();
   await page.getByRole('menuitem', { name: 'Rename' }).click();
   await page.locator('#es-rename').fill('New year note');
@@ -40,7 +40,7 @@ test('a card’s menu duplicates, renames, marks ready for review and deletes', 
   await menu('New year note').click();
   await page.getByRole('menuitem', { name: 'Delete' }).click();
   await page.getByRole('button', { name: 'Delete', exact: true }).click();
-  await expect(page.locator('.es-card')).toHaveCount(8);
+  await expect(page.locator('.es-card')).toHaveCount(15);
 });
 
 test('edits show in the preview as you type and survive a save and reload', async ({ page }) => {

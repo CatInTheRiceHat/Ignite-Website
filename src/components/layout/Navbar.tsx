@@ -99,7 +99,7 @@ const Navbar = () => {
         style={{ scaleX }}
         className="absolute top-full left-0 right-0 h-[3px] bg-[var(--primary-orange)] origin-left z-50"
       />
-      <div className="max-w-[83rem] bar:max-w-[93rem] mx-auto px-4 h-20 md:h-24 lg:h-[6.5rem] flex items-center justify-between transition-[height] duration-300">
+      <div className="max-w-[83rem] mx-auto px-4 h-20 md:h-24 lg:h-[6.5rem] flex items-center justify-between transition-[height] duration-300">
         <Link to="/" onClick={closeMenus} aria-label="Ignite home" className={`flex flex-none items-center gap-2 rounded-lg text-[1.4rem] md:text-[1.65rem] lg:text-[1.85rem] xl:text-[2.1rem] font-rammetto text-[var(--primary-orange)] group ${focusStyles}`}>
           <img
             src="/mascots/Logo.webp"
@@ -130,7 +130,7 @@ const Navbar = () => {
 
         <div
           id="navigation-links"
-          className={`${isOpen ? 'flex' : 'hidden'} absolute left-0 right-0 top-full max-h-[calc(100dvh-var(--header))] flex-col overflow-y-auto border-t border-orange-100 bg-white px-4 py-3 shadow-lg menu:static menu:flex menu:max-h-none menu:flex-row menu:items-center menu:gap-1 bar:ml-4 bar:min-w-0 bar:flex-1 bar:justify-end menu:overflow-visible menu:border-0 menu:bg-transparent menu:p-0 menu:shadow-none menu:[html:not([lang=en])_&]:[zoom:0.9] font-sans font-bold text-xl`}
+          className={`${isOpen ? 'flex' : 'hidden'} absolute left-0 right-0 top-full max-h-[calc(100dvh-var(--header))] flex-col overflow-y-auto border-t border-orange-100 bg-white px-4 py-3 shadow-lg menu:static menu:flex menu:max-h-none menu:flex-row menu:items-center menu:gap-1 menu:overflow-visible menu:border-0 menu:bg-transparent menu:p-0 menu:shadow-none menu:[html:not([lang=en])_&]:[zoom:0.9] font-sans font-bold text-xl`}
         >
           <ul className="flex flex-col menu:flex-row menu:items-center menu:gap-1">
             {navSections.map((section) => {
@@ -197,8 +197,8 @@ const Navbar = () => {
               );
             })}
           </ul>
-          <div className="hidden flex-none menu:block bar:ml-3 bar:min-w-32 bar:max-w-48 bar:flex-1"><SiteSearch onOpen={closeMenus} /></div>
-          <div className="hidden text-lg menu:ml-1 menu:block xl:text-xl min-[1400px]:ml-3 bar:ml-6 [&_.ignite-language]:!text-[var(--text-light)]"><div data-ignite-language /></div>
+          <div className="hidden flex-none menu:block"><SiteSearch onOpen={closeMenus} /></div>
+          <div className="hidden text-lg menu:ml-1 menu:block xl:text-xl min-[1400px]:ml-3 [&_.ignite-language]:!text-[var(--text-light)]"><div data-ignite-language /></div>
           {/* One width on every page, so the menu links stay in place. */}
           <Link to={enrollLink} onClick={closeMenus} className={`mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--primary-orange)] shadow-button-depth px-5 py-2 text-white transition-colors hover:bg-[var(--primary-orange-dark)] font-sans font-bold text-xl menu:ml-4 menu:mt-0 menu:min-w-[10.6rem] menu:px-2 menu:text-lg xl:min-w-[11.7rem] xl:text-xl min-[1400px]:ml-6 ${focusStyles}`}>
             {onEnrollPage ? 'Create Account' : 'Enroll Now'}

@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { buildHubEmail, buildHubReminder, HUB_REMINDER, HUB_WELCOME, hubEmailFile } from '../../server/email/hubWelcome';
+import { buildHubEmail, buildHubReminder, HUB_FAMILY, HUB_REMINDER, HUB_WELCOME, hubEmailFile } from '../../server/email/hubWelcome';
 
 describe('the emails the Learning Hub sends by itself', () => {
-  it.each(HUB_WELCOME)('$file is the current $starter email (if not: npm run build:welcome-emails)', ({ starter, audience, file }) => {
+  it.each([...HUB_WELCOME, ...HUB_FAMILY])('$file is the current $starter email (if not: npm run build:welcome-emails)', ({ starter, audience, file }) => {
     expect(readFileSync(resolve(__dirname, '../..', file), 'utf8')).toBe(hubEmailFile(buildHubEmail(starter, audience)));
   });
 
@@ -49,6 +49,32 @@ describe('the emails the Learning Hub sends by itself', () => {
     expect(text).toContain('Have a Gift Code?');
     expect(text).toContain('contact@ignitefindyourfire.org');
     expect(text).not.toMatch(/thank/i);
+  });
+
+  it.each(HUB_FAMILY)('$starter leaves only fields the Hub fills in, and keeps its unsubscribe link', ({ starter, audience }) => {
+    const { subject, html, text, fallbacks } = buildHubEmail(starter, audience);
+    const link = { 'family-verify': 'confirm_link', 'family-claim': 'claim_link' }[starter] ?? 'progress_link';
+    const own = { 'family-welcome': ['first_name', 'referral_link', 'gift_milestones'], 'family-milestone': ['gift_reward', 'friend_count'], 'family-claim': ['gift_reward'], 'family-sent': ['gift_reward', 'gift_sender'] }[starter] ?? [];
+    expect(Object.keys(fallbacks).filter((key) => key !== 'student_name').sort()).toEqual([link, 'unsubscribe_link', ...own].sort());
+    // One button, to the one private link this email is for.
+    expect(html.match(/href="\{\{(\w+_link)\}\}"/g)?.filter((href) => !/unsubscribe|referral/.test(href)).every((href) => href.includes(link))).toBe(true);
+    expect(html).toContain('href="{{unsubscribe_link}}"');
+    expect(html).toContain('© {{current_year}} Ignite');
+    expect(html).toContain('1401 21st St');
+    expect(`${subject}${html}${text}`).not.toMatch(/2999|upload:/);
+  });
+
+  it('gives a parent the public link only in the welcome, says which one to share, and keeps the rest private', () => {
+    const { text } = buildHubEmail('family-welcome', 'parent');
+    expect(text).toContain('{{referral_link}}');
+    expect(text).toContain('Check Referral Progress');
+    expect(text).toContain('please don’t forward this email');
+    for (const { starter } of HUB_FAMILY.filter((email) => email.starter !== 'family-welcome')) expect(buildHubEmail(starter, 'parent').text).not.toContain('referral_link');
+  });
+
+  it('never says that a gift card is redeemed by opening an email', () => {
+    expect(buildHubEmail('family-claim', 'parent').text).toContain('Nothing is redeemed until you confirm.');
+    expect(buildHubEmail('family-milestone', 'parent').text).toContain('we’ll send you one more email');
   });
 
   it('tells students and parents about safety', () => {

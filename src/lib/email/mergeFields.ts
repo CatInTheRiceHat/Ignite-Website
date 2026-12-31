@@ -4,12 +4,14 @@ import type { MergeValues } from './types';
 export interface MergeField {
   key: string;
   label: string;
-  group: 'Recipient' | 'Course' | 'Links' | 'Campfire and progress' | 'Donations';
+  group: 'Recipient' | 'Course' | 'Links' | 'Campfire and progress' | 'Donations' | 'Family referrals';
   description: string;
   /** Shown when a recipient has no value. Write {{key|other words}} in a template to use different words in one place. */
   fallback: string;
   kind: 'text' | 'url';
 }
+
+const FAMILY_PAGE = `${ORGANIZATION.learningHub}/local/ignite/family.php`;
 
 export const MERGE_FIELDS: MergeField[] = [
   { key: 'first_name', label: 'First name', group: 'Recipient', description: 'First name of the person receiving the email.', fallback: 'there', kind: 'text' },
@@ -31,6 +33,15 @@ export const MERGE_FIELDS: MergeField[] = [
   { key: 'ember_count', label: 'Embers in the gift', group: 'Donations', description: 'The Embers a donor’s gift code is worth, such as 250. Only the Learning Hub fills it in.', fallback: 'your', kind: 'text' },
   { key: 'gift_code', label: 'Gift code', group: 'Donations', description: 'A donor’s own gift code. Only the Learning Hub fills it in, after the donation is confirmed.', fallback: 'your gift code', kind: 'text' },
   { key: 'redeem_link', label: 'Redeem link', group: 'Donations', description: 'The box in the Learning Hub Shop where a learner types a gift code.', fallback: `${ORGANIZATION.learningHub}/local/ignite/shop.php#gift-code`, kind: 'url' },
+  // Ignite Family Referrals. Only the Learning Hub fills these in. Without a value, a private link leads to the page that sends a new one.
+  { key: 'confirm_link', label: 'Join link', group: 'Family referrals', description: 'A parent’s own link to say yes to Ignite Family Referrals.', fallback: FAMILY_PAGE, kind: 'url' },
+  { key: 'progress_link', label: 'Private progress link', group: 'Family referrals', description: 'A parent’s own link to their page. It is private, so never put it where others can see it.', fallback: FAMILY_PAGE, kind: 'url' },
+  { key: 'claim_link', label: 'Claim link', group: 'Family referrals', description: 'A parent’s own link to confirm one gift card. It works for an hour.', fallback: FAMILY_PAGE, kind: 'url' },
+  { key: 'referral_link', label: 'Public referral link', group: 'Family referrals', description: 'The link a family shares with new students. The student has the same one.', fallback: ORGANIZATION.learningHub, kind: 'url' },
+  { key: 'gift_milestones', label: 'Gift card milestones', group: 'Family referrals', description: 'One sentence with the gift cards there are at the moment.', fallback: 'Your page shows every milestone and how close your family is to the next one.', kind: 'text' },
+  { key: 'gift_reward', label: 'Gift card', group: 'Family referrals', description: 'What was unlocked, such as $5 gift card.', fallback: 'gift card', kind: 'text' },
+  { key: 'friend_count', label: 'Qualified referrals', group: 'Family referrals', description: 'How many new students have joined with the family’s link.', fallback: 'enough', kind: 'text' },
+  { key: 'gift_sender', label: 'Gift card provider', group: 'Family referrals', description: 'The company the gift card itself comes from.', fallback: 'our gift card partner', kind: 'text' },
 ];
 
 const FIELD_BY_KEY = new Map(MERGE_FIELDS.map((field) => [field.key, field]));

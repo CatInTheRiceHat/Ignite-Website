@@ -1,0 +1,55 @@
+{{!
+    @template local_ignite/family_now
+    Ignite Family Referrals: how far the family is, drawn as the fuse from the student's card, and every gift card with where it stands.
+    The page asks for this part again while it is open, so a new friend shows up by itself. Example context (json):
+    {"url":"#","form":"x","child":1,"count":"4","goal":"5","burnt":0.8,"bombs":3,"marks":"1,2,3","labels":"$5|$10|$25","key":"family-x",
+     "legend":"Each bomb is a gift card.","message":"Just 1 more referral to unlock your $5 gift card!",
+     "qualified":"4","pending":"2","hasgifts":true,"hasready":true,"gifts":[{"gift":"$5","friends":5,"ready":true,"look":"plain"},
+     {"gift":"$10","friends":10,"ready":false,"look":"orange","state":"Pending","note":""}]}
+}}
+<div id="family-now" class="live" data-from="{{url}}?live=1&amp;child={{child}}">
+<section class="fuse-home family-fuse" aria-labelledby="progress-title" data-xp="{{burnt}}" data-goal="{{bombs}}" data-award="1"
+    data-marks="{{marks}}" data-labels="{{labels}}" data-key="{{key}}">
+    <div class="fuse-home__head">
+        <h2 id="progress-title"><b>{{count}}{{#goal}} / {{goal}}{{/goal}}</b> {{#str}}family_qualified, local_ignite{{/str}}</h2>
+        <p class="fuse-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#ffd36b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 14.6c2.1.9 3.5 2.8 3.5 5.4"/></svg>
+            <strong>{{qualified}} {{#str}}family_total, local_ignite{{/str}}</strong>
+            <span>{{pending}} {{#str}}family_pending, local_ignite{{/str}}</span>
+        </p>
+    </div>
+    <div class="fuse">
+        <svg class="fuse__svg" role="img" aria-labelledby="progress-message"></svg>
+        <p id="progress-message" class="family-fuse__message">{{message}}</p>
+    </div>
+    <p class="fuse-home__legend">{{legend}}</p>
+</section>
+{{#hasgifts}}
+<section class="card" aria-labelledby="gifts-title">
+    <h2 id="gifts-title">{{#str}}family_gifts, local_ignite{{/str}}</h2>
+    {{#hasready}}<p>{{#str}}family_readytext, local_ignite{{/str}}</p>{{/hasready}}
+    <ul class="gifts">
+        {{#gifts}}
+        <li class="is-{{look}}">
+            <strong class="amount">{{gift}}</strong>
+            {{#ready}}
+            <form method="post" action="{{url}}">
+                <input type="hidden" name="form" value="{{form}}">
+                <input type="hidden" name="child" value="{{child}}">
+                <input type="hidden" name="friends" value="{{friends}}">
+                <button type="submit" class="button" name="do" value="start">{{#str}}family_redeem, local_ignite{{/str}}<span class="hidden"> {{gift}}</span></button>
+            </form>
+            {{/ready}}
+            {{^ready}}
+            <p class="gifts__state">
+                <b>{{state}}</b>
+                {{#note}}<span>{{note}}</span>{{/note}}
+                {{#rejected}}<a href="mailto:contact@ignitefindyourfire.org">{{#str}}family_ask, local_ignite{{/str}}</a>{{/rejected}}
+            </p>
+            {{/ready}}
+        </li>
+        {{/gifts}}
+    </ul>
+</section>
+{{/hasgifts}}
+</div>

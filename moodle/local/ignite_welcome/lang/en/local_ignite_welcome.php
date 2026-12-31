@@ -49,6 +49,11 @@ $string['step_sol_text'] = 'Your profile picture can be a Sol in any hat you lik
 $string['stop_alt'] = 'Sol sighing and holding up a stop sign';
 $string['note_alt'] = 'Sol waving, with a tool belt and a toolbox';
 $string['stop_close'] = 'Got It';
+// The announcement of the translated courses.
+$string['languages_title'] = 'Courses in Your Language';
+$string['languages_text'] = 'The lessons and quizzes in our six open courses now come in 12 more languages. Press the globe at the top of the page to pick yours.';
+$string['languages_left'] = 'Slides, videos, Kahoots, Quizlets and Google Docs are still in English for now.';
+$string['languages_alt'] = 'Sol reading a book';
 // The announcement about inviting friends.
 $string['news_member'] = 'You have your own invite link now! When a new friend uses it to make an account and signs in, they get {$a->welcome} Embers. '
     . 'You get {$a->first} Embers for your first friend, and more as you bring more.';
@@ -59,5 +64,5 @@ $string['news_noteam_go'] = 'Pick a Campfire';
 $string['news_close'] = 'Close';
 $string['privacy:done'] = 'Whether the person has finished or skipped the welcome screen and tour.';
 $string['privacy:number'] = 'The person’s member number, which is their place in the order accounts were made.';
-$string['privacy:news'] = 'The last announcement on Home that the person has closed.';
+$string['privacy:news'] = 'The announcements on Home that the person has closed.';
 $string['privacy:stop'] = 'A note from Ignite staff that pops up on the person’s Home until they close it.';

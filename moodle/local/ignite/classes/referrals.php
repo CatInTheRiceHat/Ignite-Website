@@ -120,7 +120,12 @@ final class referrals {
             self::soon($userid);
             return false;
         }
-        return referral_proof::ready($row) && self::qualify($row);
+        if (!referral_proof::ready($row) || !self::qualify($row)) {
+            return false;
+        }
+        // Their Embers are given and saved. Now a parent who follows along may have a gift card to claim.
+        family_rewards::reached((int)$row->inviterid);
+        return true;
     }
 
     /**
@@ -168,6 +173,11 @@ final class referrals {
     private static function count(int $inviterid, string $state): int {
         global $DB;
         return $DB->count_records('local_ignite_referral', ['inviterid' => $inviterid, 'state' => $state]);
+    }
+
+    /** @return int[] how many friends of this learner have qualified, and how many are pending. The one count, for the learner's card and for a parent's page */
+    public static function numbers(int $userid): array {
+        return [self::count($userid, 'qualified'), self::count($userid, 'pending')];
     }
 
     /** Have the task look at a pending friend on its next run. */
@@ -230,8 +240,8 @@ final class referrals {
         if ($won && !\core\session\manager::is_loggedinas()) {
             set_user_preference(self::SEEN, $latest, $userid);
         }
-        return self::view(self::count($userid, 'qualified'), self::count($userid, 'pending'), $given, $won) + [
-            'link' => self::link(self::code($userid)), 'key' => 'friends-' . $userid,
+        return self::view(...self::numbers($userid), given: $given, won: $won) + [
+            'link' => self::link(self::code($userid)), 'key' => 'friends-' . $userid, 'family' => family::card($userid),
             'ember' => $OUTPUT->image_url('ember', 'local_ignite')->out(false)];
     }
 

@@ -83,6 +83,11 @@ body.ignite-campfire-choosing,
 .camp-friends__share .fuse-home__go { justify-content: center; }
 .camp-friends__share [role="status"] { grid-column: 1 / -1; color: #ffd36b; font-weight: 700; }
 .camp-friends :is(input, summary):focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
+/* A parent can share the same link. */
+.camp-friends__family { max-width: var(--column); margin-top: 1.25rem; }
+.camp-friends__family h3 { margin: 0 0 .25rem; color: inherit; font: 700 1.25rem/1.4 Poppins, system-ui, sans-serif; }
+.camp-friends__family p { margin: 0; overflow-wrap: anywhere; }
+.camp-friends__family .fuse-home__go { margin-top: .75rem; }
 /* The list and the small print end before the three flames in the corner of the picture. */
 .camp-friends > * { --column: min(34rem, 100cqi - 27rem); }
 .camp-friends .fuse-home__legend { max-width: var(--column); }
