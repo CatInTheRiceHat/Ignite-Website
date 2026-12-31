@@ -1,4 +1,4 @@
-import { ENROLL_PATH } from '../lib/links';
+import { ENROLL_PATH, REFERRALS_PAGE_OPEN } from '../lib/links';
 import { RECORDS_PAGE } from './records';
 
 /** The groups of pages in the top menu, and single pages with a place of their own there. The footer shows the same ones. */
@@ -29,6 +29,7 @@ export const navSections: { id: string; name: string; path?: string; links?: { n
     name: 'Get Involved',
     links: [
       { name: 'Donate', path: '/donate' },
+      ...(REFERRALS_PAGE_OPEN ? [{ name: 'Referrals', path: '/referrals' }] : []),
       { name: 'Sponsors', path: '/sponsors' },
       { name: 'Partnerships', path: '/partnerships' },
       { name: 'Hiring', path: '/hiring' },

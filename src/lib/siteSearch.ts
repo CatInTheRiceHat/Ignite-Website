@@ -41,6 +41,7 @@ const pageWords: Record<string, { words: string; text?: string }> = {
   [RECORDS_PAGE.path]: { words: 'statistics numbers results summer 2026 student work projects past classes' },
   '/privacy': { words: 'data information delete personal cookies' },
   '/terms': { words: 'rules agreement safety parent guardian permission legal' },
+  '/referrals': { words: 'refer friend invite code link gift card reward earn parents family college share' },
   '/supporters': { words: 'donors donations wall names thank' },
 };
 

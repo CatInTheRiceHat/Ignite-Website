@@ -51,6 +51,7 @@ if (data_submitted()) {
     $done = match ($do) {
         'approve' => family_rewards::approve($id),
         'reject' => family_rewards::reject($id),
+        'bought' => family_rewards::bought($id),
         'retry' => family_rewards::retry($id),
         'look' => family_rewards::look($id),
         'found' => family_rewards::found($id, optional_param('txn', '', PARAM_RAW_TRIMMED)),

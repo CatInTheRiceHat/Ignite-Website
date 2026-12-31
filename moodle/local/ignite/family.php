@@ -51,7 +51,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
     $do = optional_param('do', '', PARAM_ALPHA);
-    $child = optional_param('child', 1, PARAM_INT);
     if ($do === 'request') {
         // The answer is the same whether the address is known, unknown or not an address at all.
         $email = optional_param('email', '', PARAM_RAW_TRIMMED);
@@ -65,8 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!$row) {
             $go(['said' => 'expired']);
         }
-        family::join($row->parent);
-        $open($row->parent);
+        $open(family::join($row->parent));
         $go(['said' => 'joined']);
     }
     if ($do === 'claim') {
@@ -88,7 +86,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($parent) {
             $do === 'stop' ? family::stop($parent->email) : family::resume($parent->email);
         }
-        $go($stop !== '' ? ['stop' => $stop] : ['said' => !$parent ? 'expired' : ($do === 'stop' ? 'stopped' : 'resumed'), 'child' => $child]);
+        $go($stop !== '' ? ['stop' => $stop] : ['said' => !$parent ? 'expired' : ($do === 'stop' ? 'stopped' : 'resumed')]);
     }
     if ($do === 'start' || $do === 'leave') {
         $parent = family::on() && family_links::genuine($token('form')) ? $who() : null;
@@ -100,9 +98,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             family_links::remember('');
             $go(['said' => 'left']);
         }
-        $of = family::children($parent->email)[$child - 1] ?? null;
-        $result = $of ? family_rewards::start($of, optional_param('friends', 0, PARAM_INT)) : 'closed';
-        $go(['said' => 'claim' . $result, 'child' => $child]);
+        $go(['said' => 'claim' . family_rewards::start(family::account($parent->email) ?? $parent, optional_param('friends', 0, PARAM_INT))]);
     }
 }
 
@@ -124,13 +120,13 @@ if (($stop = $token('stop')) !== '') {
         $go();
     }
     $row = family_links::read($key, 'verify');
-    $page += $row ? ['join' => ['token' => $key, 'email' => $row->parent->email, 'gifts' => family_rewards::on() && family_rewards::milestones()]] : ['ask' => ['expired' => true]];
+    $page += $row ? ['join' => ['token' => $key, 'email' => $row->parent->email, 'gifts' => family_rewards::on() && family_rewards::milestones(), 'words' => family_page::words($row->parent)]] : ['ask' => ['expired' => true]];
 } else if ($said === 'gone') {
     $page += ['gone' => true];
 } else if (in_array($said, ['asked', 'left'], true)) {
     $page += [$said => true];
 } else if ($parent = $who()) {
-    $data = family_page::data($parent, optional_param('child', 1, PARAM_INT));
+    $data = family_page::data($parent);
     if (optional_param('live', 0, PARAM_BOOL)) {
         // The page asks for its own numbers again while it is open.
         header('Content-Type: text/html; charset=utf-8');

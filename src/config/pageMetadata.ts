@@ -32,6 +32,7 @@ export const pageMetadata: Record<string, { title: string; description: string }
   '/partnerships': { title: 'Partnerships | Ignite Education', description: 'Bring practical learning to your community. Explore ways to partner with Ignite Education on free practical life skills learning and start a partnership conversation.' },
   '/sponsors': { title: 'Sponsors | Ignite Education', description: 'Explore Ignite Education’s five sponsorship tiers, from Ember to Nova. Support our student team as we build free courses in practical life skills.' },
   '/donate': { title: 'Donate | Ignite Education', description: 'Help keep Ignite free for every learner. Give any amount from $1, and pass on Embers to an Ignite learner of your choice as our thank-you.' },
+  '/referrals': { title: 'Referrals | Ignite Education', description: 'Share Ignite and earn gift cards when new students join. Parents and college students can get their own referral link and 6-digit code.' },
   '/supporters': { title: 'Wall of Supporters | Ignite Education', description: 'Meet the people whose donations keep Ignite free for every learner, from Ember to Nova.' },
   '/donate/thank-you': { title: 'Your Donation | Ignite Education', description: 'What happens after you donate to Ignite Education.' },
   '/confirmation': confirmationMetadata,

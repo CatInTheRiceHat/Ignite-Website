@@ -26,28 +26,23 @@
     {{#said}}<p class="said{{#good}} said--good{{/good}}" role="status">{{said}}</p>{{/said}}
     <section class="card hero">
         <div>
-            <h1>{{#str}}family_title, local_ignite{{/str}}</h1>
-            <p>{{#str}}family_lead, local_ignite{{/str}}</p>
-            {{#children.0}}
-            <nav class="children" aria-label="{{#str}}family_children, local_ignite{{/str}}">
-                {{#children}}<a href="{{url}}" dir="auto"{{#current}} aria-current="page"{{/current}}>{{name}}</a>
-                {{/children}}
-            </nav>
-            {{/children.0}}
+            <h1>{{words.title}}</h1>
+            <p>{{words.lead}}</p>
         </div>
         <img src="{{sol}}" alt="{{#str}}family_solalt, local_ignite{{/str}}" width="844" height="582">
     </section>
     {{> local_ignite/family_now }}
     <section class="card share" aria-labelledby="share-title">
         <p class="tag">{{#str}}family_public, local_ignite{{/str}}</p>
-        <h2 id="share-title">{{#str}}family_share, local_ignite{{/str}}</h2>
-        <p>{{#str}}family_sharetext, local_ignite{{/str}}</p>
+        <h2 id="share-title">{{words.share}}</h2>
+        <p>{{words.sharetext}}</p>
         <div class="share__row">
-            <label class="hidden" for="family-link">{{#str}}family_link, local_ignite{{/str}}</label>
+            <label class="hidden" for="family-link">{{words.link}}</label>
             <input id="family-link" type="text" readonly value="{{link}}">
             <button type="button" class="button" id="family-copy" data-copied="{{#str}}family_copied, local_ignite{{/str}}" data-failed="{{#str}}family_copyfailed, local_ignite{{/str}}">{{#str}}family_copy, local_ignite{{/str}}</button>
         </div>
         <p id="family-copy-said" class="share__said" role="status"></p>
+        <p class="share__code">{{#str}}family_code, local_ignite{{/str}}&ensp;<strong translate="no">{{code}}</strong></p>
         <p class="private">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v10H5z"/></svg>
             <span>{{#str}}family_private, local_ignite{{/str}}</span>
@@ -56,19 +51,18 @@
     {{> local_ignite/family_milestones }}
     <section class="card faq" aria-labelledby="faq-title">
         <h2 id="faq-title">{{#str}}family_faq, local_ignite{{/str}}</h2>
-        <details><summary>{{#str}}family_q_count, local_ignite{{/str}}</summary><p>{{#str}}family_a_count, local_ignite{{/str}}</p></details>
+        <details><summary>{{#str}}family_q_count, local_ignite{{/str}}</summary><p>{{words.a_count}}</p></details>
         <details><summary>{{#str}}family_q_pending, local_ignite{{/str}}</summary><p>{{#str}}family_a_pending, local_ignite{{/str}}</p></details>
         <details><summary>{{#str}}family_q_who, local_ignite{{/str}}</summary><p>{{#str}}family_a_who, local_ignite{{/str}}</p></details>
-        {{#offers}}<details><summary>{{#str}}family_q_claim, local_ignite{{/str}}</summary><p>{{#str}}family_a_claim, local_ignite{{/str}}</p></details>
+        {{#offers}}<details><summary>{{#str}}family_q_claim, local_ignite{{/str}}</summary><p>{{words.a_claim}}</p></details>
         <details><summary>{{#str}}family_q_once, local_ignite{{/str}}</summary><p>{{#str}}family_a_once, local_ignite{{/str}}</p></details>{{/offers}}
-        <details><summary>{{#str}}family_q_embers, local_ignite{{/str}}</summary><p>{{#str}}family_a_embers, local_ignite{{/str}}</p></details>
+        <details><summary>{{words.q_embers}}</summary><p>{{words.a_embers}}</p></details>
         <details><summary>{{#str}}family_q_names, local_ignite{{/str}}</summary><p>{{#str}}family_a_names, local_ignite{{/str}}</p></details>
     </section>
     <section class="after">
         <p>{{#mail}}{{#str}}family_mailon, local_ignite{{/str}}{{/mail}}{{^mail}}{{#str}}family_mailoff, local_ignite{{/str}}{{/mail}}</p>
         <form method="post" action="{{url}}">
             <input type="hidden" name="form" value="{{form}}">
-            <input type="hidden" name="child" value="{{child}}">
             {{#mail}}<button type="submit" class="plain" name="do" value="stop">{{#str}}family_stop, local_ignite{{/str}}</button>{{/mail}}
             {{^mail}}<button type="submit" class="plain" name="do" value="resume">{{#str}}family_resume, local_ignite{{/str}}</button>{{/mail}}
             <button type="submit" class="plain" name="do" value="leave">{{#str}}family_leave, local_ignite{{/str}}</button>
@@ -78,11 +72,11 @@
 {{#join}}
     <section class="card one">
         <img src="{{sol}}" alt="" width="844" height="582">
-        <h1>{{#str}}family_title, local_ignite{{/str}}</h1>
-        <p>{{#str}}family_join1, local_ignite{{/str}}</p>
+        <h1>{{words.title}}</h1>
+        <p>{{words.join1}}</p>
         <ol class="steps">
-            <li>{{#str}}family_join_share, local_ignite{{/str}}</li>
-            <li>{{#str}}family_join_embers, local_ignite{{/str}}</li>
+            <li>{{words.join_share}}</li>
+            <li>{{words.join_embers}}</li>
             {{#gifts}}<li>{{#str}}family_join_gifts, local_ignite{{/str}}</li>{{/gifts}}
         </ol>
         <form method="post" action="{{url}}">
@@ -100,8 +94,8 @@
         <p>{{#str}}family_claimto, local_ignite{{/str}} <strong class="address">{{email}}</strong></p>
         <form method="post" action="{{url}}">
             <input type="hidden" name="claim" value="{{token}}">
-            <label class="check"><input type="checkbox" name="adult" value="1" required{{#error}} aria-invalid="true" aria-describedby="adult-error"{{/error}}><span>{{#str}}family_adult, local_ignite{{/str}}</span></label>
-            {{#error}}<p id="adult-error" class="wrong" role="alert">{{#str}}family_adulterror, local_ignite{{/str}}</p>{{/error}}
+            <label class="check"><input type="checkbox" name="adult" value="1" required{{#error}} aria-invalid="true" aria-describedby="adult-error"{{/error}}><span>{{words.adult}}</span></label>
+            {{#error}}<p id="adult-error" class="wrong" role="alert">{{words.adulterror}}</p>{{/error}}
             <button type="submit" class="button" name="do" value="claim">{{#str}}family_claimbutton, local_ignite{{/str}}</button>
         </form>
         <p class="small">{{#str}}family_claimsmall, local_ignite{{/str}}</p>

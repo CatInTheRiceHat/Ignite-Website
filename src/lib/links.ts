@@ -11,6 +11,12 @@ export const REFERRAL_PORTAL_URL = import.meta.env.VITE_REFERRAL_PORTAL_URL?.tri
 // and the referral button together.
 export const REFERRALS_OPEN: boolean = false;
 export const REFERRAL_PAGE_PATH = '/confirmation#refer';
+// The Referrals page under Get Involved. A parent asks there for the private link to their family's page on the Learning Hub.
+// Set to false to take the page and its menu link off the website, for example while the Hub's page is switched off.
+export const REFERRALS_PAGE_OPEN: boolean = true;
+export const FAMILY_PAGE_URL = import.meta.env.VITE_FAMILY_PAGE_URL?.trim() || `${LEARNING_HUB_URL}/local/ignite/family.php`;
+// An invite link of a family. With ?ref= and their six-digit code it leads to the sign-up page.
+export const INVITE_URL = FAMILY_PAGE_URL.replace(/family\.php$/, 'refer.php');
 export const PARTNERSHIP_MEETING_URL = 'https://cal.com/ignitefindyourfire/partnership-meeting';
 export const LINKEDIN_URL = 'https://www.linkedin.com/company/ignitefindyourfire';
 export const INTERN_FORM_URL = import.meta.env.VITE_INTERN_FORM_URL ?? 'https://forms.gle/wV8e5edRNVNpUJvt7';

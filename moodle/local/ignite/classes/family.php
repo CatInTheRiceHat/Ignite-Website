@@ -6,7 +6,7 @@ namespace local_ignite;
 defined('MOODLE_INTERNAL') || die();
 
 /**
- * Ignite Family Referrals: a learner's parent or guardian shares the same invite link and follows the same count, without an
+ * Ignite Family Referrals: a learner's parent or guardian shares the learner's invite link and follows its count, without an
  * account. This is who they are and whether they said yes. The friends themselves are counted in referrals and nowhere else.
  *
  * The address is the one given at sign-up. That proves nothing, so nobody sees anything before they open a link sent to it and
@@ -14,6 +14,9 @@ defined('MOODLE_INTERNAL') || die();
  *
  * A row is for one learner and one address. When the address on the account changes, the old row simply stops counting and the
  * new address has to be asked. Brothers and sisters who share a parent's address have a row each and share one page.
+ *
+ * The sign-up page asks a college student for no parent, so they take part themselves, with the address they sign in with. If
+ * there is a parent on the account as well, either can, and whoever says yes first is the one: the same friends never pay twice.
  */
 final class family {
     /** The parent or guardian's address, by profile field short name. It comes from the sign-up page. */
@@ -26,6 +29,8 @@ final class family {
     private const PAUSE = DAYSECS;
     /** With emails to parents going out by themselves: this many in a run of the task, which runs every minute. */
     private const AT_ONCE = 2;
+    /** How many brothers and sisters get the same Embers as the learner a parent's account began with. */
+    private const SIBLINGS = 4;
 
     /** Whether the tables are there. The upgrade that adds them says so, and until then nothing reads or writes them. */
     public static function installed(): bool {
@@ -33,11 +38,11 @@ final class family {
     }
 
     /**
-     * Whether parents can take part. It needs Bring a Friend to be on, because there is only that one program, and an emails
-     * plugin (local_ignite_emails) that is new enough to have these emails.
+     * Whether parents can take part. The learners' own card, Bring a Friend, can be off meanwhile. It needs an emails plugin
+     * (local_ignite_emails) that is new enough to have these emails.
      */
     public static function on(): bool {
-        return access::enabled('familyreferrals') && self::installed() && referrals::on() && method_exists('\local_ignite_emails\mail', 'family');
+        return access::enabled('familyreferrals') && self::installed() && referrals::installed() && method_exists('\local_ignite_emails\mail', 'family');
     }
 
     /** An address as it is kept and compared, or nothing if it is not one. */
@@ -46,49 +51,118 @@ final class family {
         return strlen($email) <= 100 && validate_email($email) ? $email : '';
     }
 
-    /** The parent or guardian's address on a learner's account now, or nothing. */
-    public static function address(int $userid): string {
+    /** @return string[] what a learner's account says now: the parent's address, and for a college student their own address and their grade */
+    private static function given(int $userid): array {
         global $DB;
-        return self::normal((string)$DB->get_field_sql('SELECT d.data FROM {user_info_data} d JOIN {user_info_field} f ON f.id = d.fieldid
-            JOIN {user} u ON u.id = d.userid WHERE f.shortname = ? AND d.userid = ? AND u.deleted = 0 AND u.suspended = 0', [self::FIELD, $userid]));
+        $user = $DB->get_record('user', ['id' => $userid, 'deleted' => 0, 'suspended' => 0], 'id, email');
+        $said = $user ? $DB->get_records_sql_menu('SELECT f.shortname, d.data FROM {user_info_data} d JOIN {user_info_field} f ON f.id = d.fieldid
+            WHERE d.userid = ? AND f.shortname IN (?, ?)', [$userid, self::FIELD, 'grade']) : [];
+        $grade = trim((string)($said['grade'] ?? ''));
+        // The sign-up plugin knows which grades have no parent on the form. Without it, or with an older one, nobody is in college.
+        $details = '\local_ignite_signup\details';
+        $college = method_exists($details, 'grown') && $details::grown($grade);
+        return ['parent' => self::normal((string)($said[self::FIELD] ?? '')), 'own' => $college ? self::normal($user->email) : '', 'grade' => $college ? $grade : ''];
     }
 
-    /** Whether this row is still for the address on the account. Every private link asks this each time. */
+    /** @return string[] the addresses that can take part for a learner now, the parent's first. Once one has said yes, only that one */
+    private static function addresses(int $userid): array {
+        global $DB;
+        $given = self::given($userid);
+        $all = array_values(array_unique(array_filter([$given['parent'], $given['own']])));
+        if (count($all) > 1) {
+            [$in, $params] = $DB->get_in_or_equal($all);
+            $first = $DB->get_records_select('local_ignite_refparent', "userid = ? AND state = ? AND email $in", [$userid, self::JOINED, ...$params], 'timejoined, id', 'id, email', 0, 1);
+            $all = $first ? [reset($first)->email] : $all;
+        }
+        return $all;
+    }
+
+    /** The address to ask for a learner now, or nothing. */
+    private static function address(int $userid): string {
+        return self::addresses($userid)[0] ?? '';
+    }
+
+    /** Whether this address can take part for this learner now. */
+    public static function allowed(int $userid, string $email): bool {
+        return $email !== '' && in_array($email, self::addresses($userid), true);
+    }
+
+    /** Whether this row is still for an address on the account. Every private link asks this each time. */
     public static function current(\stdClass $parent): bool {
-        return $parent->email !== '' && self::address((int)$parent->userid) === $parent->email;
+        return self::allowed((int)$parent->userid, $parent->email);
+    }
+
+    /** The grade of a college student whose own address this is. Nothing when it is a parent's. */
+    public static function college(int $userid, string $email): string {
+        $given = self::given($userid);
+        return $email !== '' && $given['own'] === $email ? $given['grade'] : '';
     }
 
     /** The row for the address on a learner's account now, if that address was ever asked. */
     public static function of(int $userid): ?\stdClass {
         global $DB;
-        $email = self::installed() ? self::address($userid) : '';
-        return $email === '' ? null : ($DB->get_record('local_ignite_refparent', ['userid' => $userid, 'email' => $email]) ?: null);
+        foreach (self::installed() ? self::addresses($userid) : [] as $email) {
+            if ($row = $DB->get_record('local_ignite_refparent', ['userid' => $userid, 'email' => $email])) {
+                return $row;
+            }
+        }
+        return null;
     }
 
-    /** @return \stdClass[] the learners who have this address for their parent or guardian and can invite friends, oldest first */
+    /** @return \stdClass[] the learners this address can take part for: a college student whose own it is, then a parent's children, oldest first */
     private static function students(string $email): array {
         global $DB;
+        if ($email === '') {
+            return [];
+        }
         $same = 'LOWER(TRIM(' . $DB->sql_compare_text('d.data', 255) . '))';
-        return array_values(array_filter($email === '' ? [] : $DB->get_records_sql("SELECT u.* FROM {user_info_data} d
-            JOIN {user_info_field} f ON f.id = d.fieldid JOIN {user} u ON u.id = d.userid
-            WHERE f.shortname = ? AND u.deleted = 0 AND u.suspended = 0 AND $same = ? ORDER BY u.id", [self::FIELD, $email]), [referrals::class, 'invites']));
+        $all = $DB->get_records_select('user', 'LOWER(TRIM(email)) = ? AND deleted = 0 AND suspended = 0', [$email]) +
+            $DB->get_records_sql("SELECT u.* FROM {user_info_data} d JOIN {user_info_field} f ON f.id = d.fieldid JOIN {user} u ON u.id = d.userid
+                WHERE f.shortname = ? AND u.deleted = 0 AND u.suspended = 0 AND $same = ?", [self::FIELD, $email]);
+        $all = array_filter($all, static fn(\stdClass $user): bool => self::allowed((int)$user->id, $email) && referrals::eligible($user));
+        $order = array_map(static fn(\stdClass $user): array => [self::college((int)$user->id, $email) === '', (int)$user->id], $all);
+        uksort($all, static fn(int $a, int $b): int => $order[$a] <=> $order[$b]);
+        return array_values($all);
     }
 
-    /** @return \stdClass[] a parent's own children: every row of this address that said yes and still counts, oldest first */
-    public static function children(string $email): array {
+    /**
+     * The one row that stands for this address, or null. A parent has one account here, however many of their children are on
+     * Ignite: one link, one count and one set of gift cards, those of the child it began with. When that child's account closes or
+     * gets another address, the parent can start again with the next one. If the address ever comes back, whoever joined first counts.
+     */
+    public static function account(string $email): ?\stdClass {
         global $DB;
-        return array_values(array_filter($DB->get_records('local_ignite_refparent', ['email' => $email, 'state' => self::JOINED], 'userid'), [self::class, 'current']));
+        $rows = array_filter($DB->get_records('local_ignite_refparent', ['email' => $email]), [self::class, 'current']);
+        $order = static fn(\stdClass $row): array => [$row->state !== self::JOINED, (int)$row->timejoined, (int)$row->id];
+        usort($rows, static fn(\stdClass $a, \stdClass $b): int => $order($a) <=> $order($b));
+        return $rows[0] ?? null;
     }
 
-    /** Whether this address asked for no more emails, for any of its children. */
+    /**
+     * The brothers and sisters who get the same Embers as this learner: whoever else has this parent's address, once the parent has
+     * said yes and if their account began with this learner. A few at most, because anyone can type any address at sign-up.
+     *
+     * @return int[]
+     */
+    public static function siblings(int $userid): array {
+        $parent = self::on() ? self::of($userid) : null;
+        if (!$parent || $parent->state !== self::JOINED || self::account($parent->email)->id !== $parent->id) {
+            return [];
+        }
+        $ids = array_map(static fn(\stdClass $student): int => (int)$student->id, self::students($parent->email));
+        return array_slice(array_values(array_diff($ids, [$userid])), 0, self::SIBLINGS);
+    }
+
+    /** Whether this address asked for no more emails. */
     private static function quiet(string $email): bool {
         global $DB;
         return $DB->record_exists('local_ignite_refparent', ['email' => $email, 'mail' => 0]);
     }
 
+    /** The row of this address, begun with this child if there is none. */
     private static function row(int $userid, string $email): \stdClass {
         global $DB;
-        if (!$row = $DB->get_record('local_ignite_refparent', ['userid' => $userid, 'email' => $email])) {
+        if (!$row = self::account($email)) {
             $now = time();
             $id = $DB->insert_record('local_ignite_refparent', (object)['userid' => $userid, 'email' => $email, 'state' => self::ASKED, 'mail' => 1,
                 'asks' => 0, 'timeasked' => 0, 'timejoined' => 0, 'timewelcomed' => 0, 'timecreated' => $now, 'timemodified' => $now]);
@@ -107,17 +181,14 @@ final class family {
     }
 
     /**
-     * Ask a learner's parent or guardian whether they want to take part. The learner, the task or staff can do this. Returns
-     * what happened: sent, or why not (off, team, address, joined, declined, enough or wait).
+     * Ask a learner's parent or guardian whether they want to take part. The learner, the task or staff can do this, and staff can
+     * say which address. Returns what happened: sent, or why not (off, address, joined, declined, enough or wait).
      */
-    public static function ask(\stdClass $student, bool $staff = false): string {
-        if (!self::on()) {
+    public static function ask(\stdClass $student, bool $staff = false, string $email = ''): string {
+        if (!self::on() || !referrals::eligible($student)) {
             return 'off';
         }
-        if (!referrals::invites($student)) {
-            return 'team';
-        }
-        $email = self::address((int)$student->id);
+        $email = $email !== '' ? $email : self::address((int)$student->id);
         if ($email === '') {
             return 'address';
         }
@@ -150,32 +221,30 @@ final class family {
         if (!self::on() || $email === '') {
             return;
         }
-        if ($children = self::children($email)) {
-            family_mail::send('access', $children[0]);
-            return;
-        }
-        if ($students = self::students($email)) {
+        $row = self::account($email);
+        if (!$row && ($students = self::students($email))) {
             $row = access::locked('family:' . sha1($email), static fn(): \stdClass => self::row((int)$students[0]->id, $email));
-            family_mail::send('verify', $row);
+        }
+        if ($row) {
+            family_mail::send($row->state === self::JOINED ? 'access' : 'verify', $row);
         }
     }
 
-    /** They opened the link in their email and said yes. It holds for every child of theirs who can invite friends now. */
-    public static function join(\stdClass $parent): void {
+    /** They opened the link in their email and said yes. Returns their account's row, which is what their page opens with. */
+    public static function join(\stdClass $parent): \stdClass {
         global $DB;
-        access::locked('family:' . sha1($parent->email), static function() use ($DB, $parent): void {
-            foreach (array_unique([(int)$parent->userid, ...array_map(static fn(\stdClass $user): int => (int)$user->id, self::students($parent->email))]) as $userid) {
-                $row = self::row($userid, $parent->email);
-                self::change($row, ['state' => self::JOINED, 'mail' => 1, 'timejoined' => (int)$row->timejoined ?: time()]);
-                family_links::end((int)$row->id, 'verify');
-            }
-            // Children who are no longer theirs or in no team any more only have their emails switched on again.
+        $row = access::locked('family:' . sha1($parent->email), static function() use ($DB, $parent): \stdClass {
+            $row = self::account($parent->email) ?? $parent;
+            self::change($row, ['state' => self::JOINED, 'mail' => 1, 'timejoined' => (int)$row->timejoined ?: time()]);
+            family_links::end((int)$row->id, 'verify');
+            family_links::end((int)$parent->id, 'verify');
+            // Older rows of this address, for children who have another one by now, only have their emails switched on again.
             $DB->set_field('local_ignite_refparent', 'mail', 1, ['email' => $parent->email]);
+            return $row;
         });
-        family_mail::queue('welcome', (int)$parent->id);
-        foreach (self::children($parent->email) as $child) {
-            family_rewards::unlock((int)$child->userid);
-        }
+        family_mail::queue('welcome', (int)$row->id);
+        family_rewards::unlock((int)$row->userid);
+        return $row;
     }
 
     /** No more emails to this address, but for a link they ask for and a gift card they claim. Whoever had not said yes has said no. */
@@ -192,18 +261,17 @@ final class family {
         $DB->set_field('local_ignite_refparent', 'mail', 1, ['email' => $email]);
     }
 
-    /** The task: ask the parents of learners who can invite friends, a few at a time, if staff have switched that on. */
+    /** The task: ask the parents of learners, a few at a time, if staff have switched that on. */
     public static function invite(): int {
         global $DB;
         if (!self::on() || !get_config('local_ignite', 'familyauto')) {
             return 0;
         }
         $same = 'LOWER(TRIM(' . $DB->sql_compare_text('d.data', 255) . '))';
-        $waiting = $DB->get_records_sql("SELECT u.* FROM {local_ignite_member} m JOIN {user} u ON u.id = m.userid
+        $waiting = $DB->get_records_sql("SELECT u.* FROM {user} u
             JOIN {user_info_data} d ON d.userid = u.id JOIN {user_info_field} f ON f.id = d.fieldid AND f.shortname = ?
             WHERE u.deleted = 0 AND u.suspended = 0 AND $same LIKE '%_@_%'
-                  AND NOT EXISTS (SELECT 1 FROM {local_ignite_refparent} p WHERE p.userid = u.id AND p.email = $same)
-                  AND NOT EXISTS (SELECT 1 FROM {local_ignite_refparent} q WHERE q.email = $same AND q.mail = 0)
+                  AND NOT EXISTS (SELECT 1 FROM {local_ignite_refparent} p WHERE p.email = $same)
             ORDER BY u.id", [self::FIELD], 0, 500);
         $asked = 0;
         foreach ($waiting as $student) {
@@ -217,22 +285,20 @@ final class family {
 
     /** What the learner's own card says about their parent or guardian. Null when parents cannot take part. */
     public static function card(int $userid): ?array {
-        global $DB;
         if (!self::on()) {
             return null;
         }
         $say = static fn(string $key, $a = null): string => get_string('family_card_' . $key, 'local_ignite', $a);
         $email = self::address($userid);
         if ($email === '') {
-            // The sign-up page asks college students and older for no parent, so they are not told that one is missing.
-            $grade = (string)$DB->get_field_sql('SELECT d.data FROM {user_info_data} d JOIN {user_info_field} f ON f.id = d.fieldid
-                WHERE f.shortname = ? AND d.userid = ?', ['grade', $userid]);
-            $details = '\local_ignite_signup\details';
-            return class_exists($details) && $details::grown($grade) ? null : ['text' => $say('address'), 'ask' => null];
+            return ['text' => $say('address'), 'ask' => null];
+        }
+        if (self::college($userid, $email) !== '') {
+            return null; // They take part themselves, so there is no parent to tell them about.
         }
         // Enough of the address to know it by, on a screen that others may see.
         $masked = \core_text::substr($email, 0, 1) . '•••' . strstr($email, '@');
-        $row = self::of($userid);
+        $row = self::account($email);
         $state = match (true) {
             $row && $row->state === self::JOINED => 'joined',
             self::quiet($email) => 'declined',

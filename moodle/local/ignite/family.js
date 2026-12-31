@@ -32,8 +32,8 @@
     const had = parts.map((part) => part.innerHTML);
     const from = parts[0].dataset.from;
     let asking = false;
-    // Never under somebody's finger: not while a button in it has the focus, and not while nobody is looking.
-    const busy = () => document.hidden || parts.some((part) => part.contains(document.activeElement));
+    // Never under somebody's finger: not while a button in it has the focus, and not while nobody is looking. A row that scrolls has it after a mere click.
+    const busy = () => document.hidden || parts.some((part) => part.contains(document.activeElement) && !document.activeElement.matches('[tabindex]'));
     const refresh = async() => {
         if (asking || busy()) {
             return;

@@ -2,14 +2,15 @@
     @template local_ignite/family_now
     Ignite Family Referrals: how far the family is, drawn as the fuse from the student's card, and every gift card with where it stands.
     The page asks for this part again while it is open, so a new friend shows up by itself. Example context (json):
-    {"url":"#","form":"x","child":1,"count":"4","goal":"5","burnt":0.8,"bombs":3,"marks":"1,2,3","labels":"$5|$10|$25","key":"family-x",
+    {"url":"#","form":"x","count":"4","goal":"5","burnt":0.8,"bombs":3,"marks":"1,2,3","labels":"$5|$10|$25",
+     "steps":"5 referrals|10 referrals|25 referrals","totals":"$5 total|$15 total|$40 total","key":"family-x",
      "legend":"Each bomb is a gift card.","message":"Just 1 more referral to unlock your $5 gift card!",
      "qualified":"4","pending":"2","hasgifts":true,"hasready":true,"gifts":[{"gift":"$5","friends":5,"ready":true,"look":"green"},
      {"gift":"$10","friends":10,"ready":false,"look":"orange","state":"Pending","note":""}]}
 }}
-<div id="family-now" class="live" data-from="{{url}}?live=1&amp;child={{child}}">
+<div id="family-now" class="live" data-from="{{url}}?live=1">
 <section class="fuse-home family-fuse" aria-labelledby="progress-title" data-xp="{{burnt}}" data-goal="{{bombs}}" data-award="1"
-    data-marks="{{marks}}" data-labels="{{labels}}" data-key="{{key}}">
+    data-marks="{{marks}}" data-labels="{{labels}}" data-steps="{{steps}}" data-totals="{{totals}}" data-key="{{key}}">
     <div class="fuse-home__head">
         <h2 id="progress-title"><b>{{count}}{{#goal}} / {{goal}}{{/goal}}</b> {{#str}}family_qualified, local_ignite{{/str}}</h2>
         <p class="fuse-chip">
@@ -19,10 +20,10 @@
         </p>
     </div>
     <div class="fuse">
-        <svg class="fuse__svg" role="img" aria-labelledby="progress-message"></svg>
+        <div class="fuse__lane" tabindex="0" role="group" aria-labelledby="fuse-legend"><svg class="fuse__svg" role="img" aria-labelledby="progress-message"></svg></div>
         <p id="progress-message" class="family-fuse__message">{{message}}</p>
     </div>
-    <p class="fuse-home__legend">{{legend}}</p>
+    <p id="fuse-legend" class="fuse-home__legend">{{legend}}</p>
 </section>
 {{#hasgifts}}
 <section class="card" aria-labelledby="gifts-title">
@@ -35,7 +36,6 @@
             {{#ready}}
             <form method="post" action="{{url}}">
                 <input type="hidden" name="form" value="{{form}}">
-                <input type="hidden" name="child" value="{{child}}">
                 <input type="hidden" name="friends" value="{{friends}}">
                 <button type="submit" class="button" name="do" value="start">{{#str}}family_redeem, local_ignite{{/str}}<span class="hidden"> {{gift}}</span></button>
             </form>
@@ -44,7 +44,7 @@
             <p class="gifts__state">
                 <b>{{state}}</b>
                 {{#note}}<span>{{note}}</span>{{/note}}
-                {{#rejected}}<a href="mailto:contact@ignitefindyourfire.org">{{#str}}family_ask, local_ignite{{/str}}</a>{{/rejected}}
+                {{#rejected}}<a href="mailto:contact@ignitefindyourfire.org">{{#str}}family_askus, local_ignite{{/str}}</a>{{/rejected}}
             </p>
             {{/ready}}
         </li>

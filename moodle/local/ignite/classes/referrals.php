@@ -30,9 +30,14 @@ final class referrals {
         return (bool)get_config('local_ignite', 'referraltables');
     }
 
-    /** Whether the program runs. Off, nobody is invited and nothing is given; what was given before stays. */
+    /** Whether learners have an invite card of their own. Parents can share the link without it. */
     public static function on(): bool {
         return access::enabled('referrals') && self::installed();
+    }
+
+    /** Whether new friends count, for learners or for parents. Off, nothing is noted or given; what was given before stays. */
+    public static function running(): bool {
+        return self::on() || (access::enabled('familyreferrals') && self::installed());
     }
 
     /** Who may be a new friend: a learner's own open account. */
@@ -40,26 +45,41 @@ final class referrals {
         return onboarding_policy::learner($user) && !access::previewer((int)$user->id);
     }
 
-    /** Who may invite: such a learner who is in a Campfire team. Which team it is, and changing it, makes no difference. */
+    /**
+     * Who has the card for inviting friends: such a learner who is in a Campfire team. Which team it is, and changing it, makes no
+     * difference. The link itself needs no team, because a parent shares it too.
+     */
     public static function invites(\stdClass $user): bool {
         global $DB;
         return self::eligible($user) && $DB->record_exists('local_ignite_member', ['userid' => $user->id]);
     }
 
-    /** A learner's own code, made the first time it is asked for. It says nothing about them. */
+    /**
+     * A learner's own code, made the first time it is asked for: six digits, so that someone without the link can type it. It says
+     * nothing about them, and whoever guesses one only names an inviter. The longer codes of the first days are replaced.
+     */
     public static function code(int $userid): string {
         global $DB;
-        for ($try = 0; $try < 3; $try++) {
-            if ($code = $DB->get_field('local_ignite_refcode', 'code', ['userid' => $userid])) {
-                return $code;
+        for ($try = 0; $try < 10; $try++) {
+            $row = $DB->get_record('local_ignite_refcode', ['userid' => $userid]);
+            if ($row && self::six($row->code) !== '') {
+                return $row->code;
             }
+            $new = ['code' => (string)random_int(100000, 999999), 'timecreated' => time()];
             try {
-                $DB->insert_record('local_ignite_refcode', (object)['userid' => $userid, 'code' => random_string(24), 'timecreated' => time()]);
+                $row ? $DB->update_record('local_ignite_refcode', (object)(['id' => $row->id] + $new)) :
+                    $DB->insert_record('local_ignite_refcode', (object)(['userid' => $userid] + $new));
             } catch (\dml_write_exception $taken) {
-                continue; // Two pages opened at once: the other one has just made it.
+                continue; // Somebody has this number, or two pages opened at once and the other one has just made it.
             }
         }
         throw new \moodle_exception('lockfailed', 'local_ignite');
+    }
+
+    /** The six digits somebody typed, also with a space or a dash in them, or nothing if it is anything else. */
+    public static function six(string $typed): string {
+        $digits = preg_replace('/[\s-]+/', '', $typed) ?? '';
+        return preg_match('/^[0-9]{6}$/', $digits) ? $digits : '';
     }
 
     /** The invite link, on whatever address this site has. */
@@ -67,18 +87,18 @@ final class referrals {
         return (new \moodle_url('/local/ignite/refer.php', ['ref' => $code]))->out(false);
     }
 
-    /** Whose code this is, or 0 when it is nobody's or that learner cannot invite any more. */
+    /** Whose code this is, or 0 when it is nobody's or no longer a learner's. */
     public static function inviter(string $code): int {
         global $DB;
         $user = $code === '' ? false : $DB->get_record_sql('SELECT u.* FROM {local_ignite_refcode} r JOIN {user} u ON u.id = r.userid
             WHERE r.code = ?', [$code]);
-        return $user && self::invites($user) ? (int)$user->id : 0;
+        return $user && self::eligible($user) ? (int)$user->id : 0;
     }
 
     /** Note who invited an account that has just been made. Once written it is never changed. Returns whether it was. */
     public static function attribute(int $userid, string $code): bool {
         global $DB;
-        if (!self::on() || !($inviterid = self::inviter($code)) || $inviterid === $userid) {
+        if (!self::running() || !($inviterid = self::inviter($code)) || $inviterid === $userid) {
             return false;
         }
         $user = $DB->get_record('user', ['id' => $userid, 'deleted' => 0]);
@@ -112,7 +132,7 @@ final class referrals {
      */
     public static function recheck(int $userid): bool {
         global $DB;
-        if (!self::on() || !($row = $DB->get_record('local_ignite_referral', ['userid' => $userid, 'state' => 'pending']))) {
+        if (!self::running() || !($row = $DB->get_record('local_ignite_referral', ['userid' => $userid, 'state' => 'pending']))) {
             return false;
         }
         if ($DB->is_transaction_started()) {
@@ -130,15 +150,22 @@ final class referrals {
 
     /**
      * One friend at a time for each inviter, so that two who finish together are both counted. The lock is the only one taken,
-     * and the unique indexes stand behind it: one row for an account, one welcome, one grant for each milestone.
+     * and the unique indexes stand behind it: one row for an account, one welcome, one grant for each milestone. Brothers and
+     * sisters who share the family's account get the same Embers for a milestone at the moment it is reached.
      */
     private static function qualify(\stdClass $seen): bool {
         global $DB;
-        return access::locked('referral:' . $seen->inviterid, static function() use ($DB, $seen): bool {
+        try {
+            $siblings = family::siblings((int)$seen->inviterid);
+        } catch (\Throwable $problem) {
+            $siblings = []; // Trouble with the parents' tables never costs the inviter their own Embers.
+            error_log('Ignite referrals: brothers and sisters could not be looked up (' . get_class($problem) . ').');
+        }
+        return access::locked('referral:' . $seen->inviterid, static function() use ($DB, $seen, $siblings): bool {
             $now = time();
             // Everything is read again now that nobody else can change it.
             $row = $DB->get_record('local_ignite_referral', ['id' => $seen->id, 'inviterid' => $seen->inviterid, 'state' => 'pending']);
-            if (!$row || !self::on() || !referral_proof::ready($row)) {
+            if (!$row || !self::running() || !referral_proof::ready($row)) {
                 return false;
             }
             $same = ['id' => $row->id, 'userid' => $row->userid, 'inviterid' => $row->inviterid];
@@ -150,9 +177,10 @@ final class referrals {
             self::grant((int)$row->userid, 0, self::WELCOME, $now);
             $count = self::count((int)$row->inviterid, 'qualified');
             $given = self::grants((int)$row->inviterid);
-            foreach (self::MILESTONES as $friends => $embers) {
-                if ($friends <= $count && !isset($given[$friends])) {
-                    self::grant((int)$row->inviterid, $friends, $embers, $now);
+            $new = array_filter(self::MILESTONES, static fn(int $friends): bool => $friends <= $count && !isset($given[$friends]), ARRAY_FILTER_USE_KEY);
+            foreach ($new ? [(int)$row->inviterid, ...$siblings] : [] as $learner) {
+                foreach (array_diff_key($new, self::grants($learner)) as $friends => $embers) {
+                    self::grant($learner, $friends, $embers, $now);
                 }
             }
             return true;
@@ -191,7 +219,7 @@ final class referrals {
     /** The task: look again at the friends whose turn it is, a limited number at a time. Returns how many qualified. */
     public static function tick(int $now, int $most = 100): int {
         global $DB;
-        if (!self::on()) {
+        if (!self::running()) {
             return 0;
         }
         $done = 0;

@@ -17,6 +17,7 @@ import FAQ from './pages/FAQ';
 import Hiring from './pages/Hiring';
 import Partnerships from './pages/Partnerships';
 import Records from './pages/Records';
+import Referrals from './pages/Referrals';
 import Supporters from './pages/Supporters';
 import NotFound from './pages/NotFound';
 import ThankYou from './pages/ThankYou';
@@ -25,7 +26,7 @@ import Unsubscribe from './pages/Unsubscribe';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
 import { DEMO_PATH, LEGACY_DEMO_PATH } from './config/courseDemo';
-import { ENROLL_PATH } from './lib/links';
+import { ENROLL_PATH, REFERRALS_PAGE_OPEN } from './lib/links';
 import { RECORDS_PAGE } from './config/records';
 import { PAGE_LOADER_ENABLED } from './config/intro';
 import { EMAIL_STUDIO_ENABLED, isAdminPath } from './config/emailStudio';
@@ -113,6 +114,7 @@ function App() {
               <Route path="/partnerships" element={<Partnerships />} />
               <Route path="/sponsors" element={<Suspense fallback={spinningFlame}><Sponsors /></Suspense>} />
               <Route path="/donate" element={<Suspense fallback={spinningFlame}><Donate /></Suspense>} />
+              {REFERRALS_PAGE_OPEN && <Route path="/referrals" element={<Referrals />} />}
               <Route path="/supporters" element={<Supporters />} />
               <Route path="/donate/thank-you" element={<DonationThankYou />} />
               <Route path="/confirmation" element={<ThankYou />} />

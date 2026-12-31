@@ -69,7 +69,14 @@ describe('the emails the Learning Hub sends by itself', () => {
     expect(text).toContain('{{referral_link}}');
     expect(text).toContain('Check Referral Progress');
     expect(text).toContain('please don’t forward this email');
-    for (const { starter } of HUB_FAMILY.filter((email) => email.starter !== 'family-welcome')) expect(buildHubEmail(starter, 'parent').text).not.toContain('referral_link');
+    for (const { starter, audience } of HUB_FAMILY.filter((email) => email.starter !== 'family-welcome')) expect(buildHubEmail(starter, audience).text).not.toContain('referral_link');
+  });
+
+  it('never speaks to a college student about a family, a parent or their student', () => {
+    for (const { starter, audience } of HUB_FAMILY.filter((email) => email.audience === 'student')) {
+      const { subject, text } = buildHubEmail(starter, audience);
+      expect(`${subject} ${text}`.replace('because you or your student learns', ''), starter).not.toMatch(/famil(y|ies)\b|parent|guardian|your student|student_name/i);
+    }
   });
 
   it('never says that a gift card is redeemed by opening an email', () => {

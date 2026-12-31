@@ -173,7 +173,12 @@ $inviter = member(person());
 
 if ($argv[2] === 'proof') {
     $code = referrals::code((int)$inviter->id);
-    check(preg_match('/^[A-Za-z0-9]{24}$/', $code) === 1 && referrals::code((int)$inviter->id) === $code, 'A learner keeps one random code');
+    check(preg_match('/^[1-9][0-9]{5}$/', $code) === 1 && referrals::code((int)$inviter->id) === $code, 'A learner keeps one random code of six digits');
+    $DB->set_field('local_ignite_refcode', 'code', random_string(24), ['userid' => $inviter->id]);
+    $code = referrals::code((int)$inviter->id);
+    check(preg_match('/^[1-9][0-9]{5}$/', $code) === 1 && $DB->count_records('local_ignite_refcode', ['userid' => $inviter->id]) === 1, 'A long code of the first days is replaced');
+    check(referrals::six(' 482 913 ') === '482913' && referrals::six('482-913') === '482913' && referrals::six('Maya') === '' && referrals::six('48291') === '' && referrals::six('4829134') === '' &&
+        referrals::six('Maya 482913') === '', 'Six digits are a code, with or without a space, and anything else is not');
     check(referrals::link($code) === $CFG->wwwroot . '/local/ignite/refer.php?ref=' . $code, 'The link has the site’s own address and nothing but the code');
 
     // Who counts as a new friend.
@@ -182,9 +187,9 @@ if ($argv[2] === 'proof') {
     check(!$try(person(['auth' => 'manual']), $code), 'A staff-made or imported account is no new friend');
     check(!$try(person(), 'nobodyscode'), 'An unknown code is ignored');
     $loner = person();
-    check(!$try(person(), referrals::code((int)$loner->id)), 'A learner without a Campfire team cannot invite');
+    check($try(person(), referrals::code((int)$loner->id)) && !referrals::invites($loner), 'The link of a learner without a Campfire team works, for a parent who shares it, though they have no card');
     member($loner);
-    check($try(person(), referrals::code((int)$loner->id)), 'As soon as they have joined one they can');
+    check(referrals::invites($DB->get_record('user', ['id' => $loner->id])), 'which they get as soon as they have joined one');
     $staff = member(person());
     role_assign($DB->get_field('role', 'id', ['shortname' => 'manager']), $staff->id, context_system::instance());
     check(!$try(person(), referrals::code((int)$staff->id)), 'Staff cannot invite');
@@ -242,15 +247,14 @@ if ($argv[2] === 'proof') {
     $kept = $DB->get_record('local_ignite_member', ['userid' => $moving->id]);
     $DB->delete_records('local_ignite_member', ['id' => $kept->id]);
     sign_in($waits);
-    check(state($waits) === 'pending' && !referrals::inviter(referrals::code((int)$moving->id)), 'An inviter who is in no team any more gets nothing, and their link rests');
+    check(state($waits) === 'qualified' && referrals::inviter(referrals::code((int)$moving->id)) === (int)$moving->id, 'An inviter who is in no team any more keeps their link, and their friends count');
     unset($kept->id);
     $DB->insert_record('local_ignite_member', $kept);
-    check(referrals::tick(time() + 301) === 1 && state($waits) === 'qualified', 'Back in a team they do');
 
     // What each learner sees on the Campfire page.
     $new = person();
     as_user($new);
-    check(referrals::card() === null && referrals::nudge() === null, 'Without a team there is no card and no link');
+    check(referrals::card() === null && referrals::nudge() === null, 'Without a team there is no card');
     as_user($friend);
     check(referrals::card() === null && embers($friend) === 10, 'A friend without a team has their welcome Embers already');
     member($friend);
@@ -466,7 +470,7 @@ if ($argv[2] === 'race') {
         check($said === ['0', '1'] && embers($third) === 10, 'The same friend checked twice at the same moment counts once');
         $new = person();
         $codes = both('code', (int)$new->id, (int)$new->id);
-        check($codes[0] === $codes[1] && strlen($codes[0]) === 24, 'Two pages opened at once show the same link');
+        check($codes[0] === $codes[1] && strlen($codes[0]) === 6, 'Two pages opened at once show the same link');
     }
 }
 
@@ -675,6 +679,20 @@ if ($argv[2] === 'signup') {
     check(state($new) === 'qualified' && embers($new) === 10 && embers($inviter) === 10, 'and signs the friend in, which is all it takes: both have their Embers at once');
     $next = $register($visit);
     check(!row($next), 'The next account made in the same browser was not invited');
+
+    // Someone without the link types the code instead, in the question about who referred them.
+    $group = $DB->insert_record('user_info_category', (object)['name' => 'About you', 'sortorder' => 99]);
+    $field = $DB->insert_record('user_info_field', (object)['shortname' => 'referredby', 'name' => 'Referral code', 'datatype' => 'text', 'categoryid' => $group, 'locked' => 0, 'visible' => 1, 'signup' => 1,
+        'defaultdata' => '', 'param1' => 30, 'param2' => 120]);
+    $typed = $register($browser(), ['profile_field_referredby' => ' ' . substr($code, 0, 3) . ' ' . substr($code, 3)]);
+    check((int)(row($typed)->inviterid ?? 0) === (int)$inviter->id && state($typed) === 'pending', 'A code typed in the sign-up form does what the link does');
+    check(!row($register($browser(), ['profile_field_referredby' => 'My friend Maya'])) && !row($register($browser(), ['profile_field_referredby' => ''])), 'A name, or nothing, is only an answer');
+    $wrong = $code === '100000' ? '100001' : '100000';
+    check(!row($register($browser(), ['profile_field_referredby' => $DB->record_exists('local_ignite_refcode', ['code' => $wrong]) ? '000000' : $wrong])), 'A code nobody has still makes the account');
+    $visit = $browser();
+    $visit($refer . $code);
+    check((int)row($register($visit, ['profile_field_referredby' => referrals::code((int)$second->id)]))->inviterid === (int)$inviter->id, 'Someone who opened a link and typed another code counts for the link');
+    $DB->delete_records('user_info_field', ['id' => $field]);
 
     // Staff confirmed the account by hand; the person opens the email later.
     $visit = $browser();

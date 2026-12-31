@@ -1,6 +1,6 @@
 // The fuse: draws a rope and its bombs, and burns the rope on from where the learner last saw it. Home has the month's fuse
 // with three bombs; the card for inviting friends has a longer one, which shows three at a time and scrolls on to the next three.
-// The page for parents, Ignite Family Referrals, has that one too, with gift cards on its bombs.
+// The page for parents, Ignite Family Referrals, has all of its bombs on one line, which the parent scrolls: a lane.
 (function() {
     const NS = 'http://www.w3.org/2000/svg';
     const GRADES = ['bronze', 'silver', 'gold'];
@@ -49,25 +49,47 @@
 
         /** Where the three bombs on show begin: once all three have gone off, with the next one. At the end it is always the last three. */
         const rowat = value => {
+            if (scene.lane) {
+                return 0; // Nothing scrolls out of sight by itself there.
+            }
             const gone = scene.bombs.filter(bomb => value >= bomb.at).length;
             return Math.max(0, Math.min(scene.bombs.length - 3, 3 * Math.floor(gone / 3)));
         };
 
         /**
          * Draw the fuse to fit its box: one straight, unbroken rope ending at the big bomb, with the bombs sitting on it.
-         * Three bombs fill the box. A rope with more, which stand evenly apart, runs on past its edge.
+         * Three bombs fill the box. A rope with more, which stand evenly apart, runs on past its edge. In a lane the drawing itself
+         * is wider than its box, a bomb is bigger the more it is worth, and under each is what it takes and what they come to together.
          */
         function layout() {
             const width = Math.max(300, Math.round(svg.parentElement.clientWidth));
             const wide = width >= 640;
             // The drawing is just tall enough for a bomb, its tip and the badge it leaves, with no empty band above or below.
-            const [left, right, level] = wide ? [30, width - 70, 62] : [14, width - 40, 41];
+            let level = wide ? 62 : 41;
+            let [left, right] = wide ? [30, width - 70] : [14, width - 40];
             const marks = home.dataset.marks.split(',').map(Number);
+            const lane = svg.parentElement.matches('.fuse__lane');
             // What is written on the bombs: words of their own, such as $5, or else the Embers they drop.
             const words = home.dataset.labels ? home.dataset.labels.split('|') :
                 home.dataset.drops.split(',').map(drop => Number(drop).toLocaleString('en-US'));
             const many = marks.length > 3 || Boolean(home.dataset.labels);
-            const total = (right - left) * marks.length / Math.min(3, marks.length);
+            let total = (right - left) * marks.length / Math.min(3, marks.length);
+            let radii = marks.map(() => wide ? 40 : 26);
+            if (lane) {
+                // $500 is a hundred times $5, so the sizes grow more slowly than the amounts. The biggest two still fit side by side.
+                const worth = words.map(word => Number(word.replace(/\D/g, '')) ** .3);
+                const [least, most] = [Math.min(...worth), Math.max(...worth)];
+                const [small, large] = wide ? [28, 58] : [23, 40];
+                radii = most > least ? worth.map(one => small + (large - small) * (one - least) / (most - least)) : radii;
+                level = Math.round(Math.max(...radii) * 1.6);
+                // The lane goes from edge to edge of the box, so the rope starts under the words above it.
+                const edge = parseFloat(getComputedStyle(home).paddingLeft);
+                left = edge + 8;
+                total = Math.max((wide ? 176 : 128) * marks.length, width - left - edge - 60);
+            }
+            // The words under the bombs stand on one line, clear of the biggest badge.
+            const below = Math.max(...radii) * 1.5 + 19;
+            const full = lane ? Math.round(left + total + left + 52) : width;
             goal = Number(home.dataset.goal);
             svg.replaceChildren();
             const d = `M${left} ${level}H${left + total}`;
@@ -87,10 +109,11 @@
             draw(flame, 'path', { class: 'fuse__flame-shape', d: 'M0 7C-13 7-17-6-9-17-6-11-3-14 0-33 7-20 17-11 13 0 11 7 6 7 0 7Z' });
             draw(flame, 'path', { class: 'fuse__flame-shape fuse__flame-core', d: 'M0 6C-7 6-9-1-4-9-3-6-1-7 0-17 4-10 9-4 7 1 6 6 3 6 0 6Z' });
 
+            const under = ['steps', 'totals'].map(name => lane && home.dataset[name] ? home.dataset[name].split('|') : []);
             const bombs = marks.map((at, index) => {
-                // All bombs are drawn the same size; the last one is the big bomb, with the louder blast.
+                // Outside a lane all bombs are drawn the same size; the last one is the big bomb, with the louder blast.
                 const big = index === marks.length - 1;
-                const radius = wide ? 40 : 26;
+                const radius = radii[index];
                 const along = total * at / goal;
                 const centre = [left + along, level];
                 const word = words[index];
@@ -115,15 +138,18 @@
                 draw(medal, 'circle', { r: radius * .92 });
                 draw(medal, 'polygon', { class: 'fuse__star', points: star(5, radius * .84, radius * .44) });
                 draw(medal, 'text', { class: 'fuse__count', 'font-size': size(.6, 2.2) }).textContent = word;
+                under.forEach((lines, line) => lines[index] && (draw(group, 'text', { class: line ? 'fuse__step fuse__sum' : 'fuse__step',
+                    y: below + line * 24 }).textContent = lines[index]));
                 return { at, big, group, centre, radius, along, says: home.dataset['boom' + (index + 1)] };
             });
-            scene = { width, height: wide ? 124 : 82, left, level, many, ash, bombs, flame, total, fx: draw(svg, 'g') };
+            svg.style.width = lane ? full + 'px' : '';
+            scene = { width: full, height: lane ? Math.round(level + below + 34) : wide ? 124 : 82, left, level, many, ash, bombs, flame, total, lane, fx: draw(svg, 'g') };
             paint(shown);
         }
 
         /** Show the fuse burnt as far as the given XP. */
         function paint(value) {
-            const { width, height, left, level, many, ash, bombs, flame, total } = scene;
+            const { width, height, left, level, many, ash, bombs, flame, total, lane } = scene;
             svg.setAttribute('viewBox', `${total * row / bombs.length} 0 ${width} ${height}`);
             let burnt = total * Math.min(value, goal) / goal;
             // Just past an earlier bomb that has gone off, the flame stands clear of the badge it left on the rope.
@@ -143,8 +169,16 @@
             flame.classList.toggle('is-out', !alight);
             bombs.forEach((bomb, index) => {
                 bomb.group.classList.toggle('is-exploded', value >= bomb.at);
-                bomb.group.classList.toggle('is-away', index < row || index >= Math.ceil(row) + 3);
+                bomb.group.classList.toggle('is-away', !lane && (index < row || index >= Math.ceil(row) + 3));
             });
+            scene.along = left + burnt;
+        }
+
+        /** In a lane, bring the flame into view with the bombs that come next. */
+        function follow() {
+            if (scene.lane) {
+                svg.parentElement.scrollLeft = scene.along - svg.parentElement.clientWidth * .35;
+            }
         }
 
         /** A bomb going off: say what it gave, then flash, throw sparks and, for the big one, shake the fuse. */
@@ -191,7 +225,7 @@
         function burn(wanted, done) {
             cancelAnimationFrame(burning);
             // With more bombs to come it burns to the third one on show at most. The rest follows once the next ones have scrolled in.
-            const target = row + 3 < scene.bombs.length ? Math.min(wanted, scene.bombs[row + 2].at) : wanted;
+            const target = !scene.lane && row + 3 < scene.bombs.length ? Math.min(wanted, scene.bombs[row + 2].at) : wanted;
             const from = shown;
             const start = performance.now();
             // About a second for each award, but never a long wait for someone who earned a lot.
@@ -202,6 +236,7 @@
                 scene.bombs.filter(bomb => shown < bomb.at && next >= bomb.at).forEach(boom);
                 shown = next;
                 paint(shown);
+                follow();
                 if (progress < 1) {
                     burning = requestAnimationFrame(step);
                 } else if (rowat(target) !== row) {
@@ -221,6 +256,7 @@
             layout();
             row = rowat(value);
             paint(value);
+            follow();
         }
 
         // Redraw when the box changes width; the first report repeats the size already drawn.
@@ -265,7 +301,8 @@
                     watch.disconnect();
                     start();
                 }
-            }, { threshold: .6 }).observe(home.querySelector('.fuse__svg'));
+            // Of a drawing that scrolls in its lane, most is never on show, so there it is the lane that counts.
+            }, { threshold: .6 }).observe(home.querySelector('.fuse__lane') ?? home.querySelector('.fuse__svg'));
         } else {
             start();
         }

@@ -27,16 +27,20 @@ main { display: grid; gap: 1.25rem; width: min(100% - 2rem, 64rem); margin: 0 au
 
 .hero { display: grid; grid-template-columns: 1fr minmax(0, 17rem); align-items: center; gap: 1.5rem; background: none; }
 .hero h1 + p { margin-top: .5rem; }
-.children { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
-.children a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .4rem 1.25rem; border-radius: 2rem; background: #fff; font-weight: 700; text-decoration: none; }
-.children a:hover { background: var(--peach); }
-.children a[aria-current] { background: var(--ink); color: #fff; }
 
-.live { display: grid; gap: 1.25rem; }
+.live { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
 /* The same night sky and bombs as on the student's card, from fuse-home.css. */
 .family-fuse { border-radius: 1.75rem; background-size: max(100%, 60rem) auto; }
 .family-fuse h2 { margin: 0; font: 700 1.5rem/1.35 Poppins, sans-serif; }
 .family-fuse h2 b { margin-right: .25rem; color: var(--orange); font-size: clamp(2.5rem, 9vw, 3.75rem); line-height: 1.2; }
+/* All of the bombs on one line, from edge to edge of the box, which scrolls by itself. The room above is for the sparks. */
+.fuse__lane { --edge: clamp(1.25rem, 3vw, 2.25rem); flex: none; width: calc(100% + 2 * var(--edge)); margin: -2.5rem calc(-1 * var(--edge)) .75rem; padding-top: 2.5rem; overflow: auto hidden; scrollbar-width: thin; scrollbar-color: #ffffff66 transparent; }
+.fuse__lane:focus-visible { outline: 3px solid var(--cream); outline-offset: -3px; }
+/* The lane cuts off what stands out of it, so the flash stays small enough to fit. */
+.fuse__lane .fuse__flash { animation-name: family-flash; }
+@keyframes family-flash { from { opacity: .95; transform: scale(.4); } to { opacity: 0; transform: scale(2.1); } }
+.fuse__step { fill: var(--cream); font: 700 1.0625rem Nunito, system-ui, sans-serif; text-anchor: middle; }
+.fuse__sum { fill: #ffd36b; }
 .family-fuse__message { font-size: 1.25rem; font-weight: 700; }
 .family-fuse .fuse-home__legend { max-width: 30rem; }
 
@@ -47,10 +51,14 @@ main { display: grid; gap: 1.25rem; width: min(100% - 2rem, 64rem); margin: 0 au
 .share input, .one input[type="email"] { width: 100%; min-width: 0; min-height: 3.25rem; padding: .5rem 1.25rem; border: 2px solid var(--orange); border-radius: 2rem; background: #fff; color: var(--ink); font: inherit; text-overflow: ellipsis; }
 .share__said { font-weight: 700; }
 .share__said:not(:empty) { margin-top: .5rem; }
+/* The same space above and below the words, which stand a little high in their line. */
+.share__code { margin: 1.1rem 0 -.1rem; }
+.share__code strong { vertical-align: -.138em; font: 700 1.75rem/1.3 Poppins, sans-serif; letter-spacing: .08em; white-space: nowrap; }
 .private { display: flex; align-items: flex-start; gap: .6rem; margin-top: 1rem; padding: .85rem 1.25rem; border-radius: 1.25rem; background: #fff; font-size: 1rem; }
 .private svg { flex: none; width: 1.5rem; height: 1.5rem; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-.line { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin-top: 1.25rem; }
+/* There are more milestones than fit side by side, so the row scrolls by itself. */
+.line { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(9rem, 1fr); margin-top: 1.25rem; padding-bottom: 1rem; overflow-x: auto; }
 .line li { position: relative; display: flex; flex-direction: column; align-items: center; gap: .15rem; padding: 2.5rem .35rem 0; font-size: 1rem; line-height: 1.4; text-align: center; }
 .line li::before { content: ''; position: absolute; top: .75rem; left: -50%; width: 100%; height: .35rem; background: var(--peach); }
 .line li:first-child::before { display: none; }
@@ -109,17 +117,9 @@ body:has(.one) footer { padding-block: clamp(.5rem, 2svh, 1rem); }
 .plain { min-height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 footer { padding: 1rem 1rem 1.25rem; font-size: 1rem; text-align: center; overflow-wrap: anywhere; }
 
-/* The milestones stand under each other where there is no room for a row. */
-@media (max-width: 860px) {
-    .line { grid-auto-flow: row; }
-    .line li { align-items: flex-start; min-height: 4.75rem; padding: 0 0 1.25rem 3rem; text-align: left; }
-    .line li::before { top: -100%; left: .75rem; width: .35rem; height: 100%; }
-    .line li::after { left: 0; }
-}
 @media (max-width: 600px) {
     .hero { grid-template-columns: 1fr; justify-items: center; text-align: center; }
     .hero img { order: -1; width: 11rem; }
-    .children { justify-content: center; }
     .share__row { grid-template-columns: minmax(0, 1fr); }
     .one .button { width: 100%; }
     .one img { height: clamp(3.5rem, 12svh, 7rem); }
