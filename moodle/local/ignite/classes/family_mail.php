@@ -12,8 +12,8 @@ defined('MOODLE_INTERNAL') || die();
  * They go out from a task a minute later, never from a page: a page would have to wait for the mail server, and how long it took
  * would tell whether an address is known here.
  *
- *   verify     asks a parent whether they want to take part
- *   welcome    after they said yes: how it works, and the link to share
+ *   verify     asks a parent whether they want to take part, when it was not them who asked for the page
+ *   welcome    after they said yes or typed their address on the page: how it works, and the link to share
  *   access     a fresh private link they asked for
  *   milestone  a gift card is waiting. There is no email for each single friend
  *   claim      proves once more that the address is theirs, for one gift card
@@ -57,6 +57,8 @@ final class family_mail {
             return;
         }
         $student = $DB->get_record('user', ['id' => $parent->userid], '*', MUST_EXIST);
+        // A college student who takes part themselves gets the same emails, worded for them.
+        $own = family::college((int)$parent->userid, $parent->email) !== '';
         $values = ['student_name' => $sender::name((string)$student->firstname)];
         $purpose = ['verify' => 'verify', 'claim' => 'claim'][$kind] ?? 'view';
         // Marked before it goes, so that a crash can lose one but never send it twice. Unmarked if the mail server refuses it.
@@ -72,8 +74,8 @@ final class family_mail {
                     return;
                 }
                 $mark = ['local_ignite_refparent', 'timewelcomed', [(int)$parent->id]];
-                $values += ['first_name' => self::parent_name($parent), 'referral_link' => referrals::link(referrals::code((int)$parent->userid)),
-                    'gift_milestones' => self::milestones()];
+                $values += ['first_name' => $own ? $sender::name((string)$student->firstname) : self::parent_name($parent), 'referral_link' => referrals::link(referrals::code((int)$parent->userid)),
+                    'gift_milestones' => self::milestones($own)];
                 break;
             case 'milestone':
                 $new = family_rewards::on() ? $DB->get_records('local_ignite_refreward', ['userid' => $parent->userid, 'state' => 'available', 'timenotified' => 0], 'friends') : [];
@@ -106,7 +108,7 @@ final class family_mail {
         self::mark($mark, time());
         $sent = false;
         try {
-            $sent = $sender::family($kind, $parent->email, $values, family_links::url('stop', $stop));
+            $sent = $sender::family($kind . ($own ? '-student' : ''), $parent->email, $values, family_links::url('stop', $stop));
         } finally {
             if (!$sent) {
                 self::mark($mark, 0);
@@ -145,7 +147,7 @@ final class family_mail {
     }
 
     /** The gift cards there are, in one sentence. */
-    private static function milestones(): string {
+    private static function milestones(bool $own): string {
         $parts = [];
         foreach (family_rewards::on() ? family_rewards::milestones() : [] as $friends => $one) {
             $parts[] = get_string($friends === 1 ? 'family_mail_step1' : 'family_mail_step', 'local_ignite',
@@ -153,8 +155,9 @@ final class family_mail {
         }
         $last = array_pop($parts);
         return match (true) {
-            $last === null => get_string('family_mail_nogifts', 'local_ignite'),
+            $last === null => get_string($own ? 'family_mail_nogifts_own' : 'family_mail_nogifts', 'local_ignite'),
             !$parts => get_string('family_mail_gift', 'local_ignite', $last),
+            count($parts) > 5 => get_string('family_mail_range', 'local_ignite', (object)['first' => $parts[0], 'last' => $last]),
             default => get_string('family_mail_gifts', 'local_ignite', (object)['first' => implode(', ', $parts), 'last' => $last]),
         };
     }

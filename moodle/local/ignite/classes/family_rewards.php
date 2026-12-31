@@ -21,10 +21,16 @@ defined('MOODLE_INTERNAL') || die();
  * same for every try. When no answer comes the row is "unsure": it counts as spent, and it is asked about, never ordered anew.
  */
 final class family_rewards {
-    /** The milestones to start with, for staff to change. The amounts are examples: nothing goes out while there is no monthly limit. */
+    /**
+     * The milestones to start with, for staff to change. They end at 5,000 friends and come to $2,500 in all, the most for one
+     * learner's family. The website's /referrals page names them too, in src/data/referrals.ts.
+     */
     public const USUAL = [['friends' => 5, 'amount' => 5, 'currency' => 'USD', 'on' => true], ['friends' => 10, 'amount' => 10, 'currency' => 'USD', 'on' => true],
         ['friends' => 25, 'amount' => 25, 'currency' => 'USD', 'on' => true], ['friends' => 50, 'amount' => 50, 'currency' => 'USD', 'on' => true],
-        ['friends' => 100, 'amount' => 100, 'currency' => 'USD', 'on' => true]];
+        ['friends' => 100, 'amount' => 100, 'currency' => 'USD', 'on' => true], ['friends' => 250, 'amount' => 110, 'currency' => 'USD', 'on' => true],
+        ['friends' => 500, 'amount' => 200, 'currency' => 'USD', 'on' => true], ['friends' => 1000, 'amount' => 300, 'currency' => 'USD', 'on' => true],
+        ['friends' => 2000, 'amount' => 400, 'currency' => 'USD', 'on' => true], ['friends' => 3000, 'amount' => 400, 'currency' => 'USD', 'on' => true],
+        ['friends' => 4000, 'amount' => 400, 'currency' => 'USD', 'on' => true], ['friends' => 5000, 'amount' => 500, 'currency' => 'USD', 'on' => true]];
     public const CURRENCIES = ['USD' => '$', 'CAD' => 'CA$', 'EUR' => '€', 'GBP' => '£', 'AUD' => 'A$'];
     /** The most one gift card can be worth, so that a slip of the finger in the settings stays small. */
     public const MOST = 500;
@@ -170,7 +176,7 @@ final class family_rewards {
 
     /**
      * They opened the link in the claim email and pressed the button there. Opening it is not enough, and nor is the button
-     * without the box that says they are an adult and the parent or guardian. Returns claimed, adult, or gone.
+     * without the box that says they are an adult and, for a parent, the parent or guardian. Returns claimed, adult, or gone.
      */
     public static function claim(string $token, bool $adult): string {
         global $DB;
@@ -293,13 +299,13 @@ final class family_rewards {
             return null;
         }
         $wait = static fn(string $why, int $until): bool => $DB->update_record('local_ignite_refreward', (object)['id' => $id, 'problem' => $why, 'timenext' => $until]);
-        if ($route === '' || !routes::get($route)->ready($reward->currency)) {
-            $wait('route', $now + 300);
+        // The account is closed, or has another address by now. Staff decide.
+        if (!family::allowed((int)$reward->userid, (string)$reward->email)) {
+            self::move($reward, ['approved'], 'review', ['flags' => implode(',', array_unique([...array_filter(explode(',', (string)$reward->flags)), 'changed'])), 'approvedby' => 0, 'timeapproved' => 0]);
             return null;
         }
-        // The account is closed, or has another parent's address by now. Staff decide.
-        if (family::address((int)$reward->userid) !== $reward->email) {
-            self::move($reward, ['approved'], 'review', ['flags' => implode(',', array_unique([...array_filter(explode(',', (string)$reward->flags)), 'changed'])), 'approvedby' => 0, 'timeapproved' => 0]);
+        if ($route === '' || !routes::get($route)->ready($reward->currency)) {
+            $wait('route', $now + 300);
             return null;
         }
         $month = self::month($now);
@@ -429,6 +435,21 @@ final class family_rewards {
     public static function found(int $id, string $txn): bool {
         global $DB;
         $done = preg_match('/^[\w-]{1,100}$/', $txn) === 1 && self::decide($id, ['unsure', 'pending'], 'sent', static fn(): array => ['txn' => $txn, 'timesent' => time(), 'timenext' => 0, 'problem' => null]);
+        if ($done) {
+            self::receipt($DB->get_record('local_ignite_refreward', ['id' => $id], '*', MUST_EXIST));
+        }
+        return $done;
+    }
+
+    /** Whether staff buy the gift cards themselves: they do while no provider is chosen. */
+    public static function by_hand(): bool {
+        return routes::current() === '';
+    }
+
+    /** Staff bought this one and sent it to the parent. It counts as spent, and the parent is told that it is on its way. */
+    public static function bought(int $id): bool {
+        global $DB;
+        $done = self::by_hand() && self::decide($id, ['approved'], 'sent', static fn(): array => ['route' => 'hand', 'timespent' => time(), 'timesent' => time(), 'timenext' => 0, 'problem' => null]);
         if ($done) {
             self::receipt($DB->get_record('local_ignite_refreward', ['id' => $id], '*', MUST_EXIST));
         }

@@ -19,11 +19,15 @@ export const HUB_WELCOME: { starter: string; audience: Audience; file: string }[
 ];
 
 /**
- * The emails of Ignite Family Referrals. The Hub sends them to a parent or guardian, who can ask for no more of them, so these keep
- * their unsubscribe link. The Ignite plugin (local_ignite, family_mail) decides who gets which.
+ * The emails of Ignite Family Referrals. The Hub sends them to a parent or guardian, or to a college student who takes part with their
+ * own address. They can ask for no more of them, so these keep their unsubscribe link. The Ignite plugin (local_ignite, family_mail)
+ * decides who gets which.
  */
 export const HUB_FAMILY: { starter: string; audience: Audience; file: string }[] = ['verify', 'welcome', 'access', 'milestone', 'claim', 'sent']
-  .map((kind) => ({ starter: `family-${kind}`, audience: 'parent', file: `moodle/local/ignite_emails/mail/family-${kind}.json` }));
+  .flatMap((kind) => [
+    { starter: `family-${kind}`, audience: 'parent' as const, file: `moodle/local/ignite_emails/mail/family-${kind}.json` },
+    { starter: `family-${kind}`, audience: 'student' as const, file: `moodle/local/ignite_emails/mail/family-${kind}-student.json` },
+  ]);
 
 /**
  * The reminder the Hub sends an hour after someone stopped halfway through signing up. It is no starter: finish-account.json is a

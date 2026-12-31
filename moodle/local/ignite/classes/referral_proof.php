@@ -24,7 +24,7 @@ final class referral_proof {
             return false;
         }
         $inviter = $DB->get_record('user', ['id' => $referral->inviterid]);
-        return $inviter && referrals::invites($inviter) && referrals::eligible($user) && !self::known($user) && !self::crowded($referral, $user);
+        return $inviter && referrals::eligible($inviter) && referrals::eligible($user) && !self::known($user) && !self::crowded($referral, $user);
     }
 
     /**

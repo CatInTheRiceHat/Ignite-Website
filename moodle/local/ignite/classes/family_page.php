@@ -7,12 +7,30 @@ defined('MOODLE_INTERNAL') || die();
 
 /**
  * What Ignite Family Referrals shows a parent. The numbers are the ones on the learner's own card, asked for at that moment.
- * Nothing here says who the friends are or anything about the learner's courses. A learner's first name is only used when one
- * parent has several children here and has to tell them apart.
+ * Nothing here says who the friends or the learner are, or anything about the learner's courses.
  */
 final class family_page {
     private static function say(string $key, $a = null): string {
         return get_string('family_' . $key, 'local_ignite', $a);
+    }
+
+    /** These name the parent's student or family. A college student who takes part themselves reads the one that ends in _own. */
+    private const OWN = ['title', 'lead', 'embers1', 'embersleft', 'fuseembers', 'everything', 'share', 'sharetext', 'link', 'studentembers', 'a_count', 'a_claim',
+        'q_embers', 'a_embers', 'join1', 'join_share', 'join_embers', 'adult', 'adulterror'];
+
+    /** @return string[] the words of the page itself that depend on who reads it, by name */
+    public static function words(?\stdClass $parent = null): array {
+        $own = $parent && self::own($parent);
+        $names = array_diff(self::OWN, ['embers1', 'embersleft', 'fuseembers', 'everything', 'studentembers']);
+        return array_combine($names, array_map(static fn(string $name): string => self::one($name, $own), $names));
+    }
+
+    private static function own(\stdClass $parent): bool {
+        return family::college((int)$parent->userid, $parent->email) !== '';
+    }
+
+    private static function one(string $key, bool $own, $a = null): string {
+        return self::say($own && in_array($key, self::OWN, true) ? $key . '_own' : $key, $a);
     }
 
     /** A short date the American way, such as 9/23/26. */
@@ -20,12 +38,11 @@ final class family_page {
         return $time > 0 ? (new \DateTime('@' . $time))->setTimezone(\core_date::get_user_timezone_object())->format('n/j/y') : '';
     }
 
-    /** @param int $which the child to show, counted from 1 in the order they signed up */
-    public static function data(\stdClass $parent, int $which): array {
+    public static function data(\stdClass $parent): array {
         global $DB;
-        $children = family::children($parent->email);
-        $which = isset($children[$which - 1]) ? $which : 1;
-        $userid = (int)$children[$which - 1]->userid;
+        $account = family::account($parent->email) ?? $parent;
+        $userid = (int)$account->userid;
+        $own = self::own($account);
         [$qualified, $pending] = referrals::numbers($userid);
         $offered = family_rewards::on() ? family_rewards::milestones() : [];
         $mine = $DB->get_records('local_ignite_refreward', ['userid' => $userid], 'friends');
@@ -39,43 +56,52 @@ final class family_page {
                 break;
             }
         }
-        $data = self::progress($qualified, $offered, $have) + self::fuse($qualified, $offered, $have) + ['qualified' => number_format($qualified), 'pending' => number_format($pending),
-            'link' => referrals::link(referrals::code($userid)), 'key' => 'family-' . substr(hash('sha256', referrals::code($userid)), 0, 12), 'form' => family_links::form(), 'url' => family_links::url(), 'child' => $which,
-            'milestones' => self::milestones($qualified, $offered, $have), 'mail' => (bool)$parent->mail] + self::cards($offered, $have);
-        if (count($children) > 1) {
-            $names = $DB->get_records_list('user', 'id', array_column($children, 'userid'), '', 'id, firstname');
-            foreach ($children as $i => $child) {
-                $data['children'][] = ['name' => \local_ignite_emails\mail::name((string)$names[$child->userid]->firstname) ?: self::say('student', $i + 1),
-                    'url' => (new \moodle_url(family_links::PAGE, ['child' => $i + 1]))->out(false), 'current' => $i + 1 === $which];
-            }
-        }
-        return $data;
+        return self::progress($qualified, $offered, $have, $own) + self::fuse($qualified, $offered, $have, $own) + ['qualified' => number_format($qualified), 'pending' => number_format($pending),
+            'link' => referrals::link(referrals::code($userid)), 'code' => referrals::code($userid), 'key' => 'family-' . substr(hash('sha256', referrals::code($userid)), 0, 12), 'form' => family_links::form(), 'url' => family_links::url(),
+            'milestones' => self::milestones($qualified, $offered, $have, $own || !family::siblings($userid) ? 'studentembers' : 'eachembers', $own), 'words' => self::words($account), 'mail' => (bool)$parent->mail] + self::cards($offered, $have);
     }
 
     /**
-     * The fuse, drawn by the script that draws the learner's, with a gift card on each bomb. Without gift cards the bombs are the
-     * learner's own, with Embers. They stand evenly apart, so how far it has burnt is counted in bombs, as in referrals::view().
+     * The fuse, drawn by the script that draws the learner's, with a gift card on each bomb, and under it the referrals it takes and
+     * what they come to together. Without gift cards the bombs are the learner's own, with Embers. They stand evenly apart, so how far it has burnt is counted in bombs, as in referrals::view().
      */
-    private static function fuse(int $count, array $offered, array $have): array {
-        $words = [];
-        foreach ($offered ? $offered + $have : referrals::MILESTONES as $friends => $one) {
-            $one = $offered ? (array)($have[$friends] ?? $one) : $one;
-            $words[$friends] = $offered ? family_rewards::money((int)$one['amount'], $one['currency']) : number_format($one);
+    private static function fuse(int $count, array $offered, array $have, bool $own): array {
+        $all = $offered ? $offered + $have : referrals::MILESTONES;
+        ksort($all);
+        $words = $totals = $currencies = [];
+        $sum = 0;
+        foreach ($all as $friends => $one) {
+            $one = $offered ? (array)($have[$friends] ?? $one) : ['amount' => $one, 'currency' => ''];
+            $say = static fn(int $amount): string => $offered ? family_rewards::money($amount, $one['currency']) : number_format($amount);
+            $words[$friends] = $say((int)$one['amount']);
+            // A gift card that was turned down is not part of what they get.
+            $sum += ($one['state'] ?? '') === 'rejected' ? 0 : (int)$one['amount'];
+            $totals[] = $say($sum);
+            $currencies[$one['currency']] = true;
         }
-        ksort($words);
+        // Dollars and euros have no sum.
+        $totals = count($currencies) > 1 ? [] : $totals;
         $burnt = $before = 0;
         foreach ($words as $friends => $word) {
             $burnt += $offered && isset($have[$friends]) ? 1 : max(0, min(1, ($count - $before) / ($friends - $before)));
             $before = $friends;
         }
-        $steps = array_map(number_format(...), array_keys($words));
-        $last = array_pop($steps);
-        return ['burnt' => round($burnt, 3), 'bombs' => count($words), 'marks' => implode(',', range(1, count($words))), 'labels' => implode('|', $words),
-            'legend' => self::say($offered ? ($steps ? 'fusegifts' : 'fusegift') : 'fuseembers', (object)['steps' => implode(', ', $steps), 'last' => $last])];
+        $bombs = count($words);
+        $legend = match (true) {
+            !$offered => self::one('fuseembers', $own, end($totals)),
+            $bombs === 1 => self::say('fusegift', number_format(array_key_last($words))),
+            !$totals => self::say('fusegifts'),
+            default => self::say('fusegiftstotal', end($totals)),
+        };
+        return ['burnt' => round($burnt, 3), 'bombs' => $bombs, 'marks' => implode(',', range(1, $bombs)), 'labels' => implode('|', $words),
+            'steps' => implode('|', array_map(static fn(int $friends): string => number_format($friends) . ' ' . self::say($friends === 1 ? 'referral' : 'referrals'), array_keys($words))),
+            'totals' => implode('|', array_map(static fn(string $total): string => self::say('fusesum', $total), $totals)),
+            // Up to five always fit on a computer's screen.
+            'legend' => $legend . ($bombs > 5 ? ' ' . self::say('fusescroll') : '')];
     }
 
     /** The big number and its words: to the next gift card or, without one, to the learner's next Embers. */
-    private static function progress(int $count, array $offered, array $have): array {
+    private static function progress(int $count, array $offered, array $have, bool $own): array {
         foreach ($offered as $friends => $one) {
             if ($friends > $count && !isset($have[$friends])) {
                 $left = $friends - $count;
@@ -88,14 +114,14 @@ final class family_page {
             if ($friends > $count) {
                 $left = $friends - $count;
                 return ['goal' => number_format($friends), 'count' => number_format($count),
-                    'message' => self::say($left === 1 ? 'embers1' : 'embersleft', (object)['left' => number_format($left), 'embers' => number_format($embers)])];
+                    'message' => self::one($left === 1 ? 'embers1' : 'embersleft', $own, (object)['left' => number_format($left), 'embers' => number_format($embers)])];
             }
         }
-        return ['goal' => '', 'count' => number_format($count), 'message' => self::say('everything')];
+        return ['goal' => '', 'count' => number_format($count), 'message' => self::one('everything', $own)];
     }
 
     /** Every milestone there is, the learner's Embers and the parent's gift card side by side. */
-    private static function milestones(int $count, array $offered, array $have): array {
+    private static function milestones(int $count, array $offered, array $have, string $embers, bool $own): array {
         $steps = array_unique([...array_keys(referrals::MILESTONES), ...array_keys($offered), ...array_keys($have)]);
         sort($steps);
         $rows = [];
@@ -104,7 +130,7 @@ final class family_page {
             $gift = isset($have[$friends]) ? ['amount' => (int)$have[$friends]->amount, 'currency' => $have[$friends]->currency] : ($offered[$friends] ?? null);
             $reached = $friends <= $count;
             $rows[] = ['friends' => number_format($friends), 'one' => $friends === 1, 'reached' => $reached,
-                'embers' => isset(referrals::MILESTONES[$friends]) ? number_format(referrals::MILESTONES[$friends]) : null,
+                'embers' => isset(referrals::MILESTONES[$friends]) ? self::one($embers, $own, number_format(referrals::MILESTONES[$friends])) : null,
                 'gift' => $gift ? family_rewards::money($gift['amount'], $gift['currency']) : null,
                 'state' => self::say($reached ? 'reached' : ($next ? 'later' : 'next'))];
             $next = $next || !$reached;
@@ -144,6 +170,6 @@ final class family_page {
     /** The claim page, for the link in the claim email. */
     public static function claim(\stdClass $reward, \stdClass $parent, string $token): array {
         return ['gift' => family_rewards::money((int)$reward->amount, $reward->currency), 'for' => self::friends((int)$reward->friends),
-            'email' => $parent->email, 'token' => $token, 'url' => family_links::url()];
+            'email' => $parent->email, 'token' => $token, 'url' => family_links::url(), 'words' => self::words($parent)];
     }
 }

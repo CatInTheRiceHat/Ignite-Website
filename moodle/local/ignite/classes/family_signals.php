@@ -12,7 +12,7 @@ defined('MOODLE_INTERNAL') || die();
  */
 final class family_signals {
     /** Each has a text, giftflag_ and its name. "changed" is added by family_rewards when the address changed after the claim. */
-    public const ALL = ['same', 'household', 'inbox', 'burst', 'network', 'moved', 'many', 'changed'];
+    public const ALL = ['college', 'grade', 'same', 'household', 'inbox', 'burst', 'network', 'moved', 'many', 'changed'];
     /** This many friends who qualified within an hour. */
     private const BURST = 5;
     /** This many friends on the learner's own internet address, if they are at least half of them. */
@@ -28,6 +28,7 @@ final class family_signals {
         $list = $DB->get_records_sql("SELECT r.id, r.timequalified, u.email, u.lastip FROM {local_ignite_referral} r JOIN {user} u ON u.id = r.userid
             WHERE r.inviterid = ? AND r.state = 'qualified' ORDER BY r.timequalified, r.id", [$userid], 0, $friends);
         $parent = referral_proof::mailbox($email);
+        $college = family::college($userid, $email) !== '';
         $own = referral_proof::mailbox($student->email);
         $inboxes = array_map(static fn(\stdClass $friend): string => referral_proof::mailbox($friend->email), $list);
         $times = array_map('intval', array_column($list, 'timequalified'));
@@ -37,8 +38,13 @@ final class family_signals {
             $burst = $burst || $times[$i] - $times[$i - self::BURST + 1] < HOURSECS;
         }
         $found = [
+            // They chose the grade themselves, so a person always looks before money goes out.
+            'college' => $college,
+            // The sign-up page asks a college student for no parent, so the grade may have been another one then.
+            'grade' => $college && $DB->record_exists_sql("SELECT 1 FROM {user_info_data} d JOIN {user_info_field} f ON f.id = d.fieldid
+                WHERE d.userid = ? AND f.shortname IN ('parentname', 'parentrelationship', 'parentemail', 'parentphone') AND " . $DB->sql_isnotempty('user_info_data', 'd.data', true, true), [$userid]),
             // The student could have opened the claim email themselves.
-            'same' => $parent === $own,
+            'same' => !$college && $parent === $own,
             'household' => (bool)array_intersect($inboxes, [$parent, $own]),
             'inbox' => count($inboxes) > count(array_unique($inboxes)),
             'burst' => $burst,

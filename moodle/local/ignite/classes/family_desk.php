@@ -45,9 +45,6 @@ final class family_desk {
 
     /** What stands in the way of a gift card going out, in words. */
     private static function warnings(): array {
-        if (!referrals::on()) {
-            return [self::say('warn_referrals')];
-        }
         if (!family::on()) {
             return [self::say('warn_off')];
         }
@@ -62,13 +59,14 @@ final class family_desk {
             $found[] = self::say('warn_test', get_string('giftroute_' . str_replace('-', '_', $route), 'local_ignite'));
         }
         $limits = family_rewards::limits();
-        foreach (array_unique(array_column(family_rewards::milestones(), 'currency')) as $currency) {
+        // The limits are for a provider. Staff who buy by hand see for themselves what they spend.
+        foreach ($route === '' ? [] : array_unique(array_column(family_rewards::milestones(), 'currency')) as $currency) {
             if (empty($limits[$currency])) {
                 $found[] = self::say('warn_limit', $currency);
             } else if ($limits[$currency] <= (family_rewards::spent(family_rewards::month(time()))[$currency] ?? 0)) {
                 $found[] = self::say('warn_reached', $currency);
             }
-            if ($route !== '' && !routes::get($route)->ready($currency)) {
+            if (!routes::get($route)->ready($currency)) {
                 $found[] = self::say('warn_ready', $currency);
             }
         }
@@ -100,27 +98,30 @@ final class family_desk {
     /** The gift cards, the ones that wait for staff first. */
     private static function rewards(string $view): array {
         global $DB;
-        [$in, $params] = $view === '' ? ['', []] : $DB->get_in_or_equal(self::VIEWS[$view]);
+        $hand = family_rewards::by_hand();
+        [$in, $params] = $view === '' ? ['', []] : $DB->get_in_or_equal([...self::VIEWS[$view], ...($hand && $view === 'review' ? ['approved'] : [])]);
         $rows = $DB->get_records_sql('SELECT w.*, u.firstname, u.lastname, u.deleted FROM {local_ignite_refreward} w LEFT JOIN {user} u ON u.id = w.userid ' .
-            ($in ? "WHERE w.state $in " : '') . "ORDER BY CASE WHEN w.state IN ('review', 'unsure', 'failed') THEN 0 ELSE 1 END, w.timemodified DESC, w.id DESC", $params, 0, self::PAGE);
+            ($in ? "WHERE w.state $in " : '') . "ORDER BY CASE WHEN w.state IN ('review', 'unsure', 'failed'" . ($hand ? ", 'approved'" : '') . ") THEN 0 ELSE 1 END, w.timemodified DESC, w.id DESC", $params, 0, self::PAGE);
         $list = [];
         foreach ($rows as $row) {
             $actions = match ($row->state) {
                 'review' => ['approve', 'reject'],
-                'approved' => ['reject'],
+                'approved' => $hand ? ['bought', 'reject'] : ['reject'],
                 'rejected' => $row->email || !$row->timeclaimed ? ['approve'] : [],
                 'failed' => $row->email ? ['retry', 'reject'] : ['reject'],
                 'pending', 'unsure' => ['look', 'lost'],
                 default => [],
             };
-            $list[] = ['id' => $row->id, 'gift' => family_rewards::money((int)$row->amount, $row->currency), 'friends' => number_format($row->friends),
-                'student' => self::student($row), 'email' => (string)($row->email ?? ($row->userid > 0 ? family::of((int)$row->userid)?->email : '')), 'state' => self::say('state_' . $row->state), 'attention' => in_array($row->state, ['review', 'unsure', 'failed'], true),
-                'flags' => family_signals::words(explode(',', (string)$row->flags)), 'problem' => self::problem((string)$row->problem),
+            $buy = $hand && $row->state === 'approved';
+            $gift = family_rewards::money((int)$row->amount, $row->currency);
+            $list[] = ['id' => $row->id, 'gift' => $gift, 'friends' => number_format($row->friends),
+                'student' => self::student($row), 'email' => (string)($row->email ?? ($row->userid > 0 ? family::of((int)$row->userid)?->email : '')), 'state' => self::say('state_' . ($buy ? 'buy' : $row->state)), 'attention' => $buy || in_array($row->state, ['review', 'unsure', 'failed'], true),
+                'grade' => self::grade((int)$row->userid, (string)$row->email), 'flags' => family_signals::words(explode(',', (string)$row->flags)), 'problem' => $buy ? '' : self::problem((string)$row->problem),
                 'claimed' => self::date((int)$row->timeclaimed), 'sent' => self::date((int)$row->timesent), 'route' => $row->route ? get_string('giftroute_' . str_replace('-', '_', $row->route), 'local_ignite') : '',
                 'txn' => (string)$row->txn, 'key' => (string)$row->requestkey,
                 'found' => in_array($row->state, ['pending', 'unsure'], true),
-                'actions' => array_map(static fn(string $do): array => ['do' => $do, 'label' => self::say('do_' . $do), 'main' => in_array($do, ['approve', 'retry'], true),
-                    'confirm' => in_array($do, ['approve', 'retry', 'lost', 'reject'], true) ? self::say('sure_' . $do) : null], $actions)];
+                'actions' => array_map(static fn(string $do): array => ['do' => $do, 'label' => self::say('do_' . $do), 'main' => in_array($do, ['approve', 'retry', 'bought'], true),
+                    'confirm' => in_array($do, ['approve', 'retry', 'lost', 'reject', 'bought'], true) ? self::say('sure_' . $do, ['gift' => $gift, 'email' => (string)$row->email]) : null], $actions)];
         }
         return $list;
     }
@@ -133,6 +134,13 @@ final class family_desk {
     private static function student(\stdClass $row): array {
         return $row->userid > 0 && $row->firstname !== null && !$row->deleted ? ['name' => trim($row->firstname . ' ' . $row->lastname),
             'url' => (new \moodle_url('/user/profile.php', ['id' => $row->userid]))->out(false)] : ['name' => self::say('erased'), 'url' => null];
+    }
+
+    /** A college student who takes part with their own address, and the grade they chose. Nothing for a parent's address. */
+    private static function grade(int $userid, string $email): string {
+        $email = $email === '' && $userid > 0 ? (string)family::of($userid)?->email : $email;
+        $grade = $userid > 0 ? family::college($userid, $email) : '';
+        return $grade === '' ? '' : self::say('college', $grade);
     }
 
     /** The parents who were asked, latest first, with what looks unusual about the family's friends. */
@@ -151,7 +159,7 @@ final class family_desk {
         foreach ($rows as $row) {
             [$qualified, $pending] = referrals::numbers((int)$row->userid);
             $current = family::current($row);
-            $list[] = ['id' => $row->id, 'student' => self::student($row), 'email' => $row->email, 'qualified' => number_format($qualified), 'pending' => number_format($pending),
+            $list[] = ['id' => $row->id, 'student' => self::student($row), 'email' => $row->email, 'grade' => self::grade((int)$row->userid, $row->email), 'qualified' => number_format($qualified), 'pending' => number_format($pending),
                 'state' => self::say(!$current ? 'p_old' : ($row->state === family::JOINED && !$row->mail ? 'p_quiet' : 'p_' . $row->state)),
                 'flags' => $qualified ? family_signals::words(family_signals::of((int)$row->userid, 0, $row->email)) : [],
                 'canresend' => $current && $row->state !== family::DECLINED, 'canrevoke' => $row->state === family::JOINED,
@@ -178,7 +186,7 @@ final class family_desk {
             family_mail::queue('access', $id);
             return 'sent';
         }
-        return family::ask($DB->get_record('user', ['id' => $parent->userid], '*', MUST_EXIST), true);
+        return family::ask($DB->get_record('user', ['id' => $parent->userid], '*', MUST_EXIST), true, $parent->email);
     }
 
     /** End every private link of this parent at once. They can ask for a new one on the page. */

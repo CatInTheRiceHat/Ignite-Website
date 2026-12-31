@@ -18,12 +18,14 @@ final class referral_signup {
     private const KEEP = 86400;
     /** The pages that make an account for the visitor in front of them. */
     private const SIGNUP = ['/login/signup.php', '/auth/oauth2/login.php'];
+    /** The sign-up form's question about who referred someone, by profile field short name. A six-digit code can be typed there. */
+    private const FIELD = 'referredby';
     /** Unknown codes from one internet address in an hour. A whole school can share one, so links that work are not counted. */
     private const TRIES = 60;
 
     /** A visitor opened an invite link. The first good code stays until it is used or its day is over. */
     public static function arrive(string $code): void {
-        if ($code === '' || !referrals::on() || referrals::inviter(self::code())) {
+        if ($code === '' || !referrals::running() || referrals::inviter(self::code())) {
             return;
         }
         $cache = \cache::make('local_ignite', 'referraltries');
@@ -65,16 +67,25 @@ final class referral_signup {
     /** Event: an account was made. Only one that a visitor just made for themselves can have been invited. */
     public static function created(\core\event\user_created $event): void {
         global $SCRIPT;
-        if (!isset($_COOKIE[self::COOKIE]) || !in_array($SCRIPT ?? '', self::SIGNUP, true) || (isloggedin() && !isguestuser())) {
+        if (!in_array($SCRIPT ?? '', self::SIGNUP, true) || (isloggedin() && !isguestuser())) {
             return;
         }
         $code = self::code();
         self::forget();
         try {
-            referrals::attribute((int)$event->objectid, $code);
+            // The link they opened comes first. Without one, the code they typed does the same.
+            $userid = (int)$event->objectid;
+            referrals::attribute($userid, $code) || referrals::attribute($userid, self::typed($userid));
         } catch (\Throwable $problem) {
             error_log('Ignite referrals: a sign-up went through without its invitation (' . get_class($problem) . ').');
         }
+    }
+
+    /** The six-digit code in a new account's answer about who referred them, or nothing. Most people type a name there. */
+    private static function typed(int $userid): string {
+        global $DB;
+        return referrals::running() ? referrals::six((string)$DB->get_field_sql('SELECT d.data FROM {user_info_data} d
+            JOIN {user_info_field} f ON f.id = d.fieldid WHERE f.shortname = ? AND d.userid = ?', [self::FIELD, $userid])) : '';
     }
 
     /** Hook: someone signed in. Whoever has an account is not a new friend, and a new one has been noted by now. */

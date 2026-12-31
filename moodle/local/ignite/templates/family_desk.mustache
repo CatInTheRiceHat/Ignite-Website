@@ -37,7 +37,7 @@
         {{#rewards}}
         <tr>
             <td><strong>{{gift}}</strong><br>{{#str}}familydesk_friends, local_ignite, {{friends}}{{/str}}</td>
-            <td>{{#student}}{{#url}}<a href="{{url}}" dir="auto">{{name}}</a>{{/url}}{{^url}}{{name}}{{/url}}{{/student}}{{#email}}<br>{{email}}{{/email}}</td>
+            <td>{{#student}}{{#url}}<a href="{{url}}" dir="auto">{{name}}</a>{{/url}}{{^url}}{{name}}{{/url}}{{/student}}{{#email}}<br>{{email}}{{/email}}{{#grade}}<br>{{grade}}{{/grade}}</td>
             <td>
                 {{#attention}}<strong>{{state}}</strong>{{/attention}}{{^attention}}{{state}}{{/attention}}
                 {{#claimed}}<br>{{#str}}familydesk_claimed, local_ignite, {{claimed}}{{/str}}{{/claimed}}
@@ -92,7 +92,7 @@
     <tbody>
         {{#families}}
         <tr>
-            <td>{{#student}}<a href="{{url}}" dir="auto">{{name}}</a>{{/student}}<br>{{email}}</td>
+            <td>{{#student}}<a href="{{url}}" dir="auto">{{name}}</a>{{/student}}<br>{{email}}{{#grade}}<br>{{grade}}{{/grade}}</td>
             <td>{{qualified}}</td>
             <td>{{pending}}</td>
             <td>{{state}}{{#flags.0}}<ul class="mb-0">{{#flags}}<li>{{.}}</li>{{/flags}}</ul>{{/flags.0}}</td>
