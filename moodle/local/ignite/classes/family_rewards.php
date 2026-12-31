@@ -153,18 +153,15 @@ final class family_rewards {
 
     // Claiming.
 
-    /** A parent pressed Claim on their page. This only sends them an email. Returns sent, wait or closed. */
-    public static function start(\stdClass $parent, int $friends): string {
+    /** A parent pressed Redeem on their page. This claims nothing yet: it gives the link to the page that asks them to confirm, or null. */
+    public static function start(\stdClass $parent, int $friends): ?string {
         global $DB;
         $reward = $DB->get_record('local_ignite_refreward', ['userid' => $parent->userid, 'friends' => $friends, 'state' => 'available']);
         if (!self::on() || !$reward || $parent->state !== family::JOINED || !family::current($parent)) {
-            return 'closed';
+            return null;
         }
-        if (family_links::busy((int)$parent->id, 'claim', (int)$reward->id)) {
-            return 'wait';
-        }
-        family_mail::queue('claim', (int)$parent->id, (int)$reward->id);
-        return 'sent';
+        family_links::end((int)$parent->id, 'claim', (int)$reward->id); // Only the last one counts.
+        return family_links::issue($parent, 'claim', (int)$reward->id);
     }
 
     /** The gift card a claim link is for, while it can still be claimed. */
@@ -175,8 +172,8 @@ final class family_rewards {
     }
 
     /**
-     * They opened the link in the claim email and pressed the button there. Opening it is not enough, and nor is the button
-     * without the box that says they are an adult and, for a parent, the parent or guardian. Returns claimed, adult, or gone.
+     * They pressed the button on the page that asks them to confirm. It takes the box that says they are an adult and, for a parent,
+     * the parent or guardian. Returns claimed, adult, or gone.
      */
     public static function claim(string $token, bool $adult): string {
         global $DB;

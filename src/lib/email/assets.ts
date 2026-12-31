@@ -75,6 +75,7 @@ export const BRAND_ASSETS: BrandAsset[] = [
   { id: 'banner-village', group: 'Email banners', label: 'Village', src: '/email/Village.jpg', alt: 'Ignite’s flame mascots in a storybook village of cottages.' },
   { id: 'banner-lanterns', group: 'Email banners', label: 'Lanterns', src: '/email/Lanterns.jpg', alt: 'Sol holding a glowing paper lantern on a hillside at night, with more lanterns in the sky.' },
   { id: 'banner-referrals', group: 'Email banners', label: 'Referrals', src: '/email/Referrals.jpg', alt: 'Three of Ignite’s flame mascots around a campfire on a hillside at sunset, one of them holding a letter.' },
+  { id: 'banner-referral-link', group: 'Email banners', label: 'Referral link', src: '/email/Referral Link.jpg', alt: 'Sol holding up a big sealed letter above a city at night.' },
   { id: 'banner-unsubscribe', group: 'Email banners', label: 'Unsubscribe', src: '/email/Unsubscribe.jpg', alt: 'Sol waving beside a snowy mailbox as a sealed letter flies off at sunset.' },
 
   scene('launch', 'Launch party', 'Sol bursting through confetti in a snowy holiday market, with fireworks overhead and other flame mascots celebrating.'),

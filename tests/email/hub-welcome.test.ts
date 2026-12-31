@@ -53,8 +53,8 @@ describe('the emails the Learning Hub sends by itself', () => {
 
   it.each(HUB_FAMILY)('$starter leaves only fields the Hub fills in, and keeps its unsubscribe link', ({ starter, audience }) => {
     const { subject, html, text, fallbacks } = buildHubEmail(starter, audience);
-    const link = { 'family-verify': 'confirm_link', 'family-claim': 'claim_link' }[starter] ?? 'progress_link';
-    const own = { 'family-welcome': ['first_name', 'referral_link', 'gift_milestones'], 'family-milestone': ['gift_reward', 'friend_count'], 'family-claim': ['gift_reward'], 'family-sent': ['gift_reward', 'gift_sender'] }[starter] ?? [];
+    const link = 'progress_link';
+    const own = { 'family-welcome': ['first_name', 'referral_link', 'gift_milestones'], 'family-milestone': ['gift_reward', 'friend_count'], 'family-sent': ['gift_reward', 'gift_sender'] }[starter] ?? [];
     expect(Object.keys(fallbacks).filter((key) => key !== 'student_name').sort()).toEqual([link, 'unsubscribe_link', ...own].sort());
     // One button, to the one private link this email is for.
     expect(html.match(/href="\{\{(\w+_link)\}\}"/g)?.filter((href) => !/unsubscribe|referral/.test(href)).every((href) => href.includes(link))).toBe(true);
@@ -80,8 +80,7 @@ describe('the emails the Learning Hub sends by itself', () => {
   });
 
   it('never says that a gift card is redeemed by opening an email', () => {
-    expect(buildHubEmail('family-claim', 'parent').text).toContain('Nothing is redeemed until you confirm.');
-    expect(buildHubEmail('family-milestone', 'parent').text).toContain('we’ll send you one more email');
+    expect(buildHubEmail('family-milestone', 'parent').text).toContain('Press Redeem on your page and tick the box to confirm.');
   });
 
   it('tells students and parents about safety', () => {

@@ -23,7 +23,7 @@ export const HUB_WELCOME: { starter: string; audience: Audience; file: string }[
  * own address. They can ask for no more of them, so these keep their unsubscribe link. The Ignite plugin (local_ignite, family_mail)
  * decides who gets which.
  */
-export const HUB_FAMILY: { starter: string; audience: Audience; file: string }[] = ['verify', 'welcome', 'access', 'milestone', 'claim', 'sent']
+export const HUB_FAMILY: { starter: string; audience: Audience; file: string }[] = ['welcome', 'access', 'milestone', 'sent']
   .flatMap((kind) => [
     { starter: `family-${kind}`, audience: 'parent' as const, file: `moodle/local/ignite_emails/mail/family-${kind}.json` },
     { starter: `family-${kind}`, audience: 'student' as const, file: `moodle/local/ignite_emails/mail/family-${kind}-student.json` },

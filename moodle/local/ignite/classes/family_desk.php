@@ -80,7 +80,7 @@ final class family_desk {
         $count = static fn(array $of): string => number_format(array_sum(array_intersect_key($states, array_flip($of))));
         $parents = $DB->get_records_sql_menu('SELECT state, COUNT(1) FROM {local_ignite_refparent} GROUP BY state');
         $rows = ['qualified' => number_format($totals['qualified']), 'pending' => number_format($totals['pending']),
-            'joined' => number_format($parents[family::JOINED] ?? 0), 'asked' => number_format($parents[family::ASKED] ?? 0),
+            'joined' => number_format($parents[family::JOINED] ?? 0),
             'available' => $count(['available']), 'processing' => $count(family_rewards::PROCESSING), 'fulfilled' => $count(['sent']), 'failed' => $count(['failed']),
             'month' => self::money(family_rewards::spent(family_rewards::month(time()))), 'spent' => self::money(family_rewards::sums(family_rewards::SPENT)),
             'owed' => self::money(family_rewards::sums(family_rewards::OWED))];
@@ -143,7 +143,7 @@ final class family_desk {
         return $grade === '' ? '' : self::say('college', $grade);
     }
 
-    /** The parents who were asked, latest first, with what looks unusual about the family's friends. */
+    /** The parents who take part, latest first, with what looks unusual about the family's friends. */
     private static function families(string $search): array {
         global $DB;
         $where = '';
@@ -160,17 +160,16 @@ final class family_desk {
             [$qualified, $pending] = referrals::numbers((int)$row->userid);
             $current = family::current($row);
             $list[] = ['id' => $row->id, 'student' => self::student($row), 'email' => $row->email, 'grade' => self::grade((int)$row->userid, $row->email), 'qualified' => number_format($qualified), 'pending' => number_format($pending),
-                'state' => self::say(!$current ? 'p_old' : ($row->state === family::JOINED && !$row->mail ? 'p_quiet' : 'p_' . $row->state)),
+                'state' => self::say(!$current ? 'p_old' : ($row->state === family::JOINED && !$row->mail ? 'p_quiet' : 'p_joined')),
                 'flags' => $qualified ? family_signals::words(family_signals::of((int)$row->userid, 0, $row->email)) : [],
-                'canresend' => $current && $row->state !== family::DECLINED, 'canrevoke' => $row->state === family::JOINED,
-                'resend' => self::say($row->state === family::JOINED ? 'do_resend' : 'do_askagain')];
+                'canresend' => $current, 'canrevoke' => $row->state === family::JOINED, 'resend' => self::say('do_resend')];
         }
         return $list;
     }
 
     // What staff can do.
 
-    /** Send a parent their private link again, or ask them again if they have not answered. Returns what happened, for a message. */
+    /** Send a parent their private link again. Returns what happened, for a message. */
     public static function resend(int $id): string {
         global $DB;
         access::administrator();
@@ -180,13 +179,13 @@ final class family_desk {
             return 'off';
         }
         if ($parent->state === family::JOINED) {
-            if (family_links::busy($id, 'view')) {
+            if (family_links::busy($id)) {
                 return 'wait';
             }
             family_mail::queue('access', $id);
             return 'sent';
         }
-        return family::ask($DB->get_record('user', ['id' => $parent->userid], '*', MUST_EXIST), true, $parent->email);
+        return family::ask($DB->get_record('user', ['id' => $parent->userid], '*', MUST_EXIST), $parent->email);
     }
 
     /** End every private link of this parent at once. They can ask for a new one on the page. */

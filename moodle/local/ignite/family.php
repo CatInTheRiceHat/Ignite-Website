@@ -59,14 +59,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         $go(['said' => 'asked']);
     }
-    if ($do === 'join') {
-        $row = family::on() ? family_links::read($token('key'), 'verify') : null;
-        if (!$row) {
-            $go(['said' => 'expired']);
-        }
-        $open(family::join($row->parent));
-        $go(['said' => 'joined']);
-    }
     if ($do === 'claim') {
         $row = family_links::read($token('claim'), 'claim');
         $result = family::on() ? family_rewards::claim($token('claim'), (bool)optional_param('adult', 0, PARAM_BOOL)) : 'gone';
@@ -98,7 +90,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             family_links::remember('');
             $go(['said' => 'left']);
         }
-        $go(['said' => 'claim' . family_rewards::start(family::account($parent->email) ?? $parent, optional_param('friends', 0, PARAM_INT))]);
+        $claim = family_rewards::start(family::account($parent->email) ?? $parent, optional_param('friends', 0, PARAM_INT));
+        $go($claim === null ? ['said' => 'claimclosed'] : ['claim' => $claim]);
     }
 }
 
@@ -119,8 +112,7 @@ if (($stop = $token('stop')) !== '') {
         family_links::remember($key);
         $go();
     }
-    $row = family_links::read($key, 'verify');
-    $page += $row ? ['join' => ['token' => $key, 'email' => $row->parent->email, 'gifts' => family_rewards::on() && family_rewards::milestones(), 'words' => family_page::words($row->parent)]] : ['ask' => ['expired' => true]];
+    $page += ['ask' => ['expired' => true]];
 } else if ($said === 'gone') {
     $page += ['gone' => true];
 } else if (in_array($said, ['asked', 'left'], true)) {
@@ -133,8 +125,8 @@ if (($stop = $token('stop')) !== '') {
         echo $OUTPUT->render_from_template('local_ignite/family_now', $data) . $OUTPUT->render_from_template('local_ignite/family_milestones', $data);
         exit;
     }
-    $good = ['joined', 'claimed', 'claimsent', 'resumed'];
-    $bad = ['claimwait', 'claimclosed', 'stopped', 'expired'];
+    $good = ['claimed', 'resumed'];
+    $bad = ['claimclosed', 'stopped', 'expired'];
     $page += ['view' => $data + (in_array($said, [...$good, ...$bad], true) ? ['said' => get_string('family_said_' . $said, 'local_ignite'), 'good' => in_array($said, $good, true)] : [])];
 } else {
     $status = optional_param('live', 0, PARAM_BOOL) ? 403 : 200;

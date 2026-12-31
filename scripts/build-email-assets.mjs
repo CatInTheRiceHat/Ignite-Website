@@ -70,7 +70,9 @@ const banners = [
   ['backgrounds/Donation.jpg', 'Donation.jpg', 0.195],
   ['backgrounds/Practical Learning.jpg', 'Village.jpg', 0.4],
   ['backgrounds/Thank You.jpg', 'Lanterns.jpg', 0.4],
-  ['backgrounds/Referrals.jpg', 'Referrals.jpg', 0], // Flatter than a banner already, so its right side is kept, where the campfire is.
+  // These two are flatter than a banner already, so their right side is kept, where the campfire and the letter are.
+  ['backgrounds/Referrals.jpg', 'Referrals.jpg', 0],
+  ['backgrounds/Referral Link.jpg', 'Referral Link.jpg', 0],
 ];
 
 const cutouts = [

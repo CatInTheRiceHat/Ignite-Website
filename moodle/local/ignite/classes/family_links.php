@@ -9,14 +9,15 @@ defined('MOODLE_INTERNAL') || die();
  * The private links a parent or guardian gets by email. Each is 256 random bits that say nothing about anybody, only its
  * fingerprint is kept, and it runs out. These have nothing to do with the public invite link, which is referrals::link().
  *
- * What a link is for is part of it: the one to the page of the family's referrals cannot claim a gift card.
+ * What a link is for is part of it: the one to the page of the family's referrals cannot claim a gift card. The one that can is
+ * made when they press Redeem there, and is never in an email.
  */
 final class family_links {
     public const PAGE = '/local/ignite/family.php';
     /** How long each kind lasts. "stop" is the unsubscribe link, which has to go on working in an old email. */
-    private const LAST = ['verify' => 7 * DAYSECS, 'view' => 30 * DAYSECS, 'claim' => HOURSECS, 'stop' => 400 * DAYSECS];
-    /** At most this many links of a kind for one parent in an hour, whoever asks. Every email has one to the page in it, so those are more. */
-    private const HOURLY = ['verify' => 3, 'view' => 6, 'claim' => 3];
+    private const LAST = ['view' => 30 * DAYSECS, 'claim' => HOURSECS, 'stop' => 400 * DAYSECS];
+    /** At most this many links to the page for one parent in an hour, whoever asks. */
+    private const HOURLY = 6;
     /** From one internet address this many can be asked for in an hour. A school or a library shares one. */
     private const TRIES = 20;
     private const COOKIE = 'IgniteFamily';
@@ -34,11 +35,11 @@ final class family_links {
         return hash('sha256', $token);
     }
 
-    /** Whether this parent has had as many of these links as they can have in an hour. */
-    public static function busy(int $parentid, string $purpose, int $rewardid = 0): bool {
+    /** Whether this parent has had as many links to the page as they can have in an hour. */
+    public static function busy(int $parentid): bool {
         global $DB;
-        return $DB->count_records_select('local_ignite_reftoken', 'parentid = ? AND purpose = ? AND rewardid = ? AND timecreated > ?',
-            [$parentid, $purpose, $rewardid, time() - HOURSECS]) >= self::HOURLY[$purpose];
+        return $DB->count_records_select('local_ignite_reftoken', 'parentid = ? AND purpose = ? AND timecreated > ?',
+            [$parentid, 'view', time() - HOURSECS]) >= self::HOURLY;
     }
 
     /** Whether this internet address may ask for one more link. It is told nothing either way. */

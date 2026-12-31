@@ -6,21 +6,19 @@ namespace local_ignite;
 defined('MOODLE_INTERNAL') || die();
 
 /**
- * The six emails of Ignite Family Referrals. Their words are drawn from Email Studio's starters into the emails plugin (see
+ * The four emails of Ignite Family Referrals. Their words are drawn from Email Studio's starters into the emails plugin (see
  * \local_ignite_emails\mail::family). This decides who gets which, and makes the link that goes into it.
  *
  * They go out from a task a minute later, never from a page: a page would have to wait for the mail server, and how long it took
  * would tell whether an address is known here.
  *
- *   verify     asks a parent whether they want to take part, when it was not them who asked for the page
- *   welcome    after they said yes or typed their address on the page: how it works, and the link to share
+ *   welcome    the first one, once: how it works, the link to share and their private link
  *   access     a fresh private link they asked for
  *   milestone  a gift card is waiting. There is no email for each single friend
- *   claim      proves once more that the address is theirs, for one gift card
  *   sent       the gift card is on its way
  */
 final class family_mail {
-    /** An email that staff or a parent asked for goes out even after they said "no more emails". These wait for a yes. */
+    /** An email that staff or a parent asked for goes out even after they said "no more emails". These do not. */
     private const NEWS = ['welcome', 'milestone'];
 
     public static function queue(string $kind, int $parentid, int $rewardid = 0): void {
@@ -60,15 +58,9 @@ final class family_mail {
         // A college student who takes part themselves gets the same emails, worded for them.
         $own = family::college((int)$parent->userid, $parent->email) !== '';
         $values = ['student_name' => $sender::name((string)$student->firstname)];
-        $purpose = ['verify' => 'verify', 'claim' => 'claim'][$kind] ?? 'view';
         // Marked before it goes, so that a crash can lose one but never send it twice. Unmarked if the mail server refuses it.
         $mark = null;
         switch ($kind) {
-            case 'verify':
-                if ($parent->state === family::JOINED) {
-                    return;
-                }
-                break;
             case 'welcome':
                 if ($parent->timewelcomed) {
                     return;
@@ -85,26 +77,21 @@ final class family_mail {
                 $mark = ['local_ignite_refreward', 'timenotified', array_map('intval', array_keys($new))];
                 $values += ['gift_reward' => self::phrase($new), 'friend_count' => (string)referrals::numbers((int)$parent->userid)[0]];
                 break;
-            case 'claim':
             case 'sent':
-                $reward = $DB->get_record('local_ignite_refreward', ['id' => $rewardid, 'userid' => $parent->userid, 'state' => $kind === 'claim' ? 'available' : 'sent']);
-                if (!$reward || ($kind === 'claim' ? !family_rewards::on() : (int)$reward->timemailed)) {
+                $reward = $DB->get_record('local_ignite_refreward', ['id' => $rewardid, 'userid' => $parent->userid, 'state' => 'sent']);
+                if (!$reward || (int)$reward->timemailed) {
                     return;
                 }
-                $values += ['gift_reward' => self::phrase([$reward])];
-                if ($kind === 'sent') {
-                    $mark = ['local_ignite_refreward', 'timemailed', [$rewardid]];
-                    $values += ['gift_sender' => giftcards\routes::get((string)$reward->route)?->sender() ?? ''];
-                }
+                $mark = ['local_ignite_refreward', 'timemailed', [$rewardid]];
+                $values += ['gift_reward' => self::phrase([$reward]), 'gift_sender' => giftcards\routes::get((string)$reward->route)?->sender() ?? ''];
                 break;
         }
-        if (in_array($kind, ['verify', 'access', 'claim'], true) && family_links::busy((int)$parent->id, $purpose, $kind === 'claim' ? $rewardid : 0)) {
+        if ($kind === 'access' && family_links::busy((int)$parent->id)) {
             return;
         }
-        $link = family_links::issue($parent, $purpose, $kind === 'claim' ? $rewardid : 0);
+        $link = family_links::issue($parent, 'view');
         $stop = family_links::issue($parent, 'stop');
-        $name = ['verify' => 'confirm_link', 'claim' => 'claim_link'][$kind] ?? 'progress_link';
-        $values[$name] = family_links::url($kind === 'claim' ? 'claim' : 'key', $link);
+        $values['progress_link'] = family_links::url('key', $link);
         self::mark($mark, time());
         $sent = false;
         try {

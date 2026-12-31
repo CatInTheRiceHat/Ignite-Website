@@ -46,7 +46,6 @@ const REASON = {
 /** What inviting new students earns, from the same list as the Referrals page. */
 const REFERRAL_REWARDS = `You get a $${REFERRAL_MILESTONES[0].gift} gift card after ${REFERRAL_MILESTONES[0].students} new students join, and another at every milestone after that, up to $${REFERRAL_MOST.toLocaleString('en-US')} in total.`;
 /** Sol with a letter, for the emails that are only about a link. */
-const letter = () => make('image', { src: '/email/sol/confirmation-email.png', alt: '', width: 110, align: 'center', paddingBottom: 0 });
 
 interface Starter {
   id: string;
@@ -334,32 +333,6 @@ const starters: Starter[] = [
   },
   // Ignite Family Referrals: the Hub sends these six by itself, to a parent or guardian. Each private link is one person's own.
   {
-    id: 'family-verify',
-    name: 'Family referrals: join',
-    description: 'Asks a parent or guardian whether they want to take part, when staff invite them. Whoever types their address on the page gets the welcome instead.',
-    category: 'Account',
-    audience: 'both',
-    subject: 'Would you like to join Ignite Referrals?',
-    preheader: 'Get your own link to share, and see how many students join.',
-    parentSubject: 'Would you like to join Ignite Family Referrals?',
-    parentPreheader: 'Share one link with {{student_name}} and follow along together.',
-    replyTo: ORGANIZATION.contactEmail,
-    blocks: [
-      logo(),
-      banner('/email/Village.jpg'),
-      title('Share Ignite Together'),
-      only('parent', text('{{student_name|Your student}} uses Ignite, a free place to learn new skills, and has a link for inviting new students. As a parent or guardian, you can share the same link and see how many have joined.')),
-      only('student', text('You can invite other students to Ignite, a free place to learn new skills. You get your own link to share, and a private page that shows how many have joined.')),
-      only('parent', text('You don’t need an account. Just confirm that this is your email address.')),
-      only('student', text('Just confirm that this is your email address.')),
-      button('Confirm My Email', '{{confirm_link}}'),
-      text('This link works for 7 days. If you don’t want to join, you don’t have to do anything.'),
-      end(),
-      only('parent', footer(REASON.family)),
-      only('student', footer(REASON.learning)),
-    ],
-  },
-  {
     id: 'family-welcome',
     name: 'Family referrals: welcome',
     description: 'What everyone gets first after typing their address on the page: how it works, and the link to share.',
@@ -404,7 +377,7 @@ const starters: Starter[] = [
     replyTo: ORGANIZATION.contactEmail,
     blocks: [
       logo(),
-      letter(),
+      banner('/email/Referral Link.jpg'),
       title('Here’s Your Link'),
       only('parent', text('This button opens your family’s private referral page. It works for 30 days, and you can ask for a new one anytime.')),
       only('student', text('This button opens your private referral page. It works for 30 days, and you can ask for a new one anytime.')),
@@ -433,30 +406,7 @@ const starters: Starter[] = [
       only('parent', text('Your family now has <strong>{{friend_count}} qualified referrals</strong>, so your <strong>{{gift_reward}}</strong> is ready to redeem. {{student_name|Your student}} has their Embers already.')),
       only('student', text('You now have <strong>{{friend_count}} qualified referrals</strong>, so your <strong>{{gift_reward}}</strong> is ready to redeem. You have your Embers already.')),
       button('See My Rewards', '{{progress_link}}'),
-      text('Press Redeem on your page, and we’ll send you one more email to make sure it’s you.'),
-      end(),
-      only('parent', footer(REASON.family)),
-      only('student', footer(REASON.learning)),
-    ],
-  },
-  {
-    id: 'family-claim',
-    name: 'Family referrals: confirm a gift card',
-    description: 'Checks once more that the address is theirs before a gift card is redeemed.',
-    category: 'Account',
-    audience: 'both',
-    subject: 'Confirm your {{gift_reward}}',
-    preheader: 'One more step. This link works for one hour.',
-    replyTo: ORGANIZATION.contactEmail,
-    blocks: [
-      logo(),
-      letter(),
-      title('Is This You?'),
-      only('parent', text('Someone asked to redeem your family’s <strong>{{gift_reward}}</strong>. If it was you, press the button and confirm on the page that opens.')),
-      only('student', text('Someone asked to redeem your <strong>{{gift_reward}}</strong>. If it was you, press the button and confirm on the page that opens.')),
-      button('Review My Gift Card', '{{claim_link}}'),
-      text('This link works once, for one hour. Nothing is redeemed until you confirm.'),
-      text(`Wasn’t you? You can ignore this email, or tell us at ${CONTACT}.`),
+      text('Press Redeem on your page and tick the box to confirm. The gift card then goes to this email address.'),
       end(),
       only('parent', footer(REASON.family)),
       only('student', footer(REASON.learning)),
@@ -525,6 +475,6 @@ function build(starter: Starter): EmailTemplate {
 }
 
 /** Starters that have been taken out. A copy saved in a browser before then is dropped when it is next read. */
-export const RETIRED_STARTER_IDS: readonly string[] = ['weekly-progress', 'campfire-recap', 'application-confirmation', 'course-enrollment'];
+export const RETIRED_STARTER_IDS: readonly string[] = ['weekly-progress', 'campfire-recap', 'application-confirmation', 'course-enrollment', 'family-verify', 'family-claim'];
 
 export const STARTER_TEMPLATES: EmailTemplate[] = starters.map(build);

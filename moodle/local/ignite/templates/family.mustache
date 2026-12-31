@@ -69,23 +69,6 @@
         </form>
     </section>
 {{/view}}
-{{#join}}
-    <section class="card one">
-        <img src="{{sol}}" alt="" width="844" height="582">
-        <h1>{{words.title}}</h1>
-        <p>{{words.join1}}</p>
-        <ol class="steps">
-            <li>{{words.join_share}}</li>
-            <li>{{words.join_embers}}</li>
-            {{#gifts}}<li>{{#str}}family_join_gifts, local_ignite{{/str}}</li>{{/gifts}}
-        </ol>
-        <form method="post" action="{{url}}">
-            <input type="hidden" name="key" value="{{token}}">
-            <button type="submit" class="button" name="do" value="join">{{#str}}family_joinbutton, local_ignite{{/str}}</button>
-        </form>
-        <p class="small">{{#str}}family_join2, local_ignite, {{email}}{{/str}}</p>
-    </section>
-{{/join}}
 {{#claim}}
     <section class="card one">
         <img src="{{letter}}" alt="" class="is-letter" width="480" height="596">

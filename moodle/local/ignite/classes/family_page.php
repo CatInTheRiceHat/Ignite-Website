@@ -16,7 +16,7 @@ final class family_page {
 
     /** These name the parent's student or family. A college student who takes part themselves reads the one that ends in _own. */
     private const OWN = ['title', 'lead', 'embers1', 'embersleft', 'fuseembers', 'everything', 'share', 'sharetext', 'link', 'studentembers', 'a_count', 'a_claim',
-        'q_embers', 'a_embers', 'join1', 'join_share', 'join_embers', 'adult', 'adulterror'];
+        'q_embers', 'a_embers', 'adult', 'adulterror'];
 
     /** @return string[] the words of the page itself that depend on who reads it, by name */
     public static function words(?\stdClass $parent = null): array {

@@ -22,14 +22,15 @@ const memory = (initial: Record<string, string> = {}) => {
 };
 
 describe('starter templates', () => {
-  it('ships sixteen starter emails, each with a subject, preview text and footer', () => {
+  it('ships fourteen starter emails, each with a subject, preview text and footer', () => {
     expect(STARTER_TEMPLATES.map((template) => template.id)).toEqual([
       'holiday-launch', 'referral-announcement', 'student-onboarding', 'parent-onboarding', 'application-reminder-1', 'application-reminder-2',
       'course-opening', 'course-completion', 'gift-code',
-      'family-verify', 'family-welcome', 'family-access', 'family-milestone', 'family-claim', 'family-sent', 'unsubscribe-confirmation',
+      'family-welcome', 'family-access', 'family-milestone', 'family-sent', 'unsubscribe-confirmation',
     ]);
-    // The weekly progress update, the monthly Campfire recap, and the application and enrollment confirmations were taken out.
-    expect(RETIRED_STARTER_IDS).toEqual(['weekly-progress', 'campfire-recap', 'application-confirmation', 'course-enrollment']);
+    // The weekly progress update, the monthly Campfire recap, the application and enrollment confirmations, and the two
+    // referral emails that only asked for a confirmation were taken out.
+    expect(RETIRED_STARTER_IDS).toEqual(['weekly-progress', 'campfire-recap', 'application-confirmation', 'course-enrollment', 'family-verify', 'family-claim']);
     for (const template of STARTER_TEMPLATES) {
       expect(template.subject.trim(), template.id).not.toBe('');
       expect(template.preheader.trim(), template.id).not.toBe('');
@@ -311,13 +312,13 @@ describe('template storage', () => {
     expect(copy.blocks.map((entry) => entry.id)).not.toEqual(reloaded.blocks.map((entry) => entry.id));
     expect(duplicateTemplate(copy, [copy.name]).name).toBe('Holiday launch announcement copy 2');
     await store.save(copy);
-    expect(await store.list()).toHaveLength(17);
+    expect(await store.list()).toHaveLength(15);
 
     await store.remove('unsubscribe-confirmation');
     await store.remove(copy.id);
-    expect(await store.list()).toHaveLength(15);
+    expect(await store.list()).toHaveLength(13);
     const restored = await store.restoreStarters();
-    expect(restored).toHaveLength(16);
+    expect(restored).toHaveLength(14);
     // Restoring puts back what was deleted and leaves edited starters alone.
     expect(restored.find((template) => template.id === 'holiday-launch')!.subject).toBe('A new subject');
   });
@@ -330,7 +331,7 @@ describe('template storage', () => {
   });
 
   it('opens unreadable or older saved data without losing it', async () => {
-    expect(await createLocalTemplateStore(memory({ [TEMPLATE_STORAGE_KEY]: '{not json' })).list()).toHaveLength(16);
+    expect(await createLocalTemplateStore(memory({ [TEMPLATE_STORAGE_KEY]: '{not json' })).list()).toHaveLength(14);
     const old = { ...createTemplate('Old'), blocks: [{ id: 'c1', type: 'course', title: 'Algebra' }, { id: 'x1', type: 'hologram' }] };
     const [opened] = await createLocalTemplateStore(memory({ [TEMPLATE_STORAGE_KEY]: JSON.stringify({ version: 1, templates: [old] }) })).list();
     expect(opened.blocks).toHaveLength(1);

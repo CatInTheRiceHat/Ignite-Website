@@ -21,12 +21,9 @@ defined('MOODLE_INTERNAL') || die();
 final class family {
     /** The parent or guardian's address, by profile field short name. It comes from the sign-up page. */
     private const FIELD = 'parentemail';
+    /** Only until the welcome is on its way, a moment later. */
     public const ASKED = 'asked';
     public const JOINED = 'joined';
-    public const DECLINED = 'declined';
-    /** A learner can have the same address asked this often, and not twice in a day. */
-    private const ASKS = 3;
-    private const PAUSE = DAYSECS;
     /** With emails to parents going out by themselves: this many in a run of the task, which runs every minute. */
     private const AT_ONCE = 2;
     /** How many brothers and sisters get the same Embers as the learner a parent's account began with. */
@@ -181,10 +178,10 @@ final class family {
     }
 
     /**
-     * Ask a learner's parent or guardian whether they want to take part. The learner, the task or staff can do this, and staff can
-     * say which address. Returns what happened: sent, or why not (off, address, joined, declined, enough or wait).
+     * Send a learner's parent or guardian the welcome, with their link. The learner, the task or staff can do this, and staff can say
+     * which address. Returns what happened: sent, or why not (off, address, joined or declined).
      */
-    public static function ask(\stdClass $student, bool $staff = false, string $email = ''): string {
+    public static function ask(\stdClass $student, string $email = ''): string {
         if (!self::on() || !referrals::eligible($student)) {
             return 'off';
         }
@@ -192,24 +189,15 @@ final class family {
         if ($email === '') {
             return 'address';
         }
-        return access::locked('family:' . sha1($email), static function() use ($student, $staff, $email): string {
-            if (self::quiet($email)) {
-                return 'declined'; // Only they can change that, on the page itself.
-            }
-            $row = self::row((int)$student->id, $email);
-            if ($row->state === self::JOINED) {
-                return 'joined';
-            }
-            if (!$staff && $row->asks >= self::ASKS) {
-                return 'enough';
-            }
-            if ($row->timeasked > time() - ($staff ? 60 : self::PAUSE)) {
-                return 'wait';
-            }
-            self::change($row, ['asks' => $row->asks + 1, 'timeasked' => time()]);
-            family_mail::queue('verify', (int)$row->id);
-            return 'sent';
-        });
+        $row = access::locked('family:' . sha1($email), static fn(): ?\stdClass => self::quiet($email) ? null : self::row((int)$student->id, $email));
+        if (!$row) {
+            return 'declined'; // Only they can change that, on the page itself.
+        }
+        if ($row->state === self::JOINED) {
+            return 'joined';
+        }
+        self::join($row);
+        return 'sent';
     }
 
     /**
@@ -228,25 +216,28 @@ final class family {
         if (!$row) {
             return;
         }
-        if ($row->state !== self::JOINED && !self::quiet($email)) {
-            // Typing the address is their yes. The welcome goes to that address only, so nobody else can open the page with it.
-            self::join($row);
-            return;
+        if ($row->state !== self::JOINED) {
+            // Typing the address is enough: the email goes to that address only, so nobody else can open the page with it. Somebody
+            // else may have typed it, though, so whoever asked for no more emails gets this one link and nothing after it.
+            $quiet = self::quiet($email);
+            $row = self::join($row, !$quiet);
+            if (!$quiet) {
+                return; // The welcome is on its way, with their link.
+            }
         }
-        // Whoever asked for no more emails is asked first, because somebody else may have typed their address.
-        family_mail::send($row->state === self::JOINED ? 'access' : 'verify', $row);
+        family_mail::send('access', $row);
     }
 
-    /** They said yes: they typed their address on the page, or pressed the button behind the link of an invitation. Returns their account's row. */
-    public static function join(\stdClass $parent): \stdClass {
+    /** From now on this address takes part, and gets the welcome unless it wants no emails. Returns the row of its account. */
+    public static function join(\stdClass $parent, bool $mail = true): \stdClass {
         global $DB;
-        $row = access::locked('family:' . sha1($parent->email), static function() use ($DB, $parent): \stdClass {
+        $row = access::locked('family:' . sha1($parent->email), static function() use ($DB, $parent, $mail): \stdClass {
             $row = self::account($parent->email) ?? $parent;
-            self::change($row, ['state' => self::JOINED, 'mail' => 1, 'timejoined' => (int)$row->timejoined ?: time()]);
-            family_links::end((int)$row->id, 'verify');
-            family_links::end((int)$parent->id, 'verify');
-            // Older rows of this address, for children who have another one by now, only have their emails switched on again.
-            $DB->set_field('local_ignite_refparent', 'mail', 1, ['email' => $parent->email]);
+            self::change($row, ['state' => self::JOINED, 'mail' => (int)$mail, 'timejoined' => (int)$row->timejoined ?: time()]);
+            if ($mail) {
+                // Older rows of this address, for children who have another one by now, only have their emails switched on again.
+                $DB->set_field('local_ignite_refparent', 'mail', 1, ['email' => $parent->email]);
+            }
             return $row;
         });
         family_mail::queue('welcome', (int)$row->id);
@@ -254,12 +245,11 @@ final class family {
         return $row;
     }
 
-    /** No more emails to this address, but for a link they ask for and a gift card they claim. Whoever had not said yes has said no. */
+    /** No more emails to this address, but for a link they ask for and a gift card they claim. */
     public static function stop(string $email): void {
         global $DB;
         access::locked('family:' . sha1($email), static function() use ($DB, $email): void {
-            $DB->execute('UPDATE {local_ignite_refparent} SET mail = 0, state = CASE WHEN state = ? THEN ? ELSE state END, timemodified = ? WHERE email = ?',
-                [self::ASKED, self::DECLINED, time(), $email]);
+            $DB->execute('UPDATE {local_ignite_refparent} SET mail = 0, timemodified = ? WHERE email = ?', [time(), $email]);
         });
     }
 
@@ -309,8 +299,6 @@ final class family {
         $state = match (true) {
             $row && $row->state === self::JOINED => 'joined',
             self::quiet($email) => 'declined',
-            $row && $row->asks >= self::ASKS => 'enough',
-            $row && $row->timeasked > time() - self::PAUSE => 'sent',
             default => 'ask',
         };
         return ['text' => $say($state, $masked), 'ask' => $state !== 'ask' ? null : ['url' => (new \moodle_url('/local/ignite/familyinvite.php'))->out(false), 'sesskey' => sesskey()]];
