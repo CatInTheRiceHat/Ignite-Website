@@ -26,7 +26,7 @@ if (data_submitted()) {
     };
     if ($do === 'save') {
         $switches = [];
-        foreach (['familyreferrals', 'giftcards', 'giftreview', 'familyauto'] as $name) {
+        foreach (['familyreferrals', 'familyopen', 'giftcards', 'giftreview', 'familyauto'] as $name) {
             $switches[$name] = optional_param($name, 0, PARAM_BOOL);
         }
         $columns = ['friends' => PARAM_RAW_TRIMMED, 'amount' => PARAM_RAW_TRIMMED, 'currency' => PARAM_ALPHA, 'on' => PARAM_BOOL];

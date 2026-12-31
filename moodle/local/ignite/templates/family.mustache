@@ -11,7 +11,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>{{#str}}family_title, local_ignite{{/str}}</title>
+<title>{{#str}}family_title_own, local_ignite{{/str}}</title>
 <link rel="icon" href="{{logo}}" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,8 +55,8 @@
         <details><summary>{{#str}}family_q_pending, local_ignite{{/str}}</summary><p>{{#str}}family_a_pending, local_ignite{{/str}}</p></details>
         <details><summary>{{#str}}family_q_who, local_ignite{{/str}}</summary><p>{{#str}}family_a_who, local_ignite{{/str}}</p></details>
         {{#offers}}<details><summary>{{#str}}family_q_claim, local_ignite{{/str}}</summary><p>{{words.a_claim}}</p></details>
-        <details><summary>{{#str}}family_q_once, local_ignite{{/str}}</summary><p>{{#str}}family_a_once, local_ignite{{/str}}</p></details>{{/offers}}
-        <details><summary>{{words.q_embers}}</summary><p>{{words.a_embers}}</p></details>
+        <details><summary>{{#str}}family_q_once, local_ignite{{/str}}</summary><p>{{words.a_once}}</p></details>{{/offers}}
+        {{#words.q_embers}}<details><summary>{{words.q_embers}}</summary><p>{{words.a_embers}}</p></details>{{/words.q_embers}}
         <details><summary>{{#str}}family_q_names, local_ignite{{/str}}</summary><p>{{#str}}family_a_names, local_ignite{{/str}}</p></details>
     </section>
     <section class="after">
@@ -99,22 +99,22 @@
 {{#ask}}
     <section class="card one">
         <img src="{{sol}}" alt="" width="844" height="582">
-        <h1>{{#str}}family_title, local_ignite{{/str}}</h1>
+        <h1>{{#str}}family_title_own, local_ignite{{/str}}</h1>
         <p>{{#expired}}{{#str}}family_expired, local_ignite{{/str}}{{/expired}}{{^expired}}{{#str}}family_ask, local_ignite{{/str}}{{/expired}}</p>
         <form method="post" action="{{url}}">
             <label for="family-email">{{#str}}family_email, local_ignite{{/str}}</label>
             <input id="family-email" type="email" name="email" maxlength="100" autocomplete="email" required>
             <button type="submit" class="button" name="do" value="request">{{#str}}family_askbutton, local_ignite{{/str}}</button>
         </form>
-        <p class="small">{{#str}}family_asksmall, local_ignite{{/str}}</p>
+        <p class="small">{{#open}}{{#str}}family_asksmall_open, local_ignite{{/str}}{{/open}}{{^open}}{{#str}}family_asksmall, local_ignite{{/str}}{{/open}}</p>
     </section>
 {{/ask}}
 {{#asked}}
     <section class="card one">
         <img src="{{letter}}" alt="" class="is-letter" width="480" height="596">
         <h1>{{#str}}family_askedtitle, local_ignite{{/str}}</h1>
-        <p>{{#str}}family_asked, local_ignite{{/str}}</p>
-        <p class="small">{{#str}}family_askedsmall, local_ignite{{/str}}</p>
+        <p>{{#open}}{{#str}}family_asked_open, local_ignite{{/str}}{{/open}}{{^open}}{{#str}}family_asked, local_ignite{{/str}}{{/open}}</p>
+        <p class="small">{{#open}}{{#str}}family_askedsmall_open, local_ignite{{/str}}{{/open}}{{^open}}{{#str}}family_askedsmall, local_ignite{{/str}}{{/open}}</p>
         <a class="button" href="{{url}}">{{#str}}family_askagain, local_ignite{{/str}}</a>
     </section>
 {{/asked}}
@@ -135,7 +135,7 @@
 {{#closed}}
     <section class="card one">
         <img src="{{sol}}" alt="" width="844" height="582">
-        <h1>{{#str}}family_title, local_ignite{{/str}}</h1>
+        <h1>{{#str}}family_title_own, local_ignite{{/str}}</h1>
         <p>{{#str}}family_closed, local_ignite{{/str}}</p>
     </section>
 {{/closed}}

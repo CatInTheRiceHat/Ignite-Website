@@ -2,7 +2,7 @@
 // Ignite Family Referrals against a real Moodle: real accounts, friends, emails, pages, locks and gift card orders, with made-up
 // people. Emails go to a pretend mail server that this file starts on this computer, and gift cards to a pretend provider.
 // Never run it on the real Hub. Parts that run at the same time each need a database of their own.
-// Usage: php tests/moodle-family.php PRIVATE_MOODLE_ROOT join|college|rewards|sending|race|desk|page
+// Usage: php tests/moodle-family.php PRIVATE_MOODLE_ROOT join|college|open|rewards|sending|race|desk|page
 if (PHP_SAPI === 'cli-server') {
     // The sending part starts this file as a pretend Giftogram. It answers as its public reference says, or as the test asks.
     $file = getenv('IGNITE_GIFTOGRAM');
@@ -33,7 +33,7 @@ if (PHP_SAPI === 'cli-server') {
     return;
 }
 if (PHP_SAPI !== 'cli' || $argc < 3) {
-    exit("Usage: php moodle-family.php PRIVATE_MOODLE_ROOT join|college|rewards|sending|race|desk|page\n");
+    exit("Usage: php moodle-family.php PRIVATE_MOODLE_ROOT join|college|open|rewards|sending|race|desk|page\n");
 }
 if ($argv[2] === '--mailbox') {
     // The pretend mail server. Every message is a line in a file. While FILE.refuse is there, it turns people away.
@@ -114,6 +114,7 @@ if ($argv[2] === '--worker') {
         'claim' => family_rewards::claim($argv[4], true),
         'tick' => family_rewards::tick(time()),
         'unlock' => family_rewards::unlock((int)$argv[4]),
+        'guest' => (int)family::requested($argv[4], true),
         'join' => (static function() use ($argv, $DB): string {
             family::join($DB->get_record('local_ignite_refparent', ['id' => $argv[4]], '*', MUST_EXIST));
             return 'joined';
@@ -580,7 +581,7 @@ if ($argv[2] === 'college') {
     };
     $family = '/famil(y|ies)\\b|parent|guardian|your student/i';
     // Without the footer they share with everyone, and the addresses of links.
-    $plain = static fn(string $text): string => preg_replace(['/because you or your student learns/', '~https?://\\S+~'], '', $text);
+    $plain = static fn(string $text): string => preg_replace(['/because someone entered this address/', '~https?://\\S+~'], '', $text);
 
     // Joining with their own address.
     $sam = $college(['email' => 'Sam@example.test', 'firstname' => 'Sam']);
@@ -695,6 +696,162 @@ if ($argv[2] === 'college') {
     as_user(get_admin());
     $row = $DB->get_record('local_ignite_refparent', ['userid' => $last->id, 'email' => 'last@example.test'], '*', MUST_EXIST);
     check(family_desk::resend((int)$row->id) === 'sent' && ($to = post()) && $to[0]->to === 'last@example.test', 'Staff who ask again reach the address they see');
+}
+
+if ($argv[2] === 'open') {
+    foreach (['familyreferrals', 'giftcards'] as $name) {
+        set_config($name, 1, 'local_ignite');
+    }
+    set_config('giftroute', 'mock', 'local_ignite');
+    set_config('giftlimits', json_encode(['USD' => 1000]), 'local_ignite');
+    $OUTPUT = $PAGE->get_renderer('core');
+    /** What typing an address on the page does. Gives the emails. */
+    $type = static function(string $email, bool $guests = true): array {
+        \local_ignite\family_mail::request(family::normal($email), $guests);
+        return post();
+    };
+    $row = static fn(string $email): ?stdClass => $DB->get_record('local_ignite_refparent', ['email' => $email]) ?: null;
+    $plain = static fn(string $text): string => preg_replace('~https?://\S+~', '', $text);
+    $about = '/famil(y|ies)\b|parent|guardian|your student|Embers/i';
+    // What a page says, without the names of the parts it leaves empty.
+    $said = static fn(array $parts): string => preg_replace('/"\w+":(""|null),?/', '', json_encode($parts, JSON_UNESCAPED_UNICODE));
+
+    // Switched off, it is as before.
+    check(!family::open() && !$type('new@example.test') && !$row('new@example.test'), 'Switched off, an address that is not on Ignite gets nothing');
+    set_config('familyopen', 1, 'local_ignite');
+    set_config('familyreferrals', 0, 'local_ignite');
+    check(!family::open() && !$type('new@example.test'), 'nor while the whole program is off');
+    set_config('familyreferrals', 1, 'local_ignite');
+
+    // Starting without an account.
+    check(!$type('new@example.test', false), 'nor when this internet address has asked for too many');
+    $users = $DB->count_records('user');
+    $mails = $type(' New@example.test ');
+    $new = $row('new@example.test');
+    check(count($mails) === 1 && $mails[0]->to === 'new@example.test' && $mails[0]->subject === 'Welcome to Ignite Referrals', 'Switched on, they get the welcome');
+    check((int)$new->userid === 1000000000 + (int)$new->id && $new->state === family::JOINED && family::guest((int)$new->userid) && family::current($new), 'They take part under a number that is no account’s');
+    check($DB->count_records('user') === $users && !family::guest((int)$DB->get_field_sql('SELECT MAX(id) FROM {user}')), 'and no account was made');
+    $code = referrals::code((int)$new->userid);
+    check(str_contains($mails[0]->text, 'Welcome, friend!') && str_contains($mails[0]->text, "ref=$code") && str_contains($mails[0]->text, 'You can redeem gift cards, from $5 at 5 referrals') &&
+        str_contains($mails[0]->text, 'You can ignore it.') && !preg_match($about, $plain($mails[0]->subject . $mails[0]->text . strip_tags($mails[0]->html))), 'It has their own link and the gift cards, and no word of a family or of Embers');
+    check(family_links::read(token($mails[0], 'key'), 'view')->parent->id === $new->id, 'Its button opens their page');
+    $mails = $type('new@example.test');
+    check(count($mails) === 1 && $mails[0]->subject === 'Your link to Ignite Referrals' && $DB->count_records('local_ignite_refparent') === 1, 'Typing it again brings a new link and no second row');
+    $type('other@example.test');
+    check($row('other@example.test')->userid !== $new->userid && referrals::code((int)$row('other@example.test')->userid) !== $code, 'The next one has a link of their own');
+    $together = together(array_fill(0, 4, ['guest', 'atonce@example.test']));
+    check(array_unique($together) === ['1'] && $DB->count_records('local_ignite_refparent', ['email' => 'atonce@example.test']) === 1, 'Four at the same moment make one row');
+    post();
+
+    // Whoever has an account goes the usual way.
+    $kid = student('mum@example.test', ['email' => 'kid@example.test']);
+    check(!$type('kid@example.test') && !$row('kid@example.test'), 'A student below college still cannot take part alone');
+    check(!$type(get_admin()->email) && !$row(core_text::strtolower(get_admin()->email)), 'nor can staff');
+    person(['email' => 'shut@example.test', 'suspended' => 1]);
+    check(!$type('shut@example.test'), 'nor somebody whose account was closed');
+    $mails = $type('mum@example.test');
+    check($mails[0]->subject === 'Welcome to Ignite Family Referrals' && (int)$row('mum@example.test')->userid === (int)$kid->id, 'A parent on Ignite takes part for their child, as before');
+    person(['email' => 'half@example.test', 'confirmed' => 0]);
+    check(count($type('half@example.test')) === 1, 'A sign-up that was never confirmed does not stand in the way');
+
+    // Friends.
+    set_config('giftreview', 0, 'local_ignite');
+    $them = (object)['id' => (int)$new->userid];
+    check(referrals::inviter($code) === $them->id && referrals::inviter('000000') === 0, 'Their code is known');
+    friends($them, 4);
+    $page = family_page::data($new);
+    check(referrals::numbers($them->id) === [4, 0] && $page['count'] === '4' && $page['message'] === 'Just 1 more referral to unlock your $5 gift card!' && !cards($them), 'Four friends count, and unlock nothing yet');
+    check($DB->count_records('local_ignite_refgrant', ['friends' => 0]) === 4 && !$DB->record_exists_select('local_ignite_refgrant', 'friends > 0'), 'The friends have their Embers, and nobody has any for inviting them');
+    check($page['words']['title'] === 'Ignite Referrals' && $page['milestones'][0]['friends'] === '5' && $page['words']['a_once'] === 'No. Each milestone gives one gift card, once.' &&
+        !preg_match($about, $said([$page['words'], $page['message'], $page['legend'], $page['milestones'], $page['gifts']])), 'The page has no word of a family or of Embers');
+    $DB->set_field_select('user', 'lastip', '203.0.113.9', "id IN (SELECT userid FROM {local_ignite_referral} WHERE inviterid = ?)", [$them->id]);
+    $DB->set_field_select('local_ignite_referral', 'timequalified', time() - WEEKSECS, 'inviterid = ?', [$them->id]);
+    $self = newcomer($them, ['email' => 'n.e.w+me@example.test']);
+    check(referrals::recheck((int)$self->id), 'The fifth counts');
+    $card = cards($them)[5];
+    $flags = explode(',', $card->flags);
+    check($card->state === 'review' && !post(), 'Their gift card waits for staff, also when nobody else’s does');
+    check(array_diff(['guest', 'network'], $flags) === [] && array_intersect(['college', 'same', 'burst', 'moved'], $flags) === [], 'Staff are told that they are not on Ignite, and that the friends share an internet address');
+    $DB->set_field('user', 'email', 'new+me@example.test', ['id' => $self->id]);
+    check(in_array('household', \local_ignite\family_signals::of($them->id, 0, 'new@example.test'), true), 'and when a friend has their own inbox');
+    $DB->set_field('user', 'email', 'somebody.else@example.test', ['id' => $self->id]);
+    set_config('giftreview', 1, 'local_ignite');
+
+    // Staff.
+    $desk = $OUTPUT->render_from_template('local_ignite/family_desk', family_desk::data('', ''));
+    check(substr_count($desk, 'Not on Ignite') >= 4 && str_contains($desk, 'new@example.test') && str_contains($desk, 'name="familyopen" value="1" checked') && !str_contains($desk, '[['), 'Staff see them in both lists, and the switch');
+    check(array_column(family_desk::data('', 'other@')['families'], 'email') === ['other@example.test'] && array_column(family_desk::data('', 'mum@')['families'], 'email') === ['mum@example.test'], 'and can search for them');
+    check(family_desk::resend((int)$new->id) === 'sent' && post()[0]->to === 'new@example.test', 'and send them their link');
+
+    // The gift card.
+    approve($them);
+    $mails = post();
+    check(count($mails) === 1 && $mails[0]->to === 'new@example.test' && str_contains($mails[0]->text, 'You now have 5 qualified referrals') && !preg_match($about, $plain($mails[0]->text)), 'Once staff approve they are told, in words for them');
+    $link = family_rewards::start($new, 5);
+    check(family_rewards::claim($link, false) === 'adult' && family_page::claim(family_rewards::claimable(family_links::read($link, 'claim')), $new, $link)['words']['adult'] === 'I’m 18 or older.', 'They have to say that they are 18 or older');
+    check(family_rewards::claim($link, true) === 'claimed' && cards($them)[5]->state === 'approved' && cards($them)[5]->email === 'new@example.test', 'Then it is claimed for their address');
+    set_config('giftroute', '', 'local_ignite');
+    check(family_rewards::bought((int)$card->id) && cards($them)[5]->state === 'sent', 'Staff buy it by hand');
+    $mails = post();
+    check(count($mails) === 1 && $mails[0]->subject === 'Your $5 gift card is on its way' && !preg_match($about, $plain($mails[0]->text)), 'and they get the last email');
+    check(family_rewards::unlock($them->id) === 0 && family_rewards::start($new, 5) === null, 'It is given once');
+
+    // Gift cards switched off.
+    set_config('giftcards', 0, 'local_ignite');
+    $page = family_page::data($row('other@example.test'));
+    check(str_starts_with($page['legend'], 'Gift cards are paused right now. Your referrals still count.') && $page['message'] === '' && !preg_match($about, $said([$page['words'], $page['legend'], $page['milestones'], $page['labels'], $page['totals']])), 'With gift cards off the page says so, and promises nothing');
+    set_config('giftcards', 1, 'local_ignite');
+
+    // No more emails.
+    family::stop('other@example.test');
+    $mails = $type('other@example.test');
+    check(count($mails) === 1 && $mails[0]->subject === 'Your link to Ignite Referrals' && !(int)$row('other@example.test')->mail, 'Who wants no emails gets the link they ask for and nothing else');
+
+    // An account later on.
+    $late = person(['email' => 'late@example.test']);
+    $DB->set_field('user', 'email', 'elsewhere@example.test', ['id' => $late->id]);
+    $type('late@example.test');
+    $before = $row('late@example.test');
+    $child = student('late@example.test', ['email' => 'latechild@example.test']);
+    $mails = $type('late@example.test');
+    check(count($mails) === 1 && $mails[0]->subject === 'Your link to Ignite Referrals' && $row('late@example.test')->id === $before->id, 'When their child joins Ignite later they keep their link and their count');
+    friends((object)['id' => (int)$before->userid], 1);
+    check(referrals::embers((int)$child->id) === 10, 'and the child gets the Embers of the next milestone');
+    \local_ignite\family::erase((int)$child->id);
+    check($row('late@example.test') !== null, 'When the child’s account is erased they still have it');
+
+    // Too many new ones.
+    $now = time();
+    $DB->insert_records('local_ignite_refparent', array_map(static fn(int $i): object => (object)['userid' => 1500000000 + $i, 'email' => "many$i@example.test", 'state' => 'joined', 'mail' => 1, 'asks' => 0,
+        'timeasked' => 0, 'timejoined' => $now, 'timewelcomed' => $now, 'timecreated' => $now, 'timemodified' => $now], range(1, 300)));
+    check(family::requested('wait@example.test', true) === false && !$row('wait@example.test'), 'After 300 new ones in a day the next has to wait');
+    \local_ignite\family_mail::run((object)['kind' => 'request', 'email' => 'wait@example.test', 'guests' => true]);
+    $tasks = \core\task\manager::get_adhoc_tasks('\local_ignite\task\family_mail');
+    $task = reset($tasks);
+    check(count($tasks) === 1 && abs($task->get_next_run_time() - $now - HOURSECS) < 60 && (int)$task->get_custom_data()->waits === 1, 'and is tried again in an hour');
+    $DB->delete_records('task_adhoc', ['id' => $task->get_id()]);
+    \local_ignite\family_mail::run((object)['kind' => 'request', 'email' => 'wait@example.test', 'guests' => true, 'waits' => 72]);
+    check(!\core\task\manager::get_adhoc_tasks('\local_ignite\task\family_mail'), 'but not for ever');
+    student('known@example.test');
+    check(count($type('known@example.test')) === 1 && count($type('new@example.test')) === 1, 'Parents on Ignite, and whoever has started, do not wait');
+    $DB->set_field_select('local_ignite_refparent', 'timecreated', $now - DAYSECS - 5, 'userid > 1500000000');
+    check(count($type('wait@example.test')) === 1, 'A day later it is their turn');
+
+    // From one internet address.
+    cache_helper::purge_by_definition('local_ignite', 'familytries');
+    $from = static function(string $address): int {
+        $_SERVER['REMOTE_ADDR'] = $address;
+        return family_links::tries();
+    };
+    check([$from('203.0.113.5'), $from('203.0.113.5'), $from('203.0.113.6')] === [0, 1, 0], 'Tries are counted for each internet address');
+    check([$from('2001:db8:1:2::1'), $from('2001:db8:1:2:ffff::9'), $from('2001:db8:1:3::1')] === [0, 1, 0], 'and one home’s long addresses count as one');
+    unset($_SERVER['REMOTE_ADDR']);
+
+    // Switched off again.
+    set_config('familyopen', 0, 'local_ignite');
+    check(!$type('toolate@example.test') && count($type('late@example.test')) === 1 && referrals::inviter($code) === $them->id, 'Switched off, nobody new can start, and those who have go on');
+    $DB->delete_records('local_ignite_refparent', ['id' => $new->id]);
+    check(referrals::inviter($code) === 0 && !referrals::attribute((int)person()->id, $code), 'Once their row is gone, the code is nobody’s');
 }
 
 if ($argv[2] === 'rewards') {
@@ -1187,7 +1344,7 @@ if ($argv[2] === 'desk') {
     post();
     $data = family_desk::data('', '');
     $numbers = array_column($data['numbers'], 'value', 'label');
-    check($numbers['Qualified referrals'] === '5' && $numbers['Parents taking part'] === '2' && $numbers['Processing'] === '1' && $numbers['Outstanding: unlocked or claimed, not yet paid'] === '$5', 'The numbers are there');
+    check($numbers['Qualified referrals'] === '5' && $numbers['People taking part'] === '2' && $numbers['Processing'] === '1' && $numbers['Outstanding: unlocked or claimed, not yet paid'] === '$5', 'The numbers are there');
     check($data['rewards'][0]['actions'][0]['do'] === 'approve' && $data['rewards'][0]['flags'] === ['Five or more friends qualified within an hour.'], 'A gift card to decide on as soon as it is reached, with what is unusual');
     check($data['rewards'][0]['email'] === 'desk@example.test' && $data['rewards'][0]['claimed'] === '', 'with the parent’s address, though nothing is claimed yet');
     check(count(family_desk::data('review', '')['rewards']) === 1 && !family_desk::data('fulfilled', '')['rewards'] && count(family_desk::data('nonsense', '')['rewards']) === 1, 'Staff can look at one kind');
@@ -1425,7 +1582,7 @@ if ($argv[2] === 'page') {
     $casey = person(['email' => 'casey.page@example.test', 'firstname' => 'Casey']);
     profile($casey, 'grade', 'College Sophomore');
     $visit = $browser();
-    check(str_contains($visit($base)->words, 'College students: use the email you sign in with.'), 'The page says which address a college student uses');
+    check(str_contains($visit($base)->words, 'College students: use the email you sign in with.') && !str_contains($visit($base)->words, 'Anyone can'), 'The page says which address a college student uses');
     cache_helper::purge_by_definition('local_ignite', 'familytries'); // Further up this internet address used up its links for the hour.
     post();
     $visit($base, ['do' => 'request', 'email' => 'casey.page@example.test']);
@@ -1446,6 +1603,28 @@ if ($argv[2] === 'page') {
     check(str_contains($page->words, 'You need to be 18 or older to redeem a gift card.') && cards($casey)[5]->state === 'available', 'Without it nothing happens, and the page says why');
     $page = $visit($base, ['do' => 'claim', 'claim' => $link, 'adult' => 1]);
     check(str_contains($page->words, 'Thank you! We have your request') && cards($casey)[5]->state === 'approved', 'With it the gift card is claimed');
+
+    // Somebody who isn't on Ignite, through the page.
+    set_config('familyopen', 1, 'local_ignite');
+    cache_helper::purge_by_definition('local_ignite', 'familytries');
+    $visit = $browser();
+    check(str_contains($visit($base)->words, 'Anyone can take part.') && str_contains($visit($base)->words, 'Ignite Referrals'), 'The first page is for everyone');
+    $visit($base, ['do' => 'request', 'email' => 'guest.page@example.test']);
+    $mails = post();
+    check(count($mails) === 1 && $mails[0]->to === 'guest.page@example.test', 'They type their address and the welcome comes');
+    check(str_contains($visit("$base?said=asked")->words, 'Your private link is on its way') && !str_contains($visit("$base?said=asked")->words, 'If that address belongs'), 'and the page says so to everyone');
+    $page = $visit("$base?key=" . token($mails[0], 'key'));
+    $guest = $DB->get_record('local_ignite_refparent', ['email' => 'guest.page@example.test'], '*', MUST_EXIST);
+    check($page->status === 200 && str_contains($page->words, '0 / 5') && str_contains($page->words, referrals::code((int)$guest->userid)) && !preg_match('/your famil|your student|parent|guardian|Ember/i', $words($page)) && !str_contains($page->body, '[['), 'Their page has their link and code, and nothing about a student or Embers');
+    $live = $visit("$base?live=1");
+    check($live->status === 200 && !str_contains($live->words, 'Ember'), 'Nor has the part that is asked for again');
+    $friend = $browser();
+    $friend('/local/ignite/refer.php?ref=' . referrals::code((int)$guest->userid));
+    check(!str_contains($visit("$base")->words, 'Not on Ignite'), 'What staff read is not on it');
+    for ($i = 0; $i < 12; $i++) {
+        $visit($base, ['do' => 'request', 'email' => "bulk$i@example.test"], false);
+    }
+    check(count(post()) === 9, 'From one internet address ten in an hour can be new');
 }
 
 echo "Family checks ({$argv[2]}): $checks passed\n";

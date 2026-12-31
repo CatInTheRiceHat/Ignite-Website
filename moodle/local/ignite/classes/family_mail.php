@@ -20,20 +20,25 @@ defined('MOODLE_INTERNAL') || die();
 final class family_mail {
     /** An email that staff or a parent asked for goes out even after they said "no more emails". These do not. */
     private const NEWS = ['welcome', 'milestone'];
+    /** An address that has to wait because too many are new is tried again every hour, this often. */
+    private const WAITS = 72;
 
     public static function queue(string $kind, int $parentid, int $rewardid = 0): void {
         self::later(['kind' => $kind, 'parentid' => $parentid, 'rewardid' => $rewardid]);
     }
 
-    /** An address somebody typed on the page. It is looked up by the task. */
-    public static function request(string $email): void {
-        self::later(['kind' => 'request', 'email' => $email]);
+    /** An address somebody typed on the page. It is looked up by the task. With $guests it may be one that isn't on Ignite. */
+    public static function request(string $email, bool $guests = false): void {
+        self::later(['kind' => 'request', 'email' => $email, 'guests' => $guests]);
     }
 
-    private static function later(array $data): void {
+    private static function later(array $data, int $time = 0): void {
         $task = new task\family_mail();
         $task->set_component('local_ignite');
         $task->set_custom_data((object)$data);
+        if ($time) {
+            $task->set_next_run_time($time);
+        }
         \core\task\manager::queue_adhoc_task($task, true);
     }
 
@@ -41,7 +46,10 @@ final class family_mail {
     public static function run(\stdClass $data): void {
         global $DB;
         if ($data->kind === 'request') {
-            family::requested((string)$data->email);
+            $waits = (int)($data->waits ?? 0);
+            if (!family::requested((string)$data->email, !empty($data->guests)) && $waits < self::WAITS) {
+                self::later(['waits' => $waits + 1] + (array)$data, time() + HOURSECS);
+            }
         } else if ($parent = family::installed() ? $DB->get_record('local_ignite_refparent', ['id' => $data->parentid]) : false) {
             self::send($data->kind, $parent, (int)$data->rewardid);
         }
@@ -54,10 +62,12 @@ final class family_mail {
         if ((!family::on() && $kind !== 'sent') || !family::current($parent) || (in_array($kind, self::NEWS, true) && !$parent->mail)) {
             return;
         }
-        $student = $DB->get_record('user', ['id' => $parent->userid], '*', MUST_EXIST);
-        // A college student who takes part themselves gets the same emails, worded for them.
-        $own = family::college((int)$parent->userid, $parent->email) !== '';
-        $values = ['student_name' => $sender::name((string)$student->firstname)];
+        // Somebody who isn't on Ignite has no name here, and the email greets them without one.
+        $guest = family::guest((int)$parent->userid);
+        $name = $guest ? '' : $sender::name((string)$DB->get_field('user', 'firstname', ['id' => $parent->userid], MUST_EXIST));
+        // They and a college student who takes part themselves get the same emails, worded for them.
+        $own = $guest || family::college((int)$parent->userid, $parent->email) !== '';
+        $values = ['student_name' => $name];
         // Marked before it goes, so that a crash can lose one but never send it twice. Unmarked if the mail server refuses it.
         $mark = null;
         switch ($kind) {
@@ -66,8 +76,8 @@ final class family_mail {
                     return;
                 }
                 $mark = ['local_ignite_refparent', 'timewelcomed', [(int)$parent->id]];
-                $values += ['first_name' => $own ? $sender::name((string)$student->firstname) : self::parent_name($parent), 'referral_link' => referrals::link(referrals::code((int)$parent->userid)),
-                    'gift_milestones' => self::milestones($own)];
+                $values += ['first_name' => $own ? $name : self::parent_name($parent), 'referral_link' => referrals::link(referrals::code((int)$parent->userid)),
+                    'gift_milestones' => ($own && !$guest ? get_string('family_mail_embers', 'local_ignite') . ' ' : '') . self::milestones($own)];
                 break;
             case 'milestone':
                 $new = family_rewards::on() ? $DB->get_records('local_ignite_refreward', ['userid' => $parent->userid, 'state' => 'available', 'timenotified' => 0], 'friends') : [];

@@ -9,7 +9,7 @@
       "actions":[{"do":"approve","label":"Approve","main":true,"confirm":"Sure?"}]}],
      "search":"","families":[{"id":1,"student":{"name":"Maya Rivera","url":"#"},"email":"parent@example.org","qualified":"5","pending":"1","state":"Taking part","flags":[],
       "canresend":true,"canrevoke":true,"resend":"Email Private Link"}],
-     "familyreferrals":true,"giftcards":true,"giftreview":true,"familyauto":false,"mostfriends":100000,"mostamount":500,"mostlimit":100000,
+     "familyreferrals":true,"familyopen":true,"giftcards":true,"giftreview":true,"familyauto":false,"mostfriends":100000,"mostamount":500,"mostlimit":100000,
      "milestones":[{"i":0,"n":1,"friends":5,"amount":5,"on":true,"currencies":[{"code":"USD","chosen":true}]}],"limits":[{"code":"USD","value":0}]}
 }}
 {{#warnings}}<p class="alert alert-warning">{{.}}</p>{{/warnings}}
@@ -92,7 +92,7 @@
     <tbody>
         {{#families}}
         <tr>
-            <td>{{#student}}<a href="{{url}}" dir="auto">{{name}}</a>{{/student}}<br>{{email}}{{#grade}}<br>{{grade}}{{/grade}}</td>
+            <td>{{#student}}{{#url}}<a href="{{url}}" dir="auto">{{name}}</a>{{/url}}{{^url}}{{name}}{{/url}}{{/student}}<br>{{email}}{{#grade}}<br>{{grade}}{{/grade}}</td>
             <td>{{qualified}}</td>
             <td>{{pending}}</td>
             <td>{{state}}{{#flags.0}}<ul class="mb-0">{{#flags}}<li>{{.}}</li>{{/flags}}</ul>{{/flags.0}}</td>
@@ -116,6 +116,8 @@
     <input type="hidden" name="sesskey" value="{{sesskey}}">
     <div class="form-check"><input id="ignite-set-family" class="form-check-input" type="checkbox" name="familyreferrals" value="1"{{#familyreferrals}} checked{{/familyreferrals}}>
         <label for="ignite-set-family"><strong>{{#str}}familyreferrals, local_ignite{{/str}}</strong><br>{{#str}}familyreferrals_desc, local_ignite{{/str}}</label></div>
+    <div class="form-check"><input id="ignite-set-open" class="form-check-input" type="checkbox" name="familyopen" value="1"{{#familyopen}} checked{{/familyopen}}>
+        <label for="ignite-set-open"><strong>{{#str}}familyopen, local_ignite{{/str}}</strong><br>{{#str}}familyopen_desc, local_ignite{{/str}}</label></div>
     <div class="form-check"><input id="ignite-set-gifts" class="form-check-input" type="checkbox" name="giftcards" value="1"{{#giftcards}} checked{{/giftcards}}>
         <label for="ignite-set-gifts"><strong>{{#str}}giftcards, local_ignite{{/str}}</strong><br>{{#str}}giftcards_desc, local_ignite{{/str}}</label></div>
     <div class="form-check"><input id="ignite-set-review" class="form-check-input" type="checkbox" name="giftreview" value="1"{{#giftreview}} checked{{/giftreview}}>

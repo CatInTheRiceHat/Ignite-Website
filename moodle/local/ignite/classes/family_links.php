@@ -19,7 +19,9 @@ final class family_links {
     /** At most this many links to the page for one parent in an hour, whoever asks. */
     private const HOURLY = 6;
     /** From one internet address this many can be asked for in an hour. A school or a library shares one. */
-    private const TRIES = 20;
+    public const TRIES = 20;
+    /** The first ones can also be for somebody who isn't on Ignite. That is fewer, because those emails go to strangers. */
+    public const GUESTS = 10;
     private const COOKIE = 'IgniteFamily';
 
     /** Make a link. This is the only moment the link itself is known. */
@@ -42,16 +44,19 @@ final class family_links {
             [$parentid, 'view', time() - HOURSECS]) >= self::HOURLY;
     }
 
-    /** Whether this internet address may ask for one more link. It is told nothing either way. */
-    public static function may_ask(): bool {
+    /** How many links this internet address asked for in the last hour, before this one. It is never told. */
+    public static function tries(): int {
         $cache = \cache::make('local_ignite', 'familytries');
-        $key = sha1(get_site_identifier() . getremoteaddr());
+        $address = (string)getremoteaddr();
+        $packed = (string)@inet_pton($address);
+        // The newer, long addresses: one home has billions of them, which all begin the same.
+        $key = sha1(get_site_identifier() . (strlen($packed) === 16 ? bin2hex(substr($packed, 0, 8)) : $address));
         [$from, $tries] = $cache->get($key) ?: [time(), 0];
         if ($from < time() - HOURSECS) {
             [$from, $tries] = [time(), 0];
         }
         $cache->set($key, [$from, $tries + 1]);
-        return $tries < self::TRIES;
+        return $tries;
     }
 
     /**

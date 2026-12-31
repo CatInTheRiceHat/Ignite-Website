@@ -132,6 +132,9 @@ final class family_desk {
     }
 
     private static function student(\stdClass $row): array {
+        if (family::guest((int)$row->userid)) {
+            return ['name' => self::say('guest'), 'url' => null];
+        }
         return $row->userid > 0 && $row->firstname !== null && !$row->deleted ? ['name' => trim($row->firstname . ' ' . $row->lastname),
             'url' => (new \moodle_url('/user/profile.php', ['id' => $row->userid]))->out(false)] : ['name' => self::say('erased'), 'url' => null];
     }
@@ -153,8 +156,8 @@ final class family_desk {
             $where = 'AND (' . $DB->sql_like('p.email', '?', false) . ' OR ' . $DB->sql_like($DB->sql_concat('u.firstname', "' '", 'u.lastname'), '?', false) . ')';
             $params = [$like, $like];
         }
-        $rows = $DB->get_records_sql("SELECT p.*, u.firstname, u.lastname, u.deleted FROM {local_ignite_refparent} p JOIN {user} u ON u.id = p.userid
-            WHERE u.deleted = 0 $where ORDER BY p.timemodified DESC, p.id DESC", $params, 0, self::PAGE);
+        $rows = $DB->get_records_sql("SELECT p.*, u.firstname, u.lastname, u.deleted FROM {local_ignite_refparent} p LEFT JOIN {user} u ON u.id = p.userid
+            WHERE COALESCE(u.deleted, 0) = 0 $where ORDER BY p.timemodified DESC, p.id DESC", $params, 0, self::PAGE);
         $list = [];
         foreach ($rows as $row) {
             [$qualified, $pending] = referrals::numbers((int)$row->userid);
@@ -185,6 +188,10 @@ final class family_desk {
             family_mail::queue('access', $id);
             return 'sent';
         }
+        if (family::guest((int)$parent->userid)) {
+            family::join($parent);
+            return 'sent';
+        }
         return family::ask($DB->get_record('user', ['id' => $parent->userid], '*', MUST_EXIST), $parent->email);
     }
 
@@ -212,7 +219,7 @@ final class family_desk {
                 'currencies' => array_map(static fn(string $code): array => ['code' => $code, 'chosen' => $code === $row['currency']], array_keys(family_rewards::CURRENCIES))];
         }
         return ['familyreferrals' => access::enabled('familyreferrals'), 'giftcards' => access::enabled('giftcards'), 'giftreview' => family_rewards::reviewed(),
-            'familyauto' => (bool)get_config('local_ignite', 'familyauto'), 'mostfriends' => self::MOST_FRIENDS, 'mostamount' => family_rewards::MOST, 'mostlimit' => self::MOST_LIMIT,
+            'familyopen' => (bool)get_config('local_ignite', 'familyopen'), 'familyauto' => (bool)get_config('local_ignite', 'familyauto'), 'mostfriends' => self::MOST_FRIENDS, 'mostamount' => family_rewards::MOST, 'mostlimit' => self::MOST_LIMIT,
             'milestones' => $list, 'limits' => array_map(static fn(string $code): array => ['code' => $code, 'value' => $limits[$code] ?? 0], array_keys(family_rewards::CURRENCIES))];
     }
 
@@ -254,7 +261,7 @@ final class family_desk {
             $most += (int)$value ? [$code => (int)$value] : [];
         }
         $values = ['giftmilestones' => json_encode(array_values($list)), 'giftlimits' => json_encode($most)];
-        foreach (['familyreferrals', 'giftcards', 'giftreview', 'familyauto'] as $name) {
+        foreach (['familyreferrals', 'familyopen', 'giftcards', 'giftreview', 'familyauto'] as $name) {
             $values[$name] = empty($switches[$name]) ? '0' : '1';
         }
         foreach ($values as $name => $value) {
@@ -282,7 +289,7 @@ final class family_desk {
             LEFT JOIN {user} u ON u.id = w.userid LEFT JOIN {user} s ON s.id = w.approvedby ORDER BY w.id');
         $time = static fn($value): string => $value > 0 ? gmdate('Y-m-d H:i:s', (int)$value) : '';
         foreach ($rows as $row) {
-            $csv->add_data(array_map([self::class, 'cell'], [$row->id, $row->userid > 0 ? $row->userid : '', self::student($row)['name'], $row->friends, $row->amount, $row->currency, $row->state,
+            $csv->add_data(array_map([self::class, 'cell'], [$row->id, $row->userid > 0 && !family::guest((int)$row->userid) ? $row->userid : '', self::student($row)['name'], $row->friends, $row->amount, $row->currency, $row->state,
                 implode('; ', family_signals::words(explode(',', (string)$row->flags))), $row->email, $time($row->timecreated), $time($row->timeclaimed),
                 trim($row->stafffirst . ' ' . $row->stafflast), $time($row->timeapproved), $row->route, $row->requestkey, $row->txn, $time($row->timespent), $time($row->timesent), self::problem((string)$row->problem)]));
         }

@@ -90,9 +90,18 @@ final class referrals {
     /** Whose code this is, or 0 when it is nobody's or no longer a learner's. */
     public static function inviter(string $code): int {
         global $DB;
-        $user = $code === '' ? false : $DB->get_record_sql('SELECT u.* FROM {local_ignite_refcode} r JOIN {user} u ON u.id = r.userid
-            WHERE r.code = ?', [$code]);
-        return $user && self::eligible($user) ? (int)$user->id : 0;
+        $userid = $code === '' ? 0 : (int)$DB->get_field('local_ignite_refcode', 'userid', ['code' => $code]);
+        return $userid && self::invitable($userid) ? $userid : 0;
+    }
+
+    /** Whether friends can count for this number: a learner with an open account, or somebody without one who takes part as a guest. */
+    public static function invitable(int $userid): bool {
+        global $DB;
+        if (family::guest($userid)) {
+            return family::of($userid) !== null;
+        }
+        $user = $DB->get_record('user', ['id' => $userid]);
+        return $user && self::eligible($user);
     }
 
     /** Note who invited an account that has just been made. Once written it is never changed. Returns whether it was. */
@@ -178,7 +187,9 @@ final class referrals {
             $count = self::count((int)$row->inviterid, 'qualified');
             $given = self::grants((int)$row->inviterid);
             $new = array_filter(self::MILESTONES, static fn(int $friends): bool => $friends <= $count && !isset($given[$friends]), ARRAY_FILTER_USE_KEY);
-            foreach ($new ? [(int)$row->inviterid, ...$siblings] : [] as $learner) {
+            // Somebody without an account has nowhere to keep Embers.
+            $own = family::guest((int)$row->inviterid) ? [] : [(int)$row->inviterid];
+            foreach ($new ? [...$own, ...$siblings] : [] as $learner) {
                 foreach (array_diff_key($new, self::grants($learner)) as $friends => $embers) {
                     self::grant($learner, $friends, $embers, $now);
                 }

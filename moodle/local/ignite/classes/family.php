@@ -17,6 +17,9 @@ defined('MOODLE_INTERNAL') || die();
  *
  * The sign-up page asks a college student for no parent, so they take part themselves, with the address they sign in with. If
  * there is a parent on the account as well, either can, and whoever says yes first is the one: the same friends never pay twice.
+ *
+ * With "familyopen" on, somebody who isn't on Ignite at all can take part as well. The code calls them a guest. They have a link, a
+ * count and gift cards like everyone else, but no learner, so no Embers.
  */
 final class family {
     /** The parent or guardian's address, by profile field short name. It comes from the sign-up page. */
@@ -28,6 +31,10 @@ final class family {
     private const AT_ONCE = 2;
     /** How many brothers and sisters get the same Embers as the learner a parent's account began with. */
     private const SIBLINGS = 4;
+    /** A guest has a number of their own where others have the learner's: this much and the number of their row. No account gets near it. */
+    private const GUESTS = 1000000000;
+    /** This many new guests in 24 hours. Anyone can type anyone's address, and too many emails to wrong ones would stop all of the site's mail. */
+    private const DAILY = 300;
 
     /** Whether the tables are there. The upgrade that adds them says so, and until then nothing reads or writes them. */
     public static function installed(): bool {
@@ -40,6 +47,16 @@ final class family {
      */
     public static function on(): bool {
         return access::enabled('familyreferrals') && self::installed() && referrals::installed() && method_exists('\local_ignite_emails\mail', 'family');
+    }
+
+    /** Whether people who aren't on Ignite can start. Those who have started go on when this is switched off. */
+    public static function open(): bool {
+        return self::on() && (bool)get_config('local_ignite', 'familyopen');
+    }
+
+    /** Whether this number stands for a guest, and not for a learner. */
+    public static function guest(int $userid): bool {
+        return $userid > self::GUESTS;
     }
 
     /** An address as it is kept and compared, or nothing if it is not one. */
@@ -64,6 +81,9 @@ final class family {
     /** @return string[] the addresses that can take part for a learner now, the parent's first. Once one has said yes, only that one */
     private static function addresses(int $userid): array {
         global $DB;
+        if (self::guest($userid)) {
+            return array_values($DB->get_records_menu('local_ignite_refparent', ['id' => $userid - self::GUESTS, 'userid' => $userid], '', 'id, email'));
+        }
         $given = self::given($userid);
         $all = array_values(array_unique(array_filter([$given['parent'], $given['own']])));
         if (count($all) > 1) {
@@ -156,13 +176,16 @@ final class family {
         return $DB->record_exists('local_ignite_refparent', ['email' => $email, 'mail' => 0]);
     }
 
-    /** The row of this address, begun with this child if there is none. */
+    /** The row of this address, begun with this child, or as a guest with 0, if there is none. Whoever calls this holds the lock. */
     private static function row(int $userid, string $email): \stdClass {
         global $DB;
         if (!$row = self::account($email)) {
             $now = time();
             $id = $DB->insert_record('local_ignite_refparent', (object)['userid' => $userid, 'email' => $email, 'state' => self::ASKED, 'mail' => 1,
                 'asks' => 0, 'timeasked' => 0, 'timejoined' => 0, 'timewelcomed' => 0, 'timecreated' => $now, 'timemodified' => $now]);
+            if (!$userid) {
+                $DB->set_field('local_ignite_refparent', 'userid', self::GUESTS + $id, ['id' => $id]);
+            }
             $row = $DB->get_record('local_ignite_refparent', ['id' => $id], '*', MUST_EXIST);
         }
         return $row;
@@ -202,19 +225,28 @@ final class family {
 
     /**
      * Someone typed an address on the page to get a link. The page itself says the same whatever it was, and leaves the looking
-     * up to the task, so that neither its words nor its speed tells who is a parent here. This is that task.
+     * up to the task, so that neither its words nor its speed tells who is a parent here. This is that task. With $guests, an
+     * address that isn't on Ignite starts as a guest. Returns false when there were too many new ones today and this one has to wait.
      */
-    public static function requested(string $email): void {
+    public static function requested(string $email, bool $guests = false): bool {
+        global $DB;
         $email = self::normal($email);
         if (!self::on() || $email === '') {
-            return;
+            return true;
         }
         $row = self::account($email);
         if (!$row && ($students = self::students($email))) {
             $row = access::locked('family:' . sha1($email), static fn(): \stdClass => self::row((int)$students[0]->id, $email));
         }
+        // A student below college, or staff, has an account but can't take part with it, and is no guest either.
+        if (!$row && $guests && self::open() && !$DB->record_exists_select('user', 'LOWER(TRIM(email)) = ? AND deleted = 0 AND confirmed = 1', [$email])) {
+            if ($DB->count_records_select('local_ignite_refparent', 'userid > ? AND timecreated > ?', [self::GUESTS, time() - DAYSECS]) >= self::DAILY) {
+                return false;
+            }
+            $row = access::locked('family:' . sha1($email), static fn(): \stdClass => self::row(0, $email));
+        }
         if (!$row) {
-            return;
+            return true;
         }
         if ($row->state !== self::JOINED) {
             // Typing the address is enough: the email goes to that address only, so nobody else can open the page with it. Somebody
@@ -222,10 +254,11 @@ final class family {
             $quiet = self::quiet($email);
             $row = self::join($row, !$quiet);
             if (!$quiet) {
-                return; // The welcome is on its way, with their link.
+                return true; // The welcome is on its way, with their link.
             }
         }
         family_mail::send('access', $row);
+        return true;
     }
 
     /** From now on this address takes part, and gets the welcome unless it wants no emails. Returns the row of its account. */

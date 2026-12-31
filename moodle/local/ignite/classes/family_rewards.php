@@ -222,7 +222,7 @@ final class family_rewards {
 
     private static function log(int $id, int $userid, string $from, string $to): void {
         \local_ignite\event\gift_card_updated::create(['context' => \context_system::instance(), 'objectid' => $id,
-            'relateduserid' => $userid > 0 ? $userid : null, 'other' => ['from' => $from, 'to' => $to]])->trigger();
+            'relateduserid' => $userid > 0 && !family::guest($userid) ? $userid : null, 'other' => ['from' => $from, 'to' => $to]])->trigger();
     }
 
     // Sending.

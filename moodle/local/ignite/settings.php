@@ -69,6 +69,8 @@ if ($hassiteconfig && has_capability('local/ignite:configure', context_system::i
     // Gift cards for parents: who sends them. What they are worth and how much may be spent is on their own page.
     $settings->add(new admin_setting_configcheckbox('local_ignite/giftreview',
         get_string('giftreview', 'local_ignite'), get_string('giftreview_desc', 'local_ignite'), 1));
+    $settings->add(new admin_setting_configcheckbox('local_ignite/familyopen',
+        get_string('familyopen', 'local_ignite'), get_string('familyopen_desc', 'local_ignite'), 0));
     $settings->add(new admin_setting_configcheckbox('local_ignite/familyauto',
         get_string('familyauto', 'local_ignite'), get_string('familyauto_desc', 'local_ignite'), 0));
     $settings->add(new admin_setting_configcheckbox('local_ignite/giftreal',

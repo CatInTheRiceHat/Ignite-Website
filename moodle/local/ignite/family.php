@@ -54,8 +54,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($do === 'request') {
         // The answer is the same whether the address is known, unknown or not an address at all.
         $email = optional_param('email', '', PARAM_RAW_TRIMMED);
-        if (family::on() && family_links::may_ask() && family::normal($email) !== '') {
-            family_mail::request(family::normal($email));
+        if (family::on() && ($tries = family_links::tries()) < family_links::TRIES && family::normal($email) !== '') {
+            family_mail::request(family::normal($email), $tries < family_links::GUESTS);
         }
         $go(['said' => 'asked']);
     }
@@ -96,7 +96,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $said = optional_param('said', '', PARAM_ALPHA);
-$page = ['url' => family_links::url(), 'home' => $CFG->wwwroot . '/'];
+$page = ['url' => family_links::url(), 'home' => $CFG->wwwroot . '/', 'open' => family::open()];
 $status = 200;
 if (($stop = $token('stop')) !== '') {
     $row = family_links::read($stop, 'stop');

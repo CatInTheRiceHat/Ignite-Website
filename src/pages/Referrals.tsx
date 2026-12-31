@@ -5,7 +5,7 @@ import { FAMILY_PAGE_URL, INVITE_URL } from '../lib/links';
 const steps = [
   { title: 'Get Your Link and Code', text: 'Enter your email above. We’ll send you a private link to your own page, where you’ll find both.' },
   { title: 'Share Them', text: 'Send your link to families and students you know. If someone doesn’t have the link, they can use your 6-digit code instead.' },
-  { title: 'Earn Gift Cards', text: 'A new student counts once they confirm their email, finish their account and sign in. Our team checks each milestone before a gift card goes out.' },
+  { title: 'Earn Gift Cards', text: 'A new student counts once they confirm their email, finish their account and sign in. Our team checks each milestone before a gift card goes out, and you need to be 18 or older to redeem one.' },
 ];
 const dollars = (amount: number) => `$${amount.toLocaleString('en-US')}`;
 const input = 'min-h-14 w-full min-w-0 rounded-full border-2 border-[var(--primary-orange)] bg-white px-6 text-lg text-[var(--text-charcoal)] placeholder:text-[#626271] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-200';
@@ -38,7 +38,7 @@ const Rewards = () => {
   );
 };
 
-/** The way in for families: the Learning Hub emails a parent or a college student the private link to their page, and a new student's code leads to the
+/** The way in: the Learning Hub emails anyone who asks the private link to their own page, and a new student's code leads to the
  * sign-up page there. Both forms go straight to the Hub, so nothing typed here is kept by the website. */
 const Referrals = () => (
   <div className="bg-[var(--bg-cream)] text-[var(--text-charcoal)]">
@@ -56,7 +56,7 @@ const Referrals = () => (
               <input id="referrals-email" type="email" name="email" maxLength={100} autoComplete="email" placeholder="you@example.com" required aria-describedby="referrals-email-help" className={input} />
               <button type="submit" className={button}>Email Me My Link<RedirectArrow /></button>
             </div>
-            <p id="referrals-email-help" className="mt-3 text-lg font-semibold leading-relaxed">Parents: use the parent or guardian email on your student’s account. College students: use the email you sign in with.</p>
+            <p id="referrals-email-help" className="mt-3 text-lg font-semibold leading-relaxed">Anyone can join. If your student is on Ignite, use the parent or guardian email on their account. College students on Ignite, use the email you sign in with.</p>
           </form>
         </div>
       </div>

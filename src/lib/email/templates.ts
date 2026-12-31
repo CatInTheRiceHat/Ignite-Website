@@ -42,6 +42,7 @@ const REASON = {
   startedForm: 'You’re receiving this email because you started a pre-enrollment form with Ignite Education.',
   learning: 'You’re receiving this email because you or your student learns with Ignite Education.',
   family: 'You’re receiving this email because this address belongs to a parent or guardian on a student’s Ignite account.',
+  referrals: 'You’re receiving this email because someone entered this address to join Ignite Referrals.',
 };
 /** What inviting new students earns, from the same list as the Referrals page. */
 const REFERRAL_REWARDS = `You get a $${REFERRAL_MILESTONES[0].gift} gift card after ${REFERRAL_MILESTONES[0].students} new students join, and another at every milestone after that, up to $${REFERRAL_MOST.toLocaleString('en-US')} in total.`;
@@ -354,13 +355,14 @@ const starters: Starter[] = [
       only('student', steps('number',
         ['Share Your Link', 'Send it to students you know. Every new student who joins with it counts for you.'],
         ['New Students Join', 'A referral counts once a new student makes an account, confirms their email address and signs in.'],
-        ['Celebrate', 'You earn Embers at each milestone. {{gift_milestones}}'])),
+        ['Celebrate', '{{gift_milestones}}'])),
       callout({ title: 'The Link to Share', html: paragraphs('<a href="{{referral_link}}">{{referral_link}}</a>', 'Anyone can have this one.'), imageSrc: '/email/sol/partnerships.png', imageAlt: '' }),
       button('Check Referral Progress', '{{progress_link}}'),
       text('The button opens your own private page, so please don’t forward this email. Share the link above instead.'),
+      only('student', text('Didn’t ask for this? You can ignore it.')),
       end(),
       only('parent', footer(REASON.family)),
-      only('student', footer(REASON.learning)),
+      only('student', footer(REASON.referrals)),
     ],
   },
   {
@@ -385,7 +387,7 @@ const starters: Starter[] = [
       text('Didn’t ask for this? You can ignore it.'),
       end(),
       only('parent', footer(REASON.family)),
-      only('student', footer(REASON.learning)),
+      only('student', footer(REASON.referrals)),
     ],
   },
   {
@@ -403,12 +405,12 @@ const starters: Starter[] = [
       banner('/email/Donation.jpg'),
       title('You Did It!'),
       only('parent', text('Your family now has <strong>{{friend_count}} qualified referrals</strong>, so your <strong>{{gift_reward}}</strong> is ready to redeem. {{student_name|Your student}} has their Embers already.')),
-      only('student', text('You now have <strong>{{friend_count}} qualified referrals</strong>, so your <strong>{{gift_reward}}</strong> is ready to redeem. You have your Embers already.')),
+      only('student', text('You now have <strong>{{friend_count}} qualified referrals</strong>, so your <strong>{{gift_reward}}</strong> is ready to redeem.')),
       button('See My Rewards', '{{progress_link}}'),
       text('Press Redeem on your page and tick the box to confirm. The gift card then goes to this email address.'),
       end(),
       only('parent', footer(REASON.family)),
-      only('student', footer(REASON.learning)),
+      only('student', footer(REASON.referrals)),
     ],
   },
   {
@@ -430,7 +432,7 @@ const starters: Starter[] = [
       text(`Can’t find your gift card? Email us at ${CONTACT}.`),
       end(),
       only('parent', footer(REASON.family)),
-      only('student', footer(REASON.learning)),
+      only('student', footer(REASON.referrals)),
     ],
   },
   {
