@@ -67,27 +67,43 @@ final class family_page {
             'milestones' => self::milestones($qualified, $offered, $have, $own || !family::siblings($userid) ? 'studentembers' : 'eachembers', $own, $guest), 'words' => self::words($account), 'mail' => (bool)$parent->mail] + self::cards($offered, $have);
     }
 
+    /** How many courses the messages say are planned, and in how many languages they are. */
+    private const PLANNED = 18;
+    private const LANGUAGES = 15;
+
     /**
-     * The ready-made message and the addresses that open an app with it. It says about the sender only what is true: a parent's
-     * child is on Ignite, a college student is there themselves, and of anybody else we don't know. The courses are counted each
-     * time, and without any the message has no number. Whoever can earn gift cards says so, because it is an advertisement then.
-     * The link comes last, in a paragraph of its own, so that no app takes a full stop for a part of it. X has a shorter message,
-     * because a post there has room for 280 characters, of which any link takes 23.
+     * The ready-made messages and the addresses that open an app with them. Chats share one, and Facebook, X and email each have
+     * their own. They say about the sender only what is true: a parent's child is on Ignite, a college student is there themselves,
+     * and of anybody else we don't know. The open courses are counted each time, and without any there is no number. Whoever can earn
+     * gift cards says so, because it is an advertisement then. The link has a line of its own, so that no app takes a full stop for a
+     * part of it. A post on X has room for 280 characters, of which any link takes 23.
      */
     private static function send(string $link, bool $own, bool $guest, bool $gifts): array {
+        $who = $guest ? 'guest' : ($own ? 'own' : 'parent');
+        $school = $own && !$guest ? '_own' : '';
         $open = course_catalog::open();
-        $text = implode("\n\n", array_filter([self::say($guest ? 'send_guest' : ($own ? 'send_own' : 'send_parent')),
-            ($open ? self::say($open === 1 ? 'send_open1' : 'send_open', $open) . ' ' : '') . self::say('send_look'), $gifts ? self::say('send_gift') : ''])) . "\n\n";
+        $a = (object)['open' => $open, 'planned' => self::PLANNED, 'languages' => self::LANGUAGES];
+        $count = match (true) { $open === 0 => '0', $open === 1 => '1', $open >= self::PLANNED => 'all', default => '' };
+        $now = $open ? self::say('send_open' . $count, $a) : '';
+        $gift = $gifts ? self::say('send_gift') : '';
+        $join = static fn(string ...$parts): string => implode("\n\n", array_filter($parts));
+        $line = static fn(string ...$parts): string => implode(' ', array_filter($parts));
+
+        $text = $join(self::say('send_' . $who), $line(self::say('send_courses' . $school, $a), $now), $gift) . "\n\n";
         $message = $text . $link;
-        $short = implode("\n\n", array_filter([self::say($guest ? 'send_x_guest' : ($own ? 'send_x_own' : 'send_x_parent')), $gifts ? self::say('send_gift') : '', $link]));
+        $facebook = $join(self::say('send_facebook_' . $who), self::say('send_facebook_courses' . $school, $a), $line($now, self::say('send_facebook_pace')), $gift, $link);
+        $x = $join($line(self::say('send_x', $a), self::say('send_x_open' . $count, $a)), $gifts ? self::say('send_x_gift') : '', $link);
+        $email = $join(self::say('send_email_hi'), self::say('send_email_' . $who), self::say('send_email_courses', $a), self::say('send_email_list'),
+            $line($now, self::say('send_email_pace')), self::say('send_email_link') . "\n" . $link, $gift);
         $to = static fn(string $address, array $fields): string => $address . http_build_query($fields, '', '&', PHP_QUERY_RFC3986);
         return ['text' => $text, 'message' => $message, 'whatsapp' => $to('https://wa.me/?', ['text' => $message]),
-            // Facebook takes the link alone, and shows the picture and words that refer.php gives it.
-            'facebook' => $to('https://www.facebook.com/sharer/sharer.php?', ['u' => $link]), 'x' => $to('https://x.com/intent/post?', ['text' => $short]),
+            // Facebook takes the link alone, and shows the picture and words that refer.php gives it. The message is copied, to paste above it.
+            'facebook' => $to('https://www.facebook.com/sharer/sharer.php?', ['u' => $link]), 'facebookmessage' => $facebook,
+            'x' => $to('https://x.com/intent/post?', ['text' => $x]),
             // iPhones want the & and Androids the ?, and each skips the other's.
             'sms' => $to('sms:?&', ['body' => $message]),
             // Mail programs only know a line break by both of its characters.
-            'email' => $to('mailto:?', ['subject' => self::say('send_subject'), 'body' => str_replace("\n", "\r\n", $message)])];
+            'email' => $to('mailto:?', ['subject' => self::say('send_subject'), 'body' => str_replace("\n", "\r\n", $email)])];
     }
 
     /**
