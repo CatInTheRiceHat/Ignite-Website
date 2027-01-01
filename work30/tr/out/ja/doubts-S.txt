@@ -1,0 +1,9 @@
+Matched to the live Japanese lessons (built/16, 11, 31): goods モノ, revenue 売上, wage 時給, salary 固定給, flexible 変動費, checking 支払い用口座, emergency fund 緊急用の貯金, Save-Spend-Share 貯める・使う・分け合う, follow-up 話を広げる質問.
+Glossary words/ja.tsv: "Good (economics)" = よい is wrong; used モノ.
+"Stop and Think" (13944) = 立ち止まって考えよう, as the live lessons (c11c, c25a) already call that slide. slidesd 16539 refers to it: use the same words.
+"Revise" = 要修正 (glossary); the live economics page on the final project says やり直し（Revise）.
+Large numbers: 1 million = 100万, 3 million = 300万, $1.16 million = $116万. 15079 adds "K means 1,000".
+15072-15074 is one sentence over three boxes: "2025" moved to 15072 because of Japanese word order.
+15456-15463 (I-statement example) keep the English box order, so the labels read わたしは / それは、こんなとき / なぜなら / よかったら.
+14612 "sister": Japanese must say older or younger; used 姉.
+15255: the English breaks off mid-sentence; 15256 is the full version.

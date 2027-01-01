@@ -1,0 +1,6 @@
+- "Trusted adult": the live Nepali Leadership lessons say भरोसायोग्य वयस्क, the live Relationships lessons say भरपर्दो वयस्क. The slides follow the live lessons, course by course.
+- "Reflection": words/ne.tsv says मनन, but the live lessons say आत्म-चिन्तन (Leadership Part 5) and चिन्तन (Relationships Playbook). The slides follow the live lessons.
+- "I need ___" in sample boundary statements is worded "मलाई तिमीले ... सोधेको चाहिन्छ" so that it keeps the formula "मलाई ___ चाहिन्छ".
+- "Work-It-Out Method" = मिलेर समाधान गर्ने विधि, as in the live lessons; the English is added where the term is introduced.
+- 15823: the name Tim is written टिम (Tim), because टिम also means "team".
+- 15590: "they all rhyme" is only true in English, so the line says the English names rhyme.

@@ -1,0 +1,7 @@
+Glossary: "choice" is given as نظرسنجی (poll) and "Good (economics)" as خوب. Both look wrong (انتخاب, کالا). Not used in slidesc/slidesd; worth fixing for economics.
+15590, slidesc: "they all rhyme" is true only in English; the Persian says the English names rhyme, as the live quiz does.
+15683-15687, slidesc: read as verbs for Turtle, Teddy Bear, Shark, Fox, Owl.
+15894, 16005: "One try" taken as one attempt at the final test/quiz.
+16040, slidesd/slidesc: "cousin" has no neutral Persian word; پسرخاله used.
+16621, slidesd: the earlier line was reworded as a command, to match the lines beside it.
+"trusted adult" is live as both قابل اعتماد and مورد اعتماد; the Leadership slides use the first, the Relationships slides the second.

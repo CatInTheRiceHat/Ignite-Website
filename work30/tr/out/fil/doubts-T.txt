@@ -1,0 +1,6 @@
+Step 5 "check back": glossary wording "balikan ito" used, as in the lessons.
+"Fix This Team" / "Name That Animal" / "Step by Step": Filipino title with the English game name in brackets, as in the live lessons; "Step by Step" is shortened in the English slides.
+"Misunderstanding": glossary "Di-pagkakaintindihan" used; a few live lesson lines say "Di-pagkakaunawaan".
+Live titles for Case Study 1 say "Ang Hiniram na Hoodie"; Priya took it without asking (REVIEW.md point 2).
+15651 is split with a hyphen because the English is ("Misunder-standings").
+"unfair workload": glossary "hatian ng trabaho" used; one live line says "hatian ng gawain".

@@ -1,0 +1,5 @@
+Terms not in words/am.tsv were matched to the live lessons (ignite-website src/translate/courses/am.json): Work-It-Out Method = የተነጋግሮ መፍታት ዘዴ, assertive = በራስ የሚተማመን, telling/tattling = ማሳወቅ/ማሳበቅ.
+"I need ___": the live formula says ያስፈልገኛል but the live example sentences say እፈልጋለሁ. Card 16186 shows both; the examples use እፈልጋለሁ.
+Steps: live lessons mix ደረጃ and እርምጃ. Here እርምጃ = steps of the Work-It-Out Method; ደረጃ = team stages, the Say-No Plan and the conversation starter.
+15590: "they all rhyme" is true only of the English names, so the line says so and keeps them in English.
+Course name "Relationships" = ግንኙነቶች and the word upstander have no agreed translation in the glossary.

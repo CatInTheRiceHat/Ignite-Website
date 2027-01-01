@@ -1,0 +1,6 @@
+- "Good" (a thing you buy) = شے / اشیا, as in the live Economics lessons, not the glossary's اچھا.
+- "Red flag" for scams = خطرے کی نشانی, as in the live Economics lessons; لال جھنڈا is the friendship-course term.
+- Arrows "→" are written "←" in right-to-left sentences (slidesa 14206, 14216, 14580; slidesb 14898, 15115).
+- slidesb 15255 is cut off in the English ("Has someone ever given"); the full sentence is 15256.
+- slidesa 13909 is a lone "A", copied as is.
+- Revenue = ریونیو, as in the live Economics quizzes (one investing line in the live lessons uses آمدنی, which is "income" here).

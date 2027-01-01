@@ -1,0 +1,6 @@
+words/am.tsv: "choice" = የሕዝብ አስተያየት (public opinion) and "share" = አካፍል (to divide with others) are wrong for economics/stocks. Slides use ምርጫ and አክሲዮን; "goods" = ዕቃዎች.
+"demand" and unlimited "wants" are both ፍላጎት in the live lessons; slides follow that. Needs/wants = የሚያስፈልጉ / የሚፈለጉ ነገሮች.
+14202, 14390, 14969: summer/winter reworded (hot/cold season, school break), since ክረምት is used for both.
+14366: the "net" pun is explained with the English word.
+15126-15130: short month names for a chart.
+15456-15463: I-statement table; Amharic word order differs, so each row is worded to read on its own.

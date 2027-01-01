@@ -1,0 +1,3 @@
+- Course name "Relationships" in file titles: no agreed Urdu found in words/ur.tsv; used تعلقات (old machine text had رشتے, which means family ties/marriage).
+- 15884 "The Day After the Post" follows the slide text; the lesson title is "The Day After the Poster Problem".
+- 15590 the rhyme works only in English, so the English stage names are shown with the Urdu in brackets.

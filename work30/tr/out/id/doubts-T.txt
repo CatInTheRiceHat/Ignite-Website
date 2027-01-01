@@ -1,0 +1,5 @@
+16539: "Stop and Think" slide named as in the live lesson: "Stop and Think" (Berhenti dan Pikirkan). slidesa/slidesb should use the same.
+16737: "upstander" = pembela (upstander); no live wording found.
+Relationships - ... = "Hubungan - ..." (no agreed glossary word).
+Work-It-Out Method = Metode Selesaikan Bersama, building blocks = fondasi, broken record = kaset rusak, all as in the live lessons.
+16621 was already in slidesd.1.tsv and was kept.

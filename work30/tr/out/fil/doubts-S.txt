@@ -1,0 +1,5 @@
+"Scarcity": glossary row says "Scarcity", but live economics lessons and quiz titles say "kakapusan". Slides use "kakapusan", with "(scarcity)" at the definition and in the "hurry" ad trick.
+"Goods": glossary "Mabuti" ignored; live lessons use "goods (produkto)", followed here.
+"STOP AND THINK" (13944) = "HUMINTO AT MAG-ISIP", the wording the live Week 1 lesson uses.
+Company: "kompanya" in economics, "kumpanya" in investing, as in the live lessons.
+"Our Communication Rules" (15493) follows the slidesc wording.

@@ -1,0 +1,10 @@
+Scarcity: glossary has "दुर्लभता", but the live Nepali economics lessons, quizzes and titles use "अभाव". Slides use "अभाव".
+Goods: glossary line "Good" = "राम्रो" is wrong for economics; slides use "वस्तु", as the live quizzes do.
+Red flag: economics slides use "खतराको संकेत" like the live economics quizzes, not "रातो झन्डा" (relationships course).
+Sam: slides use "स्याम" (glossary, leadership course); the live economics and investing lessons write "साम".
+Trade-off = "साटफेर (trade-off)", revenue = "बिक्री आम्दानी", unit price = "एकाइ मूल्य", checking account = "चल्ती खाता", "you" statement = "“तिमी” वाक्य", as in the live lessons.
+"Stop and Think" (13944) = "रोकिएर सोच्नुहोस्".
+15255: the English line is cut off in the source; translated as cut. 15256 is the full version.
+15072-15074: one sentence over three boxes; works only if the boxes are read in order.
+15456-15463: the I-statement is split over boxes, so it uses "मलाई … जब … किनकि … के हामी …"; the formula in quizzes is "___ हुँदा मलाई ___ महसुस हुन्छ किनकि ___।"
+14380 and 15184 were already in slidesa.1 / slidesb.1 and were kept.

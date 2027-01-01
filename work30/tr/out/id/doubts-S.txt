@@ -1,0 +1,4 @@
+income: glossary says Pendapatan, but the live economics lessons and quizzes use penghasilan = income and pendapatan = revenue. Slides follow the live lessons.
+Scam red flags: "tanda bahaya" as in the live economics lessons (glossary "Tanda merah" is for relationships).
+15255: the English is cut off mid-sentence; translated the same way, 15256 is the full version.
+SMART: English words kept with the Indonesian meaning in brackets so the letters still match.
