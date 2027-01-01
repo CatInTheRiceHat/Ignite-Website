@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { RedirectArrow } from '../components/ui/redirect-arrow';
 import { COURSE_LAUNCH_DAY, coursesAreOpen } from '../config/launch';
-import { LEARNING_HUB_URL, REFERRAL_PORTAL_URL, REFERRALS_OPEN } from '../lib/links';
+import { LEARNING_HUB_CONTINUE_URL, LEARNING_HUB_URL, REFERRAL_PORTAL_URL, REFERRALS_OPEN } from '../lib/links';
 import './thank-you.css';
 
 // A taste of the referral prize path. The full path lives in the family referral portal.
@@ -18,6 +18,18 @@ export default function ThankYou() {
     robots.content = 'noindex';
     if (!existing) document.head.append(robots);
     return () => robots.remove();
+  }, []);
+
+  // Someone who was on the way into a course only passes through: the Hub sends them here so the sign-up is counted, and
+  // its sign-up page takes them on to that course. They wait until the page, and the Google tag with it, has loaded.
+  useEffect(() => {
+    if (window.location.hash !== '#continue') return;
+    const go = () => window.location.replace(LEARNING_HUB_CONTINUE_URL);
+    let loaded = 0;
+    const ready = () => { loaded = window.setTimeout(go, 500); };
+    if (document.readyState === 'complete') ready(); else window.addEventListener('load', ready, { once: true });
+    const longest = window.setTimeout(go, 4000);
+    return () => { window.clearTimeout(loaded); window.clearTimeout(longest); window.removeEventListener('load', ready); };
   }, []);
 
   return <div className="thank-you-page">

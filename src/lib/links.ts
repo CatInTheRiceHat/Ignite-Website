@@ -4,6 +4,8 @@ export const ENROLL_PATH = '/overview';
 export const LEARNING_HUB_URL = 'https://learn.ignitefindyourfire.org';
 // Where someone new makes their Learning Hub account.
 export const LEARNING_HUB_SIGNUP_URL = `${LEARNING_HUB_URL}/login/signup.php`;
+// The Hub's page with the last sign-up questions. Once they are answered it goes on to what the person had pressed.
+export const LEARNING_HUB_CONTINUE_URL = `${LEARNING_HUB_URL}/local/ignite_signup/details.php`;
 // Empty until the family referral portal is ready for real families: the referral section on
 // /confirmation and its footer link stay hidden while this is unset.
 export const REFERRAL_PORTAL_URL = import.meta.env.VITE_REFERRAL_PORTAL_URL?.trim() ?? '';
