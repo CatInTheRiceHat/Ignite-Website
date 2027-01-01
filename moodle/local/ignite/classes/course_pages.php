@@ -21,7 +21,8 @@ final class course_pages {
     /** The colour of a step: 'write' for written work, 'exam' for a quiz that counts, '' for what is read, watched or practised. */
     public static function kind(string $mod, string $name): string {
         if ($mod === 'quiz') {
-            return preg_match('/\bpractice\b/iu', $name) ? '' : 'exam';
+            // A Knowledge Check always counts, also when its title is about practice.
+            return preg_match('/\bpractice\b/iu', $name) && !str_starts_with($name, 'Knowledge Check') ? '' : 'exam';
         }
         return in_array($mod, self::WRITTEN, true) ? 'write' : '';
     }

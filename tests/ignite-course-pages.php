@@ -22,6 +22,7 @@ namespace {
     // Colours: a quiz only counts as an exam when it is not a practice one.
     foreach ([['book', 'Week 1 Reader', ''], ['url', 'Kahoot: Good Listener or Not?', ''], ['assign', 'Week 1 Assignment', 'write'],
             ['forum', 'Week 2 Discussion', 'write'], ['quiz', 'Week 1 Quiz', 'exam'], ['quiz', 'Knowledge Check', 'exam'],
+            ['quiz', 'Knowledge Check – Practice, Feedback, and Tools', 'exam'],
             ['quiz', 'Week 2 Practice Quiz 1: Active Listening', '']] as [$mod, $name, $kind]) {
         same(pages::kind($mod, $name), $kind, "The colour of $name");
     }
