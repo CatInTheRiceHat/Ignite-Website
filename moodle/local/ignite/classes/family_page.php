@@ -192,7 +192,14 @@ final class family_page {
                     default => self::date((int)$one['timeclaimed'] ?: (int)$one['timecreated']),
                 }];
         }
-        return ['gifts' => $gifts, 'hasgifts' => (bool)$gifts, 'hasready' => in_array(true, array_column($gifts, 'ready'), true), 'offers' => (bool)$offered];
+        // Side by side they look like a choice of one. Dollars and euros have no sum, and one that was turned down can't be earned.
+        $all = $have + $offered;
+        $states = array_map(static fn($one): string => ((array)$one)['state'] ?? 'coming', $all);
+        $currencies = array_unique(array_column($all, 'currency'));
+        $total = count($currencies) === 1 ? family_rewards::money((int)array_sum(array_column($all, 'amount')), reset($currencies)) : '';
+        $more = count($all) > 1 && in_array('coming', $states, true) && !in_array('rejected', $states, true);
+        return ['giftsall' => !$more ? '' : ($total === '' ? self::say('giftsall') : self::say('giftsalltotal', $total)),
+            'gifts' => $gifts, 'hasgifts' => (bool)$gifts, 'hasready' => in_array(true, array_column($gifts, 'ready'), true), 'offers' => (bool)$offered];
     }
 
     private static function friends(int $friends): string {

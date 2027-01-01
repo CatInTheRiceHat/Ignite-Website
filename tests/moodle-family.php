@@ -930,6 +930,7 @@ if ($argv[2] === 'rewards') {
     check($page['labels'] === '$5|$10|$25|$50|$100|$110|$200|$300|$400|$400|$400|$500' && $page['marks'] === '1,2,3,4,5,6,7,8,9,10,11,12' && $page['bombs'] === 12 && $page['burnt'] === .8, 'The bombs have the gift cards on them, and the fuse is four fifths of the way to the first');
     check($page['legend'] === 'Each bomb is a gift card for you, up to $2,500 in total. Scroll sideways to see them all.' && str_starts_with($page['steps'], '5 referrals|10 referrals|') && str_ends_with($page['steps'], '|5,000 referrals') &&
         $page['totals'] === '$5 total|$15 total|$40 total|$90 total|$190 total|$300 total|$500 total|$800 total|$1,200 total|$1,600 total|$2,000 total|$2,500 total' && $page['key'] === 'family-' . substr(hash('sha256', referrals::code((int)$student->id)), 0, 12), 'It says when they go off, and what the browser remembers names nobody');
+    check($page['giftsall'] === 'You can earn all of these, not just one! Each milestone you reach adds another gift card, up to $2,500 in total.', 'The gift cards say that they are not a choice of one');
     check(!post(), 'No email for single friends');
     as_user($student);
     $card = referrals::card();
@@ -948,6 +949,7 @@ if ($argv[2] === 'rewards') {
     check(family_page::data($parent)['gifts'][0]['note'] === '9/3/26', 'The date on it is short: month, day, year');
     check(family_rewards::start($parent, 5) === null && !post(), 'In review it cannot be claimed');
     check(family_rewards::reject((int)$have[5]->id) && family_page::data($parent)['gifts'][0]['state'] === 'Not Approved' && family_rewards::start($parent, 5) === null && !post(), 'nor when staff turn it down');
+    check(family_page::data($parent)['giftsall'] === '', 'The page does not promise all of them once one was turned down');
     check(family_rewards::approve((int)$have[5]->id) && cards($student)[5]->state === 'available' && !(int)cards($student)[5]->timenext, 'Staff can change their mind and approve it, and then the parent can claim it');
     $mails = post();
     check(count($mails) === 1 && $mails[0]->subject === 'You unlocked your $5 gift card! 🎉' && str_contains($mails[0]->text, '5 qualified referrals') && str_contains($mails[0]->text, 'ready to redeem'), 'That is when they get the one email');
@@ -1015,11 +1017,13 @@ if ($argv[2] === 'rewards') {
     check($page['message'] === '4 more referrals to unlock your €40 gift card.' && array_column($page['gifts'], 'ready', 'gift') === ['$5' => true, '$10' => true, '$25' => true, '€40' => false] &&
         array_column($page['gifts'], 'look') === ['green', 'green', 'green', 'orange'], 'The page shows both the old and the new, green when there is one to redeem');
     check($page['labels'] === '$5|$10|$25|€40' && $page['totals'] === '' && $page['legend'] === 'Each bomb is a gift card for you.' && $page['burnt'] === 3.2, 'and so do the bombs, with the three that went off');
+    check($page['giftsall'] === 'You can earn all of these, not just one! Each milestone you reach adds another gift card.', 'Dollars and euros have no total');
     $kept = get_config('local_ignite', 'giftmilestones');
     set_config('giftmilestones', json_encode([['friends' => 50, 'amount' => 20, 'currency' => 'USD', 'on' => true]]), 'local_ignite');
     $alone = joined(student('p6b@example.test'));
     $page2 = family_page::data($alone);
     check([$page2['labels'], $page2['bombs'], (float)$page2['burnt']] === ['$20', 1, 0.0] && str_contains($page2['legend'], 'The bomb is a gift card'), 'With a single gift card there is one bomb');
+    check($page2['giftsall'] === '', 'and no word about all of them');
     set_config('giftmilestones', $kept, 'local_ignite');
     post();
     crowd($student, 4);
