@@ -16,7 +16,7 @@ const focusStyles = 'focus-visible:outline-none focus-visible:ring-2 focus-visib
 const barFocus = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--primary-orange)]';
 
 /** The languages whose own short name is clearer than their code. */
-const SHORT_NAMES: Record<string, string> = { zh: '中文', ja: '日本語' };
+const SHORT_NAMES: Record<string, string> = { zh: '中文', ja: '日本語', ko: '한국어' };
 
 /**
  * The language menu: a globe with the language in use, such as EN, and a white list under it. public/translate/translate.js
@@ -93,7 +93,7 @@ const LanguageMenu = ({ onOpen }: { onOpen: () => void }) => {
         <ChevronDown className={`h-4 w-4 flex-none transition-transform motion-reduce:transition-none max-[359px]:hidden ${open ? 'rotate-180' : ''}`} strokeWidth={2.5} aria-hidden="true" />
       </button>
       {open && (
-        <ul translate="no" className="absolute -right-12 top-[calc(100%+0.75rem)] z-[60] grid max-h-[calc(100dvh-7rem)] w-72 grid-cols-2 gap-1 overflow-y-auto rounded-2xl border border-orange-100 bg-white p-2 font-sans text-lg font-bold shadow-[0_12px_36px_rgba(26,26,46,0.12)] menu:right-0 menu:w-80">
+        <ul translate="no" className="absolute -right-12 top-[calc(100%+0.75rem)] z-[60] grid max-h-[calc(100dvh-7rem)] w-72 grid-cols-2 gap-1 overflow-y-auto overscroll-contain rounded-2xl border border-orange-100 bg-white p-2 font-sans text-lg font-bold shadow-[0_12px_36px_rgba(26,26,46,0.12)] menu:right-0 menu:w-[27rem] menu:grid-cols-3">
           {choices.map(({ code, name }) => (
             <li key={code}>
               <button

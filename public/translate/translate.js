@@ -17,13 +17,20 @@
   if (window.IgniteTranslate) return;
 
   var LANGUAGES = [
-    ['en', 'English'], ['ar', 'العربية'], ['bn', 'বাংলা'], ['es', 'Español'], ['fa', 'فارسی'], ['fil', 'Filipino'],
-    ['fr', 'Français'], ['hi', 'हिन्दी'], ['id', 'Indonesia'], ['ja', '日本語'], ['ne', 'नेपाली'], ['sw', 'Kiswahili'],
-    ['ur', 'اردو'], ['zh', '简体中文'], ['am', 'አማርኛ']
+    ['en', 'English'], ['de', 'Deutsch'], ['es', 'Español'], ['fil', 'Filipino'], ['fr', 'Français'], ['ha', 'Hausa'],
+    ['id', 'Indonesia'], ['it', 'Italiano'], ['sw', 'Kiswahili'], ['ms', 'Melayu'], ['pl', 'Polski'], ['pt', 'Português'],
+    ['vi', 'Tiếng Việt'], ['tr', 'Türkçe'], ['ru', 'Русский'], ['uk', 'Українська'], ['ar', 'العربية'], ['fa', 'فارسی'],
+    ['ur', 'اردو'], ['hi', 'हिन्दी'], ['mr', 'मराठी'], ['ne', 'नेपाली'], ['bn', 'বাংলা'], ['pa', 'ਪੰਜਾਬੀ'], ['ta', 'தமிழ்'],
+    ['te', 'తెలుగు'], ['th', 'ไทย'], ['am', 'አማርኛ'], ['zh', '简体中文'], ['ja', '日本語'], ['ko', '한국어']
   ];
   var RTL = { ar: 1, fa: 1, ur: 1 };
-  // Chinese and Japanese write no spaces between words, put the largest part of a date first, and count the weekdays from Sunday like this.
-  var SPACELESS = { zh: ['星期', '日一二三四五六', '', '上午', '下午'], ja: ['', '日月火水木金土', '曜日', '午前', '午後'] };
+  // These write no spaces between words, so the pieces of a sentence hold the spaces they need.
+  var SPACELESS = { zh: 1, ja: 1, th: 1 };
+  // These put the largest part of a date first, and count the weekdays from Sunday like this.
+  var BIG_FIRST = {
+    zh: ['星期', '日一二三四五六', '', '上午', '下午', '年', '月', '日'], ja: ['', '日月火水木金土', '曜日', '午前', '午後', '年', '月', '日'],
+    ko: ['', '일월화수목금토', '요일', '오전 ', '오후 ', '년 ', '월 ', '일']
+  };
   var COOKIE = 'ignite_lang';
   var ASK = 'Choose Your Language';
   var INLINE = {};
@@ -116,11 +123,17 @@
   var DAY_OR_MONTH = new RegExp('\\b(' + DAYS.concat(MONTHS).join('|') + ')\\b', 'g');
   var DATE = new RegExp('^(?:(?:' + DAYS.join('|') + '),? ?)?(?:\\d{1,2} )?(?:(?:' + MONTHS.join('|') + ')(?: \\d{1,2})?)?(?:,? \\d{4})?(?:(?:,| at)? \\d{1,2}:\\d{2}(?: ?[AP]M)?(?: PT)?)?$');
   var MONTH_DAY = new RegExp('^(' + MONTHS.join('|') + ') (\\d{1,2})$');
-  // Many phones have no Nepali calendar.
-  var NEPALI = 'जनवरी फेब्रुअरी मार्च अप्रिल मे जुन जुलाई अगस्ट सेप्टेम्बर अक्टोबर नोभेम्बर डिसेम्बर'.split(' ');
+  // Many browsers have no calendar in these.
+  var OWN_MONTHS = {
+    ne: 'जनवरी फेब्रुअरी मार्च अप्रिल मे जुन जुलाई अगस्ट सेप्टेम्बर अक्टोबर नोभेम्बर डिसेम्बर'.split(' '),
+    pa: 'ਜਨਵਰੀ ਫ਼ਰਵਰੀ ਮਾਰਚ ਅਪ੍ਰੈਲ ਮਈ ਜੂਨ ਜੁਲਾਈ ਅਗਸਤ ਸਤੰਬਰ ਅਕਤੂਬਰ ਨਵੰਬਰ ਦਸੰਬਰ'.split(' '),
+    ha: 'Janairu Faburairu Maris Afirilu Mayu Yuni Yuli Agusta Satumba Oktoba Nuwamba Disamba'.split(' ')
+  };
   // Arabic has its own words for two of something and for 3 to 10.
   var ARABIC_TWO = { year: 'سنتين', month: 'شهرين', week: 'أسبوعين', day: 'يومين', hour: 'ساعتين', minute: 'دقيقتين', min: 'دقيقتين', second: 'ثانيتين', sec: 'ثانيتين' };
   var ARABIC = { year: 'سنوات', month: 'أشهر', week: 'أسابيع', day: 'أيام', hour: 'ساعات', minute: 'دقائق', min: 'دقائق', second: 'ثوانٍ', sec: 'ثوانٍ' };
+  // These have more than one plural, which the browser knows: "2 дня", "5 дней".
+  var COUNTED = { ru: 1, uk: 1, pl: 1 };
   var LENGTH = /^(?:\d+ (?:year|month|week|day|hour|minute|min|second|sec)s? ?)+$/;
 
   /** "Thursday, 31 December 2026, 11:59 PM" as "2026年12月31日 星期四 下午11:59". */
@@ -131,7 +144,7 @@
     MONTHS.forEach(function (name, i) { if (date.indexOf(name) > -1) month = i; });
     DAYS.forEach(function (name, i) { if (date.indexOf(name) > -1) weekday = i; });
     return [
-      (year ? year[0] + '年' : '') + (month > -1 ? month + 1 + '月' : '') + (day ? day[0] + '日' : ''),
+      ((year ? year[0] + names[5] : '') + (month > -1 ? month + 1 + names[6] : '') + (day ? day[0] + names[7] : '')).trim(),
       weekday > -1 ? names[0] + names[1].charAt(weekday) + names[2] : '',
       time ? (time[2] ? names[time[2] === 'A' ? 3 : 4] : '') + time[1] + (time[3] || '') : ''
     ].filter(Boolean).join(' ');
@@ -139,19 +152,26 @@
 
   /** Day and month names come from the browser, like the countries. The numbers stay where they are. */
   function dates(text) {
-    if (SPACELESS[language]) return bigFirst(text, SPACELESS[language]);
+    if (BIG_FIRST[language]) return bigFirst(text, BIG_FIRST[language]);
     text = text.replace(' at ', ', ');
     // Most of our languages write the day before the month.
     if (language !== 'am' && language !== 'fil') text = text.replace(new RegExp('\\b(' + MONTHS.join('|') + ') (\\d{1,2})(?![\\d:])(?:,( \\d{4}))?'), function (all, month, day, year) { return day + ' ' + month + (year || ''); });
-    if (language === 'es') text = text.replace(new RegExp('(\\d )?\\b(' + MONTHS.join('|') + ')( \\d{4})?'), function (all, day, month, year) { return (day ? day + 'de ' : '') + month + (year ? ' de' + year : ''); });
+    if (language === 'de') text = text.replace(new RegExp('\\b(\\d{1,2}) (?=' + MONTHS.join('|') + ')'), '$1. ');
+    if (language === 'es' || language === 'pt') text = text.replace(new RegExp('(\\d )?\\b(' + MONTHS.join('|') + ')( \\d{4})?'), function (all, day, month, year) { return (day ? day + 'de ' : '') + month + (year ? ' de' + year : ''); });
+    var beside = new RegExp('\\d\\.? (?:' + MONTHS.join('|') + ')').test(text); // Russian, Ukrainian and Polish word a month differently beside a day.
     return text.replace(DAY_OR_MONTH, function (name) {
       var day = DAYS.indexOf(name), month = MONTHS.indexOf(name);
-      if (language === 'ne') return day > -1 ? words[hash(name)] || name : NEPALI[month];
+      if (OWN_MONTHS[language]) return day > -1 ? words[hash(name)] || name : OWN_MONTHS[language][month];
       try {
         if (!Intl.DateTimeFormat.supportedLocalesOf(language).length) return name;
         // January 1, 2023 was a Sunday.
-        return new Intl.DateTimeFormat(language + '-u-ca-gregory-nu-latn', day > -1 ? { weekday: 'long', timeZone: 'UTC' } : { month: 'long', timeZone: 'UTC' })
-          .format(new Date(Date.UTC(2023, day > -1 ? 0 : month, day > -1 ? day + 1 : 1, 12)));
+        var when = new Date(Date.UTC(2023, day > -1 ? 0 : month, day > -1 ? day + 1 : 1, 12)), locale = language + '-u-ca-gregory-nu-latn';
+        if (month > -1 && beside && COUNTED[language]) {
+          return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', timeZone: 'UTC' }).formatToParts(when)
+            .filter(function (part) { return part.type === 'month'; })[0].value;
+        }
+        var local = new Intl.DateTimeFormat(locale, day > -1 ? { weekday: 'long', timeZone: 'UTC' } : { month: 'long', timeZone: 'UTC' }).format(when);
+        return language === 'vi' && month > -1 && beside ? local.toLowerCase() : local; // "31 tháng 12"
       } catch (e) { return name; }
     });
   }
@@ -162,6 +182,11 @@
       return text.replace(/(\d+) ([a-z]+)/g, function (all, n, unit) {
         if (language === 'ar' && +n === 2) return ARABIC_TWO[unit.replace(/s$/, '')];
         if (language === 'ar' && n > 2 && n < 11) return n + ' ' + ARABIC[unit.replace(/s$/, '')];
+        if (COUNTED[language]) {
+          try {
+            return new Intl.NumberFormat(language, { style: 'unit', unit: { min: 'minute', sec: 'second' }[unit.replace(/s$/, '')] || unit.replace(/s$/, ''), unitDisplay: /^(min|sec)/.test(unit) && !/^(minute|second)/.test(unit) ? 'short' : 'long' }).format(n);
+          } catch (e) { /* An old browser, which takes the plain words below. */ }
+        }
         return (words[hash('{1} ' + unit)] || all).replace('{1}', n);
       });
     }

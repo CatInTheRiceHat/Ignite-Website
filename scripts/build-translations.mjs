@@ -79,8 +79,8 @@ if (folder) {
         add(english, words);
       }
       for (const [english, linked] of Object.entries(unlinked)) {
-        // Chinese and Japanese write no spaces between words, so their pieces already hold the spaces they need.
-        if (texts.includes(linked) && translated[linked]) add(english, /^(zh|ja)\.json$/.test(file) ? translated[linked].replaceAll('¦', '') : plain(translated[linked]));
+        // Chinese, Japanese and Thai write no spaces between words, so their pieces already hold the spaces they need.
+        if (texts.includes(linked) && translated[linked]) add(english, /^(zh|ja|th)\.json$/.test(file) ? translated[linked].replaceAll('¦', '') : plain(translated[linked]));
       }
       mkdirSync(`${folder}/${id}`, { recursive: true });
       writeFileSync(`${folder}/${id}/${file}`, JSON.stringify(out));
