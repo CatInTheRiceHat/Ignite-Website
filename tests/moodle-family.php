@@ -594,7 +594,7 @@ if ($argv[2] === 'college') {
     check($type('sam@example.test')[0]->subject === 'Your link to Ignite Referrals', 'and typing it again brings a new link');
     check(family::card((int)$sam->id) === null, 'Their own card says nothing about a parent');
     $page = family_page::data($row);
-    check($page['words']['title'] === 'Ignite Referrals' && $page['milestones'][0]['embers'] === 'You: 10 Embers' && !preg_match($family, json_encode([$page['words'], $page['message'], $page['legend'], $page['milestones'], $page['gifts']], JSON_UNESCAPED_UNICODE)), 'The page speaks to them');
+    check($page['words']['title'] === 'Ignite Referrals' && $page['milestones'][0]['embers'] === 'You: 10 Embers' && str_contains($page['legend'], 'You get the Embers, too.') && !preg_match($family, json_encode([$page['words'], $page['message'], $page['legend'], $page['milestones'], $page['gifts']], JSON_UNESCAPED_UNICODE)), 'The page speaks to them');
     foreach (['Masters Student', 'PhD Student', 'College Senior'] as $i => $grade) {
         $one = $college(['email' => "grown$i@example.test"], null, $grade);
         check(count($type("grown$i@example.test")) === 1, "So can someone with the grade $grade");
@@ -800,7 +800,7 @@ if ($argv[2] === 'open') {
     check(referrals::numbers($them->id) === [4, 0] && $page['count'] === '4' && $page['message'] === 'Just 1 more referral to unlock your $5 gift card!' && !cards($them), 'Four friends count, and unlock nothing yet');
     check($DB->count_records('local_ignite_refgrant', ['friends' => 0]) === 4 && !$DB->record_exists_select('local_ignite_refgrant', 'friends > 0'), 'The friends have their Embers, and nobody has any for inviting them');
     check($page['words']['title'] === 'Ignite Referrals' && $page['milestones'][0]['friends'] === '5' && $page['words']['a_once'] === 'No. Each milestone gives one gift card, once.' &&
-        !preg_match($about, $said([$page['words'], $page['message'], $page['legend'], $page['milestones'], $page['gifts']])), 'The page has no word of a family or of Embers');
+        !preg_match($about, $said([$page['words'], $page['message'], $page['legend'], $page['milestones'], $page['gifts'], $page['embers']])), 'The page has no word of a family or of Embers');
     $DB->set_field_select('user', 'lastip', '203.0.113.9', "id IN (SELECT userid FROM {local_ignite_referral} WHERE inviterid = ?)", [$them->id]);
     $DB->set_field_select('local_ignite_referral', 'timequalified', time() - WEEKSECS, 'inviterid = ?', [$them->id]);
     $self = newcomer($them, ['email' => 'n.e.w+me@example.test']);
@@ -928,8 +928,9 @@ if ($argv[2] === 'rewards') {
     $page = family_page::data($parent);
     check([$page['count'], $page['goal'], $page['message'], $page['pending']] === ['4', '5', 'Just 1 more referral to unlock your $5 gift card!', '1'], 'Four of five: just 1 more referral to unlock the $5 gift card');
     check($page['labels'] === '$5|$10|$25|$50|$100|$110|$200|$300|$400|$400|$400|$500' && $page['marks'] === '1,2,3,4,5,6,7,8,9,10,11,12' && $page['bombs'] === 12 && $page['burnt'] === .8, 'The bombs have the gift cards on them, and the fuse is four fifths of the way to the first');
-    check($page['legend'] === 'Each bomb is a gift card for you, up to $2,500 in total. Scroll sideways to see them all.' && str_starts_with($page['steps'], '5 referrals|10 referrals|') && str_ends_with($page['steps'], '|5,000 referrals') &&
+    check($page['legend'] === 'Each bomb is a gift card for you, up to $2,500 in total. Your student gets the Embers. Scroll sideways to see them all.' && str_starts_with($page['steps'], '5 referrals|10 referrals|') && str_ends_with($page['steps'], '|5,000 referrals') &&
         $page['totals'] === '$5 total|$15 total|$40 total|$90 total|$190 total|$300 total|$500 total|$800 total|$1,200 total|$1,600 total|$2,000 total|$2,500 total' && $page['key'] === 'family-' . substr(hash('sha256', referrals::code((int)$student->id)), 0, 12), 'It says when they go off, and what the browser remembers names nobody');
+    check($page['embers'] === '50 Embers|100 Embers|250 Embers|500 Embers|1,000 Embers|||||||', 'Under each gift card are the Embers that the learner gets with it');
     check($page['giftsall'] === 'You can earn all of these, not just one! Each milestone you reach adds another gift card, up to $2,500 in total.', 'The gift cards say that they are not a choice of one');
     check(implode('|', array_column($page['gifts'], 'needs')) === $page['steps'], 'Every gift card says how many referrals it takes, as the bombs do');
     check(!post(), 'No email for single friends');
@@ -1017,7 +1018,7 @@ if ($argv[2] === 'rewards') {
     $page = family_page::data($parent);
     check($page['message'] === '4 more referrals to unlock your €40 gift card.' && array_column($page['gifts'], 'ready', 'gift') === ['$5' => true, '$10' => true, '$25' => true, '€40' => false] &&
         array_column($page['gifts'], 'look') === ['green', 'green', 'green', 'orange'], 'The page shows both the old and the new, green when there is one to redeem');
-    check($page['labels'] === '$5|$10|$25|€40' && $page['totals'] === '' && $page['legend'] === 'Each bomb is a gift card for you.' && $page['burnt'] === 3.2, 'and so do the bombs, with the three that went off');
+    check($page['labels'] === '$5|$10|$25|€40' && $page['totals'] === '' && $page['legend'] === 'Each bomb is a gift card for you. Your student gets the Embers.' && $page['embers'] === '50 Embers|100 Embers|250 Embers|' && $page['burnt'] === 3.2, 'and so do the bombs, with the three that went off');
     check($page['giftsall'] === 'You can earn all of these, not just one! Each milestone you reach adds another gift card.', 'Dollars and euros have no total');
     $kept = get_config('local_ignite', 'giftmilestones');
     set_config('giftmilestones', json_encode([['friends' => 50, 'amount' => 20, 'currency' => 'USD', 'on' => true]]), 'local_ignite');

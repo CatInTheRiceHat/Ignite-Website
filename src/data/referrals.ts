@@ -17,3 +17,7 @@ export const REFERRAL_MILESTONES = [
 
 /** The most one person can earn: every gift card together. */
 export const REFERRAL_MOST = REFERRAL_MILESTONES.reduce((total, { gift }) => total + gift, 0);
+
+/** The Embers a student on Ignite earns, by how many new students have joined: the same as referrals::MILESTONES on the Learning Hub. */
+export const REFERRAL_EMBERS: Record<number, number> = { 1: 10, 3: 30, 5: 50, 10: 100, 25: 250, 50: 500, 100: 1000 };
+export const REFERRAL_EMBERS_MOST = Object.values(REFERRAL_EMBERS).reduce((total, embers) => total + embers, 0);

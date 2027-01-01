@@ -15,7 +15,7 @@ final class family_page {
     }
 
     /** These name the parent's student or family. Somebody who takes part for themselves reads the one that ends in _own. */
-    private const OWN = ['title', 'lead', 'embers1', 'embersleft', 'fuseembers', 'everything', 'share', 'sharetext', 'link', 'studentembers', 'a_count', 'a_claim',
+    private const OWN = ['title', 'lead', 'embers1', 'embersleft', 'fuseembers', 'bombembers', 'everything', 'share', 'sharetext', 'link', 'studentembers', 'a_count', 'a_claim',
         'q_embers', 'a_embers', 'adult', 'adulterror'];
     /** Only parents and college students have Embers to ask about. */
     private const EMBERS = ['q_embers', 'a_embers'];
@@ -24,7 +24,7 @@ final class family_page {
     public static function words(?\stdClass $parent = null): array {
         $own = $parent && self::own($parent);
         $guest = $parent && family::guest((int)$parent->userid);
-        $names = array_diff(self::OWN, ['embers1', 'embersleft', 'fuseembers', 'everything', 'studentembers']);
+        $names = array_diff(self::OWN, ['embers1', 'embersleft', 'fuseembers', 'bombembers', 'everything', 'studentembers']);
         return ['a_once' => self::say($guest ? 'a_once_guest' : 'a_once')] + array_combine($names, array_map(static fn(string $name): string =>
             $guest && in_array($name, self::EMBERS, true) ? '' : self::one($name, $own), $names));
     }
@@ -108,7 +108,7 @@ final class family_page {
 
     /**
      * The fuse, drawn by the script that draws the learner's, with a gift card on each bomb, and under it the referrals it takes and
-     * what they come to together. Without gift cards the bombs are the learner's own, with Embers. They stand evenly apart, so how far it has burnt is counted in bombs, as in referrals::view().
+     * what they come to together, and then the learner's Embers. Without gift cards the bombs are the learner's own, with Embers. They stand evenly apart, so how far it has burnt is counted in bombs, as in referrals::view().
      */
     private static function fuse(int $count, array $offered, array $have, bool $own, bool $guest): array {
         $all = $offered ? $offered + $have : referrals::MILESTONES;
@@ -133,6 +133,9 @@ final class family_page {
             $before = $friends;
         }
         $bombs = count($words);
+        // The learner's own Embers stand under the gift cards, as far as their milestones go. A guest has none.
+        $embers = $offered && !$guest ? array_map(static fn(int $friends): string => isset(referrals::MILESTONES[$friends]) ?
+            get_string('fuse_embers', 'local_ignite', number_format(referrals::MILESTONES[$friends])) : '', array_keys($words)) : [];
         $legend = match (true) {
             $guest && !$offered => self::say('fusepaused'),
             !$offered => self::one('fuseembers', $own, end($totals)),
@@ -143,8 +146,9 @@ final class family_page {
         return ['burnt' => round($burnt, 3), 'bombs' => $bombs, 'marks' => implode(',', range(1, $bombs)), 'labels' => implode('|', $words),
             'steps' => implode('|', array_map(static fn(int $friends): string => number_format($friends) . ' ' . self::say($friends === 1 ? 'referral' : 'referrals'), array_keys($words))),
             'totals' => implode('|', array_map(static fn(string $total): string => self::say('fusesum', $total), $totals)),
+            'embers' => implode('|', $embers),
             // Up to five always fit on a computer's screen.
-            'legend' => $legend . ($bombs > 5 ? ' ' . self::say('fusescroll') : '')];
+            'legend' => $legend . (array_filter($embers) ? ' ' . self::one('bombembers', $own) : '') . ($bombs > 5 ? ' ' . self::say('fusescroll') : '')];
     }
 
     /** The big number and its words: to the next gift card or, without one, to the learner's next Embers. */

@@ -56,13 +56,14 @@
             return Math.max(0, Math.min(scene.bombs.length - 3, 3 * Math.floor(gone / 3)));
         };
 
+        const LINE = 22; // From one line of words under a bomb to the next.
         /** Where the words under a bomb stand: as close to it as they can, and clear of the bigger badge once it has gone off. */
         const below = (bomb, value) => bomb.radius * (value >= bomb.at ? 1.5 : 1) + 19;
 
         /**
          * Draw the fuse to fit its box: one straight, unbroken rope ending at the big bomb, with the bombs sitting on it.
          * Three bombs fill the box. A rope with more, which stand evenly apart, runs on past its edge. In a lane the drawing itself
-         * is wider than its box, a bomb is bigger the more it is worth, and right under each is what they come to together.
+         * is wider than its box, a bomb is bigger the more it is worth, and right under each is what they come to together, then any Embers that come with it.
          */
         function layout() {
             const width = Math.max(300, Math.round(svg.parentElement.clientWidth));
@@ -112,6 +113,7 @@
 
             // Without a sum, as of dollars and euros, it is how many referrals the bomb takes.
             const under = lane ? (home.dataset.totals || home.dataset.steps || '').split('|') : [];
+            const embers = lane && home.dataset.embers ? home.dataset.embers.split('|') : [];
             const bombs = marks.map((at, index) => {
                 // Outside a lane all bombs are drawn the same size; the last one is the big bomb, with the louder blast.
                 const big = index === marks.length - 1;
@@ -144,11 +146,15 @@
                 if (sum) {
                     sum.textContent = under[index];
                 }
-                return { at, big, group, centre, radius, along, sum, says: home.dataset['boom' + (index + 1)] };
+                const extra = embers[index] ? draw(group, 'text', { class: 'fuse__step' }) : null;
+                if (extra) {
+                    extra.textContent = embers[index];
+                }
+                return { at, big, group, centre, radius, along, sum, extra, says: home.dataset['boom' + (index + 1)] };
             });
             svg.style.width = lane ? full + 'px' : '';
             // Room for the lowest words, which a bomb that has gone off pushes down.
-            const low = Math.max(...bombs.map(bomb => below(bomb, Number(home.dataset.xp))));
+            const low = Math.max(...bombs.map(bomb => below(bomb, Number(home.dataset.xp)) + (bomb.extra ? LINE : 0)));
             scene = { width: full, height: lane ? Math.round(level + low + 12) : wide ? 124 : 82, left, level, many, ash, bombs, flame, total, lane, fx: draw(svg, 'g') };
             paint(shown);
         }
@@ -176,6 +182,7 @@
             bombs.forEach((bomb, index) => {
                 bomb.group.classList.toggle('is-exploded', value >= bomb.at);
                 bomb.sum?.setAttribute('y', below(bomb, value));
+                bomb.extra?.setAttribute('y', below(bomb, value) + LINE);
                 bomb.group.classList.toggle('is-away', !lane && (index < row || index >= Math.ceil(row) + 3));
             });
             scene.along = left + burnt;

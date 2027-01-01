@@ -1,5 +1,5 @@
 import { RedirectArrow } from '../components/ui/redirect-arrow';
-import { REFERRAL_MILESTONES, REFERRAL_MOST } from '../data/referrals';
+import { REFERRAL_EMBERS, REFERRAL_EMBERS_MOST, REFERRAL_MILESTONES, REFERRAL_MOST } from '../data/referrals';
 import { FAMILY_PAGE_URL, INVITE_URL } from '../lib/links';
 
 const steps = [
@@ -7,7 +7,12 @@ const steps = [
   { title: 'Share Them', text: 'Send your link to families and students you know. If someone doesn’t have the link, they can use your 6-digit code instead.' },
   { title: 'Earn Gift Cards', text: 'A new student counts once they confirm their email, finish their account and sign in. Our team checks each milestone before a gift card goes out, and you need to be 18 or older to redeem one.' },
 ];
-const dollars = (amount: number) => `$${amount.toLocaleString('en-US')}`;
+const number = (amount: number) => amount.toLocaleString('en-US');
+const dollars = (amount: number) => `$${number(amount)}`;
+/** Every step that gives something. The first ones give Embers only, and the last ones only a gift card. */
+const timeline = [...new Set([...Object.keys(REFERRAL_EMBERS).map(Number), ...REFERRAL_MILESTONES.map(({ students }) => students)])]
+  .sort((a, b) => a - b)
+  .map((students) => ({ students, embers: REFERRAL_EMBERS[students], gift: REFERRAL_MILESTONES.find((step) => step.students === students)?.gift }));
 const input = 'min-h-14 w-full min-w-0 rounded-full border-2 border-[var(--primary-orange)] bg-white px-6 text-lg text-[var(--text-charcoal)] placeholder:text-[#626271] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-200';
 const button = 'inline-flex min-h-14 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[var(--primary-orange)] px-8 font-sans text-button font-bold text-white transition-colors hover:bg-[var(--primary-orange-dark)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-200';
 const heading = 'text-balance font-rammetto text-3xl/[1.35] md:text-4xl/[1.35]';
@@ -20,17 +25,18 @@ const Rewards = () => {
   let total = 0;
   return (
     <ol tabIndex={0} aria-labelledby="rewards-heading" className="-mb-6 mt-10 flex md:-mb-3 snap-x snap-mandatory overflow-x-auto pb-6 [scrollbar-color:rgb(255_255_255/0.6)_transparent] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-200">
-      {REFERRAL_MILESTONES.map(({ students, gift }, index) => {
-        total += gift;
+      {timeline.map(({ students, embers, gift }, index) => {
+        total += gift ?? 0;
         return (
           <li key={students} className="relative flex-none basis-1/3 snap-start text-center md:basis-1/5 lg:basis-[calc(100%/7)]">
-            <p className="whitespace-nowrap text-[min(1.125rem,4.4vw)]/7 font-bold">{students.toLocaleString('en-US')} students</p>
+            <p className="whitespace-nowrap text-[min(1.125rem,4.4vw)]/7 font-bold">{students === 1 ? '1 student' : <>{number(students)} students</>}</p>
             <div aria-hidden="true" className="relative my-4 h-6">
-              <span className={`absolute top-1/2 h-1.5 -translate-y-1/2 bg-[#FFD9BD] ${index === 0 ? 'left-1/2 right-0' : index === REFERRAL_MILESTONES.length - 1 ? 'left-0 right-1/2' : 'inset-x-0'}`} />
+              <span className={`absolute top-1/2 h-1.5 -translate-y-1/2 bg-[#FFD9BD] ${index === 0 ? 'left-1/2 right-0' : index === timeline.length - 1 ? 'left-0 right-1/2' : 'inset-x-0'}`} />
               <span className="absolute left-1/2 top-0 h-6 w-6 -translate-x-1/2 rounded-full bg-[var(--primary-orange)]" />
             </div>
-            <p className="font-display text-3xl font-bold">{dollars(gift)}</p>
-            <p className="mt-1 text-lg font-semibold">{dollars(total)} total</p>
+            <p className="font-display text-3xl font-bold">{gift ? dollars(gift) : number(embers)}</p>
+            <p className="mt-1 text-lg font-semibold">{gift ? <>{dollars(total)} total</> : 'Embers'}</p>
+            {gift && embers ? <p className="text-lg font-semibold">{`${number(embers)} Embers`}</p> : null}
           </li>
         );
       })}
@@ -48,7 +54,7 @@ const Referrals = () => (
       <div className="mx-auto w-full max-w-[74rem]">
         <div className="lg:max-w-[36rem]">
           <h1 id="referrals-heading" className="font-rammetto text-4xl/[1.35] sm:text-5xl/[1.35] md:text-6xl/[1.35]">Referrals</h1>
-          <p className="mt-2 text-pretty text-xl font-semibold leading-relaxed">Invite new students to Ignite and earn up to {dollars(REFERRAL_MOST)} in gift cards. Ignite is free for every student who joins.</p>
+          <p className="mt-2 text-pretty text-xl font-semibold leading-relaxed">{`Invite new students to Ignite and earn up to ${dollars(REFERRAL_MOST)} in gift cards. Students on Ignite also earn up to ${number(REFERRAL_EMBERS_MOST)} Embers. Ignite is free for every student who joins.`}</p>
           <form method="post" action={FAMILY_PAGE_URL} className="mt-5">
             <input type="hidden" name="do" value="request" />
             <label htmlFor="referrals-email" className="block text-lg font-bold">Your Email</label>
@@ -82,7 +88,7 @@ const Referrals = () => (
       <div className="absolute inset-0 -z-10 bg-black/35" />
       <div className="mx-auto max-w-6xl">
         <h2 id="rewards-heading" className={`${heading} text-center`}>What You Can Earn</h2>
-        <p className="mx-auto mt-4 max-w-2xl text-balance text-center text-xl font-semibold leading-relaxed">You get a gift card at every milestone, up to {dollars(REFERRAL_MOST)} in total. Scroll sideways to see them all.</p>
+        <p className="mx-auto mt-4 max-w-2xl text-balance text-center text-xl font-semibold leading-relaxed">{`Gift cards start at ${REFERRAL_MILESTONES[0].students} students and go up to ${dollars(REFERRAL_MOST)} in total. Students on Ignite also earn Embers to save up for prizes. Scroll sideways to see them all.`}</p>
         <Rewards />
       </div>
     </section>
