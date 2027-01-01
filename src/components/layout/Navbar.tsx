@@ -2,7 +2,7 @@ import { RedirectArrow } from '../ui/redirect-arrow';
 import { useEffect, useRef, useState } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { motion, useScroll, useSpring } from 'framer-motion';
-import { ChevronDown, Heart, Languages, Megaphone, Menu, X } from 'lucide-react';
+import { ChevronDown, Globe, Heart, Megaphone, Menu, X } from 'lucide-react';
 import SiteSearch from './SiteSearch';
 import { navSections } from '../../config/navigation';
 import { DONATION_AMOUNTS, formatDollars } from '../../lib/donations';
@@ -19,7 +19,7 @@ const barFocus = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:
 const SHORT_NAMES: Record<string, string> = { zh: '中文', ja: '日本語' };
 
 /**
- * The language menu: the translation sign with the language in use, such as EN. public/translate/translate.js puts the
+ * The language menu: a globe with the language in use, such as EN. public/translate/translate.js puts the
  * list in the inner div. The list lies over the whole button, unseen, so a press anywhere opens it.
  */
 const LanguageMenu = () => {
@@ -36,7 +36,7 @@ const LanguageMenu = () => {
 
   return (
     <div title="Change language" className="relative flex h-11 items-center gap-1.5 rounded-full bg-[#FFE6CC] pl-3 pr-2.5 text-[var(--text-charcoal)] transition-colors hover:bg-[var(--primary-orange)] hover:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[var(--primary-orange)] has-[:focus-visible]:ring-offset-2 max-[359px]:gap-1 max-[359px]:px-2 [&_.ignite-language]:!absolute [&_.ignite-language]:!inset-0 [&_.ignite-language_svg]:hidden [&_select]:!h-full [&_select]:!w-full [&_select]:!max-w-none [&_select]:!opacity-0">
-      <Languages className="h-6 w-6 flex-none max-[359px]:h-5 max-[359px]:w-5" aria-hidden="true" />
+      <Globe className="h-6 w-6 flex-none max-[359px]:h-5 max-[359px]:w-5" aria-hidden="true" />
       <span translate="no" aria-hidden="true" className="text-base font-extrabold leading-none">{SHORT_NAMES[language] ?? language.toUpperCase()}</span>
       <ChevronDown className="h-4 w-4 flex-none max-[359px]:hidden" strokeWidth={2.5} aria-hidden="true" />
       <div data-ignite-language />
