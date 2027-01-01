@@ -192,16 +192,18 @@ a.ignite-cp__back:hover, a.ignite-cp__on:hover { color: #1a1a2e; text-decoration
 .ignite-cp__line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin: .6rem 0 .5rem; color: #4a4a5e; }
 .ignite-cp__line > :last-child { white-space: nowrap; }
 .ignite-cp__week { color: #1a1a2e; font-weight: 800; }
-/* The step bar: pale is still to do, full is done, and the dark ring is the step on the page. */
-.ignite-cp__bar { --line: var(--cp-read); display: flex; gap: 9px; margin: 0; padding: 0; list-style: none; }
+/* The step bar: each step has the colour and the thin edge of its box on the course page, green once it is done. The dark
+   ring is the step on the page. */
+.ignite-cp__bar { display: flex; gap: 9px; margin: 0; padding: 0; list-style: none; }
 .ignite-cp__bar.is-many { gap: 6px; }
-.ignite-cp__bar li { --line: var(--cp-read); --soft: #f3e6c6; flex: 1; }
-.ignite-cp__bar .is-write { --line: var(--cp-write); --soft: #f8dec9; }
-.ignite-cp__bar .is-exam { --line: var(--cp-exam); --soft: #f2d3d0; }
-.ignite-cp__bar a { position: relative; display: block; height: 10px; border-radius: 5px; background: var(--soft); }
+.ignite-cp__bar li { --pale: var(--cp-read-box); flex: 1; }
+.ignite-cp__bar .is-write { --pale: var(--cp-write-box); }
+.ignite-cp__bar .is-exam { --pale: var(--cp-exam-box); }
+.ignite-cp__bar .is-done { --pale: var(--cp-done-box); }
+.ignite-cp__bar a { position: relative; display: block; height: 10px; border: 1px solid #efe6df; border-radius: 5px; background: var(--pale); }
+.ignite-cp__bar .is-done a { border-color: #d5ead9; }
 /* A taller area to tap than the bar itself. */
 .ignite-cp__bar a::after { content: ""; position: absolute; inset: -8px 0; }
-.ignite-cp__bar :is(.is-done, .is-here) a { background: var(--line); }
 .ignite-cp__bar .is-here a { outline: 2px solid #1a1a2e; outline-offset: 2px; }
 .ignite-cp__bar a:focus-visible { outline: 3px solid #1a1a2e; outline-offset: 3px; }
 .ignite-cp__nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: 2.5rem 0 1rem; padding-top: 1.5rem; border-top: 1px solid #e9e4df; }
