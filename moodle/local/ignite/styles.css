@@ -158,8 +158,9 @@
    whether it is handed in. The three colours are those of the Campfire teams: Lanternlings for what is read, watched or
    practised, Candlelings for written work, Forgelings for a quiz that counts. */
 body.ignite-cp { --cp-read: #ddb75d; --cp-write: #e99a60; --cp-exam: #d97e77; }
-/* The same three as a light fill, for the boxes on the course page and the squares in the key above them. */
-body.ignite-cp { --cp-read-box: #fff9d2; --cp-write-box: #ffecd9; --cp-exam-box: #ffe5e9; }
+/* The same three as a light fill, for the boxes on the course page and the squares in the key above them, and a green as
+   strong for what is done. */
+body.ignite-cp { --cp-read-box: #fff9d2; --cp-write-box: #ffecd9; --cp-exam-box: #ffe5e9; --cp-done-box: #e2f9e6; }
 .ignite-cp__box { display: flex; justify-content: space-between; align-items: center; gap: 1.25rem; margin: 0 0 1.5rem; padding: 1.1rem 1.25rem; border-radius: 12px; background: #fff0e2; }
 .ignite-cp__box.is-good { background: #e3f2ea; }
 .ignite-cp__box strong { display: block; color: #1a1a2e; font-size: 1.125rem; }
@@ -269,11 +270,12 @@ body.ignite-cp-course .course-content .activity-item:hover .activityname a { tex
 body.ignite-cp-course .course-content .activity-grid { align-items: center; }
 body.ignite-cp-course .course-content .activity-grid > :is(.activity-icon, .activity-name-area) { align-self: center !important; margin-top: 0; margin-bottom: 0; }
 body.ignite-cp-course .course-content .activity-grid :is(.activitytitle, .activityname) { align-self: center; margin: 0; padding-top: 0; padding-bottom: 0; }
-/* Here the colour fills the whole box, pale, and the icon is navy. What is done keeps the green from the live footer. */
+/* Here the colour fills the whole box, pale, and the icon is navy. What is done is green. */
 body.ignite-cp-course .course-content .activity-item { --pale: var(--cp-read-box); }
 body.ignite-cp-course .course-content :is(.modtype_assign, .modtype_forum, .modtype_wiki, .modtype_workshop, .modtype_data) .activity-item { --pale: var(--cp-write-box); }
 body.ignite-cp-course .course-content .modtype_quiz .activity-item:not([data-activityname*="Practice"]) { --pale: var(--cp-exam-box); }
 html body.ignite-cp-course .course-content li.activity:not(.ics-done, .modtype_label, .modtype_subsection) .activity-item { border-radius: 12px; background: var(--pale); }
+html body.ignite-cp-course .course-content li.activity.ics-done .activity-item { background: var(--cp-done-box); }
 body.ignite-cp-course .course-content li.activity .activityiconcontainer { --line: #1a1a2e; }
 /* The live footer's "ignite-course-simple" block puts a word such as Read or Quiz on each activity, and a Next bar under it.
    Here the colour and the button say the same, so those two step aside; its cards, green for done, stay. */
