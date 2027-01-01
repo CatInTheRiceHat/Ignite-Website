@@ -931,6 +931,7 @@ if ($argv[2] === 'rewards') {
     check($page['legend'] === 'Each bomb is a gift card for you, up to $2,500 in total. Scroll sideways to see them all.' && str_starts_with($page['steps'], '5 referrals|10 referrals|') && str_ends_with($page['steps'], '|5,000 referrals') &&
         $page['totals'] === '$5 total|$15 total|$40 total|$90 total|$190 total|$300 total|$500 total|$800 total|$1,200 total|$1,600 total|$2,000 total|$2,500 total' && $page['key'] === 'family-' . substr(hash('sha256', referrals::code((int)$student->id)), 0, 12), 'It says when they go off, and what the browser remembers names nobody');
     check($page['giftsall'] === 'You can earn all of these, not just one! Each milestone you reach adds another gift card, up to $2,500 in total.', 'The gift cards say that they are not a choice of one');
+    check(implode('|', array_column($page['gifts'], 'needs')) === $page['steps'], 'Every gift card says how many referrals it takes, as the bombs do');
     check(!post(), 'No email for single friends');
     as_user($student);
     $card = referrals::card();
