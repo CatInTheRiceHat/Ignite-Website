@@ -236,8 +236,6 @@ body.ignite-cp .modtype_data .activityiconcontainer,
 body.ignite-cp.path-mod-data #page-header .activityiconcontainer { --line: var(--cp-write); }
 body.ignite-cp .modtype_quiz .activityiconcontainer,
 body.ignite-cp.path-mod-quiz #page-header .activityiconcontainer { --line: var(--cp-exam); }
-body.ignite-cp .modtype_quiz [data-activityname*="Practice"] .activityiconcontainer,
-body.ignite-cp.ignite-cp-practice.path-mod-quiz #page-header .activityiconcontainer { --line: var(--cp-read); }
 body.ignite-cp .modtype_assign .activityiconcontainer, body.ignite-cp.path-mod-assign #page-header .activityiconcontainer { --icon: url([[pix:mod_assign|monologo]]); }
 body.ignite-cp .modtype_forum .activityiconcontainer, body.ignite-cp.path-mod-forum #page-header .activityiconcontainer { --icon: url([[pix:mod_forum|monologo]]); }
 body.ignite-cp .modtype_wiki .activityiconcontainer, body.ignite-cp.path-mod-wiki #page-header .activityiconcontainer { --icon: url([[pix:mod_wiki|monologo]]); }
@@ -274,7 +272,7 @@ body.ignite-cp-course .course-content .activity-grid :is(.activitytitle, .activi
 /* Here the colour fills the whole box, pale, and the icon is navy. What is done is green. */
 body.ignite-cp-course .course-content .activity-item { --pale: var(--cp-read-box); }
 body.ignite-cp-course .course-content :is(.modtype_assign, .modtype_forum, .modtype_wiki, .modtype_workshop, .modtype_data) .activity-item { --pale: var(--cp-write-box); }
-body.ignite-cp-course .course-content .modtype_quiz .activity-item:is(:not([data-activityname*="Practice"]), [data-activityname^="Knowledge Check"]) { --pale: var(--cp-exam-box); }
+body.ignite-cp-course .course-content .modtype_quiz .activity-item { --pale: var(--cp-exam-box); }
 html body.ignite-cp-course .course-content li.activity:not(.ics-done, .modtype_label, .modtype_subsection) .activity-item { border-radius: 12px; background: var(--pale); }
 html body.ignite-cp-course .course-content li.activity.ics-done .activity-item { background: var(--cp-done-box); }
 body.ignite-cp-course .course-content li.activity .activityiconcontainer { --line: #1a1a2e; }

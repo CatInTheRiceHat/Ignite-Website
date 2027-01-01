@@ -19,12 +19,9 @@ namespace {
     $step = static fn(int $id, bool $done = false, bool $tracked = true): array => ['id' => $id, 'done' => $done, 'tracked' => $tracked];
     use local_ignite\course_pages as pages;
 
-    // Colours: a quiz only counts as an exam when it is not a practice one.
-    foreach ([['book', 'Week 1 Reader', ''], ['url', 'Kahoot: Good Listener or Not?', ''], ['assign', 'Week 1 Assignment', 'write'],
-            ['forum', 'Week 2 Discussion', 'write'], ['quiz', 'Week 1 Quiz', 'exam'], ['quiz', 'Knowledge Check', 'exam'],
-            ['quiz', 'Knowledge Check – Practice, Feedback, and Tools', 'exam'],
-            ['quiz', 'Week 2 Practice Quiz 1: Active Listening', '']] as [$mod, $name, $kind]) {
-        same(pages::kind($mod, $name), $kind, "The colour of $name");
+    // Colours: every quiz is red, because practice quizzes are graded too.
+    foreach (['book' => '', 'url' => '', 'lesson' => '', 'assign' => 'write', 'forum' => 'write', 'quiz' => 'exam'] as $mod => $kind) {
+        same(pages::kind($mod), $kind, "The colour of a $mod");
     }
 
     // Steps run on from one week to the next, and what sits above the first week waits until the weeks are done.
