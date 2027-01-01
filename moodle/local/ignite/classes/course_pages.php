@@ -216,6 +216,7 @@ final class course_pages {
             'next' => $next ? [
                 'title' => get_string('cp_next', 'local_ignite', $title), 'note' => $note, 'url' => $next['url'],
                 'action' => get_string('catalog_continue', 'local_ignite')] : false,
+            'done' => get_string('courses_stop_done', 'local_ignite'),
             'read' => get_string('cp_read', 'local_ignite'), 'write' => get_string('cp_write', 'local_ignite'),
             'exam' => get_string('cp_exam', 'local_ignite')]),
             ['now' => array_values(array_unique(array_merge($next ? [$next['id']] : [], array_map('intval', array_column($waiting, 'cmid'))))),

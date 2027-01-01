@@ -158,8 +158,8 @@
    whether it is handed in. The three colours are those of the Campfire teams: Lanternlings for what is read, watched or
    practised, Candlelings for written work, Forgelings for a quiz that counts. */
 body.ignite-cp { --cp-read: #ddb75d; --cp-write: #e99a60; --cp-exam: #d97e77; }
-/* The same three as a light fill, for the boxes on the course page and the squares in the key above them, and a green as
-   strong for what is done. */
+/* The same three as a light fill, for the boxes on the course page and the squares in the key above them. Green is for what
+   is done. */
 body.ignite-cp { --cp-read-box: #fff9d2; --cp-write-box: #ffecd9; --cp-exam-box: #ffe5e9; --cp-done-box: #e2f9e6; }
 .ignite-cp__box { display: flex; justify-content: space-between; align-items: center; gap: 1.25rem; margin: 0 0 1.5rem; padding: 1.1rem 1.25rem; border-radius: 12px; background: #fff0e2; }
 .ignite-cp__box.is-good { background: #e3f2ea; }
@@ -182,6 +182,7 @@ body.ignite-cp { --cp-read-box: #fff9d2; --cp-write-box: #ffecd9; --cp-exam-box:
 .ignite-cp__kinds { display: flex; flex-wrap: wrap; gap: .35rem 1.5rem; margin: 0 0 1.25rem; padding: 0; list-style: none; color: #4a4a5e; font-weight: 700; }
 .ignite-cp__kinds li { display: flex; align-items: center; gap: .5rem; }
 .ignite-cp__kinds li::before { content: ""; width: 20px; height: 20px; border: 1px solid #efe6df; border-radius: 4px; background: var(--cp-read-box); }
+.ignite-cp__kinds .is-done::before { background: var(--cp-done-box); }
 .ignite-cp__kinds .is-write::before { background: var(--cp-write-box); }
 .ignite-cp__kinds .is-exam::before { background: var(--cp-exam-box); }
 /* Boost loads after the plugins and sets this margin to nothing on wide screens, so this goes by its id. */
