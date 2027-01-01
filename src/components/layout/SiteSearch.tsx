@@ -2,8 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import { createPortal, flushSync } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
 import { Search, X } from 'lucide-react';
-import { needsHelpNow } from '../../data/fixSchoolGuides';
-import { SEARCH_MAX, searchSite } from '../../lib/siteSearch';
+import { isSearch, loadSearchLanguage, mayBeInDanger, SEARCH_MAX, searchSite, type SearchLanguage } from '../../lib/siteSearch';
 
 const focusStyles = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-orange)]';
 
@@ -16,9 +15,17 @@ const SearchLayer = ({ onClose }: { onClose: () => void }) => {
   const layer = useRef<HTMLDivElement>(null);
   const room = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
-  const results = useMemo(() => searchSite(query), [query]);
-  const searched = query.trim().length > 1;
-  const urgent = needsHelpNow(query);
+  const [language, setLanguage] = useState<SearchLanguage | null>(null);
+  const results = useMemo(() => searchSite(query, 8, language), [query, language]);
+  const searched = isSearch(query);
+  const urgent = mayBeInDanger(query, language);
+
+  // Until the other languages are here, or if they do not come, the search reads English.
+  useEffect(() => {
+    let open = true;
+    loadSearchLanguage(document.documentElement.lang || 'en').then((loaded) => { if (open) setLanguage(loaded); }, () => undefined);
+    return () => { open = false; };
+  }, []);
 
   // Before the browser draws: a phone only opens its keyboard during the tap itself.
   useLayoutEffect(() => input.current?.focus({ preventScroll: true }), []);
@@ -133,7 +140,7 @@ const SearchLayer = ({ onClose }: { onClose: () => void }) => {
   );
 };
 
-/** The website's search: a magnifying glass with the word Search in the top menu that opens the search bar under it. */
+/** The website's search: a round button with a magnifying glass in the top menu that opens the search bar under it. */
 const SiteSearch = ({ onOpen }: { onOpen: () => void }) => {
   // The menu the bar hangs under, while the search is open.
   const [menu, setMenu] = useState<HTMLElement | null>(null);
@@ -174,11 +181,9 @@ const SiteSearch = ({ onOpen }: { onOpen: () => void }) => {
           onOpen();
           flushSync(() => setMenu(toggle.current!.closest('nav')));
         }}
-        className={`flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-full text-base font-bold text-[var(--text-light)] md:px-2 xl:text-lg transition-colors hover:bg-orange-50 hover:text-[var(--primary-orange)] ${focusStyles}`}
+        className={`flex h-11 w-11 items-center justify-center rounded-full bg-[#FFE6CC] text-[var(--text-charcoal)] transition-colors hover:bg-[var(--primary-orange)] hover:text-white ${focusStyles}`}
       >
-        {open ? <X className="h-6 w-6 menu:h-5 menu:w-5" aria-hidden="true" /> : <Search className="h-6 w-6 menu:h-5 menu:w-5" aria-hidden="true" />}
-        {/* No room for the word on phones, nor beside the long menus in Filipino and French. */}
-        <span className="hidden md:inline menu:[html:is([lang=fil],[lang=fr])_&]:hidden">Search</span>
+        {open ? <X className="h-6 w-6" strokeWidth={2.5} aria-hidden="true" /> : <Search className="h-6 w-6" strokeWidth={2.5} aria-hidden="true" />}
       </button>
       {menu && createPortal(<SearchLayer onClose={close} />, menu)}
     </div>

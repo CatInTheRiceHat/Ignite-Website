@@ -1,6 +1,9 @@
 import { ENROLL_PATH, REFERRALS_PAGE_OPEN } from '../lib/links';
 import { RECORDS_PAGE } from './records';
 
+/** Sponsors looks much like Donate, which links to it, so it is in the footer and the search but not in the top menu. */
+export const SPONSORS_PAGE = { name: 'Sponsors', path: '/sponsors' };
+
 /** The groups of pages in the top menu, and single pages with a place of their own there. The footer shows the same ones. */
 export const navSections: { id: string; name: string; path?: string; links?: { name: string; path: string }[] }[] = [
   {
@@ -15,23 +18,24 @@ export const navSections: { id: string; name: string; path?: string; links?: { n
   {
     id: 'resources',
     name: 'Resources',
+    // In the order of the page itself.
     links: [
       { name: 'Overview', path: '/resources' },
-      { name: 'School Guides', path: '/resources#guides' },
+      { name: 'Guides', path: '/resources#guides' },
       { name: 'Matches', path: '/resources#matches' },
       { name: 'Campfire', path: '/resources#campfires' },
-      { name: 'Merch', path: '/resources#merch' },
       { name: 'For Organizations', path: '/resources#organizations' },
+      { name: 'Merch', path: '/resources#merch' },
     ],
   },
   {
     id: 'involved',
     name: 'Get Involved',
     links: [
-      ...(REFERRALS_PAGE_OPEN ? [{ name: 'Referrals', path: '/referrals' }] : []),
       { name: 'Donate', path: '/donate' },
-      { name: 'Sponsors', path: '/sponsors' },
+      { name: 'Supporters', path: '/supporters' },
       { name: 'Partnerships', path: '/partnerships' },
+      ...(REFERRALS_PAGE_OPEN ? [{ name: 'Referrals', path: '/referrals' }] : []),
       { name: 'Hiring', path: '/hiring' },
     ],
   },
@@ -46,5 +50,4 @@ export const navSections: { id: string; name: string; path?: string; links?: { n
       { name: 'Terms of Service', path: '/terms' },
     ],
   },
-  { id: 'supporters', name: 'Supporters', path: '/supporters' },
 ];

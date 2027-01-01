@@ -288,7 +288,7 @@ export const programCopy = {
   direction: 'Practical skills for everyday life: managing your time, communicating clearly, staying safe online, understanding money, and turning ideas into projects.',
   availability: 'Our first six courses are open now, and six more open January 15, 2027. Students can create a free account now and use it to start any of them. Three live courses are planned for summer 2027.',
   eligibility: 'Every Ignite course is for any age. Bring your curiosity and a willingness to learn.',
-  expansion: 'After Summer 2026, Ignite is working toward free online learning that combines live classes with independent courses. The goal is to help more students build useful skills, wherever they learn.',
+  expansion: 'Ignite’s free online courses are open now, and live classes are planned for Summer 2027. The goal is to help more students build useful skills, wherever they learn.',
   proposals: 'Professional curriculum review, new partnerships, and broader reach are proposals. Their launch, approval, and growth targets have not been confirmed.',
 };
 
