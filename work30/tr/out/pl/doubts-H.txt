@@ -1,0 +1,4 @@
+Lab names (9602, 9927, 9992) are in Polish with the English name in brackets: Kreator persony klienta, Studio tożsamości marki, Studio projektowania reklam, Symulator kampanii, Wyzwanie: strona docelowa. Other parts should match.
+Terms not in the glossary: product validation = weryfikacja produktu; messaging = przekaz; national brand = marka ogólnokrajowa; generic goods = produkty niemarkowe; product extension strategy = strategia przedłużania życia produktu; competitive advantage = przewaga konkurencyjna; life cycle stages = wprowadzenie, wzrost, dojrzałość, spadek; brand recognition = rozpoznawalność marki.
+"4 p.m." is written "4 po południu".
+9966: the English source says "See 1.3" for positioning (it is taught in 1.5); kept as in the source.

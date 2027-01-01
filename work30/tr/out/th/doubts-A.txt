@@ -1,0 +1,5 @@
+3173: "lol" is written as Thai internet laughter "555"; the checker flags it as a number. Correct as is.
+2727, 2728, 2732, 3733: Moodle buttons use the Thai wording from huba (596, 597, 606, 160). If the site shows them in English, these lines need the English.
+3054, 3754: Thai has no capital letters, so the text says the message was typed "ตัวใหญ่ทั้งหมด".
+3535: "Code" has no context; translated โค้ด.
+2735, 2700, 3717-3721, 4007: slide and Playbook part names are not in c1a or the glossary; slides and worksheets should use the same wording.

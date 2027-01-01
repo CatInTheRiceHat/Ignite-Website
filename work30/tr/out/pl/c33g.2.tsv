@@ -1,0 +1,140 @@
+11994	Koszt pozyskania klienta (customer acquisition cost, CAC)
+11995	Odpowiednie koszty pozyskania podzielone przez liczbę klientów pozyskanych w określonym okresie i według określonej zasady. Podaj, które koszty i których klientów liczysz. Nie myl użytkowników okresu próbnego z płacącymi klientami.
+11996	Wartość życiowa klienta (lifetime value, LTV)
+11997	Szacunkowa wartość relacji z klientem w czasie. Zależy od założeń dotyczących utrzymania klientów, przychodu i kosztów. Traktuj ją jako szacunek, a nie gwarantowaną kwotę.
+11998	Grupa osób, które łączy wspólne zdarzenie lub okres początkowy, na przykład miesiąc rozpoczęcia okresu próbnego. Kohorty mogą pomóc porównać doświadczenia, pod warunkiem że uwzględnisz inne zmiany między grupami.
+11999	Wskaźnik ochronny (guardrail)
+12000	Miara obserwowana obok głównego wyniku, żeby wychwycić szkody lub niechciane skutki uboczne, takie jak skargi, rezygnacje z subskrypcji, zwroty pieniędzy lub obciążenie pracowników.
+12001	Zanim udostępnisz wykres
+12002	Sprawdź tytuł, zakres dat, jednostki, źródło, mianownik i definicję wskaźnika. Upewnij się, że brakujące dane są widoczne, a skala nie wyolbrzymia małej różnicy. Jeśli w małej grupie da się kogoś rozpoznać, przed udostępnieniem połącz lub usuń szczegóły. Napisz jedno zdanie o tym, czego nie można wywnioskować z wykresu.
+12003	Podsumowanie tygodnia 5
+12004	Główna myśl tego tygodnia: wskaźnik jest przydatny tylko wtedy, gdy pomaga odpowiedzieć na prawdziwe pytanie. Wybierz kilka miar powiązanych z celem, przyjrzyj się ścieżce klienta i zbadaj nietypowe zmiany, zanim wskażesz przyczynę. Używaj eksperymentów, żeby zmniejszać niepewność, i wskaźników ochronnych, żeby zauważać, co tracisz w zamian. Zapisuj w dzienniku zarówno udane, jak i nieudane wyniki. Wykres opisowy może pokazać, że dwie rzeczy zmieniły się razem, ale sam nie dowodzi, że jedna spowodowała drugą.
+12005	Na powtórkę prześlij krótki raport z wyników, który oddziela zaobserwowane wyniki, obliczenia, symulowane scenariusze, hipotezy i zalecenia. Napisz, jaką decyzję twoim zdaniem wspierają dane, podaj jedną niepewność i to, co sprawdzisz w następnej kolejności. Zadbaj, żeby znajoma osoba lub ktoś z rodziny mógł prześledzić twój tok myślenia bez zgadywania, co znaczą twoje wskaźniki.
+12006	Przeanalizuj wyniki kampanii wymyślonej firmy programistycznej ze studium przypadku z tygodnia 5, a potem zaproponuj, co wypróbować teraz.
+12007	Przygotuj te rzeczy:
+12008	Arkusz kalkulacyjny.¦Przepisz liczby ze studium przypadku i użyj formuł, które widzimy.
+12009	Lista wyjaśniająca, co znaczy każda liczba.
+12010	Te wyniki dla każdego kanału:¦współczynnik klikalności (CTR), odsetek kliknięć, które zmieniły się w okresy próbne, koszt kliknięcia (CPC), koszt okresu próbnego i koszt kwalifikowanego okresu próbnego.
+12011	Jednostronicowy pulpit wyników.¦Wykresy z jasnymi podpisami, jednostkami i datami.
+12012	Wyjaśnienie na 700 do 1,000 słów.¦Co mówią liczby, a czego nie mogą ci powiedzieć.
+12013	Plan wydania $1,000.¦Podziel kwotę między kanały i zostaw część na testy. Potem pokaż dwie wersje „co, jeśli”, na przykład co będzie, jeśli kliknięcia zdrożeją o 20%.
+12014	Jeden pomysł do przetestowania.¦Co według ciebie się stanie i jak to sprawdzisz.
+12015	Ograniczenia.¦Problemy z prywatnością lub danymi, o których trzeba pamiętać.
+12016	Użyj dokładnie liczb ze studium przypadku i oznacz je jako wymyślone.
+12017	Nie wymyślaj sprzedaży, powracających klientów ani wartości życiowej klienta (LTV).
+12018	Wyjaśnij, dlaczego z tych danych nie da się obliczyć zwrotu z wydatków na reklamę (ROAS) ani zwrotu z inwestycji (ROI). Brakuje części informacji o pieniądzach.
+12019	Jeśli formuła dzieli przez zero, napisz „niedostępne”, a nie 0.
+12020	Sprawdź, czy kwoty dla kanałów sumują się do całości.
+12021	Obliczenia i definicje (30 punktów):¦poprawne formuły i jednostki
+12022	Pulpit wyników (20 punktów):¦czytelny i pomaga komuś podjąć decyzję
+12023	Wyjaśnienie (20 punktów):¦skupia się na kwalifikowanych okresach próbnych i uczciwie mówi, co jest niepewne
+12024	Budżet i test (20 punktów):¦kwoty się sumują, są dwie wersje „co, jeśli” oraz test ze wskaźnikiem ochronnym
+12025	Pokazanie toku pracy (10 punktów):¦da się prześledzić twoje liczby, a ty opisujesz ograniczenia związane z prywatnością
+12026	Ten quiz sprawdza najważniejsze informacje z tygodnia 5.
+12027	Jedna osoba widzi reklamę trzy razy. Które stwierdzenie może być prawdziwe?
+12028	To na pewno trzy różne osoby
+12029	Jedno wyświetlenie i trzy zakupy
+12030	Zasięg zawsze równa się liczbie wyświetleń
+12031	Trzy wyświetlenia i jedna osoba w zasięgu według definicji używanej w raporcie
+12032	Wyświetlenia liczą, ile razy reklama się pokazała, a zasięg szacuje, ile różnych osób lub kont ją zobaczyło.
+12033	Dobrze. Wyświetlenia liczą, ile razy reklama się pokazała, a zasięg szacuje, ile różnych osób lub kont ją zobaczyło.
+12034	Przeczytaj wyjaśnienie: Wyświetlenia liczą, ile razy reklama się pokazała, a zasięg szacuje, ile różnych osób lub kont ją zobaczyło.
+12035	Kampania ma 600 kliknięć z 30,000 wyświetleń. Ile wynosi CTR (współczynnik klikalności)?
+12036	Dobrze. 600 / 30,000 × 100 = 2%.
+12037	Przeczytaj wyjaśnienie: 600 / 30,000 × 100 = 2%.
+12038	Z 600 kliknięć jest 30 konwersji. Ile wynosi współczynnik konwersji z kliknięcia?
+12039	30 / 600 × 100 = 5%; trzeba podać, co jest w mianowniku.
+12040	Dobrze. 30 / 600 × 100 = 5%; trzeba podać, co jest w mianowniku.
+12041	Przeczytaj wyjaśnienie: 30 / 600 × 100 = 5%; trzeba podać, co jest w mianowniku.
+12042	Wydatki na media to $300, a kliknięć jest 600. Ile wynosi CPC (koszt kliknięcia)?
+12043	CPC = wydatki na media / kliknięcia = 300 / 600 = $0.50.
+12044	Dobrze. CPC = wydatki na media / kliknięcia = 300 / 600 = $0.50.
+12045	Przeczytaj wyjaśnienie: CPC = wydatki na media / kliknięcia = 300 / 600 = $0.50.
+12046	Wydatki to $300 i pozyskano 30 nowych klientów. Ile wynosi koszt pozyskania klienta liczony tylko z wydatków na media?
+12047	300 / 30 = $10. Pełny CAC może obejmować też inne koszty sprzedaży i marketingu.
+12048	Dobrze. 300 / 30 = $10. Pełny CAC może obejmować też inne koszty sprzedaży i marketingu.
+12049	Przeczytaj wyjaśnienie: 300 / 30 = $10. Pełny CAC może obejmować też inne koszty sprzedaży i marketingu.
+12050	Przychód przypisany reklamie to $1,200, a wydatki na reklamę to $300. Ile wynosi ROAS (zwrot z wydatków na reklamę)?
+12051	Automatycznie 60% ROI
+12052	400 dolarów zysku
+12053	ROAS = przypisany przychód / wydatki na reklamę = 4. Nie uwzględnia marży na produktach ani wszystkich kosztów.
+12054	Dobrze. ROAS = przypisany przychód / wydatki na reklamę = 4. Nie uwzględnia marży na produktach ani wszystkich kosztów.
+12055	Przeczytaj wyjaśnienie: ROAS = przypisany przychód / wydatki na reklamę = 4. Nie uwzględnia marży na produktach ani wszystkich kosztów.
+12056	Marża przed odjęciem wydatków na media to $480, a wydatki na media to $300. Zakładamy na potrzeby nauki, że cała ta marża to dodatkowy efekt kampanii. Ile wynosi ROI z mediów?
+12057	Marża po odjęciu wydatków na media to $180; 180 / 300 × 100 = 60%. Inne koszty i założenia dotyczące atrybucji nadal mają znaczenie.
+12058	Dobrze. Marża po odjęciu wydatków na media to $180; 180 / 300 × 100 = 60%. Inne koszty i założenia dotyczące atrybucji nadal mają znaczenie.
+12059	Przeczytaj wyjaśnienie: Marża po odjęciu wydatków na media to $180; 180 / 300 × 100 = 60%. Inne koszty i założenia dotyczące atrybucji nadal mają znaczenie.
+12060	Kampania ma zero kliknięć. Jak podać CPC w raporcie?
+12061	Jako nieokreślony lub niemożliwy do obliczenia, z podaniem powodu
+12062	Jako zero
+12063	Jako nieskończony zysk
+12064	Jako jeden dolar
+12065	Dzielenie przez zero jest nieokreślone. Podanie zera fałszywie sugerowałoby, że kliknięcia były darmowe.
+12066	Dobrze. Dzielenie przez zero jest nieokreślone. Podanie zera fałszywie sugerowałoby, że kliknięcia były darmowe.
+12067	Przeczytaj wyjaśnienie: Dzielenie przez zero jest nieokreślone. Podanie zera fałszywie sugerowałoby, że kliknięcia były darmowe.
+12068	Który KPI na pulpicie wyników najlepiej pasuje do celu, jakim jest pozyskanie kwalifikowanych okresów próbnych?
+12069	Same wyświetlenia logo
+12070	Wszystkie komentarze bez względu na treść
+12071	Liczba wewnętrznych spotkań
+12072	Koszt kwalifikowanego okresu próbnego
+12073	KPI powinien odzwierciedlać rzeczywisty cel i definicję kwalifikacji.
+12074	Dobrze. KPI powinien odzwierciedlać rzeczywisty cel i definicję kwalifikacji.
+12075	Przeczytaj wyjaśnienie: KPI powinien odzwierciedlać rzeczywisty cel i definicję kwalifikacji.
+12076	Który wykres najlepiej pokazuje trend z tygodnia na tydzień?
+12077	Słupki 3D z ukrytymi jednostkami
+12078	Przypadkowa siatka ikon
+12079	Wyraźnie podpisany wykres liniowy
+12080	Ozdobny wykres kołowy bez podpisów
+12081	Linie dobrze pokazują trendy w czasie, gdy osie, odstępy i jednostki są jasne.
+12082	Dobrze. Linie dobrze pokazują trendy w czasie, gdy osie, odstępy i jednostki są jasne.
+12083	Przeczytaj wyjaśnienie: Linie dobrze pokazują trendy w czasie, gdy osie, odstępy i jednostki są jasne.
+12084	Po aktualizacji śledzenia spada liczba konwersji na telefonach. Co trzeba zrobić najpierw?
+12085	Usunąć rozczarowujące daty
+12086	Sprawdzić definicje zdarzeń i samemu powtórzyć zadanie, zanim wskaże się przyczynę
+12087	Od razu podwoić wydatki
+12088	Uznać, że odbiorcy nie są zainteresowani
+12089	Zmiany w pomiarze i błędy w działaniu strony mogą wyglądać jak zmiana popytu.
+12090	Dobrze. Zmiany w pomiarze i błędy w działaniu strony mogą wyglądać jak zmiana popytu.
+12091	Przeczytaj wyjaśnienie: Zmiany w pomiarze i błędy w działaniu strony mogą wyglądać jak zmiana popytu.
+12092	Którą hipotezę wzrostu da się sprawdzić?
+12093	Pokazanie przykładowej wyceny może zwiększyć liczbę kwalifikowanych zapytań bez większych niejasności co do opłat
+12094	Lepsza marka jakoś urośnie
+12095	Wszystkim spodoba się nowy kolor
+12096	Wzrost jest gwarantowany
+12097	Hipoteza, którą da się sprawdzić, podaje zmianę, grupę docelową, wynik, dane i wskaźnik ochronny.
+12098	Dobrze. Hipoteza, którą da się sprawdzić, podaje zmianę, grupę docelową, wynik, dane i wskaźnik ochronny.
+12099	Przeczytaj wyjaśnienie: Hipoteza, którą da się sprawdzić, podaje zmianę, grupę docelową, wynik, dane i wskaźnik ochronny.
+12100	Co pomaga porównać kohorta w badaniu utrzymania klientów?
+12101	Niepowiązane sumy bez wspólnej podstawy
+12102	Tylko upodobania co do logo
+12103	Gwarantowaną wartość życiową klienta
+12104	Klientów ze wspólnym okresem lub zdarzeniem początkowym
+12105	Dzięki kohortom łatwiej porównać zachowanie podobnych grup w czasie.
+12106	Dobrze. Dzięki kohortom łatwiej porównać zachowanie podobnych grup w czasie.
+12107	Przeczytaj wyjaśnienie: Dzięki kohortom łatwiej porównać zachowanie podobnych grup w czasie.
+12108	Koszt kwalifikowanego okresu próbnego z newslettera wynosił $6.67. Co można założyć, jeśli podwoimy wydatki?
+12109	Koszt musi spaść do zera
+12110	Zysk jest udowodniony
+12111	Nic nie gwarantuje tego samego kosztu krańcowego ani dwa razy większych wyników
+12112	Kwalifikowanych okresów próbnych musi być dwa razy więcej
+12113	Średnie z przeszłości mogą się zmienić przez nasycenie, inny skład odbiorców i możliwości zespołu.
+12114	Dobrze. Średnie z przeszłości mogą się zmienić przez nasycenie, inny skład odbiorców i możliwości zespołu.
+12115	Przeczytaj wyjaśnienie: Średnie z przeszłości mogą się zmienić przez nasycenie, inny skład odbiorców i możliwości zespołu.
+12116	Które postępowanie z danymi w pracy ucznia jest odpowiedzialne?
+12117	Uznawanie małych grup za automatycznie anonimowe
+12118	Używanie potrzebnych danych zbiorczych lub fikcyjnych i podawanie ograniczeń
+12119	Publikowanie prywatnych danych uczestników
+12120	Zbieranie danych identyfikujących na wszelki wypadek
+12121	Odpowiedzialne korzystanie z danych to zbieranie jak najmniejszej ilości danych, kontrola dostępu i świadomość, że kogoś można ponownie rozpoznać.
+12122	Dobrze. Odpowiedzialne korzystanie z danych to zbieranie jak najmniejszej ilości danych, kontrola dostępu i świadomość, że kogoś można ponownie rozpoznać.
+12123	Przeczytaj wyjaśnienie: Odpowiedzialne korzystanie z danych to zbieranie jak najmniejszej ilości danych, kontrola dostępu i świadomość, że kogoś można ponownie rozpoznać.
+12124	Użyj tego zestawu Quizlet, żeby powtórzyć materiał z tygodnia 5.
+12125	Zbuduj i przedstaw kompletny projekt startu marki. Dopracuj strategię, stwórz spójną kampanię, określ sposób pomiaru i wyjaśnij decyzje za pomocą danych. Zawiera studium przypadku startu start-upu, przegląd spójności, ćwiczenie z decyzją o starcie i końcową listę kontrolną.
+12126	6.1 · Rozwijanie marki
+12127	Dopracuj strategię przed startem
+12128	Przewodnik w obrazkach · Prześledź strategię marki
+12129	1 · Dane¦Klienci cenią odbiór o przewidywalnej porze¦→
+12130	2 · Grupa docelowa¦Uczniowie i studenci między zajęciami¦→
+12131	3 · Obietnica¦Lunch gotowy blisko sali¦→
+12132	4 · Tożsamość¦Jasny język i godziny
+12133	Spróbuj:¦Połącz jeden element tożsamości marki z danymi z własnego projektu.

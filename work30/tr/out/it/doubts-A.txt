@@ -1,0 +1,5 @@
+c25b 3718, 3720, 3721, 4007: names of Playbook parts are not in the glossary. Used here: "Le mie frasi per mettere limiti" (My Boundary Scripts), "Rispettare gli altri" (Respecting Others), "Le mie abilità nell'amicizia" (My Friendship Skills), "Il mio piano per la pressione e la vita online" (My Pressure and Online Plan), "Limiti in azione" (Boundaries in Action). The worksheets (docsc 13660, 13786, 13848, 13866, 13880, 13888, 13897) should use the same names.
+c25a 2735, 2700: slide titles "Come suona ciascuno" (What each one sounds like) and "Fermati e pensa" (Stop and Think) should match the slides.
+c25b 3535: "Code" stands alone with no context; translated as "Codice".
+c25b 3749, 3837: "His boundaries are..." is singular in Italian, so that it agrees with the shared answers "Troppo debole / Sano / Troppo rigido".
+Quiz answers that are only a term carry the English in brackets, e.g. "Fisico (physical)", on all choices of the set.

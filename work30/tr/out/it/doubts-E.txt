@@ -1,0 +1,5 @@
+c22f 7829, 7957: the stray code "38002-1" stuck to a source title was left out (rule 16).
+c22d-c22f: much of the English is garbled; the clear meaning was translated.
+c22e 7717: "3.40pm" style times kept as written (rule 5).
+c22e 7557, c22f 7926 and similar open questions: the source shows no answer choices or answer.
+c22f 7851: "focussed area" read as focus block. 7915: "another overlooked plan" read as a plan that was missed.

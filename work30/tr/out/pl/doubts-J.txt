@@ -1,0 +1,7 @@
+c33g 12056: "contribution" = "marża przed/po odjęciu wydatków na media" (nie ma tego w słowniku); założenie "incremental" opisane prostymi słowami.
+c33g/c33h: "dashboard" = "pulpit wyników", "trial" = "okres próbny" (nie ma ich osobno w słowniku).
+c33g 12019 / 11965: "not available" = „niedostępne".
+c33h 12200: "contribution" = "marża na pokrycie kosztów".
+videoa 18263: "1600s" = "XVII wiek".
+videoa 18355-18356: "upstander" = "osoba, która reaguje", "bystander" = "bierny świadek".
+videoa 18289-18297: "reward" = "zysk" (słownik: reward = nagroda, ale tu chodzi o pieniądze).

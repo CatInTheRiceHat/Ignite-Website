@@ -1,0 +1,6 @@
+Impressions = "Impressionen" in c33d-c33f, as in the glossary page (c33a 9669). c33g 11965 writes "Einblendungen"; better to use one word.
+c33f 11809: engagement = "Interaktion" where defined; quiz 11599/11603 and heading 11343 say "Reaktionen" (reactions), because that is plainer there.
+c33f desirable = "begehrt", feasible = "machbar", viable = "wirtschaftlich tragfähig" (the first is not in the glossary).
+c33f 11683: English "exits" is a typing mistake for "exists"; the meaning was translated.
+c33d 10869-10872: poster words "STUDENT MARKET" = "Schülermarkt", "MAIN HALL" = "Aula"; slides should match.
+c33e 11173: the right answer is the shared line 9655 "Nähe (proximity)", so the wrong answers 11174/11175 also carry the English in brackets, so that it does not stand out.

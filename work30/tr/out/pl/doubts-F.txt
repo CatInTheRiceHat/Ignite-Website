@@ -1,0 +1,9 @@
+c22g-c22i: the English is garbled in many places; the clear meaning was translated.
+8329: "three out of four (75%) and four out of six (around 67%)" read as two different weeks.
+8341: "two were postponed by more than 10 minutes" read as two of the three blocks started late.
+8669: "practice" read as training after school (sport), because care and transport are mentioned.
+8683/8685: question reworded to "What should be done?" so all three answers fit the grammar.
+8777: "key placement by bag" read as keys placed by the bag (as in Cleo's story).
+8853: "goes to collect" read as going to the pick-up place.
+8855: assignment name taken from c1a 2546 without "Practical Assignment".
+interleaving is not in the glossary: "przeplatanie (interleaving)"; capture = "skrzynka na notatki"; waiting for = "czekam na"; on-hold = "wstrzymane"; recovery = "regeneracja"; self-testing = "sprawdzanie się z pamięci".

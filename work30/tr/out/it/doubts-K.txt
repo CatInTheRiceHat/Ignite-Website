@@ -1,0 +1,6 @@
+13216 (docsb): the bold letters for SMART follow Italian words (S M R R S) with the English in brackets, same words as slidesa.
+13623 (docsc): US grades B+ and D kept, with "un buon voto" / "un brutto voto" added so readers understand.
+12871 (docsa): "Our Conflict Game Plan" uses the glossary name of "Our Conflict Plan" (Il nostro piano per i conflitti).
+12646 (docsa): role names translated as Designer dello stand, Responsabile del piano e dei tempi, Responsabile delle iscrizioni, Animatore del gioco, Responsabile dei materiali (keep the same in Leadership lessons and slides).
+13660/13786/13848 (docsc): Playbook part names: Le mie frasi per mettere limiti, Rispettare gli altri, Le mie abilità nell'amicizia, Il mio piano per la pressione e la vita online.
+13007/13232/13318 (docsb): My Money Plan part names: Le mie decisioni, Il mio budget e il mio obiettivo di risparmio, Banca e acquisti intelligenti.

@@ -1,0 +1,6 @@
+12959, 12970, 12982, 13223: the English has garbled maths ("$¦180 goal"), so the bold pieces fall in odd places; the translation keeps the same pieces and amounts.
+13623: "B+" and "D" got a short hint (good / weak grade), because Polish schools use numbers.
+12650: this line describes the greeter role; its title is not in this part (c11a 4406 uses "Osoba od powitań i rekrutacji").
+12645 on: role names in the role bank are masculine, as in c11a 4406.
+Jordan and Sam are masculine, as rule 16 says.
+13270, 13293: "principal" is "kwota początkowa (kapitał)"; slides 14722-14723 use "Kapitał", c16 6210 uses "kwota początkowa".

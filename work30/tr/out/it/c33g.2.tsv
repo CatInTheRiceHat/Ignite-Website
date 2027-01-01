@@ -1,0 +1,122 @@
+11984	Revisione tra compagni
+11985	Chiedi a un amico o a un familiare di trovare la supposizione più rischiosa del tuo piano. Potrebbe farti notare che gli spazi disponibili nella newsletter cambiano quando si spende di più, che il pubblico dei social non era ben qualificato o che la squadra non ha seguito che cosa succede dopo una prova. Rivedi il piano in modo che il primo passo raccolga prove su quell'incertezza prima di impegnare tutto il budget.
+11986	Scrivi per te una breve motivazione
+11987	Includi la divisione del budget, i calcoli, le supposizioni, il risultato della prova con le supposizioni cambiate, la regola di revisione e una domanda che faresti alla squadra prima del lancio. Concludi separando il tuo fatto più solido dalla tua deduzione più debole. Un piano di budget utile dice chiaramente perché potrebbe essere sbagliato e quali prove lo farebbero cambiare.
+11988	Risorse e ripasso della settimana 5
+11989	Strumenti della settimana 5: misurare, mettere alla prova e spiegare
+11990	Tieni insieme gli strumenti di questa settimana: un dizionario delle metriche, un foglio di formule, una dashboard con l'imbuto, un registro degli esperimenti e gli scenari di budget. Quando in una relazione compare un numero, chi legge deve poter vedere da dove viene, che cosa conta e che cosa lascia fuori. Un foglio di calcolo è utile perché le sue formule si possono controllare; la documentazione della piattaforma è utile per verificare che cosa la piattaforma chiama clic o conversione.
+11991	Termini chiave
+11992	Percentuale di clic (click-through rate, CTR)
+11993	Clic divisi per impression. Descrive quanto spesso un'impression ha portato a un clic, secondo la definizione scelta dalla piattaforma. Non ti dice se il clic è arrivato dal pubblico giusto.
+11994	Costo di acquisizione cliente (customer acquisition cost, CAC)
+11995	I costi di acquisizione pertinenti divisi per il numero di clienti acquisiti, con un periodo e un criterio definiti. Specifica quali costi e quali clienti includi; non confondere gli utenti in prova con i clienti paganti.
+11996	Valore del cliente nel tempo (lifetime value, LTV)
+11997	Una stima del valore del rapporto con un cliente nel tempo. Dipende da supposizioni su fidelizzazione, ricavi e costi. Trattala come una stima, non come una somma garantita.
+11998	Un gruppo di persone che hanno in comune un evento o un periodo iniziale, come il mese in cui hanno iniziato una prova. Le coorti possono aiutare a confrontare le esperienze, purché tu tenga conto degli altri cambiamenti tra i gruppi.
+11999	Metrica di controllo (guardrail)
+12000	Una misura che si tiene d'occhio insieme al risultato principale per accorgersi di danni o rinunce indesiderate, come reclami, disiscrizioni, rimborsi o carico di lavoro del personale.
+12001	Prima di condividere un grafico
+12002	Controlla il titolo, il periodo, le unità, la fonte, il denominatore e la definizione della metrica. Assicurati che i dati mancanti siano visibili e che la scala non esageri una piccola differenza. Se in un gruppo piccolo si possono riconoscere le persone, unisci o togli quel dettaglio prima di condividere. Scrivi una frase su ciò che non puoi concludere dal grafico.
+12003	Conclusione della settimana 5
+12004	L'idea principale di questa settimana è che una metrica è utile solo quando aiuta a rispondere a una domanda reale. Scegli poche misure legate all'obiettivo, esamina il percorso del cliente e indaga sui cambiamenti insoliti prima di indicare una causa. Usa gli esperimenti per ridurre l'incertezza; usa le metriche di controllo per notare le rinunce; e conserva nel registro sia i risultati riusciti sia quelli non riusciti. Un grafico descrittivo può mostrare che due cose sono cambiate insieme, ma da solo non dimostra che una ha causato l'altra.
+12005	Per il ripasso, consegna una breve relazione sui risultati che separi risultati osservati, calcoli, scenari simulati, ipotesi e consigli. Includi la decisione che secondo te le prove sostengono, un'incertezza e che cosa controlleresti dopo. Assicurati che un amico o un familiare possa seguire il tuo ragionamento senza dover indovinare che cosa significano le tue metriche.
+12006	Studia i risultati della campagna dell'azienda di software inventata nel caso di studio della settimana 5, poi consiglia che cosa provare dopo.
+12007	Prepara queste cose:
+12008	Un foglio di calcolo.¦Copia i numeri del caso di studio e usa formule che possiamo vedere.
+12009	Un elenco che spiega che cosa significa ogni numero.
+12010	Questi risultati per ogni canale:¦percentuale di clic (CTR), quota di clic che sono diventati prove, costo per clic (CPC), costo per prova e costo per prova qualificata.
+12011	Una dashboard di una pagina.¦Grafici con etichette, unità e date chiare.
+12012	Una spiegazione da 700 a 1,000 parole.¦Che cosa dicono i numeri e che cosa non possono dirti.
+12013	Un piano per spendere $1,000.¦Dividi la somma tra i canali e tienine una parte per i test. Poi mostra due versioni “e se?”, per esempio se i clic costano il 20% in più.
+12014	Un'idea da mettere alla prova.¦Che cosa pensi che succederà e come lo verificheresti.
+12015	Limiti.¦Eventuali problemi di privacy o di dati da tenere presenti.
+12016	Usa i numeri del caso di studio esattamente come sono e indica che sono inventati.
+12017	Non inventare vendite, clienti che tornano o valore del cliente nel tempo (LTV).
+12018	Spiega perché con questi dati non puoi calcolare il ritorno sulla spesa pubblicitaria (ROAS) o il ritorno sull'investimento (ROI). Mancano alcune informazioni sui soldi.
+12019	Se una formula divide per zero, scrivi “non disponibile”, non 0.
+12020	Controlla che la somma dei canali corrisponda al totale.
+12021	Calcoli e definizioni (30 punti):¦formule e unità corrette
+12022	Dashboard (20 punti):¦facile da leggere e utile per decidere
+12023	Spiegazione (20 punti):¦si concentra sulle prove qualificate ed è onesta su ciò che è incerto
+12024	Budget e test (20 punti):¦i conti tornano, ci sono due versioni “e se?” e un test con una metrica di controllo
+12025	Mostrare il lavoro (10 punti):¦possiamo seguire i tuoi numeri e indichi i limiti di privacy
+12026	Questo quiz verifica le idee principali della settimana 5.
+12027	Una persona vede un annuncio tre volte. Quale affermazione può essere vera?
+12028	Per forza tre persone diverse
+12029	Un'impression e tre acquisti
+12030	La copertura è sempre uguale alle impression
+12031	Tre impression e una persona raggiunta, secondo la definizione usata nella relazione
+12032	Le impression contano quante volte l'annuncio viene mostrato; la copertura (reach) stima quante persone o account diversi lo hanno visto.
+12035	Una campagna ha 600 clic su 30,000 impression. Qual è la percentuale di clic (CTR)?
+12036	Esatto. 600 / 30,000 × 100 = 2%.
+12037	Rileggi la spiegazione: 600 / 30,000 × 100 = 2%.
+12038	Ci sono 30 conversioni su 600 clic. Qual è il tasso di conversione da clic?
+12039	30 / 600 × 100 = 5%; il denominatore va indicato.
+12042	La spesa pubblicitaria è di $300 e i clic sono 600. Qual è il costo per clic (CPC)?
+12043	CPC = spesa pubblicitaria / clic = 300 / 600 = $0.50.
+12046	La spesa è di $300 e si acquisiscono 30 nuovi clienti. Qual è il costo di acquisizione calcolato solo sulla pubblicità?
+12047	300 / 30 = $10. Il CAC completo può includere altri costi pertinenti di vendita e marketing.
+12050	I ricavi attribuiti sono $1,200 e la spesa pubblicitaria è $300. Qual è il ROAS?
+12051	60% di ROI automaticamente
+12052	400 dollari di profitto
+12053	ROAS = ricavi attribuiti / spesa pubblicitaria = 4. Non tiene conto dei margini sul prodotto né di tutti i costi.
+12056	Il contributo prima della pubblicità è $480 e la spesa pubblicitaria è $300. Supponendo, per questo esercizio, che il contributo sia tutto dovuto alla pubblicità, qual è il ROI della pubblicità?
+12057	Il contributo netto dopo la pubblicità è $180; 180 / 300 × 100 = 60%. Contano comunque gli altri costi e le supposizioni sull'attribuzione.
+12060	Una campagna ha zero clic. Come va riportato il CPC?
+12061	Non definito o non calcolabile, con il motivo
+12062	Zero
+12063	Profitto infinito
+12064	Un dollaro
+12065	La divisione per zero non è definita; scrivere zero farebbe credere, a torto, che i clic siano gratis.
+12068	Quale KPI della dashboard è più adatto all'obiettivo di ottenere prove qualificate?
+12069	Solo le impression del logo
+12070	Tutti i commenti, qualunque cosa dicano
+12071	Il numero di riunioni interne
+12072	Il costo per prova qualificata
+12073	Il KPI deve rispecchiare l'obiettivo reale e la definizione di “qualificato”.
+12076	Quale grafico mostra meglio un andamento settimanale?
+12077	Un grafico a barre 3D con le unità nascoste
+12078	Una griglia di icone a caso
+12079	Un grafico a linee con etichette chiare
+12080	Un grafico a torta decorativo senza etichette
+12081	Le linee possono mostrare un andamento ordinato nel tempo quando assi, intervalli e unità sono chiari.
+12084	Le conversioni da mobile calano dopo un aggiornamento del tracciamento. Che cosa bisogna fare per prima cosa?
+12085	Togliere le date deludenti
+12086	Verificare le definizioni degli eventi e ripetere l'operazione prima di indicare una causa
+12087	Raddoppiare subito la spesa
+12088	Dichiarare che il pubblico non è interessato
+12089	I cambiamenti nella misurazione e gli errori nell'esperienza utente possono sembrare cambiamenti della domanda.
+12092	Quale ipotesi di crescita è verificabile?
+12093	Mostrare un preventivo di esempio può aumentare le richieste qualificate senza aumentare la confusione sui costi
+12094	Un marchio migliore crescerà in qualche modo
+12095	Il nuovo colore piacerà a tutti
+12096	La crescita è garantita
+12097	Un'ipotesi verificabile indica il cambiamento, il pubblico, il risultato, le prove e la metrica di controllo.
+12100	Che cosa aiuta a confrontare una coorte di fidelizzazione?
+12101	Totali senza legami e senza una base comune
+12102	Solo le preferenze sul logo
+12103	Un valore del cliente nel tempo garantito
+12104	Clienti con un periodo o un evento iniziale in comune
+12105	Le coorti aiutano a confrontare nel tempo comportamenti davvero paragonabili.
+12108	Il costo per prova qualificata della newsletter era $6.67. Che cosa si può supporre se si raddoppia la spesa?
+12109	Il costo deve scendere a zero
+12110	Il profitto è dimostrato
+12111	Niente garantisce lo stesso costo marginale o il doppio dei risultati
+12112	Le prove qualificate devono raddoppiare
+12113	Le medie passate possono cambiare con la saturazione, la composizione del pubblico e la capacità.
+12116	Qual è un modo responsabile di analizzare i dati per uno studente?
+12117	Considerare automaticamente anonimi i gruppi piccolissimi
+12118	Usare i dati necessari, aggregati o di fantasia, e dichiararne i limiti
+12119	Pubblicare i dati privati dei partecipanti
+12120	Raccogliere dati identificativi per ogni evenienza
+12121	Raccogliere meno dati possibile, controllare chi vi accede e sapere che le persone potrebbero essere identificate di nuovo aiuta a usare i dati in modo responsabile.
+12124	Usa questo Quizlet per ripassare i contenuti della settimana 5.
+12125	Crea e presenta un progetto completo per il lancio di un marchio. Perfeziona la strategia, crea una campagna coerente, definisci come misurare e spiega le decisioni con le prove. Comprende un caso sul lancio di una startup, un controllo della coerenza, un esercizio sulla decisione di lancio e una lista di controllo finale.
+12126	6.1 · Sviluppare il marchio
+12127	Definisci la strategia prima del lancio
+12128	Guida visiva · Segui il filo della strategia del marchio
+12129	1 · Prove¦I clienti apprezzano un ritiro puntuale¦→
+12130	2 · Pubblico¦Studenti tra una lezione e l'altra¦→
+12131	3 · Promessa¦Pranzo pronto vicino all'aula¦→
+12132	4 · Identità¦Parole e orari chiari
+12133	Prova tu:¦Collega una scelta di identità a una prova del tuo progetto.

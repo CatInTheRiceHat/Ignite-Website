@@ -1,0 +1,5 @@
+c33f 11477 "Interpret a tradeoff": glossary word "rinuncia" used; "compromesso" might read more naturally.
+c33e/c33f: "impressions" = "visualizzazioni" (not in the glossary). Group J (c33g, c33h) should match.
+c33f: "dashboard" kept as "dashboard", as in the hub. Group J should match.
+c33e 11158, c33f 11535: lab names (Brand Identity Studio, Advertisement Design Studio, Campaign Simulator) kept in English with the Italian in brackets; c33a line 9602 should match.
+c33f 11683: English "exits" read as "exists".

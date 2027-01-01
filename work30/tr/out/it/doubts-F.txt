@@ -1,0 +1,5 @@
+c22h 8440/8444, 8447/8450, 8454/8456: in the English quiz both lines look like right answers to the same question. Translated as written; check which one Moodle marks as correct.
+c22h 8362-8365: the English numbers do not add up (5 planned, 2 successful, 2 unknown, "two of three observed"). Translated as written.
+c22g-c22i: much of the English lesson text is garbled; the clear meaning was translated. Least certain: 8096, 8195, 8202, 8329, 8641, 8657, 8659, 8669, 8853.
+c22i 8641: "pre and post work (40 minutes each)" read as free time before and after a job.
+c22i 8855: "Realistic Routines and Reviews" given the title of c1a 2546.

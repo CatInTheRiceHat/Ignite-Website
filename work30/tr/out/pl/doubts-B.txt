@@ -1,0 +1,5 @@
+c11a 4406/4456: "Greeter and Recruiter" = "Osoba od powitań i rekrutacji" (rola nie ma tłumaczenia w docsa); kahoota 16932 i slidesc 15545 powinny uzyc "powitania / witanie gosci".
+c11a/c11c: "left out" w komunikatach "ja" = "na uboczu" (bez rodzaju); "komunikat ty" z "I feel like you" = "Czuje, ze ty / ze jestes".
+c11b 4779-4783 i c11c: kroki metody dokladnie wedlug slowniczka (tryb rozkazujacy, liczba mnoga).
+c11c 4922: imie Ty wyglada jak polskie "ty"; przy pierwszym uzyciu "chlopak o imieniu Ty".
+c11a 4268: "k." = "ok." (kahoota i slajdy niech uzyja tego samego).

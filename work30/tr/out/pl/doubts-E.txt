@@ -1,0 +1,4 @@
+7829, 7957: the English ends with a stray reference fragment "38002-1"; left out as a typing mistake.
+7403: the English says Noor "receives the slide" although she makes it; translated as receiving the materials for the slide.
+7592, 7717: times kept as written (3.15, 3.40), with "po południu" (pm) added in words.
+7547: the English gives the answer (33 minutes) inside the task itself; kept.

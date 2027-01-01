@@ -1,0 +1,4 @@
+3535 "Code" (c25b): looks like a stray label, translated as "Kod".
+3718, 3720, 3721, 4007 (c25b): names of Playbook parts are not in the glossary; the slides template (other groups) should use the same words: "Moje gotowe zdania o granicach", "Moja sztuka przyjaźni", "Mój plan na presję i życie online", "Granice w praktyce".
+2727-2732, 3733: Moodle buttons use the Polish wording from huba; Google buttons keep English with Polish in brackets.
+Lessons use small "ty/twój" as in c1a; huba/hubb use capital "Twój".

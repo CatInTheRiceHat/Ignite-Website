@@ -1,0 +1,280 @@
+11854	Wybierz wskaźniki KPI powiązane z celem
+11855	Tak zwany¦kluczowy wskaźnik efektywności (key performance indicator, KPI)¦to miara, która pomaga śledzić postęp w drodze do celu. Zacznij od decyzji lub pytania, a potem wybierz jak najmniej wskaźników, które naprawdę się przydadzą. Jeśli celem są kwalifikowane rezerwacje, odpowiednie KPI to na przykład liczba zrealizowanych rezerwacji, koszt jednej zrealizowanej rezerwacji i odsetek rezerwacji, które zespół może obsłużyć. Wyświetlenia mogą być pomocnym tłem, ale nie zastąpią zrealizowanych rezerwacji.
+11856	Tak zwana¦wartość wyjściowa (baseline)¦to wcześniejsza lub początkowa wartość, z którą porównujesz wyniki. Z kolei¦wartość docelowa (target)¦to wynik, który chcesz osiągnąć. Używaj ich tylko wtedy, gdy są prawdziwe i jasno określone. Nie wymyślaj wartości wyjściowej ani docelowej tylko po to, żeby wykres wyglądał na skończony. Jeśli nie masz jeszcze wiarygodnego porównania, pokaż obecny wynik i napisz, że to pierwszy pomiar.
+11857	Zapisz definicje wskaźników
+11858	Przy każdym KPI zapisz, jakie zdarzenie liczysz, co jest w liczniku, a co w mianowniku, skąd są dane, jaki jest zakres dat, strefa czasowa i okno atrybucji oraz co zostało pominięte. Jeśli liczba pochodzi z ankiety lub jest szacunkiem, zaznacz to. Jeśli brakuje części danych, pokaż to, zamiast traktować braki jak zera. Raport musi też mówić, czy liczy wszystkie wizyty, czy tylko unikalnych odwiedzających.
+11859	Porównując tygodnie lub miesiące, używaj równoważnych okresów. Tydzień świąteczny, zmiana ceny, aktualizacja śledzenia albo nowe źródło ruchu mogą zmienić liczby. Zapisz takie zmiany, żeby osoba czytająca wykres nie uznała, że okresy były identyczne.
+11860	Wybierz wykres, który pasuje do pytania
+11861	Wykres liniowy często dobrze pokazuje trend w czasie. Słupki pomagają porównać kategorie lub wersje. Tabela bywa lepsza, gdy liczą się dokładne wartości. Podpisz osie i jednostki, podaj zakres dat, a gdy wykres wymaga wyjaśnienia, dodaj podpis. Wykresy słupkowe zwykle muszą zaczynać się od zera. Ucięta oś może sprawić, że mała różnica wygląda na ogromną.
+11862	Nie rozróżniaj serii danych samym kolorem. Tam, gdzie to pomaga, użyj podpisów przy liniach lub wzorów, sprawdź kontrast i zadbaj, żeby wykres był zrozumiały także w odcieniach szarości. Unikaj ozdobnych efektów 3D. Uważaj na wykresy z dwiema osiami: dwie linie, które poruszają się razem w różnych skalach, mogą wyglądać na powiązane, nawet gdy dane nie pokazują żadnego związku.
+11863	Potraktuj lejek jako miejsce do zbadania
+11864	Lejek marketingowy pokazuje, ile osób przechodzi przez kolejne kroki, takie jak wyświetlenia, kliknięcia, wizyty na stronie docelowej, rozpoczęte formularze i ukończone zapytania. Dodaj współczynnik przejścia z jednego etapu do następnego i napisz, jak go obliczasz. Te liczby pomagają zobaczyć, gdzie ludzie odpadają. Nie wyjaśniają same z siebie, dlaczego tak się dzieje.
+11865	Jeśli liczba wyświetleń jest podobna, ale kliknięć jest mniej, możesz sprawdzić, czy zmieniła się grupa docelowa albo kreacja reklamowa. Jeśli liczba kliknięć jest podobna, ale ukończonych formularzy jest mniej, sprawdź stronę, podział na urządzenia, czas ładowania, błędy formularza i jakość ruchu. To miejsca, którym warto się przyjrzeć, a nie potwierdzone przyczyny. Zanim zalecisz zmianę projektu, upewnij się, że śledzenie działa.
+11866	Napisz raport, na podstawie którego można działać
+11867	Przydatny raport mówi, co się stało, jakie dane to potwierdzają, co jest nadal niepewne i jakie działanie zalecasz. Na przykład: „Liczba ukończonych zapytań spadła w tym tygodniu z 24 do 17. Współczynnik ukończenia formularza spadł też na telefonach, a we wtorek formularz został zmieniony. Zalecam sprawdzić błędy na telefonach, zanim zmienimy reklamę”. Taka wypowiedź wskazuje następny krok i nie udaje, że przyczyna jest już znana.
+11868	Oddzielaj opis od przyczyny. „Liczba zapytań spadła po aktualizacji strony” opisuje kolejność w czasie. „Aktualizacja spowodowała spadek” to mocniejsze twierdzenie, które wymaga mocniejszych dowodów. Podaj wielkość próby i brakujące dane oraz zaznacz, czy zmieniło się śledzenie. Zrzut ekranu z wykresem bez definicji wskaźników trudno jest komukolwiek sprawdzić.
+11869	Spróbuj: zrób jednostronicowy pulpit wyników
+11870	Wykorzystaj fikcyjną kampanię z lekcji 5.2. Przygotuj trzy KPI powiązane z celem kampanii, mały lejek z liczbami i współczynnikami przejścia między etapami, notatkę o źródle danych i jedno zalecenie. Dodaj zakres dat i określ, co liczy się jako konwersja. Dodaj jedno zastrzeżenie dotyczące danych. Zapytaj znajomą osobę lub kogoś z rodziny, jaką decyzję pomaga podjąć ten pulpit. Jeśli nie potrafi odpowiedzieć, usuń zbędne wskaźniki albo zmień podpisy.
+11871	Wykres pokazuje w tym tygodniu więcej kliknięć, ale nie podaje zakresu dat, definicji kliknięcia ani zmian w kampanii. Czy możesz stwierdzić, że kreacja reklamowa jest teraz lepsza? Nie. Zanim to powiesz, potrzebujesz spójnych definicji i kontekstu, a być może także uczciwego porównania.
+11872	Pulpit wyników zaczyna się od decyzji
+11873	Określ decyzję
+11874	Wybierz jeden główny KPI
+11875	Pokaż trend lub lejek
+11876	Zapisz następne działanie
+11877	Liczba kliknięć się nie zmienia, a wysłanych formularzy jest coraz mniej. Co pulpit wyników powinien pomóc ci zbadać?
+11878	Pokaż rozpoczęte i ukończone formularze według urządzeń i sprawdź, czy spadek wynika ze śledzenia albo ze zmiany formularza.
+11879	5.4 · Marketing wzrostu (growth marketing)
+11880	Wzrost to ciągłe uczenie się, a nie worek sztuczek
+11881	Przewodnik w obrazkach · Wybierz eksperyment wzrostu
+11882	Pozyskiwanie klientów¦Przetestuj jaśniejszy komunikat na stronie docelowej wśród nowych odwiedzających.
+11883	Utrzymanie klientów¦Zapytaj powracających klientów, co sprawia, że usługa znów im się przydaje.
+11884	Spróbuj:¦Zapisz jedną hipotezę, jeden wskaźnik i regułę zatrzymania testu.
+11885	Po tej lekcji potrafisz¦zamienić dane w pomysł na wzrost, który da się sprawdzić, wybrać sensowny eksperyment i odróżnić przyciągnięcie klienta od jego utrzymania. Zaplanuj około 25 minut na czytanie i 30 minut na ćwiczenie.
+11886	Marketing wzrostu obejmuje całą ścieżkę klienta: pozyskanie (jak ludzie cię znajdują), aktywację (czy dochodzą do pierwszej przydatnej chwili), utrzymanie (czy wracają lub zostają), polecanie (czy polecają cię innym) i przychód (czy usługa może się sama utrzymać). Te etapy są ze sobą połączone. Więcej reklam może przyciągnąć więcej odwiedzających, ale nie naprawi zagmatwanej rejestracji, spóźnionej dostawy ani produktu, który nie rozwiązuje problemu. Jeśli ludzie przychodzą i odchodzą, warto zapytać, w którym miejscu coś przestaje dla nich działać.
+11887	Zacznij od prawdziwego sygnału
+11888	Pomysł na wzrost powinien wynikać z czegoś, co widać w praktyce: z pytania do obsługi klienta, wywiadu, miejsca odpadania na mierzonej ścieżce albo powtarzającego się zachowania klientów. Oddzielaj dane od swojego wyjaśnienia. „Dziewięć z dwunastu osób zapytało, kiedy będzie gotowa wycena naprawy” to dane. „Będą rezerwować, jeśli dodamy pasek postępu” to hipoteza do sprawdzenia. Pierwsze zdanie zapisuje, co się stało. Drugie to możliwe wyjaśnienie i rozwiązanie.
+11889	Zapisz hipotezę tak, żeby dało się wykazać, że jest błędna:¦Ponieważ [konkretne dane], uważamy, że [zmiana] dla [grupa docelowa] poprawi [jeden główny wynik], a [wskaźnik ochronny] pozostanie w dopuszczalnym zakresie.¦Na przykład: „Ponieważ kilka osób w wywiadach powiedziało, że waha się przed wysłaniem zapytania o naprawę, dopóki nie zna prawdopodobnej ceny, pokazanie wyraźnie oznaczonej przykładowej wyceny może zwiększyć liczbę ukończonych, kwalifikowanych zapytań, a nie zwiększyć niejasności co do ostatecznego kosztu”. Wskaźnik ochronny jest ważny: zmiana, która zwiększa liczbę kliknięć, ale budzi też mylne oczekiwania, nie jest dobrym wynikiem.
+11890	Zaplanuj uczciwy test
+11891	Przed startem zdecyduj, co uznasz za sukces. Określ grupę docelową, dokładne zdarzenie, które będziesz liczyć, porównanie, długość testu i to, co jeszcze będziesz obserwować. Jeśli zmienisz naraz nagłówek, cenę, układ strony i grupę docelową, nie dowiesz się, która zmiana miała znaczenie. Gdy pozwalają na to grupa docelowa i ruch, pokazuj losowo różne wersje podobnym osobom. Jeśli test losowy jest niewykonalny, nadal możesz się czegoś dowiedzieć z wywiadów, małego prototypu lub jasno opisanego porównania przed i po, ale uczciwie powiedz o ograniczeniach.
+11892	Wybierz jeden główny wskaźnik powiązany z celem. Dodaj wskaźniki ochronne, takie jak zwroty pieniędzy, skargi, rezygnacje z subskrypcji, zgłoszenia do pomocy lub czas obsługi jednego klienta. Wskaźnik może rosnąć, choć doświadczenie klientów się pogarsza. Na przykład bardziej alarmujący nagłówek może zwiększyć liczbę rozpoczętych formularzy, ale też przyciągnąć osoby, które oczekują czegoś, czego usługa nie może zapewnić. Zanim podejmiesz decyzję, śledź oba wyniki.
+11893	Ustal regułę decyzji, zanim zobaczysz wyniki. Zdecyduj, jak duża poprawa byłaby przydatna, jakich dowodów potrzebujesz i kiedy przerwiesz test. Wynik zbyt mały, żeby miał znaczenie, może nie być wart kosztu wprowadzenia zmiany. Mała próba może mocno wahać się przez przypadek, więc nie traktuj garstki odpowiedzi jak dowodu. Istotność statystyczna, gdy da się ją obliczyć, nadal nie mówi, czy zmiana jest opłacalna, uczciwa i czy cię na nią stać. Jeśli wynik jest niejasny, nazwij go nierozstrzygniętym i zaplanuj lepszy test, zamiast ogłaszać sukces.
+11894	Patrz dalej niż na pierwsze kliknięcie
+11895	Utrzymanie klientów oznacza, że klienci nadal korzystają z usługi lub utrzymują relację przez określony czas. Zawsze podawaj, co znaczy „utrzymany” i jaki okres mierzysz. Cotygodniowa grupa do nauki może liczyć osoby, które wracają w następnym tygodniu. Usługa sezonowa może potrzebować dłuższego okresu. Kohorta to grupa osób, które mają wspólny punkt startu, na przykład miesiąc rejestracji. Porównanie kohort może pokazać, czy nowsi klienci mają inne doświadczenia, ale najpierw sprawdź, czy nie zmieniły się cena, grupa docelowa, sezon lub śledzenie.
+11896	Polecenia mogą pomóc, gdy ludzie są zadowoleni, a zaproszenie jest trafne. Jasna oferta polecenia powinna wyjaśniać ewentualną nagrodę i jej warunki. Nie powinna naciskać na klientów, żeby zapraszali znajomych, ani ukrywać zachęt. Pętla wzrostu to powtarzający się proces, w którym korzystanie z usługi przez jednego klienta może pomóc innej osobie odkryć tę usługę lub coś na niej zyskać. Na przykład wspólny projekt może w naturalny sposób zachęcić do zaproszenia osoby z zespołu. To możliwość do zbadania, a nie dowód, że każdy klient kogoś zaprosi. Zmierz, czy pętla naprawdę działa i czy zaproszona osoba dostaje coś wartościowego.
+11897	Ustalaj priorytety, ale nie udawaj, że znasz przyszłość
+11898	Gdy zespół ma więcej pomysłów niż czasu, porównajcie możliwy wpływ każdego pomysłu, pewność danych, nakład pracy i ryzyko. Prosta punktacja może pomóc grupie wyjaśnić swój wybór, ale nie jest prognozą. Tani wywiad, który usuwa dużą niepewność, może przydać się bardziej niż wielka kampania oparta na niesprawdzonym założeniu. Zapisz, czyje potrzeby można pominąć, co może pójść źle i co zrobisz, jeśli wynik będzie negatywny.
+11899	Spróbuj: wybierz swój pierwszy eksperyment
+11900	Wykorzystaj fikcyjną kampanię z lekcji 5.2. Napisz dwie hipotezy wzrostu: jedną o tym, jak pomóc ludziom dojść do pierwszej przydatnej chwili, i jedną o tym, jak podtrzymać ich zaangażowanie. Przy każdej podaj dane, grupę docelową, zmianę, główny wskaźnik i wskaźnik ochronny. Uszereguj obie według wpływu, pewności, nakładu pracy i ryzyka i wyjaśnij swoją ocenę jednym zdaniem. Potem zaplanuj pierwszy test: opisz porównanie, zdarzenie, które będziesz liczyć, czas trwania i regułę decyzji. Na koniec podaj trzy możliwe wyniki – obiecujący, rozczarowujący i nierozstrzygnięty – i napisz, co zespół powinien zrobić po każdym z nich.
+11901	Temat wiadomości zwiększa liczbę otwarć e-maila, ale mniej osób wypełnia formularz rejestracji i więcej rezygnuje z subskrypcji. Czy eksperyment się udał? Nie można tak powiedzieć na podstawie samych otwarć. Spójrz razem na zamierzony wynik i wskaźniki ochronne, a potem sprawdź, czy e-mail nie obiecał czegoś, czego strona rejestracji nie spełniła.
+11902	Zbuduj eksperyment wzrostu
+11903	Znajdź wąskie gardło
+11904	Napisz hipotezę, którą da się sprawdzić
+11905	Wybierz wskaźnik główny i ochronny
+11906	Zdecyduj na podstawie wyników
+11907	Chcesz pokazać przykładowe ceny. Wybierz wskaźnik główny i wskaźnik ochronny.
+11908	Mierz liczbę kwalifikowanych zapytań o wycenę i obserwuj, czy nie przybywa niejasności lub skarg dotyczących opłat.
+11909	5.5 · Optymalizacja marketingu
+11910	Ulepszaj system, ale nie goń za przypadkowymi wahaniami
+11911	Przewodnik w obrazkach · Przeprowadź uczciwy test optymalizacji
+11912	1 · Hipoteza¦Jaśniejszy nagłówek może pomóc¦→
+11913	2 · Test¦Porównaj dwie wersje¦→
+11914	3 · Pomiar¦Użyj tej samej definicji konwersji¦→
+11915	4 · Decyzja¦Sprawdź niepewność i ograniczenia
+11916	Spróbuj:¦Co pozostawisz bez zmian podczas testowania nagłówka?
+11917	Po tej lekcji potrafisz¦zbadać zmianę wyników, dać odpowiedzialne zalecenie dotyczące budżetu i zapisać, co dane mówią, a czego nie mogą ci powiedzieć. Zaplanuj około 25 minut na czytanie i 30 minut na symulację.
+11918	Optymalizacja oznacza ulepszanie systemu tak, żeby zbliżał się do jasnego celu. Nie polega na zmienianiu czegoś za każdym razem, gdy drgnie jakaś liczba. Zanim zareagujesz na niższy współczynnik konwersji, zapytaj, czy dane są zbierane w ten sam sposób, czy zmieniła się grupa docelowa lub okres i czy zmieniło się doświadczenie klientów. Błąd śledzenia może wyglądać jak porażka marketingu. Zmiana sezonu może wyglądać jak nagły problem z kreacją reklamową. Najpierw sprawdź, co naprawdę się stało.
+11919	Znajdź wąskie gardło, zanim zaproponujesz rozwiązanie
+11920	Badaj problem po kolei. Najpierw sprawdź, czy zdarzenie i mianownik są zdefiniowane tak samo. Potem znajdź etap ścieżki, na którym widać największą istotną zmianę. Porównuj przydatne segmenty, na przykład telefony i komputery, tylko wtedy, gdy masz powód i dość informacji, żeby uniknąć mylnych wniosków. Na koniec sprawdź samą obsługę strony. Spadek rejestracji na telefonach po aktualizacji strony to powód, żeby wypróbować formularz na telefonie, a nie od razu dowód, że grupa docelowa jest zła.
+11921	Zapisz kilka wyjaśnień, zanim wybierzesz jedno. Załóżmy, że liczba kliknięć jest stała, ale ukończonych zapytań jest mniej. Możliwe wyjaśnienia to zepsuty formularz, niejasna cena, wolniejsze ładowanie strony, zmiana jakości ruchu albo problem z pomiarem. To hipotezy, a nie wnioski. Najpierw sprawdź to, co najprostsze: przetestuj formularz, przejrzyj dzienniki zdarzeń i porównaj to samo urządzenie i źródło w obu okresach. Dobre zalecenie jest tak mocne jak dane. „Sprawdźmy dziś formularz na telefonie” może być uzasadnione, a „zbudujmy całą kampanię od nowa” już niekoniecznie.
+11922	Dziel budżet, pamiętając o zasadzie „coś za coś”
+11923	Porównując kanały, nie patrz tylko na średni koszt z przeszłości. Kanał, który dobrze działał przy małym budżecie, może stać się mniej wydajny, gdy wydatki rosną albo dostępna grupa odbiorców się nasyca. Pomyśl o wyniku krańcowym: ile dodatkowych kwalifikowanych wyników może dać następna wydana kwota? Zapytaj też, czy zespół jest w stanie obsłużyć osoby, które przyciąga. Tani potencjalny klient, który nigdy nie odpowiada albo któremu nie da się pomóc, nie jest automatycznie okazją.
+11924	Podejmując na lekcji decyzję o budżecie, używaj fikcyjnych liczb i zapisz swoje założenia. Nadaj każdemu kanałowi zadanie, określ oczekiwany wynik i, jeśli niepewność ma znaczenie, zostaw niewielką kwotę na naukę. Ustalcie datę przeglądu i regułę zatrzymania, zanim wydacie pieniądze. Zespół może na przykład wstrzymać test, jeśli śledzenie przestanie działać, skarg będzie więcej niż ustalono albo usługa osiągnie granicę swoich możliwości. Reguła zatrzymania chroni i budżet, i osoby, do których trafia kampania. Nie gwarantuje, że test się powiedzie.
+11925	Ostrożnie korzystaj z danych klientów
+11926	Zbieraj tylko informacje potrzebne do jasnego celu. Ogranicz liczbę osób, które mają do nich dostęp, nie umieszczaj prywatnych szczegółów w prezentacjach na lekcji i usuwaj lub anonimizuj zapisy, gdy nie są już potrzebne. Pulpit, który łączy imiona i nazwiska, lokalizacje i małe grupy, nadal może pozwolić kogoś rozpoznać, nawet po usunięciu nazwisk. W pracach uczniowskich używaj danych zbiorczych i nie zbieraj wrażliwych informacji tylko dlatego, że narzędzie na to pozwala. Zanim użyjesz prawdziwego śledzenia lub reklam, sprawdź aktualne oficjalne wymagania i poproś o odpowiednie wskazówki.
+11927	Prowadź dziennik ulepszeń
+11928	Przy każdej zmianie zapisz problem, dane, hipotezę, wprowadzoną zmianę, wynik, ograniczenie i następne działanie. Zapisuj też testy, które się nie udały. Dzięki temu zespół nie powtarza tego samego pomysłu i łatwiej uczy się z nieoczekiwanych wyników. Nie wybieraj tylko korzystnych dat i nie usuwaj po cichu rozczarowujących wyników. Jeśli pomiar był błędny, wyjaśnij, co zawiodło i dlaczego danych nie można porównać. Dzięki jasnym notatkom projekt bardziej przyda się następnej osobie, która go przejmie.
+11929	Spróbuj: postaw diagnozę, zanim wydasz pieniądze
+11930	Podawany koszt jednego zapytania w fikcyjnej kampanii podwaja się w tygodniu, w którym zaktualizowano śledzenie. Napisz trzy możliwe wyjaśnienia, a potem pierwszy krok sprawdzenia każdego z nich. Które sprawdzisz najpierw i dlaczego? Następnie wyobraź sobie, że w formularzu na telefonie potwierdzono błąd. Zaproponuj działanie na następny dzień i osobne działanie na następny miesiąc. Podaj jeden wskaźnik ochronny i jeden fakt, którego jeszcze potrzebujesz, zanim przesuniesz więcej budżetu. Twoja odpowiedź powinna pokazać różnicę między natychmiastową naprawą, dłuższym testem i założeniem.
+11931	Kliknięć jest więcej, ale liczba kwalifikowanych zapytań się nie zmienia, a skarg do pomocy przybywa. Czy zespół powinien zwiększyć wydatki, skoro reklama przyciąga uwagę? Nie. Zanim zwiększy skalę, powinien przejrzeć jakość zapytań i skargi, sprawdzić śledzenie i zbadać doświadczenie klientów. Uwaga przydaje się tylko wtedy, gdy pomaga właściwym osobom osiągnąć dobry wynik.
+11932	Postaw diagnozę, zanim zmienisz wydatki
+11933	Sprawdź śledzenie
+11934	Znajdź etap, który się zmienił
+11935	Sprawdź doświadczenie użytkownika
+11936	Przetestuj konkretną poprawkę
+11937	Po uruchomieniu nowego formularza spadła liczba zapytań z telefonów. Co zrobisz, zanim zmienisz ustawienia grupy docelowej?
+11938	Spróbuj wysłać formularz na telefonie i sprawdź, czy zdarzenie się zapisuje. Spadek może wynikać z błędu formularza lub śledzenia.
+11939	Studium przypadku · Fikcyjna kampania SaaS
+11940	Fikcyjna kampania SaaS: wybierz, co teraz przetestować
+11941	Wszystkie poniższe liczby są fikcyjne i powstały do ćwiczeń.¦Mały zespół tworzący program do planowania terminów chce przyciągnąć kwalifikowanych użytkowników okresu próbnego. „Kwalifikowany” oznacza, że osoba należy do docelowej grupy małych firm i kończy podstawową konfigurację. Zespół ma ograniczony budżet, a jego pracownicy mogą obsłużyć tylko określoną liczbę nowych okresów próbnych tygodniowo. Twoim zadaniem nie jest znalezienie jednego magicznego kanału. Masz odczytać dane, dać ostrożne zalecenie i wskazać, czego jeszcze musisz się dowiedzieć. Przeznacz na to około 45 minut.
+11942	Tabela pokazuje jeden krótki okres kampanii. Platforma liczyła wyświetlenia i kliknięcia, a zespół osobno zapisywał okresy próbne i kwalifikowane okresy próbne. Zanim porównasz kanały, upewnij się, że wszyscy tak samo rozumieją „okres próbny” i „kwalifikowany” oraz że użyto tego samego zakresu dat i tych samych zasad atrybucji.
+11943	Kanał
+11944	Wydatki
+11945	Kliknięcia
+11946	Okresy próbne
+11947	Kwalifikowane okresy próbne
+11948	Media społecznościowe
+11949	Newsletter
+11950	Czytaj liczby w kontekście
+11951	Zacznij od współczynnika klikalności (kliknięcia podzielone przez wyświetlenia), potem oblicz konwersję z kliknięcia na okres próbny (okresy próbne podzielone przez kliknięcia), koszt okresu próbnego (wydatki podzielone przez okresy próbne) i koszt kwalifikowanego okresu próbnego (wydatki podzielone przez kwalifikowane okresy próbne). Wyszukiwarka ma 4% klikalności, 10% konwersji z kliknięcia na okres próbny, $5 za okres próbny i $10 za kwalifikowany okres próbny. Media społecznościowe mają 2% klikalności, 6% konwersji, około $4.17 za okres próbny i około $16.67 za kwalifikowany okres próbny. Newsletter ma 3% klikalności, 15% konwersji, około $4.44 za okres próbny i około $6.67 za kwalifikowany okres próbny.
+11952	Te obliczenia odpowiadają na różne pytania. Media społecznościowe dały najwięcej kliknięć i okresów próbnych, ale w tym wycinku danych miały też najwyższy koszt kwalifikowanego okresu próbnego. Newsletter miał najniższy koszt kwalifikowanego okresu próbnego, ale wydano na niego tylko $200. Nie wiemy, czy większa reklama w newsletterze dotarłaby do podobnych czytelników i utrzymała te same wyniki. Wygląda na to, że w tym okresie wyszukiwarka daje więcej kwalifikowanych okresów próbnych za każdego dolara niż media społecznościowe, ale sam jeden okres nie jest wiarygodną prognozą. Te liczby nie mówią też jeszcze nic o tym, kto zostaje, kto płaci i kto potrzebuje kosztownej pomocy.
+11953	Daj zalecenie, które potrafisz obronić
+11954	Napisz krótkie zalecenie na następne dwa tygodnie. Podaj cel oraz to, co zachowasz, wstrzymasz lub przetestujesz, i dlaczego. Jedno z rozsądnych podejść to chronić kanały, które wydają się przyciągać kwalifikowanych użytkowników, ustalić mały limit na większy test newslettera i zbadać, dlaczego media społecznościowe dają wiele okresów próbnych, ale mniej kwalifikowanych. Inne zalecenie też da się obronić, jeśli wyjaśnia, co zyskujesz, a z czego rezygnujesz, i ma jasną regułę zatrzymania. Nie przesuwaj całego budżetu na podstawie jednego krótkiego wycinka danych.
+11955	Zaproponuj jeden eksperyment. Na przykład porównaj bardziej konkretny komunikat w mediach społecznościowych z obecnym, a grupę docelową i stronę docelową zostaw bez zmian. Określ grupę docelową, jedną zmianę, główny wskaźnik, wskaźnik ochronny i długość testu. Jeśli testujesz większą reklamę w newsletterze, napisz, że zmieniły się grupa odbiorców i miejsce reklamy. Dawny koszt kwalifikowanego okresu próbnego nie jest obietnicą co do nowego. Zdecyduj z góry, jaki wynik uzasadni zachowanie zmiany i co zrobisz, jeśli wynik będzie zbyt mały, żeby go zinterpretować.
+11956	Zapytaj, czego brakuje
+11957	Zanim nazwiesz jakiś kanał zyskownym, zapytaj, jak zespół definiuje kwalifikację, czy kanały używają tego samego okna atrybucji, co dzieje się po okresie próbnym, ile osób zostaje płacącymi klientami i czy pracownicy mogą obsłużyć więcej użytkowników. Zapytaj też, czy zwroty pieniędzy, rezygnacje lub zgłoszenia do pomocy różnią się między kanałami. Kampania, która daje wiele źle dopasowanych okresów próbnych, może kosztować w obsłudze więcej, niż zarabia. Kampania z mniejszą liczbą użytkowników może być cenniejsza, jeśli osiągają oni prawdziwy wynik i pozostają zadowoleni.
+11958	Napisz notatkę z decyzją
+11959	Na jednej stronie umieść obliczenia, zalecenie, plan eksperymentu, jedno ryzyko i dwa brakujące fakty, o które poprosisz zespół. Oddziel to, co pokazuje tabela, od swoich wniosków. Na przykład „koszt kwalifikowanego okresu próbnego z newslettera jest najniższy w tym wycinku danych” to obliczenie, a „newsletter jest najlepszym kanałem” to szersze twierdzenie, które wymaga więcej dowodów. Zakończ zdaniem o tym, co zmienisz, jeśli nowe dane zaprzeczą twojemu zaleceniu.
+11960	Ćwiczenie · Symulator analityki kampanii
+11961	Zbuduj prosty model kampanii i sprawdź jego odporność
+11962	Używaj tylko fikcyjnych liczb.¦To ćwiczenie jest symulacją w arkuszu kalkulacyjnym, a nie prognozą prawdziwej kampanii. Przeznacz na nie około 40 minut. Celem jest pokazanie założeń, poprawne połączenie obliczeń i zauważenie, jak niepewne dane wejściowe wpływają na zalecenie.
+11963	Utwórz cztery komórki z danymi wejściowymi: budżet ($500), koszt tysiąca wyświetleń ($10 CPM), współczynnik klikalności (2%) i współczynnik konwersji z kliknięcia (5%). W formułach wpisuj procenty jako ułamki dziesiętne (2% = 0.02). Podpisz każdą daną i podaj jasną jednostkę. Potem utwórz wiersze wyników: szacowane wyświetlenia, kliknięcia, konwersje, koszt kliknięcia i koszt konwersji.
+11964	Ustaw formuły
+11965	Szacowane wyświetlenia = budżet ÷ CPM × 1,000. Szacowane kliknięcia = wyświetlenia × współczynnik klikalności. Szacowane konwersje = kliknięcia × współczynnik konwersji z kliknięcia. Koszt kliknięcia = budżet ÷ kliknięcia. Koszt konwersji = budżet ÷ konwersje. Przy początkowych założeniach arkusz powinien pokazać 50,000 wyświetleń, 1,000 kliknięć, 50 konwersji, $0.50 za kliknięcie i $10 za konwersję. Jeśli mianownik wynosi zero, pokaż „niedostępne” zamiast błędu lub wymyślonej wartości.
+11966	Używaj odwołań do komórek, żeby zmiana założenia zmieniała też wyniki. Nie wpisuj tej samej liczby do kilku formuł, bo wtedy arkusz trudniej sprawdzić i łatwiej zepsuć. Obok każdej formuły dodaj notatkę, która wyjaśnia, co ona oznacza. Jeśli pracujesz z kimś w parze, poproś tę osobę, żeby bez twojej pomocy prześledziła drogę od jednego wyniku z powrotem do danych wejściowych.
+11967	Sprawdź trzy scenariusze
+11968	Najpierw obniż współczynnik klikalności z 2% do 1%, a pozostałe założenia zostaw bez zmian. Potem przywróć 2% i obniż współczynnik konwersji z kliknięcia z 5% do 2%. Na koniec utwórz trzeci scenariusz, w którym zmieniają się oba współczynniki. Dla każdego zapisz wyświetlenia, kliknięcia, konwersje i koszt konwersji. Wyjaśnij, które założenie najbardziej zmieniło wynik i dlaczego. Zauważ, że niższy współczynnik klikalności zmienia szacowaną liczbę wizyt, a niższy współczynnik konwersji zmienia to, ile wizyt kończy się wynikiem. W tym uproszczonym modelu oba mogą wpływać na koszt konwersji, ale żaden nie wyjaśnia, dlaczego współczynnik mógłby się zmienić w prawdziwym życiu.
+11969	Sprawdź ograniczenia modelu
+11970	Symulacja zakłada, że CPM, współczynnik klikalności i współczynnik konwersji nie zmieniają się, gdy zmieniają się wydatki. Prawdziwe grupy odbiorców mogą się nasycić, miejsca reklamowe mogą się różnić, ludzie nie zachowują się jak identyczne jednostki, a atrybucja może być niepełna. Model nie dowodzi, że reklama spowodowała konwersję. Pomija też zwroty pieniędzy, jakość klientów, koszty usługi i to, czy zespół poradzi sobie z popytem. Podpisz arkusz „Symulacja edukacyjna – nie prognoza kampanii”, żeby nikt nie wziął schludnych formuł za pewność.
+11971	Zamień arkusz w krótkie wyjaśnienie
+11972	Napisz krótki akapit: wynik wyjściowy, scenariusz, który zmienił najwięcej, jedno zalecenie i dwa ograniczenia. Nie pisz „zdobędziemy 50 klientów”. Napisz „przy tych założeniach arkusz szacuje 50 konwersji”. Ta mała zmiana słów jest ważna: jedno zdanie opisuje wynik modelu, a drugie brzmi jak obietnica.
+11973	Twój arkusz przewiduje dwa razy więcej konwersji, gdy budżet rośnie dwukrotnie. Czy to znaczy, że kampania naprawdę da ich dwa razy więcej? Nie. Model zakłada stałe współczynniki, ale prawdziwe koszty, wielkość grupy odbiorców i zachowania prowadzące do konwersji mogą się zmieniać, gdy wydatki rosną. Wyjaśnij to ograniczenie w raporcie.
+11974	Ćwiczenie · Zoptymalizuj podział budżetu
+11975	Ułóż plan budżetu, który może się zmienić, gdy pojawią się nowe dane
+11976	Tylko fikcyjne ćwiczenie lekcyjne.¦Przeznacz na nie około 35 minut. Masz $1,000 do podziału między wyszukiwarkę, media społecznościowe i newsletter. Skorzystaj z danych ze studium przypadku. Twoim celem są kwalifikowani użytkownicy okresu próbnego, a nie jak największa liczba kliknięć. Koszty z przeszłości to punkt wyjścia do rozmowy, a nie obietnica wyniku następnej kampanii.
+11977	Zrób pierwszą wersję
+11978	Wybierz początkowy podział i zostaw małą rezerwę na naukę lub nieoczekiwane koszty. Przy każdym kanale zapisz kwotę, powód, dla którego ją dostaje, i główną niepewność. Na podstawie dawnego kosztu kwalifikowanego okresu próbnego z tego wycinka danych możesz obliczyć przykładowy szacunek: planowane wydatki podzielone przez ten koszt. Każdy szacunek oznacz jako warunkowy: „Gdyby dawna średnia się powtórzyła, te wydatki odpowiadałyby…”. Nigdy nie zapisuj go jako gwarantowanej liczby klientów.
+11979	Zanim przeznaczysz całą kwotę, sprawdź, czy zespół może obsłużyć okresy próbne, czy „kwalifikowany” znaczy wszędzie to samo i czy wyniki z różnych miejsc reklamowych da się porównać. Jeśli tego nie wiesz, zapisz to jako pytanie, zamiast po cichu zakładać odpowiedź.
+11980	Sprawdź odporność planu
+11981	Teraz zmień dwa założenia: koszt kwalifikowanego okresu próbnego z newslettera rośnie o 50%, a jakość okresów próbnych z mediów społecznościowych poprawia się o 25%. Oblicz ponownie przykładowe wyniki. Wyjaśnij, czy zmienisz swój podział. Możesz zostać przy pierwszym planie, jeśli wyjaśnisz, dlaczego dane nadal go wspierają. Nie chodzi o automatyczne zmienianie liczb. Chodzi o to, żeby zobaczyć, czy twoja decyzja zależy od założenia, które łatwo może okazać się błędne.
+11982	Ustal regułę przeglądu
+11983	Wybierz wynik do obserwowania, na przykład koszt kwalifikowanego okresu próbnego, i jeden wskaźnik ochronny, na przykład możliwości zespołu pomocy lub odsetek skarg. Wybierz datę przeglądu i napisz, co sprawi, że wstrzymasz działania, będziesz je kontynuować albo przeprowadzisz kolejny test. Rozsądna reguła może wstrzymać kanał, jeśli śledzenie przestanie działać, grupa odbiorców będzie wyraźnie niedopasowana albo koszty przekroczą ustalony wcześniej limit, gdy zbierze się dość porównywalnych wyników. Reguła powinna być tak konkretna, żeby osoba z zespołu mogła ją zastosować bez zgadywania.
+11984	Wzajemna ocena
+11985	Poproś znajomą osobę lub kogoś z rodziny o wskazanie najbardziej ryzykownego założenia w twoim planie. Może zauważyć, że dostępność miejsc w newsletterze zmienia się przy wyższych wydatkach, że odbiorcy z mediów społecznościowych nie byli dobrze dopasowani albo że zespół nie śledzi tego, co dzieje się po okresie próbnym. Popraw plan tak, żeby pierwszy krok dostarczył danych o tej niepewności, zanim wydasz cały budżet.
+11986	Napisz dla siebie krótkie uzasadnienie
+11987	Umieść w nim podział budżetu, obliczenia, założenia, wynik sprawdzenia odporności, regułę przeglądu i jedno pytanie, które zadasz zespołowi przed startem. Na koniec oddziel swój najmocniejszy fakt od najsłabszego wniosku. Przydatny plan budżetu jasno mówi, dlaczego może być błędny i jakie dane by go zmieniły.
+11988	Materiały i powtórka z tygodnia 5
+11989	Zestaw narzędzi z tygodnia 5: mierz, testuj i wyjaśniaj
+11990	Trzymaj narzędzia z tego tygodnia razem: słownik wskaźników, arkusz z formułami, pulpit z lejkiem, dziennik eksperymentów i scenariusze budżetu. Gdy w raporcie pojawia się liczba, czytelnik powinien widzieć, skąd pochodzi, co obejmuje i co pomija. Arkusz kalkulacyjny jest przydatny, bo można sprawdzić jego formuły. Dokumentacja platformy pomaga sprawdzić, co platforma nazywa kliknięciem lub konwersją.
+11991	Najważniejsze pojęcia
+11992	Współczynnik klikalności (click-through rate, CTR)
+11993	Kliknięcia podzielone przez wyświetlenia. Opisuje, jak często wyświetlenie prowadziło do kliknięcia według wybranej definicji platformy. Nie mówi, czy kliknięcie pochodziło od właściwych odbiorców.
+11994	Koszt pozyskania klienta (customer acquisition cost, CAC)
+11995	Odpowiednie koszty pozyskania podzielone przez liczbę klientów pozyskanych w określonym okresie i według określonej zasady. Podaj, które koszty i których klientów liczysz. Nie myl użytkowników okresu próbnego z płacącymi klientami.
+11996	Wartość życiowa klienta (lifetime value, LTV)
+11997	Szacunkowa wartość relacji z klientem w czasie. Zależy od założeń dotyczących utrzymania klientów, przychodu i kosztów. Traktuj ją jako szacunek, a nie gwarantowaną kwotę.
+11998	Grupa osób, które łączy wspólne zdarzenie lub okres początkowy, na przykład miesiąc rozpoczęcia okresu próbnego. Kohorty mogą pomóc porównać doświadczenia, pod warunkiem że uwzględnisz inne zmiany między grupami.
+11999	Wskaźnik ochronny (guardrail)
+12000	Miara obserwowana obok głównego wyniku, żeby wychwycić szkody lub niechciane skutki uboczne, takie jak skargi, rezygnacje z subskrypcji, zwroty pieniędzy lub obciążenie pracowników.
+12001	Zanim udostępnisz wykres
+12002	Sprawdź tytuł, zakres dat, jednostki, źródło, mianownik i definicję wskaźnika. Upewnij się, że brakujące dane są widoczne, a skala nie wyolbrzymia małej różnicy. Jeśli w małej grupie da się kogoś rozpoznać, przed udostępnieniem połącz lub usuń szczegóły. Napisz jedno zdanie o tym, czego nie można wywnioskować z wykresu.
+12003	Podsumowanie tygodnia 5
+12004	Główna myśl tego tygodnia: wskaźnik jest przydatny tylko wtedy, gdy pomaga odpowiedzieć na prawdziwe pytanie. Wybierz kilka miar powiązanych z celem, przyjrzyj się ścieżce klienta i zbadaj nietypowe zmiany, zanim wskażesz przyczynę. Używaj eksperymentów, żeby zmniejszać niepewność, i wskaźników ochronnych, żeby zauważać, co tracisz w zamian. Zapisuj w dzienniku zarówno udane, jak i nieudane wyniki. Wykres opisowy może pokazać, że dwie rzeczy zmieniły się razem, ale sam nie dowodzi, że jedna spowodowała drugą.
+12005	Na powtórkę prześlij krótki raport z wyników, który oddziela zaobserwowane wyniki, obliczenia, symulowane scenariusze, hipotezy i zalecenia. Napisz, jaką decyzję twoim zdaniem wspierają dane, podaj jedną niepewność i to, co sprawdzisz w następnej kolejności. Zadbaj, żeby znajoma osoba lub ktoś z rodziny mógł prześledzić twój tok myślenia bez zgadywania, co znaczą twoje wskaźniki.
+12006	Przeanalizuj wyniki kampanii wymyślonej firmy programistycznej ze studium przypadku z tygodnia 5, a potem zaproponuj, co wypróbować teraz.
+12007	Przygotuj te rzeczy:
+12008	Arkusz kalkulacyjny.¦Przepisz liczby ze studium przypadku i użyj formuł, które widzimy.
+12009	Lista wyjaśniająca, co znaczy każda liczba.
+12010	Te wyniki dla każdego kanału:¦współczynnik klikalności (CTR), odsetek kliknięć, które zmieniły się w okresy próbne, koszt kliknięcia (CPC), koszt okresu próbnego i koszt kwalifikowanego okresu próbnego.
+12011	Jednostronicowy pulpit wyników.¦Wykresy z jasnymi podpisami, jednostkami i datami.
+12012	Wyjaśnienie na 700 do 1,000 słów.¦Co mówią liczby, a czego nie mogą ci powiedzieć.
+12013	Plan wydania $1,000.¦Podziel kwotę między kanały i zostaw część na testy. Potem pokaż dwie wersje „co, jeśli”, na przykład co będzie, jeśli kliknięcia zdrożeją o 20%.
+12014	Jeden pomysł do przetestowania.¦Co według ciebie się stanie i jak to sprawdzisz.
+12015	Ograniczenia.¦Problemy z prywatnością lub danymi, o których trzeba pamiętać.
+12016	Użyj dokładnie liczb ze studium przypadku i oznacz je jako wymyślone.
+12017	Nie wymyślaj sprzedaży, powracających klientów ani wartości życiowej klienta (LTV).
+12018	Wyjaśnij, dlaczego z tych danych nie da się obliczyć zwrotu z wydatków na reklamę (ROAS) ani zwrotu z inwestycji (ROI). Brakuje części informacji o pieniądzach.
+12019	Jeśli formuła dzieli przez zero, napisz „niedostępne”, a nie 0.
+12020	Sprawdź, czy kwoty dla kanałów sumują się do całości.
+12021	Obliczenia i definicje (30 punktów):¦poprawne formuły i jednostki
+12022	Pulpit wyników (20 punktów):¦czytelny i pomaga komuś podjąć decyzję
+12023	Wyjaśnienie (20 punktów):¦skupia się na kwalifikowanych okresach próbnych i uczciwie mówi, co jest niepewne
+12024	Budżet i test (20 punktów):¦kwoty się sumują, są dwie wersje „co, jeśli” oraz test ze wskaźnikiem ochronnym
+12025	Pokazanie toku pracy (10 punktów):¦da się prześledzić twoje liczby, a ty opisujesz ograniczenia związane z prywatnością
+12026	Ten quiz sprawdza najważniejsze informacje z tygodnia 5.
+12027	Jedna osoba widzi reklamę trzy razy. Które stwierdzenie może być prawdziwe?
+12028	To na pewno trzy różne osoby
+12029	Jedno wyświetlenie i trzy zakupy
+12030	Zasięg zawsze równa się liczbie wyświetleń
+12031	Trzy wyświetlenia i jedna osoba w zasięgu według definicji używanej w raporcie
+12032	Wyświetlenia liczą, ile razy reklama się pokazała, a zasięg szacuje, ile różnych osób lub kont ją zobaczyło.
+12033	Dobrze. Wyświetlenia liczą, ile razy reklama się pokazała, a zasięg szacuje, ile różnych osób lub kont ją zobaczyło.
+12034	Przeczytaj wyjaśnienie: Wyświetlenia liczą, ile razy reklama się pokazała, a zasięg szacuje, ile różnych osób lub kont ją zobaczyło.
+12035	Kampania ma 600 kliknięć z 30,000 wyświetleń. Ile wynosi CTR (współczynnik klikalności)?
+12036	Dobrze. 600 / 30,000 × 100 = 2%.
+12037	Przeczytaj wyjaśnienie: 600 / 30,000 × 100 = 2%.
+12038	Z 600 kliknięć jest 30 konwersji. Ile wynosi współczynnik konwersji z kliknięcia?
+12039	30 / 600 × 100 = 5%; trzeba podać, co jest w mianowniku.
+12040	Dobrze. 30 / 600 × 100 = 5%; trzeba podać, co jest w mianowniku.
+12041	Przeczytaj wyjaśnienie: 30 / 600 × 100 = 5%; trzeba podać, co jest w mianowniku.
+12042	Wydatki na media to $300, a kliknięć jest 600. Ile wynosi CPC (koszt kliknięcia)?
+12043	CPC = wydatki na media / kliknięcia = 300 / 600 = $0.50.
+12044	Dobrze. CPC = wydatki na media / kliknięcia = 300 / 600 = $0.50.
+12045	Przeczytaj wyjaśnienie: CPC = wydatki na media / kliknięcia = 300 / 600 = $0.50.
+12046	Wydatki to $300 i pozyskano 30 nowych klientów. Ile wynosi koszt pozyskania klienta liczony tylko z wydatków na media?
+12047	300 / 30 = $10. Pełny CAC może obejmować też inne koszty sprzedaży i marketingu.
+12048	Dobrze. 300 / 30 = $10. Pełny CAC może obejmować też inne koszty sprzedaży i marketingu.
+12049	Przeczytaj wyjaśnienie: 300 / 30 = $10. Pełny CAC może obejmować też inne koszty sprzedaży i marketingu.
+12050	Przychód przypisany reklamie to $1,200, a wydatki na reklamę to $300. Ile wynosi ROAS (zwrot z wydatków na reklamę)?
+12051	Automatycznie 60% ROI
+12052	400 dolarów zysku
+12053	ROAS = przypisany przychód / wydatki na reklamę = 4. Nie uwzględnia marży na produktach ani wszystkich kosztów.
+12054	Dobrze. ROAS = przypisany przychód / wydatki na reklamę = 4. Nie uwzględnia marży na produktach ani wszystkich kosztów.
+12055	Przeczytaj wyjaśnienie: ROAS = przypisany przychód / wydatki na reklamę = 4. Nie uwzględnia marży na produktach ani wszystkich kosztów.
+12056	Marża przed odjęciem wydatków na media to $480, a wydatki na media to $300. Zakładamy na potrzeby nauki, że cała ta marża to dodatkowy efekt kampanii. Ile wynosi ROI z mediów?
+12057	Marża po odjęciu wydatków na media to $180; 180 / 300 × 100 = 60%. Inne koszty i założenia dotyczące atrybucji nadal mają znaczenie.
+12058	Dobrze. Marża po odjęciu wydatków na media to $180; 180 / 300 × 100 = 60%. Inne koszty i założenia dotyczące atrybucji nadal mają znaczenie.
+12059	Przeczytaj wyjaśnienie: Marża po odjęciu wydatków na media to $180; 180 / 300 × 100 = 60%. Inne koszty i założenia dotyczące atrybucji nadal mają znaczenie.
+12060	Kampania ma zero kliknięć. Jak podać CPC w raporcie?
+12061	Jako nieokreślony lub niemożliwy do obliczenia, z podaniem powodu
+12062	Jako zero
+12063	Jako nieskończony zysk
+12064	Jako jeden dolar
+12065	Dzielenie przez zero jest nieokreślone. Podanie zera fałszywie sugerowałoby, że kliknięcia były darmowe.
+12066	Dobrze. Dzielenie przez zero jest nieokreślone. Podanie zera fałszywie sugerowałoby, że kliknięcia były darmowe.
+12067	Przeczytaj wyjaśnienie: Dzielenie przez zero jest nieokreślone. Podanie zera fałszywie sugerowałoby, że kliknięcia były darmowe.
+12068	Który KPI na pulpicie wyników najlepiej pasuje do celu, jakim jest pozyskanie kwalifikowanych okresów próbnych?
+12069	Same wyświetlenia logo
+12070	Wszystkie komentarze bez względu na treść
+12071	Liczba wewnętrznych spotkań
+12072	Koszt kwalifikowanego okresu próbnego
+12073	KPI powinien odzwierciedlać rzeczywisty cel i definicję kwalifikacji.
+12074	Dobrze. KPI powinien odzwierciedlać rzeczywisty cel i definicję kwalifikacji.
+12075	Przeczytaj wyjaśnienie: KPI powinien odzwierciedlać rzeczywisty cel i definicję kwalifikacji.
+12076	Który wykres najlepiej pokazuje trend z tygodnia na tydzień?
+12077	Słupki 3D z ukrytymi jednostkami
+12078	Przypadkowa siatka ikon
+12079	Wyraźnie podpisany wykres liniowy
+12080	Ozdobny wykres kołowy bez podpisów
+12081	Linie dobrze pokazują trendy w czasie, gdy osie, odstępy i jednostki są jasne.
+12082	Dobrze. Linie dobrze pokazują trendy w czasie, gdy osie, odstępy i jednostki są jasne.
+12083	Przeczytaj wyjaśnienie: Linie dobrze pokazują trendy w czasie, gdy osie, odstępy i jednostki są jasne.
+12084	Po aktualizacji śledzenia spada liczba konwersji na telefonach. Co trzeba zrobić najpierw?
+12085	Usunąć rozczarowujące daty
+12086	Sprawdzić definicje zdarzeń i samemu powtórzyć zadanie, zanim wskaże się przyczynę
+12087	Od razu podwoić wydatki
+12088	Uznać, że odbiorcy nie są zainteresowani
+12089	Zmiany w pomiarze i błędy w działaniu strony mogą wyglądać jak zmiana popytu.
+12090	Dobrze. Zmiany w pomiarze i błędy w działaniu strony mogą wyglądać jak zmiana popytu.
+12091	Przeczytaj wyjaśnienie: Zmiany w pomiarze i błędy w działaniu strony mogą wyglądać jak zmiana popytu.
+12092	Którą hipotezę wzrostu da się sprawdzić?
+12093	Pokazanie przykładowej wyceny może zwiększyć liczbę kwalifikowanych zapytań bez większych niejasności co do opłat
+12094	Lepsza marka jakoś urośnie
+12095	Wszystkim spodoba się nowy kolor
+12096	Wzrost jest gwarantowany
+12097	Hipoteza, którą da się sprawdzić, podaje zmianę, grupę docelową, wynik, dane i wskaźnik ochronny.
+12098	Dobrze. Hipoteza, którą da się sprawdzić, podaje zmianę, grupę docelową, wynik, dane i wskaźnik ochronny.
+12099	Przeczytaj wyjaśnienie: Hipoteza, którą da się sprawdzić, podaje zmianę, grupę docelową, wynik, dane i wskaźnik ochronny.
+12100	Co pomaga porównać kohorta w badaniu utrzymania klientów?
+12101	Niepowiązane sumy bez wspólnej podstawy
+12102	Tylko upodobania co do logo
+12103	Gwarantowaną wartość życiową klienta
+12104	Klientów ze wspólnym okresem lub zdarzeniem początkowym
+12105	Dzięki kohortom łatwiej porównać zachowanie podobnych grup w czasie.
+12106	Dobrze. Dzięki kohortom łatwiej porównać zachowanie podobnych grup w czasie.
+12107	Przeczytaj wyjaśnienie: Dzięki kohortom łatwiej porównać zachowanie podobnych grup w czasie.
+12108	Koszt kwalifikowanego okresu próbnego z newslettera wynosił $6.67. Co można założyć, jeśli podwoimy wydatki?
+12109	Koszt musi spaść do zera
+12110	Zysk jest udowodniony
+12111	Nic nie gwarantuje tego samego kosztu krańcowego ani dwa razy większych wyników
+12112	Kwalifikowanych okresów próbnych musi być dwa razy więcej
+12113	Średnie z przeszłości mogą się zmienić przez nasycenie, inny skład odbiorców i możliwości zespołu.
+12114	Dobrze. Średnie z przeszłości mogą się zmienić przez nasycenie, inny skład odbiorców i możliwości zespołu.
+12115	Przeczytaj wyjaśnienie: Średnie z przeszłości mogą się zmienić przez nasycenie, inny skład odbiorców i możliwości zespołu.
+12116	Które postępowanie z danymi w pracy ucznia jest odpowiedzialne?
+12117	Uznawanie małych grup za automatycznie anonimowe
+12118	Używanie potrzebnych danych zbiorczych lub fikcyjnych i podawanie ograniczeń
+12119	Publikowanie prywatnych danych uczestników
+12120	Zbieranie danych identyfikujących na wszelki wypadek
+12121	Odpowiedzialne korzystanie z danych to zbieranie jak najmniejszej ilości danych, kontrola dostępu i świadomość, że kogoś można ponownie rozpoznać.
+12122	Dobrze. Odpowiedzialne korzystanie z danych to zbieranie jak najmniejszej ilości danych, kontrola dostępu i świadomość, że kogoś można ponownie rozpoznać.
+12123	Przeczytaj wyjaśnienie: Odpowiedzialne korzystanie z danych to zbieranie jak najmniejszej ilości danych, kontrola dostępu i świadomość, że kogoś można ponownie rozpoznać.
+12124	Użyj tego zestawu Quizlet, żeby powtórzyć materiał z tygodnia 5.
+12125	Zbuduj i przedstaw kompletny projekt startu marki. Dopracuj strategię, stwórz spójną kampanię, określ sposób pomiaru i wyjaśnij decyzje za pomocą danych. Zawiera studium przypadku startu start-upu, przegląd spójności, ćwiczenie z decyzją o starcie i końcową listę kontrolną.
+12126	6.1 · Rozwijanie marki
+12127	Dopracuj strategię przed startem
+12128	Przewodnik w obrazkach · Prześledź strategię marki
+12129	1 · Dane¦Klienci cenią odbiór o przewidywalnej porze¦→
+12130	2 · Grupa docelowa¦Uczniowie i studenci między zajęciami¦→
+12131	3 · Obietnica¦Lunch gotowy blisko sali¦→
+12132	4 · Tożsamość¦Jasny język i godziny
+12133	Spróbuj:¦Połącz jeden element tożsamości marki z danymi z własnego projektu.

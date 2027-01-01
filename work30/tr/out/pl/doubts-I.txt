@@ -1,0 +1,3 @@
+11704 "product-solution fit": not in glossary, written as "dopasowanie produktu do rozwiązania (product-solution fit)".
+11683 "exits" read as "exists".
+11735 "treatments are imposed directly onto people" written as researchers changing something for participants and checking the effect.

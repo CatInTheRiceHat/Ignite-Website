@@ -1,0 +1,8 @@
+13944: "STOP AND THINK" appears once in the slide source and seems to be used for every course. German is "STOPP UND DENK NACH" (as c25a 2700). c11c 4974 quotes the same slide as "Halt an und denk nach"; that lesson line should be changed to "Stopp und denk nach".
+15651: "Misunder-standings" has a hard hyphen for a narrow box. German is the singular "Missverständnis", without a hyphen. Check that it fits the box.
+15700-15709, 15907-15911: these table cells follow "Kann helfen, wenn …", "Vorsicht, wenn …" and "Passt am besten, wenn …" (slidesb 15293, 15295), so they start with a small letter and have the verb at the end. If a column header is different, the cells need checking.
+15884: the English title is cut off ("The Day After the Post"); German is "Der Tag nach dem Plakat".
+15982 repeats the end of 15981; both are translated the same way.
+15590: the four stage names rhyme only in English, so the English names are given with the German ones.
+16190-16192: the three parts of the boundary statement are one German sentence, so 16191 starts with a small letter ("fühle ich mich unwohl.").
+16131: "988" stays at the start of the second piece; "call or text" moved after it.

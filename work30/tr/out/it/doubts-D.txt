@@ -1,0 +1,9 @@
+The English of much of c22a-c22c is garbled; the clear meaning was translated. Lines worth a check in the English:
+6795: says "40 minutes for a 30 minute work period ... +10". Written as 30 predicted, 40 worked, error +10, 60 in total.
+6810-6811: the sums do not fit (4 minutes of disruption between 5.30 and 5.39; "these 5 minutes ... 5 ... remaining 4"; 24 minutes of work). Numbers kept, except "these 5 minutes" became "the minutes".
+6976: English says Monday's estimate was 4 minutes less than observed, but the table has estimate 30, observed 26. Written as observed 4 less than estimated.
+6978: English says 12 and 6 minutes "with and without" preparation; the table shows without and with. Written to match the table.
+7156, 7219, 7266: stray "38002-1)" after a source title left out.
+7158: "when you last successfully used something" written as "by when you need it", to match its example.
+7216: "available well before then" written as "available only well before then".
+6912-6916: two answers (6913 and 6916) look right; maybe versions of the same question.

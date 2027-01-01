@@ -1,0 +1,6 @@
+15226: the slide says the weekly quiz allows one try, but lesson 4499 (Week 3 quiz) says two attempts. Kept as in the English; please check which is right.
+9111: "he waited" makes Alex male here; 17820 keeps Alex neutral.
+9247-9249, 9350, 9351: "Student A / Student B" = "Person A / Person B".
+Terms not in the glossary: Rule of 72 = 72er-Regel; safety net = Sicherheitspolster; dividend yield = Dividendenrendite; asset allocation = Vermögensaufteilung; pretend = ausgedacht; engagement = Interaktion; cost per acquisition = Kosten pro Abschluss; implementation intention = Umsetzungsvorsatz.
+15287-15306: styles on slides = Bestimmend / Demokratisch / Delegierend, as in c11a. 15240, 15258, 15389: slide titles "Führungspersonen gibt es überall um dich herum", "Sechs Dinge, die gute Führungspersonen tun", "Aktives Zuhören hat drei Teile".
+Labels for the other slides: PRACTICE · ANSWER = ÜBUNG · LÖSUNG; YOUR TURN = DU BIST DRAN; WATCH = VIDEO; GOALS = ZIELE; Strength / Challenge = Stärke / Schwierigkeit.

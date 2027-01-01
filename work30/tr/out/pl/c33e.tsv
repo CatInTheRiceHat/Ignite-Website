@@ -1,0 +1,324 @@
+11104	Miejsce na dowód, na przykład zdjęcie produktu, przejrzysty opis procesu albo źródło, na które naprawdę możesz się powołać.
+11105	Ważne warunki blisko tej części strony, której dotyczą.
+11106	Jasny sposób na zadanie pytania lub uzyskanie pomocy.
+11107	Nie wymyślaj nagród, liczby klientów, wyników, opinii ani gwarancji. Jeśli projekt potrzebuje przykładowego cytatu, żeby wypróbować układ, wyraźnie oznacz go jako zmyślony tekst do nauki, a nie opinię klienta. Możesz też użyć neutralnych notatek, takich jak „[zdjęcie warsztatu]”, zamiast zmyślonej pochwały.
+11108	Krok 3: Zrób dwie kolejności części
+11109	Skopiuj swoją wstępną stronę i wypróbuj drugą kolejność. Jedna wersja może wyjaśniać ofertę, pokazywać dowód, a potem odpowiadać na praktyczne pytania. Druga może podawać cenę albo terminy od razu po nagłówku. Słowa i wygląd zostaw mniej więcej takie same, żeby porównywać kolejność, a nie dwie zupełnie różne strony.
+11110	Poproś kogoś znajomego lub z rodziny, aby wykonał to samo zadanie na każdej wersji. Daj polecenie, na przykład: „Znajdź, kiedy jest następne spotkanie, i pokaż mi, jak się na nie zapisać”. Pozwól tej osobie szukać bez wskazywania. Zapisz, gdzie patrzy najpierw, czego nie może znaleźć i czego się spodziewa po kliknięciu przycisku. Jeśli testuje więcej osób, zmieniaj to, którą wersję widzą pierwszą. Przy jednej osobie wynik jest przydatną wskazówką, a nie ostatecznym rozstrzygnięciem.
+11111	Krok 4: Niech działa na telefonie
+11112	Pokaż, co się dzieje, gdy strona się zwęża. Które treści układają się w jedną kolumnę? Czy główne działanie nadal łatwo znaleźć? Czy zdjęcia nie są przycięte tak, że znika coś ważnego? Czy da się przeczytać każdą linijkę bez powiększania i przesuwania na boki? Nie usuwaj szczegółów ceny, zasad, kto może skorzystać, ani innych ważnych warunków tylko po to, żeby ekran telefonu wyglądał schludniej.
+11113	Krok 5: Dodaj notatki o dostępności cyfrowej
+11114	Zaznacz na szkielecie strony możliwą kolejność nagłówków, na przykład jeden tytuł strony, a po nim nagłówki części. Pokaż, jak osoba używająca klawiatury przechodzi z menu przez treść i gdzie powinno być widać aktywny element. Daj przyciskowi działania konkretną etykietę. Jeśli obraz przekazuje informacje, zapisz jego opis tekstowy. Jeśli jest tylko ozdobą, może go nie potrzebować. Te notatki pomagają myśleć o czymś więcej niż kolor i wygląd.
+11115	Odwiedzającego i zadanie, dla których powstał projekt.
+11116	Obie kolejności na szkieletach strony, nawet jeśli to tylko wstępne szkice.
+11117	Notatki z próby wykonania zadania, także o tym, czego osoba testująca nie mogła znaleźć.
+11118	Wybraną kolejność i dowody, które za nią przemawiają.
+11119	Układ na telefon i krótkie notatki o dostępności cyfrowej.
+11120	Jedno pytanie, które trzeba jeszcze zbadać przed zbudowaniem wersji końcowej.
+11121	Wyeksportuj lub zapisz wersję, której chcesz użyć w zadaniu o tożsamości marki albo o kampanii, i zachowaj kopię do edycji. W następnej rundzie możesz dodać kolory marki i czcionki. Zadanie powinno być zrozumiałe już bez nich.
+11122	Czy kolejność, która bardziej ci się podobała, pomogła innej osobie skończyć zadanie? Jeśli nie, które informacje wydawały ci się dla niej oczywiste?
+11123	Materiały i powtórka z tygodnia 3
+11124	Zestaw narzędzi do oceny projektu
+11125	Korzystaj z tej strony jak z szybkiej ściągi podczas pracy nad projektem z tygodnia 3. Nie chodzi o to, żeby uczyć się słówek na pamięć. Użyj tych pojęć, aby wyjaśnić, dlaczego dany wybór pomaga komuś czytać, rozumieć lub działać.
+11126	Hierarchia¦to kolejność, w jakiej projekt zachęca ludzi do zauważania informacji. Tworzą ją rozmiar, położenie, odstępy, grubość, kontrast i grupowanie, a nie tylko jeden ogromny element. Zapytaj: Co zauważam najpierw? Czy to właściwa rzecz? Czy mogę znaleźć następny krok bez szukania? Jeśli wszystko jest pogrubione i jaskrawe, nic nie jest wyraźnie pierwsze.
+11127	Typografia¦to wybór i układ pisma. System pisma daje różne zadania nagłówkom, zwykłemu tekstowi, etykietom i podpisom. Zwykły tekst ma się czytać wygodnie. Ustaw takie odstępy między wierszami, żeby słowa nie były ściśnięte, i nie używaj ozdobnego kroju w długich akapitach. Sprawdź projekt w rozmiarze, w jakim ludzie naprawdę będą go używać. W lekcji 3.2 znajdziesz małe ćwiczenie z próbką pisma.
+11128	Kolor i kontrast
+11129	Używaj koloru, aby wspierać znaczenie i nastrój, ale niech nie robi wszystkiego sam. Komunikat o sukcesie powinien mówić, że zadanie się udało, a nie tylko zmieniać kolor na zielony. Sprawdź kontrast tekstu, zwłaszcza małego, podpisów i tekstu na obrazach. Przetestuj kolory w odcieniach szarości albo narzędziem do sprawdzania kontrastu. Paleta może wyglądać spójnie, a mimo to utrudniać czytanie słów.
+11130	Architektura informacji¦to sposób, w jaki informacje są pogrupowane, ułożone i nazwane. Używaj etykiet, które pasują do pytań ludzi. Łącz powiązane elementy i nadawaj im nazwy, których można się spodziewać. Jeśli nie wiesz, czy dana kategoria ma sens, zapytaj kogoś, gdzie szukałby konkretnej odpowiedzi, zanim dopracujesz ekran.
+11131	Ścieżka użytkownika i szkielety stron
+11132	Pojęcie¦ścieżka użytkownika (user flow)¦oznacza kroki od celu danej osoby do jego osiągnięcia.¦Szkielet strony (wireframe)¦to plan jednego lub kilku ekranów, zanim dodasz ostateczny wygląd. Oba pomagają zespołowi wcześnie wykryć brakujące kroki. Zadbaj o to, żeby odwiedzający mógł naprawić błąd, rozumiał, co się dzieje po działaniu, i w razie potrzeby znalazł pomoc. Poćwicz w lekcji 3.3 i w wyzwaniu ze szkieletem strony.
+11133	Tak zwane¦wezwanie do działania (CTA, call to action)¦mówi człowiekowi, co może zrobić dalej. „Zarezerwuj 10-minutowy przegląd” mówi więcej niż „Kontynuuj”, gdy chodzi o rezerwację usługi. Dopasuj etykietę do tego, co naprawdę dzieje się po kliknięciu. Nie ukrywaj ważnych warunków ceny ani zasad, kto może skorzystać, za niejasnym przyciskiem.
+11134	Zanim przekażesz materiał dalej
+11135	Czy główny przekaz zgadza się z ofertą?
+11136	Czy docelowi odbiorcy znajdą następny krok?
+11137	Czy pismo, kontrast i odstępy są czytelne w prawdziwym rozmiarze?
+11138	Czy układ na telefon i układ na komputer są zrozumiałe?
+11139	Czy masz zapisane źródła obrazów, licencje na czcionki i podstawy swoich stwierdzeń?
+11140	Czy linki, daty, nazwy i warunki są poprawne?
+11141	Wskazówki o dostępności cyfrowej znajdziesz w W3C Web Accessibility Initiative (inicjatywa W3C na rzecz dostępności internetu). Zanim użyjesz czcionki lub obrazu w pracy, którą chcesz opublikować, sprawdź warunki licencji każdego z nich.
+11142	Powtórka z tygodnia 3
+11143	Masz za sobą ćwiczenia z hierarchii, typografii, koloru, ścieżek użytkownika i dopasowywania materiałów. W ramach małego projektu tożsamości marki stwórz oryginalny pomysł na logo, małą paletę, system pisma i trzy powiązane materiały. Dodaj krótkie uzasadnienie swoich wyborów i ocenę dostępności cyfrowej. W uzasadnieniu połącz wybory z odbiorcami i celem: „Działanie ma wysoki kontrast, bo to główny następny krok” jest mocniejsze niż „Ten kolor fajnie wygląda”.
+11144	Zanim prześlesz pracę, poproś kogoś, żeby patrzył na nią przez pięć sekund i powiedział, do czego według niego służy. Potraktuj tę odpowiedź jako jedną z opinii. Popraw wszystko, co utrudnia zrozumienie oferty albo działania.
+11145	Zaprojektuj wygląd swojej marki, a potem użyj go w trzech materiałach marketingowych.
+11146	Czas:¦około 3 do 5 godzin. Możesz rozłożyć pracę na kilka dni.
+11147	Zrób te siedem rzeczy:
+11148	Pomysł na logo.¦Pokaż je w kolorze, w jednym kolorze i w bardzo małym rozmiarze.
+11149	Paleta kolorów.¦Podaj kod każdego koloru i to, do czego służy. Sprawdź, czy tekst łatwo przeczytać na jego tle (lektura pokazuje, jak sprawdzić kontrast).
+11150	Czcionki.¦Wybierz jedną do nagłówków i jedną do zwykłego tekstu, po jednej zapasowej dla każdej, i zapisz, skąd pochodzą.
+11151	Krótka księga marki.¦Zasady używania logo, odstępów, zdjęć i głosu marki.
+11152	Trzy projekty:¦reklama do mediów społecznościowych, plakat i e-mail.
+11153	Szkic strony docelowej (wireframe, czyli szkielet strony).¦Pokaż, jak wygląda na telefonie i który przycisk ludzie powinni kliknąć.
+11154	Wyjaśnienie na 300 do 500 słów.¦Napisz, skąd twoje wybory, i pokaż jedną rzecz przed poprawką i po niej.
+11155	Zacznij od dwóch wstępnych szkiców i wybierz ten, który pasuje do twojej strategii marki.
+11156	Jeśli możesz, poproś kogoś, żeby wypróbował twój projekt i powiedział, co było niejasne. Zapisz wprowadzone zmiany.
+11157	Używaj własnych zdjęć albo darmowych, których wolno ci używać. Każdy zmyślony cytat klienta oznacz jako zmyślony.
+11158	Pomogą ci Studio tożsamości marki (Brand Identity Studio) i Studio projektowania reklam (Advertisement Design Studio) w laboratoriach marketingu.
+11159	Pasuje do marki (20 punktów):¦wygląd pasuje do twoich odbiorców i osobowości marki
+11160	System wizualny (25 punktów):¦jasne zasady dotyczące logo, czcionek, kolorów i odstępów
+11161	Trzy projekty (25 punktów):¦skończone, czytelne, każdy z jasnym następnym krokiem
+11162	Łatwość użycia (20 punktów):¦kontrast sprawdzony, działa na telefonie i przetestowane
+11163	Proces (10 punktów):¦oryginalna praca, źródła zdjęć i ślady wprowadzonych ulepszeń
+11164	Ten quiz sprawdza najważniejsze myśli z tygodnia 3.
+11165	Na plakacie logo jest ogromne, a data wydarzenia maleńka. Co poprawić najpierw?
+11166	Liczbę ozdobnych kształtów
+11167	Tylko nazwę eksportowanego pliku
+11168	Tylko misję marki
+11169	Hierarchię informacji
+11170	Hierarchia powinna stawiać na pierwszym miejscu informacje, których czytelnik potrzebuje do zadania.
+11171	Dobrze. Hierarchia powinna stawiać na pierwszym miejscu informacje, których czytelnik potrzebuje do zadania.
+11172	Przeczytaj wyjaśnienie: Hierarchia powinna stawiać na pierwszym miejscu informacje, których czytelnik potrzebuje do zadania.
+11173	Podpis stoi blisko swojego obrazu. Jaka to zasada?
+11174	Atrybucja
+11175	Ograniczona dostępność
+11176	Bliskość pokazuje, które elementy należą do siebie.
+11177	Dobrze. Bliskość pokazuje, które elementy należą do siebie.
+11178	Przeczytaj wyjaśnienie: Bliskość pokazuje, które elementy należą do siebie.
+11179	Co przede wszystkim wzmacniają wspólne krawędzie w układzie?
+11180	Kotwiczenie ceny
+11181	Wyrównanie
+11182	Pomiar kapitału marki
+11183	Wyrównanie tworzy widoczne powiązania i spójną strukturę.
+11184	Dobrze. Wyrównanie tworzy widoczne powiązania i spójną strukturę.
+11185	Przeczytaj wyjaśnienie: Wyrównanie tworzy widoczne powiązania i spójną strukturę.
+11186	Jaką praktyczną rolę ma pusta przestrzeń?
+11187	Oddziela grupy i sprawia, że informacje są jaśniejsze
+11188	Wypełnia każde nieużywane miejsce
+11189	Zmniejsza cały tekst
+11190	Gwarantuje wrażenie luksusu
+11191	Przestrzeń pomaga w grupowaniu, hierarchii i wygodnym czytaniu.
+11192	Dobrze. Przestrzeń pomaga w grupowaniu, hierarchii i wygodnym czytaniu.
+11193	Przeczytaj wyjaśnienie: Przestrzeń pomaga w grupowaniu, hierarchii i wygodnym czytaniu.
+11194	Po co powtarzać mały zestaw stylów pisma i odstępów?
+11195	Żeby treść nigdy się nie zmieniała
+11196	Żeby udowodnić wzrost konwersji
+11197	Żeby nie musieć testować czytelności
+11198	Żeby elementy miały przewidywalne role wizualne
+11199	Spójne wzory ułatwiają zrozumienie, a jednocześnie pozwalają na przemyślane zmiany.
+11200	Dobrze. Spójne wzory ułatwiają zrozumienie, a jednocześnie pozwalają na przemyślane zmiany.
+11201	Przeczytaj wyjaśnienie: Spójne wzory ułatwiają zrozumienie, a jednocześnie pozwalają na przemyślane zmiany.
+11202	Które zdanie o czcionkach szeryfowych (serif) i bezszeryfowych (sans-serif) jest najtrafniejsze?
+11203	Szeryfowe zawsze wygrywają
+11204	Wybór czcionki nigdy nie ma znaczenia
+11205	Czytelność zależy od rozmiaru, odstępów, wyświetlania i sytuacji, a także od rodzaju kroju
+11206	Bezszeryfowe zawsze wygrywają
+11207	Sam rodzaj kroju pisma nie decyduje o czytelności w każdej sytuacji.
+11208	Dobrze. Sam rodzaj kroju pisma nie decyduje o czytelności w każdej sytuacji.
+11209	Przeczytaj wyjaśnienie: Sam rodzaj kroju pisma nie decyduje o czytelności w każdej sytuacji.
+11210	Która para czcionek jest najbardziej przemyślana?
+11211	Czcionka bez informacji o licencji
+11212	Osobne role dla nagłówków i tekstu oraz czytelne próbki
+11213	Dwie prawie identyczne czcionki wybrane losowo
+11214	Sześć ozdobnych czcionek w każdym akapicie
+11215	Para czcionek jest przydatna, gdy role są jasno podzielone, a czcionki sprawdzone na prawdziwej treści.
+11216	Dobrze. Para czcionek jest przydatna, gdy role są jasno podzielone, a czcionki sprawdzone na prawdziwej treści.
+11217	Przeczytaj wyjaśnienie: Para czcionek jest przydatna, gdy role są jasno podzielone, a czcionki sprawdzone na prawdziwej treści.
+11218	Błąd pokazuje tylko czerwona ramka. Czego brakuje?
+11219	Oznaczenia innego niż kolor, na przykład jasnego tekstu o błędzie
+11220	Kolejnego ozdobnego koloru
+11221	Hasła reklamowego
+11222	Ludzie muszą móc rozpoznać stan bez polegania na samym kolorze.
+11223	Dobrze. Ludzie muszą móc rozpoznać stan bez polegania na samym kolorze.
+11224	Przeczytaj wyjaśnienie: Ludzie muszą móc rozpoznać stan bez polegania na samym kolorze.
+11225	Co sprawia, że wybór koloru tekstu jest dobry?
+11226	To, że sama paleta ładnie wygląda
+11227	To, że akcent jest modny
+11228	Stwierdzenie, że wszyscy użytkownicy kochają niebieski
+11229	Zmierzony kontrast używanej pary kolorów tekstu i tła
+11230	Dostępność cyfrową ocenia się w prawdziwym użyciu, a nie na osobnych próbkach kolorów.
+11231	Dobrze. Dostępność cyfrową ocenia się w prawdziwym użyciu, a nie na osobnych próbkach kolorów.
+11232	Przeczytaj wyjaśnienie: Dostępność cyfrową ocenia się w prawdziwym użyciu, a nie na osobnych próbkach kolorów.
+11233	Co przede wszystkim powinien ustalać szkielet strony?
+11234	Zyskowność kampanii
+11235	Gotowy znak towarowy
+11236	Ważność treści i przebieg działań użytkownika
+11237	Ostateczny retusz zdjęć
+11238	Szkielety stron pomagają przetestować strukturę i zadania przed szczegółowym ozdabianiem.
+11239	Dobrze. Szkielety stron pomagają przetestować strukturę i zadania przed szczegółowym ozdabianiem.
+11240	Przeczytaj wyjaśnienie: Szkielety stron pomagają przetestować strukturę i zadania przed szczegółowym ozdabianiem.
+11241	Która nazwa w menu jest najjaśniejsza dla kogoś, kto sprawdza koszt naprawy?
+11242	Przyszłość
+11243	Ceny napraw
+11244	Ekosystem rozwiązań
+11245	Odkryj możliwości
+11246	Używaj języka związanego z zadaniem, zgodnego z tym, czego szukają użytkownicy.
+11247	Dobrze. Używaj języka związanego z zadaniem, zgodnego z tym, czego szukają użytkownicy.
+11248	Przeczytaj wyjaśnienie: Używaj języka związanego z zadaniem, zgodnego z tym, czego szukają użytkownicy.
+11249	Czego wymaga podejście „najpierw telefon” (mobile-first)?
+11250	Ustalenia najważniejszych treści i tego, jak układ dopasowuje się do ekranu
+11251	Ukrycia wszystkich warunków na telefonach
+11252	Zmniejszenia zrzutu ekranu z komputera
+11253	Ignorowania dużych ekranów
+11254	To podejście zaczyna od ograniczeń, ale zachowuje najważniejsze informacje.
+11255	Dobrze. To podejście zaczyna od ograniczeń, ale zachowuje najważniejsze informacje.
+11256	Przeczytaj wyjaśnienie: To podejście zaczyna od ograniczeń, ale zachowuje najważniejsze informacje.
+11257	Który element nadaje się do wykonania działania?
+11258	Ozdobny obraz bez etykiety
+11259	Tekst, który wygląda na klikalny, ale nie można go wybrać klawiaturą
+11260	Kolorowy blok bez nazwy dla czytników ekranu
+11261	Prawdziwy przycisk (semantyczny), na którym widać, że jest aktywny
+11262	Elementy semantyczne (o znaczeniu zapisanym w kodzie) działają z klawiaturą i technologiami wspomagającymi.
+11263	Dobrze. Elementy semantyczne (o znaczeniu zapisanym w kodzie) działają z klawiaturą i technologiami wspomagającymi.
+11264	Przeczytaj wyjaśnienie: Elementy semantyczne (o znaczeniu zapisanym w kodzie) działają z klawiaturą i technologiami wspomagającymi.
+11265	Co osoba prowadząca test użyteczności powinna zrobić najpierw?
+11266	Zapytać tylko, czy to ładnie wygląda
+11267	Obiecać, że to łatwe
+11268	Dać zadanie i obserwować bez wyjaśniania interfejsu
+11269	Wyjaśnić każdy przycisk przed zadaniem
+11270	Obserwacja pokazuje trudności w zadaniu, które ukryłyby podpowiedzi.
+11271	Dobrze. Obserwacja pokazuje trudności w zadaniu, które ukryłyby podpowiedzi.
+11272	Przeczytaj wyjaśnienie: Obserwacja pokazuje trudności w zadaniu, które ukryłyby podpowiedzi.
+11273	Po co dopasowywać materiał do formatu, w którym się pojawi?
+11274	Plakaty nigdy nie potrzebują działania
+11275	Warunki czytania, rozmiar i zadanie zależą od miejsca
+11276	Ten sam zrzut ekranu zawsze wystarczy
+11277	Spójność marki wymaga wszędzie identycznych układów
+11278	Spójny system zachowuje strategię, a hierarchię i treść dopasowuje do miejsca.
+11279	Dobrze. Spójny system zachowuje strategię, a hierarchię i treść dopasowuje do miejsca.
+11280	Przeczytaj wyjaśnienie: Spójny system zachowuje strategię, a hierarchię i treść dopasowuje do miejsca.
+11281	Użyj tych fiszek Quizlet, aby powtórzyć materiał z tygodnia 3.
+11282	Docieraj do odbiorców i angażuj ich dzięki przydatnym treściom, spójnym kanałom, jasnym tekstom i odpowiedzialnej reklamie. W środku: cztery lekcje, studium przypadku o starcie kampanii, warsztat z kalendarzem, ćwiczeniowy test A/B i materiały.
+11283	4.1 · Kanały marketingowe
+11284	Wybieraj kanały według odbiorców i zadania
+11285	Przewodnik w obrazkach · Wybierz kanał do zadania
+11286	1 · Odkryj¦Przydatny post w mediach społecznościowych¦→
+11287	2 · Oceń¦Wyszukiwarka lub strona z porównaniem¦→
+11288	3 · Działaj¦Strona docelowa z jednym celem¦→
+11289	4 · Wróć¦E-mail do osób, które się na to zgodziły
+11290	Spróbuj:¦Wybierz kanał dla nowych odbiorców i wyjaśnij, do czego służy.
+11291	Po tej lekcji będziesz umieć porównać kilka kanałów marketingowych, wyjaśnić, jakie zadanie może spełniać każdy z nich, i wybrać mały zestaw pasujący do konkretnych odbiorców. Przeznacz około 25 minut na czytanie i 20 minut na planowanie.
+11292	Zanim wybierzesz kanał, zacznij od ludzi, do których chcesz dotrzeć. Potem dopasuj kanał do następnego kroku, który mają zrobić.
+11293	Mała firma, która mówi „musimy być na każdej platformie”, zwykle próbuje rozwiązać prawdziwy problem: ludzie nie znajdują jej oferty. Ale gdy mały zespół chce być wszędzie, może nie dać rady. Każde konto dostaje wtedy jeden post zrobiony w pośpiechu i nic więcej. Lepsze pytanie brzmi: gdzie odbiorcy już szukają i co pomogłoby im zrobić następny krok?
+11294	Co jest kanałem?
+11295	Kanał marketingowy (marketing channel) to droga, którą ludzie odkrywają ofertę, oceniają ją lub dostają o niej informacje. Wyszukiwarka, e-mail, media społecznościowe, wydarzenia, partnerstwa, druk i płatne reklamy to kanały. Kanał to nie cała strategia. „Publikuj w mediach społecznościowych” nie mówi, dla kogo jest post, co ma przekazać, dokąd prowadzić i po czym poznasz, czy pomógł.
+11296	Kanały mają też różne zadania. Ktoś, kto nigdy nie słyszał o lokalnym serwisie, może potrzebować przydatnego poradnika o usuwaniu usterek. Ktoś, kto porównuje serwisy, może chcieć jasnej wyceny, adresu i czasu realizacji. Dotychczasowy klient może chcieć przypomnienia o sezonowym przeglądzie. Właściwy przekaz zależy od sytuacji danej osoby.
+11297	Zasięg organiczny i płatny
+11298	Marketing organiczny (organic marketing) ma zdobywać uwagę dzięki przydatnym treściom, relacjom, poleceniom lub wyszukiwarkom, a nie przez płacenie za każde wyświetlenie. „Organiczny” nie znaczy darmowy. Ktoś nadal poświęca czas na tworzenie i aktualizowanie treści oraz odpowiadanie na pytania. Dotarcie do ludzi może potrwać i nie ma gwarancji, że ktoś zobaczy post lub stronę.
+11299	Płatna reklama (paid advertising) kupuje miejsce, na przykład na stronie wyników wyszukiwania albo w mediach społecznościowych. Płacenie może pomóc dotrzeć do określonej grupy lub przetestować konkretną ofertę, ale zasięg nie gwarantuje zainteresowania ani sprzedaży. Reklama nadal potrzebuje trafnego przekazu, wiarygodnej strony, do której prowadzi, i sposobu mierzenia tego, co się stało. Ustal budżet, na którego utratę możesz sobie pozwolić podczas nauki. Nie traktuj kilku kliknięć jako dowodu, że kampania działa.
+11300	Wyszukiwarka i przydatne treści
+11301	SEO (search engine optimization, optymalizacja pod wyszukiwarki) pomaga wyszukiwarkom zrozumieć stronę, a ludziom znaleźć przydatne odpowiedzi. Zacznij od pytania, co dana osoba próbuje zrobić lub czego chce się dowiedzieć. Serwis może odpowiedzieć na pytanie „Skąd mam wiedzieć, czy hamulce w rowerze wymagają naprawy?” jasnymi, oryginalnymi wskazówkami i uczciwie wyjaśnić, kiedy iść do mechanika.
+11302	Używaj tytułów stron i nagłówków, które opisują treść. Pisz prostym językiem, twórz linki, które coś mówią, i zadbaj o to, żeby strona działała na telefonach i z technologiami wspomagającymi. Nie upychaj na stronie powtarzanych słów kluczowych i nie kupuj linków, żeby manipulować pozycją w wynikach. Wyszukiwarki się zmieniają, więc zanim zastosujesz porady techniczne na działającej stronie, sprawdź oficjalną dokumentację wyszukiwarki. Nikt nie może obiecać konkretnej pozycji tylko dzięki powtarzaniu jakiegoś zwrotu.
+11303	E-mail, media społecznościowe i partnerstwa
+11304	E-mail może być przydatny, gdy ludzie sami wybrali, że chcą dostawać wiadomości. Powiedz im, co i jak często będziesz wysyłać, i ułatw rezygnację z subskrypcji. Wiadomość powinna dawać powód, żeby ją otworzyć, i jeden jasny następny krok. Skrzynka pełna wiadomości „chcemy tylko o sobie przypomnieć” jest ignorowana.
+11305	Platformy społecznościowe mogą pomóc w odkrywaniu, rozmowie albo pokazaniu, jak coś działa. Ważni są odbiorcy i format: krótki film zza kulis może pasować do jednej grupy, a wyraźne zdjęcie i szczegóły wydarzenia mogą lepiej działać w ogłoszeniu klubu szkolnego. Algorytmy i funkcje platform się zmieniają, więc nie opieraj całego planu na tym, że jedna funkcja będzie popularna zawsze.
+11306	Partnerstwa mogą połączyć projekt z zaufaną grupą, lokalnym wydarzeniem, klubem szkolnym albo twórcą, którego odbiorcy mają prawdziwy powód, żeby się zainteresować. Sprawdź, czy takie połączenie ma sens i czy każda współpraca za pieniądze lub prezenty jest jasno ujawniona. Duża liczba obserwujących sama w sobie nie pokazuje, że odbiorcy są z okolicy, są zainteresowani albo zaufają przekazowi.
+11307	Wybierz zestaw kanałów, który naprawdę dasz radę prowadzić
+11308	Porównaj możliwe kanały, zadając te same pytania: Czy są dowody, że odbiorcy używają tego kanału albo mu ufają? Którą część ścieżki klienta może wspierać? Jakich treści wymaga i kto może je zrobić? Ile będzie kosztować pieniędzy i czasu? Dokąd trafia osoba, która zobaczy przekaz? Jaki wynik możesz zmierzyć, nie obiecując za dużo?
+11309	W przypadku serwisu rowerowego przydatna strona z poradami może wspierać odkrywanie, jasna strona z wyceną może pomagać w porównywaniu, a współpraca ze szkołą może przedstawić serwis rowerzystom z okolicy. Szeroka płatna reklama może nie być pierwszym wyborem, jeśli serwis nie może obsłużyć klientów spoza dzielnicy. Mały, dobrze prowadzony zestaw często przydaje się bardziej niż sześć milczących kont.
+11310	Spróbuj: wybierz i odrzuć kanały
+11311	Wybierz dla swojego projektu dwa kanały i odrzuć dwa inne. Przy każdym wybranym zapisz odbiorców, zadanie kanału, możliwy przekaz, to, co odbiorcy powinni zrobić dalej, i jedną miarę do śledzenia. Przy każdym odrzuconym wyjaśnij, dlaczego teraz nie pasuje. Może odbiorców tam nie ma, może brakuje ci czasu na ten format, a może ludzie trafialiby na stronę, która nie jest gotowa. Potraktuj te powody jako plan, do którego wrócisz, a nie zasady na zawsze.
+11312	Zespół mówi: „Będziemy publikować trzy razy w tygodniu, bo wszyscy są na Instagramie”. Czego brakuje? Zespół nadal potrzebuje dowodów dotyczących swoich odbiorców, przydatnego przekazu, jasnego miejsca, do którego prowadzą posty, czasu na tworzenie i odpowiadanie oraz sposobu sprawdzenia, czy posty pomagają osiągnąć cel.
+11313	Wybierz kanał do zadania
+11314	Odkryj: przydatne treści w mediach społecznościowych
+11315	Oceń: wyszukiwarka lub strona z porównaniem
+11316	Działaj: strona docelowa
+11317	Wróć: e-mail do osób, które się na to zgodziły
+11318	Ludzie już szukają naprawy roweru tego samego dnia. Który kanał może odpowiedzieć na tę potrzebę?
+11319	Przydatna strona dla lokalnych wyszukiwań może odpowiedzieć na to zapytanie: podać adresy, wolne terminy i jasny następny krok.
+11320	Płomyk, maskotka Ignite, szkicuje w studiu projekt obok próbek kolorów i makiet.
+11321	4.2 · Marketing treści
+11322	Publikuj przydatną serię, a nie pojedyncze posty
+11323	Przewodnik w obrazkach · Zaplanuj pomocną treść
+11324	1 · Pytanie¦O co pytają odbiorcy?¦→
+11325	2 · Odpowiedź¦Daj przydatne wyjaśnienie¦→
+11326	3 · Format¦Wybierz poradnik lub krótki film¦→
+11327	4 · Działanie¦Zaproponuj pasujący następny krok
+11328	Spróbuj:¦Zaplanuj 30-sekundowe wyjaśnienie na jedno pytanie klienta.
+11329	Po tej lekcji będziesz umieć¦wybrać kilka tematów treści, połączyć pomysły z pytaniami odbiorców i ułożyć realny, krótki kalendarz. Przeznacz około 25 minut na czytanie i 25 minut na planowanie.
+11330	Łatwo potraktować kalendarz treści jak tabelkę do zapełnienia: post w poniedziałek, rolka w środę, cytat w piątek. Ale ludzie nie potrzebują, żeby marka publikowała coś tylko dlatego, że jest wtorek. Przydatna treść odpowiada na pytanie, coś wyjaśnia albo pomaga komuś podjąć decyzję. Zanim zaplanujesz format, zapytaj, co odbiorcy naprawdę próbują ustalić.
+11331	Filary treści to tematy, a nie hasła
+11332	Marketing treści (content marketing)¦to tworzenie i udostępnianie materiałów, które pomagają określonej grupie odbiorców i wspierają prawdziwy cel firmy lub projektu.¦Filar treści (content pillar)¦to powracający temat związany z tym, co jest ważne dla odbiorców i o czym organizacja może mówić wiarygodnie. Lokalny serwis rowerowy może mieć trzy filary: podstawowa pielęgnacja roweru, zrozumienie częstych problemów i podejmowanie decyzji o naprawie.
+11333	Z każdego filaru może powstać więcej niż jeden format. Podstawowa pielęgnacja to na przykład lista kontrolna do sprawdzania ciśnienia w oponach, krótki film o czyszczeniu łańcucha albo proste przypomnienie, żeby przynieść rower, gdy problem przekracza umiejętności rowerzysty. Format się zmienia, ale temat nadal łączy się z prawdziwym pytaniem. Opowiadanie historii (storytelling) może sprawić, że materiał zapada w pamięć, ale nie zmienia stwierdzenia bez dowodów w prawdę. Sprawdzaj fakty i jasno zaznaczaj, kiedy porada jest ogólna i nie zastępuje przeglądu u specjalisty.
+11334	Zaplanuj serię wokół pytań klienta
+11335	Ludzie mogą najpierw zauważyć problem, potem porównać możliwe rozwiązania, a na końcu zdecydować, dokąd pójść. Treści mogą pomóc na każdym etapie. Na przykład:
+11336	Odkrywanie:¦„Dlaczego łańcuch w moim rowerze ciągle przeskakuje?” Wyjaśnij prostym językiem kilka częstych przyczyn.
+11337	Ocena:¦„Naprawić ten rower czy kupić nowy?” Podaj uczciwy zestaw rzeczy do rozważenia, w tym koszt i bezpieczeństwo.
+11338	Działanie:¦„Jak wygląda wycena naprawy?” Pokaż kroki, informacje potrzebne serwisowi i to, jak klient może zadać pytania.
+11339	Te materiały powinny do siebie pasować, ale każdy ma też być zrozumiały osobno. Jeśli zamieniasz długi poradnik w kilka krótkich postów, nie wycinaj warunku ani zastrzeżenia, które zmienia sens porady. Gdy potrzeba więcej kontekstu, dodaj link do pełnego wyjaśnienia.
+11340	Ułóż kalendarz, z którego naprawdę da się korzystać
+11341	Kalendarz pomaga zorganizować pracę. Nie jest obietnicą, że coś pojawi się codziennie. Wpisz datę, pytanie odbiorców, filar, format, główną myśl, kanał, następny krok, osobę odpowiedzialną i stan pracy. Dodaj czas na pisanie, sprawdzanie, zgody na zdjęcia, napisy lub opisy tekstowe i odpowiedzi. Jeśli po publikacji nikt nie zajmuje się postem, pytania mogą zostać bez odpowiedzi.
+11342	Dla małego zespołu trzy przemyślane materiały w tygodniu mogą być bardziej realne niż codzienne publikowanie. Zostaw miejsce na opóźnione sprawdzanie, nowe pytanie klienta albo temat, który wymaga lepszych dowodów. Przydatny kalendarz godzi potrzeby odbiorców z możliwościami zespołu. Jeśli coś jest w nim tylko po to, żeby zapełnić puste miejsce, połącz to z prawdziwym pytaniem albo usuń.
+11343	Zaangażowanie to wskazówka, a nie ocena sama w sobie
+11344	Komentarze, zapisania, udostępnienia i odpowiedzi mogą pokazać, że ludzie są zainteresowani, zdezorientowani albo reagują na konkretny przykład. Czytaj je w kontekście. Post może mieć dużo komentarzy, bo wprowadza w błąd albo dzieli ludzi. To nie znaczy, że zbudował zaufanie. Szukaj powtarzających się pytań i odpowiadaj na nie dokładnie. Wykorzystaj to, czego się dowiesz, żeby ulepszać kolejne treści.
+11345	Pamiętaj o prywatności. Nie proś ludzi, żeby podawali w publicznych komentarzach numery telefonu, informacje o zdrowiu, adresy lub inne dane osobowe. Jeśli pytanie wymaga prywatnych szczegółów, powiedz, jak skontaktować się z organizacją przez odpowiedni kanał. Nie obiecuj pomocy, której nie możesz udzielić.
+11346	Spróbuj: zrób plan na siedem dni
+11347	Wybierz projekt i zapisz trzy filary treści oparte na potrzebach odbiorców. Ułóż siedmiodniowy kalendarz z co najmniej trzema materiałami, w tym jednym edukacyjnym. Przy każdym zapisz, na jakie pytanie odpowiada, jaki ma format, gdzie się pojawi, jaki jest następny krok i kto go przygotuje. Dodaj jedną miarę, która pasuje do celu, na przykład to, czy ludzie docierają do instrukcji wyceny, zamiast po prostu liczyć polubienia.
+11348	Sprawdź, czy plan jest różnorodny i czy nie ma w nim za dużo pracy. Czy trzy razy powtarzasz tę samą zachętę do zakupu? Czy przed postem promocyjnym jest pomocna odpowiedź? Czy da się wszystko zrobić i sprawdzić na czas? Jeśli nie, zmniejsz liczbę materiałów albo uprość formaty.
+11349	Zespół ma pusty wtorek i wpisuje „opublikować losowe zdjęcie produktu”. O co powinien najpierw zapytać? Co odbiorcy mogą chcieć wiedzieć, który filar treści pasuje i jaki przydatny następny krok wspierałby ten post? Jeśli nie ma dobrej odpowiedzi, zespół może zostawić wtorek pusty.
+11350	Zamień jeden pomysł w serię
+11351	Wybierz pytanie klienta
+11352	Przygotuj przydatną odpowiedź
+11353	Dopasuj ją do dwóch formatów
+11354	Zaplanuj publikację i sprawdź efekty
+11355	Zamień pytanie „ile trwa naprawa?” w dwa materiały.
+11356	Opublikuj krótką listę kontrolną i dokładniejszy poradnik o wycenie. Oba powinny wyjaśniać, od czego zależy czas realizacji.
+11357	4.3 · Reklama cyfrowa
+11358	Połącz cel, odbiorców, kreację reklamową i pomiar
+11359	Przewodnik w obrazkach · Przykładowe wyniki reklam · kliknięcia
+11360	Reklama A
+11361	80 kliknięć
+11362	Reklama B
+11363	55 kliknięć
+11364	Spróbuj:¦Którą reklamę zbadasz najpierw? Jakich danych o konwersji i kosztach brakuje?
+11365	Po tej lekcji będziesz umieć¦ustalić cel kampanii, wybrać właściwych odbiorców, zaplanować mały test i ostrożnie odczytać jego wyniki. Przeznacz około 30 minut na czytanie i 30 minut na przerobienie przykładu.
+11366	Kampania reklamowa to coś więcej niż grafika i budżet. Odbiorcy, przekaz, strona, do której prowadzi reklama, i miara powinny służyć temu samemu celowi. Jeśli reklama obiecuje bezpłatną wycenę, a strona docelowa dopiero po kliknięciu pokazuje obowiązkową opłatę, kampania złamała tę obietnicę. Jeśli celem są kwalifikowane zapytania o naprawę, sama duża liczba kliknięć nie wystarczy.
+11367	Wybierz jeden główny cel
+11368	Zacznij od wyniku, którego naprawdę chcesz: więcej ludzi wie, że usługa istnieje, więcej wizyt właściwych lokalnych odbiorców, więcej próśb o wycenę albo więcej dokończonych rezerwacji. Wybierz jeden główny wynik. Możesz też śledzić wskaźniki pomocnicze, ale oznacz je jako pomocnicze. Wyświetlenia (impressions) mogą pokazać, że reklama się pojawiła. Nie dowodzą, że ludzie ją zrozumieli albo coś kupili.
+11369	Zanim zaczniesz, określ, co dokładnie liczysz. Czy „prośba o wycenę” oznacza, że ktoś otworzył formularz, wypełnił go, czy podał dość informacji, żeby serwis mógł odpowiedzieć? Jeśli definicja zmieni się w połowie, trudno będzie porównać wyniki. Miara ma być na tyle prosta, żeby zespół mógł ją dokładnie zbierać.
+11370	Dopasuj odbiorców i kreację reklamową
+11371	Używaj tylko potrzebnych i dozwolonych informacji o odbiorcach, na przykład miejsca zamieszkania przy usłudze osiedlowej albo zainteresowania konkretnym wydarzeniem. Nie kieruj reklam na podstawie wrażliwych danych osobowych i nie zakładaj niczego o ludziach na podstawie ich tożsamości. Zapytaj, w jakiej sytuacji jest dana osoba i jakie informacje mogą jej pomóc.
+11372	Kreacja reklamowa (creative) obejmuje obraz lub film, nagłówek, tekst uzupełniający i działanie. Dobra reklama sprawia, że oferta jest zrozumiała, i zapowiada to, co naprawdę jest na stronie, do której prowadzi. Na przykład „Zobacz wycenę naprawy przed rezerwacją” powinno prowadzić do strony, która rzeczywiście wyjaśnia, jak działa wycena i jakie są opłaty. Stwierdzenia mają być konkretne i możliwe do udowodnienia. Nie używaj fałszywych opinii i nie sugeruj wyników, których nikt nie sprawdził.
+11373	Rozpisz lejek i budżet
+11374	Prosta droga w kampanii może wyglądać tak: ludzie widzą reklamę, część klika, część czyta stronę docelową, a część wykonuje docelowe działanie. Na każdym kroku ludzie mogą odpadać z innego powodu. Jeśli wielu widzi reklamę, ale niewielu klika, przekaz może wydawać się nie dla nich. Jeśli ludzie klikają, ale opuszczają stronę, może być niejasna albo oferta się nie zgadza. Jeśli zaczynają formularz, ale go nie kończą, problemem może być formularz lub jego wymagania. To możliwe wyjaśnienia do sprawdzenia, a nie automatyczne wnioski.
+11375	Na potrzeby kursu użyj budżetu na niby. Nie trzeba wydawać prawdziwych pieniędzy na reklamę. Jeśli później zaplanujesz prawdziwą kampanię, oprócz mediów uwzględnij koszt produkcji i czasu pracy, ustal limit, na który zespół może sobie pozwolić, i sprawdź, czy plan jest zgodny z zasadami dotyczącymi odbiorców i platformy.
+11376	Przeprowadź uczciwy test A/B
+11377	Test A/B porównuje dwie wersje w podobnych warunkach. Gdy platforma na to pozwala, przydziel ludzi do wersji losowo, żeby jedna grupa nie różniła się stale od drugiej. Zmieniaj naraz jeden ważny element, na przykład nagłówek. Wtedy masz większą szansę zrozumieć, co mogło wpłynąć na różnicę. Ofertę, odbiorców, stronę docelową i czas zostaw możliwie podobne.
+11378	Zanim spojrzysz na wyniki, zapisz główną miarę, jak długo potrwa test albo jaka zasada zakończy test i jak duża różnica będzie miała znaczenie. W małych próbach wyniki mogą mocno skakać. Jeśli ciągle zaglądasz do wyników i kończysz test, gdy tylko jedna wersja wydaje się lepsza, możesz dostać mylącego „zwycięzcę”. Jeśli dowodów jest za mało, powiedz to. Można zdecydować, że trzeba zebrać więcej danych albo przeprowadzić lepszy test.
+11379	Współczynnik klikalności (CTR, click-through rate) to liczba kliknięć podzielona przez liczbę wyświetleń. Może pokazać, czy reklama przyciągnęła uwagę, ale najczęściej klikana reklama może sprowadzać ludzi, do których oferta nie pasuje. Wybierz wskaźnik zgodny z celem kampanii.
+11380	Przykład krok po kroku
+11381	Te liczby są zmyślone i służą tylko do ćwiczenia obliczeń. Wersja A wyświetla się 5,000 razy, dostaje 100 kliknięć i 8 próśb o wycenę. Wersja B wyświetla się 5,000 razy, dostaje 150 kliknięć i 6 próśb o wycenę.
+11382	CTR wersji A to 100 ÷ 5,000 = 2%. Jej odsetek próśb wśród kliknięć to 8 ÷ 100 = 8%.
+11383	CTR wersji B to 150 ÷ 5,000 = 3%. Jej odsetek próśb wśród kliknięć to 6 ÷ 150 = 4%.
+11384	Wersja B zdobyła więcej kliknięć, ale w tym małym przykładzie wersja A przyniosła więcej próśb. To nie dowodzi, że A jest lepsza w każdej sytuacji. Próba jest mała i nie wiemy, czy prośby były tak samo wartościowe. Pierwsze pytanie brzmi: co kampania miała osiągnąć? Jeśli chodziło o prośby, same kliknięcia byłyby złym powodem, żeby ogłosić B zwycięzcą.
+11385	Spróbuj: zrób plan testu
+11386	Napisz jednostronicowy plan zmyślonej kampanii. Podaj cel, uzasadnienie wyboru odbiorców, jeden pomysł na reklamę, obietnicę strony docelowej, limit budżetu na niby, główny wskaźnik i jeden wskaźnik pomocniczy. Potem opisz dwie wersje, które różnią się jedną ważną rzeczą. Napisz, przy jakim wyniku zostawisz obecną wersję, poprawisz ją albo zbierzesz więcej dowodów. Dodaj jedno ryzyko lub ograniczenie swojej interpretacji.
+11387	Kampania zdobywa więcej kliknięć, ale mniej dokończonych próśb o rezerwację. Czy to automatycznie sukces? Nie. Sprawdź pierwotny cel i jakość wykonanych działań. Więcej kliknięć niewiele znaczy, jeśli nie pomagają ludziom wykonać docelowego zadania.
+11388	Odczytaj lejek reklamy
+11389	Wyświetlenia pokazują, ile razy pojawiła się reklama
+11390	Kliknięcia pokazują reakcję
+11391	Zapytania pokazują działanie
+11392	Kwalifikowane zapytania pokazują dopasowanie
+11393	Reklama B ma więcej kliknięć, ale mniej kwalifikowanych zapytań. Który wynik odpowiada na cel kampanii?
+11394	Użyj kwalifikowanych zapytań, jeśli to one są celem. Sprawdź, dlaczego B przyciąga kliknięcia, które się nie kwalifikują.
+11395	4.4 · Pisanie tekstów reklamowych i konwersja
+11396	Niech następny krok będzie jasny i wart zrobienia
+11397	Przewodnik w obrazkach · Tekst, który wyjaśnia następny krok
+11398	Niejasne¦„Najlepsze doświadczenie na świecie. Kliknij tutaj”.
+11399	Konkretne¦„Zarezerwuj lunch za $7 do odbioru blisko sali zajęć”.
+11400	Spróbuj:¦Napisz niejasne zdanie od nowa dla konkretnych odbiorców, nie obiecując wyników, których nie możesz udowodnić.
+11401	Po tej lekcji będziesz umieć¦napisać przydatny nagłówek, jasno wyjaśnić ofertę i wybrać etykietę działania, która mówi ludziom, co się stanie. Przeznacz około 25 minut na czytanie i 25 minut na przepisanie krótkiego przykładu.
+11402	Dobry tekst reklamowy to nie tylko „tekst, który sprzedaje”. Pomaga człowiekowi ustalić, czy oferta jest dla niego, co obejmuje i co zrobić dalej. To ważne bez względu na to, czy następnym krokiem jest zakup, rezerwacja, pobranie pliku, czy po prostu dalsze czytanie. Jeśli tekst zdobywa kliknięcie, bo ktoś się pogubił, to nie zadziałał.
+11403	Zacznij od pytania, które ma w głowie czytelnik
+11404	Zanim zaczniesz pisać, wyobraź sobie osobę, która zobaczy przekaz. Nad czym może się zastanawiać? Co już wie? Co może ją powstrzymać? Osiedlowy sklep rowerowy może mówić do kogoś, kto słyszy dziwny dźwięk, ale nie wie, czy to coś poważnego. Przydatna odpowiedź to niekoniecznie „Zarezerwuj teraz!”. Może nią być jasne wyjaśnienie, co obejmuje podstawowy przegląd, ile trwa i ile kosztuje.
+11405	Używaj znanych słów. Zamień wewnętrzne nazwy i żargon na słowa, których używają klienci. Jeśli termin techniczny jest konieczny, krótko go wyjaśnij. Długie ciągi rzeczowników, takie jak „rozwiązanie optymalizacji doświadczenia pozyskiwania klienta”, niepotrzebnie męczą czytelnika.
+11406	Pisz nagłówki, które naprawdę coś obiecują
+11407	Nagłówek powinien jasno pokazywać temat albo korzyść, a reszta strony powinna spełniać tę obietnicę. „Dowiedz się, ile może kosztować naprawa roweru, zanim ją zarezerwujesz” jest konkretne. „Odmień każdą jazdę w jednej chwili” brzmi efektownie, ale niejasno. Przydatny nagłówek nie musi brzmieć jak hasło reklamowe. Ma pomóc właściwej osobie zdecydować, czy czytać dalej.
+11408	Wypróbuj kilka różnych podejść: jeden nagłówek może nazywać problem, drugi praktyczną korzyść, a trzeci opisywać, jak działa usługa. Potem porównaj każdy z faktami. Nie obiecuj „najniższej ceny”, jeśli nie możesz tego udowodnić i na bieżąco sprawdzać. Nie przedstawiaj małego ryzyka jak nagłego wypadku tylko po to, żeby wywołać presję.
+11409	Podaj szczegóły w pomocnej kolejności
+11410	Prosta strona może odpowiadać na te pytania po kolei:
+11411	Czym jest ta oferta?
+11412	Dla kogo jest i w czym może pomóc?
+11413	Co obejmuje, a czego nie?
+11414	Jaki dowód lub szczegół pomoże mi jej zaufać?
+11415	Co mam zrobić dalej i co będzie potem?
+11416	Kolejność można zmienić, żeby pasowała do odbiorców. Ktoś, kto szuka ceny, może potrzebować informacji o wycenie już na początku. Osoba, która dopiero poznaje problem, może najpierw potrzebować wyjaśnienia. Ważne warunki powinny być blisko stwierdzenia lub działania, którego dotyczą, a nie ukryte w stopce.
+11417	Niech działania będą konkretne
+11418	Tak zwane¦wezwanie do działania¦(CTA, call to action) zachęca do zrobienia następnego kroku. Dopasuj etykietę do działania: „Zobacz wolne terminy”, „Poproś o wycenę” albo „Pobierz listę kontrolną przeglądu”. „Kontynuuj” i „Dowiedz się więcej” czasem wystarczą, ale niewiele mówią o tym, co będzie dalej.
+11419	Wyjaśnij każde ważne zobowiązanie. Jeśli przycisk uruchamia płatną subskrypcję, powiedz to, zanim ktoś go wybierze. Jeśli prośba nie gwarantuje rezerwacji, napisz to jasno. Unikaj fałszywych odliczań, z góry zaznaczonych dodatków, mylących przycisków „tak/nie” i opcji odmowy, którą celowo trudno zauważyć. Presja i zamieszanie mogą wywołać działanie, ale niszczą zaufanie.
+11420	Niech reklamy, e-maile i strony do siebie pasują
+11421	Temat e-maila powinien zgadzać się z prawdziwą treścią wiadomości. Nie sugeruj, że czyjeś konto jest zagrożone, że napisał znajomy albo że zdarzyło się coś nagłego, jeśli to nieprawda. Pierwsze zdanie powinno rozwijać myśl z tematu, a link powinien prowadzić do tego, co obiecuje wiadomość.
+11422	To samo dotyczy sytuacji, gdy ktoś przychodzi z reklamy lub posta. Jeśli reklama mówi „Bezpłatny przegląd bezpieczeństwa w tę sobotę”, strona powinna pokazywać, co obejmuje przegląd i jakie są warunki. Jeśli odwiedzający trafi na coś niezwiązanego, musi się zastanawiać, czy jest we właściwym miejscu.
+11423	Popraw tekst, żeby był jasny i dostępny
+11424	Przeczytaj tekst na głos. Jeśli brakuje ci tchu, w zdaniu może być za dużo naraz. Podziel długie akapity, używaj nagłówków, które coś mówią, i pisz linki zrozumiałe także bez reszty zdania. Najważniejsze szczegóły podaj jako tekst, zamiast umieszczać wszystko w obrazku. Zadbaj o to, żeby działanie dało się rozpoznać bez polegania na samym kolorze.
+11425	Poproś kogoś znajomego lub z rodziny, aby przez kilka sekund popatrzył na tekst, a potem własnymi słowami wyjaśnił, czym jest oferta i co by się stało po wybraniu głównego przycisku. Nie podpowiadaj odpowiedzi. Jeśli ta osoba źle zrozumie, popraw słowa lub ich miejsce, zamiast dodawać głośniejszy wykrzyknik.
+11426	Spróbuj: przepisz słaby początek strony docelowej
+11427	Zacznij od tego zmyślonego szkicu: „NAJLEPSZA NAPRAWA ROWERÓW NA ŚWIECIE!!! Kliknij teraz i odblokuj swoją jazdę!!! Oferta ograniczona czasowo!!!”. Napisz go od nowa dla kogoś, kto chce wiedzieć, czy serwis naprawi luźny hamulec. Dodaj jasny nagłówek, jedno lub dwa zdania o tym, co serwis może sprawdzić, jeden potrzebny praktyczny szczegół i konkretne następne działanie. Obietnice mają być uczciwe: nie wymyślaj cen, godzin, ocen ani gwarancji. Potem napisz temat e-maila, który dokładnie zapowiada tę samą ofertę.

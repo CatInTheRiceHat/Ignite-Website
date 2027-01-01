@@ -1,0 +1,4 @@
+c33g 11943-11951: the case study table label "Search" exists only as huba line 149, translated "Cerca" (the button). In the table it should read "Ricerca", the word used in the text.
+c33g 12056: "stated incremental teaching assumption" is spelled out in plain words (the contribution is assumed to come entirely from the advertising).
+videoa 18084, 18086, 18133, 18221: books carry their published Italian titles (from memory, not looked up), with the English title in brackets.
+videoa: the 4 "NUMBERS DIFFER" notes come from the English titles kept in brackets.

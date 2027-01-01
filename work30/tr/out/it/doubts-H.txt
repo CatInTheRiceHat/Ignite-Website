@@ -1,0 +1,3 @@
+proximity: tradotto "Vicinanza (proximity)" come in c33d.
+Time "4 p.m.": "le 4 del pomeriggio".
+c33a 9794: il programma Amazon e reso con "Iscriviti e risparmia" (Subscribe & Save), nome non verificato sul sito.

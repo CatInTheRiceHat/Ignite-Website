@@ -1,0 +1,5 @@
+c33g, c33h: "trial" (software trial) = glossary "Test"; "test" of an idea is also "Test". Where both meet (case study, budget activity, assignment) the second one is "Experiment" or "ausprobieren". Table heads 11946 "Tests", 11947 "Qualifizierte Tests"; first use says "Tests (trials)".
+Terms not in the glossary: impressions = Impressionen (as in c33a, c33e); reach = Reichweite; contribution = Deckungsbeitrag; attribution window = Zuordnungszeitraum; testimonial = Kundenstimme; asset = Werbematerial; voice = Markenstimme (as in c33a); primary metric = Hauptkennzahl; pilot = Probelauf.
+12056: "stated incremental teaching assumption" is spelled out: we assume the whole amount came in addition because of the ads.
+12376: the source says "Include all..."; number stays $800.
+videoa: book titles use the published German titles with the English in brackets (18084, 18086, 18133, 18221). "Atomic Habits" is published in German as "Die 1%-Methode", so 18086 has one extra number.

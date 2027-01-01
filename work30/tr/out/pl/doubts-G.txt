@@ -1,0 +1,4 @@
+9117, 9266: answer choices reused by several quiz questions, so they are infinitives ("Od razu sprzedać wszystko").
+15435: "I feel ignored" uses masculine form (speaker not stated).
+17595, 17664, 17767: 9 PM etc. kept as in English (rule 5).
+17975: CPA = "Koszt pozyskania", as in c33f.

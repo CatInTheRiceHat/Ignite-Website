@@ -1,0 +1,4 @@
+slidesa 14366: the pun "net = what's left in your net" does not work in Italian; written as "what stays in your hand".
+slidesc 15590: the stage names rhyme only in English, so the line says so and gives the English names.
+slidesc 15936/15961: "I will" goal = verb in the future tense ("Farò", "Chiederò"), as in docsa.
+slidesc 15982: source repeats the end of 15981; translated the same way.

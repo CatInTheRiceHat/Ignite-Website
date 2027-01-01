@@ -1,0 +1,10 @@
+The English of c22a-c22c is garbled in many places; the clear meaning was translated.
+6697: "fallen by 50%" does not match 20 and 14 items. Numbers kept; "6 items were not recognised" given as "the difference is 6".
+6795: numbers were swapped in the English (predicted 40 for a 30 minute period, error +10, "work took 60"). Given as predicted 30, worked 40, 60 on the clock, error +10.
+6810: "4 minutes of disruption between 5.30 and 5.39" given as a disruption from 5.30 to 5.39 that ends 4 minutes after the work period, which matches the answer in 6811 (24 minutes of work, 6 of break).
+6976: English says the estimate was 4 minutes less than observed on Monday; the table shows the work was 4 minutes shorter than estimated. Table followed.
+6978: preparation times 12 and 6 minutes: matched to without / with a folder, as in the table.
+7156, 7219, 7266: stray "38002-1)" left from a broken web address was dropped.
+6815-6816, 6626: fragments of sentences, translated as fragments.
+6629: two questions run together in the English; 6630 repeats the second.
+6912-6945: some questions seem to have two right answers (two versions mixed); translated as they are.

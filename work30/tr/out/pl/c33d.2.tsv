@@ -1,0 +1,135 @@
+10969	Zacznij od człowieka i jego zadania. Klient lokalnego serwisu może chcieć sprawdzić, czy jego telefon da się naprawić, poznać szacunkową cenę, wybrać, czy sam przyniesie telefon, czy ktoś go odbierze, i dowiedzieć się, kiedy naprawa będzie gotowa. Pytanie projektowe nie brzmi: „Co zrobi wrażenie?”. Brzmi: „Co ta osoba musi teraz wiedzieć albo zrobić?”.
+10970	Rozrysuj drogę, zanim zaczniesz ją ozdabiać
+10971	¦Ścieżka użytkownika (user flow)¦to kolejne kroki, które ktoś wykonuje, aby skończyć zadanie. Może być bardzo prosta:
+10972	Wybierz urządzenie.
+10973	Opisz problem.
+10974	Zobacz szacunkową cenę i czas naprawy.
+10975	Wybierz, jak dostarczysz urządzenie.
+10976	Otrzymaj potwierdzenie i sposób sprawdzania stanu naprawy.
+10977	Teraz poszukaj miejsc, w których ktoś może utknąć. Czy klient musi znać cenę, zanim poda adres e-mail? Co, jeśli jego modelu nie ma na liście? Czy może wrócić i zmienić odpowiedź? Ścieżka pokazuje te pytania, gdy zmiany są jeszcze tanie. Daje też zespołowi coś konkretnego do omówienia zamiast sporów, czy strona „wygląda nowocześnie”.
+10978	Uporządkuj informacje słowami klienta
+10979	Architektura informacji (information architecture)¦to sposób, w jaki treści są pogrupowane, nazwane i połączone. Używaj nazw, które ludzie już rozumieją. „Ceny napraw” łatwiej wyłapać wzrokiem niż „Ekosystem rozwiązań”. „Sprawdź swoją naprawę” mówi prościej niż „Doświadczenie po zakupie”. Jeśli klienci nie mogą zgadnąć, co kryje się w menu, muszą się zatrzymać i zastanawiać.
+10980	Zanim dopracujesz menu, zapisz pytania, które zadają klienci. Możesz pogrupować te pytania, a potem zapytać kilka osób, gdzie szukałyby każdej odpowiedzi. To małe sprawdzenie, a nie dowód, że każdy klient zachowa się tak samo. I tak przyda się bardziej niż wybieranie nazw tylko dlatego, że brzmią sprytnie.
+10981	Naszkicuj szkielet strony
+10982	¦Szkielet strony (wireframe)¦to wstępny plan ekranu. Pokazuje, co gdzie się znajduje i co się dzieje, gdy ktoś wykona jakieś działanie. Nie potrzebuje kolorów, dopracowanych zdjęć ani idealnych czcionek. Dla strony z wyceną naprawy możesz naszkicować: krótki nagłówek, wybór urządzenia, pole na opis problemu, widoczny przycisk „Zobacz wycenę” i notatkę wyjaśniającą, co będzie dalej.
+10983	Najważniejsze informacje trzymaj blisko zadania. Daj każdej stronie jeden jasny następny krok. Jeśli potrzebujesz ostrzeżenia, warunku ceny albo zasady, kto może skorzystać, umieść je tam, gdzie człowiek dokonuje danego wyboru, a nie na samym dole, gdzie łatwo je przeoczyć.
+10984	Projektuj dla różnych ekranów i możliwości
+10985	Projekt responsywny (responsive design) dopasowuje się do dostępnego miejsca. Na telefonie kolumny mogą układać się jedna pod drugą, menu może się zwijać, a przyciski muszą być na tyle duże, żeby wygodnie w nie stuknąć. Na szerszym ekranie powiązane informacje mogą stać obok siebie. Ustal, co się zmienia przy każdym rozmiarze, i sprawdź, czy nie znika nic ważnego.
+10986	O dostępności cyfrowej (accessibility) pomyśl już w pierwszym szkicu. Używaj nagłówków w logicznej kolejności, daj polom formularza widoczne etykiety, pisz linki tak, żeby było wiadomo, dokąd prowadzą, a do działań używaj prawdziwych przycisków. Sprawdź, czy po stronie da się poruszać klawiaturą i czy widać, który element jest aktywny. Dodaj do ważnych obrazów opisy tekstowe i nie polegaj na samym kolorze, by wyjaśnić sukces albo błąd. Jasne, dostępne rozwiązania zwykle pomagają wszystkim, zwłaszcza gdy ktoś się spieszy albo korzysta z małego ekranu.
+10987	Testuj zadanie, a nie to, jak dobrze umiesz je wyjaśnić
+10988	Poproś kogoś o wykonanie realnego zadania, na przykład: „Sprawdź, ile może kosztować naprawa twojego telefonu, i zacznij składać zgłoszenie”. Daj tej osobie ekran i pozwól jej działać bez podpowiedzi. Obserwuj, gdzie się zatrzymuje, co klika i czego się spodziewa. Jeśli zapyta, co znaczy jakaś etykieta, zapisz to. Jeśli pójdzie inną drogą, niż się spodziewasz, zapytaj, czego szukała.
+10989	W pierwszej rundzie przetestuj projekt z kilkoma osobami i szukaj przeszkód, które się powtarzają. To pomaga zauważyć problemy. Nie mówi dokładnie, jakiemu procentowi wszystkich klientów by się udało. Najpierw napraw to, co blokuje zadanie, a potem przetestuj jeszcze raz. Dobry test często odkrywa coś, czego zespół projektowy już nie zauważa, bo wszyscy wiedzą, jak działa ekran.
+10990	Spróbuj: naszkicuj ścieżkę rezerwacji
+10991	Wybierz znaną ci usługę: umówienie się do fryzjera, zapis do klubu szkolnego albo odbiór jedzenia. Zapisz cel osoby, a potem wypisz kroki, które musi wykonać. Naszkicuj jeden ekran dla najtrudniejszego kroku. Zaznacz główne działanie, informacje, których człowiek potrzebuje przed działaniem, i jeden możliwy błąd lub pytanie. Pokaż szkic komuś znajomemu lub z rodziny i poproś, żeby na głos opowiedział, co by zrobił. Na tej podstawie popraw jedną niejasną część.
+10992	Prototyp wygląda na dopracowany, ale osoba testująca nie wie, który przycisk zapisuje jej zgłoszenie naprawy. Nad czym pracować dalej? Wyjaśnij działanie i ścieżkę, a potem przetestuj je ponownie. Dodanie cieni albo ozdobnej grafiki nie usunie tej niepewności.
+10993	Od potrzeby użytkownika do wygodnego interfejsu
+10994	Określ zadanie
+10995	Naszkicuj najkrótszą drogę
+10996	Zbuduj szkielet strony
+10997	Obserwuj, jak ktoś próbuje
+10998	Ktoś waha się przed kliknięciem przycisku „Kontynuuj”. Jaką jedną zmianę możesz przetestować?
+10999	Wypróbuj etykietę, która mówi, co będzie dalej, na przykład „Zobacz opcje odbioru”.
+11000	3.4 · Projektowanie materiałów marketingowych
+11001	Dopasuj jeden przekaz do różnych miejsc
+11002	Przewodnik w obrazkach · Dopasuj jeden przekaz do dwóch formatów
+11003	Plakat¦Duży nagłówek, data i miejsce czytelne z daleka.
+11004	Karta na telefon¦Krótki nagłówek, zwięzłe szczegóły i jedno widoczne działanie.
+11005	Spróbuj:¦Naszkicuj oba formaty, używając tych samych ról pisma i kolorów.
+11006	W tej lekcji:¦weźmiesz jedną ofertę i dopasujesz ją do strony docelowej, posta w mediach społecznościowych, plakatu, e-maila i prezentacji. Zaplanuj około 25 minut na czytanie i kolejne 30 minut na naszkicowanie lub zbudowanie pierwszej wersji.
+11007	Wyobraź sobie osiedlowy sklep rowerowy, który oferuje bezpłatny 10-minutowy przegląd bezpieczeństwa. Oferta jest ta sama, ale odbiorcy mogą ją zobaczyć w różnych miejscach: na plakacie przy szkolnych stojakach na rowery, w poście na Instagramie, w reklamie w wyszukiwarce albo na stronie sklepu. Każda wersja ma wyglądać, jakby należała do tej samej firmy, ale każda musi też działać w swoim miejscu. Kopiowanie wszędzie dokładnie tego samego układu zwykle się nie sprawdza.
+11008	Zacznij od przekazu, a nie od pustej strony
+11009	Zanim otworzysz aplikację do projektowania, zapisz pięć rzeczy: dla kogo to jest, gdzie ta osoba to zobaczy, jaką jedną rzecz ma zapamiętać, jaki dowód lub szczegół czyni ofertę wiarygodną i co ma zrobić dalej. Dla przeglądu roweru główny przekaz może brzmieć: „Wykryj drobne usterki roweru przed następną jazdą”. Dodatkowe szczegóły to na przykład zakres przeglądu, adres sklepu i ograniczenia oferty. Działanie to może być „Zarezerwuj bezpłatny przegląd” albo „Wpadnij w tę sobotę”, zależnie od tego, jak oferta naprawdę działa.
+11010	Obietnice mają być uczciwe i konkretne. Jeśli sklep sprawdza hamulce i ciśnienie w oponach, napisz to. Nie obiecuj pełnego przeglądu, jeśli klienci go nie dostają. Gdy brakuje miejsca, usuń mniej ważny szczegół, zanim zmniejszysz główny przekaz do maleńkich liter.
+11011	Strona docelowa musi odpowiadać na prawdziwe pytania
+11012	Strona docelowa (landing page) to często miejsce, do którego ktoś trafia po kliknięciu reklamy lub linku. Powinno być na niej łatwo zobaczyć, że oferta zgadza się z tym, czego ta osoba się spodziewała. Przydatna kolejność to: jasny nagłówek, krótkie wyjaśnienie, co obejmuje oferta, kto może z niej skorzystać, praktyczne szczegóły, dowód, że firma naprawdę istnieje, i widoczny następny krok.
+11013	W przypadku bezpłatnego przeglądu roweru nagłówek „Szybkie sprawdzenie hamulców i opon przed następną jazdą” jaśniej mówi, czego się spodziewać, niż „Wjedź w najlepsze życie”. Strona może wyjaśniać, że przegląd trwa około 10 minut, podawać adres i godziny otwarcia sklepu oraz pokazywać, jak zrobić rezerwację. Ograniczenia, takie jak dostępność terminów czy rodzaje rowerów objęte ofertą, umieść blisko przycisku rezerwacji. „Dowiedz się więcej” jest niejasne. „Zarezerwuj 10-minutowy przegląd” mówi ludziom, co będzie dalej.
+11014	Posty w mediach społecznościowych, plakaty i reklamy
+11015	Ludzie często tylko przebiegają je wzrokiem, więc od razu pokaż, czym jest oferta i dla kogo. Na plakacie jest więcej miejsca na datę, adres i krótkie wyjaśnienie, bo ktoś może stać obok. Post pojawia się wśród wielu innych, więc jego pierwszy obraz i pierwsze zdanie muszą jasno pokazać temat. W małej reklamie może się zmieścić tylko krótka korzyść i działanie. Użyj mniej słów, ale zostaw dość informacji, żeby oferta nie wprowadzała w błąd.
+11016	Sprawdź tekst w takim rozmiarze, w jakim ludzie naprawdę go zobaczą. Powiększenie na komputerze nie powie ci, czy ktoś przeczyta tekst na telefonie, przewijając posty. Trzymaj ważne treści z dala od krawędzi, gdzie platforma może je przyciąć albo zasłonić przyciskami. Wymiary i zasady platform mogą się zmieniać, więc przygotowując prawdziwą kampanię, sprawdź aktualne wymagania.
+11017	E-mail i prezentacje
+11018	E-mail powinien być zrozumiały także wtedy, gdy obrazy się nie załadują. Najważniejsze słowa, czyli ofertę, datę, miejsce, warunki i działanie, podaj jako prawdziwy tekst, a nie tylko wewnątrz obrazka. Użyj tematu, który opisuje wiadomość, i linku, który mówi, dokąd prowadzi. „Zobacz terminy przeglądów rowerów” podpowiada więcej niż „Kliknij tutaj”.
+11019	Slajdy mają inne zadanie. Czasem wspierają osobę, która mówi, a czasem prezentacja musi być zrozumiała sama, gdy ktoś ją tylko czyta. Zdecyduj o tym, zanim zaczniesz projektować. Slajd powinien zwykle przekazywać jedną myśl i wspierać ją krótkim przykładem, obrazem lub wykresem. Jeśli zmniejszasz cały raport, żeby się zmieścił, podziel informacje albo przenieś szczegóły do notatek prelegenta. Podpisz wykresy, aby odbiorcy wiedzieli, co mierzą liczby i skąd pochodzą.
+11020	Zachowaj rodzinne podobieństwo
+11021	Spójność oznacza używanie rozpoznawalnych rozwiązań w całej kampanii: tego samego logo, małego zestawu kolorów, stylów tekstu, sposobu pokazywania zdjęć i stylu wypowiedzi. Nie oznacza, że każdy format ma identyczne odstępy i tekst. Plakat może zaczynać się od daty i miejsca, a strona docelowa może dokładniej wyjaśniać, co obejmuje przegląd. Oba nadal mogą wyglądać jak ten sam sklep.
+11022	Zacznij od księgi marki, a potem sprawdź, czy dany wybór działa w konkretnym miejscu. Kolor, który świetnie wygląda na ciemnym tle, może sprawić, że mały tekst na bieli będzie trudny do czytania. Sprytny nagłówek może pasować do stylu marki, ale klienci mogą po nim nie wiedzieć, co jest w ofercie. Dopasuj projekt, ale zachowaj rozpoznawalną tożsamość.
+11023	Co sprawdzić przed udostępnieniem
+11024	Przeczytaj każdą linijkę w normalnym rozmiarze. Porównaj pisownię, nazwy, daty, ceny, linki i warunki z prawdziwą ofertą. Zadbaj o to, żeby główne działanie się wyróżniało i nie konkurowało z trzema innymi jaskrawymi elementami. Sprawdź kontrast, kadr zdjęcia i to, czy tekst da się czytać na telefonie. Używaj obrazów, które są twojego autorstwa, na które masz pozwolenie albo na które możesz legalnie uzyskać licencję. Nie zakładaj, że obraz znaleziony w wyszukiwarce można swobodnie publikować. Zachowaj kopię źródłową do edycji i wyeksportuj osobny plik do wybranego kanału. Zanim go udostępnisz, otwórz ten plik i sprawdź każdy link.
+11025	Spróbuj: jedna oferta, trzy formaty
+11026	Wybierz zmyśloną albo prawdziwą ofertę, którą rozumiesz. Przygotuj szybki plan posta w mediach społecznościowych, drukowanego plakatu i początku strony docelowej. Dla każdego zapisz odbiorców, główny przekaz, dodatkowy szczegół i działanie. Potem zmień układ i ilość tekstu, żeby pasowały do danego formatu. Poproś kogoś, kto nie zna twojego planu, aby patrzył przez pięć sekund i powiedział, czym jest oferta i co zrobiłby dalej. Jeśli odpowiedź różni się od twojego zamiaru, popraw przekaz albo hierarchię.
+11027	Twoja grafika do mediów społecznościowych wygląda na dopracowaną na laptopie, ale na telefonie ludzie nie mogą przeczytać oferty ani znaleźć działania. Co zmienić? Sprawdź projekt w prawdziwym rozmiarze wyświetlania, spraw, żeby ofertę i następny krok łatwiej było zauważyć, i usuń mniej ważne szczegóły, zamiast dalej zmniejszać tekst.
+11028	Jedna oferta, różne formaty
+11029	Reklama: zdobądź kliknięcie od właściwej osoby
+11030	Strona docelowa: wyjaśnij i udowodnij
+11031	E-mail: przypomnij o ofercie
+11032	Plakat: niech szczegóły będą widoczne na pierwszy rzut oka
+11033	Co powinno pozostać takie samo w reklamie i na jej stronie docelowej?
+11034	Główna oferta i obiecany rezultat. Ilość szczegółów dopasuj do miejsca.
+11035	Studium przypadku · Strona docelowa SaaS
+11036	Oceń stronę docelową jako narzędzie do podejmowania decyzji
+11037	Czas:¦około 45 minut.¦Co zrobisz:¦krótką analizę opartą na dowodach i wstępny szkic innego układu.
+11038	Strona docelowa ma pomóc komuś zdecydować, co zrobić. W tym studium przypadku sprawdzasz, jak dobrze odpowiada na pytania tej osoby. Nie zgadujesz, czy firma zarabia na tej stronie ani czy dany element projektu „konwertuje”. Możesz opisać to, co widzisz, i sprawdzić, czy zadanie łatwo wykonać. Ze zrzutu ekranu nie da się wywnioskować wyników firmy.
+11039	Wybierz stronę i opisz kontekst
+11040	Wybierz publiczną stronę docelową oprogramowania lub usługi, którą można obejrzeć bez logowania. Zapisz jej adres URL, datę oglądania, dla kogo twoim zdaniem jest i do jakiego głównego działania zachęca. To może być na przykład rozpoczęcie okresu próbnego, umówienie prezentacji albo porównanie planów. Oznacz swój domysł o odbiorcach jako hipotezę, chyba że sama strona jasno to mówi.
+11041	Zapisz, co ktoś, kto jest na stronie pierwszy raz, może chcieć wiedzieć, zanim coś zrobi. Przy aplikacji do zarządzania projektami to na przykład: Jaki problem rozwiązuje? Dla kogo jest? Ile kosztuje? Czy działa z narzędziami mojego zespołu? Czy mogę ją wypróbować przed zapłaceniem? Oglądając stronę, pamiętaj o odbiorcach i zadaniu.
+11042	Najpierw zbierz obserwacje, potem opinie
+11043	Zapisz nagłówek, wyjaśnienie tuż pod nim, główne działanie, ewentualne drugie działanie i kolejne części strony. Zanotuj, jakie dowody podaje strona, na przykład opis funkcji, zrzut ekranu produktu, cytat klienta albo szczegóły ceny. Jeśli widzisz stwierdzenie w stylu „zespoły kończą pracę dwa razy szybciej”, zanotuj, czy strona wyjaśnia, skąd pochodzi ta liczba. Nie uznawaj czegoś za sprawdzone tylko dlatego, że jest na dopracowanej stronie.
+11044	Rozdziel trzy rodzaje notatek:
+11045	Obserwacja:¦„Link do cen jest w górnym menu, a na głównym przycisku jest napis »Zacznij teraz«”.
+11046	Upodobanie:¦„Podoba mi się krótszy nagłówek”.
+11047	Hipoteza:¦„Nowa osoba na stronie może nie wiedzieć, czy darmowa opcja wymaga karty kredytowej”.
+11048	Dzięki temu podziałowi twoja analiza jest uczciwsza. Upodobanie może się przydać, ale nie dowodzi, że strona jest niejasna. Obserwacja to coś, co inna osoba może sprawdzić. Hipoteza to pytanie, które trzeba przetestować.
+11049	Obejrzyj stronę na kilka sposobów
+11050	Najpierw przejrzyj stronę od góry do dołu. Czy bez czytania każdego zdania wiadomo, co robi produkt i dla kogo jest? Czy jest jasny następny krok? Czy strona odpowiada na typowe pytania, zanim poprosi o dane osobowe? Zwróć uwagę na informacje, które są tylko w maleńkim tekście albo daleko pod działaniem, którego dotyczą.
+11051	Potem, jeśli pozwalają na to przeglądarka i urządzenie, zwęź okno albo użyj telefonu. Sprawdź, czy nagłówek nie łamie się dziwnie, czy główne działanie pozostaje widoczne i czy stronę da się czytać bez przewijania w bok. Jeśli można, powiększ tekst. Przechodź między linkami i przyciskami klawiaturą i zobacz, czy widać, który element jest aktywny, i czy kolejność jest logiczna. Spróbuj zrozumieć z samej etykiety, co robi każdy link. Jeśli jakaś funkcja jest niedostępna, zapisz to, zamiast udawać, że udało się ją przetestować.
+11052	Wypróbuj małe zadanie
+11053	Wybierz jedno realne zadanie, na przykład: „Sprawdź, czy ta usługa ma darmowy plan i jak ją wypróbować”. Poproś kogoś znajomego lub z rodziny, kto nie zna tej strony, o wykonanie zadania. Nie wskazuj przycisków i nie tłumacz słów używanych przez firmę. Zapisz, gdzie ta osoba zaczyna, czego próbuje, gdzie się zatrzymuje, czy kończy zadanie i czego, jak mówi, się spodziewała.
+11054	Notatki mają opisywać, a nie oceniać: „Ta osoba otworzyła »Materiały«, szukając cen” przyda się bardziej niż „Ta osoba źle sobie radziła ze stroną”. Próba jednej osoby może odkryć problem wart sprawdzenia, ale nie mówi, jak zachowa się każdy odwiedzający. Jeśli zadanie wymaga założenia konta albo wpisania prawdziwych danych, zatrzymaj się przed wysłaniem. Wystarczy obserwować publiczną stronę.
+11055	Zamień wnioski w konkretny nowy projekt
+11056	Wskaż najwyżej trzy miejsca, które utrudniają zadanie. Przy każdym podaj dowód i wyjaśnij, jak wpływa to na zadanie. Na przykład: „Strona prosi o rozpoczęcie okresu próbnego, zanim pokaże, co się dzieje po jego zakończeniu. Osoba testująca najpierw szukała warunków płatności. Warto przenieść warunki okresu próbnego obok przycisku”. To jaśniejsze niż „Strona powinna być prostsza”.
+11057	Naszkicuj inną wersję jednej części strony. Nie zmieniaj tego, co firma naprawdę mówi o produkcie, ale ułóż informacje tak, żeby odbiorcy rozumieli ofertę i następny krok. Używaj prostych etykiet. Ważne warunki umieść blisko działania. Potem zaproponuj kolejny test: jakie zadanie komuś dasz, co uznasz za sukces i co zapiszesz? Dobrą miarą sukcesu może być to, czy osoba znajdzie warunki płatności i poprawnie je wyjaśni, a nie to, czy powie, że podobają jej się twoje kolory.
+11058	Co przesłać
+11059	Adres URL strony, datę, docelowych odbiorców i prawdopodobne główne działanie.
+11060	Krótki spis: nagłówek, tekst uzupełniający, dowody, linki i główne części.
+11061	Trzy notatki z wyraźną etykietą: obserwacja, upodobanie albo hipoteza.
+11062	Notatki z jednej próby wykonania zadania, jeśli udało się ją przeprowadzić.
+11063	Szkic lub opis jednego ulepszenia oraz test, który przeprowadzisz jako następny.
+11064	Nie kopiuj do własnego projektu dokładnego układu ani grafik innej firmy. W tym studium przypadku ćwicz zauważanie decyzji i wyjaśnianie swojego rozumowania. Twoja wersja powinna być twoją własną pracą.
+11065	Refleksja
+11066	Która część twojej analizy opiera się na czymś, co widać bezpośrednio na stronie lub w teście? Która nadal jest domysłem? Nazywanie tej różnicy to umiejętność projektowa. Dzięki niej informacja zwrotna jest przydatna, a ty łatwiej decydujesz, co sprawdzić dalej.
+11067	Ćwiczenie · Napraw nieskuteczną reklamę
+11068	Oceń, popraw, porównaj
+11069	Czas:¦około 35 minut. Zrobisz celowo niejasną, zmyśloną reklamę, przeprojektujesz ją i poprosisz kogoś o porównanie obu wersji.
+11070	Trudno zauważyć problemy w projekcie, gdy oglądasz tylko dopracowane przykłady. W tym ćwiczeniu celowo stworzysz słabą wersję, żeby zobaczyć, co naprawia każda zmiana. Nie potrzebujesz programu graficznego. Wystarczy kartka, karteczki samoprzylepne albo prosty slajd.
+11071	Część 1: Zrób niejasną wersję
+11072	Wymyśl prostą ofertę, na przykład weekendowy przegląd rowerów, wydarzenie klubu szkolnego albo nowy smak koktajlu. Oferta ma być zmyślona, żeby można było swobodnie zmieniać szczegóły. Zrób wstępną reklamę, w której są wszystkie cztery problemy:
+11073	Dwa lub trzy nagłówki walczą o uwagę.
+11074	Ważny warunek albo data są bardzo małe lub trudne do znalezienia.
+11075	Działanie jest niejasne, na przykład „Start”, „Więcej” albo „Kliknij tutaj”.
+11076	Powiązane szczegóły są rozrzucone, a nie zgrupowane.
+11077	Nie używaj zdjęcia prawdziwej osoby ani obietnic, które ktoś mógłby wziąć za prawdziwą ofertę firmy. Jeśli udostępniasz szkic, podpisz go „reklama ćwiczeniowa”.
+11078	Część 2: Zapisz, co jest trudne
+11079	Zanim coś poprawisz, zapisz docelowych odbiorców, główną korzyść i działanie. Potem spójrz na szkic tak, jakby plan był ci zupełnie nieznany. Co najpierw przyciąga wzrok? Czy umiesz znaleźć datę lub warunki? Czy nagłówek i obraz wspierają tę samą myśl? Zapisz konkretny problem zamiast „to źle wygląda”. Na przykład: „Cenę promocyjną łatwo zobaczyć, ale data końca jest od niej oddalona, więc łatwo przeoczyć to ograniczenie”.
+11080	Część 3: Przeprojektuj z konkretnego powodu
+11081	Zrób drugą wersję. Wybierz jeden jasny nagłówek i jedno główne działanie. Dodatkowy szczegół umieść blisko stwierdzenia, które wyjaśnia. Odstępami pogrupuj powiązane elementy, wyrównaj je, żeby układ łatwiej było przejrzeć, i zadbaj o kontrast na tyle mocny, żeby wyróżnić najważniejsze informacje. Jeśli oferta ma warunek, niech będzie czytelny i blisko oferty. Sama zmiana koloru to nie strategia przeprojektowania. Wyjaśnij, jaki problem rozwiązuje ta zmiana.
+11082	Użyj pomysłów z wcześniejszych lekcji o projektowaniu: hierarchia mówi ludziom, gdzie patrzeć najpierw, kontrast pokazuje różnice, bliskość podpowiada, które szczegóły należą do siebie, a wyrównanie porządkuje stronę. Spróbuj zrobić nową wersję tak, żeby działała też w czerni i bieli. Jeśli projekt zależy od samego koloru, ważne informacje mogą zniknąć dla niektórych osób albo na wydruku.
+11083	Część 4: Porównaj wersje z pomocą innej osoby
+11084	Pokaż obie wersje komuś znajomemu lub z rodziny w losowej kolejności, każdą przez około pięć sekund. Zadaj trzy pytania: Dla kogo to jest? Jaka jest główna korzyść? Co ta osoba powinna zrobić dalej? Zapisz dokładne odpowiedzi, zanim wyjaśnisz reklamę. Potem zapytaj, jaki szczegół rzucił się w oczy jako pierwszy i co było trudno znaleźć.
+11085	To małe sprawdzenie na potrzeby nauki, a nie badanie naukowe ani dowód przyszłej sprzedaży. Chodzi o to, żeby znaleźć różnicę między twoim zamiarem a tym, co zrozumiała druga osoba. Jeśli jej odpowiedź jest niejasna, popraw najsłabszą część i zapytaj jeszcze raz.
+11086	Twoją pierwszą i poprawioną zmyśloną reklamę.
+11087	Docelowych odbiorców, korzyść i działanie.
+11088	Jedną obserwację z pięciosekundowego porównania.
+11089	Krótkie wyjaśnienie, jaka zasada projektowania stoi za twoją najważniejszą zmianą.
+11090	Jedną rzecz, którą warto sprawdzić z większą liczbą osób, gdyby to była prawdziwa kampania.
+11091	Która zmiana najszybciej pomogła drugiej osobie zrozumieć ofertę? Który szczegół trzeba było przenieść albo napisać od nowa, a nie tylko zmienić jego kolor? Pamiętaj o tym, gdy będziesz tworzyć materiały kampanii do własnego projektu.
+11092	Ćwiczenie · Wyzwanie: szkielet strony docelowej
+11093	Stwórz prototyp przydatnej ścieżki
+11094	Czas:¦około 45 minut.¦Cel:¦zamień pomysł na stronę docelową w prosty szkielet strony, który ktoś inny zrozumie i wypróbuje.
+11095	Wybierz prawdziwy projekt, nad którym pracujesz, albo wymyśl prostą ofertę, w której nic nie ryzykujesz, na przykład osiedlowe zajęcia plastyczne lub serwis rowerowy. Twój szkielet to plan strony, a nie gotowy projekt. Możesz użyć narzędzia do projektowania, połączonych linkami slajdów albo szkiców na papierze sfotografowanych po kolei. Najpierw skup się na informacjach i ścieżce.
+11096	Krok 1: Określ odwiedzającego i zadanie
+11097	Napisz jedno zdanie o tym, dla kogo jest strona, i jedno o tym, co ta osoba chce zrobić. Na przykład: „Uczeń, który pierwszy raz jest na stronie tego klubu korepetycji, chce znaleźć godzinę spotkania i się zapisać”. Na podstawie tego zadania zdecyduj, co powinno być na stronie. Jeśli jakaś część nie pomaga zrozumieć oferty ani zrobić następnego kroku, zastanów się, czy jest potrzebna.
+11098	Krok 2: Zbuduj podstawową stronę
+11099	Twoja pierwsza wersja powinna zawierać:
+11100	Nagłówek, który nazywa prawdziwą korzyść albo wyjaśnia ofertę.
+11101	Krótkie dodatkowe wyjaśnienie prostym językiem.
+11102	Jedno główne działanie z etykietą, która mówi, co się stanie.
+11103	Trzy krótkie punkty o wartości, każdy powiązany z prawdziwą cechą lub korzyścią.

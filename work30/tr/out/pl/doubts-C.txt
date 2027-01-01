@@ -1,0 +1,5 @@
+1. "Good" (line 10804, part c33c, Marketing) is stored once but is also the Economics Kahoot answer for a good vs. a service ("A slice of pizza is a..."). One Polish line cannot serve both: now "Dobra" (adjective), the Kahoot needs "Towar (good)". Other languages can have the same clash.
+2. 6091: the source "An¦unce bag of pretzels" is a broken "8-ounce" (the "8-o" became an emoticon; 6096 "surprise" looks like its alt text). The 8 ounces are restored in words: "Torebka precli waży 8 uncji i¦kosztuje $2.40", so the number check reports it.
+3. "wage" = "płaca godzinowa" (glossary) gives a hint in questions about hourly pay (5710, 17407, 17563).
+4. "bandwagon" = „wszyscy to mają” (glossary) gives a hint in 17544; the ad there is worded differently ("Każdy już to ma!").
+5. 17299 is slightly shortened in wording (not content) to stay within 120 characters.

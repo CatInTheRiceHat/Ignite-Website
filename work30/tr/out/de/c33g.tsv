@@ -1,0 +1,280 @@
+11854	Wähle KPIs, die zu einem Ziel passen
+11855	Eine¦wichtige Leistungskennzahl (key performance indicator, KPI)¦zeigt dir, ob du einem Ziel näher kommst. Beginne mit der Entscheidung oder Frage und wähle dann so wenige nützliche Kennzahlen wie möglich. Wenn das Ziel qualifizierte Buchungen sind, passen zum Beispiel diese KPIs: abgeschlossene Buchungen, Kosten pro abgeschlossener Buchung und der Anteil der Buchungen, die das Team auch bedienen kann. Impressionen (impressions) können beim Einordnen helfen, aber sie ersetzen keine abgeschlossenen Buchungen.
+11856	Ein¦Ausgangswert (baseline)¦ist ein früherer Wert oder ein Startwert, mit dem du vergleichst. Ein¦Zielwert (target)¦ist das Ergebnis, das du erreichen willst. Verwende beide nur, wenn es sie wirklich gibt und sie klar festgelegt sind. Erfinde keinen Ausgangswert oder Zielwert, nur damit ein Diagramm fertig aussieht. Wenn es noch keinen verlässlichen Vergleich gibt, zeig das aktuelle Ergebnis und schreib dazu, dass es die erste Messung ist.
+11857	Schreib auf, was jede Kennzahl bedeutet
+11858	Halte für jeden KPI fest: welches Ereignis gezählt wird, Zähler und Nenner, die Quelle, den Zeitraum, die Zeitzone, den Zuordnungszeitraum (attribution window) und was nicht mitgezählt wird. Wenn die Zahl aus einer Befragung oder Schätzung stammt, kennzeichne sie so. Wenn Daten fehlen, zeig das und behandle fehlende Einträge nicht als Null. In einem Bericht muss auch stehen, ob er alle Besuche zählt oder jede Person nur einmal.
+11859	Nimm gleich lange und ähnliche Zeiträume, wenn du Wochen oder Monate vergleichst. Eine Ferienwoche, eine Preisänderung, ein Update beim Tracking oder eine neue Quelle für Besuche kann die Zahlen verändern. Notiere solche Änderungen, damit niemand beim Lesen des Diagramms denkt, die Zeiträume wären genau gleich gewesen.
+11860	Wähle eine Darstellung, die zur Frage passt
+11861	Ein Liniendiagramm passt oft gut, wenn du einen Verlauf über die Zeit zeigst. Mit Balken kann man Kategorien oder Versionen vergleichen. Eine Tabelle kann besser sein, wenn es auf genaue Werte ankommt. Beschrifte Achsen und Einheiten, gib den Zeitraum an und schreib eine Bildunterschrift, wenn das Diagramm eine Erklärung braucht. Balkendiagramme müssen meistens bei Null beginnen. Wenn du die Achse abschneidest, kann ein kleiner Unterschied riesig aussehen.
+11862	Verlass dich nicht nur auf Farben, um Datenreihen zu unterscheiden. Beschrifte sie direkt oder nutze Muster, wo es hilft. Prüfe den Kontrast und achte darauf, dass man das Diagramm auch in Graustufen versteht. Lass 3D-Effekte weg, die nur zur Zierde da sind. Sei vorsichtig bei Diagrammen mit zwei Achsen: Zwei Linien, die sich auf verschiedenen Skalen gemeinsam bewegen, können verbunden wirken, auch wenn die Daten keinen Zusammenhang zeigen.
+11863	Ein Marketing-Trichter zeigt dir, wo du nachforschen solltest
+11864	Ein Marketing-Trichter (funnel) zeigt, wie viele Menschen bei jedem Schritt noch dabei sind, zum Beispiel: Impressionen, Klicks, Besuche der Landingpage, angefangene Formulare und abgeschlossene Anfragen. Gib auch die Rate von einer Stufe zur nächsten an, aber schreib dazu, wie du sie berechnet hast. Die Zahlen zeigen, wo Menschen abspringen. Sie erklären nicht automatisch, warum das passiert.
+11865	Wenn die Impressionen ähnlich bleiben, aber die Klicks sinken, kannst du prüfen, ob sich die Zielgruppe oder das Werbemittel geändert hat. Wenn die Klicks ähnlich bleiben, aber weniger Formulare ausgefüllt werden, schau dir die Seite, die verwendeten Geräte, die Ladezeit, Fehler im Formular und die Qualität der Besuche an. Dort kannst du suchen, aber das sind noch keine bestätigten Ursachen. Prüfe, ob das Tracking funktioniert, bevor du eine Neugestaltung empfiehlst.
+11866	Schreib einen Bericht, mit dem man etwas anfangen kann
+11867	Ein nützlicher Bericht sagt, was passiert ist, welche Belege es dafür gibt, was noch unsicher ist und was du empfiehlst. Zum Beispiel: „Die abgeschlossenen Anfragen sind diese Woche von 24 auf 17 gesunken. Auch auf dem Handy haben weniger Menschen das Formular bis zum Ende ausgefüllt, und das Formular wurde am Dienstag geändert. Ich empfehle, nach Fehlern auf dem Handy zu suchen, bevor wir die Werbeanzeige ändern.“ So kennt man beim Lesen den nächsten Schritt, und niemand tut so, als wäre die Ursache schon klar.
+11868	Trenne die Beschreibung von der Ursache. „Die Anfragen sind nach dem Update der Seite gesunken“ beschreibt die zeitliche Reihenfolge. „Das Update hat den Rückgang verursacht“ ist eine stärkere Aussage und braucht stärkere Belege. Gib an, wie groß die Stichprobe ist und welche Daten fehlen, und notiere, ob sich das Tracking geändert hat. Ein Screenshot von einem Diagramm ohne erklärte Kennzahlen lässt sich von anderen kaum überprüfen.
+11869	Probier es aus: Mach ein Dashboard auf einer Seite
+11870	Nimm die erfundene Kampagne aus Lektion 5.2. Erstelle drei KPIs, die zum Ziel der Kampagne passen, einen kleinen Marketing-Trichter mit Anzahlen und Raten pro Stufe, einen Hinweis zur Quelle und eine Empfehlung. Gib den Zeitraum an und lege fest, was als Conversion zählt. Nenne eine Einschränkung bei den Daten. Frag jemanden aus deiner Familie oder deinem Freundeskreis, bei welcher Entscheidung das Dashboard hilft. Wenn die Person das nicht sagen kann, lass überflüssige Kennzahlen weg oder schreib die Beschriftungen neu.
+11871	Ein Diagramm zeigt diese Woche mehr Klicks. Es zeigt aber nicht den Zeitraum, was als Klick zählt oder was sich an der Kampagne geändert hat. Kannst du daraus schließen, dass das Werbemittel besser geworden ist? Nein. Du brauchst einheitliche Definitionen, den Zusammenhang und vielleicht einen fairen Vergleich, bevor du das behauptest.
+11872	Ein Dashboard beginnt mit einer Entscheidung
+11873	Die Entscheidung festlegen
+11874	Einen wichtigsten KPI wählen
+11875	Den Verlauf oder Trichter zeigen
+11876	Die nächste Handlung aufschreiben
+11877	Die Klicks bleiben gleich, aber es werden weniger Formulare abgeschickt. Was sollte man mit dem Dashboard untersuchen können?
+11878	Zeig nach Gerät getrennt, wie viele Formulare angefangen und wie viele abgeschickt wurden. Prüfe, ob das Tracking oder eine Änderung am Formular den Rückgang erklärt.
+11879	5.4 · Wachstumsmarketing (Growth Marketing)
+11880	Wachstum heißt immer weiter lernen, nicht Tricks sammeln
+11881	Schaubild · Wähle ein Wachstumsexperiment
+11882	Kundengewinnung¦Teste eine klarere Botschaft auf der Landingpage mit neuen Besuchern.
+11883	Kundenbindung¦Frag Kunden, die wiederkommen, was den Service für sie wieder nützlich macht.
+11884	Probier es aus:¦Schreib eine Hypothese, eine Messgröße und eine Regel auf, wann du aufhörst.
+11885	Das kannst du am Ende dieser Lektion:¦aus Belegen eine Wachstumsidee machen, die man testen kann, ein sinnvolles Experiment wählen und unterscheiden, ob man Kunden gewinnt oder behält. Plane etwa 25 Minuten zum Lesen und 30 Minuten für die Übung ein.
+11886	Wachstumsmarketing schaut auf die ganze Kundenreise: Gewinnung (wie Menschen dich finden), Aktivierung (ob sie einen ersten nützlichen Moment erleben), Kundenbindung (ob sie wiederkommen oder bleiben), Weiterempfehlung (ob sie dich empfehlen) und Umsatz (ob sich der Service selbst tragen kann). Diese Phasen hängen zusammen. Mehr Werbung kann mehr Besucher bringen. Aber sie repariert keine verwirrende Anmeldung, keine verspätete Lieferung und kein Produkt, das das Problem nicht löst. Wenn Menschen kommen und wieder gehen, lautet die nützliche Frage: An welcher Stelle klappt es für sie nicht mehr?
+11887	Beginne mit einem echten Hinweis
+11888	Eine Wachstumsidee sollte mit etwas beginnen, das du beobachtet hast: einer Frage an den Support, einem Interview, einer Stelle, an der laut Messung viele abspringen, oder einem Verhalten, das sich bei Kunden wiederholt. Trenne den Beleg von deiner Erklärung dafür. „Neun von zwölf Personen haben gefragt, wann der Kostenvoranschlag für die Reparatur fertig ist“ ist ein Beleg. „Sie werden buchen, wenn wir einen Fortschrittsbalken einbauen“ ist eine Hypothese, die man testen muss. Das Erste hält fest, was passiert ist. Das Zweite ist eine mögliche Erklärung und Lösung.
+11889	Schreib die Hypothese so, dass sie sich auch als falsch herausstellen kann:¦Wegen [konkreter Beleg] glauben wir, dass [Änderung] für [Zielgruppe] [ein Hauptergebnis] verbessert und [Schutzkennzahl] dabei in einem akzeptablen Bereich bleibt.¦Zum Beispiel: „Mehrere Befragte sagen, dass sie zögern, eine Reparatur anzufragen, bevor sie den ungefähren Preis sehen. Deshalb könnte ein klar gekennzeichneter Beispielpreis zu mehr abgeschlossenen, qualifizierten Anfragen führen, ohne dass mehr Verwirrung über die endgültigen Kosten entsteht.“ Die Schutzkennzahl (guardrail) ist wichtig: Eine Änderung, die mehr Klicks bringt, aber falsche Erwartungen weckt, ist kein gutes Ergebnis.
+11890	Plane einen fairen Test
+11891	Entscheide vor dem Start, was als Erfolg zählt. Lege die Zielgruppe fest, das genaue Ereignis, das du zählst, den Vergleich, die Dauer des Tests und was du sonst noch beobachtest. Wenn du Überschrift, Preis, Seitenaufbau und Zielgruppe gleichzeitig änderst, weißt du nicht, welche Änderung gewirkt hat. Wenn die Zielgruppe und die Zahl der Besuche es zulassen, zeig vergleichbaren Menschen nach dem Zufallsprinzip verschiedene Versionen. Wenn ein solcher Test nicht praktisch ist, kannst du trotzdem etwas lernen: durch Interviews, einen kleinen Prototyp oder einen klar beschriebenen Vorher-nachher-Vergleich. Sag aber ehrlich, wo die Grenzen liegen.
+11892	Wähle eine Hauptkennzahl, die zum Ziel gehört. Nimm Schutzkennzahlen dazu, zum Beispiel Rückerstattungen, Beschwerden, Abmeldungen, Anfragen an den Support oder die Zeit, die ihr pro Kunde braucht. Eine Kennzahl kann besser werden, während das Erlebnis schlechter wird. Eine alarmierendere Überschrift kann zum Beispiel dazu führen, dass mehr Menschen das Formular anfangen, aber auch Menschen anlocken, die etwas erwarten, das der Service nicht bieten kann. Beobachte beides, bevor du entscheidest.
+11893	Lege eine Entscheidungsregel fest, bevor du die Ergebnisse siehst. Entscheide, wie groß eine Verbesserung sein muss, damit sie nützlich ist, welche Belege du brauchst und wann du aufhörst. Ist ein Ergebnis zu klein, um etwas auszumachen, lohnen sich die Kosten für die Änderung vielleicht nicht. Eine winzige Stichprobe kann durch Zufall stark schwanken. Behandle eine Handvoll Antworten also nicht als Beweis. Auch wenn du die statistische Signifikanz berechnen kannst, sagt sie dir nicht, ob die Änderung sinnvoll, fair oder bezahlbar ist. Wenn das Ergebnis unklar ist, nenne es nicht eindeutig und plane einen besseren Test, statt einen Erfolg zu behaupten.
+11894	Schau weiter als bis zum ersten Klick
+11895	Kundenbindung (retention) bedeutet, dass Kunden einen Service über einen festgelegten Zeitraum weiter nutzen oder mit euch verbunden bleiben. Sag immer, was „gebunden“ heißt und welchen Zeitraum du misst. Eine wöchentliche Lerngruppe zählt vielleicht alle, die in der nächsten Woche wiederkommen. Ein Service, den man nur zu einer Jahreszeit braucht, benötigt eher einen längeren Zeitraum. Eine Kohorte (cohort) fasst Menschen mit demselben Startpunkt zusammen, zum Beispiel dem Monat ihrer Anmeldung. Wenn du Kohorten vergleichst, siehst du vielleicht, ob neuere Kunden etwas anderes erleben. Prüfe aber zuerst, ob sich Preis, Zielgruppe, Jahreszeit oder Tracking geändert haben.
+11896	Weiterempfehlungen können helfen, wenn Menschen zufrieden sind und die Einladung zu ihnen passt. Ein klares Empfehlungsangebot erklärt jede Belohnung und ihre Bedingungen. Es sollte Kunden nicht drängen, Freunde einzuladen, und keine Anreize verstecken. Eine Wachstumsschleife (growth loop) ist ein Ablauf, der sich wiederholt: Wenn ein Kunde den Service nutzt, hilft das einer anderen Person, ihn zu entdecken oder etwas davon zu haben. Bei einem gemeinsamen Projekt lädt man zum Beispiel ganz natürlich ein Teammitglied ein. Das ist eine Möglichkeit, die du untersuchen kannst, und kein Beweis, dass jeder Kunde jemanden einlädt. Miss, ob die Schleife wirklich stattfindet und ob die eingeladene Person einen echten Nutzen hat.
+11897	Setz Prioritäten, ohne so zu tun, als könntest du die Zukunft vorhersagen
+11898	Wenn ein Team mehr Ideen als Zeit hat, vergleicht bei jeder Idee die mögliche Wirkung, wie sicher die Belege sind, den Aufwand und das Risiko. Eine einfache Punktzahl kann einer Gruppe helfen, ihre Auswahl zu erklären, aber sie ist keine Vorhersage. Ein günstiges Interview, das eine große Unsicherheit klärt, kann nützlicher sein als eine große Kampagne, die auf einer ungeprüften Annahme beruht. Schreib auf, wessen Bedürfnisse ihr vielleicht überseht, was schiefgehen könnte und was ihr bei einem negativen Ergebnis macht.
+11899	Probier es aus: Wähle dein erstes Experiment
+11900	Nimm die erfundene Kampagne aus Lektion 5.2. Schreib zwei Wachstumshypothesen: eine dazu, wie Menschen einen ersten nützlichen Moment erleben, und eine dazu, wie sie dabeibleiben. Nenne jeweils den Beleg, die Zielgruppe, die Änderung, die Hauptkennzahl und die Schutzkennzahl. Ordne die beiden nach Wirkung, Sicherheit, Aufwand und Risiko und erkläre deine Bewertung in einem Satz. Plane dann den ersten Test: Beschreib den Vergleich, das Ereignis, das du zählst, wie lange der Test läuft und die Entscheidungsregel. Nenne zum Schluss drei mögliche Ergebnisse (vielversprechend, enttäuschend und nicht eindeutig) und schreib auf, was das Team danach jeweils tun sollte.
+11901	Durch eine neue Betreffzeile wird eine E-Mail öfter geöffnet, aber weniger Menschen füllen das Anmeldeformular aus und mehr melden sich ab. War das Experiment ein Erfolg? Nicht, wenn man nur auf die Öffnungen schaut. Betrachte das gewünschte Ergebnis und die Schutzkennzahlen zusammen. Untersuche dann, ob die E-Mail etwas versprochen hat, das die Anmeldeseite nicht gehalten hat.
+11902	Ein Wachstumsexperiment aufbauen
+11903	Einen Engpass finden
+11904	Eine testbare Hypothese schreiben
+11905	Kennzahl und Schutzkennzahl wählen
+11906	Anhand der Ergebnisse entscheiden
+11907	Du möchtest Beispielpreise zeigen. Wähle eine Kennzahl und eine Schutzkennzahl.
+11908	Miss die qualifizierten Anfragen nach einem Kostenvoranschlag und achte darauf, ob es mehr Verwirrung oder Beschwerden über Gebühren gibt.
+11909	5.5 · Marketing-Optimierung
+11910	Verbessere das System, ohne jeder kleinen Schwankung nachzulaufen
+11911	Schaubild · Mach einen fairen Optimierungstest
+11912	1 · Hypothese¦Eine klarere Überschrift könnte helfen¦→
+11913	2 · Test¦Zwei Versionen vergleichen¦→
+11914	3 · Messen¦Conversion immer gleich definieren¦→
+11915	4 · Entscheiden¦Unsicherheit und Grenzen prüfen
+11916	Probier es aus:¦Was würdest du gleich lassen, wenn du eine Überschrift testest?
+11917	Das kannst du am Ende dieser Lektion:¦untersuchen, warum sich die Leistung verändert hat, eine verantwortungsvolle Empfehlung fürs Budget geben und festhalten, was die Belege dir sagen können und was nicht. Plane etwa 25 Minuten zum Lesen und 30 Minuten für die Simulation ein.
+11918	Optimieren heißt, ein System auf ein klares Ziel hin zu verbessern. Es heißt nicht, jedes Mal etwas zu ändern, wenn sich eine Zahl bewegt. Bevor du auf eine niedrigere Conversion-Rate reagierst, frag dich: Werden die Daten noch genauso erfasst? Hat sich die Zielgruppe oder der Zeitraum geändert? Hat sich das Kundenerlebnis geändert? Ein Fehler beim Tracking kann wie schlechtes Marketing aussehen. Eine Veränderung durch die Jahreszeit kann wie ein plötzliches Problem mit dem Werbemittel aussehen. Prüfe als Erstes, was wirklich passiert ist.
+11919	Finde den Engpass, bevor du eine Lösung vorschlägst
+11920	Geh das Problem der Reihe nach durch. Prüfe zuerst, ob das Ereignis und der Nenner einheitlich definiert sind. Finde dann die Stufe der Kundenreise mit der größten bedeutsamen Veränderung. Vergleiche sinnvolle Segmente, etwa Handy und Computer, nur wenn du einen Grund hast und genug Informationen, um keine falschen Schlüsse zu ziehen. Schau dir zum Schluss das Erlebnis selbst an. Wenn nach einem Update der Seite die Anmeldungen auf dem Handy zurückgehen, ist das ein Grund, das Formular auf einem Handy auszuprobieren. Es ist kein sofortiger Beweis, dass die Zielgruppe falsch ist.
+11921	Schreib mehrere Erklärungen auf, bevor du dich für eine entscheidest. Nehmen wir an, die Klicks bleiben gleich, aber es gibt weniger abgeschlossene Anfragen. Mögliche Erklärungen sind ein kaputtes Formular, ein verwirrender Preis, eine langsamere Seite, eine andere Qualität der Besuche oder ein Messproblem. Das sind Hypothesen, keine Schlussfolgerungen. Prüfe zuerst die einfachsten Hinweise: Teste das Formular, sieh dir die Ereignisprotokolle an und vergleiche dasselbe Gerät und dieselbe Quelle in beiden Zeiträumen. Eine gute Empfehlung ist nur so stark wie die Belege. „Prüft heute das Formular auf dem Handy“ kann gerechtfertigt sein, „Baut die ganze Kampagne neu auf“ vielleicht nicht.
+11922	Verteile das Budget und denk an die Abwägungen
+11923	Schau beim Vergleich von Kanälen nicht nur auf die Durchschnittskosten von früher. Ein Kanal, der mit einem kleinen Budget gut lief, kann weniger bringen, wenn die Ausgaben steigen oder die meisten in der Zielgruppe die Werbung schon oft gesehen haben (Sättigung). Denk an das zusätzliche Ergebnis (marginal result): Wie viele weitere qualifizierte Ergebnisse könnte der nächste Betrag bringen, den du ausgibst? Frag auch, ob das Team die Menschen bedienen kann, die es anzieht. Ein günstiger Lead, der nie antwortet oder dem ihr nicht helfen könnt, ist nicht automatisch ein Schnäppchen.
+11924	Nimm für eine Budgetentscheidung im Kurs erfundene Zahlen und schreib deine Annahmen auf. Gib jedem Kanal einen Zweck, lege das Ergebnis fest und halte einen kleinen Betrag zum Lernen zurück, wenn die Unsicherheit eine Rolle spielt. Einigt euch auf ein Datum für die Überprüfung und eine Stoppregel, bevor das Geld ausgegeben wird. Das Team könnte einen Test zum Beispiel pausieren, wenn das Tracking ausfällt, die Beschwerden über einen festgelegten Wert steigen oder der Service voll ausgelastet ist. Eine Stoppregel schützt das Budget und die Menschen, die die Kampagne sehen. Sie garantiert nicht, dass der Test funktioniert.
+11925	Geh sorgfältig mit Kundendaten um
+11926	Sammle nur Informationen, die du für einen klaren Zweck brauchst. Begrenze, wer darauf zugreifen kann, zeig keine privaten Details in Präsentationen im Kurs und lösche oder anonymisiere Daten, wenn sie nicht mehr gebraucht werden. Ein Dashboard, das Namen, Orte und kleine Gruppen verbindet, kann jemanden auch dann erkennbar machen, wenn die Namen entfernt sind. Nutze in Kursarbeiten zusammengefasste Beispiele und sammle keine sensiblen Informationen, nur weil ein Tool es möglich macht. Bevor du echtes Tracking oder echte Werbung nutzt, prüfe die aktuellen offiziellen Vorschriften und hol dir passende Beratung.
+11927	Führe ein Verbesserungsprotokoll
+11928	Halte für jede Änderung fest: das Problem, den Beleg, die Hypothese, was geändert wurde, das Ergebnis, die Einschränkung und die nächste Handlung. Schreib auch Tests auf, die nicht funktioniert haben. So vermeidet ein Team, dieselbe Idee noch einmal zu versuchen, und lernt leichter aus einem unerwarteten Ergebnis. Wähle nicht nur günstige Zeiträume aus und lass enttäuschende Ergebnisse nicht heimlich weg. Wenn eine Messung fehlerhaft war, erkläre, was schiefging und warum man die Daten nicht vergleichen kann. Mit klaren Notizen kann die nächste Person, die das Projekt übernimmt, mehr damit anfangen.
+11929	Probier es aus: Finde die Ursache, bevor du Geld ausgibst
+11930	Bei einer erfundenen Kampagne verdoppeln sich die gemeldeten Kosten pro Anfrage in derselben Woche, in der das Tracking aktualisiert wird. Entwirf drei mögliche Erklärungen und schreib zu jeder den ersten Schritt auf, um sie zu prüfen. Welche würdest du zuerst prüfen, und warum? Stell dir dann vor, das Formular auf dem Handy hat einen bestätigten Fehler. Empfiehl eine Handlung für den nächsten Tag und eine andere für den nächsten Monat. Nenne eine Schutzkennzahl und eine Tatsache, die du noch brauchst, bevor du mehr Budget verschiebst. Deine Antwort sollte den Unterschied zwischen einer sofortigen Reparatur, einem längeren Test und einer Annahme zeigen.
+11931	Die Klicks sind gestiegen, aber die Zahl der qualifizierten Anfragen ist gleich geblieben und es gab mehr Beschwerden beim Support. Sollte das Team mehr ausgeben, weil die Werbeanzeige Aufmerksamkeit bekommt? Nein. Prüft die Qualität der Anfragen und die Beschwerden, kontrolliert das Tracking und untersucht das Kundenerlebnis, bevor ihr die Kampagne vergrößert. Aufmerksamkeit ist nur nützlich, wenn sie den richtigen Menschen zu einem guten Ergebnis hilft.
+11932	Erst die Ursache finden, dann Ausgaben ändern
+11933	Tracking prüfen
+11934	Die veränderte Stufe finden
+11935	Das Nutzererlebnis ansehen
+11936	Eine gezielte Lösung testen
+11937	Nachdem ein neues Formular online ging, kamen weniger Anfragen vom Handy. Was solltest du tun, bevor du die Zielgruppenauswahl änderst?
+11938	Schick das Formular auf einem Handy probeweise ab und prüfe, ob das Ereignis gezählt wird. Ein Fehler im Formular oder beim Tracking könnte den Rückgang erklären.
+11939	Fallstudie · Erfundene SaaS-Kampagne
+11940	Erfundene SaaS-Kampagne: Wähle, was als Nächstes getestet wird
+11941	Alle Zahlen unten sind erfunden und nur zum Üben da.¦Ein kleines Team mit einer Software für Terminplanung möchte qualifizierte Testnutzer gewinnen. „Qualifiziert“ heißt: Eine Person gehört zur gewünschten Zielgruppe der kleinen Unternehmen und schließt die Grundeinrichtung ab. Das Team hat ein begrenztes Budget und kann pro Woche nur eine bestimmte Zahl neuer Tests (trials) betreuen. Deine Aufgabe ist nicht, den einen Zauberkanal zu finden. Du sollst die Daten lesen, eine sorgfältige Empfehlung geben und sagen, was du noch herausfinden musst. Plane etwa 45 Minuten ein.
+11942	Die Tabelle zeigt einen kurzen Kampagnenzeitraum. Die Plattform hat Impressionen und Klicks gezählt. Das Team hat Tests und qualifizierte Tests getrennt erfasst. Bevor ihr Kanäle vergleicht, sorgt dafür, dass alle unter „Test“ und „qualifiziert“ dasselbe verstehen und dass derselbe Zeitraum und dieselben Zuordnungsregeln verwendet wurden.
+11943	Kanal
+11944	Ausgaben
+11945	Klicks
+11946	Tests
+11947	Qualifizierte Tests
+11948	Soziale Medien
+11949	Newsletter
+11950	Lies die Zahlen im Zusammenhang
+11951	Beginne mit der Klickrate (Klicks geteilt durch Impressionen). Dann kommen die Conversion-Rate von Klick zu Test (Tests geteilt durch Klicks), die Kosten pro Test (Ausgaben geteilt durch Tests) und die Kosten pro qualifiziertem Test (Ausgaben geteilt durch qualifizierte Tests). Die Suche hat eine Klickrate von 4%, eine Conversion-Rate von Klick zu Test von 10%, $5 pro Test und $10 pro qualifiziertem Test. Soziale Medien haben eine Klickrate von 2%, eine Conversion-Rate von 6%, etwa $4.17 pro Test und etwa $16.67 pro qualifiziertem Test. Der Newsletter hat eine Klickrate von 3%, eine Conversion-Rate von 15%, etwa $4.44 pro Test und etwa $6.67 pro qualifiziertem Test.
+11952	Diese Berechnungen beantworten verschiedene Fragen. Soziale Medien brachten die meisten Klicks und Tests, hatten in dieser Momentaufnahme aber auch die höchsten Kosten pro qualifiziertem Test. Der Newsletter hatte die niedrigsten Kosten pro qualifiziertem Test, aber dafür wurden nur $200 ausgegeben. Wir wissen nicht, ob eine größere Platzierung im Newsletter ähnliche Leser erreichen oder genauso gut laufen würde. Die Suche scheint in diesem Zeitraum pro Dollar mehr qualifizierte Tests zu bringen als soziale Medien. Ein einzelner Zeitraum allein ist aber keine verlässliche Vorhersage. Die Zahlen sagen auch noch nichts darüber, wer bleibt, wer bezahlt oder wer teure Betreuung braucht.
+11953	Gib eine Empfehlung, die du begründen kannst
+11954	Schreib eine kurze Empfehlung für die nächsten zwei Wochen. Nenne das Ziel, was du beibehalten, pausieren oder testen würdest, und warum. Ein sinnvoller Weg wäre: die Kanäle schützen, die anscheinend qualifizierte Nutzer bringen, einen größeren Newsletter-Versuch mit einer kleinen Obergrenze machen und untersuchen, warum soziale Medien viele Tests, aber weniger qualifizierte bringen. Auch eine andere Empfehlung lässt sich begründen, wenn sie die Abwägungen erklärt und eine klare Stoppregel nutzt. Verschieb nicht das ganze Budget wegen einer kurzen Momentaufnahme.
+11955	Schlag ein Experiment vor. Vergleiche zum Beispiel eine genauere Botschaft in den sozialen Medien mit der jetzigen Botschaft und lass Zielgruppe und Landingpage gleich. Lege die Zielgruppe, die eine Änderung, die Hauptkennzahl, eine Schutzkennzahl und die Dauer des Experiments fest. Wenn du eine größere Platzierung im Newsletter ausprobierst, schreib dazu, dass sich Zielgruppe und Platzierung geändert haben. Die alten Kosten pro qualifiziertem Test sind kein Versprechen für die neue Platzierung. Entscheide vorher, bei welchem Ergebnis du die Änderung behältst und was du tust, wenn das Ergebnis zu klein ist, um es zu deuten.
+11956	Frag, was fehlt
+11957	Bevor du einen Kanal gewinnbringend nennst, frag: Wie legt das Team fest, wer qualifiziert ist? Nutzen die Kanäle denselben Zuordnungszeitraum? Was passiert nach einem Test? Wie viele Menschen werden zahlende Kunden? Kann das Team weitere Nutzer betreuen? Frag auch, ob sich Rückerstattungen, Kündigungen oder Anfragen an den Support je nach Kanal unterscheiden. Eine Kampagne mit vielen Tests, die nicht gut passen, kann mehr Betreuung kosten, als sie einbringt. Eine Kampagne mit weniger Nutzern kann wertvoller sein, wenn diese Nutzer wirklich etwas erreichen und zufrieden bleiben.
+11958	Schreib deine Entscheidungsnotiz
+11959	Schreib auf eine Seite: deine Berechnungen, deine Empfehlung, deinen Plan für das Experiment, ein Risiko und zwei fehlende Fakten, nach denen du das Team fragen würdest. Trenne, was die Tabelle zeigt, von dem, was du daraus schließt. Zum Beispiel: „Die Kosten pro qualifiziertem Test sind beim Newsletter in dieser Momentaufnahme am niedrigsten“ ist eine Berechnung. „Der Newsletter ist der beste Kanal“ ist eine weiter gehende Aussage, die mehr Belege braucht. Beschreib zum Schluss in einem Satz, was du ändern würdest, wenn neue Belege deiner Empfehlung widersprechen.
+11960	Aktivität · Simulator für Kampagnenzahlen
+11961	Bau ein einfaches Kampagnenmodell und teste, wie belastbar es ist
+11962	Nutze nur erfundene Zahlen.¦Diese Übung ist eine Simulation in einer Tabelle und keine Vorhersage für eine echte Kampagne. Plane etwa 40 Minuten ein. Du sollst Annahmen sichtbar machen, die Berechnungen richtig verknüpfen und merken, wie unsichere Eingaben eine Empfehlung verändern.
+11963	Erstelle vier Eingabezellen: Budget ($500), Kosten pro tausend Impressionen ($10 CPM), Klickrate (2%) und Conversion-Rate pro Klick (5%). Gib Prozentwerte in Formeln als Dezimalzahl ein (2% = 0.02). Gib jeder Eingabe eine Beschriftung und eine klare Einheit. Erstelle dann Ergebniszeilen für geschätzte Impressionen, Klicks, Conversions, Kosten pro Klick und Kosten pro Conversion.
+11964	Richte die Formeln ein
+11965	Geschätzte Impressionen = Budget ÷ CPM × 1,000. Geschätzte Klicks = Impressionen × Klickrate. Geschätzte Conversions = Klicks × Conversion-Rate pro Klick. Kosten pro Klick = Budget ÷ Klicks. Kosten pro Conversion = Budget ÷ Conversions. Mit den Startannahmen sollte die Tabelle 50,000 Impressionen, 1,000 Klicks, 50 Conversions, $0.50 pro Klick und $10 pro Conversion zeigen. Wenn ein Nenner null ist, zeig „nicht verfügbar“ statt einer Fehlermeldung oder eines erfundenen Werts.
+11966	Nutze Zellbezüge, damit sich die Ergebnisse aktualisieren, wenn du eine Annahme änderst. Tipp dieselbe Eingabezahl nicht in mehrere Formeln. Sonst lässt sich die Tabelle schwerer prüfen und geht leichter kaputt. Schreib neben jede Formel eine Notiz, was sie bedeutet. Wenn du zu zweit arbeitest, bitte die andere Person, ein Ergebnis ohne deine Hilfe bis zu den Eingabezellen zurückzuverfolgen.
+11967	Spiel drei Szenarien durch
+11968	Senke zuerst die Klickrate von 2% auf 1% und lass die anderen Annahmen gleich. Stell dann wieder 2% ein und senke die Conversion-Rate pro Klick von 5% auf 2%. Erstelle zum Schluss ein drittes Szenario, in dem sich beide Raten ändern. Notiere jeweils Impressionen, Klicks, Conversions und Kosten pro Conversion. Erkläre, welche Annahme das Ergebnis am stärksten verändert hat und warum. Achte darauf: Eine niedrigere Klickrate verändert die geschätzte Zahl der Besuche. Eine niedrigere Conversion-Rate verändert, wie viele Besuche zu einem Ergebnis werden. In diesem vereinfachten Modell können beide die Kosten pro Conversion beeinflussen. Aber keine erklärt, warum sich die Rate im echten Leben ändern könnte.
+11969	Prüfe, wo das Modell an Grenzen stößt
+11970	Die Simulation nimmt an, dass CPM, Klickrate und Conversion-Rate gleich bleiben, wenn sich die Ausgaben ändern. Echte Zielgruppen können gesättigt sein, Platzierungen können sich unterscheiden, Menschen verhalten sich nicht wie gleiche Bausteine, und die Zuordnung kann unvollständig sein. Das Modell beweist nicht, dass eine Werbeanzeige eine Conversion verursacht hat. Es lässt auch Rückerstattungen, die Qualität der Kunden, Servicekosten und die Frage weg, ob das Team die Nachfrage schafft. Beschrifte die Tabelle mit „Simulation zum Lernen, keine Vorhersage für eine Kampagne“, damit niemand ordentliche Formeln mit Gewissheit verwechselt.
+11971	Mach aus deiner Tabelle eine kurze Erklärung
+11972	Schreib einen kurzen Absatz mit deinem Ausgangswert, dem Szenario mit der größten Veränderung, einer Empfehlung und zwei Einschränkungen. Schreib nicht: „Wir bekommen 50 Kunden.“ Schreib: „Unter diesen Annahmen schätzt die Tabelle 50 Conversions.“ Dieser kleine Unterschied ist wichtig: Das eine beschreibt das Ergebnis eines Modells, das andere klingt wie ein Versprechen.
+11973	Deine Tabelle sagt doppelt so viele Conversions voraus, wenn sich das Budget verdoppelt. Heißt das, die Kampagne bringt wirklich doppelt so viele? Nein. Im Modell bleiben die Raten gleich. Aber echte Kosten, die Größe der Zielgruppe und das Verhalten können sich ändern, wenn die Ausgaben steigen. Erkläre diese Einschränkung im Bericht.
+11974	Aktivität · Verteile ein Budget besser
+11975	Mach einen Budgetplan, der sich mit neuen Belegen ändern kann
+11976	Nur eine erfundene Übung für den Kurs.¦Plane etwa 35 Minuten ein. Du hast $1,000 und verteilst sie mit den Daten der Fallstudie auf Suche, soziale Medien und Newsletter. Dein Ziel sind qualifizierte Testnutzer und nicht möglichst viele Klicks. Die bisherigen Kosten sind ein Ausgangspunkt für das Gespräch. Sie versprechen nicht, was die nächste Kampagne bringt.
+11977	Mach einen ersten Entwurf
+11978	Wähle eine erste Aufteilung und halte eine kleine Reserve zum Lernen oder für unerwartete Kosten zurück. Schreib für jeden Kanal den Betrag auf, warum er diesen Betrag verdient und was am unsichersten ist. Mit den bisherigen Kosten pro qualifiziertem Test aus der Momentaufnahme kannst du eine Beispielschätzung berechnen: geplante Ausgaben geteilt durch diese Kosten. Schreib zu jeder Schätzung eine Bedingung: „Wenn der bisherige Durchschnitt gleich bliebe, würden diese Ausgaben … entsprechen.“ Schreib sie nie als garantierte Zahl von Kunden.
+11979	Bevor du den ganzen Betrag festlegst, prüfe: Kann das Team die Tests betreuen? Ist „qualifiziert“ überall gleich definiert? Kann man die Ergebnisse der Platzierungen vergleichen? Wenn du es nicht weißt, schreib es als Frage auf, statt die Antwort stillschweigend anzunehmen.
+11980	Teste, wie belastbar der Plan ist
+11981	Ändere jetzt zwei Annahmen: Die Kosten pro qualifiziertem Test steigen beim Newsletter um 50%, und die Qualität der Tests aus sozialen Medien wird um 25% besser. Berechne die Beispielergebnisse neu. Erkläre, ob du deine Aufteilung ändern würdest. Du darfst deinen ersten Plan behalten, wenn du erklärst, warum die Belege ihn weiter stützen. Es geht nicht darum, automatisch Zahlen zu ändern. Du sollst sehen, ob deine Entscheidung an einer Annahme hängt, die leicht falsch sein könnte.
+11982	Lege eine Regel für die Überprüfung fest
+11983	Wähle ein Ergebnis, das du beobachtest, zum Beispiel die Kosten pro qualifiziertem Test, und eine Schutzkennzahl, zum Beispiel wie viel der Support schafft oder den Anteil der Beschwerden. Leg ein Datum für die Überprüfung fest und schreib auf, wann du pausierst, weitermachst oder ein weiteres Experiment startest. Eine sinnvolle Regel könnte sein: Ein Kanal wird pausiert, wenn das Tracking ausfällt, die Zielgruppe eindeutig nicht passt oder die Kosten über einer vorher vereinbarten Obergrenze liegen, sobald genug vergleichbare Ergebnisse da sind. Die Regel sollte so genau sein, dass ein Teammitglied sie anwenden kann, ohne zu raten.
+11984	Gegenseitiges Feedback
+11985	Bitte jemanden aus deiner Familie oder deinem Freundeskreis, die riskanteste Annahme in deinem Plan zu finden. Vielleicht sagt die Person, dass es bei höheren Ausgaben andere Werbeplätze im Newsletter gibt, dass die Zielgruppe in den sozialen Medien nicht gut passte oder dass das Team nicht erfasst hat, was nach einem Test passiert. Überarbeite deinen Plan so, dass der erste Schritt Belege zu dieser Unsicherheit sammelt, bevor das ganze Budget festgelegt ist.
+11986	Schreib für dich selbst eine kurze Begründung
+11987	Schreib deine Aufteilung, Berechnungen, Annahmen, das Ergebnis deines Belastungstests, deine Regel für die Überprüfung und eine Frage auf, die du dem Team vor dem Start stellen würdest. Trenne zum Schluss deine stärkste Tatsache von deiner schwächsten Schlussfolgerung. Ein nützlicher Budgetplan sagt klar, warum er falsch sein könnte und welche Belege ihn ändern würden.
+11988	Materialien und Rückblick auf Woche 5
+11989	Werkzeugkasten für Woche 5: messen, testen und erklären
+11990	Bewahre die Werkzeuge dieser Woche zusammen auf: ein Verzeichnis der Kennzahlen, ein Formelblatt, ein Trichter-Dashboard, ein Experiment-Protokoll und Budget-Szenarien. Wenn in einem Bericht eine Zahl steht, sollte man sehen können, woher sie kommt, was sie zählt und was sie weglässt. Eine Tabelle ist nützlich, weil man ihre Formeln prüfen kann. In den Hilfeseiten der Plattform kannst du nachsehen, was die Plattform als Klick oder Conversion zählt.
+11991	Wichtige Begriffe
+11992	Klickrate (click-through rate, CTR)
+11993	Klicks geteilt durch Impressionen. Sie beschreibt, wie oft eine Impression zu einem Klick geführt hat, so wie die gewählte Plattform das definiert. Sie sagt dir nicht, ob der Klick von der richtigen Zielgruppe kam.
+11994	Kosten der Kundengewinnung (customer acquisition cost, CAC)
+11995	Die passenden Kosten der Kundengewinnung geteilt durch die Zahl der Kunden, die in einem festgelegten Zeitraum und nach festgelegten Regeln gewonnen wurden. Schreib auf, welche Kosten und Kunden du mitzählst. Verwechsle Testnutzer nicht mit zahlenden Kunden.
+11996	Langfristiger Kundenwert (lifetime value, LTV)
+11997	Eine Schätzung, wie viel eine Kundenbeziehung im Lauf der Zeit wert ist. Sie hängt von Annahmen über Kundenbindung, Umsatz und Kosten ab. Behandle sie als Schätzung und nicht als garantierten Betrag.
+11998	Eine Gruppe von Menschen mit demselben Startereignis oder Startzeitraum, zum Beispiel dem Monat, in dem sie einen Test begonnen haben. Mit Kohorten kann man Erlebnisse vergleichen, wenn man andere Unterschiede zwischen den Gruppen berücksichtigt.
+11999	Schutzkennzahl (guardrail)
+12000	Eine Messgröße, die du neben dem Hauptergebnis beobachtest, um Schaden oder unerwünschte Nebenwirkungen zu bemerken, zum Beispiel Beschwerden, Abmeldungen, Rückerstattungen oder die Arbeitsbelastung im Team.
+12001	Bevor du ein Diagramm teilst
+12002	Prüfe Titel, Zeitraum, Einheiten, Quelle, Nenner und die Definition der Kennzahl. Achte darauf, dass fehlende Daten sichtbar sind und die Skala einen kleinen Unterschied nicht übertreibt. Wenn man Personen in einer kleinen Gruppe erkennen könnte, fass die Angaben zusammen oder entferne sie, bevor du das Diagramm teilst. Schreib einen Satz dazu, was man aus dem Diagramm nicht schließen kann.
+12003	Abschluss von Woche 5
+12004	Die Hauptidee dieser Woche: Eine Kennzahl ist nur nützlich, wenn sie hilft, eine echte Frage zu beantworten. Wähle wenige Messgrößen, die zum Ziel gehören, sieh dir die Kundenreise an und untersuche ungewöhnliche Veränderungen, bevor du eine Ursache nennst. Nutze Experimente, um Unsicherheit zu verringern. Nutze Schutzkennzahlen, um Nebenwirkungen zu bemerken. Und halte erfolgreiche und erfolglose Ergebnisse in deinem Protokoll fest. Ein beschreibendes Diagramm kann zeigen, dass sich zwei Dinge gemeinsam verändert haben. Es beweist allein aber nicht, dass das eine das andere verursacht hat.
+12005	Gib als Rückblick einen kurzen Leistungsbericht ab, der beobachtete Ergebnisse, Berechnungen, simulierte Szenarien, Hypothesen und Empfehlungen trennt. Schreib auch, welche Entscheidung die Belege deiner Meinung nach stützen, was noch unsicher ist und was du als Nächstes prüfen würdest. Jemand aus deiner Familie oder deinem Freundeskreis sollte deinen Gedanken folgen können, ohne raten zu müssen, was deine Kennzahlen bedeuten.
+12006	Sieh dir die Ergebnisse der Kampagne des erfundenen Software-Unternehmens in der Fallstudie von Woche 5 an. Empfiehl dann, was als Nächstes ausprobiert werden soll.
+12007	Das erstellst du:
+12008	Eine Tabelle.¦Übertrage die Zahlen aus der Fallstudie und nutze Formeln, die wir sehen können.
+12009	Eine Liste, die erklärt, was jede Zahl bedeutet.
+12010	Diese Ergebnisse für jeden Kanal:¦Klickrate (CTR), der Anteil der Klicks, aus denen Tests wurden, Kosten pro Klick (CPC), Kosten pro Test und Kosten pro qualifiziertem Test.
+12011	Ein Dashboard auf einer Seite.¦Diagramme mit klaren Beschriftungen, Einheiten und Zeitangaben.
+12012	Eine Erklärung mit 700 bis 1,000 Wörtern.¦Was die Zahlen sagen und was sie dir nicht sagen können.
+12013	Ein Plan, wie du $1,000 ausgibst.¦Verteile das Geld auf die Kanäle und behalte etwas zum Ausprobieren zurück. Zeig dann zwei „Was wäre, wenn“-Versionen, zum Beispiel, wenn Klicks 20% mehr kosten.
+12014	Eine Idee zum Ausprobieren.¦Was deiner Meinung nach passiert und wie du es prüfen würdest.
+12015	Grenzen.¦Probleme mit Datenschutz oder Daten, an die man denken muss.
+12016	Nutze genau die Zahlen aus der Fallstudie und kennzeichne sie als erfunden.
+12017	Erfinde keine Verkäufe, keine wiederkehrenden Kunden und keinen langfristigen Kundenwert (LTV).
+12018	Erkläre, warum du aus diesen Daten weder die Werberendite (ROAS) noch die Kapitalrendite (ROI) berechnen kannst. Ein Teil der Angaben zum Geld fehlt.
+12019	Wenn eine Formel durch null teilt, schreib „nicht verfügbar“ und nicht 0.
+12020	Prüfe, ob die Beträge deiner Kanäle zusammen die Gesamtsumme ergeben.
+12021	Rechnen und Definitionen (30 Punkte):¦richtige Formeln und Einheiten
+12022	Dashboard (20 Punkte):¦leicht zu lesen und hilfreich für eine Entscheidung
+12023	Erklärung (20 Punkte):¦stellt qualifizierte Tests in den Mittelpunkt und sagt ehrlich, was unsicher ist
+12024	Budget und Experiment (20 Punkte):¦geht rechnerisch auf, hat zwei „Was wäre, wenn“-Versionen und ein Experiment mit einer Schutzkennzahl
+12025	Rechenweg zeigen (10 Punkte):¦wir können deine Zahlen nachvollziehen, und du nennst Grenzen beim Datenschutz
+12026	Dieses Quiz prüft die wichtigsten Ideen aus Woche 5.
+12027	Eine Person sieht eine Werbeanzeige dreimal. Welche Aussage kann stimmen?
+12028	Es sind auf jeden Fall drei verschiedene Personen
+12029	Eine Impression und drei Käufe
+12030	Die Reichweite ist immer gleich der Zahl der Impressionen
+12031	Drei Impressionen und eine erreichte Person, so wie der Bericht es definiert
+12032	Impressionen (impressions) zählen, wie oft etwas angezeigt wird. Die Reichweite (reach) schätzt, wie viele verschiedene Personen oder Konten es gesehen haben.
+12033	Richtig. Impressionen (impressions) zählen, wie oft etwas angezeigt wird. Die Reichweite (reach) schätzt, wie viele verschiedene Personen oder Konten es gesehen haben.
+12034	Lies dir die Erklärung noch mal durch: Impressionen (impressions) zählen, wie oft etwas angezeigt wird. Die Reichweite (reach) schätzt, wie viele verschiedene Personen oder Konten es gesehen haben.
+12035	Eine Kampagne hat 600 Klicks bei 30,000 Impressionen. Wie hoch ist die Klickrate (CTR)?
+12036	Richtig. 600 / 30,000 × 100 = 2%.
+12037	Lies dir die Erklärung noch mal durch: 600 / 30,000 × 100 = 2%.
+12038	Aus 600 Klicks werden 30 Conversions. Wie hoch ist die Conversion-Rate pro Klick?
+12039	30 / 600 × 100 = 5%. Der Nenner muss angegeben sein.
+12040	Richtig. 30 / 600 × 100 = 5%. Der Nenner muss angegeben sein.
+12041	Lies dir die Erklärung noch mal durch: 30 / 600 × 100 = 5%. Der Nenner muss angegeben sein.
+12042	Die Werbeausgaben betragen $300, und es gibt 600 Klicks. Wie hoch sind die Kosten pro Klick (CPC)?
+12043	CPC = Werbeausgaben / Klicks = 300 / 600 = $0.50.
+12044	Richtig. CPC = Werbeausgaben / Klicks = 300 / 600 = $0.50.
+12045	Lies dir die Erklärung noch mal durch: CPC = Werbeausgaben / Klicks = 300 / 600 = $0.50.
+12046	Die Ausgaben betragen $300, und 30 neue Kunden werden gewonnen. Wie hoch sind die Kosten der Kundengewinnung, wenn man nur die Werbeausgaben zählt?
+12047	300 / 30 = $10. Zu den vollen Kosten der Kundengewinnung (CAC) können weitere Kosten für Verkauf und Marketing gehören.
+12048	Richtig. 300 / 30 = $10. Zu den vollen Kosten der Kundengewinnung (CAC) können weitere Kosten für Verkauf und Marketing gehören.
+12049	Lies dir die Erklärung noch mal durch: 300 / 30 = $10. Zu den vollen Kosten der Kundengewinnung (CAC) können weitere Kosten für Verkauf und Marketing gehören.
+12050	Der zugeordnete Umsatz beträgt $1,200, und die Werbeausgaben betragen $300. Wie hoch ist die Werberendite (ROAS)?
+12051	Automatisch 60% ROI
+12052	400 Dollar Gewinn
+12053	ROAS = zugeordneter Umsatz / Werbeausgaben = 4. Gewinnspannen der Produkte und alle übrigen Kosten sind darin nicht berücksichtigt.
+12054	Richtig. ROAS = zugeordneter Umsatz / Werbeausgaben = 4. Gewinnspannen der Produkte und alle übrigen Kosten sind darin nicht berücksichtigt.
+12055	Lies dir die Erklärung noch mal durch: ROAS = zugeordneter Umsatz / Werbeausgaben = 4. Gewinnspannen der Produkte und alle übrigen Kosten sind darin nicht berücksichtigt.
+12056	Der Deckungsbeitrag (contribution) vor Werbung beträgt $480, und die Werbeausgaben betragen $300. Wir nehmen für diese Übung an, dass der ganze Betrag zusätzlich durch die Werbung entstanden ist. Wie hoch ist die Kapitalrendite (ROI) der Werbung?
+12057	Nach Abzug der Werbung bleiben $180 Deckungsbeitrag; 180 / 300 × 100 = 60%. Andere Kosten und die Annahmen zur Zuordnung spielen trotzdem eine Rolle.
+12058	Richtig. Nach Abzug der Werbung bleiben $180 Deckungsbeitrag; 180 / 300 × 100 = 60%. Andere Kosten und die Annahmen zur Zuordnung spielen trotzdem eine Rolle.
+12059	Lies dir die Erklärung noch mal durch: Nach Abzug der Werbung bleiben $180 Deckungsbeitrag; 180 / 300 × 100 = 60%. Andere Kosten und die Annahmen zur Zuordnung spielen trotzdem eine Rolle.
+12060	Eine Kampagne hat null Klicks. Wie sollte man die Kosten pro Klick (CPC) angeben?
+12061	Nicht definiert oder nicht berechenbar, mit Begründung
+12062	Null
+12063	Unendlicher Gewinn
+12064	Ein Dollar
+12065	Teilen durch null ist nicht definiert. Wer null angibt, erweckt den falschen Eindruck, die Klicks wären kostenlos.
+12066	Richtig. Teilen durch null ist nicht definiert. Wer null angibt, erweckt den falschen Eindruck, die Klicks wären kostenlos.
+12067	Lies dir die Erklärung noch mal durch: Teilen durch null ist nicht definiert. Wer null angibt, erweckt den falschen Eindruck, die Klicks wären kostenlos.
+12068	Das Ziel ist, qualifizierte Tests zu gewinnen. Welcher KPI auf dem Dashboard passt am besten dazu?
+12069	Nur die Impressionen des Logos
+12070	Alle Kommentare, egal was darin steht
+12071	Die Zahl der internen Besprechungen
+12072	Die Kosten pro qualifiziertem Test
+12073	Der KPI sollte zum tatsächlichen Ziel passen und dazu, was als qualifiziert gilt.
+12074	Richtig. Der KPI sollte zum tatsächlichen Ziel passen und dazu, was als qualifiziert gilt.
+12075	Lies dir die Erklärung noch mal durch: Der KPI sollte zum tatsächlichen Ziel passen und dazu, was als qualifiziert gilt.
+12076	Welches Diagramm zeigt am besten, wie sich etwas von Woche zu Woche entwickelt?
+12077	Ein 3D-Balken mit versteckten Einheiten
+12078	Ein Raster aus zufälligen Symbolen
+12079	Ein klar beschriftetes Liniendiagramm
+12080	Ein unbeschriftetes Kreisdiagramm als Deko
+12081	Linien können einen zeitlichen Verlauf zeigen, wenn Achsen, Abstände und Einheiten klar sind.
+12082	Richtig. Linien können einen zeitlichen Verlauf zeigen, wenn Achsen, Abstände und Einheiten klar sind.
+12083	Lies dir die Erklärung noch mal durch: Linien können einen zeitlichen Verlauf zeigen, wenn Achsen, Abstände und Einheiten klar sind.
+12084	Nach einem Update beim Tracking sinken die Conversions auf dem Handy. Was sollte zuerst passieren?
+12085	Die enttäuschenden Tage entfernen
+12086	Prüfen, wie die Ereignisse definiert sind, und die Aufgabe selbst durchspielen, bevor man eine Ursache nennt
+12087	Sofort die Ausgaben verdoppeln
+12088	Erklären, dass die Zielgruppe kein Interesse hat
+12089	Änderungen bei der Messung und Fehler im Nutzererlebnis können so aussehen, als hätte sich die Nachfrage geändert.
+12090	Richtig. Änderungen bei der Messung und Fehler im Nutzererlebnis können so aussehen, als hätte sich die Nachfrage geändert.
+12091	Lies dir die Erklärung noch mal durch: Änderungen bei der Messung und Fehler im Nutzererlebnis können so aussehen, als hätte sich die Nachfrage geändert.
+12092	Welche Wachstumshypothese kann man testen?
+12093	Ein Beispielpreis könnte mehr qualifizierte Anfragen bringen, ohne dass die Gebühren mehr Verwirrung auslösen
+12094	Eine bessere Marke wird irgendwie wachsen
+12095	Alle werden die neue Farbe mögen
+12096	Wachstum ist garantiert
+12097	Eine testbare Hypothese nennt die Änderung, die Zielgruppe, das Ergebnis, den Beleg und die Schutzkennzahl.
+12098	Richtig. Eine testbare Hypothese nennt die Änderung, die Zielgruppe, das Ergebnis, den Beleg und die Schutzkennzahl.
+12099	Lies dir die Erklärung noch mal durch: Eine testbare Hypothese nennt die Änderung, die Zielgruppe, das Ergebnis, den Beleg und die Schutzkennzahl.
+12100	Was kann man mit einer Kohorte (cohort) bei der Kundenbindung vergleichen?
+12101	Gesamtzahlen ohne Zusammenhang und ohne gemeinsame Grundlage
+12102	Nur, welches Logo jemand mag
+12103	Einen garantierten langfristigen Kundenwert
+12104	Kunden mit demselben Startzeitraum oder Startereignis
+12105	Mit Kohorten kann man Verhalten im Lauf der Zeit besser vergleichen, weil man Gleiches mit Gleichem vergleicht.
+12106	Richtig. Mit Kohorten kann man Verhalten im Lauf der Zeit besser vergleichen, weil man Gleiches mit Gleichem vergleicht.
+12107	Lies dir die Erklärung noch mal durch: Mit Kohorten kann man Verhalten im Lauf der Zeit besser vergleichen, weil man Gleiches mit Gleichem vergleicht.
+12108	Beim Newsletter kostete ein qualifizierter Test $6.67. Was kann man annehmen, wenn man die Ausgaben verdoppelt?
+12109	Die Kosten müssen auf null sinken
+12110	Der Gewinn ist bewiesen
+12111	Nichts garantiert gleiche Kosten für weitere Tests oder doppelt so viele Ergebnisse
+12112	Die qualifizierten Tests müssen sich verdoppeln
+12113	Bisherige Durchschnittswerte können sich ändern, wenn die Zielgruppe gesättigt ist, sich anders zusammensetzt oder das Team an seine Grenzen kommt.
+12114	Richtig. Bisherige Durchschnittswerte können sich ändern, wenn die Zielgruppe gesättigt ist, sich anders zusammensetzt oder das Team an seine Grenzen kommt.
+12115	Lies dir die Erklärung noch mal durch: Bisherige Durchschnittswerte können sich ändern, wenn die Zielgruppe gesättigt ist, sich anders zusammensetzt oder das Team an seine Grenzen kommt.
+12116	Wie gehst du als Lernender oder Lernende verantwortungsvoll mit Daten um?
+12117	Winzige Gruppen automatisch als anonym behandeln
+12118	Nur nötige zusammengefasste oder erfundene Daten nutzen und Einschränkungen nennen
+12119	Private Daten von Teilnehmenden veröffentlichen
+12120	Für alle Fälle Daten sammeln, an denen man Personen erkennt
+12121	Zu einem verantwortungsvollen Umgang gehört: wenig Daten sammeln, den Zugriff begrenzen und daran denken, dass man Personen trotzdem wiedererkennen könnte.
+12122	Richtig. Zu einem verantwortungsvollen Umgang gehört: wenig Daten sammeln, den Zugriff begrenzen und daran denken, dass man Personen trotzdem wiedererkennen könnte.
+12123	Lies dir die Erklärung noch mal durch: Zu einem verantwortungsvollen Umgang gehört: wenig Daten sammeln, den Zugriff begrenzen und daran denken, dass man Personen trotzdem wiedererkennen könnte.
+12124	Wiederhole mit diesem Quizlet die Inhalte von Woche 5.
+12125	Erstelle und präsentiere ein vollständiges Projekt zum Markenstart. Verfeinere deine Strategie, entwickle eine stimmige Kampagne, lege fest, was du misst, und begründe Entscheidungen mit Belegen. Dazu gehören eine Fallstudie zu einem Start-up, eine Prüfung auf Einheitlichkeit, eine Übung zur Startentscheidung und eine letzte Checkliste.
+12126	6.1 · Die Marke entwickeln
+12127	Kläre die Strategie vor dem Start
+12128	Schaubild · Verfolge die Markenstrategie
+12129	1 · Beleg¦Kunden ist eine verlässliche Abholzeit wichtig¦→
+12130	2 · Zielgruppe¦Lernende zwischen zwei Kursen¦→
+12131	3 · Versprechen¦Mittagessen fertig, nah am Kursraum¦→
+12132	4 · Identität¦Klare Sprache und klare Zeiten
+12133	Probier es aus:¦Verbinde eine Entscheidung zur Identität mit einem Beleg aus deinem eigenen Projekt.
