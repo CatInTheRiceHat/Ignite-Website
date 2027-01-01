@@ -40,7 +40,7 @@ test('without names the wall asks for the first donation, and says so when the n
   await expect(wall).not.toContainText('first one here');
 });
 
-test('the wall has its own place in the menu, on one line and inside the screen, and is no longer on the home page', async ({ page }) => {
+test('the wall is under Get Involved, and the menu is on one line and inside the screen, and is no longer on the home page', async ({ page }) => {
   await page.route(HUB, (route) => route.fulfill({ json: { tiers: { Nova: ['Supporter One'] } }, headers: { 'Access-Control-Allow-Origin': '*' } }));
   await page.goto('/about');
   const menu = page.getByRole('navigation', { name: 'Main navigation' });
@@ -55,6 +55,7 @@ test('the wall has its own place in the menu, on one line and inside the screen,
     });
     expect(items[items.length - 1].right).toBeLessThanOrEqual(width);
   }
+  await menu.getByRole('button', { name: 'Get Involved' }).click();
   await link.click();
   await expect(page).toHaveURL(/\/supporters$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Wall of Supporters' })).toBeVisible();

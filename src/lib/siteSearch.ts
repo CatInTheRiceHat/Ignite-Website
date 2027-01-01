@@ -1,5 +1,5 @@
 import { DEMO_PATH } from '../config/courseDemo';
-import { navSections } from '../config/navigation';
+import { navSections, SPONSORS_PAGE } from '../config/navigation';
 import { pageMetadata } from '../config/pageMetadata';
 import { RECORDS_PAGE } from '../config/records';
 import { courseDetails, coursePath } from '../data/courseDetails';
@@ -45,9 +45,9 @@ const pageWords: Record<string, { words: string; text?: string }> = {
   '/supporters': { words: 'donors donations wall names thank' },
 };
 
-const pages = navSections.flatMap(({ name, path, links }) => (path ? [{ name, path }] : (links ?? []).map((link) => ({
+const pages = [...navSections.flatMap(({ name, path, links }) => (path ? [{ name, path }] : (links ?? []).map((link) => ({
   ...link, name: link.name === 'Overview' ? `${name} Overview` : link.name,
-}))));
+})))), SPONSORS_PAGE];
 
 export const searchEntries: SearchEntry[] = [
   ...pages.map(({ name, path }): SearchEntry => ({

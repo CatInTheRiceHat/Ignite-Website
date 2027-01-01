@@ -101,7 +101,8 @@ test('the page has no sponsorship offers and both pages link the right way', asy
   expect(names.indexOf('Donate')).toBe(names.indexOf('Sponsors') - 1);
   const menu = await page.locator('#nav-involved-links a').allTextContents();
   expect(menu.indexOf('Donate')).toBeGreaterThanOrEqual(0);
-  expect(menu.indexOf('Sponsors')).toBe(menu.indexOf('Donate') + 1);
+  // The two pages look alike, so the top menu names Donate, which links to Sponsors.
+  expect(menu).not.toContain('Sponsors');
 });
 
 test('on computers the first words have one size on both pages, end above Ember, and fade when an arrow key is pressed', async ({ page }) => {

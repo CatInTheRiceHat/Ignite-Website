@@ -2,7 +2,7 @@ import { RedirectArrow } from '../ui/redirect-arrow';
 import { useEffect, useRef, useState } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { motion, useScroll, useSpring } from 'framer-motion';
-import { ChevronDown, Heart, Megaphone, Menu, X } from 'lucide-react';
+import { ChevronDown, Globe, Heart, Megaphone, Menu, X } from 'lucide-react';
 import SiteSearch from './SiteSearch';
 import { navSections } from '../../config/navigation';
 import { DONATION_AMOUNTS, formatDollars } from '../../lib/donations';
@@ -14,6 +14,35 @@ const ENROLLMENT = { signedUp: '3,400+', inProcess: '35,000+' };
 
 const focusStyles = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-orange)] focus-visible:ring-offset-2';
 const barFocus = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--primary-orange)]';
+
+/** The languages whose own short name is clearer than their code. */
+const SHORT_NAMES: Record<string, string> = { zh: '中文', ja: '日本語' };
+
+/**
+ * The language menu: a globe with the language in use, such as EN. public/translate/translate.js puts the
+ * list in the inner div. The list lies over the whole button, unseen, so a press anywhere opens it.
+ */
+const LanguageMenu = () => {
+  const [language, setLanguage] = useState(() => document.documentElement.lang || 'en');
+
+  useEffect(() => {
+    const page = document.documentElement;
+    const update = () => setLanguage(page.lang || 'en');
+    update();
+    const observer = new MutationObserver(update);
+    observer.observe(page, { attributeFilter: ['lang'] });
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div title="Change language" className="relative flex h-11 items-center gap-1.5 rounded-full bg-[#FFE6CC] pl-3 pr-2.5 text-[var(--text-charcoal)] transition-colors hover:bg-[var(--primary-orange)] hover:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[var(--primary-orange)] has-[:focus-visible]:ring-offset-2 max-[359px]:gap-1 max-[359px]:px-2 [&_.ignite-language]:!absolute [&_.ignite-language]:!inset-0 [&_.ignite-language_svg]:hidden [&_select]:!h-full [&_select]:!w-full [&_select]:!max-w-none [&_select]:!opacity-0">
+      <Globe className="h-6 w-6 flex-none max-[359px]:h-5 max-[359px]:w-5" aria-hidden="true" />
+      <span translate="no" aria-hidden="true" className="text-base font-extrabold leading-none">{SHORT_NAMES[language] ?? language.toUpperCase()}</span>
+      <ChevronDown className="h-4 w-4 flex-none max-[359px]:hidden" strokeWidth={2.5} aria-hidden="true" />
+      <div data-ignite-language />
+    </div>
+  );
+};
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -109,9 +138,8 @@ const Navbar = () => {
           Ignite
         </Link>
 
-        {/* public/translate/translate.js fills these two with the language menu: one for phones, one for computers. */}
-        <div className="ml-auto min-w-0 pl-2 text-base menu:hidden [&_.ignite-language]:max-w-full [&_.ignite-language]:!text-[var(--text-light)] [&_select]:min-w-0"><div data-ignite-language /></div>
-        <div className="flex-none menu:hidden"><SiteSearch onOpen={closeMenus} /></div>
+        {/* Search and language are here twice: once for phones, once for computers. */}
+        <div className="ml-auto flex flex-none items-center gap-1 pl-1 min-[360px]:mr-1 min-[360px]:gap-2 menu:hidden"><SiteSearch onOpen={closeMenus} /><LanguageMenu /></div>
 
         <button
           ref={mobileToggleRef}
@@ -197,8 +225,7 @@ const Navbar = () => {
               );
             })}
           </ul>
-          <div className="hidden flex-none menu:block"><SiteSearch onOpen={closeMenus} /></div>
-          <div className="hidden text-base menu:ml-1 menu:block xl:text-lg [&_.ignite-language]:!text-[var(--text-light)]"><div data-ignite-language /></div>
+          <div className="hidden flex-none items-center gap-2.5 menu:flex"><SiteSearch onOpen={closeMenus} /><LanguageMenu /></div>
           {/* One width on every page, so the menu links stay in place. */}
           <Link to={enrollLink} onClick={closeMenus} className={`mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--primary-orange)] shadow-button-depth px-5 py-2 text-white transition-colors hover:bg-[var(--primary-orange-dark)] font-sans font-bold text-xl menu:ml-3 menu:mt-0 menu:min-w-[10.6rem] menu:px-2 menu:text-lg xl:ml-5 xl:min-w-[11.6rem] xl:text-xl ${focusStyles}`}>
             {onEnrollPage ? 'Create Account' : 'Enroll Now'}
@@ -206,7 +233,7 @@ const Navbar = () => {
           </Link>
         </div>
       </div>
-      {/* The dark bar: joining on the first line, donating on the second, with a thin line between them, about as wide as the words. Only the line being pointed at turns orange. Their heights are part of --header in index.css. */}
+      {/* The dark bar: joining on the first line, donating on the second, on a slightly lighter shade. Only the line being pointed at turns orange. Their heights are part of --header in index.css. */}
       <div className="bg-[var(--text-charcoal)] text-sm font-bold leading-tight text-white min-[390px]:text-base min-[390px]:leading-tight xl:text-lg xl:leading-tight">
         <Link
           to={enrollLink}
@@ -219,7 +246,7 @@ const Navbar = () => {
           </span>
           <RedirectArrow size={16} className="hidden transition-transform group-hover:translate-x-1 md:block lg:h-5 lg:w-5" />
         </Link>
-        <div className="relative flex h-11 items-center justify-center transition-colors before:absolute before:inset-x-0 before:top-0 before:mx-auto before:h-px before:w-4/5 before:max-w-[52rem] before:bg-white/25 before:content-[''] hover:bg-[var(--primary-orange-dark)]">
+        <div className="flex h-11 items-center justify-center bg-[#2E2E4D] transition-colors hover:bg-[var(--primary-orange-dark)]">
           <Link to="/donate" onClick={closeMenus} className={`flex h-full items-center gap-2 px-2 decoration-2 underline-offset-4 hover:underline lg:gap-3 ${barFocus}`}>
             <Heart className="hidden h-4 w-4 flex-none min-[350px]:block lg:h-5 lg:w-5" aria-hidden="true" />
             <span><span className="hidden md:inline">Help keep Ignite free. </span>Donate<span className="hidden md:inline">!</span></span>
