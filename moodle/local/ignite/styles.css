@@ -158,6 +158,8 @@
    whether it is handed in. The three colours are those of the Campfire teams: Lanternlings for what is read, watched or
    practised, Candlelings for written work, Forgelings for a quiz that counts. */
 body.ignite-cp { --cp-read: #ddb75d; --cp-write: #e99a60; --cp-exam: #d97e77; }
+/* The same three as a light fill, for the boxes on the course page and the squares in the key above them. */
+body.ignite-cp { --cp-read-box: #fff9d2; --cp-write-box: #ffecd9; --cp-exam-box: #ffe5e9; }
 .ignite-cp__box { display: flex; justify-content: space-between; align-items: center; gap: 1.25rem; margin: 0 0 1.5rem; padding: 1.1rem 1.25rem; border-radius: 12px; background: #fff0e2; }
 .ignite-cp__box.is-good { background: #e3f2ea; }
 .ignite-cp__box strong { display: block; color: #1a1a2e; font-size: 1.125rem; }
@@ -178,9 +180,9 @@ body.ignite-cp { --cp-read: #ddb75d; --cp-write: #e99a60; --cp-exam: #d97e77; }
 .ignite-cp__buttons .singlebutton:has(input[value="removesubmissionconfirm"]) .btn { padding: .15rem .5rem; border: 0; background: none; color: #4a4a5e; font-size: 1rem; font-weight: 700; text-decoration: underline; }
 .ignite-cp__kinds { display: flex; flex-wrap: wrap; gap: .35rem 1.5rem; margin: 0 0 1.25rem; padding: 0; list-style: none; color: #4a4a5e; font-weight: 700; }
 .ignite-cp__kinds li { display: flex; align-items: center; gap: .5rem; }
-.ignite-cp__kinds li::before { content: ""; width: 22px; height: 4px; border-radius: 2px; background: var(--cp-read); }
-.ignite-cp__kinds .is-write::before { background: var(--cp-write); }
-.ignite-cp__kinds .is-exam::before { background: var(--cp-exam); }
+.ignite-cp__kinds li::before { content: ""; width: 20px; height: 20px; border: 1px solid #efe6df; border-radius: 4px; background: var(--cp-read-box); }
+.ignite-cp__kinds .is-write::before { background: var(--cp-write-box); }
+.ignite-cp__kinds .is-exam::before { background: var(--cp-exam-box); }
 /* Boost loads after the plugins and sets this margin to nothing on wide screens, so this goes by its id. */
 body.ignite-cp #ignite-cp-top { margin-bottom: 1.25rem; }
 a.ignite-cp__back, a.ignite-cp__on { color: #4a4a5e; font-weight: 700; text-decoration: none; }
@@ -269,9 +271,9 @@ body.ignite-cp-course .course-content .activity-grid > :is(.activity-icon, .acti
 body.ignite-cp-course .course-content .activity-grid :is(.activitytitle, .activityname) { align-self: center; margin: 0; padding-top: 0; padding-bottom: 0; }
 /* Here the colour fills the whole box, pale, and the icon is navy. What comes next is a shade stronger, and what is done
    keeps the green from the live footer. */
-body.ignite-cp-course .course-content .activity-item { --pale: #f9f1de; --next: #f3e6c6; }
-body.ignite-cp-course .course-content :is(.modtype_assign, .modtype_forum, .modtype_wiki, .modtype_workshop, .modtype_data) .activity-item { --pale: #fcebdd; --next: #f8dec9; }
-body.ignite-cp-course .course-content .modtype_quiz .activity-item:not([data-activityname*="Practice"]) { --pale: #f8e5e3; --next: #f2d3d0; }
+body.ignite-cp-course .course-content .activity-item { --pale: var(--cp-read-box); --next: #fff1b0; }
+body.ignite-cp-course .course-content :is(.modtype_assign, .modtype_forum, .modtype_wiki, .modtype_workshop, .modtype_data) .activity-item { --pale: var(--cp-write-box); --next: #ffdcbd; }
+body.ignite-cp-course .course-content .modtype_quiz .activity-item:not([data-activityname*="Practice"]) { --pale: var(--cp-exam-box); --next: #ffd2d9; }
 html body.ignite-cp-course .course-content li.activity:not(.ics-done, .modtype_label, .modtype_subsection) .activity-item { border-radius: 12px; background: var(--pale); }
 html body.ignite-cp-course .course-content li.activity.ignite-cp__now .activity-item { border-radius: 12px; background: var(--next); }
 body.ignite-cp-course .course-content li.activity .activityiconcontainer { --line: #1a1a2e; }
