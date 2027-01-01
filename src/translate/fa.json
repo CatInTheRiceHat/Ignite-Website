@@ -3523,5 +3523,8 @@
 "Did Someone Give You a Code?": "کسی به شما کد داده است؟",
 "New to Ignite? Enter their {1}-digit code, then make your free account.": "تازه به Ignite آمده‌اید؟ کد {1} رقمی او را وارد کنید، سپس حساب رایگان خود را بسازید.",
 "{1}-Digit Code": "کد {1} رقمی",
-"{1} digits": "{1} رقم"
+"{1} digits": "{1} رقم",
+"Referral Code (Optional)": "کد دعوت (اختیاری)",
+"We couldn't find this code. Check it, or leave this box empty.": "این کد را پیدا نکردیم. آن را بررسی کنید یا این کادر را خالی بگذارید.",
+"Every question needs an answer, except the referral code.": "باید به همهٔ سؤال‌ها جواب دهید، به‌جز کد دعوت."
 }

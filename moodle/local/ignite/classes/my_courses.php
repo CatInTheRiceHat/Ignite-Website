@@ -19,11 +19,13 @@ final class my_courses {
 
     /**
      * A section's name as a short label and the rest of it: "Week 1: What Makes a Leader?" gives "Week 1" and
-     * "What Makes a Leader?". A name with no numbered lead-in is the label, whole.
+     * "What Makes a Leader?". The number may be a word, as in "Week One – Self-Direction". A name with no numbered lead-in is
+     * the label, whole.
      */
     public static function label(string $name): array {
         $name = trim(preg_replace('/\s+/u', ' ', $name));
-        if (preg_match('/^(\D{1,12}?#?\d{1,3})\s*(?:[:|·]|\s[-–—])\s*(\S.*)$/u', $name, $match)) {
+        $number = '\D{1,12}?#?\d{1,3}|Week (?:One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|Eleven|Twelve)';
+        if (preg_match('/^(' . $number . ')\s*(?:[:|·]|\s[-–—])\s*(\S.*)$/u', $name, $match)) {
             return [trim($match[1]), $match[2]];
         }
         return [$name, ''];

@@ -4,6 +4,7 @@
 namespace local_ignite_signup\form;
 
 use local_ignite_signup\details;
+use local_ignite_signup\referral_box;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -71,6 +72,9 @@ final class details_form extends \moodleform {
                 $element->updateAttributes(['placeholder' => get_string('details_school_hint', 'local_ignite_signup')]);
             }
         }
+        if (!empty($this->_customdata['code'])) {
+            referral_box::add($mform);
+        }
         $this->add_action_buttons(false, get_string('details_save', 'local_ignite_signup'));
     }
 
@@ -101,6 +105,6 @@ final class details_form extends \moodleform {
             $errors[self::MEDIA_GROUP] = $errors[$media];
             unset($errors[$media]);
         }
-        return $errors;
+        return $errors + (empty($this->_customdata['code']) ? [] : referral_box::errors($data));
     }
 }

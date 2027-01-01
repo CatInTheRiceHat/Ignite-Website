@@ -5,8 +5,8 @@
     {"url":"#","form":"x","count":"4","goal":"5","burnt":0.8,"bombs":3,"marks":"1,2,3","labels":"$5|$10|$25",
      "steps":"5 referrals|10 referrals|25 referrals","totals":"$5 total|$15 total|$40 total","key":"family-x",
      "legend":"Each bomb is a gift card.","message":"Just 1 more referral to unlock your $5 gift card!",
-     "qualified":"4","pending":"2","hasgifts":true,"hasready":true,"gifts":[{"gift":"$5","friends":5,"ready":true,"look":"green"},
-     {"gift":"$10","friends":10,"ready":false,"look":"orange","state":"Pending","note":""}]}
+     "qualified":"4","pending":"2","hasgifts":true,"giftsall":"You can earn all of these, not just one!","hasready":true,"gifts":[{"gift":"$5","friends":5,"needs":"5 referrals","ready":true,"look":"green"},
+     {"gift":"$10","friends":10,"needs":"10 referrals","ready":false,"look":"orange","state":"Pending","note":""}]}
 }}
 <div id="family-now" class="live" data-from="{{url}}?live=1">
 <section class="fuse-home family-fuse" aria-labelledby="progress-title" data-xp="{{burnt}}" data-goal="{{bombs}}" data-award="1"
@@ -28,11 +28,13 @@
 {{#hasgifts}}
 <section class="card" aria-labelledby="gifts-title">
     <h2 id="gifts-title">{{#str}}family_gifts, local_ignite{{/str}}</h2>
+    {{#giftsall}}<p>{{giftsall}}</p>{{/giftsall}}
     {{#hasready}}<p>{{#str}}family_readytext, local_ignite{{/str}}</p>{{/hasready}}
     <ul class="gifts">
         {{#gifts}}
         <li class="is-{{look}}">
             <strong class="amount">{{gift}}</strong>
+            <span>{{needs}}</span>
             {{#ready}}
             <form method="post" action="{{url}}">
                 <input type="hidden" name="form" value="{{form}}">

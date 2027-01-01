@@ -121,6 +121,8 @@ const related = (asked: string) => (word: string) => {
 };
 
 interface Words { filler: Set<string>; danger: string[]; meanings: { english: string; words: string[][] }[] }
+/** Words alone, with one space between them, so that a danger phrase with a space at an end only fits where a word ends. */
+const phrase = (text: string) => fold(text).replace(/[^\p{L}\p{N}\p{M}]+/gu, ' ');
 /** What the search needs to read a language other than English. */
 export interface SearchLanguage {
   code: string;
@@ -146,7 +148,7 @@ const textCode = (text: string) => {
 export function buildSearchLanguage(code: string, lists: Record<string, SearchWords>, translations: Record<string, unknown> = {}): SearchLanguage {
   const words = Object.fromEntries(Object.entries(lists).map(([language, { filler, danger, meanings }]) => [language, {
     filler: new Set(filler.flatMap(split)),
-    danger: danger.map(fold),
+    danger: danger.map(phrase),
     meanings: meanings.map(([english, local]) => ({ english, words: local.map(split) })),
   }]));
   const translate = (text: string) => { const found = text && translations[textCode(text)]; return typeof found === 'string' ? found : ''; };
@@ -180,7 +182,7 @@ export const isSearch = (query: string) => query.trim().length > 1 || /[\p{Scrip
 
 /** True when someone may be in danger, in any of our languages, so that the page shows a helpline first. */
 export const mayBeInDanger = (query: string, language?: SearchLanguage | null) => needsHelpNow(query)
-  || (!!language && Object.values(language.words).some(({ danger }) => danger.some((words) => fold(query).includes(words))));
+  || (!!language && Object.values(language.words).some(({ danger }) => danger.some((words) => phrase(` ${query} `).includes(words))));
 
 /** What fits the words someone typed, best first. It reads the English words, and with a language also the words of that one. */
 export function searchSite(query: string, limit = 8, language?: SearchLanguage | null): SearchEntry[] {

@@ -930,6 +930,8 @@ if ($argv[2] === 'rewards') {
     check($page['labels'] === '$5|$10|$25|$50|$100|$110|$200|$300|$400|$400|$400|$500' && $page['marks'] === '1,2,3,4,5,6,7,8,9,10,11,12' && $page['bombs'] === 12 && $page['burnt'] === .8, 'The bombs have the gift cards on them, and the fuse is four fifths of the way to the first');
     check($page['legend'] === 'Each bomb is a gift card for you, up to $2,500 in total. Scroll sideways to see them all.' && str_starts_with($page['steps'], '5 referrals|10 referrals|') && str_ends_with($page['steps'], '|5,000 referrals') &&
         $page['totals'] === '$5 total|$15 total|$40 total|$90 total|$190 total|$300 total|$500 total|$800 total|$1,200 total|$1,600 total|$2,000 total|$2,500 total' && $page['key'] === 'family-' . substr(hash('sha256', referrals::code((int)$student->id)), 0, 12), 'It says when they go off, and what the browser remembers names nobody');
+    check($page['giftsall'] === 'You can earn all of these, not just one! Each milestone you reach adds another gift card, up to $2,500 in total.', 'The gift cards say that they are not a choice of one');
+    check(implode('|', array_column($page['gifts'], 'needs')) === $page['steps'], 'Every gift card says how many referrals it takes, as the bombs do');
     check(!post(), 'No email for single friends');
     as_user($student);
     $card = referrals::card();
@@ -948,6 +950,7 @@ if ($argv[2] === 'rewards') {
     check(family_page::data($parent)['gifts'][0]['note'] === '9/3/26', 'The date on it is short: month, day, year');
     check(family_rewards::start($parent, 5) === null && !post(), 'In review it cannot be claimed');
     check(family_rewards::reject((int)$have[5]->id) && family_page::data($parent)['gifts'][0]['state'] === 'Not Approved' && family_rewards::start($parent, 5) === null && !post(), 'nor when staff turn it down');
+    check(family_page::data($parent)['giftsall'] === '', 'The page does not promise all of them once one was turned down');
     check(family_rewards::approve((int)$have[5]->id) && cards($student)[5]->state === 'available' && !(int)cards($student)[5]->timenext, 'Staff can change their mind and approve it, and then the parent can claim it');
     $mails = post();
     check(count($mails) === 1 && $mails[0]->subject === 'You unlocked your $5 gift card! 🎉' && str_contains($mails[0]->text, '5 qualified referrals') && str_contains($mails[0]->text, 'ready to redeem'), 'That is when they get the one email');
@@ -1015,11 +1018,13 @@ if ($argv[2] === 'rewards') {
     check($page['message'] === '4 more referrals to unlock your €40 gift card.' && array_column($page['gifts'], 'ready', 'gift') === ['$5' => true, '$10' => true, '$25' => true, '€40' => false] &&
         array_column($page['gifts'], 'look') === ['green', 'green', 'green', 'orange'], 'The page shows both the old and the new, green when there is one to redeem');
     check($page['labels'] === '$5|$10|$25|€40' && $page['totals'] === '' && $page['legend'] === 'Each bomb is a gift card for you.' && $page['burnt'] === 3.2, 'and so do the bombs, with the three that went off');
+    check($page['giftsall'] === 'You can earn all of these, not just one! Each milestone you reach adds another gift card.', 'Dollars and euros have no total');
     $kept = get_config('local_ignite', 'giftmilestones');
     set_config('giftmilestones', json_encode([['friends' => 50, 'amount' => 20, 'currency' => 'USD', 'on' => true]]), 'local_ignite');
     $alone = joined(student('p6b@example.test'));
     $page2 = family_page::data($alone);
     check([$page2['labels'], $page2['bombs'], (float)$page2['burnt']] === ['$20', 1, 0.0] && str_contains($page2['legend'], 'The bomb is a gift card'), 'With a single gift card there is one bomb');
+    check($page2['giftsall'] === '', 'and no word about all of them');
     set_config('giftmilestones', $kept, 'local_ignite');
     post();
     crowd($student, 4);
@@ -1686,16 +1691,27 @@ if ($argv[2] === 'page') {
         . 'Feel free to take a look!' . ($gifts ? "\n\nI can also earn rewards for referring new students, and you can too!" : '') . "\n\n$link";
     check($message === $whole('guest', $public) && substr_count($message, 'http') === 1, 'Somebody who isn’t on Ignite says nothing about a child, and the message ends with their public link');
     check(array_map(static fn(string $one): string => strtok($one, '?'), array_slice($apps, 0, 6)) === ['https://wa.me/', 'https://www.facebook.com/sharer/sharer.php', 'https://www.instagram.com/direct/inbox/', 'https://x.com/intent/post', 'sms:', 'mailto:'], 'The apps are there');
-    foreach ([0 => 'text', 3 => 'text', 4 => 'body', 5 => 'body'] as $at => $name) {
+    foreach ([0 => 'text', 4 => 'body', 5 => 'body'] as $at => $name) {
         parse_str(ltrim(strstr($apps[$at], '?'), '?&'), $given);
         // An email's line breaks are two characters each.
         check(($given[$name] ?? '') === ($at === 5 ? str_replace("\n", "\r\n", $message) : $message) && strlen($apps[$at]) < 2000, "The message arrives whole, with its paragraphs ($name $at)");
     }
     check(($given['subject'] ?? '') === 'Free Life Skills Courses for Students', 'The email has its subject');
+    // X has a message of its own, word for word too, because a post has room for 280 characters. A link counts as 23 of them, however long it is.
+    $tail = ' It offers free online courses on life skills like financial literacy and leadership.';
+    $brief = ['parent' => 'Hi! My child has been using Ignite, and I thought your family might be interested as well.' . $tail, 'college' => 'Hi! I’ve been using Ignite, and I thought you might find it helpful too.' . $tail,
+        'guest' => 'Hi! I wanted to share Ignite because it might be helpful to you or someone you know.' . $tail];
+    $posted = static function(string $address): string {
+        parse_str((string)parse_url($address, PHP_URL_QUERY), $given);
+        return $given['text'] ?? '';
+    };
+    $onx = static fn(string $who, string $link, bool $gifts = true): string => $brief[$who] . ($gifts ? "\n\nI can also earn rewards for referring new students, and you can too!" : '') . "\n\n$link";
+    check($posted($apps[3]) === $onx('guest', $public), 'X opens with the short message');
     parse_str((string)parse_url($apps[1], PHP_URL_QUERY), $given);
     check($given === ['u' => $public] && !str_contains(implode(' ', $apps), 'key='), 'Facebook gets the link, and no app the private one');
     set_config('giftcards', 0, 'local_ignite');
     check($sent($visit($base))[0] === $whole('guest', $public, false), 'Without gift cards the message doesn’t mention rewards');
+    check($posted($sent($visit($base))[1][3]) === $onx('guest', $public, false), 'nor does the one for X');
     set_config('giftcards', 1, 'local_ignite');
     $parent = student('says.mum@example.test');
     $college = student(null, ['email' => 'says.college@example.test']);
@@ -1711,6 +1727,11 @@ if ($argv[2] === 'page') {
         return true;
     };
     check($right(), 'A parent speaks of their child, a college student of themselves, anybody else of neither, each with their own link');
+    foreach ($people as $who => $row) {
+        $link = referrals::link(referrals::code((int)$row->userid));
+        $post = $posted(\local_ignite\family_page::data($row)['send']['x']);
+        check($post === $onx($who, $link) && core_text::strlen(str_replace($link, str_repeat('x', 23), $post)) <= 280, "On X too, and it fits in a post ($who)");
+    }
     // The courses that are open are counted, and only those that anyone new can join now.
     $course = static function(array $change = [], bool $visible = true) use ($DB): int {
         static $number = 0;

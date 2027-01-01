@@ -3523,5 +3523,8 @@
 "Did Someone Give You a Code?": "Ada yang Memberimu Kode?",
 "New to Ignite? Enter their {1}-digit code, then make your free account.": "Baru di Ignite? Masukkan kode {1} digit dari mereka, lalu buat akun gratismu.",
 "{1}-Digit Code": "Kode {1} Digit",
-"{1} digits": "{1} digit"
+"{1} digits": "{1} angka",
+"Referral Code (Optional)": "Kode Undangan (Opsional)",
+"We couldn't find this code. Check it, or leave this box empty.": "Kami tidak menemukan kode ini. Periksa lagi, atau biarkan kotak ini kosong.",
+"Every question needs an answer, except the referral code.": "Setiap pertanyaan harus dijawab, kecuali kode undangan."
 }

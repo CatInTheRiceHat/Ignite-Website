@@ -3523,5 +3523,8 @@
 "Organization": "団体",
 "${1} and up": "{1}ドルから",
 "That doesn't look like a real email address. Did you mean this one?": "正しいメールアドレスではないようです。こちらのことですか？",
-"Who is giving?": "どなたからのご支援ですか？"
+"Who is giving?": "どなたからのご支援ですか？",
+"Referral Code (Optional)": "紹介コード（任意）",
+"We couldn't find this code. Check it, or leave this box empty.": "このコードは見つかりませんでした。コードを確認するか、この欄を空のままにしてください。",
+"Every question needs an answer, except the referral code.": "紹介コード以外のすべての質問に答えてください。"
 }

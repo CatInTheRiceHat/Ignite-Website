@@ -104,8 +104,8 @@ final class referrals {
         return $user && self::eligible($user);
     }
 
-    /** Note who invited an account that has just been made. Once written it is never changed. Returns whether it was. */
-    public static function attribute(int $userid, string $code): bool {
+    /** Note who invited a new account, made just now or at $made. Once written it is never changed. Returns whether it was. */
+    public static function attribute(int $userid, string $code, ?int $made = null): bool {
         global $DB;
         if (!self::running() || !($inviterid = self::inviter($code)) || $inviterid === $userid) {
             return false;
@@ -116,7 +116,7 @@ final class referrals {
             return false;
         }
         $DB->insert_record('local_ignite_referral', (object)['userid' => $userid, 'inviterid' => $inviterid, 'state' => 'pending',
-            'timenext' => time() + self::SOONEST, 'timecreated' => time()]);
+            'timenext' => time() + self::SOONEST, 'timecreated' => $made ?? time()]);
         return true;
     }
 

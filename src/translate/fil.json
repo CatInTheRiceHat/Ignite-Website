@@ -3523,5 +3523,8 @@
 "Did Someone Give You a Code?": "May Nagbigay Ba sa Iyo ng Code?",
 "New to Ignite? Enter their {1}-digit code, then make your free account.": "Bago sa Ignite? Ilagay ang code nila na may {1} numero, tapos gumawa ng libreng account mo.",
 "{1}-Digit Code": "Code na May {1} Numero",
-"{1} digits": "{1} numero"
+"{1} digits": "{1} numero",
+"Referral Code (Optional)": "Referral Code (Hindi Kailangan)",
+"We couldn't find this code. Check it, or leave this box empty.": "Hindi namin makita ang code na ito. I-check ito, o iwanang walang laman ang kahong ito.",
+"Every question needs an answer, except the referral code.": "Kailangang sagutin ang bawat tanong, maliban sa referral code."
 }

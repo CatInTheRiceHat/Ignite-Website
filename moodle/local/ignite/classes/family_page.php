@@ -71,17 +71,19 @@ final class family_page {
      * The ready-made message and the addresses that open an app with it. It says about the sender only what is true: a parent's
      * child is on Ignite, a college student is there themselves, and of anybody else we don't know. The courses are counted each
      * time, and without any the message has no number. Whoever can earn gift cards says so, because it is an advertisement then.
-     * The link comes last, in a paragraph of its own, so that no app takes a full stop for a part of it.
+     * The link comes last, in a paragraph of its own, so that no app takes a full stop for a part of it. X has a shorter message,
+     * because a post there has room for 280 characters, of which any link takes 23.
      */
     private static function send(string $link, bool $own, bool $guest, bool $gifts): array {
         $open = course_catalog::open();
         $text = implode("\n\n", array_filter([self::say($guest ? 'send_guest' : ($own ? 'send_own' : 'send_parent')),
             ($open ? self::say($open === 1 ? 'send_open1' : 'send_open', $open) . ' ' : '') . self::say('send_look'), $gifts ? self::say('send_gift') : ''])) . "\n\n";
         $message = $text . $link;
+        $short = implode("\n\n", array_filter([self::say($guest ? 'send_x_guest' : ($own ? 'send_x_own' : 'send_x_parent')), $gifts ? self::say('send_gift') : '', $link]));
         $to = static fn(string $address, array $fields): string => $address . http_build_query($fields, '', '&', PHP_QUERY_RFC3986);
         return ['text' => $text, 'message' => $message, 'whatsapp' => $to('https://wa.me/?', ['text' => $message]),
             // Facebook takes the link alone, and shows the picture and words that refer.php gives it.
-            'facebook' => $to('https://www.facebook.com/sharer/sharer.php?', ['u' => $link]), 'x' => $to('https://x.com/intent/post?', ['text' => $message]),
+            'facebook' => $to('https://www.facebook.com/sharer/sharer.php?', ['u' => $link]), 'x' => $to('https://x.com/intent/post?', ['text' => $short]),
             // iPhones want the & and Androids the ?, and each skips the other's.
             'sms' => $to('sms:?&', ['body' => $message]),
             // Mail programs only know a line break by both of its characters.
@@ -181,6 +183,7 @@ final class family_page {
                 continue;
             }
             $gifts[] = ['gift' => family_rewards::money((int)$one['amount'], $one['currency']), 'friends' => $friends, 'ready' => $ready,
+                'needs' => number_format($friends) . ' ' . self::say($friends === 1 ? 'referral' : 'referrals'),
                 'look' => ['sent' => 'green', 'available' => 'green', 'coming' => 'orange', 'rejected' => 'plain'][$state] ?? 'yellow',
                 'state' => $ready ? '' : self::say('state_' . $state), 'rejected' => $state === 'rejected',
                 'note' => match ($state) {
@@ -190,7 +193,14 @@ final class family_page {
                     default => self::date((int)$one['timeclaimed'] ?: (int)$one['timecreated']),
                 }];
         }
-        return ['gifts' => $gifts, 'hasgifts' => (bool)$gifts, 'hasready' => in_array(true, array_column($gifts, 'ready'), true), 'offers' => (bool)$offered];
+        // Side by side they look like a choice of one. Dollars and euros have no sum, and one that was turned down can't be earned.
+        $all = $have + $offered;
+        $states = array_map(static fn($one): string => ((array)$one)['state'] ?? 'coming', $all);
+        $currencies = array_unique(array_column($all, 'currency'));
+        $total = count($currencies) === 1 ? family_rewards::money((int)array_sum(array_column($all, 'amount')), reset($currencies)) : '';
+        $more = count($all) > 1 && in_array('coming', $states, true) && !in_array('rejected', $states, true);
+        return ['giftsall' => !$more ? '' : ($total === '' ? self::say('giftsall') : self::say('giftsalltotal', $total)),
+            'gifts' => $gifts, 'hasgifts' => (bool)$gifts, 'hasready' => in_array(true, array_column($gifts, 'ready'), true), 'offers' => (bool)$offered];
     }
 
     private static function friends(int $friends): string {

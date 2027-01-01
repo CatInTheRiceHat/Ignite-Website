@@ -5,7 +5,7 @@
  */
 const lists: Record<string, string> = {
   es: `- a al como con cual cuales cuando de del donde el ella en es esta este esto hacer hago hay la las lo los me mi mis o para por porque puedo que quien quiero se ser si sobre son su sus tengo tu un una y yo
-! suicid|matarme|quiero morir|quitarme la vida|hacerme dano|lastimarme|cortarme|me pega|me golpea|me toca|abus|violacion|violaron|no me siento segur
+! suicid|matarme|quiero morir|quitarme la vida|hacerme dano|lastimarme|cortarme|me pega|me golpea| me toca|abus|violacion|violaron|no me siento segur
 money dinero plata finanzas ahorrar
 donate donar donacion donaciones donativo
 sponsor patrocinar patrocinador patrocinio
@@ -943,7 +943,7 @@ rights 権利
 phone スマホ 携帯 電話
 time 時間`,
   pt: `- a o as os e de do da dos das em no na nos nas um uma por para pra com que como onde quando qual quais quem porque eu meu minha meus minhas me mim você voce seu sua ele ela isso isto este esta é ser estar tem tenho ter há posso pode quero fazer faço sobre ou se ao
-! suicíd|suicid|me matar|quero morrer|queria morrer|vontade de morrer|tirar minha vida|tirar a minha vida|acabar com a minha vida|acabar com minha vida|me machucar|me machuco|me ferir|me cortar|me corto|me bate|me agride|me toca|abusa|abuso|abusad|estupr|violência sexual|violencia sexual|não me sinto segur|nao me sinto segur|não estou segur|nao estou segur|abusiv|não tô segur|nao to segur
+! suicíd|suicid|me matar|quero morrer|queria morrer|vontade de morrer|tirar minha vida|tirar a minha vida|acabar com a minha vida|acabar com minha vida|me machucar|me machuco|me ferir|me cortar|me corto| me bate|me agride| me toca|abusa|abuso|abusad|estupr|violência sexual|violencia sexual|não me sinto segur|nao me sinto segur|não estou segur|nao estou segur|abusiv|não tô segur|nao to segur
 money dinheiro grana finanças financas poupar orçamento
 donate doar doação doacao doações doacoes
 sponsor patrocinar patrocinador patrocínio patrocinio
@@ -1144,7 +1144,7 @@ rights rechte recht
 phone handy telefon smartphone
 time zeit zeitmanagement planen`,
   it: `- a ad al alla anche che chi ci come con cosa da dei del della di dove e ed è fare faccio gli ha ho i il in io la le lo mi mia mie miei mio nel nella non o per perché posso quale quali quando quanto quello questa questo qui se si sono su sul sulla tu un una uno voglio vorrei
-! suicid|uccidermi|ammazzarmi|mi uccido|mi ammazzo|voglio morire|vorrei morire|vorrei essere mort|togliermi la vita|farla finita|non voglio più vivere|non voglio piu vivere|farmi del male|farmi male|mi faccio del male|mi faccio male|tagliarmi|mi taglio|autolesion|mi picchia|mi picchiano|mi ha picchiat|mi fa del male|mi mena|mi menano|mi tocca|mi toccano|mi ha toccat|abusa di me|abusi sessual|abuso sessual|abusat|stupr|violentat|violenza|molestat|mi molesta|non mi sento al sicuro|non sono al sicuro|sono in pericolo
+! suicid|uccidermi|ammazzarmi|mi uccido|mi ammazzo|voglio morire|vorrei morire|vorrei essere mort|togliermi la vita|farla finita|non voglio più vivere|non voglio piu vivere|farmi del male|farmi male|mi faccio del male|mi faccio male|tagliarmi|mi taglio|autolesion|mi picchia|mi picchiano|mi ha picchiat|mi fa del male| mi mena |mi menano|mi tocca|mi toccano|mi ha toccat|abusa di me|abusi sessual|abuso sessual|abusat|stupr|violentat|violenza|molestat|mi molesta|non mi sento al sicuro|non sono al sicuro|sono in pericolo
 money soldi denaro finanza risparmiare paghetta
 donate donare donazione donazioni dona offerta
 sponsor sponsor sponsorizzare sponsorizzazione
@@ -1345,14 +1345,14 @@ rights права
 phone телефон мобільний смартфон
 time час планування тайм-менеджмент`,
   tr: `- ve veya ile bir bu şu o ben benim beni bana sen mi mı mu mü ne nasıl nasil nerede nereden neden niye kim hangi için icin da de ki var yok çok cok daha en gibi istiyorum istiyom lazım lazim olur yapabilir miyim
-! intihar|kendimi öldür|kendimi oldur|ölmek ist|olmek ist|yaşamak istemiyo|yasamak istemiyo|canıma kıy|canima kiy|hayatıma son ver|hayatima son ver|kendime zarar|kendimi kesiyo|kendimi kesme|kendimi kesti|kolumu kes|bileğimi kes|bilegimi kes|bana vuruyo|beni dövüyo|beni dovuyo|beni dövdü|beni dovdu|bana vurdu|bana dokunuyo|beni elliyo|beni taciz|cinsel taciz|taciz edil|taciz ediyo|istismar|tecavüz|tecavuz|şiddet görüyo|siddet goruyo|güvende değil|guvende degil|güvende hissetm|guvende hissetm
+! intihar|kendimi öldür|kendimi oldur| ölmek ist| olmek ist|yaşamak istemiyo|yasamak istemiyo|canıma kıy|canima kiy|hayatıma son ver|hayatima son ver|kendime zarar|kendimi kesiyo|kendimi kesme|kendimi kesti|kolumu kes|bileğimi kes|bilegimi kes|bana vuruyo|beni dövüyo|beni dovuyo|beni dövdü|beni dovdu|bana vurdu|bana dokunuyo|beni elliyo|beni taciz|cinsel taciz|taciz edil|taciz ediyo|istismar|tecavüz|tecavuz|şiddet görüyo|siddet goruyo|güvende değil|guvende degil|güvende hissetm|guvende hissetm
 money para finans harçlık birikim bütçe
 donate bağış bağışla bağışlamak yardım
 sponsor sponsor sponsorluk destekçi
 partner ortak ortaklık partner işbirliği
 volunteer gönüllü gönüllülük
 internship staj stajyer
-job iş meslek çalışmak
+job iş-ilanı iş meslek çalışmak
 course kurs kurslar ders dersler
 free ücretsiz bedava parasız
 signup kaydol kayıt üyelik üye hesap
@@ -1412,7 +1412,7 @@ rights haklar hak haklarım
 phone telefon cep
 time zaman vakit süre`,
   vi: `- và hoặc là của cho về với trong ở tại từ đến để mà này đó kia một các những có không được làm sao thế nào gì đâu nếu khi tôi mình em bạn con muốn cần hãy rất cũng đã đang sẽ
-! tự tử|tự sát|muốn chết|mún chết|không muốn sống|ko muốn sống|hết muốn sống|chán sống|kết liễu|giết mình|giết chính mình|giết bản thân|làm đau bản thân|làm đau chính mình|làm hại bản thân|tự làm đau|tự làm hại|tự hành hạ|rạch tay|rạch cổ tay|cắt tay|cắt cổ tay|đánh đập|bị đánh|bạo hành|bạo lực|sờ soạng|sờ vào em|sờ vào mình|sờ vào người|chạm vào người|đụng chạm|bị sàm sỡ|bị lạm dụng|lạm dụng tình dục|xâm hại|hiếp dâm|cưỡng hiếp|cưỡng bức|quấy rối tình dục|không an toàn|ko an toàn|không thấy an toàn|không cảm thấy an toàn|bố đánh em|bố đánh mình|bố đánh tôi|ba đánh em|ba đánh mình|ba đánh tôi|mẹ đánh em|mẹ đánh mình|mẹ đánh tôi|cha đánh em|cha đánh mình|cha đánh tôi|hay đánh em|hay đánh mình|hay đánh tôi|nó đánh em|nó đánh mình|nó đánh tôi|thầy đánh em|thầy đánh mình|thầy đánh tôi|đánh con|sờ người em|sờ người mình|sờ mó người
+! tự sát | tự tử |muốn chết|mún chết|không muốn sống|ko muốn sống|hết muốn sống|chán sống|kết liễu|giết mình|giết chính mình|giết bản thân|làm đau bản thân|làm đau chính mình|làm hại bản thân|tự làm đau|tự làm hại|tự hành hạ|rạch tay|rạch cổ tay|cắt tay|cắt cổ tay|đánh đập|mình bị đánh|em bị đánh|tôi bị đánh|con bị đánh|bị bố đánh|bị ba đánh|bị mẹ đánh|bị cha đánh|bạo hành|bạo lực|sờ soạng|sờ vào em|sờ vào mình|sờ vào người|chạm vào người|đụng chạm|bị sàm sỡ|bị lạm dụng|lạm dụng tình dục|xâm hại|hiếp dâm|cưỡng hiếp|cưỡng bức|quấy rối tình dục|không an toàn|ko an toàn|không thấy an toàn|không cảm thấy an toàn|bố đánh em|bố đánh mình|bố đánh tôi|ba đánh em|ba đánh mình|ba đánh tôi|mẹ đánh em|mẹ đánh mình|mẹ đánh tôi|cha đánh em|cha đánh mình|cha đánh tôi|hay đánh em|hay đánh mình|hay đánh tôi|nó đánh em|nó đánh mình|nó đánh tôi|thầy đánh em|thầy đánh mình|thầy đánh tôi|đánh con|sờ người em|sờ người mình|sờ mó người
 money tiền tiền-bạc tài-chính tiết-kiệm
 donate quyên-góp ủng-hộ đóng-góp từ-thiện
 sponsor tài-trợ nhà-tài-trợ
@@ -1553,7 +1553,7 @@ sponsor สปอนเซอร์ ผู้สนับสนุน สนั�
 partner พาร์ตเนอร์ พาร์ทเนอร์ ความร่วมมือ ร่วมงาน หุ้นส่วน
 volunteer อาสาสมัคร จิตอาสา อาสา
 internship ฝึกงาน เด็กฝึกงาน นักศึกษาฝึกงาน ที่ฝึกงาน
-job งาน อาชีพ สมัครงาน ทำงาน หางาน
+job สมัครงาน งาน อาชีพ ทำงาน หางาน
 course คอร์ส คอร์สเรียน วิชา บทเรียน เรียน
 free ฟรี เรียนฟรี ไม่เสียเงิน ค่าใช้จ่าย ราคา
 signup สมัคร ลงทะเบียน ลงเรียน สมัครเรียน สร้างบัญชี
@@ -1613,14 +1613,14 @@ rights สิทธิ สิทธิ์ สิทธินักเรีย�
 phone โทรศัพท์ มือถือ โทรศัพท์มือถือ
 time เวลา บริหารเวลา จัดเวลา ตารางเวลา`,
   ms: `- ada adakah akan aku anda apa apakah atau awak bagaimana bagi bila boleh bolehkah buat dalam dan dari daripada dengan di dia hendak ialah ini itu ke kenapa kepada macam mahu mana mengapa mereka nak oleh pada perlu saya sebab siapa tentang untuk yang
-! bunuh diri|membunuh diri|bunuh saya|bunuh aku|nak mati|ingin mati|mahu mati|hendak mati|tak nak hidup|tak mahu hidup|tamatkan hidup|cederakan diri|mencederakan diri|sakiti diri|kelar tangan|toreh tangan|potong tangan|pukul saya|pukul aku|pukul sy|sentuh saya|sentuh aku|raba saya|raba aku|meraba|dirogol|merogol|rogol saya|rogol aku|dicabul|mencabul|cabul saya|cabul aku|didera|mendera saya|mendera aku|penderaan|tidak selamat|tak selamat|x selamat|rasa terancam|suicid
+! bunuh diri|membunuh diri|bunuh saya|bunuh aku|nak mati |ingin mati|mahu mati|hendak mati|tak nak hidup|tak mahu hidup|tamatkan hidup|cederakan diri|mencederakan diri|sakiti diri|kelar tangan|toreh tangan|potong tangan|pukul saya|pukul aku|pukul sy|sentuh saya|sentuh aku|raba saya|raba aku|meraba|dirogol|merogol|rogol saya|rogol aku|dicabul|mencabul|cabul saya|cabul aku| didera|mendera saya|mendera aku|penderaan|tidak selamat|tak selamat|x selamat|rasa terancam|suicid
 money duit wang kewangan simpan bajet
 donate derma menderma sumbangan sumbang
 sponsor penaja taja menaja tajaan
 partner kerjasama bekerjasama rakan
 volunteer sukarelawan sukarela
 internship latihan-industri pelatih praktikal intern
-job kerja pekerjaan jawatan
+job pekerjaan kerja jawatan
 course kursus kelas
 free percuma gratis
 signup daftar pendaftaran mendaftar akaun
@@ -1955,7 +1955,7 @@ sponsor ɗaukar-nauyi daukar-nauyi tallafi
 partner hulɗa hulda haɗin-gwiwa hadin-gwiwa abokin-hulɗa
 volunteer sa-kai aikin-sa-kai
 internship koyon-aiki horo
-job aiki ayyuka sana'a
+job ɗaukar-aiki aiki ayyuka sana'a
 course kwas kwasa-kwasai darasi karatu
 free kyauta
 signup rijista rajista asusu

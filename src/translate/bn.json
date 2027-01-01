@@ -3523,5 +3523,8 @@
 "Did Someone Give You a Code?": "কেউ কি আপনাকে কোড দিয়েছেন?",
 "New to Ignite? Enter their {1}-digit code, then make your free account.": "Ignite-এ নতুন? তাঁর দেওয়া {1} সংখ্যার কোডটি লিখুন, তারপর আপনার ফ্রি অ্যাকাউন্ট তৈরি করুন।",
 "{1}-Digit Code": "{1} সংখ্যার কোড",
-"{1} digits": "{1}টি সংখ্যা"
+"{1} digits": "{1}টি সংখ্যা",
+"Referral Code (Optional)": "রেফারেল কোড (না দিলেও চলবে)",
+"We couldn't find this code. Check it, or leave this box empty.": "এই কোডটি আমরা খুঁজে পাইনি। কোডটি ঠিক আছে কি না দেখুন, অথবা ঘরটি খালি রাখুন।",
+"Every question needs an answer, except the referral code.": "রেফারেল কোড ছাড়া প্রতিটি প্রশ্নের উত্তর দিতে হবে।"
 }

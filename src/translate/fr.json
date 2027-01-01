@@ -3523,5 +3523,8 @@
 "Did Someone Give You a Code?": "Quelqu’un vous a donné un code ?",
 "New to Ignite? Enter their {1}-digit code, then make your free account.": "Nouveau sur Ignite ? Saisissez son code à {1} chiffres, puis créez votre compte gratuit.",
 "{1}-Digit Code": "Code à {1} chiffres",
-"{1} digits": "{1} chiffres"
+"{1} digits": "{1} chiffres",
+"Referral Code (Optional)": "Code de parrainage (facultatif)",
+"We couldn't find this code. Check it, or leave this box empty.": "Nous n'avons pas trouvé ce code. Vérifiez-le ou laissez cette case vide.",
+"Every question needs an answer, except the referral code.": "Il faut répondre à toutes les questions, sauf au code de parrainage."
 }

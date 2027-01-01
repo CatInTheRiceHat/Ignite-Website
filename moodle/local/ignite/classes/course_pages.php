@@ -18,10 +18,10 @@ final class course_pages {
     /** Activities with a start button of their own. Until they are done, the way on is a plain link and not a second button. */
     private const STARTED = ['quiz', 'lesson', 'scorm', 'h5pactivity', 'choice', 'feedback'];
 
-    /** The colour of a step: 'write' for written work, 'exam' for a quiz that counts, '' for what is read, watched or practised. */
-    public static function kind(string $mod, string $name): string {
+    /** The colour of a step: 'write' for written work, 'exam' for every quiz, practice ones too, '' for what is read, watched or practised. */
+    public static function kind(string $mod): string {
         if ($mod === 'quiz') {
-            return preg_match('/\bpractice\b/iu', $name) ? '' : 'exam';
+            return 'exam';
         }
         return in_array($mod, self::WRITTEN, true) ? 'write' : '';
     }
@@ -110,9 +110,6 @@ final class course_pages {
         try {
             if ($place = self::place($PAGE)) {
                 $PAGE->add_body_classes(['ignite-cp', 'ignite-cp-' . $place]);
-                if ($PAGE->cm && $PAGE->cm->modname === 'quiz' && self::kind('quiz', $PAGE->cm->name) === '') {
-                    $PAGE->add_body_class('ignite-cp-practice');
-                }
             }
         } catch (\Throwable $problem) {
             debugging('Ignite course pages: ' . $problem->getMessage(), DEBUG_DEVELOPER);
@@ -159,7 +156,7 @@ final class course_pages {
             }
             $tracked = $completion && $cm->completion != COMPLETION_TRACKING_NONE;
             $steps[] = ['id' => (int)$cm->id, 'name' => dashboard::plain($cm->name), 'url' => $url->out(false),
-                'kind' => self::kind($cm->modname, $cm->name), 'tracked' => $tracked,
+                'kind' => self::kind($cm->modname), 'tracked' => $tracked,
                 'done' => $tracked && milestone_eligibility::state_matches(
                     (int)$completion->get_data($cm, true)->completionstate, 'complete')];
         }
@@ -216,6 +213,7 @@ final class course_pages {
             'next' => $next ? [
                 'title' => get_string('cp_next', 'local_ignite', $title), 'note' => $note, 'url' => $next['url'],
                 'action' => get_string('catalog_continue', 'local_ignite')] : false,
+            'done' => get_string('courses_stop_done', 'local_ignite'),
             'read' => get_string('cp_read', 'local_ignite'), 'write' => get_string('cp_write', 'local_ignite'),
             'exam' => get_string('cp_exam', 'local_ignite')]),
             ['now' => array_values(array_unique(array_merge($next ? [$next['id']] : [], array_map('intval', array_column($waiting, 'cmid'))))),

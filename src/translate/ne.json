@@ -3523,5 +3523,8 @@
 "Did Someone Give You a Code?": "कसैले तपाईंलाई कोड दिएको छ?",
 "New to Ignite? Enter their {1}-digit code, then make your free account.": "Ignite मा नयाँ हुनुहुन्छ? उहाँले दिनुभएको {1} अङ्कको कोड हाल्नुहोस्, अनि आफ्नो निःशुल्क खाता बनाउनुहोस्।",
 "{1}-Digit Code": "{1} अङ्कको कोड",
-"{1} digits": "{1} अङ्क"
+"{1} digits": "{1} अङ्क",
+"Referral Code (Optional)": "रेफरल कोड (ऐच्छिक)",
+"We couldn't find this code. Check it, or leave this box empty.": "हामीले यो कोड भेटेनौँ। कोड जाँच्नुहोस् वा यो बाकस खाली छोड्नुहोस्।",
+"Every question needs an answer, except the referral code.": "रेफरल कोडबाहेक हरेक प्रश्नको जवाफ दिनुपर्छ।"
 }

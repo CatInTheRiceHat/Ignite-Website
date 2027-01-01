@@ -3523,5 +3523,8 @@
 "Did Someone Give You a Code?": "ኮድ የሰጠዎት ሰው አለ?",
 "New to Ignite? Enter their {1}-digit code, then make your free account.": "ለIgnite አዲስ ነዎት? የሰጡዎትን ባለ {1} አሃዝ ኮድ ያስገቡ፣ ከዚያ ነፃ አካውንትዎን ይክፈቱ።",
 "{1}-Digit Code": "ባለ {1} አሃዝ ኮድ",
-"{1} digits": "{1} አሃዞች"
+"{1} digits": "{1} አሃዞች",
+"Referral Code (Optional)": "የግብዣ ኮድ (ግዴታ አይደለም)",
+"We couldn't find this code. Check it, or leave this box empty.": "ይህን ኮድ አላገኘነውም። ያረጋግጡት፣ ወይም ይህን ሳጥን ባዶ ይተዉት።",
+"Every question needs an answer, except the referral code.": "ከግብዣ ኮዱ በስተቀር እያንዳንዱ ጥያቄ መልስ ያስፈልገዋል።"
 }

@@ -181,7 +181,7 @@ const SiteSearch = ({ onOpen }: { onOpen: () => void }) => {
           onOpen();
           flushSync(() => setMenu(toggle.current!.closest('nav')));
         }}
-        className={`flex h-11 w-11 items-center justify-center rounded-full bg-[#FFE6CC] text-[var(--text-charcoal)] transition-colors hover:bg-[var(--primary-orange)] hover:text-white ${focusStyles}`}
+        className={`flex h-11 w-11 items-center justify-center rounded-full text-[var(--text-charcoal)] transition-colors hover:bg-orange-50 hover:text-[var(--primary-orange)] ${focusStyles}`}
       >
         {open ? <X className="h-6 w-6" strokeWidth={2.5} aria-hidden="true" /> : <Search className="h-6 w-6" strokeWidth={2.5} aria-hidden="true" />}
       </button>

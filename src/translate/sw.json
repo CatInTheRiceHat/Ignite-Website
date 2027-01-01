@@ -3523,5 +3523,8 @@
 "Did Someone Give You a Code?": "Je, Kuna Mtu Aliyekupa Msimbo?",
 "New to Ignite? Enter their {1}-digit code, then make your free account.": "Je, wewe ni mgeni kwenye Ignite? Weka msimbo wake wa tarakimu {1}, kisha ufungue akaunti yako ya bure.",
 "{1}-Digit Code": "Msimbo wa Tarakimu {1}",
-"{1} digits": "Tarakimu {1}"
+"{1} digits": "Tarakimu {1}",
+"Referral Code (Optional)": "Msimbo wa Mwaliko (Si Lazima)",
+"We couldn't find this code. Check it, or leave this box empty.": "Hatukupata msimbo huu. Uangalie tena, au uache kisanduku hiki kikiwa tupu.",
+"Every question needs an answer, except the referral code.": "Kila swali linahitaji jibu, isipokuwa msimbo wa mwaliko."
 }
