@@ -1686,16 +1686,27 @@ if ($argv[2] === 'page') {
         . 'Feel free to take a look!' . ($gifts ? "\n\nI can also earn rewards for referring new students, and you can too!" : '') . "\n\n$link";
     check($message === $whole('guest', $public) && substr_count($message, 'http') === 1, 'Somebody who isn’t on Ignite says nothing about a child, and the message ends with their public link');
     check(array_map(static fn(string $one): string => strtok($one, '?'), array_slice($apps, 0, 6)) === ['https://wa.me/', 'https://www.facebook.com/sharer/sharer.php', 'https://www.instagram.com/direct/inbox/', 'https://x.com/intent/post', 'sms:', 'mailto:'], 'The apps are there');
-    foreach ([0 => 'text', 3 => 'text', 4 => 'body', 5 => 'body'] as $at => $name) {
+    foreach ([0 => 'text', 4 => 'body', 5 => 'body'] as $at => $name) {
         parse_str(ltrim(strstr($apps[$at], '?'), '?&'), $given);
         // An email's line breaks are two characters each.
         check(($given[$name] ?? '') === ($at === 5 ? str_replace("\n", "\r\n", $message) : $message) && strlen($apps[$at]) < 2000, "The message arrives whole, with its paragraphs ($name $at)");
     }
     check(($given['subject'] ?? '') === 'Free Life Skills Courses for Students', 'The email has its subject');
+    // X has a message of its own, word for word too, because a post has room for 280 characters. A link counts as 23 of them, however long it is.
+    $tail = ' It offers free online courses on life skills like financial literacy and leadership.';
+    $brief = ['parent' => 'Hi! My child has been using Ignite, and I thought your family might be interested as well.' . $tail, 'college' => 'Hi! I’ve been using Ignite, and I thought you might find it helpful too.' . $tail,
+        'guest' => 'Hi! I wanted to share Ignite because it might be helpful to you or someone you know.' . $tail];
+    $posted = static function(string $address): string {
+        parse_str((string)parse_url($address, PHP_URL_QUERY), $given);
+        return $given['text'] ?? '';
+    };
+    $onx = static fn(string $who, string $link, bool $gifts = true): string => $brief[$who] . ($gifts ? "\n\nI can also earn rewards for referring new students, and you can too!" : '') . "\n\n$link";
+    check($posted($apps[3]) === $onx('guest', $public), 'X opens with the short message');
     parse_str((string)parse_url($apps[1], PHP_URL_QUERY), $given);
     check($given === ['u' => $public] && !str_contains(implode(' ', $apps), 'key='), 'Facebook gets the link, and no app the private one');
     set_config('giftcards', 0, 'local_ignite');
     check($sent($visit($base))[0] === $whole('guest', $public, false), 'Without gift cards the message doesn’t mention rewards');
+    check($posted($sent($visit($base))[1][3]) === $onx('guest', $public, false), 'nor does the one for X');
     set_config('giftcards', 1, 'local_ignite');
     $parent = student('says.mum@example.test');
     $college = student(null, ['email' => 'says.college@example.test']);
@@ -1711,6 +1722,11 @@ if ($argv[2] === 'page') {
         return true;
     };
     check($right(), 'A parent speaks of their child, a college student of themselves, anybody else of neither, each with their own link');
+    foreach ($people as $who => $row) {
+        $link = referrals::link(referrals::code((int)$row->userid));
+        $post = $posted(\local_ignite\family_page::data($row)['send']['x']);
+        check($post === $onx($who, $link) && core_text::strlen(str_replace($link, str_repeat('x', 23), $post)) <= 280, "On X too, and it fits in a post ($who)");
+    }
     // The courses that are open are counted, and only those that anyone new can join now.
     $course = static function(array $change = [], bool $visible = true) use ($DB): int {
         static $number = 0;
