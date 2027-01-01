@@ -1185,17 +1185,41 @@ $string['family_copied'] = 'Copied! Paste it into a message to a friend.';
 $string['family_copyfailed'] = 'Your browser didn’t copy it. The link is selected above, so you can copy it yourself.';
 $string['family_send'] = 'Share With a Ready-Made Message';
 $string['family_send_how'] = 'WeChat, Facebook and Instagram don’t let us fill in the words, so we copy the message for you to paste.';
-$string['family_send_parent'] = 'Hi! My child has been using Ignite, and I thought your family might be interested as well. Ignite offers free online courses that teach practical life skills, including financial literacy, leadership, and building healthy friendships. These are things I wish I had learned at their age.';
-$string['family_send_own'] = 'Hi! I’ve been using Ignite, and I thought you might find it helpful too. Ignite offers free online courses on practical life skills, including financial literacy, leadership, and building healthy friendships. Being in college has made me realize how important these skills are as we become more independent.';
-$string['family_send_guest'] = 'Hi! I wanted to share Ignite with you because I thought it might be helpful to you or someone you know. Ignite offers free online courses on practical life skills, including financial literacy, leadership, and building healthy friendships. I especially appreciate that anyone can learn these skills at their own pace, regardless of their background.';
-$string['family_send_x_parent'] = 'Hi! My child has been using Ignite, and I thought your family might be interested as well. It offers free online courses on life skills like financial literacy and leadership.';
-$string['family_send_x_own'] = 'Hi! I’ve been using Ignite, and I thought you might find it helpful too. It offers free online courses on life skills like financial literacy and leadership.';
-$string['family_send_x_guest'] = 'Hi! I wanted to share Ignite because it might be helpful to you or someone you know. It offers free online courses on life skills like financial literacy and leadership.';
-$string['family_send_open'] = 'There are currently {$a} courses available, all completely free.';
-$string['family_send_open1'] = 'There is currently {$a} course available, completely free.';
-$string['family_send_look'] = 'Feel free to take a look!';
-$string['family_send_gift'] = 'I can also earn rewards for referring new students, and you can too!';
-$string['family_send_subject'] = 'Free Life Skills Courses for Students';
+$string['family_send_parent'] = 'Hi! My child has been learning life skills on Ignite, and I thought your family might like it. It’s completely free, for any age.';
+$string['family_send_own'] = 'Hey! I’ve been learning life skills on Ignite and thought you’d like it. It’s completely free, for any age.';
+$string['family_send_guest'] = 'Hi! I wanted to share Ignite because I thought you’d like it. It teaches life skills, and it’s completely free, for any age.';
+$string['family_send_courses'] = 'There are {$a->planned} courses planned on things schools don’t always teach: managing money, investing, leadership, relationships, marketing, AI, coding and more.';
+$string['family_send_courses_own'] = 'There are {$a->planned} courses planned on stuff school never really taught me: managing money, investing, leadership, relationships, marketing, AI, coding and more.';
+$string['family_send_open'] = '{$a->open} courses are open now in {$a->languages} languages, and the rest are on the way.';
+$string['family_send_open1'] = '1 course is open now in {$a->languages} languages, and the rest are on the way.';
+$string['family_send_openall'] = 'All of them are open now, in {$a->languages} languages.';
+$string['family_send_gift'] = 'Bonus: you can earn gifts by sharing your own link. I can earn them too when you join with mine!';
+$string['family_send_facebook_parent'] = 'My child has been learning life skills on Ignite, and it’s completely free. No fees, no trial, no catch.';
+$string['family_send_facebook_own'] = 'I’ve been learning life skills on Ignite, and it’s completely free. No fees, no trial, no catch.';
+$string['family_send_facebook_guest'] = 'Ignite teaches life skills online, and it’s completely free. No fees, no trial, no catch.';
+$string['family_send_facebook_courses'] = 'There are {$a->planned} courses planned on things schools don’t always teach: managing money, investing, leadership, healthy relationships, time management, marketing, entrepreneurship, AI, coding, online safety and more.';
+$string['family_send_facebook_courses_own'] = 'There are {$a->planned} courses planned on things school never really taught me: managing money, investing, leadership, healthy relationships, time management, marketing, entrepreneurship, AI, coding, online safety and more.';
+$string['family_send_facebook_pace'] = 'Anyone of any age can join and go at their own pace, and there’s an AI mentor named Sol to help if you get stuck.';
+$string['family_send_x'] = '{$a->planned} life skills courses for any age, all completely free: money, investing, leadership, marketing, AI, coding and more.';
+$string['family_send_x_open0'] = 'Coming to Ignite in {$a->languages} languages.';
+$string['family_send_x_open1'] = '1 is open on Ignite now, in {$a->languages} languages.';
+$string['family_send_x_open'] = '{$a->open} are open on Ignite now, in {$a->languages} languages.';
+$string['family_send_x_openall'] = 'All are open on Ignite now, in {$a->languages} languages.';
+$string['family_send_x_gift'] = 'Bonus: you can earn gifts by sharing your own link. I can too when you join with mine!';
+$string['family_send_subject'] = 'Completely free life skills courses';
+$string['family_send_email_hi'] = 'Hi,';
+$string['family_send_email_parent'] = 'My child has been learning life skills on Ignite, and I thought your family, or a student you know, might like it. Everything is completely free, and it’s open to any age.';
+$string['family_send_email_own'] = 'I’ve been learning life skills on Ignite and thought you, or a student you know, might like it. Everything is completely free, and it’s open to any age.';
+$string['family_send_email_guest'] = 'I wanted to share Ignite because I thought you, or a student you know, might like it. It teaches life skills online. Everything is completely free, and it’s open to any age.';
+$string['family_send_email_courses'] = 'There are {$a->planned} courses planned, including:';
+$string['family_send_email_list'] = 'Managing money and investing
+Leadership and teamwork
+Healthy relationships and boundaries
+Time management and handling stress
+Marketing and entrepreneurship
+AI, coding and online safety';
+$string['family_send_email_pace'] = 'You go at your own pace, and an AI mentor named Sol can help if you get stuck.';
+$string['family_send_email_link'] = 'Here’s my link:';
 $string['family_send_wechat'] = 'Message copied! Open WeChat and paste it.';
 $string['family_send_facebook'] = 'Message copied! Paste it into your Facebook post.';
 $string['family_send_instagram'] = 'Message copied! Paste it into an Instagram message.';
