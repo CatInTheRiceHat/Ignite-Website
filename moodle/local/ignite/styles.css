@@ -267,9 +267,16 @@ body.ignite-cp-course .course-content .activity-item:hover .activityname a { tex
 body.ignite-cp-course .course-content .activity-grid { align-items: center; }
 body.ignite-cp-course .course-content .activity-grid > :is(.activity-icon, .activity-name-area) { align-self: center !important; margin-top: 0; margin-bottom: 0; }
 body.ignite-cp-course .course-content .activity-grid :is(.activitytitle, .activityname) { align-self: center; margin: 0; padding-top: 0; padding-bottom: 0; }
-html body.ignite-cp-course .course-content li.activity.ignite-cp__now .activity-item { border-radius: 12px; background: #fff0e2; }
+/* Here the colour fills the whole box, pale, and the icon is navy. What comes next is a shade stronger, and what is done
+   keeps the green from the live footer. */
+body.ignite-cp-course .course-content .activity-item { --pale: #f9f1de; --next: #f3e6c6; }
+body.ignite-cp-course .course-content :is(.modtype_assign, .modtype_forum, .modtype_wiki, .modtype_workshop, .modtype_data) .activity-item { --pale: #fcebdd; --next: #f8dec9; }
+body.ignite-cp-course .course-content .modtype_quiz .activity-item:not([data-activityname*="Practice"]) { --pale: #f8e5e3; --next: #f2d3d0; }
+html body.ignite-cp-course .course-content li.activity:not(.ics-done, .modtype_label, .modtype_subsection) .activity-item { border-radius: 12px; background: var(--pale); }
+html body.ignite-cp-course .course-content li.activity.ignite-cp__now .activity-item { border-radius: 12px; background: var(--next); }
+body.ignite-cp-course .course-content li.activity .activityiconcontainer { --line: #1a1a2e; }
 /* The live footer's "ignite-course-simple" block puts a word such as Read or Quiz on each activity, and a Next bar under it.
-   Here the coloured icon and the button say the same, so those two step aside; its cards, green for done, stay. */
+   Here the colour and the button say the same, so those two step aside; its cards, green for done, stay. */
 html.ics body.ignite-cp .ics-tag, html.ics body:has(#ignite-cp-nav) .ics-next { display: none; }
 html.ics body.ignite-cp .course-content li.activity.ics-step .activity-icon { display: flex !important; }
 /* A book ends on the same button as everything else, so its small arrows are left out. */
