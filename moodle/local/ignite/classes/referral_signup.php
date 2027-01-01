@@ -27,9 +27,21 @@ final class referral_signup {
 
     /** A visitor opened an invite link. The first good code stays until it is used or its day is over. */
     public static function arrive(string $code): void {
-        if ($code === '' || !referrals::running() || referrals::inviter(self::code())) {
-            return;
+        if ($code !== '' && referrals::running() && !referrals::inviter(self::code())) {
+            self::remember($code);
         }
+    }
+
+    /**
+     * A visitor typed a code on the sign-up page and is about to leave for Google or Microsoft. It takes the place of a link's.
+     * Returns false only for a code nobody has.
+     */
+    public static function choose(string $typed): bool {
+        return !referrals::running() || self::remember(referrals::six($typed));
+    }
+
+    /** Keep a good code for the sign-up. Returns false for one nobody has; after too many of those none is looked up. */
+    private static function remember(string $code): bool {
         $cache = \cache::make('local_ignite', 'referraltries');
         $key = sha1(get_site_identifier() . getremoteaddr());
         [$from, $tries] = $cache->get($key) ?: [time(), 0];
@@ -37,13 +49,14 @@ final class referral_signup {
             [$from, $tries] = [time(), 0];
         }
         if ($tries >= self::TRIES) {
-            return;
+            return true;
         }
         if (referrals::inviter($code)) {
             self::keep($code, time() + self::KEEP);
-        } else {
-            $cache->set($key, [$from, $tries + 1]);
+            return true;
         }
+        $cache->set($key, [$from, $tries + 1]);
+        return false;
     }
 
     private static function code(): string {

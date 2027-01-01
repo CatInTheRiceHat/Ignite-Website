@@ -792,6 +792,15 @@ if ($argv[2] === 'signup') {
     $browser()('/auth/oauth2/confirm-account.php?' . http_build_query(['token' => $microsoft->secret, 'username' => $microsoft->username]));
     check((bool)row($microsoft)->timeverified, 'The link in that email proves the address');
 
+    // A code typed on the sign-up page before pressing the Google button.
+    $visit = $browser();
+    $visit($refer . $code);
+    check(json_decode($visit('/local/ignite/code.php', ['code' => $nobody])->body)->good === false, 'A typed code nobody has is pointed out before leaving for Google');
+    check(json_decode($visit('/local/ignite/code.php', ['code' => substr($other, 0, 3) . ' ' . substr($other, 3)])->body)->good === true, 'A good one is accepted');
+    $gaby = $with($visit, 'google', $who('gaby'));
+    check((int)(row($gaby)->inviterid ?? 0) === (int)$third->id, 'and counts for the Google account, ahead of the link');
+    check(!isset($browser()('/local/ignite/code.php?code=' . $other)->cookies['IgniteInvite']), 'Only a sent form sets a code');
+
     // Without a link: the page that asks a new Google account its questions has the box too.
     set_config('askdetails', 1, 'local_ignite_signup');
     $finish = static fn(Closure $visit, string $typed): stdClass => $visit('/local/ignite_signup/details.php', ['country' => 'US', $box => $typed,

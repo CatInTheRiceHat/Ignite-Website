@@ -37,7 +37,7 @@ function local_ignite_signup_validate_extend_signup_form($data): array {
  * list. The box then opens on the first answer and "required" never complains. This puts the
  * choice back.
  *
- * The box for a referral code comes after the profile questions.
+ * The box for a referral code comes after the profile questions, or above the buttons below where there are any.
  *
  * The buttons for signing up with an outside account such as Google go on it too, once one is set up.
  *
@@ -67,10 +67,10 @@ function local_ignite_signup_extend_signup_form($mform): void {
         }
         array_unshift($element->_options, ['text' => get_string('choose') . '...', 'attr' => ['value' => '']]);
     }
-    \local_ignite_signup\referral_box::add($mform, 'recaptcha_element');
     $buttons = class_exists(\local_ignite_signup\provider_login::class) ? \local_ignite_signup\provider_login::buttons() : '';
+    \local_ignite_signup\referral_box::add($mform, 'recaptcha_element', $buttons !== '');
     if ($buttons !== '') {
-        $mform->addElement('html', $buttons);
+        $mform->addElement('html', $buttons . \local_ignite_signup\referral_box::script());
     }
 }
 

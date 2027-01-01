@@ -26,9 +26,14 @@
 /* With more than one provider, the same gap as between the Log in and Sign up buttons. */
 #page-login-index .login-identityprovider-btn + .login-identityprovider-btn,
 #page-login-signup .login-identityprovider-btn + .login-identityprovider-btn { margin-top: 1rem; }
+/* The box for a referral code stands above those buttons, outside the form, and is as wide as they are. */
+#page-login-signup .signupform .ignite-code-first { --bs-gutter-x: 0; margin: 0 0 1.5rem !important; }
+#page-login-signup .ignite-code-first > [class*="col-"] { flex: 0 0 100%; width: 100%; max-width: 100%; }
+#page-login-signup .ignite-code-first .form-control { width: 100%; }
 /* On a phone the form's boxes sit in from the card's edge; the button above them lines up with them. */
 @media (max-width: 767.98px) {
     #ignite-signup-providers { margin-inline: 15px; }
+    #page-login-signup .signupform .ignite-code-first { margin-inline: 15px !important; }
 }
 /* Check Your Email, after the sign-up form: a card as wide as the one on the login page, with a button like Log in. */
 #page-login-signup #page-content #region-main.login-layout-right:has(.ignite-email-sent) { flex-basis: 32rem; }
