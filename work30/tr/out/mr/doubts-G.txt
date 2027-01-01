@@ -1,0 +1,4 @@
+slidesb 15255: the English is cut off ("Has someone ever given"); 15256 is the full line. Translated as far as it goes.
+cardsa 17830: this card calls Sam "her", so Sam is feminine here; in all other lines Sam is masculine.
+c31a 9143, 9188-9192, slidesb 15073: million = दशलक्ष, billion = अब्ज, with the English in brackets at first use.
+c31a 9154: dividend yield is not in the glossary; used लाभांश दर (dividend yield).

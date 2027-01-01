@@ -1,0 +1,8 @@
+Group M (slidesa, slidesc, slidesd), Tamil.
+13909: source is only "A"; copied.
+15590: "they all rhyme" is true only in English; Tamil says so and gives the English words in brackets.
+15884: English title is cut off ("The Day After the Post"); the full c1a title is used.
+15982: repeats the end of 15981; translated the same way.
+16241, 16254: "broken record" kept in English with its meaning, as in the lessons.
+14366: pun on "net" explained with the meaning in brackets.
+Names not in the glossary: Tony டோனி, Cam கேம், Raj ராஜ், Tim டிம், Ari ஆரி.

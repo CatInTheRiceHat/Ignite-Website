@@ -1,0 +1,5 @@
+contrast: the glossary says "రంగుల తేడా" (colour difference). Lesson 3.1 says contrast is NOT only colour, so there I used "తేడా (contrast)"; "రంగుల తేడా" is used only where colour contrast is meant.
+information architecture: "సమాచార అమరిక", to match c33a. brand voice: "బ్రాండ్ స్వరం", to match c33a.
+Not in the glossary, chosen here: alignment = ఒకే వరుసలో అమర్చడం, proximity = దగ్గరగా ఉంచడం (as c33a), balance = సమతూకం, repetition = పునరావృతం, user flow = యూజర్ ఫ్లో, denominator = హారం (c33a 9676 has భాజకం), quantitative/qualitative = పరిమాణాత్మక/గుణాత్మక, primary/secondary research = ప్రాథమిక/ద్వితీయ పరిశోధన, CPC = ఒక్కో క్లిక్ వ్యయం, CPA = ఒక్కో ఫలితం వ్యయం.
+English source: 11683 "exits" read as "exists"; 11738/11740 "Advantage/Disadvantage" used twice.
+Quiz 11173: the right answer "Proximity" is line 9655 in c33a (దగ్గరగా ఉంచడం), and matches the feedback in 11176.

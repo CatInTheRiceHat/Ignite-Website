@@ -1,0 +1,4 @@
+Names not in the glossary, spelled by me: Jonah जोना, Malik मलिक, Theo थिओ, Kayla कायला.
+3054, 3754: Marathi has no capital letters, so a short note says the English is in all caps (the feedback needs it).
+3718, 3721, 4007: Playbook part names are not in the glossary; the docs/slides groups should match: My Boundary Scripts = मर्यादा सांगणारी माझी वाक्ये, Respecting Others = इतरांचा आदर, My Friendship Skills = माझी मैत्रीची कौशल्ये, My Pressure and Online Plan = दबाव आणि ऑनलाइन जीवन यांसाठी माझी योजना, Boundaries in Action = प्रत्यक्षातील मर्यादा.
+2975: the boundary statement leaves out तू so that the blanks match the English formula.

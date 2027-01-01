@@ -1,0 +1,7 @@
+c22a 6684: activity / item / effect = काम / निर्मिती / परिणाम (English in brackets), used in the whole lesson.
+c22b 6811: the English sums do not add up (5 minutes of disruption all inside work, yet 4 more in the break; 20 + 5 = 25, text says 24). Copied as written.
+c22b 6878/6880: English calls the third task "new" but the answer compares two new tasks with a "familiar" one. Copied as written.
+c22b 6976: English says Monday's estimate was 4 mins less than observed; the table (30 estimated, 26 observed) shows the opposite. Written to match the table.
+c22b 6978: English gives "12 and 6 mins - with and without preparation"; the table shows 12 without, 6 with. Written to match the table.
+c22c 7156, 7219, 7266: stray "38002-1" (piece of a DOI) left out.
+c22a 6561: "Two aspects and analysis" written as two focus sessions and their review, to match 6535.

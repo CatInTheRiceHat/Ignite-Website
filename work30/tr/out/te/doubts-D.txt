@@ -1,0 +1,8 @@
+c22b 6810-6811: the English sums do not add up (4 minutes of interruption between 5.30 and 5.39 is really 9 minutes, 5 in work + 4 in break; "of these 5 minutes, 5 are now within working time", work "24 minutes"). Translated with the English numbers as they stand.
+c22b 6795: English says "predicted 40 for a 30 minute period, error +10". Written as predicted 30, worked 40, error +10, total 60 (fits the lesson's rule actual - predicted).
+c22b 6976: English says Monday's estimate was 4 less than observed, but the table gives 30 estimated and 26 observed. Written as observed 4 less than estimated.
+c22b 6888-6891: the English answer choices are garbled; the best answer seems to be 6889 (look at the type of work).
+c22c 7156, 7219, 7266: stray "38002-1" after the source title left out.
+c22a 6684 onward: activity / item / effect = పని / అవుట్‌పుట్ / ఫలితం.
+c22c 7215 onward: "key point" in the goals lesson = milestone, మైలురాయి.
+c22c 7088: the SMART letters are shown in brackets in English.

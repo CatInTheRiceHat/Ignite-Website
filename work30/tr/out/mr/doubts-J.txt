@@ -1,0 +1,4 @@
+c33g/c33h: "trial" is चाचणी (glossary: पात्र चाचणी), so "test/experiment" is प्रयोग to keep the two apart. "A/B test" is unchanged.
+c33g/c33h terms not in the glossary: impressions इम्प्रेशन्स, reach पोहोच, KPI मुख्य कामगिरी निर्देशक (KPI), cohort समान सुरुवातीचा गट (cohort), attribution window श्रेय देण्याचा कालावधी, mission ध्येयकार्य, vision भविष्यदृष्टी, pilot प्रायोगिक लाँच.
+c33h: "positioning" as a noun is ब्रँडचे स्थान (short form of the glossary's मनातील स्थान निर्माण करणे).
+videoa: "million" is दशलक्ष so that the digits stay as in the English.

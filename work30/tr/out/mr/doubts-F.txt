@@ -1,0 +1,7 @@
+Group F (c22g c22h c22i), mr
+- Names not in the glossary: Nina नीना, Rae रे (same spelling as Ray), Kei केई, Maria मारिया, Jamie जेमी, Ari ॲरी, Wren रेन (same spelling as Ren), Noa नोआ (same spelling as Noah).
+- New terms: self-testing स्वतःची चाचणी; spaced practice अंतराने सराव; interleaving मिश्र सराव; component skill उपकौशल्य; task/process/self-regulation feedback कामाबद्दलचा/प्रक्रियेबद्दलचा/स्वनियमनाबद्दलचा अभिप्राय; capture टिपण जागा; waiting for ‘वाट पाहत आहे’; on-hold/hold-over थांबलेली कामे.
+- Garbled English, clear meaning translated: 8092, 8096, 8202, 8209, 8475, 8659, 8661, 8787-8791 ("re-fallback"), 8853 ("then goes to collect"), 8871.
+- 8329: the English compares 3 of 4 (75%) with 4 of 6 (67%); translated as two different weeks.
+- 8341: the English says three of four blocks took place and two started late; kept as it is.
+- 8362-8365: five planned, two started well, two unknown; the matching answer is 8364 (two of three observed).

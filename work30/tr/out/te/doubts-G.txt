@@ -1,0 +1,4 @@
+slidesb 15255: the English stops mid-sentence ("Has someone ever given"); translated as the same unfinished piece that opens line 15256.
+cardsa 17830: Sam is "her" in this card, so feminine here; masculine everywhere else.
+c31a 9154: "dividend yield" is not in the glossary; used డివిడెండ్ రాబడి శాతం (dividend yield).
+c31a 9143, 9188: added 100 కోట్ల / 20 లక్షల in brackets to explain billion / million.

@@ -1,0 +1,5 @@
+6091/6096: source "An¦unce bag" is "An 8-ounce bag" with a stray emoji ("surprise") in it. "8 ounces" is now in the first piece so the quiz can be solved; the emoji between the pieces should be removed.
+Save/Spend/Share jars: "ਡੱਬਾ" with "ਬਚਾਓ" (Save) / "ਖਰਚੋ" (Spend) / "ਵੰਡੋ" (Share). Slides and worksheets should use the same.
+17137 "broken record": English kept, because the glossary wording would give away the answer.
+17155/17156 ask green/red light; 17209-17216 ask green/red flag (17210 and 17211 are worded for flags).
+17386-17394, 17560-17562: questions worded for the answers Up/Down (ਉੱਪਰ/ਹੇਠਾਂ).

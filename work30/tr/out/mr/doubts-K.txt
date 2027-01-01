@@ -1,0 +1,6 @@
+- "My Decision-Making" (Money Plan part 1): c16b says "माझी निर्णय घेण्याची पद्धत", slidesb says "माझे निर्णय". docsb uses the slides wording.
+- "booth": the lessons (c11a, c11b) say बूथ, slidesa/slidesb/slidesc say स्टॉल in 5 lines. docsa uses बूथ.
+- docsb 12959, 12970, 12982, 13223: the English has broken $ signs and bold marks; translated by clear meaning ($50, goal $180; $60/$36/$24).
+- docsb 13320, 13339: "4th/5th graders" written as words (चौथी, पाचवी), so the check lists them.
+- docsc 13855-13856: the English list jumps from 3 to 5 (number 4 is missing in this part); numbers kept as in the English.
+- docsb 13433: letter closing "From," is प्रेषक, (neutral for all writers).

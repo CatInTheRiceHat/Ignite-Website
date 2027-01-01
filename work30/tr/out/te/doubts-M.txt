@@ -1,0 +1,2 @@
+slidesd 16131: the bold part starts at 988 and runs to the end of the line, as in the English.
+slidesc 15590: the four stage names rhyme only in English, so the line says so and keeps the English names with the Telugu in brackets.

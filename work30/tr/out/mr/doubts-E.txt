@@ -1,0 +1,6 @@
+c22d, c22e, c22f: the English of many lesson paragraphs is garbled; I translated the clear meaning.
+7829, 7957: stray "38002-1" (end of a broken DOI) left out.
+7520, 7552 and others: "slack" and "buffer" both became राखीव वेळ; "spread" (range of an estimate) became अंदाजाचा पल्ला, not in the glossary.
+7594: "argument" that Marco moves to Friday is taken as writing the point of an essay; the story does not explain it.
+7466: "class-mate's essay argument" is taken as work meant for the classmate.
+7963, 7472: Cory written as masculine, Eden as feminine (the story says she).

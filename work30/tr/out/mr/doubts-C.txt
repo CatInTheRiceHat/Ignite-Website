@@ -1,0 +1,9 @@
+6091/6096: the English lost "An 8-ounce" ("8-o" became a "surprise" smiley). "8 औंस" is restored in 6091; 6096 is the smiley's alt text. The picture should be removed from the question.
+10804 "Good" (c33c, group H) may also be the economics Kahoot answer for a thing you buy (17345, 17347, 17348). There it must be "वस्तू (good)", not "चांगले".
+689 "More" (hub menu word, now "आणखी") is also an answer in 17378, 17382, 17559; there "जास्त" would be better (17379 Less = "कमी").
+17490 "Smart" may serve both the SMART question and smart-or-scam; written "हुशारी (Smart)".
+17210/17211 "Green"/"Red" are worded for the green flag / red flag questions (17209-17216).
+17137, 17037, 17002, 17480: the glossary wording of the term would give away the answer, so the question uses the English term or other words.
+5710, 17407, 17563: "तासाप्रमाणे वेतन" (wage, glossary) itself hints at hourly pay. The questions avoid the word "तासाप्रमाणे".
+17422: "कपातीपूर्वीचा पगार" (gross pay, glossary) hints at the answer "total pay before taxes".
+Names not in the glossary: Jay जे, Nina नीना, Sara सारा, Raj राज, Tim टिम, Kim किम, Jayden जेडन. Alex has no stated gender; masculine used.

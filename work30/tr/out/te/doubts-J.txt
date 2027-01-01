@@ -1,0 +1,3 @@
+c33g 11941-11952: the channel name "Search" is not a line of its own in the source table (only Social, Newsletter); in the text it is సెర్చ్.
+c33g 11998: the term "Cohort" has no line of its own before this definition; the definition mentions కోహోర్ట్ (cohorts) itself.
+Terms not in the glossary, chosen here: attribution window = అట్రిబ్యూషన్ కాలం, reach = చేరిన వారి సంఖ్య (reach), cohort = కోహోర్ట్, campaign asset = ప్రచార భాగం, mission = లక్ష్యం (mission), vision = దార్శనికత (vision), testimonial = కస్టమర్ అభిప్రాయం, landing page (destination) = ల్యాండింగ్ పేజీ.

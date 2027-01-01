@@ -1,0 +1,6 @@
+Wording other te helpers (docs, slides) should match:
+My Boundary Scripts = నా హద్దులను చెప్పే మాటలు; Respecting Others = ఇతరులను గౌరవించడం; My Friendship Skills = నా స్నేహ నైపుణ్యాలు; My Pressure and Online Plan = నా ఒత్తిడి, ఆన్‌లైన్ ప్లాన్; Boundaries in Action = ఆచరణలో హద్దులు
+open question = వివరంగా జవాబు వచ్చే ప్రశ్న; watch, wait, add = గమనించండి, ఆగండి, జోడించండి; check in = బాగానే ఉందా అని అడగండి; intent/impact = ఉద్దేశం/ప్రభావం
+Kind No examples: "No, I can't lend..." starts with లేదు (natural Telugu); other refusals start with వద్దు.
+3054, 3754: Telugu has no capital letters, so the text says "all in capitals" in words.
+Moodle buttons (Add submission, Save changes, Edit submission) use the huba.tsv wording.

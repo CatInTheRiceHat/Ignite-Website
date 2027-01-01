@@ -1,0 +1,9 @@
+Group D (c22a, c22b, c22c), Punjabi
+- The English of many reading paragraphs is garbled; translated by its clear meaning.
+- 6795: English has predicted/actual mixed up. Written as predicted 30, actual 40, error +10, total 60, which fits the lesson's rule.
+- 6810-6811: the English numbers do not add up (4 minutes between 5.30 and 5.39; "of these 5 minutes, 5"; 24 minutes). Numbers kept as in the English; the source needs a fix.
+- 6978: 12 minutes = without preparation, 6 = with, as the table shows (the English order is reversed).
+- 7183, 7211-7248: "key points" is the word "milestones" garbled; the glossary word for milestone is used.
+- 6684-6732: "item" (something you produce) = ਤਿਆਰ ਚੀਜ਼, "effect" = ਅਸਰ.
+- 6965-6975, 7156, 7219, 7266: stray letters and "38002-1" left out.
+- Names not in the glossary: Rei ਰੇਈ, Devin ਡੈਵਿਨ, Harper ਹਾਰਪਰ, Kian ਕੀਆਨ, Keisha ਕੀਸ਼ਾ, Dion ਡੀਓਨ, Leah ਲੀਆ, Reed ਰੀਡ, Tien ਟੀਏਨ, Sana ਸਨਾ, Ibrahim ਇਬਰਾਹੀਮ, Jo ਜੋਅ, Luz ਲੂਜ਼, Mika ਮੀਕਾ, Malik ਮਲਿਕ, Marnie ਮਾਰਨੀ, Dilan ਡਿਲਨ, Max ਮੈਕਸ, Lina ਲੀਨਾ (same spelling as Lena).

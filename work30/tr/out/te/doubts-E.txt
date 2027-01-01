@@ -1,0 +1,6 @@
+7829, 7957: dropped "38002-1", a stray fragment stuck to a citation title.
+7923 (c22f): the best re-start note says the axis is already "labelled", so it names no next step; translated as written. Probably meant "label the axis with units from Table 2".
+7717 (c22e): "brief reminder prior to practising" translated as a short review (likely a garbled "recall").
+7542-7543, 7594 and similar: English is garbled paraphrase; translated by clear meaning.
+"slack"/"buffer" both use the glossary's buffer time (అదనపు సమయం); "spread" = అంచనా పరిధి.
+Cass and Jo treated as female; unnamed students as masculine singular where Telugu needs a form.

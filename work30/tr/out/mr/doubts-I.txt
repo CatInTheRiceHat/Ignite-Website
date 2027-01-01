@@ -1,0 +1,5 @@
+- channel: not in the glossary. Group I uses चॅनेल, as c33g and c33h do. c33b uses माध्यम twice.
+- impressions: इम्प्रेशन्स, as in the marketing glossary lines and c33g.
+- 11683: "exits" in the English read as "exists".
+- 11735: the English "treatments are imposed directly onto people" is put as "researchers try a change directly on people".
+- contribution margin: योगदान नफा (contribution margin), not in the glossary.

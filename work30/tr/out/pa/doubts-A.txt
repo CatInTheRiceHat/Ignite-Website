@@ -1,0 +1,5 @@
+3535 "Code": stands alone among quiz lines; looks like a stray label. Translated literally as ਕੋਡ.
+3718 "My Boundary Scripts" = ਹੱਦਾਂ ਦੱਸਣ ਵਾਲੇ ਮੇਰੇ ਵਾਕ. Also in docs/slides (13660, 13866): please use the same words there.
+4007 "Boundaries in Action" = ਹੱਦਾਂ ਅਸਲ ਵਰਤੋਂ ਵਿੱਚ. Also 13897, 16827.
+3719 "Respecting Others" = ਦੂਜਿਆਂ ਦਾ ਆਦਰ. Also 13730.
+First-person sample answers use masculine forms (ਸਕਦਾ ਹਾਂ) where Punjabi needs a gender.

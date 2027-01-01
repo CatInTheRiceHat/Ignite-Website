@@ -1,0 +1,6 @@
+Leadership (c11a c11b c11c): wording not in the glossary that worksheets and slides should match
+booth = బూత్, as in docsa (slidesa and kahoota use స్టాల్); Role Bank = బాధ్యతల జాబితా; Greeter and Recruiter = స్వాగతం పలికి సభ్యులను చేర్చేవారు; Idea Collector = ఆలోచనలు సేకరించేవారు
+hearing = మాటలు చెవిన పడటం; listening = శ్రద్ధగా వినడం
+lollipop moment = లాలిపాప్ క్షణం; pay attention = ధ్యాస పెట్టడం; meet in the middle = మధ్యేమార్గానికి రావడం; give in = లొంగిపోవడం
+restate = విన్నది తిరిగి చెప్పడం (same as reflect back, as in the glossary)
+4254: the Telugu formula puts the words after the blank, so the question asks for "the second blank (in English, after when)".

@@ -1,0 +1,5 @@
+c33b 9966: the English points to "1.3" for positioning, but the reader explains positioning in 1.5. Kept 1.3.
+c33c 10533-10614: product life cycle stages are not in the glossary. Used పరిచయం, ఎదుగుదల, పరిపక్వత, క్షీణత (English in brackets); later Marketing parts should match.
+Other terms not in the glossary: Nike/brand lessons use ధ్యేయం (mission), దార్శనికత (vision), దాపరికం లేకపోవడం (transparency), స్వరం (voice), గొంతు తీరు (tone), మార్కెట్ స్థానాల పటం (positioning map), బ్రాండ్ లేని వస్తువులు (generic goods), జాతీయ బ్రాండ్ (national brand).
+c33c 10794: quiz asks about brand archetypes, which this group's lessons do not explain. Translated as బ్రాండ్ మూల పాత్రలు (brand archetypes).
+c33b 10133: "Four lessons" in the week 2 intro (10133), but the English has five (2.5 Product Development). Kept as written.

@@ -1,0 +1,5 @@
+c16b 6091/6096: English source is broken. Moodle turned "8-o" of "8-ounce" into a "surprise" emoticon ("An [icon]unce bag"). Telugu piece 1 says "8 ounces" in full, so the sum works; the icon will still show between the pieces. Fix in English: write "8 ounce" or "8 oz".
+kahoota 17137: "broken record" kept in English, because the glossary term ("calmly repeating the same words") would give the answer away.
+kahoota 17101-17104: the glossary word for assertive ("boldly, politely said") makes the right answer a little easier to guess. Kept to match the lessons.
+kahoota 17490 "Smart" is a choice for both "The S in SMART" and "smart or a scam?". One wording used for both: తెలివైనది (Smart).
+kahoota 17299 is a game description, not a question, so it is over 120 characters in Telugu (check "look at").
