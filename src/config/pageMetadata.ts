@@ -1,6 +1,6 @@
 import { RECORDS_PAGE } from './records';
 import { DEMO_PATH } from './courseDemo';
-import { developmentCourses, programCopy } from '../data/program';
+import { developmentCourses } from '../data/program';
 import { coursePath } from '../data/courseDetails';
 
 export const defaultMetadata = {
@@ -20,7 +20,7 @@ const confirmationMetadata = {
 
 export const pageMetadata: Record<string, { title: string; description: string }> = {
   '/': defaultMetadata,
-  '/about': { title: 'About | Ignite Education', description: `Meet the student-led nonprofit building free practical life skills learning. ${programCopy.expansion}` },
+  '/about': { title: 'About | Ignite Education', description: 'Meet the student-led nonprofit building free practical life skills learning. The goal is to help more students build useful skills, wherever they learn.' },
   '/team': { title: 'Team | Ignite Education', description: 'Meet the students, cofounders, directors, and interns building Ignite Education’s free practical life skills courses.' },
   '/overview': { title: 'Enroll Free | Ignite Education', description: 'Create a free account and learn money, friendships, leadership and more at your own pace. Six free online courses, with Sol, our AI mentor, there when you get stuck.' },
   '/sol': { title: 'Meet Sol, Our AI Mentor | Ignite Education', description: 'Sol is the AI mentor inside every Ignite course. Try Sol in a sample lesson, play a game about AI safety and see how our team keeps students safe.' },

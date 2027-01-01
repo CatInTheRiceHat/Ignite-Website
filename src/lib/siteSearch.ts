@@ -65,10 +65,13 @@ export const searchEntries: SearchEntry[] = [
   ...fixSchoolGuides.map(({ title, path, text, words }): SearchEntry => ({ title, path: `${FIX_SCHOOL_GUIDES_URL}/${path}`, kind: 'School Guide', text, words })),
 ];
 
-const FILLER = new Set('a am an and are at be can could do does for from how i im in is it its me my of on or our so that the their there this to was we what when where which who why will with would you your'.split(' '));
+const FILLER = new Set('a am an and are at be can could do does for from how i im in is it its me my of on or our so that the their there this to was we what whats when where which who why will with would you your'.split(' '));
 const split = (text: string) => text.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f’']/g, '').split(/[^a-z0-9]+/).filter(Boolean);
 
-const index = searchEntries.map((entry) => ({ entry, fields: [[3, split(entry.title)], [2, split(entry.words)], [1, split(entry.text)]] as [number, string[]][] }));
+/** Small words such as "what" are in most descriptions, so they only count in a title, as in "What Happens in Week 1?" */
+const telling = (words: string[]) => words.filter((word) => !FILLER.has(word));
+
+const index = searchEntries.map((entry) => ({ entry, fields: [[3, split(entry.title)], [2, telling(split(entry.words))], [1, telling(split(entry.text))]] as [number, string[]][] }));
 
 /** The whole word, or its plural or another ending. */
 const same = (asked: string) => (word: string) => word === asked || stem(word) === stem(asked);
@@ -80,10 +83,10 @@ const misspelled = (asked: string) => (word: string) => word.length > 4 && nearl
 export function searchSite(query: string, limit = 8): SearchEntry[] {
   if (query.trim().length < 2) return [];
   const typed = [...new Set(split(query.slice(0, SEARCH_MAX)))];
-  const telling = typed.filter((word) => !FILLER.has(word));
+  const asks = telling(typed);
   const found = index.map(({ entry }) => ({ entry, matched: 0, score: 0 }));
 
-  for (const asked of telling.length ? telling : typed) {
+  for (const asked of asks.length ? asks : typed) {
     const points = (test: (word: string) => boolean) => index.map(({ fields }) => fields.reduce((sum, [value, words]) => sum + (words.some(test) ? value : 0), 0));
     const begun = points(started(asked));
     let scores = points(same(asked)).map((score, i) => Math.max(score * 2, begun[i]));
@@ -98,6 +101,9 @@ export function searchSite(query: string, limit = 8): SearchEntry[] {
   }
 
   const best = Math.max(...found.map(({ score }) => score));
+  // Someone who has only typed "what" so far is likely asking a question, so the common ones come up.
+  const asking = typed.length > 0 && typed.every((word) => FILLER.has(word) || (word.length > 2 && [...FILLER].some((small) => small.startsWith(word))));
+  if (!best && asking) return searchEntries.filter(({ kind }) => kind === 'Question').slice(0, limit);
   return found
     .filter(({ score }) => score > 0 && score >= best * 0.25)
     .sort((a, b) => b.matched - a.matched || b.score - a.score)
