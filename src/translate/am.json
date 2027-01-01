@@ -297,7 +297,7 @@
 "Sol": "Sol",
 "FAQ": "የተለመዱ ጥያቄዎች",
 "Resources": "መርጃዎች",
-"School Guides": "የትምህርት ቤት መመሪያዎች",
+"Guides": "መመሪያዎች",
 "Matches": "ውድድሮች",
 "Campfire": "Campfire",
 "Merch": "ዕቃዎች",
@@ -1416,7 +1416,7 @@
 "Explore Ignite Education’s five sponsorship tiers, from Ember to Nova. Support our student team as we build free courses in practical life skills.": "ከEmber እስከ Nova ያሉትን አምስቱን የIgnite Education የስፖንሰርነት ደረጃዎች ይመልከቱ። በተግባራዊ የሕይወት ክህሎቶች ላይ ነፃ ኮርሶችን ስንገነባ የተማሪ ቡድናችንን ይደግፉ።",
 "Bring practical learning to your community. Explore ways to partner with Ignite Education on free practical life skills learning and start a partnership conversation.": "ተግባራዊ ትምህርትን ወደ ማኅበረሰብዎ ያምጡ። በነፃ ተግባራዊ የሕይወት ክህሎት ትምህርት ላይ ከIgnite Education ጋር አጋር የሚሆኑባቸውን መንገዶች ይመልከቱ እና የአጋርነት ውይይት ይጀምሩ።",
 "See how to help build Ignite Education’s free practical life skills courses. Intern applications are closed, and subject specialist roles come next.": "የIgnite Education ነፃ ተግባራዊ የሕይወት ክህሎት ኮርሶችን ለመገንባት እንዴት ማገዝ እንደሚችሉ ይመልከቱ። የኢንተርን ማመልከቻዎች ተዘግተዋል፣ የትምህርት ዓይነት ባለሙያዎች የሥራ ድርሻ ቀጥሎ ይመጣል።",
-"Meet the student-led nonprofit building free practical life skills learning. After Summer {1}, Ignite is working toward free online learning that combines live classes with independent courses. The goal is to help more students build useful skills, wherever they learn.": "ነፃ ተግባራዊ የሕይወት ክህሎት ትምህርትን የሚገነባውን በተማሪዎች የሚመራ ለትርፍ ያልተቋቋመ ድርጅት ይወቁ። ከ{1} ክረምት በኋላ፣ Ignite የቀጥታ ትምህርቶችን እና በራስ የሚወሰዱ ኮርሶችን ወደሚያጣምር ነፃ የኢንተርኔት ትምህርት እየሠራ ነው። ዓላማው ብዙ ተማሪዎች በየትኛውም ቦታ ሲማሩ ጠቃሚ ክህሎቶችን እንዲገነቡ መርዳት ነው።",
+"Meet the student-led nonprofit building free practical life skills learning. The goal is to help more students build useful skills, wherever they learn.": "ነፃ ተግባራዊ የሕይወት ክህሎት ትምህርትን የሚገነባውን በተማሪዎች የሚመራ ለትርፍ ያልተቋቋመ ድርጅት ይወቁ። ዓላማው ብዙ ተማሪዎች በየትኛውም ቦታ ሲማሩ ጠቃሚ ክህሎቶችን እንዲገነቡ መርዳት ነው።",
 "Meet the students, cofounders, directors, and interns building Ignite Education’s free practical life skills courses.": "የIgnite Education ነፃ ተግባራዊ የሕይወት ክህሎት ኮርሶችን የሚገነቡትን ተማሪዎች፣ ተባባሪ መሥራቾች፣ ዳይሬክተሮች እና ኢንተርኖች ይወቁ።",
 "Explore Ignite’s Summer {1} results, a look inside past classes, and student-work examples.": "የIgniteን የ{1} ክረምት ውጤቶች፣ ያለፉ ክፍሎችን ከውስጥ እና የተማሪ ሥራ ምሳሌዎችን ይመልከቱ።",
 "What information Ignite Education collects, why we collect it, and how to ask to see or delete it.": "Ignite Education ምን መረጃ እንደሚሰበስብ፣ ለምን እንደምንሰበስበው እና ለማየት ወይም ለመሰረዝ እንዴት እንደሚጠይቁ።",
@@ -3502,5 +3502,6 @@
 "Course completion status": "የኮርሱ የማጠናቀቅ ሁኔታ",
 "Courses in Your Language": "ኮርሶች በቋንቋዎ",
 "The lessons and quizzes in our six open courses now come in {1} more languages. Press the globe at the top of the page to pick yours.": "በስድስቱ ክፍት ኮርሶቻችን ያሉት ትምህርቶች እና ፈተናዎች አሁን በተጨማሪ {1} ቋንቋዎች ይገኛሉ። የእርስዎን ለመምረጥ በገጹ ላይኛው ክፍል ያለውን የዓለም ሉል ይጫኑ።",
-"Slides, videos, Kahoots, Quizlets and Google Docs are still in English for now.": "ስላይዶች፣ ቪዲዮዎች፣ Kahoot፣ Quizlet እና Google Docs ለአሁኑ በእንግሊዝኛ ናቸው።"
+"Slides, videos, Kahoots, Quizlets and Google Docs are still in English for now.": "ስላይዶች፣ ቪዲዮዎች፣ Kahoot፣ Quizlet እና Google Docs ለአሁኑ በእንግሊዝኛ ናቸው።",
+"Share Ignite and earn gift cards when new students join. Parents and college students can get their own referral link and {1}-digit code.": "Igniteን ለሌሎች ያጋሩ እና አዲስ ተማሪዎች ሲቀላቀሉ የስጦታ ካርዶችን ያግኙ። ወላጆች እና የኮሌጅ ተማሪዎች የራሳቸውን የግብዣ አገናኝ እና ባለ {1} አሃዝ ኮድ ማግኘት ይችላሉ።"
 }

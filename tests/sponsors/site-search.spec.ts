@@ -99,3 +99,23 @@ test('the menu still works while the search is open, and closes it', async ({ pa
   await expect(page).toHaveURL(/\/$/);
   await expect(bar(page)).toHaveCount(0);
 });
+
+test('the search reads other languages, on a translated page and on the English one', async ({ page }) => {
+  const find = async (words: string, path: string) => {
+    await openBar(page);
+    await bar(page).fill(words);
+    await expect(results(page).and(page.locator(`[href$="${path}"]`))).toBeVisible();
+    await page.keyboard.press('Escape');
+  };
+  await page.goto('/about');
+  await find('dinero', '/donate');
+  await page.context().addCookies([{ name: 'ignite_lang', value: 'ja', url: page.url() }]);
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
+  await page.locator('[data-site-search] button:visible').click();
+  const input = page.locator('[data-search-layer] input');
+  await input.fill('お金');
+  await expect(results(page).first()).toHaveAttribute('href', '/courses/intro-to-economics-and-financial-literacy');
+  await input.fill('死にたい');
+  await expect(page.locator('[data-search-panel] a[href="https://findahelpline.com"]')).toBeVisible();
+});

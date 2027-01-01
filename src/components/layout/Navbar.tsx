@@ -19,11 +19,16 @@ const barFocus = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:
 const SHORT_NAMES: Record<string, string> = { zh: '中文', ja: '日本語' };
 
 /**
- * The language menu: a globe with the language in use, such as EN. public/translate/translate.js puts the
- * list in the inner div. The list lies over the whole button, unseen, so a press anywhere opens it.
+ * The language menu: a globe with the language in use, such as EN, and a white list under it. public/translate/translate.js
+ * puts its own plain menu in the hidden div. The list shows the same languages and passes the choice on to it.
  */
-const LanguageMenu = () => {
+const LanguageMenu = ({ onOpen }: { onOpen: () => void }) => {
   const [language, setLanguage] = useState(() => document.documentElement.lang || 'en');
+  const [choices, setChoices] = useState<{ code: string; name: string }[] | null>(null);
+  const place = useRef<HTMLDivElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const open = choices !== null;
+  const menu = () => place.current?.querySelector('select');
 
   useEffect(() => {
     const page = document.documentElement;
@@ -34,12 +39,77 @@ const LanguageMenu = () => {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    const handlePointerDown = (event: PointerEvent) => {
+      if (event.target instanceof Node && !place.current?.contains(event.target)) setChoices(null);
+    };
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      toggle.current?.focus();
+      setChoices(null);
+    };
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, [open]);
+
+  const choose = (code: string) => {
+    const select = menu();
+    if (select && select.value !== code) {
+      select.value = code;
+      select.dispatchEvent(new Event('change'));
+    }
+    toggle.current?.focus();
+    setChoices(null);
+  };
+
   return (
-    <div title="Change language" className="relative flex h-11 items-center gap-1.5 rounded-full bg-[#FFE6CC] pl-3 pr-2.5 text-[var(--text-charcoal)] transition-colors hover:bg-[var(--primary-orange)] hover:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[var(--primary-orange)] has-[:focus-visible]:ring-offset-2 max-[359px]:gap-1 max-[359px]:px-2 [&_.ignite-language]:!absolute [&_.ignite-language]:!inset-0 [&_.ignite-language_svg]:hidden [&_select]:!h-full [&_select]:!w-full [&_select]:!max-w-none [&_select]:!opacity-0">
-      <Globe className="h-6 w-6 flex-none max-[359px]:h-5 max-[359px]:w-5" aria-hidden="true" />
-      <span translate="no" aria-hidden="true" className="text-base font-extrabold leading-none">{SHORT_NAMES[language] ?? language.toUpperCase()}</span>
-      <ChevronDown className="h-4 w-4 flex-none max-[359px]:hidden" strokeWidth={2.5} aria-hidden="true" />
-      <div data-ignite-language />
+    <div
+      ref={place}
+      data-language-menu
+      className="relative"
+      onBlur={(event) => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setChoices(null);
+      }}
+    >
+      <button
+        ref={toggle}
+        type="button"
+        aria-label="Language"
+        aria-expanded={open}
+        onClick={() => {
+          if (open) return setChoices(null);
+          onOpen();
+          setChoices([...(menu()?.options ?? [])].map((option) => ({ code: option.value, name: option.text })));
+        }}
+        className={`flex h-11 items-center gap-1.5 rounded-full bg-[#FFE6CC] pl-3 pr-2.5 text-[var(--text-charcoal)] transition-colors hover:bg-[var(--primary-orange)] hover:text-white max-[359px]:gap-1 max-[359px]:px-2 ${focusStyles}`}
+      >
+        <Globe className="h-6 w-6 flex-none max-[359px]:h-5 max-[359px]:w-5" aria-hidden="true" />
+        <span translate="no" className="text-base font-extrabold leading-none">{SHORT_NAMES[language] ?? language.toUpperCase()}</span>
+        <ChevronDown className={`h-4 w-4 flex-none transition-transform motion-reduce:transition-none max-[359px]:hidden ${open ? 'rotate-180' : ''}`} strokeWidth={2.5} aria-hidden="true" />
+      </button>
+      {open && (
+        <ul translate="no" className="absolute -right-12 top-[calc(100%+0.75rem)] z-[60] grid max-h-[calc(100dvh-7rem)] w-72 grid-cols-2 gap-1 overflow-y-auto rounded-2xl border border-orange-100 bg-white p-2 font-sans text-lg font-bold shadow-[0_12px_36px_rgba(26,26,46,0.12)] menu:right-0 menu:w-80">
+          {choices.map(({ code, name }) => (
+            <li key={code}>
+              <button
+                type="button"
+                lang={code}
+                aria-current={code === language || undefined}
+                onClick={() => choose(code)}
+                className={`flex min-h-11 w-full items-center rounded-xl px-3 py-2 text-left leading-tight transition-colors hover:bg-orange-50 hover:text-[var(--primary-orange)] ${focusStyles} focus-visible:ring-inset ${code === language ? 'bg-orange-50 text-[var(--primary-orange)]' : 'text-[var(--text-charcoal)]'}`}
+              >
+                {name}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div hidden><div data-ignite-language /></div>
     </div>
   );
 };
@@ -139,7 +209,7 @@ const Navbar = () => {
         </Link>
 
         {/* Search and language are here twice: once for phones, once for computers. */}
-        <div className="ml-auto flex flex-none items-center gap-1 pl-1 min-[360px]:mr-1 min-[360px]:gap-2 menu:hidden"><SiteSearch onOpen={closeMenus} /><LanguageMenu /></div>
+        <div className="ml-auto flex flex-none items-center gap-1 pl-1 min-[360px]:mr-1 min-[360px]:gap-2 menu:hidden"><SiteSearch onOpen={closeMenus} /><LanguageMenu onOpen={closeMenus} /></div>
 
         <button
           ref={mobileToggleRef}
@@ -225,7 +295,7 @@ const Navbar = () => {
               );
             })}
           </ul>
-          <div className="hidden flex-none items-center gap-2.5 menu:flex"><SiteSearch onOpen={closeMenus} /><LanguageMenu /></div>
+          <div className="hidden flex-none items-center gap-2.5 menu:flex"><SiteSearch onOpen={closeMenus} /><LanguageMenu onOpen={closeMenus} /></div>
           {/* One width on every page, so the menu links stay in place. */}
           <Link to={enrollLink} onClick={closeMenus} className={`mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--primary-orange)] shadow-button-depth px-5 py-2 text-white transition-colors hover:bg-[var(--primary-orange-dark)] font-sans font-bold text-xl menu:ml-3 menu:mt-0 menu:min-w-[10.6rem] menu:px-2 menu:text-lg xl:ml-5 xl:min-w-[11.6rem] xl:text-xl ${focusStyles}`}>
             {onEnrollPage ? 'Create Account' : 'Enroll Now'}

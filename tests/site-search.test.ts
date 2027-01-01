@@ -28,6 +28,10 @@ describe('the website search', () => {
   it('finds nothing for an empty bar, one letter or a word the website does not have', () => {
     ['', '  ', 'a', '!!', 'zebra'].forEach((ask) => expect(searchSite(ask)).toEqual([]));
   });
+  it.each(['what', 'wha', 'how'])('shows common questions, not every course, for "%s"', (ask) => {
+    expect(searchSite(ask).length).toBeGreaterThan(0);
+    searchSite(ask).forEach((entry) => expect(entry.kind).toBe('Question'));
+  });
   it('has every menu page, course and question once, with a line of text each', () => {
     const paths = searchEntries.map((entry) => entry.path);
     expect(new Set(paths).size).toBe(paths.length);

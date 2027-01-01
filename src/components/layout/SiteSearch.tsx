@@ -2,8 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import { createPortal, flushSync } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
 import { Search, X } from 'lucide-react';
-import { needsHelpNow } from '../../data/fixSchoolGuides';
-import { SEARCH_MAX, searchSite } from '../../lib/siteSearch';
+import { isSearch, loadSearchLanguage, mayBeInDanger, SEARCH_MAX, searchSite, type SearchLanguage } from '../../lib/siteSearch';
 
 const focusStyles = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-orange)]';
 
@@ -16,9 +15,17 @@ const SearchLayer = ({ onClose }: { onClose: () => void }) => {
   const layer = useRef<HTMLDivElement>(null);
   const room = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
-  const results = useMemo(() => searchSite(query), [query]);
-  const searched = query.trim().length > 1;
-  const urgent = needsHelpNow(query);
+  const [language, setLanguage] = useState<SearchLanguage | null>(null);
+  const results = useMemo(() => searchSite(query, 8, language), [query, language]);
+  const searched = isSearch(query);
+  const urgent = mayBeInDanger(query, language);
+
+  // Until the other languages are here, or if they do not come, the search reads English.
+  useEffect(() => {
+    let open = true;
+    loadSearchLanguage(document.documentElement.lang || 'en').then((loaded) => { if (open) setLanguage(loaded); }, () => undefined);
+    return () => { open = false; };
+  }, []);
 
   // Before the browser draws: a phone only opens its keyboard during the tap itself.
   useLayoutEffect(() => input.current?.focus({ preventScroll: true }), []);

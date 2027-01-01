@@ -297,7 +297,7 @@
 "Sol",
 "FAQ",
 "Resources",
-"School Guides",
+"Guides",
 "Matches",
 "Campfire",
 "Merch",
@@ -1414,7 +1414,7 @@
 "Explore Ignite Education’s five sponsorship tiers, from Ember to Nova. Support our student team as we build free courses in practical life skills.",
 "Bring practical learning to your community. Explore ways to partner with Ignite Education on free practical life skills learning and start a partnership conversation.",
 "See how to help build Ignite Education’s free practical life skills courses. Intern applications are closed, and subject specialist roles come next.",
-"Meet the student-led nonprofit building free practical life skills learning. After Summer {1}, Ignite is working toward free online learning that combines live classes with independent courses. The goal is to help more students build useful skills, wherever they learn.",
+"Meet the student-led nonprofit building free practical life skills learning. The goal is to help more students build useful skills, wherever they learn.",
 "Meet the students, cofounders, directors, and interns building Ignite Education’s free practical life skills courses.",
 "Explore Ignite’s Summer {1} results, a look inside past classes, and student-work examples.",
 "What information Ignite Education collects, why we collect it, and how to ask to see or delete it.",
@@ -3521,5 +3521,6 @@
 "Did Someone Give You a Code?",
 "New to Ignite? Enter their {1}-digit code, then make your free account.",
 "{1}-Digit Code",
-"{1} digits"
+"{1} digits",
+"Share Ignite and earn gift cards when new students join. Parents and college students can get their own referral link and {1}-digit code."
 ]

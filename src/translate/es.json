@@ -297,7 +297,7 @@
 "Sol": "Sol",
 "FAQ": "Preguntas frecuentes",
 "Resources": "Recursos",
-"School Guides": "Guías escolares",
+"Guides": "Guías",
 "Matches": "Retos",
 "Campfire": "Campfire",
 "Merch": "Productos Ignite",
@@ -1414,7 +1414,7 @@
 "Explore Ignite Education’s five sponsorship tiers, from Ember to Nova. Support our student team as we build free courses in practical life skills.": "Explora los cinco niveles de patrocinio de Ignite Education, de Ember a Nova. Apoya a nuestro equipo de estudiantes mientras creamos cursos gratis de habilidades prácticas para la vida.",
 "Bring practical learning to your community. Explore ways to partner with Ignite Education on free practical life skills learning and start a partnership conversation.": "Lleva el aprendizaje práctico a tu comunidad. Explora formas de aliarte con Ignite Education para enseñar gratis habilidades prácticas para la vida y empieza una conversación.",
 "See how to help build Ignite Education’s free practical life skills courses. Intern applications are closed, and subject specialist roles come next.": "Mira cómo ayudar a crear los cursos gratis de habilidades prácticas para la vida de Ignite Education. Las solicitudes para pasantes están cerradas y después vendrán los puestos para especialistas en distintas materias.",
-"Meet the student-led nonprofit building free practical life skills learning. After Summer {1}, Ignite is working toward free online learning that combines live classes with independent courses. The goal is to help more students build useful skills, wherever they learn.": "Conoce la organización sin fines de lucro dirigida por estudiantes que enseña gratis habilidades prácticas para la vida. Después del verano de {1}, Ignite trabaja para ofrecer aprendizaje en línea gratis que combina clases en vivo con cursos para hacer por tu cuenta. La meta es ayudar a más estudiantes a desarrollar habilidades útiles, dondequiera que aprendan.",
+"Meet the student-led nonprofit building free practical life skills learning. The goal is to help more students build useful skills, wherever they learn.": "Conoce la organización sin fines de lucro dirigida por estudiantes que enseña gratis habilidades prácticas para la vida. La meta es ayudar a más estudiantes a desarrollar habilidades útiles, dondequiera que aprendan.",
 "Meet the students, cofounders, directors, and interns building Ignite Education’s free practical life skills courses.": "Conoce a los estudiantes, cofundadores, directores y pasantes que crean los cursos gratis de habilidades prácticas para la vida de Ignite Education.",
 "Explore Ignite’s Summer {1} results, a look inside past classes, and student-work examples.": "Explora los resultados de Ignite del verano de {1}, un vistazo a clases anteriores y ejemplos de trabajos de estudiantes.",
 "What information Ignite Education collects, why we collect it, and how to ask to see or delete it.": "Qué información recopila Ignite Education, por qué la recopilamos y cómo pedir verla o eliminarla.",
@@ -3502,5 +3502,6 @@
 "Course completion status": "Estado de finalización del curso",
 "Courses in Your Language": "Cursos en tu idioma",
 "The lessons and quizzes in our six open courses now come in {1} more languages. Press the globe at the top of the page to pick yours.": "Las lecciones y los cuestionarios de nuestros seis cursos abiertos ya están en {1} idiomas más. Toca el globo terráqueo en la parte de arriba de la página para elegir el tuyo.",
-"Slides, videos, Kahoots, Quizlets and Google Docs are still in English for now.": "Las diapositivas, los videos, los Kahoots, los Quizlets y los documentos de Google siguen en inglés por ahora."
+"Slides, videos, Kahoots, Quizlets and Google Docs are still in English for now.": "Las diapositivas, los videos, los Kahoots, los Quizlets y los documentos de Google siguen en inglés por ahora.",
+"Share Ignite and earn gift cards when new students join. Parents and college students can get their own referral link and {1}-digit code.": "Comparte Ignite y gana tarjetas de regalo cuando se unan nuevos estudiantes. Los padres y los universitarios pueden obtener su propio enlace de invitación y un código de {1} dígitos."
 }

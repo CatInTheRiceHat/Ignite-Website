@@ -18,13 +18,14 @@ export const navSections: { id: string; name: string; path?: string; links?: { n
   {
     id: 'resources',
     name: 'Resources',
+    // In the order of the page itself.
     links: [
       { name: 'Overview', path: '/resources' },
-      { name: 'School Guides', path: '/resources#guides' },
+      { name: 'Guides', path: '/resources#guides' },
       { name: 'Matches', path: '/resources#matches' },
       { name: 'Campfire', path: '/resources#campfires' },
-      { name: 'Merch', path: '/resources#merch' },
       { name: 'For Organizations', path: '/resources#organizations' },
+      { name: 'Merch', path: '/resources#merch' },
     ],
   },
   {
@@ -35,6 +36,7 @@ export const navSections: { id: string; name: string; path?: string; links?: { n
       { name: 'Supporters', path: '/supporters' },
       { name: 'Partnerships', path: '/partnerships' },
       ...(REFERRALS_PAGE_OPEN ? [{ name: 'Referrals', path: '/referrals' }] : []),
+      { name: 'Hiring', path: '/hiring' },
     ],
   },
   {
@@ -43,7 +45,6 @@ export const navSections: { id: string; name: string; path?: string; links?: { n
     links: [
       { name: 'About Ignite', path: '/about' },
       { name: 'Our Team', path: '/team' },
-      { name: 'Hiring', path: '/hiring' },
       { name: RECORDS_PAGE.label, path: RECORDS_PAGE.path },
       { name: 'Privacy Policy', path: '/privacy' },
       { name: 'Terms of Service', path: '/terms' },

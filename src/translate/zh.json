@@ -297,7 +297,7 @@
 "Sol": "Sol",
 "FAQ": "常见问题",
 "Resources": "资源",
-"School Guides": "学校指南",
+"Guides": "指南",
 "Matches": "挑战赛",
 "Campfire": "Campfire",
 "Merch": "周边商品",
@@ -1414,7 +1414,7 @@
 "Explore Ignite Education’s five sponsorship tiers, from Ember to Nova. Support our student team as we build free courses in practical life skills.": "了解 Ignite Education 的五个赞助等级，从 Ember 到 Nova。支持我们的学生团队打造免费的实用生活技能课程。",
 "Bring practical learning to your community. Explore ways to partner with Ignite Education on free practical life skills learning and start a partnership conversation.": "把实用的学习带到你的社区。了解如何与 Ignite Education 合作开展免费的实用生活技能学习，和我们聊聊合作。",
 "See how to help build Ignite Education’s free practical life skills courses. Intern applications are closed, and subject specialist roles come next.": "看看怎样帮助建设 Ignite Education 的免费实用生活技能课程。实习申请已截止，接下来会招募学科专家。",
-"Meet the student-led nonprofit building free practical life skills learning. After Summer {1}, Ignite is working toward free online learning that combines live classes with independent courses. The goal is to help more students build useful skills, wherever they learn.": "认识这家由学生主导、打造免费实用生活技能课程的非营利组织。{1} 年夏季之后，Ignite 正努力把直播课和自主学习课程结合起来，提供免费的在线学习。目标是帮助更多学生掌握有用的技能，不管他们在哪里学习。",
+"Meet the student-led nonprofit building free practical life skills learning. The goal is to help more students build useful skills, wherever they learn.": "认识这家由学生主导、打造免费实用生活技能课程的非营利组织。目标是帮助更多学生掌握有用的技能，不管他们在哪里学习。",
 "Meet the students, cofounders, directors, and interns building Ignite Education’s free practical life skills courses.": "认识打造 Ignite Education 免费实用生活技能课程的学生、联合创始人、主管和实习生。",
 "Explore Ignite’s Summer {1} results, a look inside past classes, and student-work examples.": "查看 Ignite {1} 年夏季的成果、往期课堂一瞥和学生作品示例。",
 "What information Ignite Education collects, why we collect it, and how to ask to see or delete it.": "Ignite Education 收集哪些信息、为什么收集，以及怎样要求查看或删除这些信息。",
@@ -3521,5 +3521,6 @@
 "Did Someone Give You a Code?": "有人给了你代码吗？",
 "New to Ignite? Enter their {1}-digit code, then make your free account.": "第一次来 Ignite？输入对方的 {1} 位代码，然后创建你的免费账号。",
 "{1}-Digit Code": "{1} 位代码",
-"{1} digits": "{1} 位数字"
+"{1} digits": "{1} 位数字",
+"Share Ignite and earn gift cards when new students join. Parents and college students can get their own referral link and {1}-digit code.": "分享 Ignite，有新学生加入时即可获得礼品卡。家长和大学生可以获得自己的推荐链接和 {1} 位数代码。"
 }

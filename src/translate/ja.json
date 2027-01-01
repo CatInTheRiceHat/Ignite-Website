@@ -297,7 +297,7 @@
 "Sol": "Sol",
 "FAQ": "よくある質問",
 "Resources": "役立つ資料",
-"School Guides": "学校向けガイド",
+"Guides": "ガイド",
 "Matches": "マッチ",
 "Campfire": "Campfire",
 "Merch": "グッズ",
@@ -1414,7 +1414,7 @@
 "Explore Ignite Education’s five sponsorship tiers, from Ember to Nova. Support our student team as we build free courses in practical life skills.": "EmberからNovaまで、Ignite Educationの5つのスポンサーランクを見てみましょう。生きる力になる実践的なスキルの無料コースを作る、生徒チームを応援してください。",
 "Bring practical learning to your community. Explore ways to partner with Ignite Education on free practical life skills learning and start a partnership conversation.": "実践的な学びを、みなさんの地域に。生きる力になる実践的なスキルの無料の学びについて、Ignite Educationと協力する方法を見て、パートナーシップの相談を始めましょう。",
 "See how to help build Ignite Education’s free practical life skills courses. Intern applications are closed, and subject specialist roles come next.": "生きる力になる実践的なスキルを学ぶIgnite Educationの無料コースづくりに、参加する方法を見てみましょう。インターンの応募は締め切りました。次は各分野の専門家を募集します。",
-"Meet the student-led nonprofit building free practical life skills learning. After Summer {1}, Ignite is working toward free online learning that combines live classes with independent courses. The goal is to help more students build useful skills, wherever they learn.": "生きる力になる実践的なスキルの無料の学びを作る、生徒が運営する非営利団体を紹介します。{1}年の夏を終えたIgniteは、ライブ授業と自分のペースで学ぶコースを組み合わせた、無料のオンライン学習を目指しています。どこで学んでいても、もっと多くの生徒が役立つスキルを身につけられるようにすることが目標です。",
+"Meet the student-led nonprofit building free practical life skills learning. The goal is to help more students build useful skills, wherever they learn.": "生きる力になる実践的なスキルの無料の学びを作る、生徒が運営する非営利団体を紹介します。どこで学んでいても、もっと多くの生徒が役立つスキルを身につけられるようにすることが目標です。",
 "Meet the students, cofounders, directors, and interns building Ignite Education’s free practical life skills courses.": "Ignite Educationの、生きる力になる実践的なスキルの無料コースを作る、生徒、共同創設者、ディレクター、インターンを紹介します。",
 "Explore Ignite’s Summer {1} results, a look inside past classes, and student-work examples.": "Igniteの{1}年夏の実績、これまでの授業の様子、生徒の作品例を見てみましょう。",
 "What information Ignite Education collects, why we collect it, and how to ask to see or delete it.": "Ignite Educationが集める情報、集める理由、情報を見たり削除したりしたいときの頼み方。",
@@ -3521,5 +3521,6 @@
 "Did Someone Give You a Code?": "だれかからコードをもらいましたか？",
 "New to Ignite? Enter their {1}-digit code, then make your free account.": "Igniteははじめてですか？もらった{1}けたのコードを入力してから、無料アカウントを作ってください。",
 "{1}-Digit Code": "{1}けたのコード",
-"{1} digits": "{1}けた"
+"{1} digits": "{1}けた",
+"Share Ignite and earn gift cards when new students join. Parents and college students can get their own referral link and {1}-digit code.": "Ignite を紹介して、新しい生徒が参加するとギフトカードがもらえます。保護者と大学生は、自分専用の紹介リンクと {1} 桁のコードを受け取れます。"
 }
