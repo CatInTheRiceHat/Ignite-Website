@@ -404,7 +404,7 @@ const starters: Starter[] = [
       logo(),
       banner('/email/Donation.jpg'),
       title('You Did It!'),
-      only('parent', text('Your family now has <strong>{{friend_count}} qualified referrals</strong>, so your <strong>{{gift_reward}}</strong> is ready to redeem. {{student_name|Your student}} has their Embers already.')),
+      only('parent', text('Your family now has <strong>{{friend_count}} qualified referrals</strong>, so your <strong>{{gift_reward}}</strong> is ready to redeem. You can redeem {{student_name|your student}}’s Embers on your page, too.')),
       only('student', text('You now have <strong>{{friend_count}} qualified referrals</strong>, so your <strong>{{gift_reward}}</strong> is ready to redeem.')),
       button('See My Rewards', '{{progress_link}}'),
       text('Press Redeem on your page and tick the box to confirm. The gift card then goes to this email address.'),

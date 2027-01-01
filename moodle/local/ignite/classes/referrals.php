@@ -152,25 +152,26 @@ final class referrals {
         if (!referral_proof::ready($row) || !self::qualify($row)) {
             return false;
         }
-        // Their Embers are given and saved. Now a parent who follows along may have a gift card to claim.
+        // It is counted and saved. Now a parent who follows along may have a gift card to claim.
         family_rewards::reached((int)$row->inviterid);
         return true;
     }
 
     /**
      * One friend at a time for each inviter, so that two who finish together are both counted. The lock is the only one taken,
-     * and the unique indexes stand behind it: one row for an account, one welcome, one grant for each milestone. Brothers and
-     * sisters who share the family's account get the same Embers for a milestone at the moment it is reached.
+     * and the unique indexes stand behind it: one row for an account, one welcome, one grant for each milestone. Where somebody
+     * follows along on the referral page, the inviter's Embers wait until they press Redeem there, see redeem(). Everybody else gets
+     * them at the moment a milestone is reached, and so do the children of somebody who began without any, whose page has no Embers.
      */
     private static function qualify(\stdClass $seen): bool {
         global $DB;
         try {
-            $siblings = family::siblings((int)$seen->inviterid);
+            $learners = family::guest((int)$seen->inviterid) ? family::siblings((int)$seen->inviterid) : (family::redeems((int)$seen->inviterid) ? [] : [(int)$seen->inviterid]);
         } catch (\Throwable $problem) {
-            $siblings = []; // Trouble with the parents' tables never costs the inviter their own Embers.
-            error_log('Ignite referrals: brothers and sisters could not be looked up (' . get_class($problem) . ').');
+            $learners = family::guest((int)$seen->inviterid) ? [] : [(int)$seen->inviterid]; // Trouble with the parents' tables never costs the inviter their own Embers.
+            error_log('Ignite referrals: the parent could not be looked up (' . get_class($problem) . ').');
         }
-        return access::locked('referral:' . $seen->inviterid, static function() use ($DB, $seen, $siblings): bool {
+        return access::locked('referral:' . $seen->inviterid, static function() use ($DB, $seen, $learners): bool {
             $now = time();
             // Everything is read again now that nobody else can change it.
             $row = $DB->get_record('local_ignite_referral', ['id' => $seen->id, 'inviterid' => $seen->inviterid, 'state' => 'pending']);
@@ -185,13 +186,33 @@ final class referrals {
             }
             self::grant((int)$row->userid, 0, self::WELCOME, $now);
             $count = self::count((int)$row->inviterid, 'qualified');
-            $given = self::grants((int)$row->inviterid);
-            $new = array_filter(self::MILESTONES, static fn(int $friends): bool => $friends <= $count && !isset($given[$friends]), ARRAY_FILTER_USE_KEY);
-            // Somebody without an account has nowhere to keep Embers.
-            $own = family::guest((int)$row->inviterid) ? [] : [(int)$row->inviterid];
-            foreach ($new ? [...$own, ...$siblings] : [] as $learner) {
-                foreach (array_diff_key($new, self::grants($learner)) as $friends => $embers) {
-                    self::grant($learner, $friends, $embers, $now);
+            foreach ($learners as $learner) {
+                foreach (array_diff_key(self::MILESTONES, self::grants($learner)) as $friends => $embers) {
+                    if ($friends <= $count) {
+                        self::grant($learner, $friends, $embers, $now);
+                    }
+                }
+            }
+            return true;
+        });
+    }
+
+    /**
+     * Somebody pressed Redeem on the referral page: give the Embers of a milestone that was reached to this learner, and to the brothers
+     * and sisters who share the family's account. Once for each milestone. Returns whether they were given just now.
+     */
+    public static function redeem(int $userid, int $friends): bool {
+        if (!isset(self::MILESTONES[$friends]) || !self::running() || !family::redeems($userid)) {
+            return false;
+        }
+        $siblings = family::siblings($userid);
+        return access::locked('referral:' . $userid, static function() use ($userid, $friends, $siblings): bool {
+            if ($friends > self::count($userid, 'qualified') || isset(self::grants($userid)[$friends])) {
+                return false;
+            }
+            foreach ([$userid, ...$siblings] as $learner) {
+                if (!isset(self::grants($learner)[$friends])) {
+                    self::grant($learner, $friends, self::MILESTONES[$friends], time());
                 }
             }
             return true;
@@ -204,7 +225,7 @@ final class referrals {
     }
 
     /** An account's grants: the Embers given, by milestone, with the welcome as 0. */
-    private static function grants(int $userid): array {
+    public static function grants(int $userid): array {
         global $DB;
         return self::installed() ? array_map('intval', $DB->get_records_menu('local_ignite_refgrant', ['userid' => $userid], 'friends', 'friends, embers')) : [];
     }

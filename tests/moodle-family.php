@@ -113,6 +113,7 @@ if ($argv[2] === '--worker') {
         'recheck' => (int)referrals::recheck((int)$argv[4]),
         'claim' => family_rewards::claim($argv[4], true),
         'tick' => family_rewards::tick(time()),
+        'redeem' => (int)referrals::redeem((int)$argv[4], 5),
         'unlock' => family_rewards::unlock((int)$argv[4]),
         'guest' => (int)family::requested($argv[4], true),
         'join' => (static function() use ($argv, $DB): string {
@@ -284,6 +285,10 @@ function joined(stdClass $student): stdClass {
 function cards(stdClass $student): array {
     global $DB;
     return array_column($DB->get_records('local_ignite_refreward', ['userid' => $student->id], 'friends'), null, 'friends');
+}
+/** Press Redeem for every milestone with Embers that was reached. Gives how many there were. */
+function redeem(stdClass $student): int {
+    return count(array_filter(array_keys(referrals::MILESTONES), static fn(int $friends): bool => referrals::redeem((int)$student->id, $friends)));
 }
 /** Staff approve what a learner has waiting. */
 function approve(stdClass $student): void {
@@ -475,17 +480,22 @@ if ($argv[2] === 'join') {
     check((int)$parent->userid === (int)$two->id && $DB->count_records('local_ignite_refparent', ['email' => 'both@example.test']) === 1, 'The parent has one account, with the child it began with');
     $other = student('other@example.test');
     friends($two, 4);
+    check(!referrals::embers((int)$two->id) && !referrals::embers((int)$one->id) && referrals::numbers((int)$two->id)[0] === 4, 'The Embers wait until the parent presses Redeem');
+    check(!referrals::redeem((int)$two->id, 5) && !referrals::redeem((int)$two->id, 2) && !referrals::redeem((int)$two->id, 0) && !referrals::redeem((int)$one->id, 1) && !referrals::embers((int)$two->id), 'Nobody can redeem a milestone that was not reached or is none, or by a child the account did not begin with');
+    check(referrals::redeem((int)$two->id, 1) && referrals::embers((int)$two->id) === 10 && referrals::embers((int)$one->id) === 10 && !referrals::redeem((int)$two->id, 1) && referrals::embers((int)$two->id) === 10, 'Each gives its own Embers, once');
+    check(redeem($two) === 1 && !post(), 'No email goes out about it');
     check(referrals::embers((int)$two->id) === 40 && referrals::embers((int)$one->id) === 40 && referrals::embers((int)$three->id) === 40 && !referrals::embers((int)$other->id), 'Brothers and sisters get the same Embers, and nobody else does');
     $late = student('both@example.test');
     profile($three, 'parentemail', 'elsewhere@example.test');
     friends($two, 1);
-    check(referrals::embers((int)$one->id) === 90 && referrals::embers((int)$late->id) === 50, 'One who signs up later gets those of the next milestones only');
+    redeem($two);
+    check(referrals::embers((int)$one->id) === 90 && referrals::embers((int)$late->id) === 50, 'One who signs up later gets those that are redeemed from then on');
     check(referrals::embers((int)$three->id) === 40, 'and one with another parent by now keeps theirs and gets no more');
     profile($three, 'parentemail', 'both@example.test');
     $page = family_page::data($parent);
-    check($page['milestones'][0]['embers'] === 'Each student: 10 Embers' && family_page::data(family::of((int)$student->id))['milestones'][0]['embers'] === 'Your student: 10 Embers', 'The page says that each of them gets the Embers');
+    check($page['emberstitle'] === 'Your Students’ Embers' && $page['emberstext'] === 'Press Redeem to add them to each student’s account, up to 1,940 in total, to save up for prizes.' && family_page::data(family::of((int)$student->id))['emberstitle'] === 'Your Student’s Embers', 'The page says that each of them gets the Embers');
     friends($one, 1);
-    check(referrals::embers((int)$one->id) === 90 && referrals::embers((int)$two->id) === 90, 'A friend of the other one gives no milestone twice, and nothing to the first');
+    check(!redeem($two) && referrals::embers((int)$one->id) === 90 && referrals::embers((int)$two->id) === 90, 'A friend of the other one gives no milestone twice, and nothing to the first');
     check($page['qualified'] === '5' && $page['link'] === referrals::link(referrals::code((int)$two->id)) && count(cards($two)) === 1 && !cards($one), 'and one link, one count and one set of gift cards');
     check(!isset($page['children']) && !str_contains(json_encode($page), $two->firstname), 'No child is named and there is none to choose');
     post();
@@ -510,10 +520,11 @@ if ($argv[2] === 'join') {
     $crowd = array_map(static fn(): stdClass => student('many@example.test'), range(1, 7));
     joined($crowd[0]);
     friends($crowd[0], 1);
+    redeem($crowd[0]);
     check(array_map(static fn(stdClass $one): int => referrals::embers((int)$one->id), $crowd) === [10, 10, 10, 10, 10, 0, 0], 'Five accounts of one address get the Embers, the oldest first');
     [$apart, $brother] = [student('notyet@example.test'), student('notyet@example.test')];
     friends($apart, 1);
-    check(referrals::embers((int)$apart->id) === 10 && !referrals::embers((int)$brother->id), 'Before the parent takes part nothing is shared');
+    check(referrals::embers((int)$apart->id) === 10 && !referrals::embers((int)$brother->id), 'Before the parent takes part the Embers come by themselves, and nothing is shared');
     foreach ([$other, $apart, $brother] as $done) {
         profile($done, 'parentemail', ''); // Their parents are not to be asked further down.
     }
@@ -594,7 +605,8 @@ if ($argv[2] === 'college') {
     check($type('sam@example.test')[0]->subject === 'Your link to Ignite Referrals', 'and typing it again brings a new link');
     check(family::card((int)$sam->id) === null, 'Their own card says nothing about a parent');
     $page = family_page::data($row);
-    check($page['words']['title'] === 'Ignite Referrals' && $page['milestones'][0]['embers'] === 'You: 10 Embers' && str_contains($page['legend'], 'You get the Embers, too.') && !preg_match($family, json_encode([$page['words'], $page['message'], $page['legend'], $page['milestones'], $page['gifts']], JSON_UNESCAPED_UNICODE)), 'The page speaks to them');
+    check($page['words']['title'] === 'Ignite Referrals' && str_contains($page['legend'], 'You get the Embers, too.') && !preg_match($family, json_encode([$page['words'], $page['message'], $page['legend'], $page['gifts']], JSON_UNESCAPED_UNICODE)), 'The page speaks to them');
+    check($page['emberstitle'] === 'Your Embers' && $page['emberstext'] === 'Press Redeem to add them to your account, up to 1,940 in total, to save up for prizes.', 'and the box has their own Embers');
     foreach (['Masters Student', 'PhD Student', 'College Senior'] as $i => $grade) {
         $one = $college(['email' => "grown$i@example.test"], null, $grade);
         check(count($type("grown$i@example.test")) === 1, "So can someone with the grade $grade");
@@ -799,8 +811,8 @@ if ($argv[2] === 'open') {
     $page = family_page::data($new);
     check(referrals::numbers($them->id) === [4, 0] && $page['count'] === '4' && $page['message'] === 'Just 1 more referral to unlock your $5 gift card!' && !cards($them), 'Four friends count, and unlock nothing yet');
     check($DB->count_records('local_ignite_refgrant', ['friends' => 0]) === 4 && !$DB->record_exists_select('local_ignite_refgrant', 'friends > 0'), 'The friends have their Embers, and nobody has any for inviting them');
-    check($page['words']['title'] === 'Ignite Referrals' && $page['milestones'][0]['friends'] === '5' && $page['words']['a_once'] === 'No. Each milestone gives one gift card, once.' &&
-        !preg_match($about, $said([$page['words'], $page['message'], $page['legend'], $page['milestones'], $page['gifts'], $page['embers']])), 'The page has no word of a family or of Embers');
+    check($page['words']['title'] === 'Ignite Referrals' && $page['hasrewards'] && $page['gifts'][0]['friends'] === 5 && $page['words']['a_once'] === 'No. Each milestone gives one gift card, once.' &&
+        !preg_match($about, $said([$page['words'], $page['message'], $page['legend'], $page['gifts'], $page['embers'], $page['emberstitle'], $page['emberstext']])) && !$page['hasembers'] && !$page['embersteps'], 'The page has no word of a family or of Embers');
     $DB->set_field_select('user', 'lastip', '203.0.113.9', "id IN (SELECT userid FROM {local_ignite_referral} WHERE inviterid = ?)", [$them->id]);
     $DB->set_field_select('local_ignite_referral', 'timequalified', time() - WEEKSECS, 'inviterid = ?', [$them->id]);
     $self = newcomer($them, ['email' => 'n.e.w+me@example.test']);
@@ -849,7 +861,7 @@ if ($argv[2] === 'open') {
     // Gift cards switched off.
     set_config('giftcards', 0, 'local_ignite');
     $page = family_page::data($row('other@example.test'));
-    check(str_starts_with($page['legend'], 'Gift cards are paused right now. Your referrals still count.') && $page['message'] === '' && !preg_match($about, $said([$page['words'], $page['legend'], $page['milestones'], $page['labels'], $page['totals']])), 'With gift cards off the page says so, and promises nothing');
+    check(str_starts_with($page['legend'], 'Gift cards are paused right now. Your referrals still count.') && $page['message'] === '' && !preg_match($about, $said([$page['words'], $page['legend'], $page['labels'], $page['totals']])), 'With gift cards off the page says so, and promises nothing');
     set_config('giftcards', 1, 'local_ignite');
 
     // No more emails.
@@ -866,7 +878,7 @@ if ($argv[2] === 'open') {
     $mails = $type('late@example.test');
     check(count($mails) === 1 && $mails[0]->subject === 'Your link to Ignite Referrals' && $row('late@example.test')->id === $before->id, 'When their child joins Ignite later they keep their link and their count');
     friends((object)['id' => (int)$before->userid], 1);
-    check(referrals::embers((int)$child->id) === 10, 'and the child gets the Embers of the next milestone');
+    check(referrals::embers((int)$child->id) === 10, 'and the child gets the Embers of the next milestone by themselves, because this page has none to redeem');
     \local_ignite\family::erase((int)$child->id);
     check($row('late@example.test') !== null, 'When the child’s account is erased they still have it');
 
@@ -913,7 +925,7 @@ if ($argv[2] === 'rewards') {
     $student = student('p1@example.test');
     $parent = joined($student);
     friends($student, 5);
-    check(referrals::embers((int)$student->id) === 90 && !cards($student) && !post(), 'Switched off, five friends still give 90 Embers, and there is no gift card');
+    check(redeem($student) === 3 && referrals::embers((int)$student->id) === 90 && !cards($student) && !post(), 'Switched off, five friends still give 90 Embers, and there is no gift card');
     $page = family_page::data($parent);
     check($page['message'] === '5 more referrals and your student earns 100 Embers.' && !$page['gifts'] && !$page['offers'], 'The page then counts to the next Embers');
     check($page['labels'] === '10|30|50|100|250|500|1,000' && (float)$page['burnt'] === 3.0 && $page['legend'] === 'Each bomb is Embers for your student, up to 1,940 in total. Scroll sideways to see them all.' && str_ends_with($page['totals'], '|1,940 total'), 'and its bombs are the learner’s, with Embers');
@@ -931,6 +943,9 @@ if ($argv[2] === 'rewards') {
     check($page['legend'] === 'Each bomb is a gift card for you, up to $2,500 in total. Your student gets the Embers. Scroll sideways to see them all.' && str_starts_with($page['steps'], '5 referrals|10 referrals|') && str_ends_with($page['steps'], '|5,000 referrals') &&
         $page['totals'] === '$5 total|$15 total|$40 total|$90 total|$190 total|$300 total|$500 total|$800 total|$1,200 total|$1,600 total|$2,000 total|$2,500 total' && $page['key'] === 'family-' . substr(hash('sha256', referrals::code((int)$student->id)), 0, 12), 'It says when they go off, and what the browser remembers names nobody');
     check($page['embers'] === '50 Embers|100 Embers|250 Embers|500 Embers|1,000 Embers|||||||', 'Under each gift card are the Embers that the learner gets with it');
+    check($page['emberstitle'] === 'Your Student’s Embers' && array_column($page['embersteps'], 'amount') === ['10', '30', '50', '100', '250', '500', '1,000'] &&
+        array_column($page['embersteps'], 'state') === array_fill(0, 7, 'Pending') && array_column($page['embersteps'], 'ready') === [true, true, false, false, false, false, false], 'The box below has all seven, with Redeem on the two they reached');
+    check(redeem($student) === 2 && array_column(family_page::data($parent)['embersteps'], 'state') === ['Redeemed', 'Redeemed', 'Pending', 'Pending', 'Pending', 'Pending', 'Pending'] && !in_array(true, array_column(family_page::data($parent)['embersteps'], 'ready'), true), 'Redeemed, they say so and have no button');
     check($page['giftsall'] === 'You can earn all of these, not just one! Each milestone you reach adds another gift card, up to $2,500 in total.', 'The gift cards say that they are not a choice of one');
     check(implode('|', array_column($page['gifts'], 'needs')) === $page['steps'], 'Every gift card says how many referrals it takes, as the bombs do');
     check(!post(), 'No email for single friends');
@@ -941,7 +956,7 @@ if ($argv[2] === 'rewards') {
     $before = $DB->get_field('local_ignite_refgrant', 'SUM(embers)', ['userid' => $student->id]);
     friends($student, 1);
     check(cards($student)[5]->state === 'review' && cards($student)[5]->flags === 'burst' && !post(), 'The fifth puts it in review by itself, with what is unusual, and sends no email yet');
-    check((int)$before === 40 && referrals::embers((int)$student->id) === 90, 'and the learner has the 50 Embers for it as always');
+    check((int)$before === 40 && referrals::embers((int)$student->id) === 40 && redeem($student) === 1 && referrals::embers((int)$student->id) === 90, 'and the 50 Embers for it can be redeemed at once, without staff');
     $have = cards($student);
     check(count($have) === 1 && (int)$have[5]->amount === 5 && $have[5]->currency === 'USD' && !$have[5]->email && !(int)$have[5]->timeclaimed, 'One gift card of $5, not claimed');
     check(family_rewards::unlock((int)$student->id) === 0 && count(cards($student)) === 1, 'Asking again makes no second one');
@@ -954,7 +969,7 @@ if ($argv[2] === 'rewards') {
     check(family_page::data($parent)['giftsall'] === '', 'The page does not promise all of them once one was turned down');
     check(family_rewards::approve((int)$have[5]->id) && cards($student)[5]->state === 'available' && !(int)cards($student)[5]->timenext, 'Staff can change their mind and approve it, and then the parent can claim it');
     $mails = post();
-    check(count($mails) === 1 && $mails[0]->subject === 'You unlocked your $5 gift card! 🎉' && str_contains($mails[0]->text, '5 qualified referrals') && str_contains($mails[0]->text, 'ready to redeem'), 'That is when they get the one email');
+    check(count($mails) === 1 && $mails[0]->subject === 'You unlocked your $5 gift card! 🎉' && str_contains($mails[0]->text, '5 qualified referrals') && str_contains($mails[0]->text, 'ready to redeem') && str_contains($mails[0]->text, '’s Embers on your page, too.'), 'That is when they get the one email');
     $page = family_page::data($parent);
     check($page['hasready'] && $page['gifts'][0]['ready'] && $page['gifts'][0]['look'] === 'green', 'and the button, in green');
     // Claiming. Whoever opens links by themselves claims nothing.
@@ -1059,7 +1074,7 @@ if ($argv[2] === 'rewards') {
     } finally {
         $DB->execute('ALTER TABLE {local_ignite_refreward_away} RENAME TO {local_ignite_refreward}');
     }
-    check($counted && referrals::embers((int)$safe->id) === 90 && referrals::embers((int)$friend->id) === 10, 'With the gift card table broken, learners still get every Ember');
+    check($counted && redeem($safe) === 3 && referrals::embers((int)$safe->id) === 90 && referrals::embers((int)$friend->id) === 10, 'With the gift card table broken, learners still get every Ember');
     $also = student('also@example.test');
     joined($also);
     $friend = newcomer($also);
@@ -1189,6 +1204,7 @@ if ($argv[2] === 'sending') {
     // Switched off in between.
     set_config('giftmock', 'sent', 'local_ignite');
     set_config('giftcards', 0, 'local_ignite');
+    redeem($b);
     $embers = referrals::embers((int)$b->id);
     check(family_rewards::tick(time()) === 0 && $state($b) === 'approved', 'Switched off, nothing goes out');
     check(family_rewards::start(family::of((int)$b->id), 5) === null && referrals::embers((int)$b->id) === $embers, 'and nothing can be claimed, while the learner keeps every Ember');
@@ -1327,7 +1343,9 @@ if ($argv[2] === 'race') {
         $parent = family::of((int)$student->id);
         friends($student, 4);
         $said = together([['recheck', newcomer($student)->id], ['recheck', newcomer($student)->id]]);
-        check($said === ['1', '1'] && referrals::numbers((int)$student->id)[0] === 6 && referrals::embers((int)$student->id) === 90, 'Two friends at the same moment make six, with the Embers for five once');
+        check($said === ['1', '1'] && referrals::numbers((int)$student->id)[0] === 6 && !referrals::embers((int)$student->id), 'Two friends at the same moment make six');
+        $said = together([['redeem', $student->id], ['redeem', $student->id], ['redeem', $student->id]]);
+        check(array_sum($said) === 1 && referrals::embers((int)$student->id) === 50, 'Redeem pressed three times at the same moment gives the 50 Embers once');
         check(count(cards($student)) === 1 && cards($student)[5]->state === 'review' && !post(), 'and one gift card, in review');
         approve($student);
         check(count(post()) === 1, 'Approved, there is one email');
@@ -1351,6 +1369,7 @@ if ($argv[2] === 'race') {
         $friends = [newcomer($one)->id, newcomer($two)->id];
         together([['recheck', $friends[0]], ['recheck', $friends[1]]]);
         array_map(static fn($id): bool => referrals::recheck((int)$id), $friends);
+        redeem($one);
         check(referrals::embers((int)$one->id) === 10 && referrals::embers((int)$two->id) === 10 && referrals::numbers((int)$one->id) === [1, 0] && referrals::numbers((int)$two->id) === [1, 0], 'Both friends count, and both have the milestone once');
     }
     // Two families, and money for one.
@@ -1560,6 +1579,14 @@ if ($argv[2] === 'page') {
     check(str_contains($visit($base, ['do' => 'start', 'friends' => 5, 'form' => 'wrong'])->words, 'Please try again') && !post(), 'Another website cannot press the button');
     check(str_contains($browser()($base, ['do' => 'start', 'friends' => 5, 'form' => $form])->words, 'no longer works') && !post(), 'nor someone without the cookie');
     check(str_contains($visit($base, ['do' => 'start', 'friends' => 10, 'form' => $form])->words, 'can’t be redeemed right now') && !post(), 'nor is there a gift card that was not reached');
+    // Embers need no staff and no second page.
+    $had = referrals::embers((int)$student->id);
+    check(!$had && substr_count($visit($base)->body, 'value="embers"') === 3, 'The Embers of the three milestones they reached have a button, too');
+    check(preg_match('~<div class="card">\s*<section aria-labelledby="gifts-title">(?:(?!class="card).)*id="embers-title"~s', $visit($base)->body) === 1 && !str_contains($visit($base)->body, 'Milestones</h'), 'They are in one box with the gift cards, and there is no row of milestones');
+    check(str_contains($visit($base, ['do' => 'embers', 'friends' => 5, 'form' => 'wrong'])->words, 'Please try again') && str_contains($visit($base, ['do' => 'embers', 'friends' => 10, 'form' => $form])->words, 'Please try again') && !referrals::embers((int)$student->id), 'not for another website, and not for one that was not reached');
+    $page = $visit($base, ['do' => 'embers', 'friends' => 5, 'form' => $form]);
+    check(str_contains($page->words, 'Done! The Embers have been added.') && referrals::embers((int)$student->id) === 50 && substr_count($page->body, 'value="embers"') === 2 && !post(), 'One press adds them, the page says so, and no email goes out');
+    check(str_contains($visit($base, ['do' => 'embers', 'friends' => 5, 'form' => $form])->words, 'Done!') && referrals::embers((int)$student->id) === 50, 'Pressing twice gives nothing twice');
     $page = $visit($base, ['do' => 'start', 'friends' => 5, 'form' => $form]);
     $claim = $field($page, 'claim');
     check(strlen($claim) === 64 && !post() && str_contains($page->words, 'Redeem Your $5 Gift Card') && str_contains($page->words, 'page@example.test') && cards($student)[5]->state === 'available', 'The button leads straight to the page that asks them to confirm, and claims nothing');

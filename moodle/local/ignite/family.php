@@ -17,6 +17,7 @@ use local_ignite\family_links;
 use local_ignite\family_mail;
 use local_ignite\family_page;
 use local_ignite\family_rewards;
+use local_ignite\referrals;
 
 $PAGE->set_context(context_system::instance());
 $PAGE->set_url(family_links::PAGE);
@@ -87,7 +88,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         $go($stop !== '' ? ['stop' => $stop] : ['said' => !$parent ? 'expired' : ($do === 'stop' ? 'stopped' : 'resumed')]);
     }
-    if ($do === 'start' || $do === 'leave') {
+    if ($do === 'start' || $do === 'embers' || $do === 'leave') {
         $parent = family::on() && family_links::genuine($token('form')) ? $who() : null;
         if (!$parent) {
             $go(['said' => 'expired']);
@@ -97,7 +98,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             family_links::remember('');
             $go(['said' => 'left']);
         }
-        $claim = family_rewards::start(family::account($parent->email) ?? $parent, optional_param('friends', 0, PARAM_INT));
+        $account = family::account($parent->email) ?? $parent;
+        $friends = optional_param('friends', 0, PARAM_INT);
+        if ($do === 'embers') {
+            // Pressed twice, the second time there is nothing left to give, and the page shows that they have been added.
+            try {
+                referrals::redeem((int)$account->userid, $friends);
+                $done = isset(referrals::grants((int)$account->userid)[$friends]);
+            } catch (\Throwable $problem) {
+                error_log('Ignite family referrals: Embers could not be added (' . get_class($problem) . ').');
+                $done = false;
+            }
+            $go(['said' => $done ? 'embers' : 'expired']);
+        }
+        $claim = family_rewards::start($account, $friends);
         $go($claim === null ? ['said' => 'claimclosed'] : ['claim' => $claim]);
     }
 }
@@ -131,10 +145,10 @@ if (($stop = $token('stop')) !== '') {
     if (optional_param('live', 0, PARAM_BOOL)) {
         // The page asks for its own numbers again while it is open.
         header('Content-Type: text/html; charset=utf-8');
-        echo $OUTPUT->render_from_template('local_ignite/family_now', $data) . $OUTPUT->render_from_template('local_ignite/family_milestones', $data);
+        echo $OUTPUT->render_from_template('local_ignite/family_now', $data);
         exit;
     }
-    $good = ['claimed', 'resumed'];
+    $good = ['claimed', 'embers', 'resumed'];
     $bad = ['claimclosed', 'stopped', 'expired'];
     $page += ['view' => $data + (in_array($said, [...$good, ...$bad], true) ? ['said' => get_string('family_said_' . $said, 'local_ignite'), 'good' => in_array($said, $good, true)] : [])];
 } else {

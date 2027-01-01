@@ -188,6 +188,12 @@ final class family {
         return array_slice(array_values(array_diff($ids, [$userid])), 0, self::SIBLINGS);
     }
 
+    /** Whether somebody has the referral page for this learner's link, a parent or a college student themselves, and so presses Redeem for the Embers. */
+    public static function redeems(int $userid): bool {
+        $row = self::on() && !self::guest($userid) ? self::of($userid) : null;
+        return $row && $row->state === self::JOINED && self::account($row->email)?->id === $row->id;
+    }
+
     /** Whether this address asked for no more emails. */
     private static function quiet(string $email): bool {
         global $DB;
