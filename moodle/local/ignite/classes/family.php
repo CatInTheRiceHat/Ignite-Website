@@ -19,7 +19,7 @@ defined('MOODLE_INTERNAL') || die();
  * there is a parent on the account as well, either can, and whoever says yes first is the one: the same friends never pay twice.
  *
  * With "familyopen" on, somebody who isn't on Ignite at all can take part as well. The code calls them a guest. They have a link, a
- * count and gift cards like everyone else, but no learner, so no Embers. Staff take part the same way, because their accounts are no
+ * count and gift cards like everyone else, but no learner. Staff take part the same way, because their accounts are no
  * learner's either.
  */
 final class family {
@@ -30,8 +30,6 @@ final class family {
     public const JOINED = 'joined';
     /** With emails to parents going out by themselves: this many in a run of the task, which runs every minute. */
     private const AT_ONCE = 2;
-    /** How many brothers and sisters get the same Embers as the learner a parent's account began with. */
-    private const SIBLINGS = 4;
     /** A guest has a number of their own where others have the learner's: this much and the number of their row. No account gets near it. */
     private const GUESTS = 1000000000;
     /** This many new guests in 24 hours. Anyone can type anyone's address, and too many emails to wrong ones would stop all of the site's mail. */
@@ -171,21 +169,6 @@ final class family {
         $order = static fn(\stdClass $row): array => [$row->state !== self::JOINED, (int)$row->timejoined, (int)$row->id];
         usort($rows, static fn(\stdClass $a, \stdClass $b): int => $order($a) <=> $order($b));
         return $rows[0] ?? null;
-    }
-
-    /**
-     * The brothers and sisters who get the same Embers as this learner: whoever else has this parent's address, once the parent has
-     * said yes and if their account began with this learner. A few at most, because anyone can type any address at sign-up.
-     *
-     * @return int[]
-     */
-    public static function siblings(int $userid): array {
-        $parent = self::on() ? self::of($userid) : null;
-        if (!$parent || $parent->state !== self::JOINED || self::account($parent->email)->id !== $parent->id) {
-            return [];
-        }
-        $ids = array_map(static fn(\stdClass $student): int => (int)$student->id, self::students($parent->email));
-        return array_slice(array_values(array_diff($ids, [$userid])), 0, self::SIBLINGS);
     }
 
     /** Whether this address asked for no more emails. */

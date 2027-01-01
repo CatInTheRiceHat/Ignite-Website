@@ -152,25 +152,19 @@ final class referrals {
         if (!referral_proof::ready($row) || !self::qualify($row)) {
             return false;
         }
-        // Their Embers are given and saved. Now a parent who follows along may have a gift card to claim.
+        // Counted and saved. Now a parent who follows along may have a gift card to claim.
         family_rewards::reached((int)$row->inviterid);
         return true;
     }
 
     /**
      * One friend at a time for each inviter, so that two who finish together are both counted. The lock is the only one taken,
-     * and the unique indexes stand behind it: one row for an account, one welcome, one grant for each milestone. Brothers and
-     * sisters who share the family's account get the same Embers for a milestone at the moment it is reached.
+     * and the unique indexes stand behind it: one row for an account, one welcome, one grant for each milestone. Embers belong to
+     * the learners' own card: with only Ignite Family Referrals on, friends count towards gift cards and nobody gets any.
      */
     private static function qualify(\stdClass $seen): bool {
         global $DB;
-        try {
-            $siblings = family::siblings((int)$seen->inviterid);
-        } catch (\Throwable $problem) {
-            $siblings = []; // Trouble with the parents' tables never costs the inviter their own Embers.
-            error_log('Ignite referrals: brothers and sisters could not be looked up (' . get_class($problem) . ').');
-        }
-        return access::locked('referral:' . $seen->inviterid, static function() use ($DB, $seen, $siblings): bool {
+        return access::locked('referral:' . $seen->inviterid, static function() use ($DB, $seen): bool {
             $now = time();
             // Everything is read again now that nobody else can change it.
             $row = $DB->get_record('local_ignite_referral', ['id' => $seen->id, 'inviterid' => $seen->inviterid, 'state' => 'pending']);
@@ -183,16 +177,16 @@ final class referrals {
             if (!$DB->record_exists('local_ignite_referral', $same + ['state' => 'qualified'])) {
                 return false; // One of the two accounts was erased meanwhile.
             }
+            if (!self::on()) {
+                return true;
+            }
             self::grant((int)$row->userid, 0, self::WELCOME, $now);
             $count = self::count((int)$row->inviterid, 'qualified');
             $given = self::grants((int)$row->inviterid);
             $new = array_filter(self::MILESTONES, static fn(int $friends): bool => $friends <= $count && !isset($given[$friends]), ARRAY_FILTER_USE_KEY);
             // Somebody without an account has nowhere to keep Embers.
-            $own = family::guest((int)$row->inviterid) ? [] : [(int)$row->inviterid];
-            foreach ($new ? [...$own, ...$siblings] : [] as $learner) {
-                foreach (array_diff_key($new, self::grants($learner)) as $friends => $embers) {
-                    self::grant($learner, $friends, $embers, $now);
-                }
+            foreach (family::guest((int)$row->inviterid) ? [] : $new as $friends => $embers) {
+                self::grant((int)$row->inviterid, $friends, $embers, $now);
             }
             return true;
         });
