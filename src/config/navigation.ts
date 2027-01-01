@@ -1,6 +1,9 @@
 import { ENROLL_PATH, REFERRALS_PAGE_OPEN } from '../lib/links';
 import { RECORDS_PAGE } from './records';
 
+/** Sponsors looks much like Donate, which links to it, so it is in the footer and the search but not in the top menu. */
+export const SPONSORS_PAGE = { name: 'Sponsors', path: '/sponsors' };
+
 /** The groups of pages in the top menu, and single pages with a place of their own there. The footer shows the same ones. */
 export const navSections: { id: string; name: string; path?: string; links?: { name: string; path: string }[] }[] = [
   {
@@ -28,11 +31,10 @@ export const navSections: { id: string; name: string; path?: string; links?: { n
     id: 'involved',
     name: 'Get Involved',
     links: [
-      ...(REFERRALS_PAGE_OPEN ? [{ name: 'Referrals', path: '/referrals' }] : []),
       { name: 'Donate', path: '/donate' },
-      { name: 'Sponsors', path: '/sponsors' },
+      { name: 'Supporters', path: '/supporters' },
       { name: 'Partnerships', path: '/partnerships' },
-      { name: 'Hiring', path: '/hiring' },
+      ...(REFERRALS_PAGE_OPEN ? [{ name: 'Referrals', path: '/referrals' }] : []),
     ],
   },
   {
@@ -41,10 +43,10 @@ export const navSections: { id: string; name: string; path?: string; links?: { n
     links: [
       { name: 'About Ignite', path: '/about' },
       { name: 'Our Team', path: '/team' },
+      { name: 'Hiring', path: '/hiring' },
       { name: RECORDS_PAGE.label, path: RECORDS_PAGE.path },
       { name: 'Privacy Policy', path: '/privacy' },
       { name: 'Terms of Service', path: '/terms' },
     ],
   },
-  { id: 'supporters', name: 'Supporters', path: '/supporters' },
 ];
