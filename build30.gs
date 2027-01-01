@@ -76,10 +76,12 @@ function setup30() {
   Logger.log(rows.length + ' files to make');
 }
 
-function table30_(lang) {
-  const s = book_().getSheetByName('T30'), head = s.getRange(1, 1, 1, s.getLastColumn()).getValues()[0].map(clean30_), n = s.getLastRow() - 1;
-  const en = s.getRange(2, 1, n, 1).getValues(), to = s.getRange(2, head.indexOf(lang) + 1, n, 1).getValues(), o = {};
-  en.forEach((r, i) => { const a = clean30_(r[0]), b = clean30_(to[i][0]); if (b) o[sq30_(a)] = [a.split('¦'), b.split('¦')]; });
+function table30_(lang) { // each cell of T30 holds several languages, with tabs between them
+  const s = book_().getSheetByName('T30'), n = s.getLastRow(), head = s.getRange(1, 1, 1, s.getLastColumn()).getValues()[0].map(h => clean30_(h).split('\t').map(x => x.trim()));
+  const c = head.findIndex(h => h.includes(lang)), i = head[c].indexOf(lang), o = {};
+  const en = s.getRange(2, 1, n - 1, 1).getValues(), to = c ? s.getRange(2, c + 1, n - 1, 1).getValues() : en;
+  en.forEach((r, k) => { const a = clean30_(String(r[0]).split('\t')[0]), b = clean30_(String(to[k][0]).split('\t')[i] || ''); if (b) o[sq30_(a)] = [a.split('¦'), b.split('¦')]; });
+  Logger.log(lang + ': ' + Object.keys(o).length + ' texts');
   return o;
 }
 
