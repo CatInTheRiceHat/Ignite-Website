@@ -3521,5 +3521,6 @@
 "Did Someone Give You a Code?",
 "New to Ignite? Enter their {1}-digit code, then make your free account.",
 "{1}-Digit Code",
-"{1} digits"
+"{1} digits",
+"That doesn't look like a real email address. Did you mean this one?"
 ]

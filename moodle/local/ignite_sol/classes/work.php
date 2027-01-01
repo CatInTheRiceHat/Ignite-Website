@@ -95,7 +95,7 @@ final class work {
             return false;
         }
         return get_config('local_ignite_sol', 'enabled') && get_config('local_ignite_sol', $job)
-            && in_array($courseid, access::courses(), true) && !access::missing(false);
+            && access::covers($courseid) && !access::missing(false);
     }
 
     /** A student handed in work. */

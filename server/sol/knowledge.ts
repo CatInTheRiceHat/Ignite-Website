@@ -1,6 +1,7 @@
 import { destinations, type DestinationId } from '../../src/sol/shared/destinations.js';
 import { courseCounts, launchCourses, courseFormats, developmentCourses, liveCourses, nextCourses, programCopy } from '../../src/data/program.js';
 import { teamMembers } from '../../src/data/mentors.js';
+import { HUB_GUIDE } from './hub.js';
 import { siteContent } from './site-content.js';
 
 export const knowledgeRevision = {
@@ -73,6 +74,11 @@ export const knowledge: KnowledgeEntry[] = [
     id: 'records', destinationIds: ['records'], source: 'src/pages/Records.tsx; src/config/records.ts',
     keywords: ['records', 'student work', 'projects', 'capstone', 'examples', 'results', 'statistics', 'stats', 'numbers', 'reach', 'cohorts', 'schools', 'countries', 'impact'],
     facts: 'The records route is /records. Its Summer 2026 statistics report 110 students, 295 course enrollments, 77 schools, five countries/regions, ten live cohorts over three weeks, and ten mentors. These are historical figures, not current enrollment or future projections. Student-work examples include a Cleanse Nonprofit pitch about misinformation, a Nice Tea campaign design, and a study comparing basil growth under red, green, blue and white light.',
+  },
+  {
+    id: 'hub', destinationIds: ['learning', 'contact'], source: 'server/sol/hub.ts; moodle/local/ignite',
+    keywords: ['hub', 'moodle', 'hall of flame', 'hall of flames', 'hall of fame', 'torchbearer', 'match', 'matches', 'contest', 'contests', 'competition', 'winner', 'winners', 'vote', 'voting', 'campfire', 'campfires', 'lanternlings', 'forgelings', 'candlelings', 'xp', 'level', 'levels', 'ember', 'embers', 'shop', 'prize', 'prizes', 'badge', 'badges', 'fuse', 'bomb', 'bombs', 'gift code', 'quiz', 'quizzes', 'assignment', 'assignments', 'certificate', 'certificates'],
+    facts: `${HUB_GUIDE} Sol on the website cannot see anyone's account, XP, Embers, team or entries, which Matches are open or who has won.`,
   },
   {
     id: 'help', destinationIds: ['contact', 'faq', 'learning'], source: 'src/pages/FAQ.tsx; src/data/program.ts; src/pages/Hiring.tsx; src/lib/links.ts; src/components/program/ProgramNextSteps.tsx',

@@ -74,6 +74,66 @@ final class details {
         return $own !== '' && $own === strtolower(trim($parent)) && !self::young($grade);
     }
 
+    /**
+     * What a mistyped email address, such as name@gamil.com, should have been. email-typo.js has this rule too, and offers the
+     * right address while the person is still typing.
+     *
+     * @return string|null null when nothing looks wrong, and '' when it is wrong but the right one cannot be told
+     */
+    public static function email_typo(string $email): ?string {
+        $big = ['gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'icloud.com'];
+        $odd = ['gaiml.com', 'gnaisl.com', 'gamiel.com', 'ganil.com', 'gml.com', 'gmal.come'];
+        $parts = explode('@', strtolower(trim($email)));
+        if (count($parts) !== 2 || $parts[0] === '' || $parts[1] === '') {
+            return null; // Not an address yet: the form's own check says so.
+        }
+        [$name, $at] = $parts;
+        // Real providers one letter away from Gmail or iCloud. Only letters beside the g on a keyboard count as a slip.
+        if (in_array($at, $big, true) || preg_match('/^([^hjbvft]?mail|cloud)\.com$/D', $at)) {
+            return null;
+        }
+        $right = '';
+        if (preg_match('/^(\d+)\.?gmail\.com$/D', $at, $number)) { // A number that slid past the @.
+            $name .= $number[1];
+            $right = 'gmail.com';
+        } else if (in_array($at, $odd, true)) {
+            $right = 'gmail.com';
+        } else {
+            foreach ($big as $provider) {
+                if (self::one_off($at, $provider) || preg_match('/^' . preg_quote($provider, '/') . '(\.com|[a-z]+)$/D', $at)) {
+                    $right = $provider;
+                    break;
+                }
+            }
+            if ($right === '' && preg_match('/\.(con|comm|cpm|vom|xom|ocm|cmo)$/D', $at)) {
+                $right = preg_replace('/\.[a-z]+$/D', '.com', $at);
+            }
+        }
+        if ($right === '') {
+            return null;
+        }
+        // Gmail names have 6 to 30 letters.
+        return $right === 'gmail.com' && !preg_match('/^[a-z0-9.]{6,30}(\+.*)?$/D', $name) ? '' : "$name@$right";
+    }
+
+    /** The same check in the browser, on Moodle's own pages that ask for an address. The sign-up pages load it themselves. */
+    public static function typo_script(\core\hook\output\before_footer_html_generation $hook): void {
+        global $PAGE;
+        if (in_array($PAGE->pagetype, ['login-forgot_password', 'user-edit', 'user-editadvanced', 'admin-user-editadvanced'], true)) {
+            $PAGE->requires->js(new \moodle_url('/local/ignite_signup/email-typo.js', ['v' => filemtime(dirname(__DIR__) . '/email-typo.js')]));
+        }
+    }
+
+    /** Whether two words differ by one letter wrong, missing or extra, or by two letters swapped. */
+    private static function one_off(string $a, string $b): bool {
+        if (abs(strlen($a) - strlen($b)) > 1) {
+            return false;
+        }
+        for ($i = 0; $i < min(strlen($a), strlen($b)) && $a[$i] === $b[$i]; $i++);
+        return substr($a, $i + 1) === substr($b, $i + 1) || substr($a, $i) === substr($b, $i + 1) || substr($a, $i + 1) === substr($b, $i) ||
+            (substr($a, $i, 2) === strrev(substr($b, $i, 2)) && substr($a, $i + 2) === substr($b, $i + 2));
+    }
+
     /** Whether an account made by a provider still has no country, which the sign-up page insists on. */
     public static function needs_country(\stdClass $user): bool {
         return ($user->auth ?? '') === self::PROVIDER_AUTH && trim((string)($user->country ?? '')) === '';
@@ -152,8 +212,13 @@ final class details {
         if (empty($USER->policyagreed) && (new \core_privacy\local\sitepolicy\manager())->get_redirect_url(false)) {
             return;
         }
-        if ($setwantsurl && empty($SESSION->wantsurl)) {
-            $SESSION->wantsurl = qualified_me();
+        // A new Google or Microsoft account may look at Home and the course list before it answers.
+        if (home_first::open($USER, $script)) {
+            return;
+        }
+        $back = home_first::back($USER, $script);
+        if ($setwantsurl && ($back !== null || empty($SESSION->wantsurl))) {
+            $SESSION->wantsurl = $back ?? qualified_me();
         }
         redirect(new \moodle_url(self::PAGE));
     }
@@ -249,7 +314,7 @@ final class details {
             $value = trim((string)$answers[$name]);
             if ($value === '') {
                 $problems[$name] = "details_{$name}_missing";
-            } else if ($name === 'parentemail' && !validate_email($value)) {
+            } else if ($name === 'parentemail' && (!validate_email($value) || self::email_typo($value) !== null)) {
                 $problems[$name] = 'details_parentemail_invalid';
             } else if ($name === 'parentemail' && self::same_email((string)$answers['grade'], $own, $value)) {
                 $problems[$name] = 'details_parentemail_same';

@@ -1471,21 +1471,23 @@ namespace {
     $DB->used = 0;
     $preferences = [];
 
-    // Ask Sol can be offered in every course, while checking work and posts keeps to the chosen courses.
+    // Sol can be in every course, with all its jobs, so that a new course never has to be added by hand.
     $elsewhere = new context_course(912, 12, CONTEXT_COURSE);
     check('Ask Sol keeps to the chosen courses', access::can_use(context_module::$all[481]) && !access::can_use($elsewhere));
     $config['allcourses'] = 1;
     check('with every course ticked, Ask Sol is offered in the other courses too', access::can_use($elsewhere) && access::can_use(context_module::$all[481]));
     check('but not on the front page of the site', !access::can_use(new context_course(901, (int)SITEID, CONTEXT_COURSE)));
-    check('and Sol still checks work only in the chosen courses', work::enabled('grading', 11) && !work::enabled('grading', 12) && !work::enabled('moderation', 12));
+    check('and Sol checks work and posts there too, but not on the front page', work::enabled('grading', 11) && work::enabled('grading', 12)
+        && work::enabled('moderation', 12) && !work::enabled('grading', (int)SITEID) && !work::enabled('moderation', (int)SITEID));
     $config['courses'] = '';
     (new ReflectionProperty(access::class, 'missing'))->setValue(null, []);
-    check('then the chat needs no chosen courses, and the checking still does', access::missing() === [] && access::can_use($elsewhere)
-        && access::missing(false) === ['courses'] && !work::enabled('grading', 11));
+    check('then no course has to be chosen', access::missing() === [] && access::can_use($elsewhere)
+        && access::missing(false) === [] && work::enabled('grading', 11));
     $config['courses'] = '11';
     unset($config['allcourses']);
     (new ReflectionProperty(access::class, 'missing'))->setValue(null, []);
-    check('unticked again, Ask Sol is back to the chosen courses', !access::can_use($elsewhere) && access::can_use(context_module::$all[481]));
+    check('unticked again, Sol is back to the chosen courses', !access::can_use($elsewhere) && access::can_use(context_module::$all[481])
+        && work::enabled('grading', 11) && !work::enabled('grading', 12));
 
     // Sol can be for everyone: then nobody has to be added to the pilot group, and no group has to be chosen.
     $member = $USER->id;

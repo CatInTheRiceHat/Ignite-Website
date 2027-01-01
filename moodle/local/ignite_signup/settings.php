@@ -13,6 +13,7 @@ if ($hassiteconfig) {
         $settings->add(new admin_setting_heading('local_ignite_signup/accounts', $name('heading_accounts'), ''));
         $settings->add($switch('confirmemail'));
         $settings->add($switch('askdetails'));
+        $settings->add(new admin_setting_configcheckbox('local_ignite_signup/homefirst', $name('homefirst'), $name('homefirst_desc'), 0));
         $settings->add(new admin_setting_configtext('local_ignite_signup/finishedurl', $name('finishedurl'),
             $name('finishedurl_desc'), \local_ignite_signup\finish::PAGE, PARAM_URL));
 

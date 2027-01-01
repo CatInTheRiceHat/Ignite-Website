@@ -116,7 +116,7 @@
         <p>{{#expired}}{{#str}}family_expired, local_ignite{{/str}}{{/expired}}{{^expired}}{{#str}}family_ask, local_ignite{{/str}}{{/expired}}</p>
         <form method="post" action="{{url}}">
             <label for="family-email">{{#str}}family_email, local_ignite{{/str}}</label>
-            <input id="family-email" type="email" name="email" maxlength="100" autocomplete="email" required>
+            <input id="family-email" type="email" name="email" maxlength="100" autocomplete="email" value="{{typed}}" required>
             <button type="submit" class="button" name="do" value="request">{{#str}}family_askbutton, local_ignite{{/str}}</button>
         </form>
         <p class="small">{{#open}}{{#str}}family_asksmall_open, local_ignite{{/str}}{{/open}}{{^open}}{{#str}}family_asksmall, local_ignite{{/str}}{{/open}}</p>
@@ -154,6 +154,7 @@
 {{/closed}}
 </main>
 <footer>{{#str}}family_help, local_ignite{{/str}} <a href="mailto:contact@ignitefindyourfire.org">contact@ignitefindyourfire.org</a></footer>
+{{#ask}}<script src="{{typoscript}}" defer></script>{{/ask}}
 {{#view}}<script src="{{script}}" defer></script>
 <script src="{{fusescript}}" defer></script>{{/view}}
 </body>

@@ -87,7 +87,7 @@ final class finish {
         // After launch only a new account goes there. An earlier sign-up was only catching up on new questions.
         if (!$again && $url !== '' && ($user->auth ?? '') === details::PROVIDER_AUTH) {
             $SESSION->local_ignite_signup_finished = time();
-            redirect($url);
+            redirect(home_first::finished($url));
         }
     }
 
@@ -100,7 +100,7 @@ final class finish {
         $url = self::url();
         if ($url !== '' && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' &&
                 time() - (int)($SESSION->local_ignite_signup_finished ?? 0) <= self::SAME_PRESS) {
-            redirect($url);
+            redirect(home_first::finished($url));
         }
     }
 }

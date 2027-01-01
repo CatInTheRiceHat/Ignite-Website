@@ -41,10 +41,19 @@ $callbacks = [
     // Moodle's own profile form gives way to the short page with the sign-up questions.
     ['hook' => \core\hook\after_config::class,
         'callback' => '\local_ignite_signup\details::skip_profile_form'],
+    // A new Google or Microsoft account may see Home first. After the launch gate (100) and a wrong join (200).
+    ['hook' => \core_user\hook\after_login_completed::class,
+        'callback' => '\local_ignite_signup\home_first::after_login',
+        'priority' => 50],
+    ['hook' => \core\hook\after_config::class,
+        'callback' => '\local_ignite_signup\home_first::start'],
     // The login page's button goes above its form.
     ['hook' => \core\hook\output\before_footer_html_generation::class,
         'callback' => '\local_ignite_signup\provider_login::login_page'],
     // A box left unchecked on the agreements page is pointed out on the spot.
     ['hook' => \core\hook\output\before_footer_html_generation::class,
         'callback' => '\local_ignite_signup\agreements::missed_boxes'],
+    // A mistyped email address is pointed out on Edit Profile and Forgot Password too.
+    ['hook' => \core\hook\output\before_footer_html_generation::class,
+        'callback' => '\local_ignite_signup\details::typo_script'],
 ];

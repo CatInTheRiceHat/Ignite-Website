@@ -152,10 +152,15 @@ namespace {
             return $this->path . ($this->params ? '?' . http_build_query($this->params) : '');
         }
     }
+    final class standin_requires {
+        public array $scripts = [];
+        public function js(moodle_url $url): void { $this->scripts[] = strtok($url->out(false), '?'); }
+    }
     final class standin_page {
         public stdClass $course;
         public string $pagetype = 'login-signup';
-        public function __construct() { $this->course = (object)['fullname' => 'Ignite Learning']; }
+        public standin_requires $requires;
+        public function __construct() { $this->course = (object)['fullname' => 'Ignite Learning']; $this->requires = new standin_requires(); }
         public function set_pagelayout(string $layout): void { world::$steps[] = "layout $layout"; }
         public function set_title(string $title): void { world::$steps[] = "title $title"; }
         public function set_heading(string $heading): void { world::$steps[] = "heading $heading"; }
@@ -249,6 +254,11 @@ namespace {
         };
     }
     function confirm_sesskey(string $key): bool { return $key === 'good'; }
+    function sesskey(): string { return 'good'; }
+    const HOURSECS = 3600;
+    final class moodle_exception extends Exception {
+        public function __construct(string $code, string $component = '') { parent::__construct($code); get_string($code, $component); }
+    }
     function require_logout(): void { global $USER, $SESSION; world::$steps[] = 'signed out'; $USER = new stdClass(); $SESSION = new stdClass(); }
     final class standin_db {
         private function links(string $table, string $select, array $params): bool {
@@ -536,6 +546,7 @@ namespace {
     $made = $boxes();
     $signupform = new standin_form($made, ['profile_field_grade', 'profile_field_school', 'profile_field_kept']);
     local_ignite_signup_extend_signup_form($signupform);
+    check($PAGE->requires->scripts === ['/local/ignite_signup/email-typo.js'], 'the sign-up page gets the script that points out a mistyped email address');
     check($signupform->rules === [['country', 'Select a country', 'required', null, 'client']] && $signupform->isElementRequired('country'),
         'Country must be chosen: it gets one "required" rule, checked in the browser and by Moodle, that says "Select a country"');
     local_ignite_signup_extend_signup_form($signupform);
@@ -662,6 +673,21 @@ namespace {
         local_ignite_signup_validate_extend_signup_form(['profile_field_grade' => '4th Grade'] + $sent) === [] &&
         local_ignite_signup_validate_extend_signup_form(['profile_field_parentemail' => 'mum@example.test'] + $sent) === [] &&
         local_ignite_signup_validate_extend_signup_form([]) === [], 'the sign-up page is held to the same rule by the server');
+    foreach (['name.one@gamil.com' => 'name.one@gmail.com', 'Name.One@Gemail.com ' => 'name.one@gmail.com', 'nameone@gmail.co' => 'nameone@gmail.com',
+            'nameone@gmail.con' => 'nameone@gmail.com', 'nameone@gaiml.com' => 'nameone@gmail.com', 'nameone@gmail.comhh' => 'nameone@gmail.com',
+            'nameone@36gmail.com' => 'nameone36@gmail.com', 'nameone@hotmial.com' => 'nameone@hotmail.com', 'nameone@yaho.com' => 'nameone@yahoo.com',
+            'pat@lincoln.con' => 'pat@lincoln.com', 'mona@gamil.com' => ''] as $typed => $right) {
+        check($details::email_typo($typed) === $right, "$typed is pointed out" . ($right ? ", with $right to use instead" : ''));
+    }
+    foreach (['nameone@gmail.com', 'nameone@ymail.com', 'nameone@email.com', 'nameone@mail.com', 'nameone@yahoo.fr', 'nameone@yahoo.com.ph',
+            'nameone@yahoo.co.uk', 'nameone@hotmail.co.uk', 'nameone@outlook.fr', 'nameone@icloud.com', 'pat@stu.lincoln.edu.pk', 'pat at home', ''] as $typed) {
+        check($details::email_typo($typed) === null, ($typed ?: 'an empty box') . ' is left alone');
+    }
+    check($details::parent_problems(['parentemail' => 'pat.lee@gamil.com'] + $given) === ['parentemail' => 'details_parentemail_invalid'],
+        'a mistyped parent or guardian\'s email is refused');
+    check(local_ignite_signup_validate_extend_signup_form(['email' => 'student@gmial.com', 'profile_field_parentemail' => 'pat.lee@gmail.co', 'profile_field_grade' => '9th Grade'])
+        === array_fill_keys(['email', 'profile_field_parentemail'], get_string('details_parentemail_invalid', 'local_ignite_signup')),
+        'the sign-up page refuses both mistyped emails');
     check($details::parent_problems(['grade' => 'College Junior'] + $minor) === [] &&
         $details::parent_problems(['grade' => 'Adult (not in school)'] + $minor) === [],
         'a college student or an adult is not asked for a parent or guardian');
@@ -813,11 +839,75 @@ namespace {
     check($confirm() === null && isloggedin(), 'and Moodle\'s own page follows the confirmation link');
     \local_ignite_signup\gate::$applies = false;
 
+    // With Home first switched on, a new Google account looks around before it answers.
+    $first = \local_ignite_signup\home_first::class;
+    $looking = static function (array $account = []) use ($asking, $google): void {
+        $asking($account + $google);
+        world::$config['homefirst'] = 1;
+    };
+    $press = static function (string $script, array $params = [], string $method = 'GET') use ($sent, $first): ?string {
+        global $SCRIPT;
+        [$SCRIPT, $_GET, $_SERVER['REQUEST_METHOD']] = [$script, $params, $method];
+        try {
+            return $sent(static fn() => $first::start(new \core\hook\after_config())) ?? visit($script);
+        } finally {
+            unset($_SERVER['REQUEST_METHOD']);
+            $_GET = [];
+        }
+    };
+    $asking($google);
+    check($press('/my/index.php') === $page && !isset($SESSION->fullysetupstrict), 'switched off, a new Google account is asked on Home, as before');
+    foreach (['/index.php', '/my/index.php', '/my/courses.php', '/course/index.php', '/course/search.php', '/enrol/index.php'] as $open) {
+        $looking();
+        check($press($open, ['id' => 33]) === null && $SESSION->fullysetupstrict > 0, "switched on, it may look at $open");
+    }
+    foreach (['/local/ignite/passport.php', '/local/ignite_forum/index.php', '/local/ignite_avatar/index.php', '/course/view.php',
+            '/mod/page/view.php', '/message/index.php', '/user/profile.php'] as $shut) {
+        $looking();
+        check($press($shut) === $page && $SESSION->wantsurl === 'https://hub.test' . $shut, "but $shut asks first, and is where it goes on to");
+    }
+    $enrol = '/local/ignite/catalog_enrol.php?id=33&sesskey=good';
+    $looking();
+    $SESSION->wantsurl = 'https://hub.test/an-earlier-page';
+    check($press('/local/ignite/catalog_enrol.php', ['id' => 33, 'sesskey' => 'good'], 'POST') === $page && $SESSION->wantsurl === $enrol,
+        'an Enroll button asks first, and then joins that course, not an earlier choice');
+    foreach ([[['id' => 33, 'action' => 'enrol', 'sesskey' => 'good'], 'GET'], [['id' => 33, 'instance' => 4, 'sesskey' => 'good'], 'POST']] as [$params, $method]) {
+        $looking();
+        check($press('/enrol/index.php', $params, $method) === $page && $SESSION->wantsurl === $enrol,
+            "so does the button on a course's own page ($method), which Moodle never asks plugins about");
+    }
+    $looking();
+    check($press('/enrol/index.php', ['id' => 33, 'action' => 'enrol', 'sesskey' => 'forged']) === $page && $SESSION->wantsurl === '/enrol/index.php?id=33',
+        'a link from somewhere else cannot join a course for them');
+    foreach ([['auth' => 'email', 'country' => 'US'], ['country' => 'US']] as $account) {
+        $looking($account);
+        check($press('/my/index.php') === ($account['auth'] ?? '' ? $page : null), 'only Google and Microsoft accounts may look first');
+    }
+    $looking(['country' => 'US']);
+    world::$owing = [];
+    check($press('/mod/page/view.php') === null && $press('/enrol/index.php', ['id' => 33, 'action' => 'enrol']) === null,
+        'an account that has answered is never stopped');
+    $refused = static function (string $function) use ($first): bool {
+        try { $first::refuse_service($function); } catch (moodle_exception $no) { return $no->getMessage() === 'details_first'; }
+        return false;
+    };
+    $looking();
+    check($refused('local_ignite_sol_ask') && $refused('local_ignite_comments_post') && $refused('local_ignite_forum_post') &&
+        $refused('core_message_send_instant_messages') && $refused('enrol_self_enrol_user') && !$refused('core_get_string'),
+        'Sol, comments, the Campfire, messages and joining are refused to page scripts too, until it has answered');
+    world::$config['homefirst'] = 0;
+    check(!$refused('local_ignite_sol_ask'), 'and to nobody with the switch off');
+    $looking();
+    $SESSION->wantsurl = $enrol;
+    check($answered() === $ready . '#continue', 'on the way to a course, the ready page is told to carry on by itself');
+    $looking();
+    check($answered() === $ready, 'with nowhere to go on to, it stays open');
+
     // Right after a sign-in with Google.
     $login = \local_ignite_signup\provider_login::class;
     $callbacks = [];
     require PLUGIN . '/db/hooks.php';
-    check(count($callbacks) === 14 && $callbacks[0]['priority'] > 100 &&
+    check(count($callbacks) === 17 && $callbacks[0]['priority'] > 100 &&
         !array_filter($callbacks, static fn(array $one): bool => !is_callable(ltrim($one['callback'], '\\'))),
         'every hook names code that exists, and the one after a sign-in runs before the launch gate');
     /** Finish a sign-in: where the person is sent, or null when they are let through. */
@@ -1034,6 +1124,16 @@ namespace {
     };
     check(str_contains($boxes('admin-tool-policy-index'), 'Check this box to continue.') && $boxes('login-signup') === '' &&
         $boxes('admin-tool-policy-view') === '', 'the agreements page, and no other, says which box was left unchecked');
+    // The pages that ask for an email address get the script that points out a mistyped one.
+    $scripts = static function (string $pagetype) use ($details): array {
+        global $PAGE;
+        $PAGE->pagetype = $pagetype;
+        $PAGE->requires->scripts = [];
+        $details::typo_script(new \core\hook\output\before_footer_html_generation());
+        return $PAGE->requires->scripts;
+    };
+    check($scripts('user-edit') === ['/local/ignite_signup/email-typo.js'] && $scripts('login-forgot_password') === $scripts('user-edit') &&
+        $scripts('my-index') === [] && $scripts('login-signup') === [], 'Edit Profile and Forgot Password point out a mistyped email, and load the script once');
     check(str_contains(file_get_contents(PLUGIN . '/styles.css'), '#agreedocsform input[name="cancel"] { display: none; }'),
         'the agreements page shows no Cancel button');
 
@@ -1044,10 +1144,11 @@ namespace {
     check(count($ADMIN->added) === 1 && $ADMIN->added[0][0] === 'localplugins', 'its settings page sits with the local plugins');
     $shown = array_column($ADMIN->added[0][1]->settings, 'default', 'name');
     check($shown === ['local_ignite_signup/accounts' => null, 'local_ignite_signup/confirmemail' => 1, 'local_ignite_signup/askdetails' => 1,
+        'local_ignite_signup/homefirst' => 0,
         'local_ignite_signup/finishedurl' => 'https://ignitefindyourfire.org/confirmation', 'local_ignite_signup/signin' => null,
         'local_ignite_signup/sharedemail' => 1, 'local_ignite_signup/launchgate' => 1, 'local_ignite_signup/staff' => null,
         'local_ignite_signup/staffuploads' => 1, 'local_ignite_signup/mergesignups' => 1],
-        'it has three groups, six switches that start on, and the page a finished sign-up goes to');
+        'it has three groups, six switches that start on, Home first that starts off, and the page a finished sign-up goes to');
     $plugin = new stdClass();
     require PLUGIN . '/version.php';
     check($plugin->component === 'local_ignite_signup' && $plugin->version >= 2026122200, 'the plugin names itself');

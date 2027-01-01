@@ -17,14 +17,19 @@ final class access {
     /** @var array What is still missing, worked out once for each page. */
     private static $missing = [];
 
-    /** IDs of the chosen courses: where Sol checks work and forum posts, and where Ask Sol shows unless it shows everywhere. */
+    /** IDs of the chosen courses. They only matter while Sol is not in every course. */
     public static function courses(): array {
         return array_values(array_filter(array_map('intval', explode(',', (string)get_config('local_ignite_sol', 'courses')))));
     }
 
-    /** Whether Ask Sol shows in every course, including ones added later. Checking work and posts keeps to the chosen courses. */
+    /** Whether Sol does all its jobs in every course, including ones added later: the chat, handed-in work, forum posts and comments. */
     public static function everywhere(): bool {
         return (bool)get_config('local_ignite_sol', 'allcourses');
+    }
+
+    /** Whether Sol is in this course. The site's front page is a course to Moodle, but it is not one of Ignite's. */
+    public static function covers(int $courseid): bool {
+        return $courseid !== (int)SITEID && (self::everywhere() || in_array($courseid, self::courses(), true));
     }
 
     /** Whether Sol is for everyone who may use it in a course, with no pilot group to join. */
@@ -58,8 +63,7 @@ final class access {
                 strlen((string)get_config('local_ignite_sol', 'secret')) < 32) {
             $missing[] = 'backend';
         }
-        // Ask Sol can show in every course. Checking work and forum posts always needs chosen courses.
-        if (!self::courses() && !($chat && self::everywhere())) {
+        if (!self::courses() && !self::everywhere()) {
             $missing[] = 'courses';
         }
         // Checking work and forum posts covers every student in the course, so the pilot group and the help list
@@ -93,9 +97,8 @@ final class access {
             return false;
         }
         $course = $context->get_course_context(false);
-        // The site's front page is a course to Moodle, but it is not one of Ignite's. Moodle holds its ID as text.
-        $here = $course && (in_array((int)$course->instanceid, self::courses(), true) ||
-            (self::everywhere() && (int)$course->instanceid !== (int)SITEID));
+        // Moodle holds its ID as text.
+        $here = $course && self::covers((int)$course->instanceid);
         if (!$here || !has_capability('local/ignite_sol:use', $context) || self::missing()) {
             return false;
         }

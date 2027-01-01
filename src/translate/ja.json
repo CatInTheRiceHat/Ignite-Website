@@ -3521,5 +3521,6 @@
 "Did Someone Give You a Code?": "だれかからコードをもらいましたか？",
 "New to Ignite? Enter their {1}-digit code, then make your free account.": "Igniteははじめてですか？もらった{1}けたのコードを入力してから、無料アカウントを作ってください。",
 "{1}-Digit Code": "{1}けたのコード",
-"{1} digits": "{1}けた"
+"{1} digits": "{1}けた",
+"That doesn't look like a real email address. Did you mean this one?": "正しいメールアドレスではないようです。こちらのことですか？"
 }

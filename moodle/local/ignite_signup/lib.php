@@ -15,8 +15,14 @@ function local_ignite_signup_post_signup_requests($data): void {
 function local_ignite_signup_validate_extend_signup_form($data): array {
     $data = (array)$data;
     $answer = static fn(string $name): string => is_string($data[$name] ?? null) ? $data[$name] : '';
-    return \local_ignite_signup\details::same_email($answer('profile_field_grade'), $answer('email'), $answer('profile_field_parentemail'))
+    $errors = \local_ignite_signup\details::same_email($answer('profile_field_grade'), $answer('email'), $answer('profile_field_parentemail'))
         ? ['profile_field_parentemail' => get_string('details_parentemail_same', 'local_ignite_signup')] : [];
+    foreach (['email', 'profile_field_parentemail'] as $name) {
+        if (\local_ignite_signup\details::email_typo($answer($name)) !== null) {
+            $errors[$name] = get_string('details_parentemail_invalid', 'local_ignite_signup');
+        }
+    }
+    return $errors;
 }
 
 /**
@@ -33,11 +39,15 @@ function local_ignite_signup_validate_extend_signup_form($data): array {
  *
  * The buttons for signing up with an outside account such as Google go on it too, once one is set up.
  *
+ * The script that points out a mistyped email address comes along as well.
+ *
  * None of this follows the switch for the confirmation email.
  *
  * @param MoodleQuickForm $mform the sign-up form
  */
 function local_ignite_signup_extend_signup_form($mform): void {
+    global $PAGE;
+    $PAGE->requires->js(new moodle_url('/local/ignite_signup/email-typo.js', ['v' => filemtime(__DIR__ . '/email-typo.js')]));
     if ($mform->elementExists('country') && !$mform->isElementRequired('country')) {
         $mform->addRule('country', get_string('selectacountry'), 'required', null, 'client');
     }
@@ -77,5 +87,6 @@ function local_ignite_signup_after_require_login($courseorid, $autologinguest, $
 /** Moodle calls this before every web service function, which is how the Moodle app uses the site. */
 function local_ignite_signup_override_webservice_execution($function, $params) {
     \local_ignite_signup\gate::refuse_service((string)($function->name ?? ''));
+    \local_ignite_signup\home_first::refuse_service((string)($function->name ?? ''));
     return false; // Nothing is overridden: Moodle goes on to run the real function.
 }

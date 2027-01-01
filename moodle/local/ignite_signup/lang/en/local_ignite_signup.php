@@ -19,6 +19,11 @@ $string['finishedurl'] = 'Page After a Finished Sign-Up';
 $string['finishedurl_desc'] = 'Where a person goes once a new account is ready: after the link in the confirmation email, or after '
     . 'the sign-up questions for an account made with Google or Microsoft. Google Ads counts sign-ups on this page. Leave it '
     . 'empty to stay on the Learning Hub.';
+$string['homefirst'] = 'Google and Microsoft Sign-Ups See Home First';
+$string['homefirst_desc'] = 'A new account made with Google or Microsoft goes straight to Home and can look at the courses. '
+    . 'Finish Your Account comes up when they press Enroll or open anything else, and then takes them on to it. '
+    . 'Off: it comes up right after they sign in.';
+$string['details_first'] = 'Please finish your account first.';
 $string['details_title'] = 'Finish Your Account';
 $string['details_intro'] = 'We added a few questions to sign-up after you made your account. Please answer them to keep going.';
 $string['details_intro_new'] = 'Last step! Answer these quick questions and you\'re in.';

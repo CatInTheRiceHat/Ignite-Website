@@ -40,6 +40,7 @@ $who = static fn(): ?stdClass => family_links::read(family_links::remembered(), 
 $token = static fn(string $name): string => optional_param($name, '', PARAM_ALPHANUM);
 
 $claimerror = false;
+$typed = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // The unsubscribe button that mail programs show by themselves (RFC 8058).
     if (optional_param('List-Unsubscribe', '', PARAM_RAW) === 'One-Click') {
@@ -54,10 +55,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($do === 'request') {
         // The answer is the same whether the address is known, unknown or not an address at all.
         $email = optional_param('email', '', PARAM_RAW_TRIMMED);
-        if (family::on() && ($tries = family_links::tries()) < family_links::TRIES && family::normal($email) !== '') {
+        // One with a typing mistake in it, such as name@gamil.com, is shown again, and email-typo.js offers the right one. Only the spelling is looked at.
+        $mistyped = [\local_ignite_signup\details::class, 'email_typo'];
+        if (family::on() && is_callable($mistyped) && $mistyped($email) !== null) {
+            $typed = $email;
+        } else if (family::on() && ($tries = family_links::tries()) < family_links::TRIES && family::normal($email) !== '') {
             family_mail::request(family::normal($email), $tries < family_links::GUESTS);
         }
-        $go(['said' => 'asked']);
+        if ($typed === '') {
+            $go(['said' => 'asked']);
+        }
     }
     if ($do === 'claim') {
         $row = family_links::read($token('claim'), 'claim');
@@ -113,6 +120,8 @@ if (($stop = $token('stop')) !== '') {
         $go();
     }
     $page += ['ask' => ['expired' => true]];
+} else if ($typed !== '') {
+    $page += ['ask' => ['typed' => $typed]];
 } else if ($said === 'gone') {
     $page += ['gone' => true];
 } else if (in_array($said, ['asked', 'left'], true)) {
@@ -135,6 +144,7 @@ if (($stop = $token('stop')) !== '') {
 http_response_code($status);
 $file = static fn(string $name): string => (new moodle_url('/local/ignite/' . $name, ['v' => filemtime(__DIR__ . '/' . $name)]))->out(false);
 $page += ['sol' => $file('pix/family.webp'), 'letter' => $file('pix/family-mail.webp'), 'logo' => $file('pix/family-logo.webp'), 'styles' => $file('family.css'),
+    'typoscript' => (new moodle_url('/local/ignite_signup/email-typo.js', ['v' => @filemtime(__DIR__ . '/../ignite_signup/email-typo.js')]))->out(false),
     'script' => $file('family.js'), 'fusestyles' => $file('fuse-home.css'), 'fusescript' => $file('fuse-home.js')];
 header('Content-Type: text/html; charset=utf-8');
 echo $OUTPUT->render_from_template('local_ignite/family', $page);

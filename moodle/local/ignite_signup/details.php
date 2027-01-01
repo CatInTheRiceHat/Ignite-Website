@@ -31,6 +31,7 @@ $PAGE->set_pagelayout('login');
 $PAGE->set_title($title);
 $PAGE->set_heading($SITE->fullname);
 $PAGE->requires->css(new moodle_url('/local/ignite_signup/details.css', ['v' => filemtime(__DIR__ . '/details.css')]));
+$PAGE->requires->js(new moodle_url('/local/ignite_signup/email-typo.js', ['v' => filemtime(__DIR__ . '/email-typo.js')]));
 
 $again = details::repick($USER);
 $fields = details::fields((int)$USER->id);
