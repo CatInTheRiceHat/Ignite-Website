@@ -35,6 +35,8 @@ main { display: grid; gap: 1.25rem; width: min(100% - 2rem, 64rem); margin: 0 au
 .family-fuse h2 b { margin-right: .25rem; color: var(--orange); font-size: clamp(2.5rem, 9vw, 3.75rem); line-height: 1.2; }
 /* All of the bombs on one line, from edge to edge of the box, which scrolls by itself. The room above is for the sparks. */
 .fuse__lane { --edge: clamp(1.25rem, 3vw, 2.25rem); flex: none; width: calc(100% + 2 * var(--edge)); margin: -2.5rem calc(-1 * var(--edge)) .75rem; padding-top: 2.5rem; overflow: auto hidden; scrollbar-width: thin; scrollbar-color: #ffffff66 transparent; }
+/* On a computer as much space above the bombs as below their totals. On a phone it is so already. */
+@media (min-width: 601px) { .family-fuse .fuse { margin-top: .75rem; } .fuse__lane { margin-bottom: 1.5rem; } }
 .fuse__lane:focus-visible { outline: 3px solid var(--cream); outline-offset: -3px; }
 /* The lane cuts off what stands out of it, so the flash stays small enough to fit. */
 .fuse__lane .fuse__flash { animation-name: family-flash; }
