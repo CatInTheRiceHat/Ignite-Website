@@ -14,8 +14,6 @@ em { font-style: normal; }
 .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 :is(a, button, input, summary):focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
-.top img { width: 2.5rem; }
-.top { color: var(--orange); display: flex; align-items: center; justify-content: center; gap: .5rem; padding: 1.5rem 1rem 1rem; font: 400 1.625rem/1.4 'Rammetto One', Poppins, sans-serif; }
 main { display: grid; gap: 1.25rem; width: min(100% - 2rem, 64rem); margin: 0 auto; }
 .card { padding: clamp(1.25rem, 4vw, 2.25rem); border-radius: 1.75rem; background: #fff; }
 .small { font-size: 1rem; }
@@ -32,7 +30,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 .is-spring::before { background-image: url(pix/season-spring.webp); }
 .is-summer::before { background-image: url(pix/season-summer.webp); }
 .is-fall::before { background-image: url(pix/season-fall.webp); }
-body:has(.hero) .top { width: fit-content; margin: 1.25rem auto; padding: .5rem 1.5rem; border-radius: 2rem; background: #fff; }
+body:has(.hero) main { margin-top: 1.25rem; }
 
 .hero { display: grid; grid-template-columns: 1fr minmax(0, 17rem); align-items: center; gap: 1.5rem; }
 .hero h1 + p { margin-top: .5rem; }
@@ -119,13 +117,12 @@ body:has(.hero) .top { width: fit-content; margin: 1.25rem auto; padding: .5rem 
     html:has(.one .check) { font-size: clamp(100%, min(2.1svh, 2.2vw), 150%); }
     .one:has(.check) .is-letter { height: clamp(4.5rem, 19svh, 11rem); }
 }
-/* All of it, the logo too, is on one white card over the season's picture. */
+/* All of it is on one white card over the season's picture. */
 html:has(.one) { display: grid; min-height: 100vh; min-height: 100svh; background: var(--cream); }
 body:has(.one) { width: min(100% - 2rem, 40rem); margin: auto; margin-block: max(1rem, 2.5svh); align-self: center; border-radius: 1.5rem; background: #fff; }
 body:has(.one) main { width: 100%; }
-body:has(.one) .top { padding-block: clamp(.5rem, 2svh, 1.5rem) clamp(.5rem, 1.5svh, 1rem); }
 body:has(.one) footer { padding-block: clamp(.5rem, 2svh, 1rem); }
-.one { display: grid; justify-items: center; gap: clamp(.5rem, 1.8svh, 1rem); width: min(100%, 40rem); margin: 0 auto; padding-block: 0 .25rem; line-height: 1.5; text-align: center; text-wrap: balance; }
+.one { display: grid; justify-items: center; gap: clamp(.5rem, 1.8svh, 1rem); width: min(100%, 40rem); margin: 0 auto; padding-block: clamp(1.25rem, 4svh, 2.25rem) .25rem; line-height: 1.5; text-align: center; text-wrap: balance; }
 .one h1 { font-size: clamp(1.5rem, 5vw, 2.25rem); }
 .one img { width: auto; height: clamp(4rem, 16svh, 9.5rem); }
 .one .is-letter { height: clamp(5rem, 26svh, 14rem); }
