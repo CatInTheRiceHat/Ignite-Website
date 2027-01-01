@@ -3504,5 +3504,9 @@
 "Organization": "ادارہ",
 "${1} and up": "${1} یا زیادہ",
 "That doesn't look like a real email address. Did you mean this one?": "یہ اصل ای میل ایڈریس نہیں لگتا۔ کیا آپ کا مطلب یہ تھا؟",
-"Who is giving?": "کون دے رہا ہے؟"
+"Who is giving?": "کون دے رہا ہے؟",
+"Referral Code (Optional)": "ریفرل کوڈ (لازمی نہیں)",
+"{1} digits": "{1} ہندسے",
+"We couldn't find this code. Check it, or leave this box empty.": "ہمیں یہ کوڈ نہیں ملا۔ اسے چیک کریں، یا یہ خانہ خالی چھوڑ دیں۔",
+"Every question needs an answer, except the referral code.": "ریفرل کوڈ کے سوا ہر سوال کا جواب دینا ضروری ہے۔"
 }

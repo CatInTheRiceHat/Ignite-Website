@@ -3504,5 +3504,9 @@
 "Organization": "سازمان",
 "${1} and up": "از {1}$ به بالا",
 "That doesn't look like a real email address. Did you mean this one?": "این ایمیل واقعی به نظر نمی‌رسد. آیا منظورتان این بود؟",
-"Who is giving?": "چه کسی اهدا می‌کند؟"
+"Who is giving?": "چه کسی اهدا می‌کند؟",
+"Referral Code (Optional)": "کد دعوت (اختیاری)",
+"{1} digits": "{1} رقم",
+"We couldn't find this code. Check it, or leave this box empty.": "این کد را پیدا نکردیم. آن را بررسی کنید یا این کادر را خالی بگذارید.",
+"Every question needs an answer, except the referral code.": "باید به همهٔ سؤال‌ها جواب دهید، به‌جز کد دعوت."
 }

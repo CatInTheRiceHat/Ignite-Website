@@ -49,6 +49,7 @@
     .ignite-details .mform:has(#fitem_id_country) > #fitem_id_profile_field_school,
     .ignite-details .mform > #fitem_id_profile_field_parentemail,
     .ignite-details .mform > #fgroup_id_ignitemedia,
+    .ignite-details .mform > #fitem_id_ignitecode,
     .ignite-details .mform > .fitem:has([data-ignite-wide]),
     .ignite-details .mform > #fitem_id_submitbutton { grid-column: 1 / -1; }
 }

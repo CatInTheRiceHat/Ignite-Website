@@ -13,6 +13,7 @@ require_once(__DIR__ . '/../../config.php');
 require_once($CFG->dirroot . '/login/lib.php');
 require_once($CFG->dirroot . '/user/profile/lib.php');
 
+use local_ignite\referral_signup;
 use local_ignite_signup\details;
 
 $url = new moodle_url(details::PAGE);
@@ -35,9 +36,15 @@ $PAGE->requires->js(new moodle_url('/local/ignite_signup/email-typo.js', ['v' =>
 
 $again = details::repick($USER);
 $fields = details::fields((int)$USER->id);
+// An account without a country has never finished this page. Whoever is sent back here later is no new friend.
+$code = details::needs_country($USER) && class_exists(referral_signup::class) && referral_signup::asks($USER);
 $form = new \local_ignite_signup\form\details_form($url, ['fields' => $fields, 'userid' => (int)$USER->id,
-    'email' => (string)$USER->email, 'country' => details::needs_country($USER)]);
+    'email' => (string)$USER->email, 'country' => details::needs_country($USER), 'code' => $code]);
 if ($data = $form->get_data()) {
+    if ($code) {
+        // Before the answers are saved, which is when a new friend is looked at.
+        referral_signup::answered($USER, (string)($data->{referral_signup::BOX} ?? ''));
+    }
     details::save($USER, $fields, $data);
     \local_ignite_signup\finish::answered($USER, $again);
     redirect(core_login_get_return_url());
@@ -53,7 +60,7 @@ echo html_writer::start_div('ignite-details');
 echo $OUTPUT->heading($title, 1, 'ignite-details-title');
 echo html_writer::tag('p', get_string($again ? 'details_intro_again' :
     ($USER->auth === details::PROVIDER_AUTH ? 'details_intro_new' : 'details_intro'), 'local_ignite_signup'), ['class' => 'ignite-details-intro']);
-echo html_writer::tag('p', get_string('details_required', 'local_ignite_signup'), ['class' => 'ignite-details-required']);
+echo html_writer::tag('p', get_string($code ? 'details_required_code' : 'details_required', 'local_ignite_signup'), ['class' => 'ignite-details-required']);
 $form->display();
 echo html_writer::div(html_writer::link(new moodle_url('/login/logout.php', ['sesskey' => sesskey()]), get_string('logout')),
     'ignite-details-logout');

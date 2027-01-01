@@ -3504,5 +3504,9 @@
 "Organization": "مؤسسة",
 "${1} and up": "من {1}$ فأكثر",
 "That doesn't look like a real email address. Did you mean this one?": "لا يبدو هذا بريدًا إلكترونيًا حقيقيًا. هل تقصد هذا؟",
-"Who is giving?": "من المتبرع؟"
+"Who is giving?": "من المتبرع؟",
+"Referral Code (Optional)": "رمز الدعوة (اختياري)",
+"{1} digits": "{1} أرقام",
+"We couldn't find this code. Check it, or leave this box empty.": "لم نعثر على هذا الرمز. تأكد منه، أو اترك هذا المربع فارغًا.",
+"Every question needs an answer, except the referral code.": "كل سؤال يحتاج إلى إجابة، ما عدا رمز الدعوة."
 }

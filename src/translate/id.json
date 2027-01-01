@@ -3504,5 +3504,9 @@
 "Organization": "Organisasi",
 "${1} and up": "Mulai ${1}",
 "That doesn't look like a real email address. Did you mean this one?": "Alamat email itu sepertinya tidak benar. Apakah maksudmu ini?",
-"Who is giving?": "Siapa yang memberi?"
+"Who is giving?": "Siapa yang memberi?",
+"Referral Code (Optional)": "Kode Undangan (Opsional)",
+"{1} digits": "{1} angka",
+"We couldn't find this code. Check it, or leave this box empty.": "Kami tidak menemukan kode ini. Periksa lagi, atau biarkan kotak ini kosong.",
+"Every question needs an answer, except the referral code.": "Setiap pertanyaan harus dijawab, kecuali kode undangan."
 }

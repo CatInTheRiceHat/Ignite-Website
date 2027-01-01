@@ -694,6 +694,31 @@ if ($argv[2] === 'signup') {
     check((int)row($register($visit, ['profile_field_referredby' => referrals::code((int)$second->id)]))->inviterid === (int)$inviter->id, 'Someone who opened a link and typed another code counts for the link');
     $DB->delete_records('user_info_field', ['id' => $field]);
 
+    // The form's own box for a code.
+    $box = \local_ignite\referral_signup::BOX;
+    $third = member(person());
+    $other = referrals::code((int)$third->id);
+    $shown = static fn(stdClass $page): ?string => preg_match('/<input[^>]*name="' . $box . '"[^>]*>/s', $page->body, $match) ?
+        (preg_match('/value="([^"]*)"/', $match[0], $value) ? $value[1] : '') : null;
+    check($shown($browser()('/login/signup.php')) === '', 'The sign-up form has an empty box for a code');
+    check((int)(row($register($browser(), [$box => ' ' . substr($other, 0, 3) . '-' . substr($other, 3) . ' ']))->inviterid ?? 0) === (int)$third->id, 'A code typed there counts');
+    check(!row($register($browser(), [$box => ''])), 'An empty box is fine');
+    $visit = $browser();
+    $visit($refer . $code);
+    check($shown($visit('/login/signup.php')) === $code, 'Whoever came through a link finds its code in the box');
+    check((int)row($register($visit, [$box => $other]))->inviterid === (int)$third->id, 'and can change it');
+    $nobody = $wrong;
+    while ($DB->record_exists('local_ignite_refcode', ['code' => $nobody])) {
+        $nobody = (string)((int)$nobody + 1);
+    }
+    foreach ([$nobody, 'My friend Maya', '12345'] as $i => $bad) {
+        $form = ($visit = $browser())('/login/signup.php');
+        $page = $visit('/login/signup.php', ['username' => "$tag-bad$i", 'password' => 'FixtureOnly!4829aZ', 'email' => "$tag-bad$i@example.invalid", 'email2' => "$tag-bad$i@example.invalid", 'firstname' => 'Bad',
+            'lastname' => 'Code', 'country' => 'US', 'city' => '', $box => $bad, 'sesskey' => $sesskey($form), '_qf__login_signup_form' => 1, 'submitbutton' => 'Create']);
+        check(!$DB->record_exists('user', ['username' => "$tag-bad$i"]) && str_contains(html_entity_decode($page->body, ENT_QUOTES), get_string('code_wrong', 'local_ignite_signup')) && $shown($page) === $bad,
+            "The form says so when nobody has the code: $bad");
+    }
+
     // Staff confirmed the account by hand; the person opens the email later.
     $visit = $browser();
     $visit($refer . $code);
@@ -766,6 +791,29 @@ if ($argv[2] === 'signup') {
     check($microsoft && !$microsoft->confirmed && row($microsoft) && !row($microsoft)->timeverified, 'An account made with a provider that asks for an email is noted and waits');
     $browser()('/auth/oauth2/confirm-account.php?' . http_build_query(['token' => $microsoft->secret, 'username' => $microsoft->username]));
     check((bool)row($microsoft)->timeverified, 'The link in that email proves the address');
+
+    // Without a link: the page that asks a new Google account its questions has the box too.
+    set_config('askdetails', 1, 'local_ignite_signup');
+    $finish = static fn(Closure $visit, string $typed): stdClass => $visit('/local/ignite_signup/details.php', ['country' => 'US', $box => $typed,
+        'sesskey' => $sesskey($visit('/local/ignite_signup/details.php')), '_qf__local_ignite_signup_form_details_form' => 1, 'submitbutton' => 'Save']);
+    $gus = $with($visit = $browser(), 'google', $who('gus'));
+    check(!row($gus) && $shown($visit('/local/ignite_signup/details.php')) === '', 'A new Google account without a link finds the box on Finish Your Account');
+    $page = $finish($visit, $nobody);
+    check(str_contains(html_entity_decode($page->body, ENT_QUOTES), get_string('code_wrong', 'local_ignite_signup')) && !row($gus) && $DB->get_field('user', 'country', ['id' => $gus->id]) === '', 'A wrong code is pointed out there as well, and nothing is saved yet');
+    $finish($visit, $other);
+    check((int)(row($gus)->inviterid ?? 0) === (int)$third->id && $DB->get_field('user', 'country', ['id' => $gus->id]) === 'US', 'The right one is noted with the answers');
+    check(state($gus) === 'qualified' && embers($gus) === 10, 'and counts at once, without signing in again');
+    $gwen = $with($visit = $browser(), 'google', $who('gwen'));
+    $finish($visit, '');
+    check(!row($gwen) && $DB->get_field('user', 'country', ['id' => $gwen->id]) === 'US', 'The box may stay empty');
+    $again = $gen->create_custom_profile_field(['datatype' => 'text', 'shortname' => 'refagain' . $tag, 'name' => 'New question', 'required' => 1, 'signup' => 1, 'visible' => 2, 'locked' => 1]);
+    $page = $visit('/local/ignite_signup/details.php');
+    check(str_contains($page->body, 'refagain' . $tag) && $shown($page) === null, 'Someone sent back for a new question is not asked for a code');
+    $DB->delete_records('user_info_field', ['id' => $again->id]);
+    ($visit = $browser())($refer . $other);
+    $gil = $with($visit, 'google', $who('gil'));
+    check((int)row($gil)->inviterid === (int)$third->id && $shown($visit('/local/ignite_signup/details.php')) === null, 'Whoever came through a link is not asked');
+    set_config('askdetails', 0, 'local_ignite_signup');
 
     // All the way to the reward.
     check(state($google) === 'qualified' && embers($google) === 10, 'The friend who came with Google has qualified by signing in');

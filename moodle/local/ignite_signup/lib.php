@@ -22,7 +22,7 @@ function local_ignite_signup_validate_extend_signup_form($data): array {
             $errors[$name] = get_string('details_parentemail_invalid', 'local_ignite_signup');
         }
     }
-    return $errors;
+    return $errors + \local_ignite_signup\referral_box::errors($data);
 }
 
 /**
@@ -36,6 +36,8 @@ function local_ignite_signup_validate_extend_signup_form($data): array {
  * settings before the field is drawn, and a menu field answers by taking "Choose..." out of its own
  * list. The box then opens on the first answer and "required" never complains. This puts the
  * choice back.
+ *
+ * The box for a referral code comes after the profile questions.
  *
  * The buttons for signing up with an outside account such as Google go on it too, once one is set up.
  *
@@ -65,6 +67,7 @@ function local_ignite_signup_extend_signup_form($mform): void {
         }
         array_unshift($element->_options, ['text' => get_string('choose') . '...', 'attr' => ['value' => '']]);
     }
+    \local_ignite_signup\referral_box::add($mform, 'recaptcha_element');
     $buttons = class_exists(\local_ignite_signup\provider_login::class) ? \local_ignite_signup\provider_login::buttons() : '';
     if ($buttons !== '') {
         $mform->addElement('html', $buttons);

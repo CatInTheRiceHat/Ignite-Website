@@ -3504,5 +3504,9 @@
 "Organization": "Organisasyon",
 "${1} and up": "${1} pataas",
 "That doesn't look like a real email address. Did you mean this one?": "Mukhang hindi totoong email address iyan. Ito ba ang ibig mong sabihin?",
-"Who is giving?": "Sino ang magbibigay?"
+"Who is giving?": "Sino ang magbibigay?",
+"Referral Code (Optional)": "Referral Code (Hindi Kailangan)",
+"{1} digits": "{1} numero",
+"We couldn't find this code. Check it, or leave this box empty.": "Hindi namin makita ang code na ito. I-check ito, o iwanang walang laman ang kahong ito.",
+"Every question needs an answer, except the referral code.": "Kailangang sagutin ang bawat tanong, maliban sa referral code."
 }

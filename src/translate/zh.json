@@ -3523,5 +3523,8 @@
 "Organization": "机构",
 "${1} and up": "{1} 美元起",
 "That doesn't look like a real email address. Did you mean this one?": "这个邮箱地址好像不对。你是想输入这个吗？",
-"Who is giving?": "谁在捐款？"
+"Who is giving?": "谁在捐款？",
+"Referral Code (Optional)": "推荐码（选填）",
+"We couldn't find this code. Check it, or leave this box empty.": "我们找不到这个推荐码。请检查一下，或将此框留空。",
+"Every question needs an answer, except the referral code.": "除推荐码外，每个问题都需要回答。"
 }

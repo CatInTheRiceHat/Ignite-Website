@@ -3523,5 +3523,8 @@
 "Organization",
 "${1} and up",
 "That doesn't look like a real email address. Did you mean this one?",
-"Who is giving?"
+"Who is giving?",
+"Referral Code (Optional)",
+"We couldn't find this code. Check it, or leave this box empty.",
+"Every question needs an answer, except the referral code."
 ]

@@ -3504,5 +3504,9 @@
 "Organization": "संगठन",
 "${1} and up": "${1} या अधिक",
 "That doesn't look like a real email address. Did you mean this one?": "यह असली ईमेल पता नहीं लगता। क्या आपका मतलब यह था?",
-"Who is giving?": "कौन दान दे रहा है?"
+"Who is giving?": "कौन दान दे रहा है?",
+"Referral Code (Optional)": "रेफ़रल कोड (ज़रूरी नहीं)",
+"{1} digits": "{1} अंक",
+"We couldn't find this code. Check it, or leave this box empty.": "हमें यह कोड नहीं मिला। इसे जाँचें या यह बॉक्स खाली छोड़ दें।",
+"Every question needs an answer, except the referral code.": "रेफ़रल कोड को छोड़कर हर सवाल का जवाब देना ज़रूरी है।"
 }

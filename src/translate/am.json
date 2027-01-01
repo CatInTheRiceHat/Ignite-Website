@@ -3504,5 +3504,9 @@
 "Organization": "ድርጅት",
 "${1} and up": "${1} እና ከዚያ በላይ",
 "That doesn't look like a real email address. Did you mean this one?": "ይህ ትክክለኛ የኢሜይል አድራሻ አይመስልም። ይህን ማለትዎ ነው?",
-"Who is giving?": "ማን ነው የሚለግሰው?"
+"Who is giving?": "ማን ነው የሚለግሰው?",
+"Referral Code (Optional)": "የግብዣ ኮድ (ግዴታ አይደለም)",
+"{1} digits": "{1} አሃዞች",
+"We couldn't find this code. Check it, or leave this box empty.": "ይህን ኮድ አላገኘነውም። ያረጋግጡት፣ ወይም ይህን ሳጥን ባዶ ይተዉት።",
+"Every question needs an answer, except the referral code.": "ከግብዣ ኮዱ በስተቀር እያንዳንዱ ጥያቄ መልስ ያስፈልገዋል።"
 }

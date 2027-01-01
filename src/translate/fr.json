@@ -3504,5 +3504,9 @@
 "Organization": "Organisation",
 "${1} and up": "Dès {1} $",
 "That doesn't look like a real email address. Did you mean this one?": "Cette adresse e-mail ne semble pas réelle. Vouliez-vous dire celle-ci ?",
-"Who is giving?": "Qui donne ?"
+"Who is giving?": "Qui donne ?",
+"Referral Code (Optional)": "Code de parrainage (facultatif)",
+"{1} digits": "{1} chiffres",
+"We couldn't find this code. Check it, or leave this box empty.": "Nous n'avons pas trouvé ce code. Vérifiez-le ou laissez cette case vide.",
+"Every question needs an answer, except the referral code.": "Il faut répondre à toutes les questions, sauf au code de parrainage."
 }
