@@ -1,0 +1,4 @@
+kahoota: many "A shortage makes prices go..." stems were turned into questions, because Turkish puts the verb last. Answers 17387/17388 are "Yükselir/Düşer" for that reason.
+kahoota 17512-17521, 17578-17580: answers carry the object ending (kendi paranı) to fit "neyi kullanır?".
+docsc 13618 etc.: the boundary formula follows the glossary; example sentences use "sormana ihtiyacım var".
+docsc 13855: list number 4 is missing in the English too; copied as is.

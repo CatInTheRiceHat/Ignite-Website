@@ -1,0 +1,1 @@
+"share" vs "stock": "акція" used for one share, "акції" for stock; English word added in brackets where defined. Clock times in cardsa written as "9 вечора/ранку" instead of AM/PM.

@@ -1,0 +1,5 @@
+- "More" (Kahoot answer to "when the price goes UP, sellers make...") is not in kahoota.src; the only line with it is huba 689, a menu word translated "더 보기" (show more). In the Kahoot it must read "더 많이". Likely the same problem in other languages.
+- "Good" (Kahoot answer: a good or a service) exists only as c33c 10804; in the Kahoot it must read "재화".
+- 5145/5150: capitals in "NEVER" shown with "!!" instead, as in c11a.
+- 16902: the Korean I-statement formula puts the feeling in the second blank, so the question names that blank instead of "the first blank".
+- Role name "Booth Designer" = 부스 디자인 담당 here; c11b 4761 has 부스 디자이너.

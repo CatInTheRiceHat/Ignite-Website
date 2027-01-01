@@ -1,0 +1,135 @@
+10969	Hãy bắt đầu từ con người và việc họ cần làm. Với một tiệm sửa chữa gần nhà, khách hàng có thể cần xem điện thoại của mình có sửa được không, hỏi giá ước tính, chọn tự mang đến hay nhờ đến lấy, và biết khi nào sửa xong. Câu hỏi thiết kế không phải là “Cái gì trông sẽ ấn tượng?” mà là “Người này cần biết gì hoặc làm gì tiếp theo?”
+10970	Vẽ đường đi trước khi trang trí
+10971	¦Luồng người dùng (user flow)¦là chuỗi các bước một người thực hiện để làm xong một việc. Nó có thể đơn giản như sau:
+10972	Chọn thiết bị.
+10973	Mô tả vấn đề.
+10974	Xem giá và thời gian sửa ước tính.
+10975	Chọn cách mang thiết bị đến.
+10976	Nhận xác nhận và cách theo dõi tình trạng sửa.
+10977	Giờ hãy tìm những chỗ dễ bị vướng. Khách có cần biết giá trước khi nhập địa chỉ email không? Nếu đời máy của họ không có trong danh sách thì sao? Họ có thể quay lại để đổi câu trả lời không? Một luồng người dùng cho bạn thấy những câu hỏi này khi việc thay đổi còn ít tốn kém. Nó cũng cho cả nhóm một thứ cụ thể để bàn, thay vì tranh luận xem trang có “tạo cảm giác hiện đại” hay không.
+10978	Sắp xếp thông tin theo cách nói của khách hàng
+10979	Kiến trúc thông tin (information architecture)¦là cách nội dung được nhóm lại, đặt tên và kết nối với nhau. Hãy dùng những tên gọi mà mọi người vốn đã hiểu. “Giá sửa chữa” dễ nắm bắt hơn “Hệ sinh thái giải pháp”. “Xem tình trạng sửa máy” rõ ràng hơn “Trải nghiệm sau mua hàng”. Nếu khách không đoán được một mục trong menu có gì, họ phải dừng lại để suy nghĩ.
+10980	Trước khi trau chuốt menu, hãy ghi ra những câu khách hay hỏi. Bạn có thể xếp các câu hỏi đó thành nhóm, rồi hỏi vài người xem họ sẽ tìm từng câu trả lời ở đâu. Đây chỉ là một bước kiểm tra nhỏ, không chứng minh rằng mọi khách hàng đều sẽ làm như vậy. Dù thế, nó vẫn có ích hơn việc chọn tên gọi chỉ vì nghe hay.
+10981	Phác thảo khung sơ đồ trang
+10982	¦Khung sơ đồ trang (wireframe)¦là bản phác thảo sơ bộ của một màn hình. Nó cho thấy thứ gì nằm ở đâu và chuyện gì xảy ra khi người dùng thao tác. Nó không cần màu sắc, ảnh đẹp hay phông chữ hoàn hảo. Với trang báo giá sửa chữa, bạn có thể phác thảo: một tiêu đề ngắn, ô chọn thiết bị, ô mô tả vấn đề, nút “Xem giá ước tính” dễ thấy và một ghi chú giải thích điều gì diễn ra tiếp theo.
+10983	Hãy để thông tin quan trọng nhất ở gần việc cần làm. Mỗi trang chỉ nên có một bước tiếp theo rõ ràng. Nếu cần có cảnh báo, điều kiện về giá hoặc quy định ai được áp dụng, hãy đặt ở chỗ người dùng đưa ra lựa chọn liên quan, đừng đặt tận cuối trang vì rất dễ bị bỏ sót.
+10984	Thiết kế cho nhiều loại màn hình và khả năng khác nhau
+10985	Thiết kế đáp ứng (responsive design) tự điều chỉnh theo khoảng trống có sẵn. Trên điện thoại, các cột có thể xếp chồng lên nhau, menu điều hướng có thể thu gọn, và các nút cần đủ rộng để chạm thoải mái. Trên màn hình rộng hơn, những thông tin liên quan có thể nằm cạnh nhau. Hãy quyết định điều gì thay đổi ở mỗi kích thước và kiểm tra để không có gì thiết yếu bị biến mất.
+10986	Khả năng tiếp cận cho mọi người (accessibility) cần có ngay từ bản nháp đầu tiên. Hãy dùng đề mục theo thứ tự hợp lý, đặt nhãn dễ thấy cho các ô biểu mẫu, viết đường dẫn sao cho biết nó dẫn đến đâu, và dùng nút bấm thật cho các hành động. Kiểm tra xem người dùng có thể di chuyển trong trang bằng bàn phím và thấy được mình đang ở nút hay ô nào không. Thêm văn bản thay thế cho những hình ảnh có ý nghĩa, và đừng chỉ dựa vào màu sắc để báo thành công hay báo lỗi. Những lựa chọn rõ ràng, dễ tiếp cận thường có ích cho tất cả mọi người, nhất là khi ai đó đang vội hoặc dùng màn hình nhỏ.
+10987	Thử xem người khác có làm được việc không, đừng thử tài giải thích của bạn
+10988	Hãy nhờ ai đó thử một việc giống thực tế, chẳng hạn: “Tìm xem sửa điện thoại của bạn có thể tốn bao nhiêu và bắt đầu gửi yêu cầu.” Đưa màn hình cho họ và để họ tự làm, không chỉ dẫn. Quan sát xem họ ngập ngừng ở đâu, nhấp vào gì và nghĩ điều gì sẽ xảy ra. Nếu họ hỏi một nhãn có nghĩa là gì, hãy ghi lại. Nếu họ đi một đường khác với bạn nghĩ, hãy hỏi họ đang tìm gì.
+10989	Ở vòng đầu, hãy thử với vài người và tìm những trở ngại lặp lại. Cách này giúp bạn phát hiện vấn đề, chứ không cho biết chính xác bao nhiêu phần trăm khách hàng sẽ làm được. Hãy sửa những lỗi khiến người dùng không làm xong việc trước, rồi thử lại. Một buổi thử hữu ích thường cho thấy điều mà nhóm thiết kế không còn để ý nữa, vì ai cũng đã quen với cách màn hình hoạt động.
+10990	Thử xem nhé: phác thảo luồng đặt lịch
+10991	Chọn một dịch vụ quen thuộc: đặt lịch cắt tóc, đăng ký câu lạc bộ ở trường hoặc đặt món đến lấy. Viết ra mục tiêu của người dùng, rồi liệt kê các bước họ cần làm để hoàn thành. Phác thảo một màn hình cho bước khó nhất. Đánh dấu hành động chính, thông tin người đó cần trước khi hành động, và một lỗi hoặc câu hỏi có thể xảy ra. Đưa bản phác thảo cho một người bạn hoặc người thân xem và nhờ họ nói ra từng bước họ sẽ làm. Dựa vào lời họ nói, hãy sửa lại một chỗ gây khó hiểu.
+10992	Một nguyên mẫu trông rất chỉn chu, nhưng người thử không biết nút nào dùng để lưu yêu cầu sửa chữa. Bạn nên làm gì tiếp theo? Hãy làm rõ hành động và luồng người dùng, rồi thử lại. Thêm đổ bóng hay hình trang trí sẽ không giải quyết được sự khó hiểu này.
+10993	Từ nhu cầu của người dùng đến giao diện dễ dùng
+10994	Xác định một việc cần làm
+10995	Phác thảo đường đi ngắn nhất
+10996	Dựng khung sơ đồ trang
+10997	Quan sát một người làm thử
+10998	Một người ngập ngừng trước khi nhấp vào nút ghi “Tiếp tục”. Bạn có thể thử một thay đổi nào?
+10999	Hãy thử một nhãn cho biết điều gì diễn ra tiếp theo, chẳng hạn “Xem các cách nhận hàng”.
+11000	3.4 · Thiết kế sản phẩm marketing
+11001	Điều chỉnh một thông điệp cho nhiều bối cảnh
+11002	Hướng dẫn bằng hình · Điều chỉnh một thông điệp cho hai định dạng
+11003	Áp phích¦Tiêu đề lớn, ngày và địa điểm đọc được từ xa.
+11004	Thẻ trên điện thoại¦Tiêu đề ngắn, chi tiết gọn và một hành động dễ thấy.
+11005	Thử xem nhé:¦Phác thảo cả hai định dạng với cùng vai trò của chữ và màu sắc.
+11006	Trong bài học này:¦bạn lấy một ưu đãi và trình bày nó cho trang đích, bài đăng mạng xã hội, áp phích, email và bài thuyết trình. Hãy dành khoảng 25 phút để đọc và 30 phút nữa để phác thảo hoặc làm bản nháp đầu tiên.
+11007	Hãy tưởng tượng một tiệm xe đạp gần nhà kiểm tra an toàn miễn phí trong 10 phút. Ưu đãi không đổi, nhưng mọi người có thể thấy nó ở nhiều nơi: áp phích cạnh bãi để xe đạp của trường, bài đăng Instagram, quảng cáo tìm kiếm hoặc trang web của tiệm. Mỗi phiên bản cần cho thấy nó thuộc về cùng một doanh nghiệp, nhưng cũng phải hợp với nơi nó xuất hiện. Chép y nguyên một bố cục ra khắp nơi thường không đạt được điều đó.
+11008	Bắt đầu từ thông điệp, không phải từ khung thiết kế
+11009	Trước khi mở ứng dụng thiết kế, hãy viết ra năm điều: thiết kế này dành cho ai, họ sẽ thấy nó ở đâu, họ nên nhớ một điều gì, bằng chứng hoặc chi tiết nào khiến ưu đãi đáng tin, và bạn muốn họ làm gì tiếp theo. Với buổi kiểm tra xe đạp, thông điệp chính có thể là “Phát hiện lỗi nhỏ trước chuyến đạp xe tiếp theo”. Chi tiết bổ trợ có thể gồm những gì được kiểm tra, địa chỉ tiệm và các giới hạn của ưu đãi. Hành động có thể là “Đặt lịch kiểm tra miễn phí” hoặc “Ghé tiệm thứ Bảy này”, tùy theo cách ưu đãi thực sự diễn ra.
+11010	Hãy quảng cáo trung thực và cụ thể. Nếu tiệm kiểm tra phanh và áp suất lốp, hãy nói đúng như vậy. Đừng hứa kiểm tra toàn bộ xe nếu khách không được nhận điều đó. Nếu thiếu chỗ, hãy bỏ một chi tiết phụ trước khi thu thông điệp chính nhỏ xíu lại.
+11011	Trang đích phải trả lời những câu hỏi thật
+11012	Trang đích thường là nơi người ta đến sau khi nhấp vào quảng cáo hoặc đường dẫn. Trang cần giúp họ dễ dàng thấy rằng ưu đãi đúng như họ mong đợi. Một thứ tự hữu ích là: tiêu đề rõ ràng, lời giải thích ngắn, ưu đãi gồm những gì, ai được dùng, thông tin thực tế, bằng chứng cho thấy doanh nghiệp có thật và bước tiếp theo dễ thấy.
+11013	Với buổi kiểm tra xe đạp miễn phí, tiêu đề như “Kiểm tra nhanh phanh và lốp trước chuyến đạp xe tiếp theo” giúp khách biết rõ sẽ nhận được gì hơn là “Đạp xe đến cuộc sống tuyệt vời nhất”. Trang có thể giải thích rằng việc kiểm tra mất khoảng 10 phút, ghi địa chỉ và giờ mở cửa của tiệm, và chỉ cách đặt lịch. Hãy đặt các giới hạn, như số lịch hẹn còn trống hoặc loại xe được áp dụng, ở gần nút đặt lịch. “Tìm hiểu thêm” thì mơ hồ; “Đặt lịch kiểm tra 10 phút” cho người ta biết điều gì diễn ra tiếp theo.
+11014	Bài đăng mạng xã hội, áp phích và quảng cáo
+11015	Mọi người thường chỉ lướt nhanh qua những thứ này, nên hãy cho thấy ngay ưu đãi là gì và dành cho ai. Áp phích có nhiều chỗ hơn cho ngày, địa điểm và lời giải thích ngắn, vì người xem có thể đang đứng gần đó. Bài đăng mạng xã hội xuất hiện giữa rất nhiều bài khác, nên hình ảnh mở đầu và dòng đầu tiên phải làm rõ chủ đề. Một quảng cáo nhỏ có thể chỉ đủ chỗ cho một lợi ích ngắn gọn và một hành động. Hãy dùng ít chữ hơn, nhưng giữ đủ thông tin để ưu đãi không gây hiểu lầm.
+11016	Hãy kiểm tra chữ ở đúng kích thước mà mọi người sẽ thấy. Phóng to trên máy tính không cho bạn biết người dùng điện thoại có đọc được chữ trên bảng tin hay không. Để nội dung quan trọng cách xa các mép, nơi nền tảng có thể cắt bớt hoặc đặt nút điều khiển đè lên. Kích thước và quy định của các nền tảng có thể thay đổi, nên hãy xem thông số hiện hành khi chuẩn bị một chiến dịch thật.
+11017	Email và bài thuyết trình
+11018	Email vẫn phải hiểu được khi hình ảnh không tải. Hãy viết những nội dung thiết yếu (ưu đãi, ngày, địa điểm, điều kiện và hành động) bằng chữ thật, đừng chỉ để trong hình. Dùng dòng tiêu đề nói đúng nội dung thư và đường dẫn cho biết nó dẫn đến đâu. “Xem giờ kiểm tra xe đạp” cho người đọc biết nhiều hơn “Nhấp vào đây”.
+11019	Trang trình chiếu có nhiệm vụ khác. Có khi chúng hỗ trợ người đang nói; có khi bộ trang phải tự giải thích khi người ta đọc mà không có ai trình bày. Hãy quyết định là trường hợp nào trước khi thiết kế. Mỗi trang thường chỉ nên nêu một ý và minh họa bằng một ví dụ ngắn, hình ảnh hoặc biểu đồ. Nếu bạn đang phải thu nhỏ cả một báo cáo cho vừa, hãy chia thông tin ra hoặc chuyển chi tiết sang phần ghi chú của người nói. Ghi nhãn cho biểu đồ để người xem biết các con số đo điều gì và lấy từ đâu.
+11020	Giữ nét chung một nhà
+11021	Nhất quán nghĩa là dùng những lựa chọn dễ nhận ra trong cả chiến dịch: cùng một logo, một số ít màu sắc, kiểu chữ, cách xử lý hình ảnh và giọng điệu. Nó không có nghĩa là mọi định dạng đều có khoảng cách và nội dung y hệt nhau. Áp phích có thể đưa ngày và địa điểm lên đầu; trang đích có thể dành nhiều chỗ hơn để giải thích buổi kiểm tra gồm những gì. Cả hai vẫn có thể cho thấy là của cùng một tiệm.
+11022	Hãy lấy cẩm nang thương hiệu làm điểm bắt đầu, rồi kiểm tra xem lựa chọn đó có hợp với bối cảnh không. Một màu rất đẹp trên nền tối có thể khiến chữ nhỏ khó đọc trên nền trắng. Một tiêu đề dí dỏm có thể hợp giọng thương hiệu mà vẫn khiến khách không rõ bạn đang mời chào gì. Hãy điều chỉnh thiết kế mà vẫn giữ được những nét nhận diện cơ bản.
+11023	Những điều cần kiểm tra trước khi chia sẻ
+11024	Đọc từng dòng ở kích thước bình thường. Kiểm tra chính tả, tên, ngày, giá, đường dẫn và điều kiện xem có khớp với ưu đãi thật không. Hãy chắc chắn rằng hành động chính nổi bật mà không phải tranh chỗ với ba thứ rực rỡ khác. Kiểm tra độ tương phản, cách cắt ảnh và xem chữ có còn đọc được trên điện thoại không. Chỉ dùng hình ảnh do bạn tạo ra, được phép dùng hoặc có thể mua giấy phép hợp pháp; đừng cho rằng hình tìm thấy trên mạng thì được tự do đăng. Giữ lại một bản gốc có thể chỉnh sửa và xuất một tệp riêng cho kênh bạn định dùng. Mở tệp đã xuất và thử mọi đường dẫn trước khi chia sẻ.
+11025	Thử xem nhé: một ưu đãi, ba định dạng
+11026	Chọn một ưu đãi tưởng tượng hoặc có thật mà bạn hiểu rõ. Lên kế hoạch nhanh cho một bài đăng mạng xã hội, một áp phích in và phần mở đầu của một trang đích. Với mỗi loại, hãy viết ra đối tượng, thông điệp chính, chi tiết bổ trợ và hành động. Sau đó thay đổi bố cục và lượng chữ cho hợp với định dạng đó. Nhờ một người chưa xem kế hoạch của bạn nhìn trong năm giây rồi nói cho bạn biết ưu đãi là gì và họ sẽ làm gì tiếp theo. Nếu câu trả lời khác với ý định của bạn, hãy sửa thông điệp hoặc thứ bậc.
+11027	Hình đăng mạng xã hội của bạn trông rất chỉn chu trên máy tính xách tay, nhưng người dùng điện thoại không đọc được ưu đãi hoặc không tìm thấy hành động. Bạn nên thay đổi điều gì? Hãy kiểm tra thiết kế ở đúng kích thước hiển thị, làm cho ưu đãi và bước tiếp theo dễ thấy hơn, và bỏ bớt chi tiết phụ trước khi thu nhỏ chữ thêm.
+11028	Một ưu đãi, nhiều định dạng
+11029	Quảng cáo: có được lượt nhấp từ đúng người
+11030	Trang đích: giải thích và đưa bằng chứng
+11031	Email: nhắc tiếp
+11032	Áp phích: liếc qua là thấy chi tiết
+11033	Từ quảng cáo đến trang đích của nó, điều gì nên giữ nhất quán?
+11034	Ưu đãi cốt lõi và kết quả đã hứa. Hãy điều chỉnh lượng chi tiết cho hợp với bối cảnh.
+11035	Bài tập tình huống · Trang đích của một phần mềm trực tuyến (SaaS)
+11036	Đánh giá trang đích như một công cụ giúp ra quyết định
+11037	Thời gian:¦khoảng 45 phút.¦Sản phẩm của bạn:¦một bài nhận xét ngắn có dẫn chứng và một bố cục thay thế phác thảo sơ bộ.
+11038	Trang đích cố gắng giúp một người quyết định nên làm gì. Việc của bạn trong bài tập tình huống này là xem trang trả lời các câu hỏi của người đó tốt đến đâu. Bạn không cần đoán xem công ty có kiếm được tiền từ trang này không, hay một lựa chọn thiết kế có “chuyển đổi” tốt không. Bạn có thể mô tả những gì mình thấy và thử xem một việc có dễ hoàn thành không; bạn không thể suy ra kết quả kinh doanh từ một ảnh chụp màn hình.
+11039	Chọn một trang và nêu bối cảnh
+11040	Chọn trang đích công khai của một phần mềm hoặc dịch vụ mà bạn xem được không cần đăng nhập. Ghi lại địa chỉ trang (URL), ngày bạn xem, bạn nghĩ trang dành cho ai và hành động chính mà trang có vẻ khuyến khích. Ví dụ: bắt đầu dùng thử, đặt lịch xem giới thiệu sản phẩm hoặc so sánh các gói. Hãy ghi phần đoán về đối tượng là giả thuyết, trừ khi chính trang đó nói rõ.
+11041	Viết ra những điều một người vào trang lần đầu có thể muốn biết trước khi hành động. Với một ứng dụng quản lý dự án, đó có thể là: Nó giải quyết vấn đề gì? Nó dành cho ai? Giá bao nhiêu? Nó có dùng được với các công cụ của nhóm mình không? Mình có thể dùng thử trước khi trả tiền không? Hãy luôn nhớ đến đối tượng và việc họ cần làm khi bạn xem xét trang.
+11042	Thu thập quan sát trước khi nêu ý kiến
+11043	Ghi lại tiêu đề, lời giải thích ngay bên dưới, hành động chính, hành động phụ (nếu có) và các phần tiếp theo. Ghi chú xem trang đưa ra bằng chứng nào, chẳng hạn mô tả tính năng, ảnh chụp màn hình sản phẩm, lời khách hàng hoặc chi tiết về giá. Nếu thấy một tuyên bố như “các nhóm làm xong việc nhanh gấp đôi”, hãy ghi lại xem trang có giải thích con số đó từ đâu ra không. Đừng coi một câu là đã được kiểm chứng chỉ vì nó nằm trên một trang chỉn chu.
+11044	Tách riêng ba loại ghi chú:
+11045	Quan sát:¦“Đường dẫn xem giá nằm ở menu trên cùng, và nút chính ghi ‘Bắt đầu ngay’.”
+11046	Sở thích:¦“Mình thích tiêu đề ngắn hơn.”
+11047	Giả thuyết:¦“Người mới vào trang có thể không biết gói miễn phí có đòi thẻ tín dụng hay không.”
+11048	Cách phân loại này giúp nhận xét của bạn công bằng hơn. Sở thích có thể có ích, nhưng không chứng minh được rằng trang khó hiểu. Quan sát là điều mà người khác có thể kiểm tra lại. Giả thuyết là một câu hỏi cần thử nghiệm.
+11049	Xem xét trang theo nhiều cách
+11050	Trước tiên, hãy lướt trang từ trên xuống dưới. Bạn có biết sản phẩm làm gì và dành cho ai mà không phải đọc từng câu không? Có bước tiếp theo rõ ràng không? Trang có trả lời những câu hỏi dễ gặp trước khi hỏi thông tin cá nhân không? Hãy để ý mọi thông tin chỉ xuất hiện bằng chữ rất nhỏ hoặc nằm rất xa bên dưới hành động mà nó ảnh hưởng đến.
+11051	Tiếp theo, nếu trình duyệt và thiết bị của bạn cho phép, hãy thu hẹp cửa sổ hoặc dùng điện thoại. Kiểm tra xem tiêu đề có bị ngắt dòng kỳ lạ không, hành động chính có còn nhìn thấy không và trang có đọc được mà không cần cuộn ngang không. Phóng to chữ nếu có thể. Dùng bàn phím để di chuyển qua các đường dẫn và nút; để ý xem bạn có thấy rõ mình đang ở đâu không và thứ tự có hợp lý không. Thử đoán xem mỗi đường dẫn làm gì chỉ từ nhãn của nó. Nếu không dùng được một tính năng nào, hãy ghi lại như vậy, đừng giả vờ là mình đã thử.
+11052	Thử một việc nhỏ
+11053	Chọn một việc giống thực tế, chẳng hạn: “Tìm xem dịch vụ này có gói miễn phí không và cách dùng thử.” Nhờ một người bạn hoặc người thân chưa xem trang này làm thử. Đừng chỉ vào các nút hay giải thích từ ngữ của công ty. Ghi lại họ bắt đầu ở đâu, thử những gì, ngập ngừng ở đâu, có làm xong không và họ nói mình đã mong đợi điều gì.
+11054	Hãy ghi chú bằng cách mô tả: “Người đó mở mục ‘Tài nguyên’ để tìm giá” có ích hơn “Người đó dùng trang web kém”. Lần thử của một người có thể cho thấy một vấn đề đáng tìm hiểu, nhưng không khẳng định được mọi người vào trang sẽ làm gì. Nếu việc đó cần tạo tài khoản hoặc nhập thông tin thật, hãy dừng lại trước khi gửi; bạn chỉ cần quan sát trang công khai.
+11055	Biến kết quả thành một bản thiết kế lại cụ thể
+11056	Chỉ ra tối đa ba chỗ gây vướng. Với mỗi chỗ, hãy nêu bằng chứng và giải thích nó ảnh hưởng đến việc cần làm ra sao. Ví dụ: “Trang mời người xem bắt đầu dùng thử trước khi cho biết điều gì xảy ra khi hết hạn dùng thử. Người thử của mình đã tìm điều khoản thanh toán trước tiên. Mình sẽ chuyển điều khoản dùng thử đến cạnh nút hành động.” Như vậy rõ hơn câu “Trang này cần đơn giản hơn”.
+11057	Phác thảo một phương án khác cho một phần của trang. Giữ nguyên những gì sản phẩm thực sự tuyên bố, nhưng sắp xếp lại thông tin để người xem hiểu ưu đãi và bước tiếp theo. Dùng nhãn dễ hiểu. Đặt các điều kiện liên quan gần hành động. Sau đó đề xuất một lần thử tiếp theo: bạn sẽ giao cho ai đó việc gì, thế nào là thành công và bạn sẽ ghi lại điều gì? Một cách đo thành công hữu ích là xem người đó có tìm được điều khoản thanh toán và giải thích đúng hay không, chứ không phải họ có nói là thích màu bạn chọn hay không.
+11058	Cần nộp những gì
+11059	Địa chỉ trang (URL), ngày xem, đối tượng hướng đến và hành động có lẽ là chính.
+11060	Danh sách nhanh gồm tiêu đề, nội dung bổ trợ, bằng chứng, đường dẫn và các phần chính.
+11061	Ba ghi chú được ghi rõ là quan sát, sở thích hay giả thuyết.
+11062	Ghi chú từ một lần thử, nếu bạn thực hiện được.
+11063	Một bản phác thảo hoặc mô tả bằng chữ về một điểm cải thiện, kèm một thử nghiệm bạn sẽ làm tiếp theo.
+11064	Đừng chép y nguyên bố cục hay hình ảnh của công ty khác vào dự án của bạn. Hãy dùng bài tập tình huống này để luyện cách nhận ra các quyết định thiết kế và giải thích lý lẽ của mình. Phương án thay thế phải do chính bạn làm.
+11065	Suy ngẫm
+11066	Phần nào trong nhận xét của bạn dựa trên điều bạn trực tiếp quan sát? Phần nào vẫn chỉ là phỏng đoán? Nói rõ sự khác nhau đó là một kỹ năng thiết kế. Nó giúp nhận xét luôn hữu ích và giúp bạn quyết định cần kiểm tra gì tiếp theo.
+11067	Hoạt động · Sửa một quảng cáo không hiệu quả
+11068	Nhận xét, chỉnh sửa, so sánh
+11069	Thời gian:¦khoảng 35 phút. Bạn sẽ cố ý làm một quảng cáo hư cấu khó hiểu, thiết kế lại nó và nhờ một người so sánh hai phiên bản.
+11070	Nếu chỉ xem một ví dụ chỉn chu, bạn có thể khó nhận ra các lỗi thiết kế. Trong hoạt động này, bạn sẽ cố ý làm một phiên bản yếu để thấy mỗi thay đổi sửa được điều gì. Bạn không cần phần mềm vẽ. Một tờ giấy, giấy ghi chú dán hoặc một trang trình chiếu đơn giản là đủ.
+11071	Phần 1: Làm phiên bản khó hiểu
+11072	Nghĩ ra một ưu đãi đơn giản, như bảo dưỡng xe đạp cuối tuần, sự kiện của câu lạc bộ ở trường hoặc vị sinh tố mới. Hãy để ưu đãi là hư cấu để bạn thoải mái đổi chi tiết. Làm một quảng cáo phác thảo có đủ bốn lỗi sau:
+11073	Hai hoặc ba tiêu đề tranh nhau sự chú ý.
+11074	Điều kiện hoặc ngày quan trọng rất nhỏ hoặc khó tìm.
+11075	Hành động mơ hồ, như “Đi”, “Thêm” hoặc “Nhấp vào đây”.
+11076	Các chi tiết liên quan nằm rải rác thay vì được nhóm lại.
+11077	Đừng dùng ảnh của người thật hoặc đưa ra lời quảng cáo có thể bị nhầm là ưu đãi của doanh nghiệp thật. Nếu chia sẻ bản nháp, hãy ghi lên đó “quảng cáo luyện tập”.
+11078	Phần 2: Viết ra những điều gây khó
+11079	Trước khi sửa, hãy liệt kê đối tượng hướng đến, lợi ích chính và hành động. Sau đó nhìn bản nháp như thể bạn chưa từng thấy kế hoạch. Thứ gì đập vào mắt bạn đầu tiên? Bạn có tìm được ngày hoặc điều kiện không? Tiêu đề và hình ảnh có cùng nói một ý không? Hãy ghi ra vấn đề cụ thể thay vì viết “trông xấu”. Ví dụ: “Giá khuyến mãi dễ thấy, nhưng ngày kết thúc lại nằm tách ra, nên người xem dễ bỏ sót thời hạn.”
+11080	Phần 3: Thiết kế lại có lý do
+11081	Làm phiên bản thứ hai. Chọn một tiêu đề rõ ràng và một hành động chính. Đặt chi tiết bổ trợ gần lời quảng cáo mà nó giải thích. Dùng khoảng cách để nhóm các phần liên quan, căn thẳng hàng để bố cục dễ đọc lướt hơn, và tạo độ tương phản đủ mạnh để tách thông tin quan trọng nhất ra. Nếu ưu đãi có điều kiện, hãy để điều kiện đó dễ đọc và gần ưu đãi. Chỉ đổi màu thì chưa phải là chiến lược thiết kế lại; hãy giải thích thay đổi đó giải quyết vấn đề gì.
+11082	Hãy dùng các ý trong những bài học thiết kế trước: thứ bậc cho người xem biết nhìn vào đâu trước; độ tương phản làm cho sự khác biệt dễ thấy; sự gần nhau gợi ý những chi tiết nào thuộc về nhau; căn chỉnh tạo trật tự cho trang. Hãy cố để phiên bản mới cũng dùng được khi chỉ có đen trắng. Nếu thiết kế chỉ dựa vào màu sắc, một số người xem có thể không thấy thông tin quan trọng, hoặc thông tin đó có thể biến mất trên bản in.
+11083	Phần 4: So sánh bằng cách hỏi nhanh bạn bè
+11084	Cho một người bạn hoặc người thân xem cả hai phiên bản theo thứ tự ngẫu nhiên, mỗi bản khoảng năm giây. Hỏi ba câu: Quảng cáo này dành cho ai? Lợi ích chính là gì? Người xem nên làm gì tiếp theo? Ghi lại đúng câu trả lời của họ trước khi bạn giải thích quảng cáo. Sau đó hỏi họ để ý chi tiết nào đầu tiên và điều gì khó tìm.
+11085	Đây là một bước kiểm tra nhỏ trong lớp học, không phải thử nghiệm khoa học và không phải bằng chứng về doanh số sau này. Mục tiêu là tìm ra chỗ ý định của bạn không khớp với điều người xem hiểu. Nếu câu trả lời của họ chưa rõ, hãy sửa phần yếu nhất rồi hỏi lại.
+11086	Quảng cáo hư cấu bản đầu và bản đã sửa của bạn.
+11087	Đối tượng hướng đến, lợi ích và hành động.
+11088	Một quan sát từ lần so sánh năm giây.
+11089	Một lời giải thích ngắn nêu tên nguyên tắc thiết kế đằng sau thay đổi quan trọng nhất của bạn.
+11090	Một điều bạn sẽ thử với nhiều người hơn nếu đây là chiến dịch thật.
+11091	Chỉnh sửa nào giúp người xem hiểu ưu đãi nhanh nhất? Chi tiết nào bạn phải dời chỗ hoặc viết lại chứ không chỉ đổi màu? Hãy nhớ bài học đó khi bạn làm các sản phẩm chiến dịch cho dự án của mình.
+11092	Hoạt động · Thử thách vẽ khung sơ đồ trang đích
+11093	Làm nguyên mẫu cho một đường đi hữu ích
+11094	Thời gian:¦khoảng 45 phút.¦Mục tiêu:¦biến ý tưởng trang đích thành một khung sơ đồ trang đơn giản mà người khác có thể hiểu và dùng thử.
+11095	Chọn một dự án thật bạn đang làm, hoặc nghĩ ra một ưu đãi đơn giản như lớp học vẽ cộng đồng hay dịch vụ sửa xe đạp. Khung sơ đồ trang là kế hoạch cho trang, không phải thiết kế hoàn chỉnh. Bạn có thể dùng công cụ thiết kế, các trang trình chiếu có đường dẫn nối với nhau, hoặc bản phác thảo trên giấy được chụp theo thứ tự. Hãy tập trung vào thông tin và đường đi trước.
+11096	Bước 1: Xác định người vào trang và việc họ cần làm
+11097	Viết một câu mô tả trang dành cho ai và một câu mô tả người đó muốn làm gì. Ví dụ: “Một học sinh chưa từng dùng trang của câu lạc bộ dạy kèm này muốn tìm giờ sinh hoạt và đăng ký.” Hãy dựa vào việc đó để quyết định trang cần có gì. Nếu một phần không giúp người xem hiểu ưu đãi hoặc đi bước tiếp theo, hãy tự hỏi phần đó có cần thiết không.
+11098	Bước 2: Dựng trang cơ bản
+11099	Phiên bản đầu tiên của bạn nên có:
+11100	Một tiêu đề nêu lợi ích thật hoặc giải thích ưu đãi.
+11101	Một lời giải thích bổ trợ ngắn bằng ngôn ngữ dễ hiểu.
+11102	Một hành động chính với nhãn mô tả rõ ràng.
+11103	Ba điểm giá trị ngắn, mỗi điểm gắn với một tính năng hoặc lợi ích thật.

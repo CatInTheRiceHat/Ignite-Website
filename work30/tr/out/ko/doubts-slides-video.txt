@@ -1,0 +1,4 @@
+- 13953/14233/18258 etc.: "million" written as 만/억 with the English amount in brackets (18258, 18279, 18336, 14233); "1개당"-style counts explain the other NUMBERS DIFFER notes.
+- 15823: the name Tim is 팀(Tim), because 팀 also means "team". Other new names: Raj 라지, Cam 캠, Ari 아리, Tony 토니, Jayden 제이든.
+- "control someone" = 통제 (matches c25a), "manipulation" stays 조종.
+- 16737, 18355-18356: upstander = 피해자를 돕는 사람, bystander = 지켜보기만 하는 사람; check they match the docs and Kahoot parts.

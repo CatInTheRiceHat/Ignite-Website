@@ -1,0 +1,125 @@
+10979	Bilgi mimarisi (information architecture),¦içeriğin nasıl gruplandığı, adlandırıldığı ve birbirine bağlandığıdır. İnsanların zaten bildiği etiketleri kullan. “Tamir fiyatları”, “Çözüm ekosistemi”nden daha kolay fark edilir. “Tamirini takip et”, “Satın alma sonrası deneyim”den daha nettir. Müşteriler bir menü ögesinin içinde ne olduğunu tahmin edemezse durup onu çözmeye çalışmak zorunda kalır.
+10980	Menüyü son hâline getirmeden önce müşterilerin sorduğu soruları yaz. Bu soruları gruplara ayırabilir, sonra birkaç kişiye her cevabı nerede arayacaklarını sorabilirsin. Bu küçük bir kontroldür, her müşterinin aynı şekilde davranacağının kanıtı değildir. Yine de etiketleri sırf zekice duruyor diye seçmekten daha faydalıdır.
+10981	Bir taslak çizim yap
+10982	Bir¦taslak çizim (wireframe),¦ekranın kaba haritasıdır. Neyin nerede durduğunu ve biri bir şey yaptığında ne olduğunu gösterir. Renk, özenli fotoğraf ya da kusursuz yazı tipi gerekmez. Tamir fiyatı sayfası için şunları çizebilirsin: kısa bir başlık, cihaz seçme alanı, sorunu anlatma alanı, görünür bir “Tahminî fiyatı gör” düğmesi ve sonra ne olacağını açıklayan bir not.
+10983	En önemli bilgiyi görevin yakınında tut. Her sayfada tek bir net sonraki adım olsun. Bir uyarı, fiyat koşulu ya da yararlanma şartı varsa onu kişinin ilgili seçimi yaptığı yere koy. Kolayca gözden kaçacağı en alta koyma.
+10984	Farklı ekranlar ve farklı yetenekler için tasarla
+10985	Duyarlı tasarım (responsive design), eldeki alana uyum sağlar. Telefonda sütunlar alt alta dizilebilir, menü kapanıp küçülebilir ve düğmelere rahatça dokunmak için yeterli yer gerekir. Daha geniş bir ekranda ilgili bilgiler yan yana durabilir. Her boyutta neyin değişeceğine karar ver ve gerekli hiçbir şeyin kaybolmadığını kontrol et.
+10986	Erişilebilirlik ilk taslaktan itibaren işin içinde olmalı. Başlıkları mantıklı bir sırayla kullan, form alanlarına görünür etiketler koy, bağlantılar nereye gittiklerini anlatsın ve eylemler için gerçek düğmeler kullan. Birinin sayfada klavyeyle ilerleyebildiğini ve hangi ögenin seçili olduğunu görebildiğini kontrol et. Anlam taşıyan görsellere alternatif metin ekle. Başarıyı ya da hatayı anlatırken sadece renge güvenme. Net ve erişilebilir seçimler genellikle herkese yardımcı olur. Özellikle de acelesi olanlara ya da küçük ekran kullananlara.
+10987	Anlatma becerini değil, görevi test et
+10988	Birinden gerçekçi bir görevi denemesini iste. Örneğin: “Telefonunu tamir ettirmenin ne kadar tutabileceğini öğren ve bir talep başlat.” Ekranı ver ve yönlendirmeden çalışmasına izin ver. Nerede durakladığını, neye tıkladığını ve ne olmasını beklediğini izle. Bir etiketin ne demek olduğunu sorarsa bunu yaz. Beklediğinden farklı bir yol izlerse ne aradığını sor.
+10989	İlk turda birkaç kişiyle test yap ve tekrar eden engelleri ara. Bu, sorunları fark etmene yardımcı olur ama bütün müşterilerin tam olarak yüzde kaçının başarılı olacağını söylemez. Önce görevi engelleyen sorunları çöz, sonra yeniden test et. İyi bir test, çoğu zaman tasarım takımının artık fark etmediği bir şeyi ortaya çıkarır. Çünkü takımdaki herkes ekranın nasıl çalıştığını zaten bilir.
+10990	Dene: bir rezervasyon akışı çiz
+10991	Bildiğin bir hizmet seç: kuaför randevusu, okul kulübüne kayıt ya da gel-al yemek siparişi. Kişinin hedefini yaz, sonra onu tamamlamak için gereken adımları sırala. En zor adım için bir ekran çiz. Ana eylemi, kişinin harekete geçmeden önce ihtiyaç duyduğu bilgiyi ve olası bir hatayı ya da soruyu işaretle. Çizimi bir arkadaşına ya da aile üyene göster ve ne yapacağını sesli anlatmasını iste. Söylediklerine göre kafa karıştıran bir yeri düzelt.
+10992	Bir prototip çok özenli görünüyor ama deneyen kişi hangi düğmenin tamir talebini kaydettiğini anlayamıyor. Şimdi ne üzerinde çalışmalısın? Eylemi ve akışı netleştir, sonra yeniden test et. Gölge ya da süslü grafikler eklemek bu belirsizliği çözmez.
+10993	Kullanıcı ihtiyacından kullanılabilir arayüze
+10994	Bir görev belirle
+10995	En kısa yolu çiz
+10996	Bir taslak çizim hazırla
+10997	Birini bunu denerken gözlemle
+10998	Bir kişi “Devam” (Continue) yazan düğmeye tıklamadan önce duraklıyor. Hangi tek değişikliği test edebilirsin?
+10999	Bundan sonra ne olacağını söyleyen bir etiket dene. Örneğin “Teslim alma seçeneklerini incele”.
+11000	3.4 · Pazarlama Materyalleri Tasarlamak
+11001	Tek bir mesajı farklı ortamlara uyarla
+11002	Görsel rehber · Tek bir mesajı iki biçime uyarla
+11003	Poster¦Büyük başlık, uzaktan okunabilen tarih ve yer.
+11004	Mobil kart¦Kısa başlık, kısa ayrıntılar ve görünür tek bir eylem.
+11005	Dene:¦Aynı yazı ve renk görevlerini kullanarak iki biçimi de çiz.
+11006	Bu derste:¦tek bir teklifi alıp açılış sayfasına, sosyal medya gönderisine, postere, e-postaya ve sunuma uyarlayacaksın. Okumak için yaklaşık 25 dakika, ilk taslağı çizmek ya da hazırlamak için 30 dakika daha ayır.
+11007	Ücretsiz 10 dakikalık güvenlik kontrolü sunan bir mahalle bisikletçisi düşün. Teklif aynı kalır ama hedef kitle onu farklı yerlerde görebilir: okulun bisiklet parkı yanındaki bir posterde, bir Instagram gönderisinde, bir arama reklamında ya da dükkânın web sitesinde. Her versiyon aynı işletmeye aitmiş gibi hissettirmeli ama kendi ortamında da işe yaramalı. Aynı düzeni her yere olduğu gibi kopyalamak genellikle bu noktayı kaçırır.
+11008	Tuvalden değil, mesajdan başla
+11009	Tasarım uygulamasını açmadan önce beş şey yaz: bunun kimin için olduğunu, onu nerede göreceklerini, akıllarında kalması gereken tek şeyi, teklifi inandırıcı kılan kanıtı ya da ayrıntıyı ve sonra ne yapmalarını istediğini. Bisiklet kontrolü için ana mesaj “Bir sonraki sürüşünden önce küçük bisiklet sorunlarını yakala” olabilir. Destekleyici ayrıntılar kontrolün neleri kapsadığı, dükkânın yeri ve teklifin sınırları olabilir. Eylem ise teklifin gerçekte nasıl işlediğine göre “Ücretsiz kontrol için randevu al” ya da “Bu cumartesi uğra” olabilir.
+11010	İddialarını dürüst ve net tut. Dükkân frenleri ve lastik basıncını kontrol ediyorsa bunu söyle. Müşteriler eksiksiz bir inceleme almıyorsa bunu vadetme. Yer darsa ana mesajı minicik yapmadan önce ikincil bir ayrıntıyı çıkar.
+11011	Açılış sayfası gerçek sorulara cevap vermeli
+11012	Açılış sayfası (landing page), çoğu zaman birinin bir reklama ya da bağlantıya tıkladıktan sonra geldiği yerdir. Sayfa, teklifin beklediği şeyle aynı olduğunu kolayca göstermeli. İşe yarayan bir sıra şudur: net başlık, kısa açıklama, neler dahil, tekliften kimler yararlanabilir, pratik ayrıntılar, işletmenin gerçek olduğuna dair kanıt ve görünür bir sonraki adım.
+11013	Ücretsiz bisiklet kontrolü için “Bir sonraki sürüşünden önce hızlı fren ve lastik kontrolü” gibi bir başlık, “En güzel hayatına pedalla” başlığından daha net bir beklenti oluşturur. Sayfa, kontrolün yaklaşık 10 dakika sürdüğünü açıklayabilir, dükkânın adresini ve çalışma saatlerini yazabilir ve nasıl randevu alınacağını gösterebilir. Boş randevu olup olmaması ya da hangi bisiklet türlerinin uygun olduğu gibi sınırları randevu düğmesinin yakınına koy. “Daha fazla bilgi” belirsizdir. “10 dakikalık kontrol için randevu al” ise insanlara sonra ne olacağını söyler.
+11014	Sosyal medya gönderileri, posterler ve reklamlar
+11015	İnsanlar bunlara çoğu zaman hızlıca göz atar. Bu yüzden teklifin ne olduğunu ve kimin için olduğunu hemen belli et. Posterde tarih, yer ve kısa bir açıklama için daha çok yer vardır, çünkü kişi yanında duruyor olabilir. Sosyal medya gönderisi başka birçok gönderinin arasında çıkar. İlk görseli ve ilk satırı konuyu netleştirmelidir. Küçük bir reklamda sadece kısa bir fayda ve eyleme yer olabilir. Daha az kelime kullan ama teklifin yanıltıcı olmaması için yeterli bilgiyi koru.
+11016	Yazıyı insanların gerçekten göreceği boyutta kontrol et. Masaüstünde yakınlaştırmak, telefondaki birinin akışta metni okuyup okuyamayacağını göstermez. Önemli içeriği, platformun kırpabileceği ya da üzerine düğme koyabileceği kenarlardan uzak tut. Platformların boyutları ve kuralları değişebilir. Bu yüzden gerçek bir kampanya hazırlarken güncel özellikleri kontrol et.
+11017	E-posta ve sunumlar
+11018	Bir e-posta, görseller yüklenmese bile anlaşılır olmalı. Teklif, tarih, yer, koşullar ve eylem gibi temel bilgileri sadece bir resmin içine değil, gerçek metin olarak yaz. Mesajı anlatan bir konu satırı ve nereye gittiğini söyleyen bir bağlantı kullan. “Bisiklet kontrolü saatlerini gör”, “Buraya tıkla”dan daha iyi bir ipucu verir.
+11019	Slaytların görevi farklıdır. Bazen konuşan birine destek olurlar. Bazen de sunum tek başına okunduğunda kendini anlatmak zorundadır. Hangisi olduğuna tasarıma başlamadan karar ver. Bir slayt genellikle tek bir noktayı anlatmalı ve onu kısa bir örnek, görsel ya da grafikle desteklemeli. Koca bir raporu sığdırmak için küçültüyorsan bilgiyi böl ya da ayrıntıyı konuşmacı notlarına taşı. Hedef kitlenin sayıların neyi ölçtüğünü ve nereden geldiğini anlaması için grafikleri etiketle.
+11020	Aile benzerliğini koru
+11021	Tutarlılık, kampanya boyunca tanınabilir seçimler kullanmak demektir: aynı logo, az sayıda renk, yazı stilleri, görsel tarzı ve anlatım dili. Her biçimde boşlukların ve metnin birebir aynı olması demek değildir. Poster tarih ve yerle başlayabilir. Açılış sayfası ise kontrolün neleri kapsadığını anlatmaya daha çok yer ayırabilir. İkisi de yine aynı dükkân gibi hissettirebilir.
+11022	Marka kılavuzunu başlangıç noktası olarak kullan, sonra seçimin o ortamda işe yarayıp yaramadığını kontrol et. Koyu arka planda harika görünen bir renk, beyaz üzerinde küçük metni zor okunur yapabilir. Zekice bir başlık markanın diline uyabilir ama müşteriler ne sunulduğunu anlamayabilir. Temel kimliği tanınabilir tutarak tasarımı düzelt.
+11023	Paylaşmadan önce son kontroller
+11024	Her satırı normal boyutta oku. Yazımı, isimleri, tarihleri, fiyatları, bağlantıları ve koşulları gerçek teklifle karşılaştır. Ana eylemin, başka üç parlak ögeyle yarışmadan öne çıktığından emin ol. Kontrastı, görselin nasıl kırpıldığını ve metnin telefonda okunaklı kalıp kalmadığını kontrol et. Kendi yaptığın, kullanma iznin olan ya da yasal olarak lisanslayabildiğin görselleri kullan. Aramada bulduğun bir görselin serbestçe yayımlanabileceğini varsayma. Düzenlenebilir bir kaynak kopya sakla ve kullanacağın kanal için ayrı bir dosya dışa aktar. Paylaşmadan önce dışa aktardığın dosyayı aç ve her bağlantıyı test et.
+11025	Dene: tek teklif, üç biçim
+11026	İyi bildiğin hayalî ya da gerçek bir teklif seç. Bir sosyal medya gönderisi, basılı bir poster ve bir açılış sayfasının giriş bölümü için hızlı bir plan yap. Her biri için hedef kitleyi, ana mesajı, destekleyici ayrıntıyı ve eylemi yaz. Sonra düzeni ve metin miktarını o biçime göre değiştir. Planını görmemiş birinden beş saniye bakmasını, teklifin ne olduğunu ve sonra ne yapacağını söylemesini iste. Cevabı senin niyetinden farklıysa mesajı ya da hiyerarşiyi düzelt.
+11027	Sosyal medya görselin dizüstü bilgisayarda çok özenli görünüyor ama telefondaki insanlar teklifi okuyamıyor ya da eylemi bulamıyor. Neyi değiştirmelisin? Tasarımı gerçek görüntüleneceği boyutta kontrol et, teklifi ve sonraki adımı daha kolay fark edilir yap ve yazıyı daha da küçültmeden önce ikincil ayrıntıları çıkar.
+11028	Tek teklif, farklı biçimler
+11029	Reklam: ilgili kişiden tıklama kazan
+11030	Açılış sayfası: açıkla ve kanıtla
+11031	E-posta: devamını getir
+11032	Poster: ayrıntıları bir bakışta göster
+11033	Bir reklamdan açılış sayfasına geçerken ne aynı kalmalı?
+11034	Asıl teklif ve vadedilen sonuç. Ayrıntı miktarını ortama göre ayarla.
+11035	Örnek olay · Bir SaaS açılış sayfası
+11036	Bir açılış sayfasını karar aracı olarak değerlendir
+11037	Süre:¦yaklaşık 45 dakika.¦Ne hazırlayacaksın:¦kanıta dayalı kısa bir eleştiri ve alternatif bir düzenin kaba çizimi.
+11038	Açılış sayfası, birinin ne yapacağına karar vermesine yardımcı olmaya çalışır. Bu örnek olayda görevin, sayfanın o kişinin sorularını ne kadar iyi cevapladığına bakmak. Şirketin sayfadan para kazanıp kazanmadığını ya da bir tasarım seçiminin “dönüşüm sağlayıp sağlamadığını” tahmin etmeye çalışmıyorsun. Gördüğünü anlatabilir ve bir görevin kolay tamamlanıp tamamlanmadığını test edebilirsin. Ama bir ekran görüntüsünden iş sonuçlarını çıkaramazsın.
+11039	Bir sayfa seç ve bağlamı belirle
+11040	Giriş yapmadan görebildiğin, herkese açık bir yazılım ya da hizmet açılış sayfası seç. URL'sini, baktığın tarihi, kimin için olduğunu düşündüğünü ve teşvik ediyor göründüğü ana eylemi yaz. Bu eylem deneme başlatmak, tanıtım randevusu almak ya da planları karşılaştırmak olabilir. Sayfa açıkça söylemiyorsa hedef kitle tahminini hipotez olarak işaretle.
+11041	Sayfaya ilk kez gelen birinin harekete geçmeden önce neyi bilmek isteyebileceğini yaz. Bir proje yönetimi uygulaması için bunlar olabilir: Hangi sorunu çözüyor? Kimin için? Ne kadar tutuyor? Takımımın araçlarıyla çalışıyor mu? Ödemeden önce deneyebilir miyim? Sayfayı incelerken hedef kitleyi ve görevi aklında tut.
+11042	Fikirlerden önce gözlem topla
+11043	Başlığı, hemen altındaki açıklamayı, ana eylemi, varsa ikinci eylemi ve sonraki bölümleri yaz. Sayfanın hangi kanıtları sunduğunu not et: özellik açıklaması, ürün ekran görüntüsü, müşteri sözü ya da fiyat ayrıntısı gibi. “Takımlar işlerini iki kat hızlı bitiriyor” gibi bir iddia görürsen sayfanın bu sayının nereden geldiğini açıklayıp açıklamadığını not et. Bir cümleyi sırf özenli bir sayfada yazıyor diye doğrulanmış sayma.
+11044	Üç tür notu birbirinden ayır:
+11045	Gözlem:¦“Fiyat bağlantısı üst menüde ve ana düğmede ‘Hemen başla’ yazıyor.”
+11046	Tercih:¦“Daha kısa başlığı beğeniyorum.”
+11047	Hipotez:¦“Yeni gelen biri, ücretsiz seçeneğin kredi kartı gerektirip gerektirmediğini bilmeyebilir.”
+11048	Bu ayrım eleştirini daha adil yapar. Bir tercih faydalı olabilir ama sayfanın kafa karıştırdığının kanıtı değildir. Gözlem, başka birinin de kontrol edebileceği bir şeydir. Hipotez ise test edilecek bir sorudur.
+11049	Sayfayı birden fazla yolla incele
+11050	Önce sayfaya baştan sona göz gezdir. Her cümleyi okumadan ürünün ne yaptığını ve kimin için olduğunu anlayabiliyor musun? Net bir sonraki adım var mı? Sayfa, kişisel bilgi istemeden önce akla gelecek soruları cevaplıyor mu? Sadece minicik yazıyla ya da etkilediği eylemin çok altında duran bilgileri not et.
+11051	Sonra tarayıcın ve cihazın izin veriyorsa pencereyi daralt ya da telefon kullan. Başlığın tuhaf bölünüp bölünmediğini, ana eylemin görünür kalıp kalmadığını ve sayfanın yana kaydırmadan okunup okunmadığını kontrol et. Mümkünse metni büyüt. Bağlantılar ve düğmeler arasında klavyeyle ilerle. Seçili ögenin görünüp görünmediğine ve sıranın mantıklı olup olmadığına bak. Her bağlantının ne yaptığını etiketinden anlamaya çalış. Bir özelliği deneyemiyorsan test etmiş gibi yapma, bunu yaz.
+11052	Küçük bir görev dene
+11053	Gerçekçi bir görev seç. Örneğin: “Bu hizmetin ücretsiz planı olup olmadığını ve nasıl denendiğini öğren.” Sayfayı görmemiş bir arkadaşından ya da aile üyenden görevi denemesini iste. Düğmeleri gösterme ve şirketin terimlerini açıklama. Nereden başladığını, ne denediğini, nerede durakladığını, görevi tamamlayıp tamamlamadığını ve ne beklediğini söylediğini yaz.
+11054	Notların olanı anlatsın. “Fiyatı bulmak için ‘Kaynaklar’ bölümünü açtı” notu, “Siteyi kullanmakta kötüydü” notundan daha faydalıdır. Tek bir kişinin denemesi araştırmaya değer bir sorunu ortaya çıkarabilir ama her ziyaretçinin nasıl davranacağını göstermez. Görev hesap açmayı ya da gerçek bilgi girmeyi gerektiriyorsa göndermeden önce dur. Sadece herkese açık sayfayı gözlemlemen yeterli.
+11055	Bulgularını somut bir yeniden tasarıma dönüştür
+11056	En fazla üç zorlanma noktası belirle. Her biri için kanıtı göster ve göreve etkisini açıkla. Örneğin: “Sayfa, deneme bittikten sonra ne olacağını göstermeden ziyaretçilerden deneme başlatmasını istiyor. Deneyen kişi önce ödeme koşullarını aradı. Ben deneme koşullarını eylemin yanına taşırdım.” Bu, “Sayfa daha basit olmalı” demekten daha nettir.
+11057	Sayfanın bir bölümü için alternatif bir çizim yap. Ürünün gerçek iddialarını olduğu gibi bırak ama bilgileri, hedef kitlenin teklifi ve sonraki adımı anlayabileceği şekilde yeniden düzenle. Sade etiketler kullan. İlgili koşulları eylemin yakınına koy. Sonra bir devam testi öner: Birine hangi görevi verirdin, neyi başarı sayardın ve neyi kaydederdin? İşe yarar bir başarı ölçüsü, kişinin renklerini beğendiğini söylemesi değil, ödeme koşullarını bulup doğru biçimde açıklayabilmesi olabilir.
+11058	Ne teslim edeceksin
+11059	Sayfanın URL'si, tarih, hedeflediği kitle ve muhtemel ana eylem.
+11060	Başlık, destekleyici metin, kanıt, bağlantılar ve ana bölümlerin kısa bir listesi.
+11061	Gözlem, tercih ya da hipotez olarak açıkça etiketlenmiş üç not.
+11062	Yapabildiysen bir görev denemesinden notlar.
+11063	Bir iyileştirmenin çizimi ya da yazılı anlatımı ve bundan sonra yapacağın bir test.
+11064	Başka bir şirketin düzenini ya da grafiklerini kendi projene birebir kopyalama. Örnek olayı, kararları fark etme ve düşünceni açıklama alıştırması olarak kullan. Alternatifin kendi çalışman olmalı.
+11065	Düşünme yazısı
+11066	Eleştirinin hangi kısmı doğrudan gözlemlediğin bir şeye dayanıyor? Hangi kısmı hâlâ bir tahmin? Aradaki farkı söyleyebilmek bir tasarım becerisidir. Geri bildirimi faydalı tutar ve sırada neyi kontrol edeceğine karar vermene yardımcı olur.
+11067	Etkinlik · İşe yaramayan bir reklamı düzelt
+11068	Eleştir, düzelt, karşılaştır
+11069	Süre:¦yaklaşık 35 dakika. Bilerek kafa karıştıran uydurma bir reklam yapacak, onu yeniden tasarlayacak ve birinden iki versiyonu karşılaştırmasını isteyeceksin.
+11070	Sadece özenli bir örneğe bakarken tasarım sorunlarını fark etmek zor olabilir. Bu etkinlikte bilerek zayıf bir versiyon hazırlayacaksın. Böylece her değişikliğin neyi düzelttiğini göreceksin. Çizim programına ihtiyacın yok. Bir kâğıt, yapışkan notlar ya da basit bir slayt yeter.
+11071	1. Bölüm: Kafa karıştıran versiyonu yap
+11072	Basit bir teklif uydur: hafta sonu bisiklet bakımı, okul kulübü etkinliği ya da yeni bir smoothie çeşidi gibi. Ayrıntıları rahatça değiştirebilmek için teklif uydurma kalsın. Şu dört sorunun hepsini içeren kaba bir reklam yap:
+11073	İki ya da üç başlık dikkat çekmek için yarışıyor.
+11074	Önemli koşul ya da tarih çok küçük veya zor bulunuyor.
+11075	Eylem belirsiz. Örneğin “Git”, “Daha fazla” ya da “Buraya tıkla”.
+11076	İlgili ayrıntılar gruplanmak yerine dağınık duruyor.
+11077	Gerçek bir kişinin fotoğrafını kullanma ve gerçek bir işletmenin teklifi sanılabilecek bir iddia yazma. Taslağı paylaşırsan üzerine “alıştırma reklamı” yaz.
+11078	2. Bölüm: Neyin zor olduğunu yaz
+11079	Düzeltmeden önce hedef kitleyi, ana faydayı ve eylemi yaz. Sonra taslağa planı hiç görmemiş gibi bak. İlk ne gözüne çarpıyor? Tarihi ya da koşulları bulabiliyor musun? Başlık ve görsel aynı fikri destekliyor mu? “Kötü görünüyor” yazmak yerine somut sorunu not et. Örneğin: “İndirimli fiyat kolayca görünüyor ama bitiş tarihi ondan ayrı duruyor. Bu yüzden süre sınırı kolayca gözden kaçıyor.”
+11080	3. Bölüm: Bir nedenle yeniden tasarla
+11081	İkinci bir versiyon yap. Tek bir net başlık ve tek bir ana eylem seç. Destekleyici ayrıntıyı, açıkladığı iddianın yakınına koy. İlgili parçaları boşlukla grupla, düzene kolay göz gezdirilsin diye ögeleri hizala ve en önemli bilgiyi ayıracak kadar güçlü kontrast kullan. Teklifin bir koşulu varsa onu okunaklı ve teklife yakın tut. Sadece renk değiştirmek bir yeniden tasarım stratejisi değildir. Değişikliğin hangi sorunu çözdüğünü açıkla.
+11082	Önceki tasarım derslerindeki fikirleri kullan: hiyerarşi insanlara önce nereye bakacağını söyler, kontrast farkları görünür kılar, yakınlık hangi ayrıntıların birbirine ait olduğunu düşündürür, hizalama sayfaya düzen verir. Yeni versiyonun siyah beyazken de işe yaramasına çalış. Tasarım sadece renge bağlıysa bazı kişiler için ya da basılı bir kopyada önemli bilgiler kaybolabilir.
+11083	4. Bölüm: Hızlı bir arkadaş kontrolüyle karşılaştır
+11084	İki versiyonu da bir arkadaşına ya da aile üyene rastgele sırayla, her birini yaklaşık beş saniye göster. Üç soru sor: Bu kimin için? Ana fayda ne? Kişi sonra ne yapmalı? Reklamı açıklamadan önce verdiği cevapları kelimesi kelimesine yaz. Sonra ilk hangi ayrıntıyı fark ettiğini ve neyi bulmanın zor olduğunu sor.
+11085	Bu küçük bir sınıf kontrolüdür. Bilimsel bir test değildir ve gelecekteki satışların kanıtı değildir. Amaç, niyetin ile izleyenin anladığı şey arasındaki uyumsuzluğu bulmaktır. Cevabı net değilse en zayıf kısmı düzelt ve yeniden sor.
+11086	Uydurma reklamının ilk ve düzeltilmiş hâli.
+11087	Hedef kitle, fayda ve eylem.
+11088	Beş saniyelik karşılaştırmadan bir gözlem.
+11089	En önemli değişikliğinin arkasındaki tasarım ilkesini söyleyen kısa bir açıklama.
+11090	Bu gerçek bir kampanya olsaydı daha çok kişiyle test edeceğin bir şey.
+11091	İzleyen kişinin teklifi en hızlı anlamasına hangi değişiklik yardımcı oldu? Hangi ayrıntının sadece rengini değiştirmek yetmedi de yerini ya da metnini değiştirmen gerekti? Kendi projen için kampanya materyallerini hazırlarken bu dersi aklında tut.
+11092	Etkinlik · Açılış sayfası taslak çizimi görevi
+11093	İşe yarayan bir yolun prototipini yap
+11094	Süre:¦yaklaşık 45 dakika.¦Hedef:¦bir açılış sayfası fikrini, başka birinin anlayıp deneyebileceği basit bir taslak çizime dönüştürmek.
+11095	Üzerinde çalıştığın gerçek bir proje seç ya da mahalledeki bir resim kursu veya bisiklet tamir hizmeti gibi riski düşük bir teklif uydur. Taslak çizimin sayfanın planıdır, bitmiş tasarımı değildir. Bir tasarım aracı, birbirine bağlı slaytlar ya da sırayla fotoğrafladığın kâğıt çizimler kullanabilirsin. Önce bilgiye ve yola odaklan.
+11096	1. Adım: Ziyaretçiyi ve görevi belirle
+11097	Sayfanın kimin için olduğunu anlatan bir cümle, o kişinin ne yapmak istediğini anlatan bir cümle yaz. Örneğin: “Bu ders destek kulübünün sitesini hiç kullanmamış bir öğrenci, toplantı saatini bulmak ve kaydolmak istiyor.” Sayfada nelerin yer alacağına bu göreve göre karar ver. Bir bölüm, ziyaretçinin teklifi anlamasına ya da sonraki adımı atmasına yardımcı olmuyorsa gerekli olup olmadığını sor.
+11098	2. Adım: Temel sayfayı hazırla
+11099	İlk versiyonunda şunlar olmalı:
+11100	Gerçek bir faydayı söyleyen ya da teklifi açıklayan bir başlık.
+11101	Sade bir dille yazılmış kısa bir destekleyici açıklama.
+11102	Ne yaptığını anlatan etiketi olan tek bir ana eylem.
+11103	Her biri gerçek bir özelliğe ya da faydaya bağlı üç kısa değer maddesi.

@@ -33,7 +33,7 @@ How to work
 - After each part run `python3 /home/user/w/check.py L P`. Fix what it lists (write the corrected lines into one more, higher numbered file) and run it again until it says OK. A "look at" line may be right.
 - Before you finish each part, reread a sample of about 30 of your lines as a student would, especially quiz questions with their answers, and fix what reads like a translation.
 - Touch nothing outside `out/L/` (the glossary helper also writes `words/L.tsv`).
-- Report back only: the last line of the check for each part, and at most 5 real doubts.
+- Report back in at most 60 words: the last line of the check for each part, and only a doubt that could make a lesson or quiz wrong. Write all other doubts to `/home/user/w/tr/out/L/doubts-GROUP.txt`.
 15. Titles of lessons, quizzes, games, worksheets, Money Labs, case studies and videos are already translated in `out/L/c1a.tsv` (English in `tr/c1a.src.tsv`, same number). When such a title appears in your text, use exactly that translation. Look at c1a before you start.
 16. If the English has typing mistakes, stray letters or a garbled sentence, translate the clear meaning. If a person has no stated gender and your language needs one, use masculine forms for Jordan and Sam, and the forms the story shows for the others.
 17. Repeated lines such as "Correct." or "Review the explanation:" use the glossary wording every time.

@@ -1,0 +1,4 @@
+- 3054, 3754: all caps does not exist in Korean, so the messages use "!!!" and the feedback (3056, 3755) says "written like shouting (all capitals in English)".
+- New names not in glossary: Jonah 조나, Malik 말릭, Theo 테오, Kayla 케일라.
+- Slide titles quoted in quiz tips ("What each one sounds like" = "경계선마다 이렇게 말해요", "Stop and Think" = "멈추고 생각하기") should match slides parts.
+- Playbook part names: My Boundary Scripts 나의 경계선 대본, Respecting Others 다른 사람 존중하기, My Friendship Skills 나의 우정 기술, My Pressure and Online Plan 나의 압력과 온라인 계획.

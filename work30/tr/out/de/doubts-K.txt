@@ -1,0 +1,4 @@
+Plan and Playbook headings and the roles of Case Study 3 now match c11, c16b and c25b; slides should use the same.
+12970, 12982: the English lost its $ signs (50, 180); written as $50 and $180.
+13216: A in SMART = "Aus eigener Kraft erreichbar", so that the letter fits (lessons: erreichbar).
+12660 says the fair is on a Friday, 12828 on Saturday (inconsistent in the English, kept).

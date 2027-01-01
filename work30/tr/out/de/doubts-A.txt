@@ -1,0 +1,6 @@
+2996/2997: In German the wrong choices "dass du neugierig bist" / "dass du aufhören sollst" do not fit the gap grammatically as smoothly as in English. The right answer stays right.
+2751: Answer choice "Belongings" is "Eigene Sachen"; the full term is "Grenze bei eigenen Sachen".
+2735: Slide title "What each one sounds like" is written as "So hört sich jede Grenze an"; the slides should use the same title.
+2699/2700: Slide labels "Du bist dran" and "Stopp und denk nach" should match the slides.
+3718: "My Boundary Scripts" = "Meine Grenzsätze"; 4007 "Boundaries in Action" = "Grenzen im Alltag"; should match the Playbook template.
+Playbook part titles used in c25b, for docsc and slidesd: My Boundaries Map = Meine Grenzen-Karte; My Boundary Scripts = Meine Grenzsätze; Respecting Others = Andere respektieren; My Friendship Skills = Meine Fähigkeiten für gute Freundschaften; My Pressure and Online Plan = Mein Plan für Druck und Online-Leben; Boundaries in Action = Grenzen im Alltag.

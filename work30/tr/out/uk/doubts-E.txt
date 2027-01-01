@@ -1,0 +1,6 @@
+c22d-f: the English of these lessons is garbled in many places; the clear meaning was translated.
+c22f 7829, 7957: stray "38002-1" after a paper title (piece of a broken link) left out.
+c22e 7599: "computer closes" read as the school computer room closing.
+c22d 7471, 7481: "laboratory" read as the school computer lab.
+c22f 8009-8016: table of two logs is hard to follow in English (text says three paragraphs each, table says two and three explanations); translated as written.
+c22f 8052-8054: the question asks what the break is for, but the right answer describes how to use intervals; kept as in English.

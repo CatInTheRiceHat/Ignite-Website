@@ -1,0 +1,4 @@
+6091/6096: the source "An¦unce bag" is "An 8-ounce bag" with "8-o" turned into a surprise emoji. German puts "8 Unzen" in the first piece, so the quiz is solvable. The emoji between the pieces should be removed.
+Quiz answers that other questions share (same English text) are written as plain nouns, so they fit every question. If "Need", "Want", "Good", "More" and similar are done in another group, they should also be plain nouns in German.
+17155, 17156 ask "green or red light" (Ampel); 17209-17216 ask green/red flag (gutes Zeichen/Warnzeichen). 17210/17211 "Green"/"Red" are worded for the flag questions only.
+5290 etc.: "trade-off" = Verzicht as in the glossary.

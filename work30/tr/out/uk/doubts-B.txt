@@ -1,0 +1,3 @@
+c11: role names from the Role Bank are my wording (no glossary entry): дизайнер стенда, планувальник і хранитель часу, координатор запису, відповідальний за привітання й запрошення, ведучий гри, відповідальний за матеріали. Slides/docs/cards should match.
+c11: "I feel left out" in I-statements = «Я відчуваю образу», so that every I-statement starts with «Я відчуваю».
+c11c: «Наступні кроки лідера» = Leadership Next Steps (docsb 12922 should match).

@@ -1,0 +1,2 @@
+c33b 10133: the English says "Four lessons" but Week 2 also has lesson 2.5 (Product Development). Translated as written.
+c33b 10029-10032: added the English word in brackets to all four choices, because the question asks "which P".

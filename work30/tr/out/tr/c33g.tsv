@@ -1,0 +1,280 @@
+11854	Bir amaca bağlanan KPI'lar seç
+11855	Bir¦temel performans göstergesi (KPI, key performance indicator),¦bir amaca doğru ilerlemeyi takip etmeye yarayan ölçüdür. Önce vereceğin karardan veya sorudan başla, sonra işine yarayan en az sayıda ölçüyü seç. Hedef nitelikli rezervasyonlarsa uygun KPI'lar şunlar olabilir: tamamlanan rezervasyonlar, tamamlanan rezervasyon başına maliyet ve rezervasyonların ne kadarına ekibin hizmet verebildiği. Gösterim sayısı durumu anlamaya yardım edebilir ama tamamlanan rezervasyonların yerini tutmaz.
+11856	Bir¦başlangıç değeri (baseline),¦karşılaştırma için kullanılan önceki ya da ilk değerdir. Bir¦hedef değer (target)¦ise ulaşmak istediğin sonuçtur. Bunları yalnızca gerçekse ve tanımlanmışsa kullan. Grafik tamamlanmış görünsün diye başlangıç değeri veya hedef değer uydurma. Henüz güvenilir bir karşılaştırma yoksa şu anki sonucu göster ve bunun ilk ölçüm olduğunu söyle.
+11857	Ölçütlerin tanımlarını yaz
+11858	Her KPI için şunları kaydet: hangi olayın sayıldığı, payı ve paydası, kaynağı, tarih aralığı, saat dilimi, ilişkilendirme süresi (attribution window) ve hesaba katılmayan her şey. Sayı bir anketten veya tahminden geliyorsa bunu belirt. Bazı veriler eksikse eksik kayıtları sıfır saymak yerine eksik olduklarını göster. Rapor, tüm ziyaretçileri mi yoksa yalnızca tekil ziyaretçileri mi saydığını da söylemelidir.
+11859	Haftaları veya ayları karşılaştırırken eşdeğer dönemler kullan. Tatil haftası, fiyat değişikliği, takip sistemindeki bir güncelleme veya yeni bir trafik kaynağı sayıları değiştirebilir. Bu değişiklikleri not et ki grafiği okuyan kişi dönemlerin aynı olduğunu sanmasın.
+11860	Soruya uygun bir görsel seç
+11861	Çizgi grafik, zaman içindeki eğilimi göstermek için çoğu zaman işe yarar. Çubuklar, kategorileri veya sürümleri karşılaştırmaya yardım eder. Kesin değerler önemliyse tablo daha iyi olabilir. Eksenleri ve birimleri etiketle, tarih aralığını ekle ve grafiğin açıklamaya ihtiyacı varsa alt yazı kullan. Çubuk grafiklerin ekseni genellikle sıfırdan başlamalıdır; ekseni kırpmak küçük bir farkı kocaman gösterebilir.
+11862	Veri serilerini ayırt etmek için yalnızca renge güvenme. İşe yarayacaksa doğrudan etiketler veya desenler kullan, kontrastı kontrol et ve grafiğin gri tonlarda da anlaşılmasını sağla. Süs amaçlı 3D efektlerden kaçın. Çift eksenli grafiklerde dikkatli ol: farklı ölçeklerde birlikte hareket eden iki çizgi, kanıtlar bir ilişki göstermese bile bağlantılı görünebilir.
+11863	Huniyi, araştırılacak yeri gösteren bir araç olarak oku
+11864	Pazarlama hunisi, insanlar adımlardan geçerken her adımdaki sayıyı gösterir: gösterimler, tıklamalar, açılış sayfası ziyaretleri, başlanan formlar ve tamamlanan başvurular gibi. Bir aşamadan sonrakine geçiş oranını da ekle ama nasıl hesapladığını yaz. Sayılar, kaybın nerede ortaya çıktığını görmeye yardım eder. Neden olduğunu kendiliğinden açıklamaz.
+11865	Gösterimler benzer kalıyor ama tıklamalar düşüyorsa hedef kitlenin veya reklam içeriğinin değişip değişmediğine bakabilirsin. Tıklamalar benzer kalıyor ama tamamlanan formlar azalıyorsa sayfayı, cihaz dağılımını, yüklenme süresini, form hatalarını ve trafiğin kalitesini incele. Bunlar bakılabilecek yerlerdir, kesinleşmiş nedenler değildir. Yeniden tasarım önermeden önce takip sisteminin çalıştığını doğrula.
+11866	İnsanların harekete geçebileceği bir rapor yaz
+11867	İşe yarayan bir rapor ne olduğunu, bunu hangi kanıtın desteklediğini, neyin hâlâ belirsiz olduğunu ve ne yapılmasını önerdiğini söyler. Örneğin: “Tamamlanan başvurular bu hafta 24'ten 17'ye düştü. Mobilde form tamamlama oranı da azaldı ve form salı günü değişti. Reklamı değiştirmeden önce mobildeki hataların kontrol edilmesini öneriyorum.” Bu ifade, neden kesinleşmiş gibi davranmadan okuyana bir sonraki adımı gösterir.
+11868	Olanı anlatmak ile nedenini söylemeyi birbirinden ayır. “Sayfa güncellemesinden sonra başvurular düştü” cümlesi zamanlamayı anlatır. “Düşüşe güncelleme neden oldu” daha güçlü bir iddiadır ve daha güçlü kanıt ister. Örneklem büyüklüklerini ve eksik verileri ekle, takip sistemi değiştiyse bunu not et. Ölçüt tanımları olmayan bir grafiğin ekran görüntüsünü başka birinin kontrol etmesi zordur.
+11869	Dene: tek sayfalık bir gösterge paneli hazırla
+11870	5.2 numaralı dersteki kurgusal kampanyayı kullan. Kampanyanın amacına bağlanan üç KPI, sayıları ve aşama oranlarını gösteren küçük bir huni, bir kaynak notu ve bir öneri hazırla. Tarih aralığını ekle ve neyin dönüşüm sayıldığını tanımla. Verilerle ilgili bir uyarı da yaz. Bir arkadaşına veya aile üyene, bu gösterge panelinin hangi karara yardım ettiğini sor. Anlayamazlarsa fazla ölçütleri çıkar veya etiketleri yeniden yaz.
+11871	Bir grafik bu hafta daha çok tıklama olduğunu gösteriyor ama tarih aralığını, tıklamanın tanımını veya kampanyadaki değişiklikleri göstermiyor. Reklam içeriğinin daha iyi hâle geldiği sonucuna varabilir misin? Hayır. Bunu söylemeden önce tutarlı tanımlara, duruma dair bilgiye ve belki de adil bir karşılaştırmaya ihtiyacın var.
+11872	Gösterge paneli bir kararla başlar
+11873	Kararı tanımla
+11874	Bir ana KPI seç
+11875	Eğilimi veya huniyi göster
+11876	Sıradaki eylemi yaz
+11877	Tıklamalar aynı kalırken form gönderimleri düşüyor. Gösterge paneli neyi araştırmana yardım etmeli?
+11878	Başlanan ve tamamlanan formları cihaza göre göster. Düşüşü takip sisteminin mi yoksa formdaki bir değişikliğin mi açıkladığını kontrol et.
+11879	5.4 · Büyüme Pazarlaması
+11880	Büyüme bir öğrenme döngüsüdür, hileler torbası değil
+11881	Görsel rehber · Bir büyüme deneyi seç
+11882	Müşteri edinme¦Yeni ziyaretçilerle daha net bir açılış sayfası mesajını test et.
+11883	Müşteriyi elde tutma¦Geri gelen müşterilere, hizmeti yeniden işe yarar kılan şeyin ne olduğunu sor.
+11884	Dene:¦Bir hipotez, bir ölçü ve bir durdurma kuralı yaz.
+11885	Bu dersin sonunda şunları yapabilmelisin:¦kanıttan yola çıkıp test edilebilir bir büyüme fikri geliştirmek, mantıklı bir deney seçmek ve müşteri çekmek ile müşteriyi elde tutmak arasındaki farkı anlatmak. Okumaya yaklaşık 25 dakika, alıştırmaya 30 dakika ayır.
+11886	Büyüme pazarlaması müşteri yolculuğunun tamamına bakar: edinme (insanların seni nasıl bulduğu), etkinleştirme (ilk faydalı ana ulaşıp ulaşmadıkları), elde tutma (geri gelip gelmedikleri veya kalıp kalmadıkları), tavsiye (seni önerip önermedikleri) ve ciro (hizmetin kendini döndürüp döndüremediği). Bu aşamalar birbirine bağlıdır. Daha çok reklam daha çok ziyaretçi getirebilir ama kafa karıştıran bir kaydı, geç kalan bir teslimatı veya sorunu çözmeyen bir ürünü düzeltemez. İnsanlar gelip gidiyorsa sorulacak faydalı soru, deneyimlerinin nerede aksadığıdır.
+11887	Gerçek bir işaretle başla
+11888	Bir büyüme fikri, gözlemlediğin bir şeyle başlamalı: bir destek sorusu, bir görüşme, ölçülen bir yolculuktaki kayıp veya müşterilerin tekrar eden bir davranışı. Kanıtı, kanıta getirdiğin açıklamadan ayır. “On iki kişiden dokuzu tamir fiyat tahmininin ne zaman hazır olacağını sordu” bir kanıttır. “İlerleme çubuğu eklersek rezervasyon yaparlar” ise test edilecek bir hipotezdir. Birincisi olanın kaydıdır, ikincisi olası bir açıklama ve çözümdür.
+11889	Hipotezi, yanıldığını gösterebilecek biçimde yaz:¦[Belirli kanıt] nedeniyle, [hedef kitle] için yapılacak [değişiklik] sayesinde [tek bir ana sonuç] iyileşecek, [koruma ölçütü] de kabul edilebilir bir aralıkta kalacak diye düşünüyoruz.¦Örneğin: “Görüştüğümüz birkaç kişi olası fiyatı görmeden tamir başvurusu yapmaya çekindiğini söyledi. Bu yüzden, örnek olduğu açıkça yazılmış bir fiyat tahmini göstermek, son maliyet konusundaki kafa karışıklığını artırmadan tamamlanan nitelikli başvuruları artırabilir.” Koruma ölçütü önemlidir: tıklamaları artıran ama yanıltıcı beklentiler de yaratan bir değişiklik iyi bir sonuç değildir.
+11890	Adil bir test tasarla
+11891	Başlatmadan önce neyin başarı sayılacağına karar ver. Hedef kitleyi, tam olarak hangi olayı sayacağını, karşılaştırmayı, testin süresini ve başka neleri izleyeceğini tanımla. Başlığı, fiyatı, sayfa düzenini ve hedef kitleyi aynı anda değiştirirsen hangi değişikliğin işe yaradığını bilemezsin. Hedef kitle ve trafik uygunsa benzer kişilere farklı sürümleri rastgele göster. Rastgele dağıtılan bir test yapmak pratik değilse yine de görüşmelerden, küçük bir prototipten veya açıkça anlatılmış bir önce-sonra karşılaştırmasından öğrenebilirsin; ama sınırları konusunda dürüst ol.
+11892	Hedefe bağlı tek bir ana ölçüt seç. Para iadeleri, şikâyetler, abonelikten çıkmalar, destek talepleri veya her müşteriye hizmet verme süresi gibi koruma ölçütleri ekle. Deneyim kötüleşirken bir ölçüt iyileşebilir. Örneğin daha telaşlandırıcı bir başlık başlanan form sayısını artırabilir ama hizmetin veremeyeceği bir şeyi bekleyen kişileri de getirebilir. Karar vermeden önce iki sonucu da takip et.
+11893	Sonuçları görmeden önce bir karar kuralı belirle. Ne kadarlık bir iyileşmenin işe yarayacağına, hangi kanıta ihtiyacın olduğuna ve ne zaman duracağına karar ver. Önemsenmeyecek kadar küçük bir sonuç, değişikliği yapmanın maliyetine değmeyebilir. Çok küçük bir örneklem şans eseri sert biçimde oynayabilir; bu yüzden birkaç yanıtı kanıt sayma. İstatistiksel anlamlılığı hesaplayabilsen bile bu, değişikliğin yapmaya değer, adil veya bütçeye uygun olup olmadığını söylemez. Sonuç net değilse kazandık demek yerine sonucun belirsiz olduğunu söyle ve daha iyi bir test planla.
+11894	İlk tıklamanın ötesine bak
+11895	Elde tutma (retention), müşterilerin belirli bir süre boyunca bir hizmeti kullanmaya veya ilişkiyi sürdürmeye devam etmesi demektir. “Elde tutulan” ifadesinin ne anlama geldiğini ve hangi süreyi ölçtüğünü her zaman belirt. Haftalık bir çalışma grubu, ertesi hafta geri gelen kişiyi sayabilir; mevsimlik bir hizmete daha uzun bir süre gerekebilir. Kohort (cohort), başlangıç noktası aynı olan kişileri bir araya toplar; örneğin aynı ay kaydolanları. Kohortları karşılaştırmak, yeni müşterilerin farklı bir deneyim yaşayıp yaşamadığını gösterebilir. Ama önce fiyat, hedef kitle, mevsim veya takip sistemindeki değişiklikleri kontrol et.
+11896	İnsanlar memnunsa ve davet onları ilgilendiriyorsa tavsiyeler işe yarayabilir. Net bir tavsiye teklifi, varsa ödülü ve koşullarını açıklamalıdır; müşterileri arkadaşlarını davet etmeye zorlamamalı, teşvikleri gizlememelidir. Büyüme döngüsü (growth loop), bir müşterinin kullanımının başka birinin hizmeti keşfetmesine veya ondan yararlanmasına yardım ettiği, tekrar eden bir süreçtir. Örneğin ortak bir proje, doğal olarak bir takım arkadaşının davet edilmesini sağlayabilir. Bu, araştırılacak bir olasılıktır; her müşterinin birini davet edeceğinin kanıtı değildir. Döngünün gerçekten olup olmadığını ve davet edilen kişinin gerçek bir fayda görüp görmediğini ölç.
+11897	Geleceği biliyormuş gibi yapmadan önceliklendir
+11898	Bir ekibin zamanından çok fikri varsa her fikrin olası etkisini, kanıta duyulan güveni, gereken emeği ve riski karşılaştırın. Basit bir puan, grubun seçimlerini açıklamasına yardım edebilir ama bir tahmin değildir. Büyük bir belirsizliği gideren ucuz bir görüşme, test edilmemiş bir varsayıma dayanan büyük bir kampanyadan daha faydalı olabilir. Kimin ihtiyaçlarının gözden kaçabileceğini, neyin ters gidebileceğini ve sonuç olumsuz çıkarsa ne yapacağını yaz.
+11899	Dene: ilk deneyini seç
+11900	5.2 numaralı dersteki kurgusal kampanyayı kullan. İki büyüme hipotezi yaz: biri insanların ilk faydalı ana ulaşmasına yardım etmekle, diğeri ilgilerini sürdürmekle ilgili olsun. Her biri için kanıtı, hedef kitleyi, değişikliği, ana ölçütü ve koruma ölçütünü yaz. İkisini etki, güven, emek ve riske göre sırala, verdiğin puanı bir cümleyle açıkla. Sonra ilk testi tasarla: karşılaştırmayı, sayacağın olayı, testin ne kadar süreceğini ve karar kuralını anlat. Son olarak üç olası sonuç yaz (umut verici, hayal kırıklığı yaratan ve belirsiz) ve her birinden sonra ekibin ne yapması gerektiğini söyle.
+11901	Bir e-postanın konu satırı açılmaları artırıyor ama kayıt formunu tamamlayanlar azalıyor ve abonelikten çıkanlar çoğalıyor. Deney başarılı mıydı? Yalnızca açılmalara bakarak buna evet denemez. Hedeflenen sonuca ve koruma ölçütlerine birlikte bak, sonra e-postanın, kayıt sayfasının yerine getirmediği bir söz verip vermediğini araştır.
+11902	Bir büyüme deneyi kur
+11903	Bir darboğaz bul
+11904	Test edilebilir bir hipotez yaz
+11905	Bir ölçüt ve bir koruma ölçütü seç
+11906	Sonuçlara göre karar ver
+11907	Örnek fiyatlar göstermek istiyorsun. Bir ölçüt ve bir koruma ölçütü seç.
+11908	Nitelikli fiyat tahmini başvurularını ölç ve ücretlerle ilgili kafa karışıklığının veya şikâyetlerin artıp artmadığını izle.
+11909	5.5 · Pazarlama Optimizasyonu
+11910	Rastgele dalgalanmaların peşinden koşmadan sistemi iyileştir
+11911	Görsel rehber · Adil bir optimizasyon testi yap
+11912	1 · Hipotez¦Daha net bir başlık işe yarayabilir¦→
+11913	2 · Test¦İki sürümü karşılaştır¦→
+11914	3 · Ölçüm¦Aynı dönüşüm tanımını kullan¦→
+11915	4 · Karar¦Belirsizliği ve sınırları gözden geçir
+11916	Dene:¦Bir başlığı test ederken neleri sabit tutardın?
+11917	Bu dersin sonunda şunları yapabilmelisin:¦performanstaki bir değişikliği araştırmak, sorumlu bir bütçe önerisi hazırlamak ve kanıtın sana neyi söyleyip neyi söyleyemeyeceğini kaydetmek. Okumaya yaklaşık 25 dakika, simülasyona 30 dakika ayır.
+11918	Optimizasyon, bir sistemi net bir hedefe doğru iyileştirmek demektir. Bir sayı her oynadığında bir şeyi değiştirmek demek değildir. Düşen bir dönüşüm oranına tepki vermeden önce verilerin aynı şekilde toplanıp toplanmadığını, hedef kitlenin veya dönemin değişip değişmediğini ve müşteri deneyiminin değişip değişmediğini sor. Bir takip hatası, pazarlama başarısızlığı gibi görünebilir. Mevsimsel bir değişim, reklam içeriğinde birden çıkan bir sorun gibi görünebilir. İlk iş, gerçekte ne olduğunu kontrol etmektir.
+11919	Çözüm önermeden önce darboğazı bul
+11920	Sorunu sırayla incele. Önce olayın ve paydanın tutarlı biçimde tanımlandığını doğrula. Sonra yolculuğun hangi aşamasında en büyük anlamlı değişikliğin olduğunu bul. Mobil ve masaüstü gibi faydalı grupları, yalnızca bir nedenin varsa ve yanıltıcı sonuçlardan kaçınmaya yetecek bilgin varsa karşılaştır. Son olarak deneyimin kendisini incele. Bir sayfa güncellemesinden sonra mobil kayıtların düşmesi, formu telefonda denemek için bir nedendir; hedef kitlenin yanlış olduğunun hemen kanıtı değildir.
+11921	Birini seçmeden önce birkaç açıklama yaz. Diyelim ki tıklamalar sabit ama tamamlanan başvurular düşüyor. Olası açıklamalar arasında bozuk bir form, kafa karıştıran bir fiyat, daha yavaş yüklenen bir sayfa, trafik kalitesindeki bir değişiklik veya bir ölçüm sorunu var. Bunlar hipotezdir, sonuç değil. Önce en basit kanıta bak: formu test et, olay kayıtlarını incele ve aynı cihazı ve kaynağı iki dönemde karşılaştır. İyi bir öneri, kanıtın gücüyle uyumludur. “Mobil formu bugün kontrol edin” demek yerinde olabilir; “bütün kampanyayı baştan kurun” demek olmayabilir.
+11922	Bütçeyi ödünleri düşünerek dağıt
+11923	Kanalları karşılaştırırken yalnızca geçmişteki ortalama maliyete bakma. Küçük bir bütçeyle iyi giden bir kanal, harcama arttıkça veya ulaşılabilecek kitle doydukça daha verimsiz hâle gelebilir. Ek harcamanın sonucunu düşün: bir sonraki harcama, fazladan ne kadar nitelikli sonuç getirebilir? Ekibin, çektiği insanlara hizmet verip veremeyeceğini de sor. Hiç yanıt vermeyen veya yardım edilemeyen ucuz bir potansiyel müşteri, her zaman kârlı bir iş değildir.
+11924	Sınıfta vereceğin bir bütçe kararı için kurgusal rakamlar kullan ve varsayımlarını belirt. Her kanala bir amaç ver, sonucu tanımla ve belirsizlik önemliyse öğrenmek için küçük bir miktar ayır. Para harcanmadan önce bir değerlendirme tarihi ve bir durdurma kuralı üzerinde anlaşın. Örneğin takip sistemi bozulursa, şikâyetler belirlenen seviyeyi aşarsa veya hizmet kapasitesi dolarsa ekip testi durdurabilir. Durdurma kuralı hem bütçeyi hem de kampanyanın ulaştığı insanları korur. Testin işe yarayacağını garanti etmez.
+11925	Müşteri verilerini özenle kullan
+11926	Yalnızca net bir amaç için gereken bilgileri topla. Bu bilgilere kimlerin erişebileceğini sınırla, özel bilgileri sınıf sunumlarına koymaktan kaçın ve kayıtlara artık ihtiyaç kalmadığında onları sil veya kimliksiz hâle getir. İsimleri, konumları ve küçük grupları bir araya getiren bir gösterge paneli, isimler çıkarılsa bile birinin kimliğini belli edebilir. Öğrenci çalışmalarında toplu veri örnekleri kullan ve sırf bir araç izin veriyor diye hassas bilgi toplama. Gerçek takip veya reklam kullanmadan önce güncel resmî gereklilikleri kontrol et ve uygun kişilerden yol göstermelerini iste.
+11927	İyileştirme kaydı tut
+11928	Her değişiklik için sorunu, kanıtı, hipotezi, yapılan değişikliği, sonucu, sınırlılığı ve sıradaki eylemi kaydet. İşe yaramayan testleri de ekle. Bu kayıt, ekibin aynı fikri tekrarlamasını önler ve beklenmedik bir sonuçtan öğrenmeyi kolaylaştırır. Yalnızca işine gelen tarihleri seçme ve hayal kırıklığı yaratan sonuçları sessizce silme. Bir ölçüm hatalıysa neyin yanlış gittiğini ve verilerin neden karşılaştırılamayacağını açıkla. Net notlar, projeyi devralan kişi için daha faydalı kılar.
+11929	Dene: harcamadan önce sorunu teşhis et
+11930	Kurgusal bir kampanyada, takip sisteminin güncellendiği hafta raporlanan başvuru başına maliyet iki katına çıkıyor. Üç olası açıklama yaz, sonra her biri için ilk doğrulama adımını belirt. Önce hangisini kontrol ederdin, neden? Ardından mobil formda doğrulanmış bir hata olduğunu düşün. Ertesi gün için bir eylem, sonra gelecek ay için ayrı bir eylem öner. Bir koruma ölçütü ve daha fazla bütçe kaydırmadan önce hâlâ öğrenmen gereken bir bilgi yaz. Yanıtın, hemen yapılacak bir düzeltme, daha uzun süreli bir test ve bir varsayım arasındaki farkı göstermeli.
+11931	Tıklamalar arttı ama nitelikli başvurular aynı kaldı ve destek şikâyetleri yükseldi. Reklam ilgi çekiyor diye ekip harcamayı artırmalı mı? Hayır. Büyütmeden önce başvuruların kalitesini ve şikâyetleri incele, takip sistemini doğrula ve müşteri deneyimini araştır. İlgi, ancak doğru kişilerin iyi bir sonuca ulaşmasına yardım ediyorsa işe yarar.
+11932	Harcamayı değiştirmeden önce sorunu teşhis et
+11933	Takip sistemini doğrula
+11934	Değişen aşamayı bul
+11935	Kullanıcı deneyimini incele
+11936	Hedefe yönelik bir düzeltmeyi test et
+11937	Yeni bir form yayına girdikten sonra mobil başvurular düştü. Hedeflemeyi değiştirmeden önce ne yapmalısın?
+11938	Telefondan bir form göndermeyi dene ve olayın kaydedildiğini doğrula. Düşüşü formdaki veya takip sistemindeki bir hata açıklayabilir.
+11939	Örnek olay · Kurgusal SaaS kampanyası
+11940	Kurgusal SaaS kampanyası: sırada neyi test edeceğini seç
+11941	Aşağıdaki tüm rakamlar kurgusaldır ve alıştırma için hazırlanmıştır.¦Takvim planlama yazılımı yapan küçük bir ekip, nitelikli deneme kullanıcıları çekmek istiyor. “Nitelikli”, kişinin hedeflenen küçük işletme kitlesine uyduğu ve temel kurulumu tamamladığı anlamına gelir. Ekibin bütçesi sınırlı ve çalışanları her hafta yalnızca belirli sayıda yeni denemeye destek verebiliyor. Görevin tek bir sihirli kanal bulmak değil. Verileri okumak, dikkatli bir öneri hazırlamak ve hâlâ neyi öğrenmen gerektiğini söylemek. Yaklaşık 45 dakika ayır.
+11942	Tablo, kısa bir kampanya dönemini gösteriyor. Gösterimleri ve tıklamaları platform saydı; denemeleri ve nitelikli denemeleri ekip ayrıca kaydetti. Kanalları karşılaştırmadan önce herkesin “deneme” ve “nitelikli” sözcüklerinden aynı şeyi anladığından ve aynı tarih aralığının ve ilişkilendirme kurallarının kullanıldığından emin ol.
+11943	Kanal
+11944	Harcama
+11945	Tıklamalar
+11946	Denemeler
+11947	Nitelikli denemeler
+11948	Sosyal medya
+11949	Bülten
+11950	Sayıları bağlamı içinde oku
+11951	Önce tıklama oranına (tıklamalar bölü gösterimler), sonra tıklamadan denemeye dönüşüme (denemeler bölü tıklamalar), deneme başına maliyete (harcama bölü denemeler) ve nitelikli deneme başına maliyete (harcama bölü nitelikli denemeler) bak. Arama kanalında tıklama oranı 4%, tıklamadan denemeye dönüşüm 10%, deneme başına maliyet $5 ve nitelikli deneme başına maliyet $10. Sosyal medyada tıklama oranı 2%, dönüşüm 6%, deneme başına maliyet yaklaşık $4.17 ve nitelikli deneme başına maliyet yaklaşık $16.67. Bültende tıklama oranı 3%, dönüşüm 15%, deneme başına maliyet yaklaşık $4.44 ve nitelikli deneme başına maliyet yaklaşık $6.67.
+11952	Bu hesaplar farklı soruları yanıtlar. Sosyal medya en çok tıklamayı ve denemeyi getirdi ama bu kesitte nitelikli deneme başına maliyeti de en yüksek olan oydu. Nitelikli deneme başına maliyeti en düşük olan bültendi ama ona yalnızca $200 harcandı. Bültende daha büyük bir yer almanın aynı tür okurlara ulaşıp ulaşmayacağını veya aynı performansı koruyup korumayacağını bilmiyoruz. Bu dönemde arama, harcanan dolar başına sosyal medyadan daha çok nitelikli deneme getirmiş görünüyor ama tek bir dönem, tek başına güvenilir bir tahmin sağlamaz. Rakamlar, kimin kaldığı, ödeme yaptığı veya pahalı desteğe ihtiyaç duyduğu hakkında da henüz bir şey söylemiyor.
+11953	Savunabileceğin bir öneri hazırla
+11954	Önümüzdeki iki hafta için kısa bir öneri yaz. Amacı, neyi sürdüreceğini, durduracağını veya test edeceğini ve nedenini belirt. Mantıklı yollardan biri şu: nitelikli kullanıcı getiriyor gibi görünen kanalları korumak, genişletilmiş bir bülten testine küçük bir harcama sınırı koymak ve sosyal medyanın neden çok deneme ama daha az nitelikli deneme getirdiğini araştırmak. Ödünleri açıklayan ve net bir durdurma kuralı kullanan başka bir öneri de savunulabilir. Kısa bir döneme bakıp bütçenin tamamını kaydırmaktan kaçın.
+11955	Bir deney öner. Örneğin hedef kitleyi ve açılış sayfasını sabit tutup daha net bir sosyal medya mesajını şu anki mesajla karşılaştır. Hedef kitleyi, tek değişikliği, ana ölçütü, bir koruma ölçütünü ve testin süresini tanımla. Bültende daha büyük bir yer almayı test edersen hedef kitlenin ve reklamın yerinin değiştiğini belirt; nitelikli deneme başına eski maliyet, yenisi için bir söz değildir. Hangi sonucun değişikliği sürdürmeyi haklı çıkaracağına ve sonuç yorumlanamayacak kadar küçükse ne yapacağına önceden karar ver.
+11956	Neyin eksik olduğunu sor
+11957	Bir kanala kârlı demeden önce ekibin “nitelikli” olmayı nasıl tanımladığını, kanalların aynı ilişkilendirme süresini kullanıp kullanmadığını, denemeden sonra ne olduğunu, kaç kişinin ödeme yapan müşteriye dönüştüğünü ve çalışanların daha çok kullanıcıya destek verip veremeyeceğini sor. Para iadelerinin, iptallerin veya destek taleplerinin kanala göre değişip değişmediğini de sor. Uygun olmayan çok sayıda deneme getiren bir kampanyanın hizmet maliyeti, kazandırdığından fazla olabilir. Daha az kullanıcı getiren bir kampanya, o kullanıcılar gerçek bir sonuca ulaşıp memnun kalıyorsa daha değerli olabilir.
+11958	Karar notunu yaz
+11959	Tek sayfada hesaplarına, önerine, deney planına, bir riske ve ekipten isteyeceğin iki eksik bilgiye yer ver. Tablonun gösterdiğini, senin çıkardığın sonuçtan ayır. Örneğin “bu kesitte nitelikli deneme başına maliyeti en düşük olan bülten” bir hesaptır; “en iyi kanal bülten” ise daha çok kanıt isteyen, daha geniş bir iddiadır. Yeni kanıtlar önerinle çelişirse neyi değiştireceğini anlatan bir cümleyle bitir.
+11960	Etkinlik · Kampanya analitiği simülatörü
+11961	Basit bir kampanya modeli kur ve sınırlarını zorla
+11962	Yalnızca kurgusal sayılar kullan.¦Bu alıştırma bir hesap tablosu simülasyonudur, gerçek bir kampanya için tahmin değildir. Yaklaşık 40 dakika ayır. Amaç; varsayımları görünür kılmak, hesapları doğru bağlamak ve kesin olmayan girdilerin bir öneriyi nasıl etkilediğini fark etmektir.
+11963	Dört girdi hücresi oluştur: bütçe ($500), bin gösterim başına maliyet ($10 CPM), tıklama oranı (2%) ve tıklamadan dönüşüme geçiş oranı (5%). Formüllere yüzdeleri ondalık olarak gir (2% = 0.02). Her girdiye bir etiket ve net bir birim ver. Sonra tahminî gösterimler, tıklamalar, dönüşümler, tıklama başına maliyet ve dönüşüm başına maliyet için çıktı satırları oluştur.
+11964	Formülleri kur
+11965	Tahminî gösterimler = bütçe ÷ CPM × 1,000. Tahminî tıklamalar = gösterimler × tıklama oranı. Tahminî dönüşümler = tıklamalar × tıklamadan dönüşüme geçiş oranı. Tıklama başına maliyet = bütçe ÷ tıklamalar. Dönüşüm başına maliyet = bütçe ÷ dönüşümler. Başlangıç varsayımlarıyla tabloda 50,000 gösterim, 1,000 tıklama, 50 dönüşüm, tıklama başına $0.50 ve dönüşüm başına $10 görünmeli. Payda sıfırsa hata veya uydurma bir değer yerine “hesaplanamıyor” yaz.
+11966	Bir varsayımı değiştirdiğinde çıktılar da güncellensin diye hücre başvuruları kullan. Aynı girdi sayısını birkaç formüle elle yazmaktan kaçın; bu, tabloyu kontrol etmeyi zorlaştırır ve bozulmasını kolaylaştırır. Her formülün yanına neyi gösterdiğini açıklayan bir not ekle. Bir eşle çalışıyorsan ondan, senin yardımın olmadan bir çıktıyı girdi hücrelerine kadar geriye doğru izlemesini iste.
+11967	Üç senaryo dene
+11968	Önce diğer varsayımları sabit tutup tıklama oranını 2% değerinden 1% değerine düşür. Sonra yeniden 2% yap ve tıklamadan dönüşüme geçiş oranını 5% değerinden 2% değerine düşür. Son olarak iki oranın da değiştiği üçüncü bir senaryo oluştur. Her biri için gösterimleri, tıklamaları, dönüşümleri ve dönüşüm başına maliyeti kaydet. Sonucu en çok hangi varsayımın değiştirdiğini ve nedenini açıkla. Şuna dikkat et: tıklama oranını düşürmek tahminî ziyaret sayısını değiştirir; dönüşüm oranını düşürmek ise kaç ziyaretin sonuca dönüştüğünü değiştirir. Bu basitleştirilmiş modelde ikisi de dönüşüm başına maliyeti etkileyebilir ama hiçbiri gerçek hayatta oranın neden değişebileceğini açıklamaz.
+11969	Modelin sınırlarını kontrol et
+11970	Simülasyon, harcama değiştikçe CPM'in, tıklama oranının ve dönüşüm oranının sabit kaldığını varsayar. Gerçek kitleler doyabilir, reklam yerleri değişebilir, insanlar birbirinin aynısı birimler gibi davranmaz ve ilişkilendirme eksik olabilir. Model, bir dönüşüme reklamın neden olduğunu kanıtlamaz. Para iadelerini, müşteri kalitesini, hizmet maliyetlerini ve ekibin talebi karşılayıp karşılayamayacağını da hesaba katmaz. Tabloya “Eğitim amaçlı simülasyon, kampanya tahmini değildir” etiketini koy ki okuyan kişi düzgün formülleri kesinlik sanmasın.
+11971	Tablonu kısa bir açıklamaya dönüştür
+11972	Başlangıç sonucunu, en çok değişen senaryoyu, bir öneriyi ve iki sınırlılığı içeren kısa bir paragraf yaz. “50 müşteri kazanacağız” deme. “Bu varsayımlarla tablo 50 dönüşüm tahmin ediyor” de. Bu küçük ifade farkı önemlidir: biri modelin çıktısını anlatır, diğeri söz vermek gibi duyulur.
+11973	Hesap tablon, bütçe iki katına çıkınca iki kat dönüşüm tahmin ediyor. Bu, kampanyanın gerçekten iki kat dönüşüm getireceği anlamına mı gelir? Hayır. Model performans oranlarını sabit tutar ama harcama büyüdükçe gerçek maliyetler, kitlenin büyüklüğü ve dönüşüm davranışı değişebilir. Bu sınırlılığı raporda açıkla.
+11974	Etkinlik · Bütçe dağılımını iyileştir
+11975	Yeni kanıtlarla değişebilen bir bütçe planı hazırla
+11976	Yalnızca kurgusal bir sınıf alıştırmasıdır.¦Yaklaşık 35 dakika ayır. Örnek olaydaki verileri kullanarak arama, sosyal medya ve bülten reklamları arasında dağıtacağın $1,000 var. Amacın nitelikli deneme kullanıcıları kazanmak, en yüksek tıklama sayısına ulaşmak değil. Geçmiş maliyetler tartışmak için bir başlangıç noktasıdır, sonraki kampanyanın ne getireceğine dair bir söz değildir.
+11977	İlk taslağı hazırla
+11978	İlk dağılımı seç ve öğrenmek veya beklenmedik maliyetler için küçük bir yedek bırak. Her kanal için tutarı, o tutarı neden hak ettiğini ve en büyük belirsizliği yaz. Bu kesitteki geçmiş nitelikli deneme başına maliyeti kullanarak örnek bir tahmin hesaplayabilirsin: planlanan harcama bölü bu maliyet. Her tahminin koşula bağlı olduğunu yaz: “Geçmişteki ortalama tekrarlansaydı bu harcama şuna karşılık gelirdi…” Bunu asla garanti edilmiş bir müşteri sayısı gibi yazma.
+11979	Tutarın tamamını bağlamadan önce ekibin denemelere destek verip veremeyeceğini, “nitelikli” sözcüğünün tutarlı tanımlanıp tanımlanmadığını ve sonuçların reklam yerleri arasında karşılaştırılabilir olup olmadığını kontrol et. Bilmiyorsan yanıtı sessizce varsaymak yerine bunu bir soru olarak listele.
+11980	Planın sınırlarını zorla
+11981	Şimdi iki varsayımı değiştir: bültenin nitelikli deneme başına maliyeti 50% artsın, sosyal medyadan gelen denemelerin kalitesi 25% iyileşsin. Örnek sonuçları yeniden hesapla. Dağılımını değiştirip değiştirmeyeceğini açıkla. Kanıtın ilk planını neden hâlâ desteklediğini açıklarsan planını koruyabilirsin; amaç sayıları otomatik olarak değiştirmek değil. Amaç, kararının kolayca yanlış çıkabilecek bir varsayıma bağlı olup olmadığını görmek.
+11982	Bir değerlendirme kuralı belirle
+11983	İzlenecek bir sonuç (örneğin nitelikli deneme başına maliyet) ve bir koruma ölçütü (örneğin destek kapasitesi veya şikâyet oranı) seç. Bir değerlendirme tarihi belirle ve durmana, devam etmene veya yeni bir test yapmana neyin yol açacağını yaz. Mantıklı bir kural şöyle olabilir: takip sistemi çalışmayı bırakırsa, hedef kitlenin uygun olmadığı açıksa veya karşılaştırılabilir yeterli sonuç biriktikten sonra maliyetler önceden anlaşılan üst sınırı aşarsa kanal durdurulur. Kural, bir takım arkadaşının tahmin yürütmeden uygulayabileceği kadar net olmalı.
+11984	Akran değerlendirmesi
+11985	Bir arkadaşından veya aile üyenden planındaki en riskli varsayımı bulmasını iste. Harcama arttıkça bültendeki reklam yerlerinin değiştiğini, sosyal medyadaki kitlenin pek nitelikli olmadığını veya ekibin denemeden sonra ne olduğunu takip etmediğini söyleyebilirler. Planını düzelt: ilk adım, bütçenin tamamı bağlanmadan önce bu belirsizlik hakkında kanıt toplasın.
+11986	Kendin için kısa bir gerekçe yaz
+11987	Dağılımını, hesaplarını, varsayımlarını, sınırları zorlama testinin sonucunu, değerlendirme kuralını ve kampanya başlamadan önce ekibe soracağın bir soruyu ekle. Sonunda en güçlü gerçeğini en zayıf çıkarımından ayır. İşe yarayan bir bütçe planı, neden yanlış olabileceğini ve hangi kanıtın onu değiştireceğini açıkça söyler.
+11988	Kaynaklar ve 5. Hafta Tekrarı
+11989	5. Hafta araç seti: ölç, test et ve açıkla
+11990	Bu haftanın araçlarını bir arada tut: ölçüt sözlüğü, formül tablosu, huni gösterge paneli, deney kaydı ve bütçe senaryoları. Raporda bir sayı görünüyorsa okuyan kişi onun nereden geldiğini, neyi saydığını ve neyi dışarıda bıraktığını görebilmeli. Hesap tablosu, formülleri incelenebildiği için işe yarar; platformun belgeleri ise platformun neye tıklama veya dönüşüm dediğini kontrol etmek için işe yarar.
+11991	Önemli terimler
+11992	Tıklama oranı (CTR, click-through rate)
+11993	Tıklamaların gösterimlere bölünmesidir. Seçilen platform tanımına göre bir gösterimin ne sıklıkla tıklamayla sonuçlandığını anlatır. Tıklamanın doğru hedef kitleden gelip gelmediğini söylemez.
+11994	Müşteri edinme maliyeti (CAC, customer acquisition cost)
+11995	İlgili edinme maliyetlerinin, belirli bir sürede ve belirli bir temele göre kazanılan müşteri sayısına bölünmesidir. Hangi maliyetleri ve müşterileri kattığını belirt; deneme kullanıcılarını ödeme yapan müşterilerle karıştırma.
+11996	Yaşam boyu değer (LTV, lifetime value)
+11997	Bir müşteri ilişkisinin zaman içindeki değerine dair bir tahmindir. Elde tutma, ciro ve maliyetlerle ilgili varsayımlara bağlıdır. Bunu garanti bir tutar olarak değil, tahmin olarak gör.
+11998	Başlangıç olayı veya dönemi aynı olan bir grup insan; örneğin denemeye aynı ay başlayanlar. Gruplar arasındaki diğer değişiklikleri hesaba katarsan kohortlar deneyimleri karşılaştırmaya yardım edebilir.
+11999	Koruma ölçütü (guardrail)
+12000	Şikâyetler, abonelikten çıkmalar, para iadeleri veya çalışanların iş yükü gibi, zararı veya istenmeyen ödünleri yakalamak için ana sonucun yanında izlenen ölçü.
+12001	Bir grafiği paylaşmadan önce
+12002	Başlığı, tarih aralığını, birimleri, kaynağı, paydayı ve ölçütün tanımını kontrol et. Eksik verilerin göründüğünden ve ölçeğin küçük bir farkı abartmadığından emin ol. Küçük bir grupta insanların kim olduğu anlaşılabiliyorsa paylaşmadan önce bu ayrıntıyı birleştir veya çıkar. Grafikten hangi sonuca varamayacağını anlatan bir cümle yaz.
+12003	5. Hafta özeti
+12004	Bu haftanın ana fikri şu: bir ölçüt, ancak gerçek bir soruyu yanıtlamaya yardım ediyorsa işe yarar. Amaca bağlı birkaç ölçü seç, müşteri yolculuğunu incele ve bir neden söylemeden önce olağan dışı değişiklikleri araştır. Belirsizliği azaltmak için deneyler, ödünleri fark etmek için koruma ölçütleri kullan; hem başarılı hem başarısız sonuçları kaydında tut. Betimleyici bir grafik iki şeyin birlikte değiştiğini gösterebilir ama birinin diğerine neden olduğunu tek başına kanıtlamaz.
+12005	Hafta tekrarın için gözlenen sonuçları, hesapları, simülasyon senaryolarını, hipotezleri ve önerileri birbirinden ayıran kısa bir performans raporu teslim et. Kanıtın desteklediğini düşündüğün kararı, bir belirsizliği ve sırada neyi kontrol edeceğini ekle. Bir arkadaşının veya aile üyenin, ölçütlerinin ne anlama geldiğini tahmin etmek zorunda kalmadan düşünme biçimini izleyebildiğinden emin ol.
+12006	5. Hafta örnek olayındaki uydurma yazılım şirketinin kampanya sonuçlarını incele, sonra sırada neyin denenmesi gerektiğini öner.
+12007	Şunları hazırla:
+12008	Bir hesap tablosu.¦Örnek olaydaki sayıları kopyala ve görebileceğimiz formüller kullan.
+12009	Her sayının ne anlama geldiğini gösteren bir liste.
+12010	Her kanal için şu sonuçlar:¦tıklama oranı (CTR), tıklamaların denemeye dönüşen kısmı, tıklama başına maliyet (CPC), deneme başına maliyet ve nitelikli deneme başına maliyet.
+12011	Tek sayfalık bir gösterge paneli.¦Etiketleri, birimleri ve tarihleri net olan grafikler.
+12012	700 ile 1,000 kelime arasında bir açıklama.¦Sayıların ne söylediği ve sana neyi söyleyemeyeceği.
+12013	$1,000 harcamak için bir plan.¦Parayı kanallara dağıt ve bir kısmını test için ayır. Sonra iki “ya şöyle olursa” sürümü göster; örneğin tıklamalar 20% daha pahalı olursa.
+12014	Test edilecek bir fikir.¦Ne olacağını düşündüğün ve bunu nasıl kontrol edeceğin.
+12015	Sınırlar.¦Akılda tutulması gereken mahremiyet veya veri sorunları.
+12016	Örnek olaydaki sayıları aynen kullan ve uydurma olduklarını belirt.
+12017	Satış, tekrar gelen müşteri veya müşteri yaşam boyu değeri (LTV) uydurma.
+12018	Bu verilerle reklam harcamasının getirisini (ROAS) veya yatırımın getirisini (ROI) neden hesaplayamayacağını açıkla. Parayla ilgili bazı bilgiler eksik.
+12019	Bir formülde sıfıra bölme varsa 0 değil, “hesaplanamıyor” yaz.
+12020	Kanallara ayırdığın tutarların toplama eşit olduğunu kontrol et.
+12021	Hesaplar ve tanımlar (30 puan):¦doğru formüller ve birimler
+12022	Gösterge paneli (20 puan):¦okuması kolay ve karar vermeye yardım ediyor
+12023	Açıklama (20 puan):¦nitelikli denemelere odaklanıyor ve neyin belirsiz olduğu konusunda dürüst
+12024	Bütçe ve test (20 puan):¦toplamı tutuyor, iki “ya şöyle olursa” sürümü ve koruma ölçütü olan bir testi var
+12025	Çalışmanı göstermek (10 puan):¦sayılarını takip edebiliyoruz ve mahremiyet sınırlarını belirtiyorsun
+12026	Bu quiz, 5. Haftanın ana fikirlerini kontrol eder.
+12027	Bir kişi bir reklamı üç kez görüyor. Hangi ifade doğru olabilir?
+12028	Mutlaka üç farklı kişi vardır
+12029	Bir gösterim ve üç satın alma vardır
+12030	Erişim her zaman gösterimlere eşittir
+12031	Raporlama tanımına göre üç gösterim ve ulaşılan bir kişi vardır
+12032	Gösterimler, reklamın kaç kez gösterildiğini sayar; erişim, reklamı gören farklı kişi veya hesap sayısını tahmin eder.
+12033	Doğru. Gösterimler, reklamın kaç kez gösterildiğini sayar; erişim, reklamı gören farklı kişi veya hesap sayısını tahmin eder.
+12034	Açıklamayı tekrar oku: Gösterimler, reklamın kaç kez gösterildiğini sayar; erişim, reklamı gören farklı kişi veya hesap sayısını tahmin eder.
+12035	Bir kampanya 30,000 gösterimden 600 tıklama aldı. Tıklama oranı (CTR) kaçtır?
+12036	Doğru. 600 / 30,000 × 100 = 2%.
+12037	Açıklamayı tekrar oku: 600 / 30,000 × 100 = 2%.
+12038	600 tıklamadan 30 dönüşüm geldi. Tıklamadan dönüşüme geçiş oranı kaçtır?
+12039	30 / 600 × 100 = 5%; paydanın ne olduğu yazılmalıdır.
+12040	Doğru. 30 / 600 × 100 = 5%; paydanın ne olduğu yazılmalıdır.
+12041	Açıklamayı tekrar oku: 30 / 600 × 100 = 5%; paydanın ne olduğu yazılmalıdır.
+12042	Medya harcaması $300 ve tıklama sayısı 600. Tıklama başına maliyet (CPC) kaçtır?
+12043	CPC = medya harcaması / tıklamalar = 300 / 600 = $0.50.
+12044	Doğru. CPC = medya harcaması / tıklamalar = 300 / 600 = $0.50.
+12045	Açıklamayı tekrar oku: CPC = medya harcaması / tıklamalar = 300 / 600 = $0.50.
+12046	Harcama $300 ve 30 yeni müşteri kazanıldı. Yalnızca medya harcamasına göre edinme maliyeti kaçtır?
+12047	300 / 30 = $10. Tam müşteri edinme maliyeti (CAC), ilgili başka satış ve pazarlama maliyetlerini de içerebilir.
+12048	Doğru. 300 / 30 = $10. Tam müşteri edinme maliyeti (CAC), ilgili başka satış ve pazarlama maliyetlerini de içerebilir.
+12049	Açıklamayı tekrar oku: 300 / 30 = $10. Tam müşteri edinme maliyeti (CAC), ilgili başka satış ve pazarlama maliyetlerini de içerebilir.
+12050	Reklamla ilişkilendirilen ciro $1,200 ve reklam harcaması $300. Reklam harcamasının getirisi (ROAS) kaçtır?
+12051	Otomatik olarak 60% ROI
+12052	400 dolar kâr
+12053	ROAS = reklamla ilişkilendirilen ciro / reklam harcaması = 4. Ürünün kâr marjını veya tüm maliyetleri hesaba katmaz.
+12054	Doğru. ROAS = reklamla ilişkilendirilen ciro / reklam harcaması = 4. Ürünün kâr marjını veya tüm maliyetleri hesaba katmaz.
+12055	Açıklamayı tekrar oku: ROAS = reklamla ilişkilendirilen ciro / reklam harcaması = 4. Ürünün kâr marjını veya tüm maliyetleri hesaba katmaz.
+12056	Medya harcamasından önceki katkı $480, medya harcaması $300. Derste belirtilen ek katkı varsayımına göre medya ROI'si kaçtır?
+12057	Medya harcamasından sonraki net katkı $180; 180 / 300 × 100 = 60%. Diğer maliyetler ve ilişkilendirme varsayımları yine de önemlidir.
+12058	Doğru. Medya harcamasından sonraki net katkı $180; 180 / 300 × 100 = 60%. Diğer maliyetler ve ilişkilendirme varsayımları yine de önemlidir.
+12059	Açıklamayı tekrar oku: Medya harcamasından sonraki net katkı $180; 180 / 300 × 100 = 60%. Diğer maliyetler ve ilişkilendirme varsayımları yine de önemlidir.
+12060	Bir kampanya sıfır tıklama aldı. Tıklama başına maliyet (CPC) nasıl raporlanmalı?
+12061	Nedeniyle birlikte tanımsız veya hesaplanamaz olarak
+12062	Sıfır olarak
+12063	Sonsuz kâr olarak
+12064	Bir dolar olarak
+12065	Sıfıra bölme tanımsızdır; sıfır yazmak, tıklamaların bedava olduğu gibi yanlış bir anlam verir.
+12066	Doğru. Sıfıra bölme tanımsızdır; sıfır yazmak, tıklamaların bedava olduğu gibi yanlış bir anlam verir.
+12067	Açıklamayı tekrar oku: Sıfıra bölme tanımsızdır; sıfır yazmak, tıklamaların bedava olduğu gibi yanlış bir anlam verir.
+12068	Nitelikli deneme kazanma hedefine en uygun gösterge paneli KPI'ı hangisidir?
+12069	Yalnızca logo gösterimleri
+12070	Anlamına bakmadan tüm yorumlar
+12071	Ekip içi toplantı sayısı
+12072	Nitelikli deneme başına maliyet
+12073	KPI, gerçek amacı ve “nitelikli” tanımını yansıtmalıdır.
+12074	Doğru. KPI, gerçek amacı ve “nitelikli” tanımını yansıtmalıdır.
+12075	Açıklamayı tekrar oku: KPI, gerçek amacı ve “nitelikli” tanımını yansıtmalıdır.
+12076	Haftalık bir eğilimi en iyi hangi grafik gösterir?
+12077	Birimleri gizlenmiş 3D çubuk grafik
+12078	Rastgele dizilmiş simgeler
+12079	Etiketleri net bir çizgi grafik
+12080	Etiketsiz, süslü bir pasta grafik
+12081	Eksenler, aralıklar ve birimler net olduğunda çizgiler zaman içindeki sıralı eğilimleri gösterebilir.
+12082	Doğru. Eksenler, aralıklar ve birimler net olduğunda çizgiler zaman içindeki sıralı eğilimleri gösterebilir.
+12083	Açıklamayı tekrar oku: Eksenler, aralıklar ve birimler net olduğunda çizgiler zaman içindeki sıralı eğilimleri gösterebilir.
+12084	Takip sistemi güncellendikten sonra mobil dönüşümler düşüyor. Önce ne yapılmalı?
+12085	Hayal kırıklığı yaratan tarihler çıkarılmalı
+12086	Neden söylemeden önce olay tanımları doğrulanmalı ve işlem yeniden denenmeli
+12087	Harcama hemen iki katına çıkarılmalı
+12088	Hedef kitlenin ilgisiz olduğu ilan edilmeli
+12089	Ölçümdeki değişiklikler ve kullanıcı deneyimindeki hatalar, talep değişmiş gibi görünebilir.
+12090	Doğru. Ölçümdeki değişiklikler ve kullanıcı deneyimindeki hatalar, talep değişmiş gibi görünebilir.
+12091	Açıklamayı tekrar oku: Ölçümdeki değişiklikler ve kullanıcı deneyimindeki hatalar, talep değişmiş gibi görünebilir.
+12092	Hangi büyüme hipotezi test edilebilir?
+12093	Örnek bir fiyat tahmini göstermek, ücret konusundaki kafa karışıklığını artırmadan nitelikli başvuruları artırabilir
+12094	Daha iyi bir marka bir şekilde büyür
+12095	Yeni rengi herkes beğenecek
+12096	Büyüme garantidir
+12097	Test edilebilir bir hipotez değişikliği, hedef kitleyi, sonucu, kanıtı ve koruma ölçütünü söyler.
+12098	Doğru. Test edilebilir bir hipotez değişikliği, hedef kitleyi, sonucu, kanıtı ve koruma ölçütünü söyler.
+12099	Açıklamayı tekrar oku: Test edilebilir bir hipotez değişikliği, hedef kitleyi, sonucu, kanıtı ve koruma ölçütünü söyler.
+12100	Elde tutma kohortu neyi karşılaştırmaya yardım eder?
+12101	Ortak temeli olmayan, ilgisiz toplamları
+12102	Yalnızca logo tercihlerini
+12103	Garanti edilmiş yaşam boyu değeri
+12104	Başlangıç dönemi veya olayı aynı olan müşterileri
+12105	Kohortlar, zaman içindeki davranışı benzeri benzerle karşılaştırmayı kolaylaştırır.
+12106	Doğru. Kohortlar, zaman içindeki davranışı benzeri benzerle karşılaştırmayı kolaylaştırır.
+12107	Açıklamayı tekrar oku: Kohortlar, zaman içindeki davranışı benzeri benzerle karşılaştırmayı kolaylaştırır.
+12108	Bültenin nitelikli deneme başına maliyeti $6.67 idi. Harcamayı iki katına çıkarmak hakkında ne varsayılabilir?
+12109	Maliyet sıfıra düşmek zorundadır
+12110	Kâr kanıtlanmıştır
+12111	Ek harcamada aynı maliyetin veya iki kat sonucun hiçbir garantisi yoktur
+12112	Nitelikli denemeler iki katına çıkmak zorundadır
+12113	Geçmiş ortalamalar; doyma, hedef kitlenin yapısı ve kapasite nedeniyle değişebilir.
+12114	Doğru. Geçmiş ortalamalar; doyma, hedef kitlenin yapısı ve kapasite nedeniyle değişebilir.
+12115	Açıklamayı tekrar oku: Geçmiş ortalamalar; doyma, hedef kitlenin yapısı ve kapasite nedeniyle değişebilir.
+12116	Hangisi öğrenciler için sorumlu bir analitik uygulamasıdır?
+12117	Çok küçük grupları otomatik olarak anonim saymak
+12118	Gerekli toplu veya kurgusal verileri kullanmak ve sınırlılıkları belirtmek
+12119	Katılımcıların özel kayıtlarını yayımlamak
+12120	Ne olur ne olmaz diye kimlik bilgisi toplamak
+12121	En az veriyi toplamak, erişimi kontrol etmek ve kimliklerin yeniden belirlenebileceğini bilmek sorumlu kullanımı destekler.
+12122	Doğru. En az veriyi toplamak, erişimi kontrol etmek ve kimliklerin yeniden belirlenebileceğini bilmek sorumlu kullanımı destekler.
+12123	Açıklamayı tekrar oku: En az veriyi toplamak, erişimi kontrol etmek ve kimliklerin yeniden belirlenebileceğini bilmek sorumlu kullanımı destekler.
+12124	5. Haftanın içeriğini tekrar etmek için bu Quizlet'i kullan.
+12125	Eksiksiz bir marka lansmanı projesi hazırla ve sun. Stratejini geliştir, tutarlı bir kampanya oluştur, ölçümü tanımla ve kararlarını kanıtla açıkla. Bir girişim lansmanı örnek olayı, tutarlılık incelemesi, lansman kararı alıştırması ve son kontrol listesi içerir.
+12126	6.1 · Markayı Geliştirmek
+12127	Lansmandan önce stratejiyi netleştir
+12128	Görsel rehber · Marka stratejisinin izini sür
+12129	1 · Kanıt¦Müşteriler, siparişi ne zaman alacağını bilmeye değer veriyor¦→
+12130	2 · Hedef kitle¦Ders arasındaki öğrenciler¦→
+12131	3 · Vaat¦Öğle yemeği dersliğin yakınında hazır¦→
+12132	4 · Kimlik¦Net dil ve zamanlama
+12133	Dene:¦Kimlikle ilgili bir seçimi kendi projendeki bir kanıta bağla.

@@ -1,0 +1,8 @@
+The English of c22g-c22i is often garbled; the clear meaning was translated.
+8096: "4 2+ targets..." read as 4 points, 2 or more targets.
+8296: matching prompt is garbled; list order of the English kept.
+8302: asks where to note the awaited graph.
+8323: in the English, Alex's replaced block came from a required reorganisation; read as a schedule change.
+8787-8791: "re-fallback" read as piling work up again / using the short version again.
+8853: "then goes to collect" read as picking up a family member.
+Routine = "nếp sinh hoạt" (as in c1a titles), because 8522 and 8554 contrast it with habit; the glossary's "hành động lặp lại" was not used.

@@ -1,0 +1,6 @@
+c22g-c22i: many English source sentences are garbled; the clear meaning was translated.
+8215: English says Rae's resources are at school but she packs the folder before going to school; translated as "packs the folder in advance".
+8622 / 8624: both English choices involve arranging time in a shared space; 8624 (limited agreed time + portable option) is taken as the right one.
+8853: "then goes to collect" and "later on one of these days" are unclear; read as the busy-day version.
+8855: assignment title matched to c1a 2546.
+Terms not in the glossary: capture = «вхідні», waiting for / hold-over = «очікую», spaced practice = практика з інтервалами, interleaving = чергування, buffer = запас часу, modified plan = спрощений план, re-start rule = правило повернення.

@@ -1,0 +1,6 @@
+c22h 8337/c22g 8267 etc.: the English of c22g-c22i is often garbled; the clear meaning was translated.
+c22g 8279: "4.00pm" kept as "4.00 Uhr nachmittags".
+c22g 8296: garbled matching question, rewritten as: tools = calendar, task list, capture, waiting for.
+c22g 8096: rubric "4 2+ targets" kept as "4 2+ Ziele" (4 points, at least 2 targets?).
+c22h 8341: source says three of four blocks took place but two started late; kept.
+c22i 8787-8790: "re-fallback" read as moving work to later / the smaller version.

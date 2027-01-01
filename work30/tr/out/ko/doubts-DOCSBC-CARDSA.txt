@@ -1,0 +1,5 @@
+- "Part 1" of worksheets, the Playbook and the plans = "1부" (as in c25a/c25b, slidesb); hubb has "파트 1" in a few lines.
+- 12959, 12970, 12982, 13223: the English lost its $ signs (read as maths); the Korean shows $50 / $180 / $120 properly.
+- 13709: "impact" = 결과, as in c25b 3296/3300.
+- 18042, 18043, 18038: "your language" is written as 한국어.
+- New names: Sarah 세라, Liam 리엄, Chloe 클로이, Emma 에마, David 데이비드, Ms. Lopez 로페즈 선생님, Maple Grove 메이플 그로브.

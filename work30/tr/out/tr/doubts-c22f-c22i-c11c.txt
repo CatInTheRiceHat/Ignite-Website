@@ -1,0 +1,4 @@
+c22f, c22i: the English of many lesson paragraphs is garbled; the clear meaning was translated. "Problem(s)" in Week 4 Lesson 4 is rendered "aksilik" (setback).
+c22f 7829, 7957: the stray "38002-1" was kept as it is.
+c11c 4987, 5013: "Our Conflict Game Plan" uses the glossary's "Çatışma Planımız".
+c11c 5054-5058: "starts with I will" is rendered 'says "yapacağım"', because the Turkish verb comes last.

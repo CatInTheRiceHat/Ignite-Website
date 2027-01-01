@@ -1,0 +1,6 @@
+c22d-c22f: much of the English (case texts, e.g. 7329-7374, 7388-7435, 7449-7500, 7513-7561, 7574-7623, 7637-7659, 7706-7741, 7755-7806, 7819-7865, 7879-7929, 7942-7995, 8009-8027, 8074-8085) is garbled by a paraphraser. Translated the clear meaning: "achievements" = Meilensteine, "initial point" = Ausgangswert (baseline), "exchange" = Abwägung, "slack" = Puffer, "prompt" = Benachrichtigung / Aufgabenstellung / Startsignal by context.
+7829, 7957: stray "38002-1" after the source title left out on purpose.
+7717, 7592: US clock times kept as written ("3.40 Uhr nachmittags").
+7691-7696: English answers mix "Protect..." and "Place..."; German uses "Um ... zu" for all.
+7984: English wrong answer 7986 ("whilst awaiting verification") is close to plausible; kept wrong.
+7963-7964: Cory and Reem have no stated gender in this text; worded without pronouns.

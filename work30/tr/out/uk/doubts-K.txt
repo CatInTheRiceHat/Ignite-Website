@@ -1,0 +1,4 @@
+12924: "How have I grown?" given as "Як я змінююся?" to avoid gender.
+12959, 12970, 12982, 13223: the English has a broken "($¦180 goal)" / "50" without $; the ¦ and digits are kept as they are.
+13042: "price ceiling" is not in the glossary; used "максимальна дозволена ціна (price ceiling)".
+13623: US grades B+ and D are left as they are.

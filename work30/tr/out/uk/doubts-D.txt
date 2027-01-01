@@ -1,0 +1,7 @@
+6810/6811: English numbers are garbled ("4 minutes of disruption between 5.30 and 5.39"). Written as: the 9-minute disruption runs 4 minutes past the end of work, which fits 24 min work and 6 min break.
+6795: English swaps 30 and 40 and calls total time work time. Written as planned 30, worked 40, error +10, clock 60.
+6976: English says Monday's estimate was 4 min less than observed; the table (30 and 26) shows the reverse. Written to match the table.
+6978: English does not say which preparation time is which; written as 12 without the folder, 6 with it, as in the table.
+7156, 7219, 7266: stray "38002-1" (piece of a web address) left out.
+6629: English repeats the whole of 6630 after its first question; kept.
+7211-7250: "key points" in Week 2 Lesson 4 means milestones; the glossary word is used.

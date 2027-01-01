@@ -1,0 +1,5 @@
+10804 "Good" (group H, c33c) is probably also the answer choice "Good" (a thing you buy) in the economics Kahoot (17345, 17347, 17348). If one translation serves both, "Хороший"/"Добрий" is wrong there: it must be "Товар".
+6091/6096: the source lost "An 8-ounce": Moodle turned "8-o" into a "surprise" smiley. 8 унцій restored in 6091; 6096 is the smiley's alt text ("здивування"). The picture should be removed.
+17490 "Smart" may serve both SMART and "smart or scam"; translated "Розумно (Smart)".
+5864/6509: Alex has no stated gender; masculine used.
+6196: "4 p.m." kept, (16:00) added.

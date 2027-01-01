@@ -1,0 +1,6 @@
+6795, 6809-6811: the English is garbled; translated so the sums work (30 predicted/40 active/60 total; interruption 5.30-5.39 with 4 of 9 minutes in the break). 6811 shows one "5" fewer than the English.
+6976: English says "estimated was 4 less than observed", the table shows the opposite (30 est., 26 observed); followed the table.
+6978: English swaps "with and without preparation"; followed the table (12 without, 6 with).
+6878/6880: English lists three new tasks but then compares with a familiar one; translated as written, so message counts 4, 2, 0 do not fully support it.
+7156, 7219, 7266: dropped the stray "38002-1" (piece of a broken link). 7023, 7090: the book title appears in both languages, so "35" is there twice.
+6816, 6626: English lines are fragments; kept as fragments. 6843, 7014: double numbers ("7. Lesson 4") kept.

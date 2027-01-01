@@ -1,0 +1,3 @@
+3535 "Code" is a stray answer/label in the source; translated as "Код".
+2975 etc.: the formula is "Коли ___, я відчуваю ___. Мені потрібно ___."; the feeling is a noun (незручність, роздратування, сором).
+Google Docs buttons keep English plus Ukrainian in brackets; the site's own Moodle buttons use the huba wording.
