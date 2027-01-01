@@ -76,10 +76,10 @@ function setup30() {
   Logger.log(rows.length + ' files to make');
 }
 
-function table30_(lang) { // each cell of T30 holds several languages, each after the mark U+E001
-  const s = book_().getSheetByName('T30'), n = s.getLastRow(), head = s.getRange(1, 1, 1, s.getLastColumn()).getValues()[0].map(cells30_);
+function table30_(lang) { // each cell of T30 holds several languages, each after the mark U+E001; the languages are in row 2
+  const s = book_().getSheetByName('T30'), n = s.getLastRow(), head = s.getRange(2, 1, 1, s.getLastColumn()).getValues()[0].map(cells30_);
   const c = head.findIndex(h => h.includes(lang)), i = head[c].indexOf(lang), o = {};
-  const en = s.getRange(2, 1, n - 1, 1).getValues(), to = c ? s.getRange(2, c + 1, n - 1, 1).getValues() : en;
+  const en = s.getRange(3, 1, n - 2, 1).getValues(), to = c ? s.getRange(3, c + 1, n - 2, 1).getValues() : en;
   en.forEach((r, k) => { const a = cells30_(r[0])[0] || '', b = cells30_(to[k][0])[i] || ''; if (b) o[sq30_(a)] = [a.split('¦'), b.split('¦')]; });
   Logger.log(lang + ': ' + Object.keys(o).length + ' texts');
   return o;
