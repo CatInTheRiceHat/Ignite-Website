@@ -1,0 +1,579 @@
+542	Làm bài trắc nghiệm
+543	Làm lại bài trắc nghiệm
+544	Tiếp tục lượt làm bài
+545	Xem trước bài trắc nghiệm
+546	Câu hỏi¦{1}
+547	Câu hỏi {1}
+548	Chưa trả lời
+549	Đã lưu câu trả lời
+550	Câu trả lời chưa đầy đủ
+551	Điểm tối đa {1}
+552	Điểm tối đa {1}
+553	Đạt {1} trên {2} điểm
+554	Đúng
+555	Sai
+556	Đúng một phần
+557	Đánh dấu câu hỏi
+558	Bỏ đánh dấu
+559	Điều hướng bài trắc nghiệm
+560	Kết thúc lượt làm bài ...
+561	Trang tiếp
+562	Trang trước
+563	Tóm tắt lượt làm bài
+564	Nộp tất cả và kết thúc
+565	Nộp tất cả câu trả lời và kết thúc?
+566	Sau khi nộp, bạn sẽ không thể đổi câu trả lời nữa.
+567	Quay lại lượt làm bài
+568	Kết thúc xem lại
+569	Xem lại
+570	Trạng thái
+571	Đã kết thúc
+572	Đang làm
+573	Bắt đầu lúc
+574	Thời gian làm
+575	Điểm
+576	Nhận xét
+577	Câu trả lời đúng là:
+578	Các câu trả lời đúng là:
+579	Câu trả lời của bạn đúng.
+580	Câu trả lời của bạn chưa đúng.
+581	Câu trả lời của bạn đúng một phần.
+582	Chọn một:
+583	Chọn một hoặc nhiều:
+584	Câu trả lời:
+585	Câu trả lời
+586	Đúng
+587	Sai
+588	Vui lòng chọn một câu trả lời.
+589	Vui lòng trả lời mọi phần của câu hỏi.
+590	Điểm cao nhất: {1} / {2}.
+591	Điểm cuối cùng của bạn cho bài trắc nghiệm này là {1}/{2}.
+592	Số lượt được làm: {1}
+593	Giới hạn thời gian: {1} phút
+594	Để đạt: {1}
+595	Thời gian còn lại
+596	Thêm bài nộp
+597	Sửa bài nộp
+598	Xóa bài nộp
+599	Trạng thái bài nộp
+600	Trạng thái chấm điểm
+601	Thời gian còn lại
+602	Sửa lần cuối
+603	Bình luận về bài nộp
+604	Chưa nộp bài nào
+605	Chưa có lượt nào
+606	Đã nộp để chấm điểm
+607	Chưa chấm
+608	Đã chấm
+609	Chấm ngày
+610	Người chấm
+611	Bản nháp (chưa nộp)
+612	Nộp bài tập
+613	Viết trực tiếp
+614	Nộp tệp
+615	Kích thước tệp tối đa: {1} MB, số tệp tối đa: {2}
+616	Bạn có thể kéo và thả tệp vào đây để thêm.
+617	Thêm...
+618	Chọn tệp...
+619	Thả tệp vào đây
+620	Xác nhận nộp bài
+621	Bạn có chắc muốn nộp bài để chấm điểm không? Bạn sẽ không thể thay đổi gì thêm.
+622	Điểm hiện tại
+623	Nhận xét
+624	Đánh dấu đã xong
+625	Cần làm
+626	Cần làm:
+627	Nhận điểm
+628	Nộp bài
+629	Nhận điểm đạt
+630	Đăng bài trên diễn đàn: {1}
+631	Làm hoạt động đến hết
+632	Trả lời
+633	Đăng lên diễn đàn
+634	Thêm chủ đề thảo luận
+635	Tiêu đề
+636	Tin nhắn
+637	Tệp đính kèm
+638	Tìm tin nhắn
+639	Mở
+640	Đã xảy ra lỗi
+641	Thử lại
+642	Bạn đã được ghi danh vào khóa học.
+643	Sửa {1}
+644	Chào mừng bạn, {1}
+645	Cột mốc đủ điều kiện: {1}
+646	Cấp {1}
+647	+{1} XP thường
+648	Cúp Campfire · {1}
+649	Đồng hạng {1}
+650	Các ngọn lửa của {1}
+651	Huy hiệu Campfire {1}
+652	{1} tuần
+653	{1} khóa học
+654	Ra mắt {1}
+655	Chuỗi {1} tuần
+656	{1} Ember
+657	Huy hiệu {1}
+658	{1} Embers mỗi món
+659	Xong {1} trên {2}
+660	Còn {1} việc
+661	{1} hoạt động
+662	Số lượng: {1}
+663	Bớt một: {1}
+664	Thêm một: {1}
+665	Trang {1} trên {2}
+666	Gửi bài trước {1}
+667	Bỏ phiếu trước {1}
+668	Mở {1}
+669	Đã kết thúc {1}
+670	Bỏ phiếu trong {1}
+671	Bài dự thi {1}
+672	Tiếp: {1}
+673	Bước {1} trên {2}
+674	Bước {1}: {2}
+675	Bước {1}: {2} (xong)
+676	{1} bài cần chấm
+677	{1} bài cần chấm
+678	Sol đã chấm {1}.
+679	{1} đã báo cáo:
+680	{1} đã trả lời "{2}"
+681	Bình chọn hằng tuần: {1}
+682	Đã nộp {1}
+683	Đã viết {1}
+684	Xem trước: {1}
+685	Bùm! +{1} Embers
+686	{1} tuần
+687	Bảng bên
+688	Cửa hàng
+689	Thêm
+690	Bạn không có thông báo nào
+691	Xem tất cả
+692	Có {1} cuộc trò chuyện chưa đọc
+693	AT
+694	Lịch
+695	Tệp riêng
+696	Báo cáo
+697	Tham gia một Campfire để có link mời của riêng bạn. Rủ một người bạn, cả hai cùng nhận Embers.
+698	Bạn sẽ đại diện cho đội nào?
+699	Bạn có một ý tưởng muốn thử, dù vẫn đang tìm hiểu cách làm? Forgelings là những người xây dựng của Ignite. Họ nhận thử thách, thử nghiệm và giúp nhau làm phiên bản sau tốt hơn.
+700	Vào đội Forgelings
+701	Có bao giờ bạn tra một câu hỏi rồi đọc luôn về năm câu khác? Candlelings là những bộ óc tò mò của Ignite. Họ chia sẻ khám phá, cùng nhau tìm hiểu ý tưởng và luôn có chỗ cho ai muốn nói ra suy nghĩ của mình.
+702	Vào đội Candlelings
+703	Bạn có phải là người vẫy tay gọi khi thấy ai đó không biết ngồi đâu? Lanternlings gắn kết mọi người. Họ bắt chuyện, cổ vũ nhau và giúp việc thử điều mới cùng bạn bè trở nên dễ hơn.
+704	Vào đội Lanternlings
+705	Trước: Lanternlings
+706	Tiếp: Candlelings
+707	Bạn chắc chứ?
+708	Bạn có thể đổi đội sau này.
+709	Quay lại
+710	Liên hệ hỗ trợ của trang
+711	Tóm tắt về lưu giữ dữ liệu
+712	Nhắn tin
+713	Liên hệ
+714	Số tin nhắn đã chọn:
+715	Tìm người và tin nhắn
+716	Liên hệ¦{1}
+717	Có {1} lời mời kết nối đang chờ
+718	Cài đặt
+719	Lời mời¦{1}
+720	Chưa có liên hệ nào
+721	Không có lời mời kết nối nào
+722	Đã gửi lời mời kết nối
+723	Không gian riêng
+724	Lưu tin nhắn nháp, link, ghi chú... để xem lại sau.
+725	Không thể gửi tin nhắn
+726	Bạn không có quyền gửi tin nhắn trong cuộc trò chuyện này
+727	Xóa cho tôi và mọi người khác
+728	Chặn
+729	Xóa
+730	Thêm
+731	Gửi lời mời kết nối
+732	Chấp nhận và thêm vào liên hệ
+733	Từ chối
+734	OK
+735	Có gắn sao
+736	tổng số cuộc trò chuyện
+737	Có cuộc trò chuyện chưa đọc
+738	Không có cuộc trò chuyện gắn sao
+739	Nhóm
+740	Không có cuộc trò chuyện nhóm
+741	Riêng tư
+742	Không có cuộc trò chuyện riêng
+743	Người ngoài danh sách liên hệ
+744	Tải thêm
+745	Tin nhắn
+746	Không có kết quả
+747	Quyền riêng tư
+748	Bạn có thể giới hạn ai được nhắn tin cho bạn
+749	Nhận tin nhắn từ:
+750	Chỉ người trong liên hệ của tôi
+751	Người trong liên hệ và bất kỳ ai cùng khóa học với tôi
+752	Tùy chọn thông báo
+753	Chung
+754	Nhấn Enter để gửi
+755	Xóa các tin nhắn đã chọn
+756	Bạn đã chặn người dùng này.
+757	Bỏ chặn người dùng
+758	ignite
+759	Hiện cửa sổ thông báo, không có thông báo mới
+760	Cửa sổ thông báo
+761	Bật/tắt ngăn nhắn tin
+762	Cấp {1}. {2} trên {3} XP thường để lên cấp {4}
+763	{1} trên {2} XP thường để lên cấp {3}
+764	Menu người dùng
+765	Người dùng
+766	Đóng ngăn
+767	Xem các Hearth
+768	Bỏ chọn tin nhắn
+769	Tìm
+770	Viết tin nhắn...
+771	Gần đây
+772	Mặt cười và cảm xúc
+773	Con người và cơ thể
+774	Động vật và thiên nhiên
+775	Đồ ăn và đồ uống
+776	Du lịch và địa điểm
+777	Đồ vật
+778	Ký hiệu
+779	Cờ
+780	Bật/tắt bảng emoji
+781	Chế độ chỉnh sửa
+782	Khối
+783	Bỏ qua Lịch
+784	Danh sách khóa học
+785	Sự kiện mới
+786	◀︎¦Tháng 11
+787	Tháng 1¦▶︎
+788	Thứ Hai
+789	T2
+790	Thứ Sáu
+791	T6
+792	Chủ Nhật
+793	CN
+794	Không có sự kiện, thứ Ba, {1} tháng 12
+795	Không có sự kiện, thứ Tư, {1} tháng 12
+796	Không có sự kiện, thứ Năm, {1} tháng 12
+797	Không có sự kiện, thứ Sáu, {1} tháng 12
+798	Không có sự kiện, thứ Bảy, {1} tháng 12
+799	Không có sự kiện, Chủ Nhật, {1} tháng 12
+800	Không có sự kiện, thứ Hai, {1} tháng 12
+801	Lịch đầy đủ¦Nhập hoặc xuất lịch
+802	Bỏ qua Mục đã mở gần đây
+803	Mục đã mở gần đây
+804	Mở ngăn khối
+805	Sol ở đây để giúp bạn
+806	Sol là trợ lý AI của bạn trong mọi khóa học. Hãy mở một khóa học, rồi bôi đen từ bất kỳ, Sol sẽ giải thích hoặc dịch giúp bạn.
+807	Xem hướng dẫn một phút
+808	Các khối nội dung chính
+809	Bỏ qua Tổng quan khóa học
+810	Tổng quan khóa học
+811	Bạn chưa ghi danh vào khóa học nào.
+812	Khi bạn ghi danh vào một khóa học, khóa đó sẽ hiện ở đây.
+813	Bỏ qua Dòng thời gian
+814	Dòng thời gian
+815	{1} ngày tới
+816	Tất cả
+817	Quá hạn
+818	Hạn nộp
+819	{1} tháng tới
+820	Sắp xếp theo ngày
+821	Sắp xếp theo khóa học
+822	Tìm theo loại hoặc tên hoạt động
+823	Xóa nội dung tìm kiếm
+824	Không có hoạt động nào cần làm
+825	Không có khóa học nào đang học
+826	Hiện thêm khóa học
+827	Đóng ngăn khối
+828	Tháng trước: Tháng 11
+829	Tháng sau: Tháng 1
+830	{1} ngày tới: lọc dòng thời gian theo ngày
+831	Lọc dòng thời gian theo ngày
+832	Lọc: Tất cả
+833	Lọc: Quá hạn
+834	Lọc: {1} ngày tới
+835	Lọc: {1} tháng tới
+836	Sắp xếp theo ngày: sắp xếp các mục trong dòng thời gian
+837	Sắp xếp các mục trong dòng thời gian
+838	Cách sắp xếp: theo ngày
+839	Cách sắp xếp: theo khóa học
+840	Danh mục
+841	Khung năng lực
+842	Không có khóa học nào khớp với bộ lọc đó. Hãy thử chọn Tất cả.
+843	Tự ghi danh
+844	Chọn Hearth của bạn.
+845	Điều gì khiến bạn hào hứng?
+846	Chọn một Campfire để ủng hộ khi bạn học. Khi một hoạt động cho bạn {1} XP thường, bạn giữ trọn {2} và đội của bạn nhận {3} XP đội cho Cúp tháng này.
+847	Mọi Hearth đều được vào các khóa học đủ điều kiện như nhau. Tiến độ học tập là của riêng bạn.
+848	Chọn sau
+849	Đến Khóa học của tôi
+850	Ẩn cửa sổ thông báo
+851	Đổi Embers lấy quà Ignite thật, như nhãn dán, bút và Sol nhồi bông, rồi chúng tôi gửi đến tận nhà bạn. Bạn kiếm Embers từ các quả bom và từ thứ hạng của đội trong Cúp Campfire mỗi tháng.
+852	Embers đã để dành
+853	Mồi lửa
+854	còn {1} nữa
+855	Huy hiệu cài áo Sol màu kem bóng. Gắn lên ba lô để ai cũng biết bạn là một phần của Ignite!
+856	Giấy ghi chú màu kem có Sol ngồi chơi ở góc. Dùng để nhắc việc, ghi danh sách việc cần làm hoặc vẽ linh tinh.
+857	Nhãn dán Sol cắt theo hình, viền trắng. Dán lên laptop, bình nước, sổ tay, chỗ nào cũng được.
+858	Ngọn lửa
+859	Ghim cài men cứng với đường viền vàng sáng bóng quanh từng lớp lửa của Sol.
+860	Móc treo Sol bằng acrylic trong suốt, có khóa xoay màu vàng. Móc vào chìa khóa hoặc túi để cho mọi người thấy bạn còn ngầu hơn cả trường học.
+861	Bút bấm màu hổ phách, chỗ cầm màu kem, có móc Sol tí hon đung đưa trên cài bút. Cây bút này sẽ giúp bạn được {1} điểm mọi bài kiểm tra (không bảo đảm đâu nhé).
+862	Lửa bùng
+863	Sổ tay bìa giả da màu kem có logo Ignite và dây chun màu cam. Dành cho bài ghi trên lớp, kế hoạch dự án và mọi câu hỏi cháy bỏng của bạn.
+864	Sol nhồi bông mềm mại, vừa lòng bàn tay, mắt thêu và dây xích hạt màu bạc. Mang Sol theo khắp nơi nhé.
+865	Đống lửa lớn
+866	Túi tote vải canvas màu kem, quai màu cam, có logo Ignite đầy đủ. Xách tay hoặc đeo vai đều được. Món này bạn xứng đáng có được.
+867	Embers đã để dành cho Mồi lửa
+868	Embers đã để dành cho Ngọn lửa
+869	Embers đã để dành cho Lửa bùng
+870	Embers đã để dành cho Đống lửa lớn
+871	Đặt lại trang về mặc định
+872	Trang trí Sol của bạn
+873	Hồ sơ người dùng
+874	Cấp của bạn
+875	{1} XP từ trước đến nay
+876	Còn {1} XP để lên cấp {2}
+877	Tiêu Embers ở Cửa hàng
+878	Chưa có Campfire
+879	Chọn một đội để ủng hộ
+880	Bộ sưu tập huy hiệu
+881	Huy hiệu hằng tháng
+882	Chưa đạt được
+883	Huy hiệu Campfire
+884	Thông tin người dùng
+885	Sửa hồ sơ
+886	{1}¦(Người khác trong khóa học nhìn thấy)
+887	Múi giờ
+888	Test School
+889	Phụ huynh
+890	Đường dẫn trang
+891	Hiện cửa sổ thông báo, có {1} thông báo mới
+892	Tự ghi danh với vai trò 'Học viên'
+893	Không cần mã ghi danh.
+894	Các khóa học tôi đang học
+895	Tên khóa học
+896	Sửa hồ sơ
+897	Thu gọn tất cả
+898	Mở rộng tất cả
+899	Tên
+900	Họ
+901	Địa chỉ email
+902	Ai thấy được email
+903	Mọi người nhìn thấy
+904	Người trong khóa học nhìn thấy
+905	Ảnh người dùng
+906	Ảnh người dùng
+907	Trang điểm cho Sol và dùng làm ảnh của bạn. Chọn một chiếc mũ cho Sol nhé.
+908	Ảnh hiện tại
+909	Không có
+910	Ảnh mới
+911	Kích thước tệp tối đa: {1} MB, số tệp tối đa: {2}¦- không hỗ trợ kéo và thả
+912	Loại tệp được chấp nhận:
+913	Tệp hình ảnh cần tối ưu, như huy hiệu¦.gif .jpe .jpeg .jpg .png .webp
+914	Mô tả ảnh
+915	Tên bổ sung
+916	Tên bổ sung
+917	Tên - Phiên âm
+918	Họ - Phiên âm
+919	Tên đệm
+920	Tên gọi khác
+921	Sở thích
+922	Danh sách sở thích
+923	Không bắt buộc
+924	Mã số
+925	Điện thoại
+926	Điện thoại di động
+927	Địa chỉ
+928	Trợ giúp về Ai thấy được email
+929	Trợ giúp về Mô tả
+930	Trợ giúp về Ảnh mới
+931	Trợ giúp về Đặt tệp chính
+932	Hiện thư mục với biểu tượng tệp
+933	Hiện thư mục với chi tiết tệp
+934	Hiện thư mục dạng cây tệp
+935	Trợ giúp về Danh sách sở thích
+936	Cập nhật hồ sơ
+937	Ở ô này, bạn có thể viết vài dòng về mình. Nội dung sẽ hiện trên trang hồ sơ để người khác xem.
+938	Tài khoản người dùng
+939	Đổi mật khẩu
+940	Ngôn ngữ ưu tiên
+941	Tùy chọn diễn đàn
+942	Tùy chọn trình soạn thảo
+943	Tùy chọn lịch
+944	Tùy chọn kho nội dung
+945	Tùy chọn tin nhắn
+946	Tùy chọn thông báo
+947	Blog
+948	Tùy chọn blog
+949	Blog bên ngoài
+950	Đăng ký blog bên ngoài
+951	Huy hiệu
+952	Quản lý huy hiệu
+953	Tùy chọn huy hiệu
+954	Cài đặt ba lô huy hiệu
+955	Chọn một thông báo trong danh sách bên cạnh để xem chi tiết
+956	Bỏ qua Chú giải sự kiện
+957	Chú giải sự kiện
+958	Ẩn sự kiện của trang
+959	Ẩn sự kiện của danh mục
+960	Ẩn sự kiện của khóa học
+961	Ẩn sự kiện của nhóm
+962	Ẩn sự kiện của người dùng
+963	Ẩn sự kiện khác
+964	Sự kiện sắp tới
+965	Tháng
+966	Ngày
+967	A đến hạn
+968	Thứ Bảy, {1} tháng 1, {2}, {3} PM
+969	Sự kiện của khóa học
+970	Bài tập thử {1}
+971	Nhập hoặc xuất lịch
+972	Sự kiện của hoạt động
+973	Khi nào
+974	Thứ Bảy, {1} tháng 1, {2}
+975	Loại sự kiện
+976	Tắt thông báo
+977	Tùy chọn
+978	Web
+979	Cần cấu hình
+980	Email
+981	Bài tập
+982	Thông báo về bài tập
+983	Thông báo bài tập sắp đến hạn
+984	Thông báo bài tập quá hạn
+985	Thông báo bài tập đến hạn trong {1} ngày
+986	Thông báo về nhận xét
+987	Nhắc gửi phản hồi
+988	Diễn đàn
+989	Bài đăng trên diễn đàn đã theo dõi
+990	Bản tổng hợp diễn đàn đã theo dõi
+991	Bài học
+992	Thông báo bài luận đã được chấm
+993	Bài trắc nghiệm
+994	Bài trắc nghiệm sắp mở
+995	Hệ thống
+996	Thông báo đăng nhập mới
+997	Đã hoàn thành khóa học
+998	Thay đổi nội dung khóa học
+999	Thông báo cho người nhận huy hiệu
+1000	Thông báo cho người tạo huy hiệu
+1001	Có bình luận về kế hoạch học tập
+1002	Có bình luận về năng lực
+1003	Nhận định từ các mô hình dự đoán
+1004	Thông báo lời mời kết nối
+1005	Thông báo về điểm
+1006	Lịch gửi của trình tạo báo cáo tùy chỉnh
+1007	Khóa ở chế độ bật
+1008	Tin nhắn chào mừng khi mới ghi danh khóa học
+1009	Ghi danh thủ công
+1010	Thông báo hết hạn ghi danh thủ công
+1011	Thông báo hết hạn tự ghi danh
+1012	Diễn đàn Ignite
+1013	Có người trả lời bài đăng của bạn trong Campfire
+1014	Khóa ở chế độ tắt
+1015	Chuyện gì đã xảy ra với bài đăng của bạn trong Campfire
+1016	Có nội dung trong Campfire đang chờ người lớn xem
+1017	Có chuyện nghiêm trọng trong Campfire đang chờ người lớn xem
+1018	Đăng ký Ignite
+1019	Một lượt đăng ký đã được nối với tài khoản có sẵn
+1020	Ignite Sol, người hướng dẫn AI
+1021	Cuộc trò chuyện của một học viên với Sol cần người phụ trách bảo vệ học viên xem
+1022	Sol gần chạm hoặc đã vượt ngân sách tháng
+1023	Một bài làm, bài đăng trên diễn đàn hoặc bình luận cần người thật xem
+1024	Tóm tắt hằng tuần về cách học viên dùng Sol
+1025	Sol đã xem bài của bạn và bài cần thêm một bước nữa
+1026	Bài đăng trên diễn đàn hoặc bình luận của bạn cần sửa trước khi bạn học nhìn thấy
+1027	Quyền riêng tư dữ liệu
+1028	Kết quả xử lý yêu cầu về dữ liệu
+1029	Cấu hình tin nhắn đến
+1030	Tin nhắn xác nhận tin nhắn đến là của bạn
+1031	Cảnh báo khi không xử lý được tin nhắn đến
+1032	Xác nhận tin nhắn đã được xử lý thành công
+1033	"Lịch gửi của trình tạo báo cáo tùy chỉnh" qua "Email" bị khóa ở chế độ bật
+1034	"Có người trả lời bài đăng của bạn trong Campfire" qua "Email" bị khóa ở chế độ tắt
+1035	"Chuyện gì đã xảy ra với bài đăng của bạn trong Campfire" qua "Email" bị khóa ở chế độ tắt
+1036	"Có nội dung trong Campfire đang chờ người lớn xem" qua "Email" bị khóa ở chế độ tắt
+1037	Quản lý huy hiệu
+1038	Huy hiệu của tôi
+1039	Huy hiệu của tôi từ trang web Ignite Test
+1040	Tìm theo tên
+1041	Hiện chưa có huy hiệu nào để người dùng đạt được.
+1042	Huy hiệu của tôi từ các trang web khác
+1043	Để hiện huy hiệu bên ngoài, bạn cần¦kết nối với một ba lô huy hiệu¦.
+1044	Đổi cài đặt ba lô huy hiệu
+1045	Trợ giúp về Huy hiệu của tôi từ trang web này
+1046	Xóa
+1047	Trợ giúp về Huy hiệu của tôi từ các trang web khác
+1048	Khu vực này hiện các huy hiệu từ ba lô huy hiệu bên ngoài của bạn.
+1049	Mở rộng tất cả
+1050	Thu gọn tất cả
+1051	Mở mục lục khóa học
+1052	Sửa lần cuối: thứ Tư, {1} tháng 12, {2}, {3} PM
+1053	←¦Quay lại
+1054	Tùy chọn mục lục khóa học
+1055	Đóng mục lục khóa học
+1056	Mục lục khóa học
+1057	Bước {1}: P
+1058	Bước {1}: A
+1059	Bước {1}: Q
+1060	Bước {1}: F
+1061	Bước {1}: U
+1062	Bước {1}: L
+1063	Bước {1}: B
+1064	Hạn nộp:
+1065	Chưa nộp
+1066	Còn {1} ngày {2} giờ
+1067	Bài trắc nghiệm thử {1}
+1068	Cách tính điểm: Lấy điểm cao nhất
+1069	Chưa có câu hỏi nào
+1070	Quay lại khóa học
+1071	Mở: Mở bài học
+1072	Mở trong thẻ mới. Trang này vẫn mở để bạn quay lại.
+1073	Bài học thử {1}
+1074	Bài học này chưa sẵn sàng để học.
+1075	Diễn đàn thử {1}
+1076	Tìm trong diễn đàn
+1077	Theo dõi diễn đàn
+1078	Diễn đàn này chưa có chủ đề thảo luận nào.
+1079	Trợ giúp về Tìm kiếm
+1080	Nâng cao
+1081	Để tìm đơn giản một hoặc nhiều từ ở bất kỳ đâu trong văn bản, chỉ cần gõ các từ, cách nhau bằng dấu cách. Mọi từ dài hơn hai ký tự đều được dùng để tìm.
+1082	Để tìm nâng cao, hãy bấm nút tìm kiếm mà không gõ gì vào ô tìm kiếm để mở biểu mẫu tìm kiếm nâng cao.
+1083	Bỏ qua Mục lục
+1084	Mục lục
+1085	Sách
+1086	In sách
+1087	(Mở trong cửa sổ mới)
+1088	In chương này
+1089	Sách thử {1}
+1090	Mở trong cửa sổ mới
+1091	Người tham gia
+1092	Năng lực
+1093	Tiếp: P
+1094	Bạn đã xong {1} trên {2} bước trong phần Chung.
+1095	Đọc, xem hoặc luyện tập
+1096	Bài viết
+1097	Dàn ý phần
+1098	Chọn phần Chung
+1099	Chọn hoạt động P
+1100	Đọc
+1101	Chọn hoạt động A
+1102	Làm
+1103	Hạn nộp:¦Thứ Bảy, {1} tháng 1, {2}, {3} PM
+1104	Chọn hoạt động Q
+1105	Chọn hoạt động F
+1106	Thảo luận
+1107	Chọn hoạt động U
+1108	Khám phá
+1109	URL
+1110	Chọn hoạt động L
+1111	Chọn hoạt động B
+1112	Chọn phần Phần mới
+1113	Phần mới
+1114	Bật Ignite
+1115	Làm quen ban đầu
+1116	Các Hearth
+1117	Các giai đoạn Heat cá nhân (Thử nghiệm)
+1118	Ghép sở thích với lộ trình học (JSON)
+1119	Hiện chưa lưu được thay đổi của bạn. Vui lòng thử lại.
+1120	Các Hearth của Ignite

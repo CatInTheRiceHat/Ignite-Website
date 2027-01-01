@@ -1,0 +1,223 @@
+1114	Ignite'ı etkinleştir
+1115	İlk adımlar
+1116	Yuvalar
+1117	Kişisel tur aşamaları (deneysel)
+1118	İlgi alanı ve öğrenme yolu eşleştirmesi (JSON)
+1119	Değişikliğin şu anda kaydedilemedi. Lütfen tekrar dene.
+1120	Ignite Yuvaları
+1121	Sabit Yuva kodu
+1122	Tam ad
+1123	Vurgu rengi
+1124	Amblem
+1125	Etkin
+1126	Altı haneli bir hex renk kullan, örneğin #{1}. Rengin beyaza karşı kontrastı en az {2} olmalı. Üyelik her zaman görselin yanında yazıyla da belirtilir.
+1127	Beyaza karşı kontrastı en az {1} olan bir #RRGGBB rengi seç.
+1128	Ignite ana sayfan
+1129	Sıradaki kıvılcımını bul
+1130	Kursların
+1131	Başlarken
+1132	Ignite'a başlarken
+1133	Başlangıç adımları
+1134	Birkaç hızlı seçim, deneyebileceğin işe yarar bir beceri bulmana yardım eder. Şimdi atlayabilir, sonra devam edebilir veya ilgi alanlarını istediğin zaman değiştirebilirsin.
+1135	En fazla üç tane seç veya yalnızca “Hâlâ karar vermeye çalışıyorum” seçeneğini işaretle. Bu seçimler seni kurslara kaydetmez.
+1136	Hâlâ karar vermeye çalışıyorum.
+1137	En fazla üç ilgi alanı seç veya yalnızca “Hâlâ karar vermeye çalışıyorum” seçeneğini işaretle.
+1138	Şimdilik hedef yok
+1139	Şimdilik atla
+1140	Başlangıç yolunu sonra seç
+1141	Şu anda sana uyan bir başlangıç yolu yok. Kurs kataloğunu keşfet veya ilgi alanlarını güncelle. Kurslara erişimin değişmedi.
+1142	Etkinliği aç
+1143	Kursu aç
+1144	Kayıt seçeneklerini gör
+1145	Seçimlerin kaydedildi. Hazır olduğunda öğrenmeye başla. Yuva üyeliği ve rozetler bir sonraki adımını asla engellemez.
+1146	Şu anda sana açık bir başlangıç görevi yok. Bir yöneticinin, tamamlama kuralları olan uygun bir etkinlik ayarlaması gerekiyor. Şimdi sana açık olan başlangıç yolunu kullanabilir veya kurs kataloğunu keşfedebilirsin.
+1147	İlk görevime başla
+1148	Ignite ana sayfasına git
+1149	İlgi alanlarımı düzenle
+1150	İlgi alanlarımı kaydet
+1151	Yardım ve arayüz turu
+1152	Yuva davetin
+1153	Yuva, insanların birbirini desteklediği ve ait hissettiği bir öğrenme topluluğudur. Her Yuva, uygun konulara aynı şekilde erişir. İlgi alanların, kursların, rozetlerin ve ilerlemen sana ait kalır. Şimdi bir Yuva seçebilir veya sonra seçebilirsin.
+1154	Yuvalarla tanış
+1155	Yuva davetin şu anda açık değil veya zaten bir Yuvan var. Öğrenmeye devam et ve istediğin zaman Ignite ana sayfasına bak.
+1156	Öğrenciler bir Yuvaya ne zaman davet edilsin
+1157	Başlangıç görevleri ve öneri sonuçları (JSON)
+1158	Ignite'ta yolunu bul
+1159	Başlarken bölümü her adımı kaydeder. Gözden geçirmek için Geri'yi, çıkmak için Şimdilik atla'yı, seçimlerini sonra değiştirmek için Ignite ana sayfasındaki İlgi alanlarımı düzenle'yi kullan.
+1160	Yuva davetin, hazır olduğunda Ignite ana sayfasında görünür. Sonra seç dersen öğrenme açık kalır ve geri dönebilmen için bir bağlantı bırakılır.
+1161	Bu başlangıç yolu artık açık değil. Açık olan başka bir yol seç veya kurs kataloğuna geç.
+1162	Etkin bir Yuva seç. Bu sayfa açıldıktan sonra değişmiş olabilir.
+1163	Yuva seçimin kaydedildi. Kendi hızında öğrenmeye devam et.
+1164	Yuva merkezin
+1165	Maskot görseli onay bekliyor
+1166	Kısa ad
+1167	Kişilik daveti
+1168	Onaylı hazır maskot
+1169	Yalnızca onaylı PNG, JPEG veya WebP görselleri kullan; en fazla {1} MB ve {2} × {3} piksel. Yüklenen görseller hazır seçimlerin yerine geçer; hazır seçimi kullanmak için yüklemeyi kaldır. Sol kompakt ve tamamen ağızsız kalmalı, gözleri değişmemeli, kolları ve bacakları minicik ve küt olmalı. Burun, kaş, parmak, uzun kol veya bacak ya da değiştirilmiş yüz ifadesi olmasın. Dört Sol çeşidi mi yoksa ayrı yoldaşlar mı olacağına henüz karar verilmedi.
+1170	Geçerli tek bir PNG, JPEG veya WebP resmi kullan; en fazla {1} MB ve {2} × {3} piksel.
+1171	Açıklamalar ve kişilik metni en fazla {1} karakter olmalı.
+1172	Önerilen Yuva kimliklerini incele
+1173	Yuvaların ortak görevleri
+1174	Görev dönemi oluştur
+1175	Devre dışı bırak
+1176	Başlamış dönem — ayarlar kilitli
+1177	Görev adı
+1178	Geçerli ve tek anlamlı bir YYYY-MM-DD HH:MM tarihi ve bir IANA saat dilimi kullan. Yaz saati geçişinde tekrarlanan veya var olmayan saatlerden kaçın.
+1179	Her satıra benzersiz bir course-module ID:complete veya course-module ID:pass yaz.
+1180	Görev kaydedilemedi. Tamamlama ayarlarını, dönem sınırlarını, çakışmaları, hedefi ve listelenen etkinlik kimliklerini kontrol et.
+1181	Campfire rozet sunumu (JSON)
+1182	Öne çıkan rozetler
+1183	Öne çıkarılacak rozetler
+1184	En fazla üç rozet seç veya hiçbirini öne çıkarmamak için seçimi temizle. Birden fazla seçenek seçmek için Ctrl (Windows) veya Command (Mac) tuşunu ok tuşları ve boşluk tuşuyla birlikte kullan. Yalnızca sahip olduğun ve kullanılabilir olan rozetler kaydedilebilir.
+1185	Sahip olduğun ve kullanılabilir olan en fazla üç farklı rozet seç. Bir rozet kullanımdan kalkmış olabilir; güncel seçenekleri görmek için bu sayfayı yenile.
+1186	Henüz öne çıkarabileceğin, kazanılmış bir rozet yok. Koleksiyonunu oluştururken kursların açık kalır.
+1187	Bu kursta devam et
+1188	Campfire'a dön
+1189	Bu koleksiyon parçası sana açık değil. Şu anki koleksiyonunu görmek için Campfire'a dön.
+1190	Ignite öğrenci paneli
+1191	Sırada
+1192	Kursu ve koşulları aç
+1193	Bu kursta tamamlama takibi olan etkinlik bulunmadığı için ilerleme gösterilemiyor.
+1194	Bu kurstaki rolün öğrenci olarak takip edilmediği için ilerleme gösterilemiyor.
+1195	Tamamlama takibi kapalı. İlerleme gösterilemiyor; açık olan etkinlikleri yine de açabilirsin.
+1196	Sonraki etkinlik henüz açık değil. Koşullarına bakmak için kursu aç. Bu adımı atlamak için daha sonraki etkinlikler kullanılmaz.
+1197	Sayıldı
+1198	Henüz sayılmadı
+1199	Görevler
+1200	Sunum; asıl notları, denemeleri, tamamlamayı veya rozetleri asla değiştirmez. Bu kurstaki, asıl tamamlama özelliği açık olan var olan etkinlikleri eşleştir. Etkinlik eşleştirmeleri kaydedildikten sonra değiştirilemez; eşleştirmesini yenilemek için bir görevi devre dışı bırak. Değerlendirme yanıtlarını ve geri bildirimleri, yayınlama ve inceleme kurallarının geçerli olduğu asıl etkinlikte tut. Buraya genel öğretim önerileri yaz, gizli değerlendirme çözümlerini yazma.
+1201	Bu adım henüz açık değil. Koşullarına bakmak için kursu aç.
+1202	Ayarlanan etkinlik kurallarına göre tamamlandı
+1203	Henüz tamamlanmadı
+1204	Notlandırılmış geri bildirim hazır
+1205	Teslim edildi — geri bildirim bekleniyor
+1206	Taslak — teslim edilmedi
+1207	Asıl kurs rozetlerini ayarla
+1208	Bu etkinlik veya öğrenci rolü için tamamlama takibi yapılamıyor. Kaydedilmiş çalışman olduğu gibi duruyor; kursta her zamanki gibi gezinebilirsin.
+1209	Uygun etkinlik başına Normal XP
+1210	Notsuz etkinlik başına Normal XP
+1211	Okumalardan bir ayda en fazla XP
+1212	Seviye başına Normal XP
+1213	Bu inceleme açıldıktan sonra sonuç değişti. Son sıralamaya bakmak için düzeltmeler sayfasını yenile.
+1214	ilk Takım XP'sine kadar
+1215	bir takım {1} üstüne çıkana kadar
+1216	Üç takımdan birine katıl; bitirdiğin etkinlikler onun ateşini yakmaya yardım eder.
+1217	Kimler için
+1218	Konu
+1219	Kursu gör
+1220	Aylık fitil ve Embers
+1221	Aylık fitil uzunluğu (XP)
+1222	Büyük bombanın takıma katkısı (XP)
+1223	Henüz seri yok
+1224	Serini korumak için pazar gününe kadar bir quiz geç
+1225	Seri başlatmak için bu hafta bir quiz geç
+1226	Altın
+1227	Ember birikti
+1228	Bunun için yeterince Embers'ın var!
+1229	Bunlardan biri için yeterince Embers'ın var!
+1230	Ignite'ı öğrenci gibi gör
+1231	Kendi hesabını bir öğrencinin yerine koy, sonra onun ne gördüğünü görmek için Campfire'ı veya ana sayfayı aç. Bu, hesabının hangi Campfire'da olduğunu gerçekten değiştirir; başka kimsenin hesabına dokunulmaz. Daha önce kazandığın XP, onu kazandığın takımda kalır.
+1232	Hesabının Campfire'ı yok, bu yüzden Campfire takım seçme ekranını gösteriyor.
+1233	Şimdi açık:
+1234	Ignite ayarlarında Yuvalar kapalı, bu yüzden değiştirilecek bir Campfire yok.
+1235	Ana sayfadaki fitil
+1236	Hesabın bu ay biraz XP kazanmış gibi yap ve ana sayfada fitilin yanışını izle. Bu yalnızca bir oyundur, yalnızca senin içindir ve çıkış yapana kadar sürer: XP kaydedilmez, takım puanı değişmez ve başka kimse görmez. Mağaza, o kadar XP ile birikmiş olacak Embers'ı gösterir.
+1237	Yanma başlangıcı
+1238	bitiş
+1239	XP
+1240	Ana sayfada oynat
+1241	Gerçek XP'me dön
+1242	Aylık fitil Ignite ayarlarında kapalı.
+1243	Ana sayfadaki kurs yolları
+1244	Kurs tamamlandı
+1245	Son açılan
+1246	Başla
+1247	Dersi aç
+1248	Kaldığın yerden devam et
+1249	Kursu gözden geçir
+1250	Buradasın
+1251	Buradaydın
+1252	{1} etkinlik
+1253	Burada henüz bir şey yok
+1254	Henüz açık değil
+1255	İlk kıvılcımın burada başlıyor
+1256	İlk kursunu ekle
+1257	Nereden başlayacağından emin değil misin? Kursları keşfet ve merakını uyandıran bir şey bul.
+1258	Campfire'ın
+1259	Henüz Campfire rozeti yok.
+1260	Kursları düzenle
+1261	Not:
+1262	Henüz not yok
+1263	Sertifikalar
+1264	Sertifikayı al
+1265	Bütün etkinlikler bitip notlandırıldığında ve final notun {1}% veya daha yüksek olduğunda sertifikanı alabilirsin.
+1266	Tamamlama Sertifikası
+1267	Mağaza'da ödüle çevirme
+1268	En küçük Mağaza paketi
+1269	Mağaza paketleri arasındaki gün sayısı
+1270	Mağaza siparişleri
+1271	Kaç tane?
+1272	Ödüllerini seç, sonra hepsi için Embers'ını tek seferde kullan.
+1273	Bu, biriktirdiğinden daha fazla Embers ediyor. Bir şey çıkar.
+1274	Bu paket postalandıktan sonra bir sonraki paketini doldurabilirsin.
+1275	Öğrenci gibi görme sayfasında XP'n varmış gibi yapıyorsun, bu yüzden gerçek XP'ne dönene kadar ödül alamazsın.
+1276	Lütfen burayı doldur.
+1277	Bu kutuyu bir ebeveyn veya vasinin işaretlemesi gerekiyor.
+1278	Görevliler: {1} paket postalanmayı bekliyor
+1279	Gönderildi olarak işaretlendi. Adres silindi.
+1280	İptal edildi. Öğrenci Embers'ını geri aldı ve adres silindi.
+1281	Silinmiş hesap
+1282	Ignite yarışmalarında akranlarınla yarış ve Meşaleci olmanın gururunu kazan.
+1283	Açık yarışmalar
+1284	Şu anda yarışma yok. Yakında tekrar bak!
+1285	Önceki yarışmalar
+1286	Sonraki yarışmalar
+1287	Geçmiş yarışmalar
+1288	Oy ver
+1289	Şimdi açık
+1290	Katıldın!
+1291	Oy verdin!
+1292	Oyunu ver
+1293	Oyumu gör
+1294	Yarışmayı gör
+1295	Daha fazla göster
+1296	Daha az göster
+1297	Yeni yarışma iğnele
+1298	Oylama başlat
+1299	Yarışmayı düzenle
+1300	Yarışman panoda.
+1301	Yarışma kaydedildi.
+1302	Bu yarışmanın kazananları belli, bu yüzden artık değiştirilemez.
+1303	Bu resim açılamıyor. JPG veya PNG dene.
+1304	{1} ile {2} arasında bir sayı seç.
+1305	Henüz bitmemiş bir gün seç.
+1306	Alev Salonu
+1307	İşte daha önce yarışmaları kazanan kişiler ve eserler.
+1308	Henüz Meşaleci yok. İlki sen olabilirsin!
+1309	Meşaleci
+1310	Gizli bir Meşaleci
+1311	Gizli bir kazanan
+1312	Kazananları seç
+1313	Kazananları değiştir
+1314	Bu yarışmaya kimse katılım göndermedi.
+1315	Derece ver
+1316	Bu öğrenci için medya sorusuna evet denmemiş, bu yüzden duvarda adı veya eseri gösterilmez.
+1317	Bu katılımda resim veya yazı yok, bu yüzden duvarda onun yerine Sol gösterilir.
+1318	Tek oy hakkın var ve onu değiştiremezsin, o yüzden iyi düşünerek seç.
+1319	Katılımlar geldi! Favorini seç.
+1320	Katılımlar geldi! Ekibimiz hepsine baktıktan sonra oylama açılır.
+1321	Oylama kapandı. Sırada kazananlar var!
+1322	Oylama yakında açılıyor
+1323	Kazananlar yakında
+1324	Katılımın
+1325	Oyun
+1326	Oyun kaydedildi!
+1327	Bu yarışmada zaten oy verdin.
+1328	Bunun için oylama şu anda açık değil.
+1329	Katılım oylamaya açıldı.
+1330	Katılım kaldırıldı ve aldığı oylar silindi.
+1331	Sade kurs sayfaları
+1332	Son adım
+1333	Kursuna dön
+1334	Ne yapacağını oku, sonra bağlantını veya dosyalarını ekle.
+1335	Ne yapacağını oku, sonra yanıtını yaz.
+1336	Ne yapacağını oku, sonra dosyalarını ekle.

@@ -1,0 +1,541 @@
+1	Chuyển đến nội dung chính
+2	Tìm ngọn lửa của bạn. Rèn kỹ năng cho cả đời.
+3	Chắc đã có người hỏi bạn lớn lên muốn làm gì. Nhưng muốn hình dung tương lai, trước hết bạn cần hiểu chính mình.
+4	Ignite là nơi để bạn khám phá điều mình thích và tiến bộ nhờ luyện tập. Cùng xem điều gì khiến bạn hào hứng nhé.
+5	Chào mừng bạn trở lại
+6	Đăng nhập Ignite Learning
+7	Đăng nhập bằng Google
+8	Đăng nhập bằng Microsoft
+9	HOẶC
+10	Tên đăng nhập hoặc email
+11	Mật khẩu
+12	Quên mật khẩu?
+13	Đăng nhập
+14	Đăng ký
+15	Thông báo về cookie
+16	Bạn chưa đăng nhập.
+17	Chính sách
+18	Vận hành bởi¦Moodle
+19	Ignite Learning
+20	Nhập tên đăng nhập hoặc email
+21	Nhập mật khẩu
+22	Hiện chân trang
+23	Đặt lại mật khẩu
+24	Để đặt lại mật khẩu, hãy gửi tên đăng nhập hoặc địa chỉ email của bạn bên dưới. Nếu tìm thấy bạn trong cơ sở dữ liệu, chúng tôi sẽ gửi email đến địa chỉ của bạn, kèm hướng dẫn để bạn đăng nhập lại.
+25	Tìm theo tên đăng nhập
+26	Tên đăng nhập
+27	hoặc
+28	Tìm theo địa chỉ email
+29	Địa chỉ email
+30	Ignite
+31	Trước khi tiếp tục, bạn cần xác nhận tất cả các chính sách này.
+32	Đóng thông báo này
+33	Vui lòng đồng ý với các chính sách sau:
+34	Tôi đồng ý cư xử tử tế, giữ kín thông tin riêng của mình, chỉ trò chuyện trên Ignite, lên tiếng nếu thấy có điều không ổn và tự làm bài của mình.
+35	Vui lòng xem bản đầy đủ của¦Thỏa thuận an toàn cho học viên¦nếu bạn muốn đọc lại nội dung.
+36	Tôi đồng ý với Thỏa thuận¦an toàn cho học viên.
+37	Thông báo về Sol, người hướng dẫn AI
+38	Tôi hiểu Sol là AI, không phải người. Sol có thể mắc lỗi, các cuộc trò chuyện của tôi với Sol được lưu lại, và Sol không phải là dịch vụ khẩn cấp.
+39	Vui lòng xem bản đầy đủ của¦Thông báo về Sol, người hướng dẫn AI¦nếu bạn muốn đọc lại nội dung.
+40	Tôi đồng ý với Thông báo về Sol,¦người hướng dẫn AI.
+41	Tôi hiểu Ignite thu thập thông tin gì, vì sao, và cách yêu cầu xóa thông tin đó.
+42	Vui lòng xem bản đầy đủ của¦Thông báo về quyền riêng tư¦nếu bạn muốn đọc lại nội dung.
+43	Tôi đồng ý với Thông báo về¦quyền riêng tư.
+44	Vui lòng xem bản đầy đủ của¦Giấy cho phép của phụ huynh hoặc người giám hộ¦nếu bạn muốn đọc lại nội dung.
+45	Tôi đồng ý với Giấy cho phép của phụ huynh¦hoặc người giám hộ.
+46	Bắt buộc
+47	Điều hướng trang
+48	### Thỏa thuận an toàn cho học viên¦----¦### Thông báo về Sol, người hướng dẫn AI¦----¦### Thông báo về quyền riêng tư¦----¦### Giấy cho phép của phụ huynh hoặc người giám hộ¦----
+49	Chúng tôi dùng thông tin này để tổ chức các khóa học của bạn, gửi nhận xét, liên hệ với phụ huynh hoặc người giám hộ khi cần, giữ an toàn cho học viên và cải thiện Ignite. Báo cáo hằng năm của chúng tôi chỉ dùng số liệu tổng, chẳng hạn như số trường và số quốc gia.
+50	Chính sách của Ignite
+51	Tên
+52	Loại
+53	Sự đồng ý của người dùng
+54	Chính sách trang web
+55	Người dùng đã xác thực
+56	Chính sách về bên thứ ba
+57	Chính sách quyền riêng tư
+58	Chính sách khác
+59	Tóm tắt
+60	Toàn văn chính sách
+61	Về đầu trang
+62	Tạo tài khoản
+63	Đăng ký bằng Google
+64	Đăng ký bằng Microsoft
+65	Tên
+66	Họ
+67	Email (nhập lại)
+68	Mật khẩu phải có ít nhất {1} ký tự, ít nhất {2} chữ số, ít nhất {3} chữ thường, ít nhất {4} chữ hoa
+69	Ít nhất {1} ký tự
+70	Ít nhất {1} chữ số
+71	Ít nhất {1} chữ thường
+72	Ít nhất {1} chữ hoa
+73	Xác nhận mật khẩu
+74	Thành phố/thị trấn
+75	Quốc gia
+76	Lớp
+77	Chọn...
+78	Mẫu giáo
+79	Lớp {1}
+80	Lớp {1}
+81	Lớp {1}
+82	Lớp {1}
+83	Đại học năm nhất
+84	Đại học năm hai
+85	Đại học năm ba
+86	Đại học năm cuối
+87	Đại học năm {1} trở lên
+88	Học viên cao học
+89	Nghiên cứu sinh tiến sĩ
+90	Trường nghề
+91	Tạm nghỉ một năm hoặc không đi học
+92	Trường
+93	Phụ huynh hoặc người giám hộ
+94	Chúng tôi cần thông tin này với mọi học viên chưa học đại học hoặc chưa phải người lớn.
+95	Họ tên đầy đủ của phụ huynh hoặc người giám hộ
+96	Vui lòng nhập tên phụ huynh hoặc người giám hộ.
+97	Quan hệ với học viên
+98	Mẹ
+99	Cha
+100	Người giám hộ hợp pháp
+101	Vui lòng chọn một mục.
+102	Email của phụ huynh hoặc người giám hộ
+103	Vui lòng nhập email của phụ huynh hoặc người giám hộ.
+104	Số điện thoại của phụ huynh hoặc người giám hộ (không bắt buộc)
+105	Ignite có được dùng ảnh chụp màn hình, bản ghi hình hoặc bài làm của học viên (không kèm họ) trong bản tin, trên trang web hoặc trên mạng xã hội của chúng tôi không?
+106	Có, tôi cho phép
+107	Không, tôi không cho phép
+108	Bạn biết đến chúng tôi qua đâu? (không bắt buộc)
+109	Trường học hoặc giáo viên
+110	Bạn bè hoặc gia đình
+111	Mạng xã hội
+112	Tìm kiếm trên mạng
+113	Quảng cáo trên mạng
+114	Tổ chức cộng đồng
+115	Ai đã giới thiệu bạn? (không bắt buộc)
+116	Các mục khác
+117	Câu hỏi bảo mật
+118	Đăng nhập
+119	Bạn chưa đăng nhập. (¦Đăng nhập¦)
+120	Hiện mật khẩu
+121	Nếu không có, hãy ghi là học tại nhà hoặc không đi học
+122	Thu gọn
+123	Mở rộng
+124	Trợ giúp
+125	Trợ giúp về reCAPTCHA
+126	reCAPTCHA
+127	Mục bắt buộc
+128	Thử thách reCAPTCHA hết hạn sau hai phút
+129	Thiếu tên
+130	Thiếu họ
+131	Thiếu tên đăng nhập
+132	Thiếu địa chỉ email
+133	Thiếu mật khẩu
+134	Chưa vượt qua thử thách reCAPTCHA, hãy thử lại.
+135	Thiếu lý do
+136	Địa chỉ email không hợp lệ
+137	Tên đăng nhập chỉ được chứa chữ thường và chữ số, dấu gạch dưới (_), dấu gạch nối (-), dấu chấm (.) hoặc ký hiệu a còng (@).
+138	Chỉ được dùng chữ thường
+139	Tên đăng nhập này đã có người dùng, hãy chọn tên khác
+140	Địa chỉ email này đã được đăng ký.
+141	Lấy lại tên đăng nhập hoặc mật khẩu đã quên
+142	Chọn quốc gia
+143	Hủy
+144	Tiếp tục
+145	Đăng xuất
+146	Tạo tài khoản mới
+147	Tạo tài khoản mới của tôi
+148	Bạn quên tên đăng nhập hoặc mật khẩu?
+149	Tìm kiếm
+150	Đặt mật khẩu
+151	Vui lòng nhập mật khẩu mới bên dưới, rồi lưu thay đổi.
+152	Mật khẩu mới
+153	Mật khẩu của bạn đã được đặt.
+154	Xác nhận tài khoản
+155	Đã gửi email xác nhận
+156	Đăng ký của bạn đã được xác nhận
+157	Đăng ký này đã được xác nhận trước đó
+158	Cảm ơn bạn
+159	Gửi lại email xác nhận
+160	Lưu thay đổi
+161	Có
+162	Không
+163	Chọn
+164	Đăng nhập vào trang
+165	Trang chủ
+166	Bảng điều khiển
+167	Khóa học của tôi
+168	Khóa học
+169	Hồ sơ
+170	Điểm
+171	Tùy chọn
+172	thêm
+173	Đang tải
+174	Lỗi
+175	Trang chủ của trang web
+176	Thông báo
+177	Quay lại
+178	Tiếp
+179	Trước
+180	Lưu
+181	Nộp
+182	Sửa
+183	Xóa
+184	Hôm nay
+185	Khóa học
+186	Hoạt động
+187	Hoạt động
+188	Mô tả
+189	Bấm vào đây để vào khóa học
+190	Không có khóa học nào
+191	Các khóa học hiện có
+192	Tìm khóa học
+193	Đánh dấu tất cả là đã đọc
+194	Đặt lại
+195	Hiện
+196	Ẩn
+197	Xem
+198	Hoàn thành
+199	Đã hoàn thành
+200	Phiên đăng nhập của bạn đã hết hạn. Vui lòng đăng nhập lại.
+201	Đã xảy ra lỗi máy chủ ảnh hưởng đến phiên đăng nhập của bạn. Vui lòng đăng nhập lại hoặc khởi động lại trình duyệt.
+202	Phiên đã hết hạn
+203	Chưa đúng. Vui lòng thử lại.
+204	CAPTCHA giúp ngăn các chương trình tự động phá hoại. Hãy làm theo hướng dẫn để xác minh bạn là người thật. Bạn có thể cần đánh dấu vào một ô, nhập các ký tự trong một hình, hoặc chọn trong một bộ hình. Nếu không chắc các hình đó là gì, bạn có thể thử lấy CAPTCHA khác hoặc CAPTCHA âm thanh.
+205	Lỗi khi cập nhật mật khẩu, mật khẩu chưa được đổi
+206	Bạn phải điền vào ô này.
+207	Bạn phải nhập địa chỉ email hợp lệ vào đây.
+208	Bảo mật
+209	Sửa mật khẩu
+210	Đồng ý
+211	Văn bản chính sách
+212	Nếu có câu hỏi về các chính sách, vui lòng liên hệ người phụ trách quyền riêng tư.
+213	Bản nháp
+214	Ghi chú
+215	Các cách ghi danh
+216	Ghi danh tôi vào khóa học này
+217	Bạn không thể tự ghi danh vào khóa học này.
+218	Ghi danh cho tôi
+219	Ngày bắt đầu
+220	Tài khoản này đang chờ xác nhận qua email.
+221	Liên kết các tài khoản của bạn
+222	Không nhận được thông tin người dùng. Dịch vụ OAuth {1} có thể đã được cấu hình sai.
+223	Thông tin người dùng nhận được không có tên đăng nhập và địa chỉ email. Dịch vụ OAuth {1} có thể đã được cấu hình sai.
+224	Xác thực không thành công.
+225	Không tìm thấy tài khoản nào có địa chỉ email của bạn.
+226	Trên trang này đã có người dùng với tên đăng nhập này. Nếu đây là tài khoản của bạn, hãy đăng nhập bằng tên đăng nhập và mật khẩu, rồi thêm nó làm tài khoản liên kết trong trang tùy chọn của bạn.
+227	Đã xác thực người dùng với nhà cung cấp.
+228	Đánh dấu hoàn thành
+229	Xong
+230	Nếu bạn đã nhập đúng tên đăng nhập hoặc địa chỉ email duy nhất, một email sẽ được gửi cho bạn.
+231	Email có hướng dẫn đơn giản để xác nhận và hoàn tất việc đổi mật khẩu này. Nếu vẫn gặp khó khăn, vui lòng liên hệ quản trị viên trang web.
+232	Thông tin bạn nhập không khớp với tài khoản nào hiện có.
+233	Vui lòng kiểm tra thông tin bạn đã nhập, rồi thử lại. Nếu vẫn gặp khó khăn, vui lòng liên hệ quản trị viên trang web.
+234	Một email sẽ được gửi đến địa chỉ của bạn:¦{1}
+235	Một email đã được gửi đến địa chỉ của bạn:¦{1}¦.¦Email có hướng dẫn đơn giản để xác nhận và hoàn tất việc đổi mật khẩu này. Nếu vẫn gặp khó khăn, hãy liên hệ quản trị viên trang web.
+236	Email có hướng dẫn đơn giản để bạn hoàn tất đăng ký.
+237	Nếu vẫn gặp khó khăn, hãy liên hệ quản trị viên trang web.
+238	Hoàn tất tài khoản của bạn
+239	Chúng tôi đã thêm vài câu hỏi vào phần đăng ký sau khi bạn tạo tài khoản. Vui lòng trả lời để tiếp tục.
+240	Bước cuối rồi! Trả lời nhanh mấy câu này là bạn vào được ngay.
+241	Chúng tôi đã đổi danh sách lớp, nên bạn vui lòng chọn lại lớp của mình nhé.
+242	Câu hỏi nào cũng cần có câu trả lời.
+243	Ignite có được chia sẻ bài làm của bạn không?
+244	Ignite có được chia sẻ bài làm của bạn không?¦Bài làm, ảnh chụp màn hình và bản ghi hình (không kèm họ) trong bản tin, trên trang web và trên mạng xã hội của chúng tôi.
+245	Bài làm, ảnh chụp màn hình và bản ghi hình (không kèm họ) trong bản tin, trên trang web và trên mạng xã hội của chúng tôi.
+246	Lưu và tiếp tục
+247	Vui lòng kiểm tra lại địa chỉ email này.
+248	Email này trùng với email của học viên. Vui lòng nhập email khác.
+249	Ghi học tại nhà hoặc không có cũng được
+250	Đánh dấu vào ô này để tiếp tục.
+251	Kiểm tra email của bạn
+252	Chúng tôi đã gửi một đường link đến¦{1}¦. Hãy mở link để tạo xong tài khoản.
+253	Không thấy email? Hãy xem trong thư mục thư rác, hoặc viết cho¦{1}¦.
+254	Quay lại đăng nhập
+255	Bạn mới đến đây? Hãy tạo tài khoản trước.
+256	Chưa thực hiện được. Vui lòng chọn lại Google hoặc Microsoft.
+257	Có nhiều tài khoản dùng địa chỉ email này. Vui lòng đăng nhập bằng tên đăng nhập và mật khẩu của riêng bạn.
+258	Tài khoản của bạn đã sẵn sàng
+259	Hai mật khẩu này không khớp
+260	Không bắt buộc với sinh viên đại học.
+261	Trang này không có ở đây.
+262	Có thể link đã cũ, hoặc trang đã được chuyển đi. Bạn có thể về trang chủ từ đây.
+263	Về trang chủ
+264	Đã xảy ra lỗi
+265	Khóa học này chưa mở. Bạn quay lại sau nhé!
+266	Ghi danh ngay
+267	Sắp ra mắt
+268	Chương trình
+269	Sol
+270	Tài nguyên
+271	Cuộc thi
+272	Campfire
+273	Quyên góp
+274	Giới thiệu
+275	Kỷ lục
+276	Người ủng hộ
+277	Hơn {1} học viên đã đăng ký và hơn {2} bạn đang hoàn tất đăng ký.¦Learning Hub đã mở!¦Tham gia ngay!
+278	Tháng 1, {1}
+279	Tháng 6, {1}
+280	Tháng 12, {1}
+281	+{1} điểm
+282	Dưới {1}%
+283	Xem
+284	Learning Hub
+285	Trang chủ Ignite
+286	Đồng sáng lập¦,
+287	Trường cấp 3, khóa {1}
+288	Giao tiếp và nói trước đám đông
+289	Tác động xã hội và phát triển dự án
+290	Người soạn khóa học
+291	Các mối quan hệ, ranh giới và kỹ năng giao tiếp
+292	Nhập môn kinh tế học và hiểu biết tài chính
+293	Lãnh đạo, làm việc nhóm và giải quyết xung đột
+294	An ninh mạng, an toàn trực tuyến và hiểu biết truyền thông
+295	Khám phá nghề nghiệp và lên lộ trình
+296	Cơ bản về thiết kế {1}D và CAD
+297	Khả năng phục hồi và xử lý căng thẳng
+298	Đại học, khóa {1}
+299	Hiểu biết công dân và hành động vì cộng đồng
+300	Làm trò chơi (Scratch)
+301	Nhập môn khoa học máy tính (Python)
+302	Nhập môn vật lý và thiên văn học
+303	Khởi nghiệp và xây dựng doanh nghiệp
+304	Hiểu biết về AI
+305	Chuẩn bị cho tình huống khẩn cấp và an toàn
+306	Năng suất, quản lý thời gian và sắp xếp công việc
+307	Nhập môn thị trường chứng khoán và đầu tư
+308	Marketing, xây dựng thương hiệu và thiết kế số
+309	Nghiên cứu khoa học
+310	Thực tập sinh
+311	Rèn¦kỹ năng¦cho¦cả đời.
+312	Khám phá khóa học
+313	Tôi
+314	Kết quả mùa hè {1}
+315	Học viên
+316	Tuần
+317	Người hướng dẫn
+318	Gặp gỡ đội ngũ
+319	Theo sát phía sau:¦Nhập môn kinh tế học và hiểu biết tài chính
+320	Trực tiếp, mùa hè {1}
+321	Sáu khóa học đang mở. Sáu khóa nữa mở ngày {1} tháng 1.
+322	Đang mở¦·¦Học theo giờ của bạn
+323	Tự học¦·¦Tùy khóa học
+324	Sáu khóa học đầu tiên kéo dài sáu tuần mỗi khóa, khoảng {1} đến {2} giờ mỗi tuần. Các khóa khác có thể ngắn hoặc dài hơn.
+325	Học các bài hằng tuần, luyện tập, làm bài trắc nghiệm và bài thực hành. Dùng nhận xét để sửa bài và từng bước hoàn thành dự án cuối khóa.
+326	Mùa hè {1}¦·¦Học cùng lúc
+327	Trực tiếp¦·¦Hai tuần
+328	Năm buổi mỗi tuần, mỗi buổi {1} phút, từ thứ Hai đến thứ Sáu, cộng thêm một ít bài làm ngoài giờ học.
+329	Cùng nhau học qua các buổi trực tiếp, luyện tập có hướng dẫn, thảo luận và bài thực hành để từng bước hoàn thành dự án cuối khóa.
+330	Đặt mục tiêu, lên kế hoạch cho tuần và vượt qua những điều gây xao nhãng bằng một cách làm hợp với bạn.
+331	Đặt giới hạn, đọc tín hiệu giao tiếp và xử lý áp lực bạn bè. Cuối khóa, bạn có cẩm nang tình bạn của riêng mình.
+332	Kiếm tiền, lập ngân sách, tiết kiệm và mua sắm thông minh. Cuối khóa, bạn có kế hoạch tiền bạc của riêng mình.
+333	Tìm hiểu một nhóm đối tượng, thiết kế một thương hiệu và lên kế hoạch ra mắt.
+334	Học cách thị trường hoạt động và rủi ro nghĩa là gì, chỉ dùng tiền giả định.
+335	Giúp một nhóm làm việc tốt cùng nhau, kể cả khi mọi người bất đồng. Cuối khóa, bạn lên kế hoạch cho câu lạc bộ của riêng mình.
+336	Sáu khóa nữa mở ngày {1} tháng 1
+337	Lớp học trực tiếp mùa hè {1}
+338	Sáng tạo nội dung và kể chuyện bằng phương tiện số
+339	Học thử một bài của khóa Năng suất, quản lý thời gian và sắp xếp công việc
+340	Học thử một bài của khóa Các mối quan hệ, ranh giới và kỹ năng giao tiếp
+341	Học thử một bài của khóa Nhập môn kinh tế học và hiểu biết tài chính
+342	Học thử một bài của khóa Marketing, xây dựng thương hiệu và thiết kế số
+343	Học thử một bài của khóa Nhập môn thị trường chứng khoán và đầu tư
+344	Học thử một bài của khóa Lãnh đạo, làm việc nhóm và giải quyết xung đột
+345	Gặp Sol
+346	Chiếc áo hoodie cho mượn
+347	Ranh giới (boundary) là giới hạn bạn đặt ra để bảo vệ thời gian, cảm xúc và đồ đạc của mình.
+348	Trợ lý học tập AI
+349	Chào bạn! Mình là Sol, trợ lý AI cho các khóa học Ignite của bạn. Hãy hỏi mình về bài học này, hoặc bôi đen từ bất kỳ trên trang và mình sẽ giải thích. Mình có thể trả lời bằng ngôn ngữ của bạn.
+350	Mình đang bí
+351	Xem giúp bản nháp của mình
+352	Gửi
+353	Ngôn ngữ
+354	Giống tin nhắn của mình
+355	English
+356	Français
+357	Kiswahili
+358	Hausa
+359	Oʻzbekcha
+360	Sol là AI và có thể sai.
+361	Nói chuyện với người thật
+362	Cần giúp đỡ ngay?
+363	Hỏi Sol
+364	Hỏi về bài học này
+365	Giải thích
+366	Đơn giản hơn
+367	Ví dụ
+368	Dịch
+369	Bạn
+370	Gợi ý thêm cho mình
+371	Dán bản nháp của bạn vào đây
+372	Nhận nhận xét
+373	Cho mình xem một ví dụ tương tự
+374	Bạn không đơn độc. Luôn có người giúp bạn.
+375	Hãy nói với một người lớn bạn tin tưởng, như cha mẹ, thầy cô hoặc người thân. Nếu bạn đang gặp nguy hiểm ngay lúc này, hãy gọi số khẩn cấp tại nơi bạn ở.
+376	Đóng
+377	Giải thích: “Ranh giới là giới hạn bạn đặt ra để bảo vệ thời gian, cảm xúc và đồ đạc của mình.”
+378	Thiết kế chiếc hoodie Ignite tiếp theo
+379	Một học viên
+380	Forgelings
+381	Những người xây dựng của Ignite.
+382	Candlelings
+383	Những bộ óc tò mò của Ignite.
+384	Lanternlings
+385	Những người gắn kết mọi người.
+386	Huy hiệu cài áo Rực Lửa
+387	Giấy ghi chú Ý Kiến Nóng Hổi
+388	Nhãn dán Sol Dính Chặt
+389	Ghim cài Sol vàng óng
+390	Móc khóa Sol Lên Đường
+391	Móc treo Sol bằng acrylic trong suốt
+392	Bút Mực Rực Cháy
+393	Túi bút Hộp Diêm
+394	Sổ tay Câu Hỏi Cháy Bỏng
+395	Bạn thân Sol
+396	Túi tote Giữ Lửa
+397	Giáo viên
+398	Theo sát phía sau:¦Năng suất, quản lý thời gian và sắp xếp công việc
+399	Từ ngày {1} tháng 1, {2}
+400	Số liệu mùa hè {1}
+401	Nghiên cứu khoa học
+402	Austin Zhao, thành viên đội ngũ Ignite
+403	Elaine Che, thành viên đội ngũ Ignite
+404	Michael Zhao, thành viên đội ngũ Ignite
+405	Ivan Satsuta, thành viên đội ngũ Ignite
+406	Julie Ye, thành viên đội ngũ Ignite
+407	Vivaan Gupta, thành viên đội ngũ Ignite
+408	Edwin Wu, thành viên đội ngũ Ignite
+409	Achyut Karthikeyan, thành viên đội ngũ Ignite
+410	Emma Zhou, thành viên đội ngũ Ignite
+411	David He, thành viên đội ngũ Ignite
+412	Ghé thăm Doorstop Education (mở trong thẻ mới)
+413	Ghé thăm Quadron (mở trong thẻ mới)
+414	Logo Quadron
+415	Ghé thăm Innovate Education (mở trong thẻ mới)
+416	Logo Innovate Education
+417	Hạng¦Ember
+418	Hạng¦Flare
+419	Hạng¦Solaris
+420	Hạng¦Cobalt
+421	Hạng¦Nova
+422	Cuộn¦hoặc dùng ↑ / ↓¦để xem các hạng tài trợ.
+423	Tác động của tài trợ hạng Nova
+424	Thang đo tài trợ
+425	Hạng Ember, ${1}–${2}
+426	Hạng Flare, ${1}–${2}
+427	Hạng Solaris, ${1}–${2}
+428	Hạng Cobalt, ${1}–${2}
+429	Hạng Nova, từ ${1}
+430	Đóng hướng dẫn xem các hạng tài trợ
+431	Bức tường tri ân
+432	{1} Embers
+433	Quyên góp¦${1}
+434	Cuộn¦hoặc dùng ↑ / ↓¦để xem các hạng quyên góp.
+435	Quyên góp ${1}, hạng Ember
+436	Quyên góp ${1}, hạng Flare
+437	Quyên góp ${1}, hạng Solaris
+438	Quyên góp ${1}, hạng Cobalt
+439	Tác động của quyên góp hạng Nova
+440	Quyên góp ${1}, hạng Nova
+441	Thang đo quyên góp
+442	Hạng Ember, ${1}
+443	Hạng Flare, ${1}
+444	Hạng Solaris, ${1}
+445	Hạng Cobalt, ${1}
+446	Hạng Nova, ${1}
+447	Đóng hướng dẫn xem các hạng quyên góp
+448	${1} tặng {2} Embers
+449	Ember
+450	Flare
+451	Solaris
+452	Cobalt
+453	Nova
+454	Khác
+455	Lỗi {1}
+456	Các hạng tài trợ
+457	Quay lại hạng Flare
+458	Tiếp, hạng Cobalt
+459	Quay lại hạng Ember
+460	Tiếp, hạng Solaris
+461	Quay lại hạng Solaris
+462	Tiếp, hạng Nova
+463	Quay lại hạng Cobalt
+464	Các hạng quyên góp
+465	Tìm cách xử lý căng thẳng hằng ngày và đứng dậy khi mọi chuyện không suôn sẻ. Luyện tập với các tình huống hư cấu, không cần chia sẻ chuyện riêng.
+466	Thời lượng
+467	Năm tuần
+468	Trạng thái
+469	Soạn bởi¦Emma Zhou
+470	Học cách nói ra điều bạn thấy thoải mái và tôn trọng giới hạn của người khác. Luyện tập kết bạn, đọc tín hiệu giao tiếp và xử lý áp lực bạn bè.
+471	Sáu tuần, {1} đến {2} giờ mỗi tuần
+472	Soạn bởi¦Nikhil Tadepalli
+473	Học
+474	Chơi
+475	Luyện tập
+476	Hoàn tất
+477	Tiếp:¦Chơi
+478	(xong)
+479	Tiếp:¦Luyện tập
+480	Tiếp:¦Hoàn tất
+481	Dành thời gian cho việc học và những điều bạn thích. Thử các cách lên kế hoạch tuần, giữ tập trung và thôi để mọi việc đến phút cuối.
+482	Soạn bởi¦Shivmanas Kamarsu
+483	Đúng rồi! Một bước nhỏ có ghi rõ ngày dễ bắt đầu hơn nhiều so với một dự án khổng lồ.
+484	Biết cần chuẩn bị gì trước khi tình huống khẩn cấp xảy ra. Làm quen với an toàn trong nhà, sơ cứu cơ bản và các cách chuẩn bị cho thảm họa.
+485	Soạn bởi¦Alliyah Battad (Lyra)
+486	Biết cần cảnh giác điều gì trên mạng, từ tin nhắn đáng ngờ đến bài đăng gây hiểu lầm. Tạo thói quen bảo vệ tài khoản và kiểm chứng những gì bạn đọc.
+487	Soạn bởi¦Akshay Kolluru
+488	Ngày nào ta cũng phải quyết định chuyện tiền bạc. Tìm hiểu chi tiêu, tiết kiệm và trao đổi hoạt động ra sao, và chúng gắn với nền kinh tế rộng lớn hơn thế nào.
+489	Nhu cầu
+490	Mong muốn
+491	Lấy {1} đồng xu ra khỏi Nhu cầu
+492	Bỏ {1} đồng xu vào Nhu cầu
+493	Lấy {1} đồng xu ra khỏi Mong muốn
+494	Bỏ {1} đồng xu vào Mong muốn
+495	Lấy {1} đồng xu ra khỏi Tiết kiệm
+496	Bỏ {1} đồng xu vào Tiết kiệm
+497	Bạn không cần tính trước cả tương lai. Hãy tìm hiểu các nghề khác nhau và những cách theo đuổi điều bạn thích.
+498	Cho ý tưởng một diện mạo và một tiếng nói. Kết hợp chữ, màu sắc và bố cục để tạo ra những thiết kế dễ hiểu và dễ nhớ.
+499	Tìm hiểu một nhóm đối tượng
+500	Soạn bởi¦Dhruv Agarwal
+501	Soạn bởi¦Rashell Gutierrez Meza
+502	Làm quen với công việc hằng ngày khi điều hành một doanh nghiệp nhỏ: lên kế hoạch công việc, ghi chép sổ sách và nắm được tiền vào, tiền ra.
+503	Soạn bởi¦Benjamin Oluwadamilare Oluyemi
+504	Tự tin hơn khi nói trước người khác. Luyện cách truyền đạt ý của mình, lắng nghe tốt và trả lời câu hỏi.
+505	Soạn bởi¦Anisa Doshi Chandra
+506	Học cách thị trường hoạt động, rủi ro nghĩa là gì và mọi người đầu tư theo thời gian ra sao. Chỉ luyện tập với tiền giả định.
+507	Soạn bởi¦Marcus Chan
+508	Tự làm một trò chơi trong Scratch. Làm cho nhân vật sống động, thêm luật chơi và tìm ra chỗ cần sửa khi có lỗi.
+509	Làm cho nhân vật sống động
+510	Soạn bởi¦Jake Hu
+511	Xem AI làm được gì, hay sai ở đâu và cách dùng AI có suy nghĩ. Tìm hiểu về quyền riêng tư, sự thiên lệch và những nội dung trông như thật nhưng không phải.
+512	Sáu tuần
+513	Soạn bởi¦Kevin Liu
+514	Biến bản phác thảo đơn giản thành thiết kế {1}D trong Onshape. Sau đó làm một món đồ có các bộ phận ăn khớp với nhau, thử nghiệm và chỉnh sửa khi kế hoạch thay đổi.
+515	Soạn bởi¦Imoleayo Babatunde
+516	Soạn bởi¦Achyut Karthikeyan
+517	Soạn bởi¦Ridwanullah Ashiru
+518	Viết những chương trình đầu tiên bằng Python và hiểu dần cách mã lệnh hoạt động. Chia một vấn đề thành các bước để máy tính làm theo được.
+519	Vòng lặp
+520	Soạn bởi¦Yuenching Shao
+521	Soạn bởi¦Daniel Yeh
+522	Tạo những câu chuyện dễ theo dõi, từ ý tưởng đầu tiên đến bản chỉnh sửa cuối cùng. Thử kể chuyện bằng chữ, hình ảnh và âm thanh.
+523	Chọn một ý tưởng giúp cộng đồng và tìm cách biến nó thành hiện thực. Chọn mục tiêu, lên các bước và xác định những gì bạn cần.
+524	Giúp một nhóm làm việc tốt cùng nhau, kể cả khi mọi người bất đồng. Luyện cách chia sẻ trách nhiệm, lắng nghe người khác và tìm hướng đi công bằng.
+525	Tìm hiểu cách cộng đồng và chính quyền của bạn hoạt động. Xem xét các vấn đề ở địa phương, nghĩ về những giải pháp có thể và tìm cách lên tiếng.
+526	Soạn bởi¦Kireeti Kotha
+527	Đi theo một câu hỏi và xem bằng chứng dẫn đến đâu. Lên kế hoạch nghiên cứu, hiểu dữ liệu và giải thích điều bạn tìm ra.
+528	Soạn bởi¦Daniya Shivapur
+529	Tìm hiểu mọi vật chuyển động ra sao, vì sao trọng lực quan trọng và ánh sáng cho ta biết gì về vũ trụ. Kết nối vật lý đời thường với các vì sao và thiên hà.
+530	Tám tuần
+531	Soạn bởi¦Michelle Thomatis
+532	Không cần học trước vật lý, thiên văn học hay toán nâng cao.
+533	Ignite Education
+534	Đội ngũ
+535	Hủy đăng ký
+536	Trang
+537	Câu hỏi
+538	{1} kết quả
+539	{1} kết quả
+540	Tổng quan chương trình
+541	Tổng quan tài nguyên

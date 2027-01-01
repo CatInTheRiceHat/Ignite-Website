@@ -1,0 +1,135 @@
+1566	Embers'larını defter, Sol peluş anahtarlık ve bez çanta gibi gerçek ödüllerle değiştir.
+1567	Profil resmin, istediğin şapkayı takan bir Sol olabilir. Buradaki resmine bas, profilini aç, sonra Sol'unu kişiselleştir'i seç.
+1568	İç çeken ve dur işareti tutan Sol
+1569	Anladım
+1570	Şu ilgi alanına uyuyor: {a}.
+1571	Şunu keşfetmek için bir başlangıç noktası: {a}.
+1572	{target} ara hedeften {count} tanesi tamamlandı
+1573	Bu Yuvaya sayılan katkın: {a} ara hedef.
+1574	Takip edilen {total} etkinlikten {done} tanesi tamamlandı · {percent}%
+1575	Sırada: {stage}, toplam {total} sayılan ara hedefte. {remaining} farklı sayılan ara hedef daha gerekiyor.
+1576	Bu ay {a} Takım XP'si
+1577	{nextlevel}. seviye için {levelstep} Normal XP'nin {withinlevel} kadarı tamam
+1578	+{regular} Normal XP · {name} için +{team} Takım XP'si
+1579	{team}, {month} ayının Campfire Kupası'nı kazandığında takıma net artı Takım XP'si kazandırdın.
+1580	Temsil ettiğin takım: {a}. Sayılan bir sonraki etkinliğin, takımın aylık puanına eklenecek.
+1581	{month} Turu şu kadar sonra bitiyor:
+1582	Bu ay¦{xp} Takım XP'si¦ekledin. {team} ateşinin {share}% kadarı senden.
+1583	Bu ay¦{xp} Takım XP'si¦ekledin. {team} ateşinin 1% kadarından azı senden.
+1584	Bu ay¦{xp} Takım XP'si¦kazandın. Takımının ateşi için yalnızca en çok kazanan {top} kişi sayılır ve {top}. sıradaki kişinin şu anda {needed} XP'si var.
+1585	Bu ay henüz Takım XP'si eklemedin. Takımının ateşi için yalnızca en çok kazanan {top} kişi sayılır ve {top}. sıradaki kişinin şu anda {needed} XP'si var.
+1586	Bu ay henüz Takım XP'si eklemedin. Bir etkinlik bitir, {a} ateşi büyüsün.
+1587	Bu ay henüz hiçbir ateş yanmadı. Bir etkinlik bitir ve ilk olarak {a} ateşini yak.
+1588	Bu ay kazandığın {a} XP bir takım bekliyor. Bir takım seç, XP'n de seninle gelsin.
+1589	{month} Turu · bitmesine {left}
+1590	Bu ay {goal} XP'nin {xp} kadarı yandı
+1591	Küçük bombalar {mini1} ve {mini2} Embers, büyük bomba {big} Embers verir. Herkesin fitili aynı uzunluktadır: ayda {goal} XP. Geçtiğin veya not aldığın etkinlikler fitili yakar.
+1592	Bum! {month} rozetin artık {grade}. +{embers} Embers birikti.
+1593	Bum! {grade} {month} rozeti ve +{embers} Embers birikti.
+1594	{a} için biriken Embers
+1595	{a} daha kaldı
+1596	{team}, {month} ayının Campfire Kupası'nı {place} sırada bitirdi: sana +{embers} Embers.
+1597	Her takımın ateşi için yalnızca en çok kazanan {a} kişi sayılır.
+1598	Notlandırılan etkinlikler {graded} Takım XP'si, okumalar {reading} Takım XP'si kazandırır. Tur bitince, bir quiz veya ödev geçen herkes Embers alır: 1. için {first}, 2. için {second}, 3. için {third}. Kazananlar sonraki aya 50 ile 150 arası Takım XP'si geriden başlar.
+1599	Notlandırılan etkinlikler {graded} Takım XP'si kazandırır. Okumalar {reading} kazandırır, ayda en fazla {limit}. Tur bitince, bir quiz veya ödev geçen herkes Embers alır: 1. için {first}, 2. için {second}, 3. için {third}. Kazananlar sonraki aya 50 ile 150 arası Takım XP'si geriden başlar.
+1600	{team}, {last} ayını kazandı; bu yüzden {month} ayına {cut} Takım XP'si geriden başladı.
+1601	Bir takım arkadaşın büyük bombasını patlattı: +{xp} Takım XP'si · {ago} önce
+1602	Hesabının takımı: {a}.
+1603	Ana sayfa bu ayki gerçek XP'ni gösteriyor: {a}.
+1604	Ana sayfa bu ay {a} XP'n varmış gibi yapıyor.
+1605	{total} etkinlikten {done} tanesi bitti
+1606	{a} boyunca yolun
+1607	{nextlevel}. seviyeye {left} XP kaldı
+1608	Toplam {a} XP
+1609	/ {a} Embers'ın
+1610	Paketi doldurmak için {a} Embers'lık ödül daha ekle.
+1611	Ödülünü almaya hazır. Geriye {a} Embers'ın kalacak.
+1612	Bir sonraki paketini doldurabileceğin tarih: {a}.
+1613	Toplam {total} Embers. Geriye {left} Embers'ın kalacak.
+1614	{a} Embers'ı ödüle çevir
+1615	Görevliler: {a} paket postalanmayı bekliyor
+1616	Her paket, bir öğrencinin tek seferde Embers'larıyla aldığı her şeydir. Öğrencilere, paketlerin her ayın ilk günü gönderildiği söylenir. Paketi hazırla, postala, sonra gönderildi olarak işaretle; bu, adresini siler. {a} gün sonra hâlâ bekleyen bir paket kendiliğinden iptal olur: adresi silinir ve öğrenci Embers'larını geri alır.
+1617	Gönderilmezse şu tarihte kendiliğinden iptal olur: {a}
+1618	{least} ile {most} arası Embers kazan
+1619	1. olan {first} Embers, 2. olan {second}, 3. olan {third} alır; katılan diğer herkes {entry} alır.
+1620	Kazanan katılım: {name}, yarışma: {title}
+1621	{place}, {embers} Embers ile Alev Salonu'nda yerini aldı.
+1622	{place} duvardan kaldırıldı ve {embers} Embers geri alındı.
+1623	{a} için oy ver
+1624	Oy verdiğin katılım: {a}. Bundan sonra oyunu değiştiremezsin.
+1625	Öğrenci oyları: {students}. Görevli oyları: {staff}. Puan: 100 üzerinden {score}.
+1626	{week}: {total} adımdan {done} tanesini bitirdin.
+1627	Son tarih: {a}.
+1628	Notlandırılacak {a} ödev
+1629	{total} öğrenciden {done} tanesi teslim etti.
+1630	{a} bunu gerçek bir insanın notlandırmasını istedi.
+1631	{a} not bekliyor.
+1632	En uzun süredir bekleyen: {a}.
+1633	Givebutter yanıt vermedi (durum {a}).
+1634	Oldu! Embers'larına {a} Embers eklendi.
+1635	Kod oluşturulmadı. Bir kodda 1 ile {embers} arası Embers olabilir ve tek seferde 1 ile {codes} arası kod oluşturabilirsin.
+1636	Görevliler: {a} bağışa bakılması gerekiyor
+1637	Bir arkadaşının bağlantısıyla katıldın, bu yüzden {a} hoş geldin Embers'ı aldın.
+1638	Bakılması gerekiyor ({a})
+1639	Şuna yanıt: {a}
+1640	{a} için Bildir düğmesini kapat
+1641	Herkes için Haftalık Anket olarak iğnele: {a}
+1642	{student}, "{course}" kursunda Sol'a şunu yazdı: "{message}" Sohbetin tamamını oku: {url} Bu, öğrencinin tehlikede veya sıkıntıda olabileceğini düşündürüyor. Sol ona yerel yardım seçeneklerini gösterdi ve güvendiği bir yetişkinle konuşmasını söyledi. Lütfen Ignite'ın öğrenci koruma adımlarını izle.
+1643	Bir öğrenci ile Sol arasındaki bütün yazışmalar, en yenisi başta. Bunlar çocukların sözleri: onları yalnızca güvenlik ve kalite için oku. Sohbetler {a} gün sonra silinir.
+1644	Bu ay: {budget} bütçeden tahminen ${spent} harcandı, {students} öğrenciye {messages} yanıt verildi, {flagged} sohbet işaretlendi.
+1645	{student}, "{course}" kursunda şunu teslim etti veya yayınladı: "{message}" Tamamını oku: {url} Bu, öğrencinin tehlikede veya sıkıntıda olabileceğini düşündürüyor. Sınıf arkadaşları bunu göremez. Lütfen Ignite'ın öğrenci koruma adımlarını izle.
+1646	Bir insan bakmalı listesinde bekleyen: {count}. En sonuncusu: "{course}" kursunda {what}. Nedeni: {why}. Bu bildirimlerden yarım saatte en fazla bir tane alırsın, bu yüzden hepsini görmek için lütfen listeyi aç.
+1647	"{a}" için yaptığın çalışmayı Sol yerine Ignite'tan bir insan okuyup notlandıracak. Bu, Sol'dan daha uzun sürer; bu yüzden beklemen gerekebilir ve geri bildirim daha az ayrıntılı olabilir.
+1648	Ignite'ın yapay zekâ yardımcısı Sol, "{a}" ödevini kontrol etti. Henüz tamamlanmamış. Neyi düzelteceğini okumak için ödevi aç, sonra tekrar teslim et.
+1649	Ignite'ın yapay zekâ yardımcısı Sol, "{forum}" forumundaki gönderini okudu. {reason} Gönderiyi şimdilik yalnızca sen ve Ignite görevlileri görebilir. Lütfen yeni bir gönderi yaz. Sol bir yapay zekâdır ve hata yapabilir: bunda yanıldığını düşünüyorsan bize söyle, bir insan baksın. {human}
+1650	Ignite'ın yapay zekâ yardımcısı Sol, "{forum}" forumundaki gönderini okudu. {reason} Gönderiyi şimdilik yalnızca sen ve Ignite görevlileri görebilir. Bu tartışmada herkes tek bir gönderi başlatabilir; bu yüzden Ignite'tan bir insan gönderini okuyacak ve tekrar yazmana yardım edecek. Sol bir yapay zekâdır ve hata yapabilir: bunda yanıldığını düşünüyorsan bize söyle. {human}
+1651	Ignite'ın yapay zekâ yardımcısı Sol, "{activity}" etkinliğindeki yorumunu okudu. {reason} Yorumu şimdilik yalnızca sen ve Ignite görevlileri görebilir. Onu silip yeni bir yorum yazabilirsin. Sol bir yapay zekâdır ve hata yapabilir: bunda yanıldığını düşünüyorsan bize söyle, bir insan baksın. {human}
+1652	Kapalıyken Sol sorularını yine yanıtlar ama bunları kullanmaz. Tekrar açarsan hiçbir şey kaybolmaz, ama sohbetler {a} gün sonra silinir. Ekibimiz öğrencileri güvende tutabilsin diye Ignite, o zamana kadar sohbetlerini yine kaydeder.
+1653	Ignite'a hoş geldin, {a}!
+1654	Sen Ignite'ın {a} numaralı üyesisin
+1655	Her ay yeni bir fitilin olur. Quiz geçmek ve notlandırılan çalışmalar XP kazandırır, XP de fitili yakar. Fitilde üç bomba var ve sonuncusu {a} XP'de patlar. Her bomba, ödüllere harcayabileceğin Embers verir.
+1656	Embers'larını defter, Sol peluş anahtarlık ve bez çanta gibi gerçek ödüllerle değiştir. Önce biriktir: bir pakette en az {a} Embers'lık ödül olmalı.
+1657	Merhaba {name}! 👋
+1658	Tekrar hoş geldin {name}! 👋
+1659	Merhaba {name}!
+1660	Son tarih: {date}
+1661	Açıldı: {date}
+1662	Açılış: {date}
+1663	Kapanış: {date}
+1664	Kapandı: {date}
+1665	Giriş yapan:¦{name}¦(¦Çıkış yap¦)
+1666	Sonraki: {name}
+1667	Devam et: {name}
+1668	{name} için son tarih
+1669	Not
+1670	Yapay zekâ
+1671	Atla
+1672	Yıl¦Sonu¦Tatili
+1673	İlişkiler
+1674	Liderlik
+1675	Üretkenlik
+1676	Ekonomi
+1677	Pazarlama
+1678	Yatırım
+1679	Ateşini bul.
+1680	Ekonomiye Giriş
+1681	Hisse Senedi Piyasasına Giriş
+1682	Oyun Geliştirme
+1683	Bilgisayar Bilimine Giriş
+1684	Sosyal Etki
+1685	{1}D Tasarım
+1686	Güçlü bir yönün
+1687	Geliştirilecek bir şey
+1688	Sol düşünüyor…
+1689	Aşağıdan bir dil seç, Sol çevirsin.
+1690	Taslağını değiştir, sonra tekrar kontrol et.
+1691	Sol bu konuda yardım edemez. Başka bir şekilde sormayı dene veya bir insanla konuş.
+1692	Sol şu anda yanıt veremiyor. Lütfen bir dakika sonra tekrar dene.
+1693	Öğrencilerden teslim ettikleri çalışmalarda kişisel hikâyelerini paylaşmaları asla istenmez. Mentorlar lisanslı danışman değildir ve kişisel danışmanlık veremez.
+1694	Haftada yaklaşık {1}½ saat. Bütün çalışmalar tek başına yapılır.
+1695	Haftada yaklaşık {1} ile {2} saat.
+1696	Tek başına ve kendi hızında çalış.
+1697	Yaz {1} sonrasında Ignite, canlı dersleri bağımsız kurslarla birleştiren ücretsiz çevrim içi öğrenme için çalışıyor. Amaç, nerede öğrenirlerse öğrensinler daha çok öğrencinin işe yarar beceriler kazanmasına yardım etmek.
+1698	Yaka rozeti
+1699	Yapışkan notlar
+1700	E-posta listesinden çıktın

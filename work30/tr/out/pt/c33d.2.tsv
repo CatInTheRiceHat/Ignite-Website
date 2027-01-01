@@ -1,0 +1,135 @@
+10969	Comece pela pessoa e pela tarefa. Em uma assistência técnica do bairro, um cliente pode precisar saber se o celular tem conserto, receber um orçamento, escolher entre levar o aparelho ou pedir que busquem e descobrir quando o conserto fica pronto. A pergunta de design não é “O que ficaria impressionante?”. É “O que esta pessoa precisa saber ou fazer agora?”.
+10970	Mapeie o caminho antes de decorar
+10971	Um¦fluxo do usuário (user flow)¦é a sequência de passos que alguém segue para terminar uma tarefa. Pode ser simples assim:
+10972	Escolher um aparelho.
+10973	Descrever o problema.
+10974	Ver uma estimativa de preço e de prazo do conserto.
+10975	Escolher como entregar o aparelho.
+10976	Receber uma confirmação e um jeito de acompanhar o status.
+10977	Agora procure os pontos em que a pessoa pode travar. O cliente precisa saber o preço antes de informar o e-mail? E se o modelo dele não estiver na lista? Dá para voltar e mudar uma resposta? O fluxo deixa essas perguntas visíveis enquanto ainda é barato mudar. Também dá à equipe algo concreto para discutir, em vez de debater se a página “parece moderna”.
+10978	Organize as informações com as palavras do cliente
+10979	Arquitetura da informação (information architecture)¦é o modo como o conteúdo é agrupado, nomeado e conectado. Use nomes que as pessoas já entendem. “Preços de conserto” é mais fácil de ler por alto do que “Ecossistema de soluções”. “Acompanhe seu conserto” é mais direto do que “Experiência pós-compra”. Se os clientes não conseguem adivinhar o que há em um item do menu, eles precisam parar e interpretar.
+10980	Antes de caprichar no menu, escreva as perguntas que os clientes fazem. Você pode separar essas perguntas em grupos e depois perguntar a algumas pessoas onde elas procurariam cada resposta. Essa é uma verificação pequena, e não uma prova de que todos os clientes vão agir do mesmo jeito. Ainda assim, é mais útil do que escolher nomes só porque soam espertos.
+10981	Faça o esboço de um wireframe
+10982	Um¦wireframe¦é um mapa simples de uma tela. Ele mostra onde fica cada coisa e o que acontece quando alguém faz uma ação. Não precisa de cores, fotos caprichadas nem fontes perfeitas. Para a página de orçamento do conserto, você pode esboçar: um título curto, um seletor de aparelho, um campo para descrever o problema, um botão visível “Ver orçamento” e uma nota explicando o que acontece depois.
+10983	Deixe as informações mais importantes perto da tarefa. Dê a cada página um próximo passo claro. Se você precisar de um aviso, uma condição de preço ou uma regra sobre quem pode participar, coloque onde a pessoa faz aquela escolha, e não bem no fim da página, onde é fácil não ver.
+10984	Crie para telas e habilidades diferentes
+10985	Um design responsivo (responsive design) se adapta ao espaço disponível. No celular, as colunas podem ficar uma embaixo da outra, o menu pode ser recolhido, e os botões precisam de espaço para tocar com conforto. Em uma tela mais larga, informações relacionadas podem ficar lado a lado. Decida o que muda em cada tamanho e confira se nada essencial desaparece.
+10986	A acessibilidade (accessibility) deve estar no primeiro rascunho. Use os títulos em uma ordem lógica, dê rótulos visíveis aos campos do formulário, faça os links dizerem para onde levam e use botões de verdade para as ações. Confira se dá para navegar pela página com o teclado e ver qual controle está em foco. Dê um texto alternativo às imagens que têm significado e não dependa só da cor para explicar um sucesso ou um erro. Escolhas claras e acessíveis costumam ajudar todo mundo, principalmente quem está com pressa ou usando uma tela pequena.
+10987	Teste a tarefa, não a sua capacidade de explicar
+10988	Peça a alguém que tente uma tarefa realista, como: “Descubra quanto pode custar o conserto do seu celular e faça um pedido”. Entregue a tela e deixe a pessoa tentar sem dar dicas. Observe onde ela para, no que clica e o que espera que aconteça. Se ela perguntar o que um nome quer dizer, anote. Se seguir um caminho diferente do que você esperava, pergunte o que ela estava procurando.
+10989	Em uma primeira rodada, teste com poucas pessoas e procure obstáculos que se repetem. Isso ajuda a achar problemas; não diz a porcentagem exata de todos os clientes que conseguiriam terminar. Conserte primeiro os problemas que impedem a tarefa e depois teste de novo. Um bom teste muitas vezes revela algo que a equipe de design parou de notar, porque todos já sabem como a tela funciona.
+10990	Experimente: esboce um fluxo de agendamento
+10991	Escolha um serviço conhecido: marcar um corte de cabelo, entrar em um clube da escola ou pedir comida para retirar. Escreva o objetivo da pessoa e liste os passos de que ela precisaria para chegar lá. Faça o esboço de uma tela para o passo mais complicado. Marque a ação principal, a informação de que a pessoa precisa antes de agir e um possível erro ou dúvida. Mostre o esboço a um amigo ou alguém da família e peça que conte o que faria. Melhore uma parte confusa com base no que a pessoa disser.
+10992	Um protótipo parece caprichado, mas quem está testando não sabe qual botão salva o pedido de conserto. No que você deve trabalhar agora? Deixe a ação e o fluxo mais claros e teste de novo. Colocar sombras ou enfeites não vai resolver a dúvida.
+10993	Da necessidade do usuário à interface que funciona
+10994	Identifique uma tarefa
+10995	Esboce o caminho mais curto
+10996	Monte um wireframe
+10997	Observe alguém tentando usar
+10998	Uma pessoa hesita antes de clicar em um botão com o texto Continuar. Que mudança única você poderia testar?
+10999	Teste um texto que diga o que acontece depois, como Ver opções de retirada.
+11000	3.4 · Design de peças de marketing
+11001	Adapte uma mensagem a contextos diferentes
+11002	Guia visual · Adapte uma mensagem a dois formatos
+11003	Cartaz¦Título grande, com data e local legíveis de longe.
+11004	Card para celular¦Título curto, detalhes resumidos e uma ação visível.
+11005	Experimente:¦Faça o esboço dos dois formatos usando as mesmas funções de tipografia e cor.
+11006	Nesta aula:¦pegue uma oferta e adapte-a para uma página de destino, um post em rede social, um cartaz, um e-mail e uma apresentação. Reserve cerca de 25 minutos para ler e mais 30 minutos para fazer um esboço ou uma primeira versão.
+11007	Imagine uma loja de bicicletas do bairro que oferece uma checagem de segurança grátis de 10 minutos. A oferta é sempre a mesma, mas o público pode vê-la em lugares diferentes: um cartaz perto do bicicletário da escola, um post no Instagram, um anúncio de busca ou o site da loja. Cada versão precisa parecer da mesma empresa, mas também precisa funcionar no próprio ambiente. Copiar exatamente o mesmo layout em tudo costuma ignorar isso.
+11008	Comece pela mensagem, não pela tela em branco
+11009	Antes de abrir um aplicativo de design, escreva cinco coisas: para quem é, onde a pessoa vai ver, o que ela deve lembrar, que prova ou detalhe torna a oferta confiável e o que você quer que ela faça depois. Para a checagem da bicicleta, a mensagem principal pode ser “Descubra pequenos problemas na bicicleta antes do próximo passeio”. Os detalhes de apoio podem incluir o que a checagem cobre, o endereço da loja e os limites da oferta. A ação pode ser “Agende uma checagem grátis” ou “Passe aqui neste sábado”, dependendo de como a oferta funciona de verdade.
+11010	Faça afirmações honestas e específicas. Se a loja confere os freios e a pressão dos pneus, diga isso. Não prometa uma inspeção completa se não é isso que os clientes recebem. Se o espaço for pouco, tire um detalhe secundário antes de deixar a mensagem principal minúscula.
+11011	Uma página de destino precisa responder a perguntas de verdade
+11012	A página de destino (landing page) é muitas vezes aonde a pessoa chega depois de clicar em um anúncio ou link. Ela deve deixar fácil ver que a oferta é a que a pessoa esperava. Uma ordem útil é: título claro, explicação curta, o que está incluído, quem pode usar a oferta, detalhes práticos, prova de que a empresa é real e um próximo passo visível.
+11013	Para a checagem grátis da bicicleta, um título como “Uma checagem rápida de freios e pneus antes do próximo passeio” deixa mais claro o que esperar do que “Pedale rumo à sua melhor vida”. A página pode explicar que a checagem leva cerca de 10 minutos, mostrar o endereço e o horário da loja e ensinar como agendar. Coloque os limites, como horários disponíveis ou tipos de bicicleta aceitos, perto da ação de agendar. “Saiba mais” é vago; “Agende uma checagem de 10 minutos” diz o que acontece depois.
+11014	Posts, cartazes e anúncios
+11015	As pessoas costumam ver essas peças bem rápido, então deixe claro logo qual é a oferta e para quem ela é. Um cartaz tem mais espaço para data, local e uma explicação curta, porque alguém pode estar parado perto dele. Um post aparece no meio de muitos outros; a primeira imagem e a primeira linha precisam deixar o assunto claro. Um anúncio pequeno pode ter espaço só para um benefício curto e uma ação. Use menos palavras, mas mantenha contexto suficiente para que a oferta não engane ninguém.
+11016	Confira as letras no tamanho em que as pessoas vão vê-las de verdade. Dar zoom no computador não mostra se quem está no celular consegue ler o texto no feed. Mantenha o conteúdo importante longe das bordas, onde a plataforma pode cortar a imagem ou colocar botões por cima. As medidas e as regras das plataformas podem mudar, então confira as especificações atuais quando for preparar uma campanha de verdade.
+11017	E-mail e apresentações
+11018	Um e-mail ainda deve fazer sentido quando as imagens não carregam. Deixe as palavras essenciais (oferta, data, local, condições e ação) como texto de verdade, e não só dentro de uma imagem. Use uma linha de assunto que descreva a mensagem e um link que diga para onde leva. “Ver horários da checagem de bicicleta” dá uma pista melhor do que “Clique aqui”.
+11019	Os slides têm outra função. Às vezes eles apoiam alguém que está falando; às vezes a apresentação precisa se explicar sozinha quando é lida. Decida qual é o caso antes de fazer o design. Um slide geralmente deve trazer uma ideia só e apoiá-la com um exemplo curto, uma imagem ou um gráfico. Se você está encolhendo um relatório inteiro para caber, divida as informações ou passe os detalhes para as anotações do apresentador. Coloque rótulos nos gráficos para que o público saiba o que os números medem e de onde vieram.
+11020	Mantenha a cara de família
+11021	Consistência (consistency) é usar escolhas fáceis de reconhecer em toda a campanha: o mesmo logotipo, poucas cores, os mesmos estilos de texto, o mesmo tratamento de imagem e a mesma voz. Não quer dizer que todos os formatos tenham espaçamento e texto idênticos. O cartaz pode começar pela data e pelo local; a página de destino pode usar mais espaço para explicar o que a checagem inclui. Os dois ainda podem parecer da mesma loja.
+11022	Use o manual da marca como ponto de partida e depois confira se a escolha funciona no contexto. Uma cor que fica ótima em um fundo escuro pode deixar um texto pequeno difícil de ler no branco. Um título criativo pode combinar com a voz da marca e deixar os clientes sem saber o que está sendo oferecido. Ajuste o design, mas mantenha a identidade básica reconhecível.
+11023	Últimas verificações antes de compartilhar
+11024	Leia cada linha no tamanho normal. Confira ortografia, nomes, datas, preços, links e condições, comparando com a oferta real. Veja se a ação principal se destaca sem disputar com outros três elementos chamativos. Confira o contraste, o corte das imagens e se o texto continua legível no celular. Use imagens que você criou, que tem permissão para usar ou que pode licenciar legalmente; não suponha que uma imagem achada em uma busca pode ser publicada de graça. Guarde uma cópia original editável e exporte um arquivo separado para o canal escolhido. Abra o arquivo exportado e teste todos os links antes de compartilhar.
+11025	Experimente: uma oferta, três formatos
+11026	Escolha uma oferta, real ou imaginária, que você entenda bem. Faça um plano rápido para um post em rede social, um cartaz impresso e a abertura de uma página de destino. Para cada um, escreva o público, a mensagem principal, o detalhe de apoio e a ação. Depois mude o layout e a quantidade de texto conforme o formato. Peça a alguém que não viu seu plano que olhe por cinco segundos e diga qual é a oferta e o que faria em seguida. Se a resposta for diferente do que você queria, revise a mensagem ou a hierarquia.
+11027	Sua arte para redes sociais parece caprichada no notebook, mas quem está no celular não consegue ler a oferta nem achar a ação. O que você deve mudar? Confira o design no tamanho real em que ele aparece, deixe a oferta e o próximo passo mais fáceis de ver e tire os detalhes secundários antes de diminuir ainda mais as letras.
+11028	Uma oferta, formatos diferentes
+11029	Anúncio: conquistar um clique relevante
+11030	Página de destino: explicar e provar
+11031	E-mail: dar continuidade
+11032	Cartaz: deixar os detalhes visíveis em um olhar
+11033	O que deve continuar igual do anúncio para a página de destino?
+11034	A oferta principal e o resultado prometido. Adapte a quantidade de detalhes ao contexto.
+11035	Estudo de caso · A página de destino de um SaaS
+11036	Avalie uma página de destino como uma ferramenta de decisão
+11037	Tempo:¦cerca de 45 minutos.¦O que você vai fazer:¦uma análise curta, baseada em evidências, e um esboço de layout alternativo.
+11038	Uma página de destino tenta ajudar alguém a decidir o que fazer. Seu trabalho neste estudo de caso é ver se ela responde bem às perguntas dessa pessoa. Você não está tentando adivinhar se a empresa ganha dinheiro com a página nem se uma escolha de design “converte”. Você pode descrever o que vê e testar se uma tarefa é fácil de completar; não dá para deduzir resultados de negócio a partir de uma captura de tela.
+11039	Escolha uma página e defina o contexto
+11040	Escolha uma página de destino pública, de um software ou serviço, que você possa ver sem fazer login. Anote a URL, a data em que você a viu, para quem você acha que ela é e a ação principal que ela parece incentivar. Alguns exemplos: começar um teste grátis, agendar uma demonstração ou comparar planos. Marque seu palpite sobre o público como hipótese, a não ser que a própria página deixe isso claro.
+11041	Escreva o que alguém que visita a página pela primeira vez pode querer saber antes de agir. Para um aplicativo de gestão de projetos, isso pode incluir: que problema ele resolve? Para quem é? Quanto custa? Funciona com as ferramentas da minha equipe? Posso testar antes de pagar? Tenha em mente o público e a tarefa enquanto examina a página.
+11042	Junte observações antes de opiniões
+11043	Anote o título, a explicação logo abaixo dele, a ação principal, as ações secundárias e as seções que vêm depois. Anote que evidências a página oferece, como a descrição de um recurso, uma captura de tela do produto, a fala de um cliente ou detalhes de preço. Se você vir uma afirmação como “as equipes terminam o trabalho duas vezes mais rápido”, anote se a página explica de onde veio esse número. Não trate uma afirmação como comprovada só porque aparece em uma página caprichada.
+11044	Separe três tipos de anotação:
+11045	Observação:¦“O link de preços está no menu do topo, e o botão principal diz ‘Comece agora’.”
+11046	Preferência:¦“Gosto mais do título mais curto.”
+11047	Hipótese:¦“Quem visita pela primeira vez pode não saber se a opção grátis exige cartão de crédito.”
+11048	Essa diferença deixa sua análise mais justa. Uma preferência pode ser útil, mas não prova que a página é confusa. Uma observação é algo que outra pessoa pode conferir. Uma hipótese é uma pergunta a ser testada.
+11049	Examine a página de mais de um jeito
+11050	Primeiro, passe os olhos pela página de cima a baixo. Dá para saber o que o produto faz e para quem ele é sem ler todas as frases? Há um próximo passo claro? A página responde às perguntas mais prováveis antes de pedir informações pessoais? Repare em qualquer informação que só apareça em letras minúsculas ou muito abaixo da ação que ela afeta.
+11051	Depois, se seu navegador e seu aparelho permitirem, deixe a janela mais estreita ou use um celular. Confira se o título quebra de um jeito estranho, se a ação principal continua visível e se dá para ler a página sem rolar para os lados. Aumente o tamanho do texto, se possível. Use o teclado para passar pelos links e botões; repare se o foco é visível e segue uma ordem lógica. Tente entender, só pelo texto de cada link, o que ele faz. Se algum recurso não estiver disponível, anote isso em vez de fingir que testou.
+11052	Experimente uma tarefa pequena
+11053	Escolha uma tarefa realista, como: “Descubra se este serviço tem um plano grátis e como experimentar”. Peça a um amigo ou alguém da família que nunca viu a página que tente fazer a tarefa. Não aponte os botões nem explique os termos da empresa. Anote por onde a pessoa começa, o que tenta, onde para, se completa a tarefa e o que ela diz que esperava.
+11054	Faça anotações descritivas: “A pessoa abriu ‘Recursos’ para procurar os preços” é mais útil do que “A pessoa não sabia usar o site”. A tentativa de uma pessoa pode mostrar um problema que vale investigar, mas não prova como todos os visitantes agiriam. Se a tarefa envolver criar uma conta ou colocar informações reais, pare antes de enviar; você só precisa observar a página pública.
+11055	Transforme o que descobriu em um redesign específico
+11056	Identifique até três pontos que atrapalham. Para cada um, mostre a evidência e explique o efeito na tarefa. Por exemplo: “A página pede que os visitantes comecem um teste grátis antes de mostrar o que acontece quando ele acaba. Quem testou procurou primeiro as condições de cobrança. Eu colocaria as condições do teste ao lado da ação.” Isso é mais claro do que “A página precisa ser mais simples”.
+11057	Faça o esboço de uma alternativa para uma parte da página. Mantenha exatamente o que o produto afirma, mas reorganize as informações para que o público entenda a oferta e o próximo passo. Use nomes simples. Coloque as condições importantes perto da ação. Depois proponha um novo teste: que tarefa você daria a alguém, o que contaria como sucesso e o que você anotaria? Uma boa medida de sucesso pode ser se a pessoa consegue achar as condições de cobrança e explicá-las corretamente, e não se ela diz que gosta das suas cores.
+11058	O que entregar
+11059	URL da página, data, público pretendido e provável ação principal.
+11060	Uma lista rápida com título, texto de apoio, provas, links e seções principais.
+11061	Três anotações identificadas claramente como observação, preferência ou hipótese.
+11062	Anotações de uma tentativa da tarefa, se você conseguiu fazer uma.
+11063	Um esboço ou uma descrição por escrito de uma melhoria, mais um teste que você faria em seguida.
+11064	Não copie o layout nem os gráficos exatos de outra empresa no seu próprio projeto. Use o estudo de caso para praticar como notar decisões e explicar seu raciocínio. Sua alternativa deve ser um trabalho seu.
+11065	Reflexão
+11066	Que parte da sua análise se apoia em algo que você observou diretamente? Que parte ainda é um palpite? Saber dizer a diferença é uma habilidade de design. Ela mantém o feedback útil e ajuda você a decidir o que conferir em seguida.
+11067	Atividade · Conserte um anúncio que não funciona
+11068	Analise, revise, compare
+11069	Tempo:¦cerca de 35 minutos. Você vai fazer um anúncio fictício confuso de propósito, refazer o design e pedir a alguém que compare as duas versões.
+11070	Pode ser difícil notar problemas de design quando você só vê exemplos caprichados. Nesta atividade, você vai criar uma versão fraca de propósito para ver o que cada mudança conserta. Você não precisa de um programa de arte. Uma folha de papel, notas adesivas ou um slide simples já servem.
+11071	Parte 1: Faça a versão confusa
+11072	Invente uma oferta simples, como uma revisão de bicicletas no fim de semana, um evento de um clube da escola ou um novo sabor de smoothie. Use uma oferta fictícia para poder mudar os detalhes à vontade. Faça um anúncio simples que tenha todos estes quatro problemas:
+11073	Dois ou três títulos disputam a atenção.
+11074	A condição ou a data importante está muito pequena ou difícil de achar.
+11075	A ação é vaga, como “Ir”, “Mais” ou “Clique aqui”.
+11076	Detalhes relacionados estão espalhados em vez de agrupados.
+11077	Não use a foto de uma pessoa real nem faça uma afirmação que possa ser confundida com a oferta de uma empresa de verdade. Escreva “anúncio de treino” no rascunho se for compartilhá-lo.
+11078	Parte 2: Escreva o que está difícil
+11079	Antes de consertar, liste o público pretendido, o benefício principal e a ação. Depois olhe o rascunho como se você nunca tivesse visto o plano. O que chama sua atenção primeiro? Dá para achar a data ou as condições? O título e a imagem apoiam a mesma ideia? Anote o problema específico em vez de escrever “ficou feio”. Por exemplo: “O preço da promoção é fácil de ver, mas a data final está longe dele, então é fácil não notar o limite.”
+11080	Parte 3: Refaça o design com um motivo
+11081	Faça uma segunda versão. Escolha um título claro e uma ação principal. Coloque o detalhe de apoio perto da afirmação que ele explica. Use o espaçamento para agrupar as partes relacionadas, alinhe os elementos para que o layout seja mais fácil de ler por alto e use um contraste forte o bastante para separar as informações mais importantes. Se a oferta tiver uma condição, deixe-a legível e perto da oferta. Mudar só a cor não é uma estratégia de redesign; explique que problema a mudança resolve.
+11082	Use as ideias das aulas de design anteriores: a hierarquia diz às pessoas para onde olhar primeiro; o contraste deixa as diferenças visíveis; a proximidade sugere quais detalhes andam juntos; o alinhamento dá ordem à página. Tente fazer a nova versão funcionar também em preto e branco. Se o design depender só da cor, informações importantes podem sumir para algumas pessoas ou em uma cópia impressa.
+11083	Parte 4: Compare com uma consulta rápida a alguém
+11084	Mostre as duas versões a um amigo ou alguém da família em ordem aleatória, cada uma por cerca de cinco segundos. Faça três perguntas: para quem é isto? Qual é o benefício principal? O que a pessoa deve fazer depois? Anote as respostas exatas antes de explicar o anúncio. Depois pergunte qual detalhe a pessoa notou primeiro e o que foi difícil de achar.
+11085	Esta é uma pequena verificação de sala de aula. Não é um teste científico nem uma evidência de vendas futuras. O objetivo é achar diferenças entre o que você queria dizer e o que a pessoa entendeu. Se a resposta não for clara, melhore a parte mais fraca e pergunte de novo.
+11086	Seus anúncios fictícios: o original e o revisado.
+11087	O público pretendido, o benefício e a ação.
+11088	Uma observação da comparação de cinco segundos.
+11089	Uma explicação curta com o nome do princípio de design por trás da sua mudança mais importante.
+11090	Uma coisa que você testaria com mais pessoas se esta fosse uma campanha de verdade.
+11091	Qual mudança ajudou a pessoa a entender a oferta mais rápido? Qual detalhe você precisou mudar de lugar ou reescrever, em vez de só trocar a cor? Lembre-se disso quando criar as peças da campanha do seu próprio projeto.
+11092	Atividade · Desafio do wireframe de página de destino
+11093	Crie o protótipo de um caminho útil
+11094	Tempo:¦cerca de 45 minutos.¦Objetivo:¦transformar a ideia de uma página de destino em um wireframe simples que outra pessoa consiga entender e experimentar.
+11095	Escolha um projeto real em que você está trabalhando ou invente uma oferta simples e sem risco, como uma aula de arte comunitária ou um serviço de conserto de bicicletas. Seu wireframe é um plano da página, não um design pronto. Você pode usar uma ferramenta de design, slides com links entre si ou esboços em papel fotografados em ordem. Concentre-se primeiro nas informações e no caminho.
+11096	Passo 1: Defina o visitante e a tarefa
+11097	Escreva uma frase que descreva para quem é a página e outra que descreva o que essa pessoa quer fazer. Por exemplo: “Um estudante que nunca usou o site deste clube de estudos quer achar o horário dos encontros e se inscrever.” Use essa tarefa para decidir o que entra na página. Se uma seção não ajuda o visitante a entender a oferta nem a dar o próximo passo, pergunte se ela é necessária.
+11098	Passo 2: Monte a página básica
+11099	Sua primeira versão deve incluir:
+11100	Um título que fale de um benefício real ou explique a oferta.
+11101	Uma explicação curta de apoio, em linguagem simples.
+11102	Uma ação principal com um texto que descreva o que ela faz.
+11103	Três pontos de valor curtos, cada um ligado a um recurso ou benefício real.

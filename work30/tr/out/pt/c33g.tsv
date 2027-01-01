@@ -1,0 +1,280 @@
+11854	Escolha KPIs ligados a um objetivo
+11855	Um¦indicador-chave de desempenho (KPI, key performance indicator)¦é uma medida que ajuda a acompanhar o progresso em direção a um objetivo. Comece pela decisão ou pela pergunta. Depois, escolha o menor conjunto de medidas úteis. Se a meta é conseguir agendamentos qualificados, os KPIs relevantes podem incluir agendamentos concluídos, custo por agendamento concluído e a parcela de agendamentos que a equipe consegue atender. As impressões podem ajudar a entender o contexto, mas não substituem os agendamentos concluídos.
+11856	Uma¦linha de base (baseline)¦é um valor anterior ou inicial usado para comparar. Um¦alvo (target)¦é um resultado que se quer alcançar. Só use os dois quando eles forem reais e bem definidos. Não invente uma linha de base ou um alvo só para o gráfico parecer completo. Se ainda não existe uma comparação confiável, mostre o resultado atual e diga que esta é a primeira medição.
+11857	Anote as definições das métricas
+11858	Para cada KPI, registre qual evento é contado, o numerador e o denominador, a fonte, o período, o fuso horário, a janela de atribuição e o que ficou de fora. Se o número vem de um questionário ou de uma estimativa, avise isso. Se faltam alguns dados, mostre que faltam, em vez de tratar os espaços vazios como zero. Um relatório também precisa dizer se conta todos os visitantes ou só os visitantes únicos.
+11859	Use períodos equivalentes ao comparar semanas ou meses. Uma semana com feriado, uma mudança de preço, uma atualização no rastreamento ou uma nova fonte de tráfego podem mudar os números. Anote essas mudanças para que quem lê o gráfico não pense que os períodos eram iguais.
+11860	Escolha um visual que combine com a pergunta
+11861	Um gráfico de linhas costuma ser útil para mostrar uma tendência ao longo do tempo. As barras ajudam a comparar categorias ou versões. Uma tabela pode ser melhor quando os valores exatos importam. Dê nome aos eixos e às unidades, inclua o período e use legendas quando o gráfico precisar de contexto. Gráficos de barras normalmente precisam começar no zero: cortar o eixo pode fazer uma diferença pequena parecer enorme.
+11862	Não dependa só da cor para diferenciar uma série. Use rótulos diretos ou padrões quando ajudar, verifique o contraste e faça um gráfico que dê para entender em tons de cinza. Evite efeitos 3D decorativos. Tenha cuidado com gráficos de dois eixos: duas linhas que se movem juntas em escalas diferentes podem parecer ligadas, mesmo quando as evidências não mostram uma relação.
+11863	Veja o funil como um lugar para investigar
+11864	Um funil mostra quantas pessoas passam por cada etapa, como impressões, cliques, visitas à página de destino, formulários iniciados e pedidos concluídos. Acrescente a taxa de passagem de uma etapa para a próxima, mas explique como você a calculou. Os números ajudam a mostrar onde aparece uma queda. Eles não explicam sozinhos por que ela aconteceu.
+11865	Se as impressões continuam parecidas, mas os cliques caem, você pode verificar se o público ou a peça criativa mudou. Se os cliques continuam parecidos, mas menos formulários são concluídos, examine a página, os tipos de aparelho usados, o tempo de carregamento, os erros no formulário e a qualidade do tráfego. Esses são lugares possíveis para olhar, não causas confirmadas. Verifique se o rastreamento está funcionando antes de recomendar um novo design.
+11866	Escreva um relatório que ajude as pessoas a agir
+11867	Um relatório útil diz o que aconteceu, quais evidências confirmam isso, o que ainda é incerto e que ação você recomenda. Por exemplo: “Os pedidos concluídos caíram de 24 para 17 nesta semana. A taxa de conclusão do formulário também caiu no celular, e o formulário mudou na terça-feira. Recomendo procurar erros no celular antes de mudar o anúncio.” Esse texto dá ao leitor um próximo passo sem fingir que a causa já foi descoberta.
+11868	Separe descrição de causa. “Os pedidos caíram depois da atualização da página” descreve quando aconteceu. “A atualização causou a queda” é uma afirmação mais forte e precisa de evidências mais fortes. Inclua o tamanho das amostras e os dados que faltam, e avise se o rastreamento mudou. Uma captura de tela de um gráfico sem as definições das métricas é difícil para outra pessoa conferir.
+11869	Experimente: faça um painel de uma página
+11870	Use a campanha fictícia da aula 5.2. Crie três KPIs ligados ao objetivo da campanha, um pequeno funil com os números e as taxas de cada etapa, uma nota sobre a fonte e uma recomendação. Acrescente o período e defina o que conta como conversão. Inclua uma ressalva sobre os dados. Pergunte a um amigo ou a alguém da família que decisão o painel ajuda a tomar. Se a pessoa não souber dizer, tire as métricas que sobram ou reescreva os rótulos.
+11871	Um gráfico mostra mais cliques nesta semana, mas não mostra o período, a definição de clique nem as mudanças na campanha. Dá para concluir que a peça criativa melhorou? Não. Antes de afirmar isso, você precisa de definições iguais e de contexto, e talvez de uma comparação justa.
+11872	Um painel começa com uma decisão
+11873	Defina a decisão
+11874	Escolha um KPI principal
+11875	Mostre a tendência ou o funil
+11876	Escreva a próxima ação
+11877	Os cliques continuam estáveis, mas os envios do formulário caem. O que o painel deve ajudar você a investigar?
+11878	Mostre os formulários iniciados e concluídos por tipo de aparelho e verifique se o rastreamento ou uma mudança no formulário explica a queda.
+11879	5.4 · Marketing de crescimento (Growth Marketing)
+11880	Crescer é um ciclo de aprendizado, não um monte de truques
+11881	Guia visual · Escolha um experimento de crescimento
+11882	Aquisição¦Teste uma mensagem mais clara na página de destino com novos visitantes.
+11883	Retenção¦Pergunte aos clientes que voltam o que torna o serviço útil de novo.
+11884	Experimente:¦Escreva uma hipótese, uma medida e uma regra de parada.
+11885	No fim desta aula, você deve conseguir¦transformar evidências em uma ideia de crescimento que dá para testar, escolher um experimento sensato e saber a diferença entre atrair um cliente e manter um cliente. Reserve cerca de 25 minutos para a leitura e 30 minutos para a prática.
+11886	O marketing de crescimento olha para toda a jornada do cliente: aquisição (como as pessoas encontram você), ativação (se elas chegam a um primeiro momento útil), retenção (se elas voltam ou ficam), indicação (se elas recomendam você) e receita (se o serviço consegue se sustentar). Essas etapas estão ligadas. Mais publicidade pode trazer mais visitantes, mas não conserta um cadastro confuso, uma entrega atrasada ou um produto que não resolve o problema. Se as pessoas chegam e vão embora, a pergunta útil é onde a experiência delas deixa de funcionar.
+11887	Comece com um sinal real
+11888	Uma ideia de crescimento deve começar com algo que você observou: uma dúvida no atendimento, uma entrevista, uma queda em uma jornada medida ou um comportamento que os clientes repetem. Separe a evidência da sua explicação para ela. “Nove de doze pessoas perguntaram quando o orçamento do conserto ficaria pronto” é evidência. “Elas vão agendar se colocarmos uma barra de progresso” é uma hipótese para testar. A primeira é um registro do que aconteceu; a segunda é uma possível explicação e solução.
+11889	Escreva a hipótese de um jeito que possa mostrar que você está errado:¦Por causa de [evidência específica], acreditamos que [mudança] para [público] vai melhorar [um resultado principal], mantendo [métrica de proteção] em um nível aceitável.¦Por exemplo: “Como várias pessoas entrevistadas disseram que hesitam em pedir um conserto antes de ver o preço provável, mostrar um exemplo de orçamento bem identificado pode aumentar os pedidos qualificados concluídos sem aumentar a confusão sobre o custo final.” A métrica de proteção (guardrail) importa: uma mudança que aumenta os cliques, mas também cria expectativas enganosas, não é um bom resultado.
+11890	Planeje um teste justo
+11891	Antes de começar, decida o que conta como sucesso. Defina o público, o evento exato que você vai contar, a comparação, a duração do teste e o que mais você vai observar. Se você mudar o título, o preço, o layout da página e o público de uma vez só, não vai saber qual mudança fez diferença. Quando o público e o tráfego permitirem, mostre versões diferentes, por sorteio, a pessoas comparáveis. Se um teste com sorteio não for viável, você ainda pode aprender com entrevistas, um pequeno protótipo ou uma comparação de antes e depois bem descrita, mas seja honesto sobre os limites.
+11892	Escolha uma métrica principal ligada à meta. Acrescente métricas de proteção, como reembolsos, reclamações, cancelamentos de inscrição, pedidos de suporte ou tempo para atender cada cliente. Uma métrica pode melhorar enquanto a experiência piora. Por exemplo, um título mais alarmante pode aumentar os formulários iniciados, mas também atrair pessoas que esperavam algo que o serviço não pode oferecer. Acompanhe os dois resultados antes de decidir.
+11893	Defina uma regra de decisão antes de ver os resultados. Decida que tamanho de melhora seria útil, de que evidências você precisa e quando vai parar. Um resultado pequeno demais para fazer diferença pode não valer o custo de criar a mudança. Uma amostra muito pequena pode variar bastante por acaso, então não trate meia dúzia de respostas como prova. A significância estatística, quando dá para calcular, ainda não diz se a mudança vale a pena, é justa ou cabe no bolso. Se o resultado não for claro, diga que é inconclusivo e planeje um teste melhor, em vez de cantar vitória.
+11894	Olhe além do primeiro clique
+11895	Retenção significa que os clientes continuam usando um serviço ou mantêm uma relação com ele durante um período definido. Sempre diga o que “retido” significa e qual período você está medindo. Um grupo de estudo semanal pode contar quem volta na semana seguinte; um serviço sazonal pode precisar de um período maior. Uma coorte (cohort) reúne pessoas com um ponto de partida em comum, como o mês em que se cadastraram. Comparar coortes pode mostrar se os clientes mais novos têm uma experiência diferente, mas primeiro verifique se houve mudanças no preço, no público, na época do ano ou no rastreamento.
+11896	As indicações podem ajudar quando as pessoas estão satisfeitas e o convite é relevante. Uma oferta de indicação clara deve explicar qualquer recompensa e suas condições; ela não deve pressionar os clientes a convidar amigos nem esconder incentivos. Um ciclo de crescimento (growth loop) é um processo que se repete, em que o uso de um cliente pode ajudar outra pessoa a descobrir o serviço ou a se beneficiar dele. Por exemplo, um projeto compartilhado pode levar naturalmente ao convite de um colega de equipe. Isso é uma possibilidade para investigar, não uma prova de que todo cliente vai convidar alguém. Meça se o ciclo realmente acontece e se a pessoa convidada recebe valor de verdade.
+11897	Defina prioridades sem fingir que prevê o futuro
+11898	Quando uma equipe tem mais ideias do que tempo, compare o possível impacto de cada ideia, a confiança nas evidências, o esforço e o risco. Uma pontuação simples pode ajudar um grupo a explicar suas escolhas, mas não é uma previsão. Uma entrevista barata que resolve uma grande dúvida pode ser mais útil do que uma campanha grande baseada em uma suposição não testada. Anote quais necessidades podem ter sido esquecidas, o que pode dar errado e o que você faria se o resultado fosse negativo.
+11899	Experimente: escolha seu primeiro experimento
+11900	Use a campanha fictícia da aula 5.2. Escreva duas hipóteses de crescimento: uma sobre ajudar as pessoas a chegar a um primeiro momento útil e outra sobre manter o interesse delas. Para cada uma, diga a evidência, o público, a mudança, a métrica principal e a métrica de proteção. Classifique as duas por impacto, confiança, esforço e risco, explicando sua avaliação em uma frase. Depois, planeje o primeiro teste: descreva a comparação, o evento que você vai contar, por quanto tempo ele vai durar e a regra de decisão. Termine com três resultados possíveis (promissor, decepcionante e inconclusivo) e diga o que a equipe deve fazer depois de cada um.
+11901	Uma linha de assunto de e-mail aumenta as aberturas, mas menos pessoas completam o formulário de cadastro e mais pessoas cancelam a inscrição. O experimento foi um sucesso? Não, se olharmos só para as aberturas. Veja o resultado esperado junto com as métricas de proteção e depois investigue se o e-mail fez uma promessa que a página de cadastro não cumpriu.
+11902	Monte um experimento de crescimento
+11903	Encontre um gargalo
+11904	Escreva uma hipótese que dê para testar
+11905	Escolha uma métrica e uma métrica de proteção
+11906	Decida com base nos resultados
+11907	Você quer mostrar exemplos de preços. Escolha uma métrica e uma métrica de proteção.
+11908	Meça os pedidos qualificados de orçamento e fique de olho se aumentam a confusão ou as reclamações sobre tarifas.
+11909	5.5 · Otimização de marketing
+11910	Melhore o sistema sem correr atrás de variações sem importância
+11911	Guia visual · Faça um teste de otimização justo
+11912	1 · Hipótese¦Um título mais claro pode ajudar¦→
+11913	2 · Teste¦Compare duas versões¦→
+11914	3 · Medida¦Use a mesma definição de conversão¦→
+11915	4 · Decisão¦Revise as incertezas e os limites
+11916	Experimente:¦O que você manteria igual ao testar um título?
+11917	No fim desta aula, você deve conseguir¦investigar uma mudança no desempenho, fazer uma recomendação de orçamento responsável e registrar o que as evidências podem ou não dizer. Reserve cerca de 25 minutos para ler e 30 minutos para a simulação.
+11918	Otimizar significa melhorar um sistema em direção a uma meta clara. Não significa mudar alguma coisa toda vez que um número se mexe. Antes de reagir a uma taxa de conversão mais baixa, pergunte se os dados estão sendo coletados do mesmo jeito, se o público ou o período mudou e se a experiência do cliente mudou. Um erro de rastreamento pode parecer uma falha de marketing. Uma mudança de época do ano pode parecer um problema repentino na peça criativa. A primeira tarefa é verificar o que realmente aconteceu.
+11919	Encontre o gargalo antes de receitar uma solução
+11920	Resolva o problema na ordem certa. Primeiro, verifique se o evento e o denominador estão definidos sempre do mesmo jeito. Depois, encontre a etapa da jornada em que aparece a maior mudança relevante. Compare segmentos úteis, como celular e computador, só quando tiver um motivo e informação suficiente para evitar conclusões enganosas. Por fim, examine a própria experiência. Uma queda nos cadastros pelo celular depois de uma atualização da página é um motivo para testar o formulário em um celular, não uma prova imediata de que o público está errado.
+11921	Escreva várias explicações antes de escolher uma. Imagine que os cliques estão estáveis, mas os pedidos concluídos caem. As explicações possíveis incluem um formulário com defeito, um preço confuso, uma página mais lenta, uma mudança na qualidade do tráfego ou um problema de medição. Isso são hipóteses, não conclusões. Verifique primeiro a evidência mais simples: teste o formulário, revise os registros de eventos e compare o mesmo aparelho e a mesma fonte nos dois períodos. Uma boa recomendação combina com a força das evidências. “Verificar o formulário do celular hoje” pode fazer sentido; “refazer a campanha inteira” talvez não.
+11922	Distribua o orçamento pensando nas renúncias
+11923	Ao comparar canais, não olhe só para o custo médio do passado. Um canal que foi bem com um orçamento pequeno pode ficar menos eficiente quando o gasto aumenta ou quando o público disponível fica saturado. Pense no resultado marginal: que resultado qualificado a mais o próximo valor gasto pode trazer? Pergunte também se a equipe consegue atender as pessoas que atrai. Um lead barato que nunca responde ou que não pode ser atendido não é automaticamente um bom negócio.
+11924	Para uma decisão de orçamento em sala de aula, use números fictícios e diga quais são suas suposições. Dê um propósito a cada canal, defina o resultado e guarde um valor pequeno para aprender, se a incerteza for importante. Combinem uma data de revisão e uma regra de parada antes de gastar o dinheiro. Por exemplo, a equipe pode pausar um teste se o rastreamento falhar, se as reclamações passarem de um nível definido ou se o serviço chegar ao limite da capacidade. Uma regra de parada protege o orçamento e também as pessoas que recebem a campanha. Ela não garante que o teste vai funcionar.
+11925	Use os dados dos clientes com cuidado
+11926	Colete só as informações necessárias para um propósito claro. Limite quem pode acessá-las, evite colocar detalhes privados em apresentações da turma e apague ou torne anônimos os registros quando não forem mais necessários. Um painel que junta nomes, locais e grupos pequenos ainda pode identificar alguém, mesmo sem os nomes. Use exemplos com dados agrupados nos trabalhos de estudante e não colete informações sensíveis só porque uma ferramenta permite. Antes de usar rastreamento ou publicidade de verdade, verifique os requisitos oficiais atuais e busque orientação adequada.
+11927	Mantenha um registro de melhorias
+11928	Para cada mudança, registre o problema, a evidência, a hipótese, a mudança feita, o resultado, a limitação e a próxima ação. Inclua os testes que não funcionaram. Esse registro ajuda a equipe a não repetir a mesma ideia e facilita aprender com um resultado inesperado. Não escolha só as datas favoráveis nem apague discretamente os resultados decepcionantes. Se uma medição teve defeito, explique o que falhou e por que os dados não podem ser comparados. Anotações claras tornam um projeto mais útil para a próxima pessoa que assumir o trabalho.
+11929	Experimente: descubra o problema antes de gastar
+11930	O custo por pedido informado de uma campanha fictícia dobra na semana em que o rastreamento é atualizado. Escreva três explicações possíveis e depois o primeiro passo de verificação para cada uma. Qual você verificaria primeiro, e por quê? Em seguida, imagine que o formulário do celular tem um erro confirmado. Recomende uma ação para o dia seguinte e outra ação, separada, para o mês seguinte. Diga uma métrica de proteção e um fato que você ainda precisa saber antes de mover mais orçamento. Sua resposta deve mostrar a diferença entre um conserto imediato, um teste de prazo mais longo e uma suposição.
+11931	Os cliques aumentaram, mas os pedidos qualificados ficaram iguais e as reclamações ao suporte subiram. A equipe deve gastar mais porque o anúncio está chamando atenção? Não. Antes de ampliar, revise a qualidade dos pedidos e as reclamações, verifique o rastreamento e investigue a experiência do cliente. Atenção só é útil quando ajuda as pessoas certas a chegar a um bom resultado.
+11932	Descubra o problema antes de mudar o gasto
+11933	Verifique o rastreamento
+11934	Encontre a etapa que mudou
+11935	Examine a experiência do usuário
+11936	Teste um conserto específico
+11937	Os pedidos pelo celular caíram depois que um novo formulário entrou no ar. O que você deve fazer antes de ajustar a segmentação?
+11938	Tente enviar o formulário em um celular e verifique se o evento é registrado. Um defeito no formulário ou no rastreamento pode explicar a queda.
+11939	Estudo de caso · Campanha fictícia de SaaS
+11940	Campanha fictícia de SaaS: escolha o que testar em seguida
+11941	Todos os números abaixo são fictícios e foram criados para praticar.¦A pequena equipe de um software de agendamento quer atrair usuários de teste qualificados. “Qualificado” significa que a pessoa faz parte do público desejado de pequenas empresas e conclui a configuração básica. A equipe tem um orçamento limitado e só consegue dar suporte a um certo número de novos testes por semana. Sua tarefa não é encontrar um canal mágico. É ler os dados, fazer uma recomendação cuidadosa e dizer o que você ainda precisa aprender. Reserve cerca de 45 minutos.
+11942	A tabela mostra um período curto de campanha. A plataforma contou as impressões e os cliques; a equipe registrou separadamente os testes e os testes qualificados. Antes de comparar canais, confirme que todos concordam sobre o que “teste” e “qualificado” significam e que foram usados o mesmo período e as mesmas regras de atribuição.
+11943	Canal
+11944	Gasto
+11945	Cliques
+11946	Testes
+11947	Testes qualificados
+11948	Redes sociais
+11949	Newsletter
+11950	Leia os números dentro do contexto
+11951	Comece com a taxa de cliques (cliques divididos por impressões), depois a conversão de clique em teste (testes divididos por cliques), o custo por teste (gasto dividido por testes) e o custo por teste qualificado (gasto dividido por testes qualificados). A busca tem taxa de cliques de 4%, conversão de clique em teste de 10%, $5 por teste e $10 por teste qualificado. As redes sociais têm taxa de cliques de 2%, conversão de 6%, cerca de $4.17 por teste e cerca de $16.67 por teste qualificado. A newsletter tem taxa de cliques de 3%, conversão de 15%, cerca de $4.44 por teste e cerca de $6.67 por teste qualificado.
+11952	Esses cálculos respondem a perguntas diferentes. As redes sociais geraram mais cliques e testes, mas também tiveram o maior custo por teste qualificado neste retrato do momento. A newsletter teve o menor custo por teste qualificado, mas gastou só $200. Não sabemos se um espaço maior na newsletter alcançaria o mesmo tipo de leitor ou manteria o mesmo desempenho. A busca parece trazer mais testes qualificados por dólar do que as redes sociais neste período, mas um único período, sozinho, não é uma previsão confiável. Os números também não dizem nada ainda sobre quem fica, quem paga ou quem precisa de um suporte caro.
+11953	Faça uma recomendação que você consiga defender
+11954	Escreva uma recomendação curta para as próximas duas semanas. Diga o objetivo, o que você manteria, pausaria ou testaria, e por quê. Um caminho razoável é proteger os canais que parecem trazer usuários qualificados, definir um teto baixo para um teste maior na newsletter e investigar por que as redes sociais geram muitos testes, mas menos qualificados. Outra recomendação também pode ser defensável se explicar as renúncias e usar uma regra de parada clara. Evite mover o orçamento inteiro com base em um único período curto.
+11955	Proponha um experimento. Por exemplo, compare uma mensagem mais específica nas redes sociais com a mensagem atual, mantendo o público e a página de destino iguais. Defina o público, a única mudança, a métrica principal, uma métrica de proteção e a duração do teste. Se você testar um espaço maior na newsletter, diga que o público e o espaço mudaram; o custo antigo por teste qualificado não é uma promessa sobre o novo. Decida com antecedência que resultado justificaria manter a mudança e o que você vai fazer se o resultado for pequeno demais para interpretar.
+11956	Pergunte o que está faltando
+11957	Antes de dizer que um canal dá lucro, pergunte como a equipe define “qualificado”, se os canais usam a mesma janela de atribuição, o que acontece depois de um teste, quantas pessoas viram clientes pagantes e se a equipe consegue dar suporte a mais usuários. Pergunte também se os reembolsos, os cancelamentos ou os pedidos de suporte são diferentes em cada canal. Uma campanha que traz muitos testes de pessoas que não combinam com o produto pode custar mais para atender do que rende. Uma campanha com menos usuários pode ser mais valiosa se esses usuários alcançam um resultado real e continuam satisfeitos.
+11958	Escreva seu memorando de decisão
+11959	Em uma página, inclua seus cálculos, a recomendação, o plano do experimento, um risco e dois fatos que faltam e que você pediria à equipe. Separe o que a tabela mostra do que você deduz. Por exemplo, “o custo por teste qualificado da newsletter é o menor neste período” é um cálculo; “a newsletter é o melhor canal” é uma afirmação mais ampla, que precisa de mais evidências. Termine com uma frase dizendo o que você mudaria se novas evidências contrariassem sua recomendação.
+11960	Atividade · Simulador de análise de campanha
+11961	Monte um modelo simples de campanha e coloque-o à prova
+11962	Use só números fictícios.¦Este exercício é uma simulação em planilha, não uma previsão para uma campanha real. Reserve cerca de 40 minutos. O objetivo é deixar as suposições visíveis, ligar os cálculos do jeito certo e perceber como dados de entrada incertos afetam uma recomendação.
+11963	Crie quatro células de entrada: orçamento ($500), custo por mil impressões ($10 de CPM), taxa de cliques (2%) e taxa de conversão de cliques (5%). Nas fórmulas, escreva as porcentagens como decimais (2% = 0.02). Dê a cada entrada um nome e uma unidade clara. Depois, crie linhas de resultado para impressões estimadas, cliques, conversões, custo por clique e custo por conversão.
+11964	Prepare as fórmulas
+11965	Impressões estimadas = orçamento ÷ CPM × 1,000. Cliques estimados = impressões × taxa de cliques. Conversões estimadas = cliques × taxa de conversão de cliques. Custo por clique = orçamento ÷ cliques. Custo por conversão = orçamento ÷ conversões. Com as suposições iniciais, a planilha deve mostrar 50,000 impressões, 1,000 cliques, 50 conversões, $0.50 por clique e $10 por conversão. Se um denominador for zero, mostre “não disponível” em vez de um erro ou de um valor inventado.
+11966	Use referências de células para que uma mudança em uma suposição atualize os resultados. Evite digitar o mesmo número de entrada em várias fórmulas; isso deixa a planilha mais difícil de conferir e mais fácil de estragar. Coloque uma nota ao lado de cada fórmula explicando o que ela representa. Se você trabalha com um parceiro, peça que ele siga um resultado de volta até as células de entrada, sem a sua ajuda.
+11967	Teste três cenários
+11968	Primeiro, baixe a taxa de cliques de 2% para 1%, mantendo as outras suposições iguais. Depois, volte para 2% e baixe a taxa de conversão de cliques de 5% para 2%. Por fim, crie um terceiro cenário em que as duas taxas mudam. Registre as impressões, os cliques, as conversões e o custo por conversão de cada um. Explique qual suposição mais mudou o resultado e por quê. Repare que baixar a taxa de cliques muda o número estimado de visitas, enquanto baixar a taxa de conversão muda quantas visitas viram resultados. Neste modelo simplificado, as duas podem afetar o custo por conversão, mas nenhuma explica por que a taxa poderia mudar na vida real.
+11969	Verifique os limites do modelo
+11970	A simulação supõe que o CPM, a taxa de cliques e a taxa de conversão continuam iguais quando o gasto muda. Públicos reais podem ficar saturados; os espaços de anúncio podem variar; as pessoas não se comportam como unidades idênticas; e a atribuição pode estar incompleta. O modelo não prova que um anúncio causou uma conversão. Ele também ignora os reembolsos, a qualidade dos clientes, os custos do serviço e se a equipe consegue atender a demanda. Dê à planilha o título “Simulação educativa, não é uma previsão de campanha” para que o leitor não confunda fórmulas arrumadas com certeza.
+11971	Transforme sua planilha em uma explicação curta
+11972	Escreva um parágrafo curto com seu resultado de base, o cenário que mais mudou, uma recomendação e duas limitações. Não diga “vamos conseguir 50 clientes”. Diga “com estas suposições, a planilha estima 50 conversões”. Essa pequena mudança nas palavras importa: uma descreve o resultado de um modelo; a outra soa como uma promessa.
+11973	Sua planilha prevê o dobro de conversões quando o orçamento dobra. Isso significa que a campanha vai mesmo trazer o dobro? Não. O modelo mantém as taxas de desempenho iguais, mas os custos reais, o tamanho do público e o comportamento de conversão podem mudar quando o gasto cresce. Explique essa limitação no relatório.
+11974	Atividade · Otimize a divisão de um orçamento
+11975	Faça um plano de orçamento que possa mudar com novas evidências
+11976	Exercício fictício, só para a sala de aula.¦Reserve cerca de 35 minutos. Você tem $1,000 para dividir entre busca, redes sociais e newsletter, usando os dados do estudo de caso. Sua meta são usuários de teste qualificados, não o maior número de cliques. Os custos do passado são um ponto de partida para a conversa, não uma promessa sobre o que a próxima campanha vai trazer.
+11977	Faça um primeiro rascunho
+11978	Escolha uma divisão inicial e deixe uma pequena reserva para aprender ou para custos inesperados. Para cada canal, escreva o valor, o motivo de ele merecer esse valor e a principal incerteza. Com o custo por teste qualificado do período passado, você pode calcular uma estimativa de exemplo: gasto planejado dividido por esse custo. Escreva toda estimativa como condicional: “Se a média do passado se repetisse, este gasto corresponderia a…” Nunca escreva como um número garantido de clientes.
+11979	Antes de comprometer o valor total, verifique se a equipe consegue dar suporte aos testes, se “qualificado” está definido sempre do mesmo jeito e se os resultados podem ser comparados entre os espaços de anúncio. Se você não souber, anote isso como uma pergunta, em vez de supor a resposta em silêncio.
+11980	Coloque o plano à prova
+11981	Agora mude duas suposições: o custo por teste qualificado da newsletter sobe 50%, e a qualidade dos testes das redes sociais melhora 25%. Recalcule os resultados de exemplo. Explique se você mudaria sua divisão. Você pode manter o plano original se explicar por que as evidências ainda o apoiam; mudar números automaticamente não é o objetivo. O objetivo é ver se sua decisão depende de uma suposição que pode facilmente estar errada.
+11982	Defina uma regra de revisão
+11983	Escolha um resultado para acompanhar, como o custo por teste qualificado, e uma métrica de proteção, como a capacidade de suporte ou a taxa de reclamações. Escolha uma data de revisão e escreva o que faria você pausar, continuar ou fazer outro teste. Uma regra razoável pode pausar um canal se o rastreamento parar de funcionar, se o público claramente não combinar ou se os custos passarem de um teto combinado antes, depois de reunir resultados comparáveis suficientes. A regra deve ser específica o bastante para que um colega de equipe possa aplicá-la sem adivinhar.
+11984	Revisão por outra pessoa
+11985	Peça a um amigo ou a alguém da família para apontar a suposição mais arriscada do seu plano. A pessoa pode dizer que o espaço disponível na newsletter muda quando se gasta mais, que o público das redes sociais não era bem qualificado ou que a equipe não acompanhou o que acontece depois de um teste. Revise seu plano para que o primeiro passo reúna evidências sobre essa incerteza antes de comprometer o orçamento completo.
+11986	Escreva uma justificativa curta para você
+11987	Inclua sua divisão, os cálculos, as suposições, o resultado de colocar o plano à prova, a regra de revisão e uma pergunta que você faria à equipe antes do lançamento. Termine separando seu fato mais forte da sua dedução mais fraca. Um plano de orçamento útil deixa claro por que pode estar errado e que evidência o mudaria.
+11988	Recursos e revisão da Semana 5
+11989	Kit da Semana 5: meça, teste e explique
+11990	Guarde juntas as ferramentas desta semana: um dicionário de métricas, uma folha de fórmulas, um painel do funil, um registro de experimentos e os cenários de orçamento. Quando um número aparece em um relatório, o leitor deve conseguir ver de onde ele veio, o que ele conta e o que fica de fora. Uma planilha é útil porque dá para examinar as fórmulas; a documentação da plataforma é útil para verificar o que ela chama de clique ou conversão.
+11991	Termos principais
+11992	Taxa de cliques (click-through rate, CTR)
+11993	Cliques divididos por impressões. Mostra com que frequência uma impressão levou a um clique, segundo a definição da plataforma escolhida. Não diz se o clique veio do público certo.
+11994	Custo de aquisição de clientes (customer acquisition cost, CAC)
+11995	Os custos de aquisição relevantes divididos pelo número de clientes conquistados, com período e base definidos. Diga quais custos e clientes você inclui; não confunda usuários de teste com clientes pagantes.
+11996	Valor do cliente ao longo do tempo (lifetime value, LTV)
+11997	Uma estimativa do valor da relação com um cliente ao longo do tempo. Ela depende de suposições sobre retenção, receita e custos. Trate-a como uma estimativa, não como um valor garantido.
+11998	Um grupo de pessoas com um evento ou período inicial em comum, como o mês em que começaram um teste. As coortes podem ajudar a comparar experiências, desde que você leve em conta outras mudanças entre os grupos.
+11999	Métrica de proteção (guardrail)
+12000	Uma medida acompanhada junto com o resultado principal para perceber danos ou efeitos indesejados, como reclamações, cancelamentos de inscrição, reembolsos ou excesso de trabalho da equipe.
+12001	Antes de compartilhar um gráfico
+12002	Verifique o título, o período, as unidades, a fonte, o denominador e a definição da métrica. Confirme que os dados que faltam estão visíveis e que a escala não exagera uma diferença pequena. Se for possível identificar pessoas em um grupo pequeno, junte ou tire os detalhes antes de compartilhar. Escreva uma frase sobre o que não dá para concluir a partir do gráfico.
+12003	Fechamento da Semana 5
+12004	A ideia principal desta semana é que uma métrica só é útil quando ajuda a responder a uma pergunta real. Escolha poucas medidas ligadas ao objetivo, examine a jornada do cliente e investigue mudanças incomuns antes de apontar uma causa. Use experimentos para reduzir a incerteza, use métricas de proteção para perceber efeitos indesejados e guarde no seu registro tanto os resultados bons quanto os ruins. Um gráfico descritivo pode mostrar que duas coisas mudaram juntas, mas sozinho não prova que uma causou a outra.
+12005	Para a sua revisão, envie um relatório curto de desempenho que separe os resultados observados, os cálculos, os cenários simulados, as hipóteses e as recomendações. Inclua a decisão que você acha que as evidências apoiam, uma incerteza e o que você verificaria em seguida. Confirme que um amigo ou alguém da família consegue seguir seu raciocínio sem precisar adivinhar o que suas métricas significam.
+12006	Estude os resultados da campanha inventada da empresa de software, no estudo de caso da Semana 5. Depois, recomende o que tentar em seguida.
+12007	Faça estas coisas:
+12008	Uma planilha.¦Copie os números do estudo de caso e use fórmulas que possamos ver.
+12009	Uma lista do que cada número significa.
+12010	Estes resultados de cada canal:¦taxa de cliques (CTR), a parcela de cliques que viraram testes, custo por clique (CPC), custo por teste e custo por teste qualificado.
+12011	Um painel de uma página.¦Gráficos com nomes, unidades e datas claros.
+12012	Uma explicação de 700 a 1,000 palavras.¦O que os números dizem e o que eles não podem dizer.
+12013	Um plano para gastar $1,000.¦Divida entre os canais e guarde uma parte para testar. Depois, mostre duas versões de “e se”, por exemplo, se os cliques custarem 20% a mais.
+12014	Uma ideia para testar.¦O que você acha que vai acontecer e como verificaria isso.
+12015	Limites.¦Qualquer problema de privacidade ou de dados para lembrar.
+12016	Use os números do estudo de caso exatamente como estão e avise que são inventados.
+12017	Não invente vendas, clientes que voltam nem valor do cliente ao longo do tempo (LTV).
+12018	Explique por que não dá para calcular o retorno sobre o gasto com anúncios (ROAS) nem o retorno sobre o investimento (ROI) com estes dados. Faltam algumas informações sobre dinheiro.
+12019	Se uma fórmula fizer uma divisão por zero, escreva “não disponível”, e não 0.
+12020	Confira se a soma dos valores dos canais dá o total.
+12021	Contas e definições (30 pontos):¦fórmulas e unidades corretas
+12022	Painel (20 pontos):¦fácil de ler e ajuda alguém a decidir
+12023	Explicação (20 pontos):¦foca nos testes qualificados e é honesta sobre o que é incerto
+12024	Orçamento e teste (20 pontos):¦a soma está certa, tem duas versões de “e se” e um teste com uma métrica de proteção
+12025	Mostrar seu trabalho (10 pontos):¦dá para acompanhar seus números, e você anota os limites de privacidade
+12026	Este quiz confere as ideias principais da Semana 5.
+12027	Uma pessoa vê um anúncio três vezes. Qual afirmação pode ser verdadeira?
+12028	Necessariamente três pessoas diferentes
+12029	Uma impressão e três compras
+12030	O alcance é sempre igual às impressões
+12031	Três impressões e uma pessoa alcançada, segundo a definição do relatório
+12032	As impressões contam exibições; o alcance estima pessoas ou contas diferentes que viram o anúncio.
+12033	Correto. As impressões contam exibições; o alcance estima pessoas ou contas diferentes que viram o anúncio.
+12034	Reveja a explicação: As impressões contam exibições; o alcance estima pessoas ou contas diferentes que viram o anúncio.
+12035	Uma campanha tem 600 cliques em 30,000 impressões. Qual é a CTR (taxa de cliques)?
+12036	Correto. 600 / 30,000 × 100 = 2%.
+12037	Reveja a explicação: 600 / 30,000 × 100 = 2%.
+12038	Há 30 conversões em 600 cliques. Qual é a taxa de conversão de cliques?
+12039	30 / 600 × 100 = 5%; é preciso informar o denominador.
+12040	Correto. 30 / 600 × 100 = 5%; é preciso informar o denominador.
+12041	Reveja a explicação: 30 / 600 × 100 = 5%; é preciso informar o denominador.
+12042	O gasto com mídia é $300 e os cliques são 600. Qual é o CPC (custo por clique)?
+12043	CPC = gasto com mídia / cliques = 300 / 600 = $0.50.
+12044	Correto. CPC = gasto com mídia / cliques = 300 / 600 = $0.50.
+12045	Reveja a explicação: CPC = gasto com mídia / cliques = 300 / 600 = $0.50.
+12046	O gasto é $300 e 30 novos clientes são conquistados. Qual é o custo de aquisição contando só a mídia?
+12047	300 / 30 = $10. O CAC completo pode incluir outros custos relevantes de vendas e marketing.
+12048	Correto. 300 / 30 = $10. O CAC completo pode incluir outros custos relevantes de vendas e marketing.
+12049	Reveja a explicação: 300 / 30 = $10. O CAC completo pode incluir outros custos relevantes de vendas e marketing.
+12050	A receita atribuída é $1,200 e o gasto com anúncios é $300. Qual é o ROAS (retorno sobre o gasto com anúncios)?
+12051	60% de ROI automaticamente
+12052	400 dólares de lucro
+12053	ROAS = receita atribuída / gasto com anúncios = 4. Ele não considera as margens do produto nem todos os custos.
+12054	Correto. ROAS = receita atribuída / gasto com anúncios = 4. Ele não considera as margens do produto nem todos os custos.
+12055	Reveja a explicação: ROAS = receita atribuída / gasto com anúncios = 4. Ele não considera as margens do produto nem todos os custos.
+12056	A contribuição antes da mídia é $480 e o gasto com mídia é $300. Supondo, para este exercício, que a contribuição veio toda da campanha, qual é o ROI da mídia?
+12057	A contribuição líquida depois da mídia é $180; 180 / 300 × 100 = 60%. Outros custos e as suposições de atribuição ainda importam.
+12058	Correto. A contribuição líquida depois da mídia é $180; 180 / 300 × 100 = 60%. Outros custos e as suposições de atribuição ainda importam.
+12059	Reveja a explicação: A contribuição líquida depois da mídia é $180; 180 / 300 × 100 = 60%. Outros custos e as suposições de atribuição ainda importam.
+12060	Uma campanha tem zero cliques. Como o CPC deve ser informado?
+12061	Indefinido ou impossível de calcular, com o motivo
+12062	Zero
+12063	Lucro infinito
+12064	Um dólar
+12065	A divisão por zero é indefinida; informar zero daria a falsa impressão de que os cliques foram grátis.
+12066	Correto. A divisão por zero é indefinida; informar zero daria a falsa impressão de que os cliques foram grátis.
+12067	Reveja a explicação: A divisão por zero é indefinida; informar zero daria a falsa impressão de que os cliques foram grátis.
+12068	Qual KPI do painel combina melhor com a meta de conseguir testes qualificados?
+12069	Só as impressões do logotipo
+12070	Todos os comentários, não importa o que digam
+12071	Número de reuniões internas
+12072	Custo por teste qualificado
+12073	O KPI deve refletir o objetivo real e a definição de “qualificado”.
+12074	Correto. O KPI deve refletir o objetivo real e a definição de “qualificado”.
+12075	Reveja a explicação: O KPI deve refletir o objetivo real e a definição de “qualificado”.
+12076	Qual gráfico mostra melhor uma tendência semanal?
+12077	Um gráfico de barras 3D com as unidades escondidas
+12078	Uma grade aleatória de ícones
+12079	Um gráfico de linhas com rótulos claros
+12080	Um gráfico de pizza decorativo sem rótulos
+12081	As linhas podem mostrar tendências em ordem no tempo quando os eixos, os intervalos e as unidades são claros.
+12082	Correto. As linhas podem mostrar tendências em ordem no tempo quando os eixos, os intervalos e as unidades são claros.
+12083	Reveja a explicação: As linhas podem mostrar tendências em ordem no tempo quando os eixos, os intervalos e as unidades são claros.
+12084	As conversões pelo celular caem depois de uma atualização no rastreamento. O que deve acontecer primeiro?
+12085	Apagar as datas decepcionantes
+12086	Verificar as definições dos eventos e repetir a tarefa antes de apontar uma causa
+12087	Dobrar o gasto imediatamente
+12088	Declarar que o público não tem interesse
+12089	Mudanças na medição e erros na experiência do usuário podem parecer mudanças na demanda.
+12090	Correto. Mudanças na medição e erros na experiência do usuário podem parecer mudanças na demanda.
+12091	Reveja a explicação: Mudanças na medição e erros na experiência do usuário podem parecer mudanças na demanda.
+12092	Qual hipótese de crescimento dá para testar?
+12093	Mostrar um exemplo de orçamento pode melhorar os pedidos qualificados sem aumentar a confusão sobre tarifas
+12094	Uma marca melhor vai crescer de algum jeito
+12095	Todo mundo vai gostar da nova cor
+12096	O crescimento é garantido
+12097	Uma hipótese que dá para testar diz a mudança, o público, o resultado, a evidência e a métrica de proteção.
+12098	Correto. Uma hipótese que dá para testar diz a mudança, o público, o resultado, a evidência e a métrica de proteção.
+12099	Reveja a explicação: Uma hipótese que dá para testar diz a mudança, o público, o resultado, a evidência e a métrica de proteção.
+12100	O que uma coorte de retenção ajuda a comparar?
+12101	Totais sem relação e sem uma base em comum
+12102	Só preferências de logotipo
+12103	Valor garantido do cliente ao longo do tempo
+12104	Clientes com um período ou evento inicial em comum
+12105	As coortes ajudam a comparar grupos equivalentes e seu comportamento ao longo do tempo.
+12106	Correto. As coortes ajudam a comparar grupos equivalentes e seu comportamento ao longo do tempo.
+12107	Reveja a explicação: As coortes ajudam a comparar grupos equivalentes e seu comportamento ao longo do tempo.
+12108	O custo por teste qualificado da newsletter foi $6.67. O que se pode supor sobre dobrar o gasto?
+12109	O custo precisa cair para zero
+12110	O lucro está provado
+12111	Nada garante o mesmo custo marginal nem o dobro de resultados
+12112	Os testes qualificados precisam dobrar
+12113	As médias do passado podem mudar com a saturação, a mistura de públicos e a capacidade.
+12114	Correto. As médias do passado podem mudar com a saturação, a mistura de públicos e a capacidade.
+12115	Reveja a explicação: As médias do passado podem mudar com a saturação, a mistura de públicos e a capacidade.
+12116	Qual é uma prática responsável de análise de dados para estudantes?
+12117	Tratar grupos muito pequenos como anônimos automaticamente
+12118	Usar só os dados necessários, agrupados ou fictícios, e dizer as limitações
+12119	Publicar registros privados dos participantes
+12120	Coletar dados que identificam pessoas, só por garantia
+12121	Coletar poucos dados, controlar o acesso e lembrar do risco de alguém ser identificado de novo ajudam no uso responsável.
+12122	Correto. Coletar poucos dados, controlar o acesso e lembrar do risco de alguém ser identificado de novo ajudam no uso responsável.
+12123	Reveja a explicação: Coletar poucos dados, controlar o acesso e lembrar do risco de alguém ser identificado de novo ajudam no uso responsável.
+12124	Use este Quizlet para revisar o conteúdo da Semana 5.
+12125	Crie e apresente um projeto completo de lançamento de marca. Aprimore sua estratégia, crie uma campanha coerente, defina como medir e explique as decisões com evidências. Inclui um caso de lançamento de startup, uma revisão de consistência, um exercício de decisão de lançamento e uma lista de verificação final.
+12126	6.1 · Desenvolvendo a marca
+12127	Resolva a estratégia antes do lançamento
+12128	Guia visual · Siga o caminho da estratégia de marca
+12129	1 · Evidência¦Os clientes valorizam uma retirada previsível¦→
+12130	2 · Público¦Estudantes entre uma aula e outra¦→
+12131	3 · Promessa¦Almoço pronto perto da aula¦→
+12132	4 · Identidade¦Linguagem e horários claros
+12133	Experimente:¦Ligue uma escolha de identidade a uma evidência do seu próprio projeto.

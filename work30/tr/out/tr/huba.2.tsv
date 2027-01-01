@@ -1,0 +1,160 @@
+101	Lütfen birini seç.
+102	Ebeveyn veya vasinin e-postası
+103	Lütfen ebeveynin veya vasinin e-postasını yaz.
+104	Ebeveyn veya vasinin telefonu (isteğe bağlı)
+105	Ignite; ekran görüntülerini, kayıtları veya öğrenci çalışmalarını (soyadı olmadan) bültenlerde, web sitemizde veya sosyal medyada kullanabilir mi?
+106	Evet, izin veriyorum
+107	Hayır, izin vermiyorum
+108	Bizi nereden duydun? (isteğe bağlı)
+109	Okul veya öğretmen
+110	Arkadaş veya aile
+111	Sosyal medya
+112	İnternet araması
+113	İnternet reklamı
+114	Topluluk kuruluşu
+115	Seni kim yönlendirdi? (isteğe bağlı)
+116	Diğer alanlar
+117	Güvenlik sorusu
+118	Giriş yap
+119	Giriş yapmadın. (¦Giriş yap¦)
+120	Şifreyi göster
+121	Yoksa "evde eğitim" veya "okula gitmiyorum" yaz
+122	Daralt
+123	Genişlet
+124	Yardım
+125	reCAPTCHA yardımı
+126	reCAPTCHA
+127	Zorunlu alan
+128	reCAPTCHA sorusunun süresi iki dakikada dolar
+129	Ad eksik
+130	Soyad eksik
+131	Kullanıcı adı eksik
+132	E-posta adresi eksik
+133	Şifre eksik
+134	reCAPTCHA doğrulaması başarısız oldu, tekrar dene.
+135	Neden eksik
+136	Geçersiz e-posta adresi
+137	Kullanıcı adında yalnızca küçük harf, rakam, alt çizgi (_), kısa çizgi (-), nokta (.) veya et işareti (@) olabilir.
+138	Yalnızca küçük harf kullanılabilir
+139	Bu kullanıcı adı zaten var, başka bir tane seç
+140	Bu e-posta adresi zaten kayıtlı.
+141	Unutulan kullanıcı adını veya şifreyi kurtar
+142	Ülke seç
+143	İptal
+144	Devam et
+145	Çıkış yap
+146	Yeni hesap oluştur
+147	Yeni hesabımı oluştur
+148	Kullanıcı adını veya şifreni mi unuttun?
+149	Ara
+150	Şifre belirle
+151	Lütfen yeni şifreni aşağıya yaz, sonra değişiklikleri kaydet.
+152	Yeni şifre
+153	Şifren belirlendi.
+154	Hesabını onayla
+155	Onay e-postası gönderildi
+156	Kaydın onaylandı
+157	Kayıt zaten onaylanmış
+158	Teşekkürler
+159	Onay e-postasını yeniden gönder
+160	Değişiklikleri kaydet
+161	Evet
+162	Hayır
+163	Seç
+164	Siteye giriş yap
+165	Ana sayfa
+166	Panel
+167	Kurslarım
+168	Kurslar
+169	Profil
+170	Notlar
+171	Tercihler
+172	daha fazla
+173	Yükleniyor
+174	Hata
+175	Site ana sayfası
+176	Bildirimler
+177	Geri
+178	İleri
+179	Önceki
+180	Kaydet
+181	Gönder
+182	Düzenle
+183	Sil
+184	Bugün
+185	Kurs
+186	Etkinlik
+187	Etkinlikler
+188	Açıklama
+189	Kursuna girmek için buraya tıkla
+190	Kurs yok
+191	Açık kurslar
+192	Kurs ara
+193	Tümünü okundu olarak işaretle
+194	Sıfırla
+195	Göster
+196	Gizle
+197	Görüntüle
+198	Tamamla
+199	Tamamlandı
+200	Oturumunun süresi doldu. Lütfen tekrar giriş yap.
+201	Giriş oturumunu etkileyen bir sunucu hatası oluştu. Lütfen tekrar giriş yap veya tarayıcını yeniden başlat.
+202	Oturumun süresi doldu
+203	Yanlış. Lütfen tekrar dene.
+204	CAPTCHA, otomatik programların kötüye kullanımını önler. İnsan olduğunu doğrulamak için yönergeleri izle. Bir kutuyu işaretlemen, bir resimdeki karakterleri yazman veya bir dizi resimden seçim yapman istenebilir. Resimlerde ne olduğundan emin değilsen başka bir CAPTCHA veya sesli bir CAPTCHA isteyebilirsin.
+205	Şifre güncellenirken hata oluştu, şifre değişmedi
+206	Buraya bir değer yazmalısın.
+207	Buraya geçerli bir e-posta adresi yazmalısın.
+208	Güvenlik
+209	Şifreyi düzenle
+210	Onay ver
+211	Politika belgeleri
+212	Politikalarla ilgili soruların için lütfen gizlilik sorumlusuna yaz.
+213	Taslak
+214	Açıklamalar
+215	Kayıt seçenekleri
+216	Beni bu kursa kaydet
+217	Bu kursa kendin kaydolamazsın.
+218	Beni kaydet
+219	Başlangıç tarihi
+220	Bu hesap e-posta onayı bekliyor.
+221	Hesaplarını bağla
+222	Kullanıcı bilgisi gelmedi. OAuth {1} hizmeti yanlış ayarlanmış olabilir.
+223	Gelen kullanıcı bilgisinde kullanıcı adı ve e-posta adresi yoktu. OAuth {1} hizmeti yanlış ayarlanmış olabilir.
+224	Kimlik doğrulama başarısız oldu.
+225	E-posta adresinle açılmış bir hesap bulunamadı.
+226	Bu sitede bu kullanıcı adıyla bir kullanıcı zaten var. Bu senin hesabınsa kullanıcı adını ve şifreni yazarak giriş yap ve tercihler sayfandan onu bağlı giriş olarak ekle.
+227	Kullanıcının kimliği sağlayıcı ile doğrulandı.
+228	Tamamlandı olarak işaretle
+229	Bitti
+230	Doğru bir kullanıcı adı veya sana ait bir e-posta adresi yazdıysan sana bir e-posta gönderilmiş olmalı.
+231	İçinde bu şifre değişikliğini onaylamak ve tamamlamak için kolay adımlar var. Sorun sürerse lütfen site yöneticisine yaz.
+232	Yazdığın bilgiler, var olan bir kullanıcı hesabıyla eşleşmiyor.
+233	Lütfen yazdığın bilgileri kontrol edip tekrar dene. Sorun sürerse lütfen site yöneticisine yaz.
+234	Şu adresine bir e-posta gönderilmiş olmalı:¦{1}
+235	Şu adresine bir e-posta gönderildi:¦{1}¦.¦İçinde bu şifre değişikliğini onaylamak ve tamamlamak için kolay adımlar var. Sorun sürerse site yöneticisine yaz.
+236	İçinde kaydını tamamlamak için kolay adımlar var.
+237	Sorun sürerse site yöneticisine yaz.
+238	Hesabını tamamla
+239	Sen hesabını açtıktan sonra kayıt formuna birkaç soru ekledik. Devam etmek için lütfen bunları yanıtla.
+240	Son adım! Bu kısa soruları yanıtla, sonra içeridesin.
+241	Sınıf listemizi değiştirdik, bu yüzden lütfen seninkini tekrar seç.
+242	Her soruya yanıt vermelisin.
+243	Ignite çalışmalarını paylaşabilir mi?
+244	Ignite çalışmalarını paylaşabilir mi?¦Bültenlerde, web sitemizde ve sosyal medyada çalışmalar, ekran görüntüleri ve kayıtlar (soyadı olmadan).
+245	Bültenlerde, web sitemizde ve sosyal medyada çalışmalar, ekran görüntüleri ve kayıtlar (soyadı olmadan).
+246	Kaydet ve devam et
+247	Lütfen bu e-posta adresini kontrol et.
+248	Bu, öğrencinin e-postasıyla aynı. Lütfen farklı bir e-posta yaz.
+249	"Evde eğitim" veya "yok" yazabilirsin
+250	Devam etmek için bu kutuyu işaretle.
+251	E-postana bak
+252	Şu adrese bir bağlantı gönderdik:¦{1}¦. Hesabını tamamlamak için bağlantıyı aç.
+253	Bulamıyor musun? Spam klasörüne bak veya şu adrese yaz:¦{1}¦.
+254	Girişe dön
+255	Burada yeni misin? Önce bir hesap oluştur.
+256	Bu işlem tamamlanmadı. Lütfen Google veya Microsoft'u tekrar seç.
+257	Bu e-posta adresini birden fazla hesap kullanıyor. Lütfen kendi kullanıcı adın ve şifrenle giriş yap.
+258	Hesabın hazır
+259	Bu şifreler aynı değil
+260	Üniversite öğrencileri için isteğe bağlı.

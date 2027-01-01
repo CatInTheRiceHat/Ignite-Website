@@ -1,0 +1,494 @@
+1837	Hạng {1}
+1838	ngày
+1839	ngày
+1840	giờ
+1841	giờ
+1842	phút
+1843	phút
+1844	Của bạn
+1845	XP đội
+1846	Chưa thắp lửa
+1847	Phần đóng góp của bạn
+1848	Tìm khóa học
+1849	Chọn Campfire của bạn
+1850	Gặp gỡ các đội
+1851	Châm ngòi nổ.
+1852	Ngòi nổ của bạn đang cháy.
+1853	Bùm. Ngòi nổ đã cháy hết.
+1854	Đạt một bài trắc nghiệm hoặc được chấm bài để ngòi nổ {month} bắt đầu cháy.
+1855	Còn {1} XP là đến quả bom lớn.
+1856	Bạn đã kích nổ cả ba quả bom. Ngòi nổ mới sẽ đến vào ngày 1 {next}.
+1857	Ngòi nổ tháng này
+1858	Quả bom cho từng hạng huy hiệu
+1859	Đồng
+1860	Bạc
+1861	Bạn đã kích nổ cả ba quả bom và thổi +{blast} XP vào ngọn lửa của {team}. Ngòi nổ mới sẽ đến vào ngày 1 {next}.
+1862	Hai quả bom nhỏ cho {mini1} và {mini2} Embers; quả bom lớn cho {big} và thổi +{blast} XP vào ngọn lửa của {team}. Ngòi nổ của ai cũng dài như nhau: {goal} XP mỗi tháng. Các hoạt động bạn làm đạt hoặc được chấm điểm sẽ đốt ngòi.
+1863	Bùm! Huy hiệu {month} hạng {grade}, +{embers} Embers, và +{blast} XP được thổi vào ngọn lửa của {team}.
+1864	Các vụ nổ mới nhất
+1865	Cứ {1} ngày được một gói, với phần thưởng trị giá ít nhất {2} Embers.
+1866	Mỗi gói cần có phần thưởng trị giá ít nhất {1} Embers.
+1867	Cứ {1} ngày được một gói.
+1868	Các gói được gửi vào ngày đầu tiên của mỗi tháng.
+1869	Gói quà của bạn
+1870	Đổi quà
+1871	Đã đặt gói quà của bạn!
+1872	Chúng tôi đang chuẩn bị gửi: {items}. Đặt ngày {date}.
+1873	Gói quà của bạn đang trên đường đến!
+1874	Chúng tôi đã gửi ngày {date}: {items}.
+1875	Gói quà của bạn chưa được gửi
+1876	Chúng tôi không gửi được gói gần nhất của bạn, nên {1} Embers của gói đó đã được trả lại cho bạn.
+1877	Bạn đã có một gói đang chờ gửi.
+1878	Còn quá sớm để đặt gói khác.
+1879	Gói đó trống. Hãy chọn phần thưởng trước.
+1880	Gói đó tốn nhiều Embers hơn số bạn để dành.
+1881	Gói đó quá nhỏ. Hãy thêm phần thưởng rồi thử lại.
+1882	Chúng tôi nên gửi đến đâu?
+1883	Hãy nhờ phụ huynh hoặc người giám hộ điền phần này cùng bạn. Mọi thứ trong gói của bạn sẽ được gửi chung đến địa chỉ này.
+1884	Quay lại Cửa hàng
+1885	Địa chỉ nhận hàng
+1886	Tên ghi trên gói hàng
+1887	Số nhà và tên đường
+1888	Căn hộ, phòng hoặc tòa nhà (nếu có)
+1889	Thành phố hoặc thị trấn
+1890	Tiểu bang hoặc tỉnh
+1891	Mã ZIP hoặc mã bưu chính
+1892	Chọn quốc gia
+1893	Có thể chúng tôi không gửi được đến quốc gia của bạn. Nếu không gửi được, Embers sẽ được trả lại cho bạn.
+1894	Tôi là phụ huynh hoặc người giám hộ của người học này, và Ignite được dùng địa chỉ này để gửi gói hàng này.
+1895	Ignite chỉ dùng địa chỉ này để gửi gói hàng này. Chỉ nhân viên Ignite nhìn thấy địa chỉ, và địa chỉ sẽ bị xóa ngay khi gói hàng được gửi đi.
+1896	Cuộc thi
+1897	Dự thi
+1898	Xem bài dự thi của tôi
+1899	Quay lại các cuộc thi
+1900	Hạng {1}
+1901	Hạng {1}
+1902	Hạng {1}
+1903	Mở bài dự thi
+1904	Đã lưu, chưa nộp
+1905	Xem lại bài của bạn, rồi nộp nhé.
+1906	✓ Đã nộp
+1907	Bài đã được nộp để chấm điểm, và bạn sẽ nhận tin nhắn khi có nhận xét. Giờ bạn có thể sang bước tiếp theo.
+1908	Người thật sẽ chấm bài này
+1909	Sol đã yêu cầu sửa bài
+1910	Đọc nhận xét, sửa những phần đó, rồi nộp lại.
+1911	Cần sửa
+1912	✓ Hoàn thành
+1913	Nhận xét dành cho bạn ở bên dưới. Bạn có thể sang bước tiếp theo.
+1914	Có mã quà tặng?
+1915	Gõ mã vào đây để thêm Embers của mã vào số của bạn. Mỗi mã dùng được một lần.
+1916	Thêm Embers
+1917	Chúng tôi không nhận ra mã đó. Hãy kiểm tra từng chữ cái và chữ số, rồi thử lại.
+1918	Mã đó đã được dùng. Mỗi mã dùng được một lần.
+1919	Bạn đã dùng mã đó rồi, nên Embers của mã đã có trong số của bạn.
+1920	Mã đó không còn dùng được. Hãy viết cho {1} nếu bạn nghĩ mã vẫn phải dùng được.
+1921	Bạn đã thử khá nhiều lần. Hãy chờ một giờ, rồi thử lại.
+1922	Tính năng này của Ignite hiện không dùng được. Bạn vẫn có thể tiếp tục dùng Moodle và các khóa học.
+1923	Bạn chưa vào Hearth nào. Bạn có thể tiếp tục học và chọn sau.
+1924	Hearth của bạn hiện không hoạt động. Tư cách thành viên của bạn vẫn được lưu.
+1925	XP đội mới sẽ tính cho đội mới của bạn. XP đội bạn đã kiếm được vẫn ở lại với đội cũ. Bạn giữ nguyên XP, huy hiệu và khóa học của mình.
+1926	Vào {a}?
+1927	Xác nhận lựa chọn của tôi
+1928	Quay lại các Hearth
+1929	Chọn {a}
+1930	Hearth hiện tại của bạn
+1931	Thử thách chung hiện tại
+1932	Hiện không có Hearth nào nhận thành viên mới. Bạn có thể tiếp tục học và quay lại sau.
+1933	Đổi Hearth
+1934	Chưa có thử thách chung nào cho kỳ này. Cứ tiếp tục rèn kỹ năng của riêng bạn.
+1935	Hiện chưa có cột mốc chung nào cho bạn. Bạn có thể tiếp tục học những phần khác.
+1936	Thử cột mốc đủ điều kiện tiếp theo
+1937	Quản lý huy hiệu của tôi trong Moodle
+1938	Hình đang chờ duyệt
+1939	Món sưu tầm chính khi hoàn thành khóa học
+1940	Ngày đạt được
+1941	Ngày hết hạn
+1942	Nơi cấp
+1943	Tiêu chí huy hiệu thực tế trong Moodle
+1944	Moodle đã xác nhận hoàn thành khóa học
+1945	Hoàn thành và cấp huy hiệu là hai việc riêng. Việc chấm điểm hoặc xử lý của Moodle có thể mất thời gian. Huy hiệu đang chờ chưa phải là huy hiệu đã đạt được, và bạn có thể tiếp tục học trong lúc chờ.
+1946	Bạn đã đạt thành tích! Moodle đã xác nhận huy hiệu này trong bộ sưu tập của bạn.
+1947	Số liệu chung đang được làm mới. Phần học đã lưu và đóng góp của bạn vẫn còn nguyên.
+1948	Hearth
+1949	Tháng này không đội nào kiếm được XP. Không có đội vô địch.
+1950	Tháng này chưa đội nào kiếm được XP.
+1951	Chọn một Campfire
+1952	Cúp Campfire đã giành được
+1953	Các Cúp Campfire của tôi
+1954	Một chỉnh sửa đang được xem xét. Bảng xếp hạng hiện số điểm đã công bố.
+1955	Bảng xếp hạng này đang chờ đối chiếu cuối tháng.
+1956	Xem bảng xếp hạng và chọn sau
+1957	Tìm khóa học để giúp đội của bạn
+1958	Hearth trước
+1959	Hearth tiếp
+1960	Trước: {a}
+1961	Vào {a}
+1962	Bạn sắp vào {a}.
+1963	Đổi đội
+1964	XP đội bạn đã kiếm được vẫn ở lại với {a}.
+1965	Giữ đội của tôi
+1966	Chọn mũ cho Sol của bạn.
+1967	Dùng lại ảnh của tôi
+1968	Câu hỏi và bình luận
+1969	Câu hỏi hoặc bình luận của bạn
+1970	Đặt câu hỏi hoặc chia sẻ suy nghĩ về trang này
+1971	Đăng
+1972	Sol, trợ lý AI của Ignite, đọc từng bình luận trước khi bạn học nhìn thấy.
+1973	Sol, trợ lý AI của Ignite, đọc từng bình luận trước khi bạn học nhìn thấy, và trả lời khi có thể. Sol có thể sai.
+1974	Sol đã trả lời bình luận của bạn.
+1975	Trợ lý AI
+1976	Câu trả lời của bạn
+1977	Đăng câu trả lời
+1978	Bình chọn tán thành
+1979	Sắp xếp bình luận
+1980	Nổi bật
+1981	Mới nhất
+1982	Hiện thêm bình luận
+1983	Chưa có bình luận nào.
+1984	Chưa có bình luận nào. Hãy đặt câu hỏi đầu tiên.
+1985	Xóa bình luận này?
+1986	Giữ lại
+1987	Bình luận này đã bị xóa.
+1988	Sol đang đọc bình luận của bạn. Bạn học sẽ thấy bình luận sau một hai phút.
+1989	Chỉ bạn nhìn thấy bình luận này.
+1990	Giờ bạn học đã thấy bình luận của bạn.
+1991	Còn {1} ký tự
+1992	Hãy viết gì đó trước.
+1993	Như vậy dài quá. Hãy viết dưới {1} ký tự.
+1994	Bạn đã đăng khá nhiều trong một giờ qua. Hãy thử lại sau một lúc nữa.
+1995	Bình luận đó không còn nữa. Hãy tải lại trang để xem nội dung mới nhất.
+1996	Chưa gửi được. Hãy kiểm tra kết nối mạng rồi thử lại.
+1997	Bình luận của bạn
+1998	Đã sửa
+1999	Bình luận của bạn đã được cập nhật.
+2000	Diễn đàn Campfire hiện chỉ đọc được. Một người lớn của Ignite cần kiểm tra một việc trước.
+2001	Tuần này có ba bài đăng của bạn bị trả lại, nên quyền đăng bài đang tắt cho đến khi một người lớn của Ignite xem qua. Bạn vẫn đọc được mọi thứ.
+2002	Quyền đăng bài đang tắt cho đến khi một người lớn của Ignite xem điều bạn đã viết. Diễn đàn Campfire không cho phép chuyển cuộc trò chuyện sang chỗ riêng tư, xin ảnh, hay bất cứ nội dung tình dục nào. Bạn vẫn đọc được mọi thứ.
+2003	Hãy chọn Campfire của một đội trước, rồi bạn có thể đăng bài. Tên đội hiện bên cạnh tên bạn.
+2004	Có nội dung không an toàn để chia sẻ ở đây. Hãy sửa rồi gửi lại.
+2005	Trường cấp 3
+2006	Đại học
+2007	Những người khác
+2008	Sol đã đọc bài đăng của bạn trong Campfire, và hiện chỉ bạn nhìn thấy bài. Hãy sửa rồi gửi lại.
+2009	Quyền đăng bài trong Campfire tạm thời đang tắt
+2010	Một người lớn của Ignite cần xem điều bạn đã viết trước khi bạn được đăng bài lại. Bạn vẫn đọc được mọi thứ.
+2011	Chúng tôi đã đọc điều bạn viết
+2012	Chỉ bạn và người lớn của Ignite nhìn thấy bài đăng này.
+2013	Bài của bạn đã được đăng
+2014	Một người lớn của Ignite đã đọc bài đăng của bạn trong Campfire và giờ mọi người đều thấy bài.
+2015	Bài đăng của bạn vẫn bị ẩn
+2016	Một người lớn của Ignite đã đọc bài đăng của bạn trong Campfire và giữ ẩn.
+2017	Bạn có thể đăng bài trong Campfire trở lại
+2018	Một người lớn của Ignite đã xem qua, và quyền đăng bài của bạn đã được bật lại.
+2019	Nền tảng học tập
+2020	Bài về nhà
+2021	Chuyện vui
+2022	Lời khuyên
+2023	Linh tinh
+2024	Có người đã báo cáo bài đăng này: {a}
+2025	Viết bài đăng
+2026	Tiêu đề
+2027	Bạn muốn nói về điều gì?
+2028	Bài đăng của bạn
+2029	Viết thêm nếu bạn muốn
+2030	Hãy tử tế, và đừng nói ra trường, thị trấn hay tài khoản mạng xã hội của bạn. Sol đọc mọi bài đăng trước khi người khác nhìn thấy.
+2031	Sắp xếp bài đăng
+2032	Mới
+2033	Hiện bài đăng về
+2034	Chọn nhãn
+2035	{1} câu trả lời
+2036	{1} câu trả lời
+2037	Đọc thêm
+2038	Thu gọn
+2039	Hiện thêm bài đăng
+2040	Chưa có bài đăng nào. Hãy là người đầu tiên lên tiếng!
+2041	Chưa có bài đăng nào với nhãn này.
+2042	Bình chọn
+2043	Thêm bình chọn
+2044	Câu hỏi của bạn
+2045	Lựa chọn {1}
+2046	Thêm lựa chọn
+2047	Xóa bình chọn
+2048	Nếu bạn đổi các lựa chọn, số phiếu sẽ tính lại từ đầu.
+2049	{1} phiếu
+2050	{1} phiếu
+2051	Đổi phiếu
+2052	Xem kết quả
+2053	Đã ghi nhận phiếu của bạn.
+2054	Bài đăng của bạn đã được cập nhật.
+2055	Xóa bài đăng này?
+2056	Xóa câu trả lời này?
+2057	Bài đăng này đã bị xóa.
+2058	Báo cáo
+2059	Có vấn đề gì?
+2060	Nội dung không tử tế hoặc gây tổn thương
+2061	Nội dung chia sẻ hoặc hỏi điều riêng tư
+2062	Tôi thấy không an toàn hoặc khó chịu
+2063	Ảnh của họ không phù hợp
+2064	Gửi báo cáo
+2065	Cảm ơn bạn đã cho chúng tôi biết. Sol sẽ xem qua. Chúng tôi không bao giờ nói ai đã báo cáo.
+2066	Cảm ơn bạn đã cho chúng tôi biết. Ảnh của họ giờ đã được ẩn, và một người lớn của Ignite sẽ xem qua. Chúng tôi không bao giờ nói ai đã báo cáo.
+2067	Sol đang đọc nội dung này. Mọi người sẽ thấy sau một hai phút.
+2068	Chỉ bạn nhìn thấy nội dung này. Hãy sửa để gửi lại.
+2069	Chỉ bạn và người lớn của Ignite nhìn thấy nội dung này.
+2070	Bài của bạn đã được đăng. Giờ mọi người đều nhìn thấy.
+2071	Ghim
+2072	Bỏ ghim
+2073	Bài đăng bạn đã mở
+2074	Chọn Campfire của một đội
+2075	Hãy đặt tiêu đề cho bài đăng.
+2076	Hãy chọn nhãn cho bài đăng.
+2077	Như vậy dài quá. Hãy viết ngắn hơn một chút.
+2078	Bình chọn cần có ít nhất hai lựa chọn.
+2079	Có hai lựa chọn giống nhau. Hãy đổi một trong hai.
+2080	Bài đăng đó không còn nữa. Hãy tải lại trang để xem nội dung mới nhất.
+2081	Diễn đàn Campfire hiện chỉ đọc được. Hãy tải lại trang để biết vì sao.
+2082	Quyền đăng bài của bạn hiện đang tắt. Hãy tải lại trang để biết vì sao.
+2083	Hãy chọn Campfire của một đội trước, rồi bạn có thể đăng bài.
+2084	Hãy chọn vấn đề trước.
+2085	Đăng ký bằng {a}
+2086	Bạn đã có tài khoản Ignite Learning, nên chúng tôi nối tài khoản đó với {a} thay vì tạo tài khoản thứ hai. Hãy tiếp tục đăng nhập bằng địa chỉ email đó và mật khẩu bạn vừa chọn.
+2087	Nhận xét bản nháp
+2088	Trước khi bạn bắt đầu
+2089	Sol là AI, một chương trình máy tính. Sol không phải là người, và Sol có thể mắc lỗi.
+2090	Nhân viên Ignite có thể đọc những gì bạn và Sol viết. Việc này giúp giữ an toàn cho học viên. Các cuộc trò chuyện bị xóa sau {1} ngày.
+2091	Sol xem được bạn đang học thế nào trong khóa học này: những gì bạn đã hoàn thành, điểm trắc nghiệm và nhận xét Sol đã gửi bạn. Nhờ vậy Sol giúp bạn tốt hơn.
+2092	Đừng chia sẻ họ tên đầy đủ, địa chỉ, số điện thoại, mật khẩu hay ảnh của bạn.
+2093	OK, tôi hiểu
+2094	Chưa được. Vui lòng thử lại.
+2095	Chào bạn! Mình là Sol, trợ lý AI cho các khóa học Ignite của bạn. Hãy hỏi mình về bài học này, hoặc bôi đen từ bất kỳ trên trang và mình sẽ giải thích. Mình có thể trả lời bằng ngôn ngữ của bạn.
+2096	Mình đang bí
+2097	Dùng bài đã lưu của tôi
+2098	Hỏi Sol về phần được bôi đen
+2099	Hôm nay còn {1} tin nhắn
+2100	Bạn đã dùng hết tin nhắn của hôm nay. Ngày mai quay lại nhé!
+2101	Sol nghỉ ngơi đến tháng sau. Giáo viên của bạn vẫn có thể giúp bạn.
+2102	Đoạn này quá dài với Sol. Vui lòng gửi đoạn ngắn hơn.
+2103	Hãy dán bản nháp của bạn trước.
+2104	Sol xem bài của bạn theo bảng tiêu chí chấm điểm của bài tập này, do những người soạn khóa học đặt ra. Bạn có thể đọc bảng này ở mục "Cách chấm điểm" trên trang này.
+2105	Sol xem bài của bạn theo hướng dẫn của bài tập này, do những người soạn khóa học đặt ra.
+2106	Sol xem bài của bạn từng phần, rồi cho bạn biết phần nào tốt, cần sửa gì và sửa thế nào.
+2107	Người ở Ignite sẽ vào xem khi Sol không chắc, và khi lần thử thứ hai vẫn cần sửa. Khi người thật chấm bài của bạn, điểm của họ được tính, không phải điểm của Sol.
+2108	Sol là AI và có thể mắc lỗi, nên bạn cũng có thể nhờ người thật. Việc đó lâu hơn, và nhận xét của họ có thể ít chi tiết hơn của Sol.
+2109	Sol không tìm thấy nội dung nào để đọc trong bài bạn nộp. Nếu bạn đã dán link, hãy mở link và kiểm tra xem nó có dẫn đến tài liệu của chính bạn, chứ không phải trang bài tập. Trong tệp Google, bấm Share (Chia sẻ), đổi "General access" (Quyền truy cập chung) thành "Anyone with the link" (Bất kỳ ai có đường link), bấm Copy link (Sao chép đường link), rồi dán link đó. Bạn cũng có thể tải bài lên dưới dạng PDF, tệp Word hoặc ảnh. Sau đó hãy nộp lại.
+2110	Sol không mở được link của bạn. Trong tệp Google, bấm Share (Chia sẻ), đổi "General access" (Quyền truy cập chung) thành "Anyone with the link" (Bất kỳ ai có đường link), rồi bấm Done (Xong). Sau đó hãy nộp lại bài. Bạn cũng có thể tải bài xuống dưới dạng PDF rồi tải tệp đó lên.
+2111	Vui lòng làm lại {a} bằng lời của chính bạn.
+2112	Chúng tôi đã đọc bài của bạn, và một số phần là do chatbot AI viết. Ví dụ, bài có câu:
+2113	Đó là lời của chatbot, không phải câu trả lời của bạn.
+2114	Bạn đã mở và nộp {1} bài tập trong vòng {2} phút. Như vậy là quá nhanh để đọc bài học và tự viết câu trả lời.
+2115	Khóa học này muốn biết bạn nghĩ gì. Câu trả lời ngắn, đơn giản là được, sai tiếng Anh cũng không sao, và bạn có thể viết bằng bất kỳ ngôn ngữ nào.
+2116	Việc cần làm
+2117	Đọc lại bài học.
+2118	Tự trả lời mọi câu hỏi, có chi tiết lấy từ bài học.
+2119	Quay lại đây, nhấn Sửa bài nộp, bỏ bài cũ ra và nộp bài mới.
+2120	Bài chưa có điểm, nên việc này không ảnh hưởng xấu đến bạn. Nếu bạn nghĩ chúng tôi nhầm, hãy cho chúng tôi biết:
+2121	Chào {first}, chúng tôi đã đọc bài của bạn cho {name}, và một số phần là do chatbot AI viết. Vui lòng làm lại bằng lời của chính bạn. Câu trả lời ngắn, đơn giản là được, và bạn có thể viết bằng bất kỳ ngôn ngữ nào.
+2122	Chào {first}, bạn đã mở và nộp {count} bài tập trong vòng {minutes} phút. Vui lòng làm lại {name} và cứ từ từ nhé. Câu trả lời ngắn, đơn giản là được, và bạn có thể viết bằng bất kỳ ngôn ngữ nào.
+2123	Mở {a} trong khóa học của bạn để xem cần làm gì.
+2124	Vui lòng làm lại cả {a} nữa.
+2125	Sol, trợ lý AI của Ignite, đã đọc bài đăng của bạn trong "{forum}".
+2126	Hiện chỉ có bạn và nhân viên Ignite nhìn thấy bài đăng. Vui lòng viết một bài đăng mới. Sol là AI và có thể mắc lỗi: nếu bạn nghĩ Sol nhầm, hãy cho chúng tôi biết và một người thật sẽ xem lại. {human}
+2127	Hiện chỉ có bạn và nhân viên Ignite nhìn thấy bài đăng. Trong phần thảo luận này, mỗi người chỉ được mở một bài đăng, nên một người ở Ignite sẽ đọc bài của bạn và giúp bạn đăng lại. Sol là AI và có thể mắc lỗi: nếu bạn nghĩ Sol nhầm, hãy cho chúng tôi biết. {human}
+2128	Sol, trợ lý AI của Ignite, đã đọc bình luận của bạn về "{activity}".
+2129	Hiện chỉ có bạn và nhân viên Ignite nhìn thấy bình luận. Bạn có thể xóa và viết bình luận mới. Sol là AI và có thể mắc lỗi: nếu bạn nghĩ Sol nhầm, hãy cho chúng tôi biết và một người thật sẽ xem lại. {human}
+2130	Tóm tắt trang này
+2131	Sol không đọc được trang này. Hãy đặt một câu hỏi về trang.
+2132	Cuộc trò chuyện cũ
+2133	Các cuộc trò chuyện cũ của bạn trong khóa học này
+2134	Các cuộc trò chuyện bị xóa sau {1} ngày.
+2135	Chưa có cuộc trò chuyện cũ nào ở đây.
+2136	Không mở được các cuộc trò chuyện cũ của bạn. Vui lòng thử lại.
+2137	Bắt đầu cuộc trò chuyện mới
+2138	Bạn đã quay lại cuộc trò chuyện này. Cứ hỏi tiếp nhé!
+2139	Trí nhớ của Sol đang tắt, nên các cuộc trò chuyện cũ của bạn bị ẩn. Ignite vẫn lưu các cuộc trò chuyện trong {1} ngày để giữ an toàn cho học viên.
+2140	Chưa lưu được. Vui lòng thử lại.
+2141	{1} trên {2}
+2142	Ngòi nổ của bạn
+2143	Huy hiệu hằng tháng của bạn
+2144	Không có mục nào gần đây
+2145	Hiện thêm hoạt động
+2146	Xem khóa học
+2147	Gắn sao khóa học này
+2148	Bỏ gắn sao khóa học này
+2149	Bỏ khỏi màn hình
+2150	Đưa lại lên màn hình
+2151	Các khóa học đã bỏ khỏi màn hình
+2152	Tiến độ khóa học:
+2153	Hoàn thành {1}%
+2154	Mở lần cuối
+2155	Hoạt động {name} trong {course} đến hạn vào {date}
+2156	{name} đến hạn (gia hạn)
+2157	Cả ngày
+2158	Lịch khóa học
+2159	Không có sự kiện, {date}
+2160	{num} sự kiện, {date}
+2161	{1} sự kiện, {date}
+2162	Ngày này không có sự kiện nào.
+2163	Ngày sau
+2164	Ngày trước
+2165	Đến
+2166	Sự kiện của khóa học
+2167	Xem theo ngày: {date}
+2168	Xem chi tiết theo tháng: {date}
+2169	Chỉ mở khi:
+2170	Chỉ mở khi có một trong các điều sau:
+2171	Tất cả các điều sau:
+2172	Một trong các điều sau:
+2173	Mở từ¦{date}
+2174	Mở đến¦{date}
+2175	Mở đến hết¦{date}
+2176	Đã qua¦{date}
+2177	Từ¦{date}¦trở đi
+2178	Trước¦{date}
+2179	Hoạt động¦{name}¦được đánh dấu hoàn thành
+2180	Hoạt động¦{name}¦đã hoàn thành và đạt
+2181	Hoạt động¦{name}¦chưa hoàn thành
+2182	Hoạt động¦{name}¦đã hoàn thành nhưng không đạt
+2183	Bạn đạt cao hơn một mức điểm nhất định trong¦{name}
+2184	Bạn có điểm trong¦{name}
+2185	(thiếu hoạt động)
+2186	Đã hoàn thành: {name}
+2187	Chưa hoàn thành: {name}
+2188	Đã hoàn thành (có điểm đạt)
+2189	Đã hoàn thành (không có điểm đạt)
+2190	Chưa hoàn thành
+2191	Bấm vào¦{name}¦để mở tài nguyên.
+2192	Bấm vào link¦{name}¦để xem tệp.
+2193	Bấm vào link¦{name}¦để tải tệp xuống.
+2194	Rất tiếc, không tìm thấy tệp.
+2195	Thêm lượt làm mới
+2196	Thêm lượt làm mới dựa trên bài nộp trước
+2197	Đã qua hạn nộp của bài tập này
+2198	Bài tập đã quá hạn: {left}
+2199	Bài tập đã nộp sớm {left}
+2200	Bài tập đã nộp muộn {left}
+2201	Còn {left}
+2202	Đây là lượt làm thứ {1}.
+2203	Đây là lượt làm thứ {1} ( được làm {2} lượt ).
+2204	Các lượt làm trước
+2205	Lượt làm số
+2206	Hạn nộp sau gia hạn
+2207	Hạn nộp: {date}
+2208	Bạn có thể sửa và nộp bài sau khi hết giờ, nhưng bài sẽ bị ghi là nộp muộn.
+2209	Chưa nộp gì cho bài tập này
+2210	Bạn không được sửa bài nộp này.
+2211	Bạn không thể nộp muộn bài tập này.
+2212	Bài tập này hiện không nhận bài nộp
+2213	Bài tập này sẽ nhận bài nộp từ {date}
+2214	Bài tập này đã ngừng nhận bài nộp vào {date}
+2215	Đã mở lại
+2216	Chưa nộp gì
+2217	({1} từ)
+2218	{1} tệp
+2219	Giới hạn số từ
+2220	Giới hạn của bài tập này là {1} từ, còn bạn đang định nộp {2} từ. Vui lòng xem lại bài nộp rồi thử lại.
+2221	Loại tệp được chấp nhận
+2222	Điểm trên thang {1}
+2223	Tải lên {date}
+2224	Sửa {date}
+2225	Bạn đã nộp lượt làm này rồi
+2226	Lượt làm này đã kết thúc.
+2227	Lượt làm vẫn đang diễn ra
+2228	Làm bài trắc nghiệm ngay
+2229	Số lượt được làm
+2230	Không giới hạn số lượt
+2231	Số lượt: {1}
+2232	Lượt {1}
+2233	Lượt đầu tiên
+2234	Lượt cuối cùng
+2235	Không còn lượt làm nào
+2236	Bài trắc nghiệm này hiện không mở.
+2237	Bài trắc nghiệm này đã đóng vào {date}.
+2238	Bài trắc nghiệm sẽ chưa mở cho đến {date}.
+2239	Bài trắc nghiệm sắp đóng, bạn nên nộp câu trả lời ngay.
+2240	Câu trả lời của bạn chưa được lưu
+2241	Đã có lại kết nối mạng. Bạn có thể yên tâm làm tiếp.
+2242	Bạn phải chờ đến {date} mới được làm lại bài trắc nghiệm này.
+2243	Quá hạn {left}
+2244	Chưa từng nộp
+2245	Bạn không được xem lại bài trắc nghiệm này.
+2246	Chưa xem lại được bài trắc nghiệm cho đến {date}.
+2247	Cần chấm điểm
+2248	Chưa trả lời
+2249	Chưa chấm
+2250	Thời gian đã làm
+2251	Điểm cần để đạt: {1} trên {2}
+2252	Điểm cao nhất của bạn đến giờ:
+2253	Điểm đạt
+2254	Không đạt
+2255	Thêm ảnh của bạn trước {a}. Cho đến lúc đó bạn vẫn có thể đổi bài dự thi.
+2256	Gõ bài dự thi của bạn trước {a}. Cho đến lúc đó bạn vẫn có thể đổi bài.
+2257	Thêm ảnh, gõ bài dự thi hoặc làm cả hai trước {a}. Cho đến lúc đó bạn vẫn có thể đổi bài.
+2258	Chia sẻ link của bạn. Khi một người bạn mới tạo tài khoản và đăng nhập, bạn ấy nhận {1} Embers. Bạn nhận Embers ở mỗi cột mốc.
+2259	Bạn đã nhận {1} Embers!
+2260	Link mời của bạn
+2261	Sao chép link mời
+2262	Đã sao chép! Dán gửi cho một người bạn nhé.
+2263	Trình duyệt của bạn không sao chép được. Link ở trên đã được chọn sẵn, nên bạn có thể tự sao chép.
+2264	{1} bạn đang chờ
+2265	Embers từ bạn bè
+2266	{1} trên {2} người bạn · thêm {3} người nữa để nhận {4} Embers.
+2267	{1} trên {2} người bạn · thêm {3} người nữa để nhận {4} Embers.
+2268	Đã nhận hết phần thưởng
+2269	Xem tất cả cột mốc
+2270	{1} người bạn
+2271	{1} người bạn
+2272	Embers
+2273	Chưa đến
+2274	Các quả bom nổ khi bạn mời được {steps} và {last} người bạn, và mỗi quả cho số Embers ghi trên đó. Một người bạn còn ở trạng thái đang chờ cho đến khi xác nhận email, hoàn tất tài khoản và đăng nhập. Số Embers này được tính như mọi Embers khác của bạn.
+2275	Giờ bạn đã có link mời của riêng mình! Khi một người bạn mới dùng link để tạo tài khoản và đăng nhập, bạn ấy nhận {1} Embers. Bạn nhận {2} Embers cho người bạn đầu tiên, và nhận thêm khi mời thêm nhiều bạn.
+2276	Lấy link mời của tôi
+2277	Vào một đội Campfire để có link mời của riêng bạn. Khi một người bạn mới dùng link để tạo tài khoản và đăng nhập, bạn ấy nhận {1} Embers. Bạn nhận {2} Embers cho người bạn đầu tiên, và nhận thêm khi mời thêm nhiều bạn.
+2278	Chọn một Campfire
+2279	Campfire của bạn¦Của bạn
+2280	Hạng {1}¦với¦{2}¦XP đội
+2281	Hạng {1}¦với¦{2}¦XP đội
+2282	Hạng {1}¦với¦{2}¦XP đội
+2283	Bạn chưa ghi danh hay giảng dạy khóa học nào trên trang này.
+2284	Huy hiệu Campfire {month}: {grade}
+2285	với¦{1}¦XP đội
+2286	Đã mở:
+2287	Mở:
+2288	Đã đóng:
+2289	Đóng:
+2290	Yêu cầu để hoàn thành:
+2291	Hoàn thành
+2292	Lựa chọn
+2293	Tệp
+2294	Thông báo chung
+2295	Thảo luận
+2296	Người bắt đầu
+2297	Bài đăng cuối
+2298	Câu trả lời
+2299	Theo dõi
+2300	Theo dõi cuộc thảo luận này
+2301	Bỏ theo dõi cuộc thảo luận này
+2302	Link cố định
+2303	Hiện bài gốc
+2304	Đã khóa
+2305	Đã ghim
+2306	Diễn đàn này cho phép mỗi người mở một chủ đề thảo luận.
+2307	Danh sách thảo luận. Đang hiện {1} trên {2} cuộc thảo luận
+2308	Bảng thuật ngữ
+2309	Wiki
+2310	Mũ Suy Nghĩ của Sol
+2311	Mũ lưỡi trai màu kem có hình Sol thêu phía trước. Đội vào ngày nắng, ngày tóc rối và mọi ngày khác.
+2312	Túi vải canvas màu kem, khóa kéo trắng, có logo Ignite ở góc. Đựng hết bút, bút dạ quang và cả cục tẩy bạn hay dùng để bói.
+2313	Số lượt cần làm: {1}
+2314	Số cuộc thảo luận cần mở: {1}
+2315	Làm mọi phần của hoạt động này
+2316	Hoàn thành hoạt động
+2317	Trạng thái hoàn thành khóa học
+2318	Khóa học bằng ngôn ngữ của bạn
+2319	Bài học và bài trắc nghiệm trong sáu khóa học đang mở của chúng tôi nay có thêm {1} ngôn ngữ. Nhấn hình quả địa cầu ở đầu trang để chọn ngôn ngữ của bạn.
+2320	Trang trình chiếu, video, Kahoot, Quizlet và Google Docs hiện vẫn bằng tiếng Anh.
+2321	Giới thiệu bạn bè
+2322	Email của bạn
+2323	Nhận thẻ quà tặng
+2324	{1}¦học viên
+2325	${1}¦tổng cộng
+2326	{1} chữ số
+2327	Cá nhân
+2328	Tổ chức
+2329	Từ ${1} trở lên
+2330	Có vẻ đây không phải là địa chỉ email thật. Có phải ý bạn là địa chỉ này không?

@@ -1,0 +1,446 @@
+891	Mostrar janela de notificações, com {1} novas notificações
+892	Autoinscrição como 'Estudante'
+893	Não é preciso chave de inscrição.
+894	Cursos que estou fazendo
+895	Nome do curso
+896	Editar perfil
+897	Recolher tudo
+898	Expandir tudo
+899	Nome
+900	Sobrenome
+901	Endereço de e-mail
+902	Visibilidade do e-mail
+903	Visível para todos
+904	Visível para participantes do curso
+905	Foto do usuário
+906	Foto do usuário
+907	Vista o Sol e use-o como sua foto. Escolha um chapéu para ele.
+908	Foto atual
+909	Nenhuma
+910	Nova foto
+911	Tamanho máximo do arquivo: {1} MB, número máximo de arquivos: {2}¦- não é possível arrastar e soltar
+912	Tipos de arquivo aceitos:
+913	Arquivos de imagem para otimizar, como emblemas¦.gif .jpe .jpeg .jpg .png .webp
+914	Descrição da foto
+915	Nomes adicionais
+916	Nomes adicionais
+917	Nome - pronúncia
+918	Sobrenome - pronúncia
+919	Nome do meio
+920	Nome alternativo
+921	Interesses
+922	Lista de interesses
+923	Opcional
+924	Número de identificação
+925	Telefone
+926	Celular
+927	Endereço
+928	Ajuda com Visibilidade do e-mail
+929	Ajuda com Descrição
+930	Ajuda com Nova foto
+931	Ajuda com Definir arquivo principal
+932	Mostrar pasta com ícones dos arquivos
+933	Mostrar pasta com detalhes dos arquivos
+934	Mostrar pasta como árvore de arquivos
+935	Ajuda com Lista de interesses
+936	Atualizar perfil
+937	Nesta caixa você pode escrever um texto sobre você, que vai aparecer na sua página de perfil para outras pessoas verem.
+938	Conta do usuário
+939	Mudar senha
+940	Idioma preferido
+941	Preferências do fórum
+942	Preferências do editor
+943	Preferências do calendário
+944	Preferências do banco de conteúdo
+945	Preferências de mensagens
+946	Preferências de notificação
+947	Blogs
+948	Preferências do blog
+949	Blogs externos
+950	Registrar um blog externo
+951	Emblemas
+952	Gerenciar emblemas
+953	Preferências de emblemas
+954	Configurações da mochila
+955	Selecione uma notificação da lista ao lado para ver mais detalhes
+956	Pular Legenda de eventos
+957	Legenda de eventos
+958	Ocultar eventos do site
+959	Ocultar eventos da categoria
+960	Ocultar eventos do curso
+961	Ocultar eventos do grupo
+962	Ocultar eventos do usuário
+963	Ocultar outros eventos
+964	Próximos eventos
+965	Mês
+966	Dia
+967	Prazo de A
+968	Sábado, {1} de janeiro de {2}, {3} PM
+969	Evento do curso
+970	Tarefa de teste {1}
+971	Importar ou exportar calendários
+972	Evento de atividade
+973	Quando
+974	Sábado, {1} de janeiro de {2}
+975	Tipo de evento
+976	Desativar notificações
+977	Preferência
+978	Web
+979	Precisa de configuração
+980	E-mail
+981	Tarefa
+982	Notificações de tarefas
+983	Notificação de tarefa com prazo próximo
+984	Notificação de tarefa atrasada
+985	Notificação de tarefas com prazo em {1} dias
+986	Notificações de feedback
+987	Lembrete de feedback
+988	Fórum
+989	Mensagens dos fóruns que você segue
+990	Resumos dos fóruns que você segue
+991	Aula
+992	Notificação de redação da aula avaliada
+993	Quiz
+994	O quiz abre em breve
+995	Sistema
+996	Notificações de novo acesso
+997	Curso concluído
+998	Mudanças no conteúdo do curso
+999	Notificações para quem recebe emblemas
+1000	Notificações para quem cria emblemas
+1001	Comentário publicado em um plano de aprendizagem
+1002	Comentário publicado em uma competência
+1003	Informações geradas por modelos de previsão
+1004	Notificação de pedidos de contato por mensagem
+1005	Notificações de notas
+1006	Agendamentos do criador de relatórios personalizados
+1007	Bloqueado como ativado
+1008	Mensagem de boas-vindas para novas inscrições em cursos
+1009	Inscrições manuais
+1010	Notificações de fim da inscrição manual
+1011	Notificações de fim da autoinscrição
+1012	Fórum do Ignite
+1013	Alguém respondeu à sua publicação no Campfire
+1014	Bloqueado como desativado
+1015	O que aconteceu com sua publicação no Campfire
+1016	Algo no Campfire está esperando por um adulto
+1017	Algo sério no Campfire está esperando por um adulto
+1018	Cadastro no Ignite
+1019	Um cadastro foi ligado a uma conta que já existia
+1020	Sol, mentor do Ignite
+1021	A conversa de um estudante com o Sol precisa do responsável pela proteção dos estudantes
+1022	O Sol está perto do orçamento mensal ou já passou dele
+1023	Um trabalho, uma publicação no fórum ou um comentário precisa de uma pessoa
+1024	Resumo semanal de como os estudantes usaram o Sol
+1025	O Sol conferiu seu trabalho, e falta mais um passo
+1026	Sua publicação no fórum ou seu comentário precisa de uma mudança antes que os colegas possam ver
+1027	Privacidade de dados
+1028	Resultados do processamento de pedidos de dados
+1029	Configuração de mensagens recebidas
+1030	Mensagem para confirmar que uma mensagem recebida veio de você
+1031	Aviso quando uma mensagem recebida não pôde ser processada
+1032	Confirmação de que uma mensagem foi processada
+1033	"Agendamentos do criador de relatórios personalizados" em "E-mail" está bloqueado como ativado
+1034	"Alguém respondeu à sua publicação no Campfire" em "E-mail" está bloqueado como desativado
+1035	"O que aconteceu com sua publicação no Campfire" em "E-mail" está bloqueado como desativado
+1036	"Algo no Campfire está esperando por um adulto" em "E-mail" está bloqueado como desativado
+1037	Gerenciar emblemas
+1038	Meus emblemas
+1039	Meus emblemas do site Ignite Test
+1040	Buscar por nome
+1041	No momento não há emblemas que os usuários possam conquistar.
+1042	Meus emblemas de outros sites
+1043	Para mostrar emblemas externos, você precisa¦conectar uma mochila¦.
+1044	Mudar configurações da mochila
+1045	Ajuda com Meus emblemas deste site
+1046	Limpar
+1047	Ajuda com Meus emblemas de outros sites
+1048	Esta área mostra os emblemas da sua mochila externa.
+1049	Expandir tudo
+1050	Recolher tudo
+1051	Abrir índice do curso
+1052	Última modificação: quarta-feira, {1} de dezembro de {2}, {3} PM
+1053	←¦Voltar
+1054	Opções do índice do curso
+1055	Fechar índice do curso
+1056	Índice do curso
+1057	Passo {1}: P
+1058	Passo {1}: A
+1059	Passo {1}: Q
+1060	Passo {1}: F
+1061	Passo {1}: U
+1062	Passo {1}: L
+1063	Passo {1}: B
+1064	Prazo:
+1065	Ainda não entregue
+1066	Faltam {1} dias e {2} horas
+1067	Quiz de teste {1}
+1068	Forma de avaliação: nota mais alta
+1069	Nenhuma pergunta foi adicionada ainda
+1070	Voltar ao curso
+1071	Abrir: Abrir a aula
+1072	Abre em uma nova aba. Esta página continua aberta para você voltar.
+1073	Aula de teste {1}
+1074	Esta aula ainda não está pronta.
+1075	Fórum de teste {1}
+1076	Buscar nos fóruns
+1077	Seguir o fórum
+1078	Ainda não há tópicos de discussão neste fórum.
+1079	Ajuda com Buscar
+1080	Avançado
+1081	Para uma busca simples de uma ou mais palavras em qualquer parte do texto, é só digitá-las separadas por espaços. São usadas todas as palavras com mais de dois caracteres.
+1082	Para uma busca avançada, aperte o botão de busca sem digitar nada na caixa. O formulário de busca avançada vai abrir.
+1083	Pular Sumário
+1084	Sumário
+1085	Livro
+1086	Imprimir livro
+1087	(Abre em nova janela)
+1088	Imprimir este capítulo
+1089	Livro de teste {1}
+1090	Abre em nova janela
+1091	Participantes
+1092	Competências
+1093	Próximo: P
+1094	Você terminou {1} de {2} passos em Geral.
+1095	Ler, assistir ou praticar
+1096	Trabalho escrito
+1097	Estrutura da seção
+1098	Selecionar seção Geral
+1099	Selecionar atividade P
+1100	Ler
+1101	Selecionar atividade A
+1102	Fazer
+1103	Prazo:¦sábado, {1} de janeiro de {2}, {3} PM
+1104	Selecionar atividade Q
+1105	Selecionar atividade F
+1106	Discutir
+1107	Selecionar atividade U
+1108	Explorar
+1109	URL
+1110	Selecionar atividade L
+1111	Selecionar atividade B
+1112	Selecionar seção Nova seção
+1113	Nova seção
+1114	Ativar o Ignite
+1115	Primeiros passos no site
+1116	Lareiras
+1117	Estágios de calor individuais (experimental)
+1118	Ligação entre interesses e trilhas de aprendizagem (JSON)
+1119	Não foi possível salvar sua mudança agora. Tente de novo.
+1120	Lareiras do Ignite
+1121	Código fixo da Lareira
+1122	Nome completo
+1123	Cor de destaque
+1124	Símbolo
+1125	Ativa
+1126	Use uma cor hexadecimal de seis dígitos, como #{1}. A cor precisa ter contraste de pelo menos {2} com o branco. A participação é sempre identificada com texto, além da imagem.
+1127	Escolha uma cor #RRGGBB com contraste de pelo menos {1} com o branco.
+1128	Seu início no Ignite
+1129	Encontre sua próxima faísca
+1130	Seus cursos
+1131	Primeiros passos
+1132	Primeiros passos no Ignite
+1133	Etapas dos primeiros passos
+1134	Algumas escolhas rápidas vão ajudar você a achar uma habilidade prática para experimentar. Você pode pular agora, continuar depois ou mudar seus interesses quando quiser.
+1135	Escolha até três, ou escolha só “Ainda estou descobrindo”. Essas escolhas não inscrevem você em cursos.
+1136	Ainda estou descobrindo.
+1137	Escolha até três interesses, ou só “Ainda estou descobrindo”.
+1138	Nenhuma meta por enquanto
+1139	Pular por enquanto
+1140	Escolher uma trilha inicial depois
+1141	Não há trilhas iniciais que combinem com você no momento. Explore o catálogo de cursos ou atualize seus interesses. Seu acesso aos cursos não mudou.
+1142	Abrir atividade
+1143	Abrir curso
+1144	Ver opções de inscrição
+1145	Suas escolhas foram salvas. Comece a aprender quando quiser. Participar de uma Lareira ou ter emblemas nunca impede seu próximo passo.
+1146	Ainda não há um desafio inicial disponível para você. Um administrador precisa configurar uma atividade elegível com regras de conclusão. Você pode usar sua trilha inicial disponível ou explorar o catálogo de cursos agora.
+1147	Começar meu primeiro desafio
+1148	Ir para o início do Ignite
+1149	Editar meus interesses
+1150	Salvar meus interesses
+1151	Ajuda e tour pelo site
+1152	Seu convite para uma Lareira
+1153	Uma Lareira é uma comunidade de aprendizagem para receber apoio e se sentir parte do grupo. Todas as Lareiras têm o mesmo acesso às matérias elegíveis. Seus interesses, cursos, emblemas e progresso continuam sendo seus. Você pode escolher uma Lareira agora ou depois.
+1154	Conheça as Lareiras
+1155	Seu convite para uma Lareira não está disponível agora, ou você já tem uma Lareira. Continue aprendendo e veja o início do Ignite quando quiser.
+1156	Quando convidar estudantes para uma Lareira
+1157	Desafios iniciais e resultados das recomendações (JSON)
+1158	Conheça os caminhos do Ignite
+1159	Os Primeiros passos salvam cada etapa. Use Voltar para rever, Pular por enquanto para sair ou Editar meus interesses no início do Ignite para mudar suas escolhas depois.
+1160	Seu convite para uma Lareira aparece no início do Ignite quando está disponível. Com Escolher depois, você segue aprendendo e fica um link para voltar.
+1161	Essa trilha inicial não está mais disponível. Escolha outra trilha disponível ou siga para o catálogo de cursos.
+1162	Escolha uma Lareira ativa. Ela pode ter mudado desde que esta página abriu.
+1163	Sua escolha de Lareira foi salva. Continue aprendendo no seu ritmo.
+1164	A central da sua Lareira
+1165	Arte do mascote aguardando aprovação
+1166	Nome curto
+1167	Convite com personalidade
+1168	Mascote incluído e aprovado
+1169	Use apenas arte aprovada em PNG, JPEG ou WebP, de até {1} MB e {2} × {3} pixels. Os envios substituem as opções incluídas; remova um envio para usar a opção incluída. O Sol precisa continuar compacto e totalmente sem boca, com os olhos iguais e membros curtinhos. Sem nariz, sobrancelhas, dedos, membros longos ou expressões faciais diferentes. Ainda não foi decidido se haverá quatro variações do Sol ou companheiros separados.
+1170	Use uma imagem válida em PNG, JPEG ou WebP, de até {1} MB e {2} × {3} pixels.
+1171	As descrições e os textos de personalidade podem ter no máximo {1} caracteres.
+1172	Rever as identidades propostas para as Lareiras
+1173	Desafios coletivos das Lareiras
+1174	Criar um período de desafio
+1175	Desativar
+1176	Período iniciado — configuração bloqueada
+1177	Nome do desafio
+1178	Use uma data válida e sem ambiguidade no formato YYYY-MM-DD HH:MM e um fuso horário IANA. Evite horários repetidos ou que não existem por causa do horário de verão.
+1179	Digite linhas únicas com o ID do módulo do curso:complete ou o ID do módulo do curso:pass.
+1180	Não foi possível salvar o desafio. Confira as configurações de conclusão, os limites do período, a sobreposição, a meta e os IDs das atividades da lista.
+1181	Apresentação dos emblemas Campfire (JSON)
+1182	Emblemas em destaque
+1183	Emblemas para destacar
+1184	Selecione até três emblemas, ou limpe a seleção para não destacar nenhum. Use Ctrl (Windows) ou Command (Mac) com as setas e a barra de espaço para selecionar várias opções. Só é possível salvar emblemas disponíveis que são seus.
+1185	Escolha até três emblemas diferentes e disponíveis que são seus. Um emblema pode ter ficado indisponível; recarregue esta página para ver as opções atuais.
+1186	Você ainda não tem emblemas disponíveis para destacar. Seus cursos continuam abertos enquanto você monta sua coleção.
+1187	Continuar neste curso
+1188	Voltar ao Campfire
+1189	Este item de coleção não está disponível para você. Volte ao Campfire para ver sua coleção atual.
+1190	Painel do estudante Ignite
+1191	A seguir
+1192	Abrir curso e requisitos
+1193	O progresso não está disponível porque este curso não tem atividades com acompanhamento de conclusão.
+1194	O progresso não está disponível porque seu papel neste curso não é acompanhado como estudante.
+1195	O acompanhamento de conclusão está desativado. O progresso não está disponível, mas você ainda pode abrir as atividades disponíveis.
+1196	A próxima atividade ainda não está disponível. Abra o curso para ver os requisitos. Atividades posteriores não servem para pular este passo.
+1197	Conta
+1198	Ainda não conta
+1199	Missões
+1200	A apresentação nunca muda notas, tentativas, conclusão ou emblemas originais. Ligue atividades que já existem neste curso, com a conclusão original ativada. Essas ligações não podem ser mudadas depois de salvas; desative uma missão para trocar a ligação dela. Mantenha as respostas e o feedback das avaliações na atividade original, onde valem as regras de liberação e revisão. Escreva aqui orientações gerais de ensino, não soluções restritas das avaliações.
+1201	Este passo ainda não está disponível. Abra o curso para ver os requisitos.
+1202	Concluir conforme as regras da atividade
+1203	Ainda não concluído
+1204	O feedback com nota está disponível
+1205	Entregue — aguardando feedback
+1206	Rascunho — não entregue
+1207	Configurar os emblemas originais do curso
+1208	O acompanhamento de conclusão não está disponível para esta atividade ou para este papel de estudante. Seu trabalho salvo continua intacto, e a navegação normal do curso ainda está disponível.
+1209	XP normal por atividade elegível
+1210	XP normal por atividade sem nota
+1211	Máximo de XP por mês com leituras
+1212	XP normal por nível
+1213	O resultado mudou desde que esta revisão foi aberta. Recarregue a página de correções para ver a classificação mais recente.
+1214	até o primeiro XP de equipe
+1215	até uma equipe passar de {1}
+1216	Entre em uma das três equipes, e as atividades que você terminar ajudam a acender o fogo dela.
+1217	Para quem é
+1218	Tema
+1219	Ver curso
+1220	Pavio do mês e Embers
+1221	Tamanho do pavio do mês (XP)
+1222	Explosão de equipe da bomba grande (XP)
+1223	Nenhuma sequência ainda
+1224	Passe em um quiz até domingo para mantê-la
+1225	Passe em um quiz esta semana para começar uma
+1226	Ouro
+1227	Ember guardado
+1228	Você já tem o suficiente para isto!
+1229	Você já tem o suficiente para um destes!
+1230	Ver o Ignite como estudante
+1231	Coloque sua própria conta no lugar de um estudante e abra o Campfire ou o Início para ver o que ele vê. Isso muda de verdade o Campfire em que sua conta está; a conta de mais ninguém é alterada. O XP que você já ganhou fica com a equipe para a qual você o ganhou.
+1232	Sua conta não tem Campfire, então o Campfire mostra a escolha de equipe.
+1233	Aberto agora:
+1234	As Lareiras estão desligadas nas configurações do Ignite, então não há Campfire para mudar.
+1235	Pavio no Início
+1236	Faça de conta que sua conta ganhou XP este mês e veja o pavio queimar no Início. É de mentirinha, só para você, até você sair: nenhum XP é salvo, a pontuação das equipes não muda e mais ninguém vê. A Loja mostra os Embers que esse XP teria rendido.
+1237	Queimar de
+1238	a
+1239	XP
+1240	Mostrar no Início
+1241	Voltar ao meu XP real
+1242	O pavio do mês está desligado nas configurações do Ignite.
+1243	Trilhas dos cursos no Início
+1244	Curso concluído
+1245	Último aberto
+1246	Começar
+1247	Abrir a aula
+1248	Continuar de onde parei
+1249	Rever curso
+1250	Você está aqui
+1251	Você estava aqui
+1252	{1} atividade
+1253	Nada aqui ainda
+1254	Ainda não abriu
+1255	Sua primeira faísca começa aqui
+1256	Adicione seu primeiro curso
+1257	Não sabe por onde começar? Explore os cursos e encontre algo que desperte sua curiosidade.
+1258	Seu Campfire
+1259	Nenhum emblema Campfire ainda.
+1260	Editar cursos
+1261	Nota:
+1262	Sem nota ainda
+1263	Certificados
+1264	Obter certificado
+1265	Você pode obter seu certificado quando todas as atividades estiverem feitas e avaliadas, com nota final de {1}% ou mais.
+1266	Certificado de conclusão
+1267	Trocas na Loja
+1268	Menor pacote da Loja
+1269	Dias entre pacotes da Loja
+1270	Pedidos da Loja
+1271	Quantos?
+1272	Escolha seus prêmios e troque por todos de uma vez.
+1273	Isso é mais do que os Embers que você guardou. Tire alguma coisa.
+1274	Você pode montar seu próximo pacote quando este tiver sido enviado pelo correio.
+1275	Você está fazendo de conta que tem XP na página de ver como estudante, então as trocas ficam desligadas para você até voltar ao seu XP real.
+1276	Preencha este campo.
+1277	O pai, a mãe ou o responsável precisa marcar esta caixa.
+1278	Equipe: {1} pacote está esperando para ser enviado
+1279	Marcado como enviado. O endereço foi apagado.
+1280	Cancelado. O estudante recebeu os Embers de volta, e o endereço foi apagado.
+1281	Conta excluída
+1282	Conquiste o direito de se gabar de ser Portador da Tocha competindo com seus colegas nas competições do Ignite.
+1283	Disputas abertas
+1284	Não há Disputas no momento. Volte em breve!
+1285	Disputas anteriores
+1286	Próximas Disputas
+1287	Disputas passadas
+1288	Votar
+1289	Aberta agora
+1290	Você está dentro!
+1291	Você votou!
+1292	Enviar voto
+1293	Ver meu voto
+1294	Ver Disputa
+1295	Mostrar mais
+1296	Mostrar menos
+1297	Publicar nova Disputa
+1298	Abrir votação
+1299	Editar Disputa
+1300	Sua Disputa está no mural.
+1301	A Disputa foi salva.
+1302	Esta Disputa já tem vencedores, então não pode mais ser mudada.
+1303	Não é possível abrir esta imagem. Tente um JPG ou PNG.
+1304	Escolha um número de {1} a {2}.
+1305	Escolha um dia que ainda não acabou.
+1306	Salão da Chama
+1307	Aqui estão as pessoas e os trabalhos que já venceram Disputas.
+1308	Ainda não há Portadores da Tocha. Você pode ser a primeira pessoa!
+1309	Portador da Tocha
+1310	Um Portador da Tocha secreto
+1311	Um vencedor secreto
+1312	Escolher os vencedores
+1313	Mudar os vencedores
+1314	Ninguém enviou uma inscrição para esta Disputa.
+1315	Dar uma colocação
+1316	Não há um sim à pergunta sobre uso de imagem para este estudante, então o mural não mostraria o nome nem o trabalho dele.
+1317	Esta inscrição não tem imagem nem palavras, então o mural mostraria o Sol no lugar.
+1318	Você tem um voto e não pode mudá-lo, então escolha bem.
+1319	As inscrições chegaram! Escolha sua favorita.
+1320	As inscrições chegaram! A votação abre quando nossa equipe terminar de vê-las.
+1321	A votação acabou. Os vencedores vêm a seguir!
+1322	A votação abre em breve
+1323	Vencedores em breve
+1324	Sua inscrição
+1325	Seu voto
+1326	Seu voto foi registrado!
+1327	Você já votou nesta Disputa.
+1328	A votação para isto não está aberta agora.
+1329	A inscrição está em votação.
+1330	A inscrição foi retirada, e os votos que ela tinha foram apagados.
+1331	Limpar páginas do curso
+1332	Último passo
+1333	Voltar ao seu curso
+1334	Leia o que fazer e adicione seu link ou seus arquivos.
+1335	Leia o que fazer e escreva sua resposta.
+1336	Leia o que criar e adicione seus arquivos.

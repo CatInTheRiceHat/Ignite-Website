@@ -1,0 +1,626 @@
+1706	Futuri
+1707	Passati
+1708	Tolto dalla vista
+1709	Ordina per nome del corso
+1710	Ordina per ultimo accesso
+1711	Ordina per data di inizio
+1712	Schede
+1713	Elenco
+1714	Comandi della panoramica dei corsi
+1715	Menu a discesa dei gruppi
+1716	Mostra tutti i corsi tranne quelli tolti dalla vista
+1717	Mostra i corsi in svolgimento
+1718	Mostra i corsi futuri
+1719	Mostra i corsi passati
+1720	Mostra solo i corsi preferiti
+1721	Mostra i corsi tolti dalla vista
+1722	Menu a discesa dell'ordinamento
+1723	Menu a discesa della visualizzazione
+1724	Passa alla vista a schede
+1725	Passa alla vista a elenco
+1726	Passa alla vista riassuntiva
+1727	Mostra altri elementi
+1728	Navigazione tra le pagine
+1729	Dettagli del corso
+1730	Profili dei corsi
+1731	{name}: profilo pubblico
+1732	Corso: {name}
+1733	Voti - {name}
+1734	Nascosto
+1735	Città
+1736	Scegli un paese
+1737	Scegli un paese...
+1738	Trascina qui i file da caricare
+1739	Crea cartella
+1740	Scarica
+1741	Cambia password
+1742	Password attuale
+1743	Nuova password
+1744	Nuova password (di nuovo)
+1745	Esci da tutte le altre sessioni del browser
+1746	Nuovo account
+1747	Password dimenticata
+1748	Mostra o nascondi il testo
+1749	Non hai un account?
+1750	Fai parte di una comunità di studio globale
+1751	Al momento non hai il permesso di fare questa cosa ({name}).
+1752	Altre informazioni su questo errore
+1753	Scegli la tua lingua
+1754	Prima di continuare
+1755	Accetto:
+1756	Regole e accordi
+1757	Badge Campfire {name}
+1758	Badge di {month}
+1759	{place} a pari merito
+1760	Fuochi di {month}
+1761	In arrivo: {date}
+1762	Quantità: {name}
+1763	Uno in meno: {name}
+1764	Uno in più: {name}
+1765	Partecipa entro il {date}
+1766	Vota entro il {date}
+1767	Apre il {date}
+1768	Finita il {date}
+1769	Vota in {name}
+1770	Passo {number}: {name}
+1771	Passo {number}: {name} (fatto)
+1772	Sol ha valutato {name}.
+1773	{name} ha risposto a "{title}"
+1774	Sondaggio settimanale: {title}
+1775	Coppa Campfire · {month}
+1776	{1} anno
+1777	{1} anni
+1778	{1} mese
+1779	{1} mesi
+1780	{1} settimana
+1781	{1} giorno
+1782	{1} giorni
+1783	{1} ora
+1784	{1} ore
+1785	{1} minuto
+1786	{1} minuti
+1787	{1} min
+1788	{1} min
+1789	{1} secondo
+1790	{1} secondi
+1791	{1} s
+1792	{1} s
+1793	Design {1}D e nozioni di base del CAD
+1794	Alfabetizzazione sull'IA e uso responsabile
+1795	Pianificare la carriera e il percorso
+1796	Preparazione alle emergenze e sicurezza, corso da seguire in autonomia
+1797	Basi dell'imprenditoria: pianificazione, registri e controllo dei conti
+1798	Introduzione all'informatica (con Python)
+1799	Introduzione alla fisica e all'astronomia
+1800	Marketing, branding e design
+1801	Basi del CAD {1}D con Onshape
+1802	Ricerca scientifica e analisi dei dati
+1803	Impatto sociale e sviluppo di progetti
+1804	Ottenuto
+1805	Non ottenuto
+1806	Ottenuto · Al momento non disponibile
+1807	Riconoscimento scaduto
+1808	Requisiti raggiunti · In attesa dell'assegnazione da Moodle
+1809	Lavoro consegnato · In attesa di valutazione
+1810	Continua a imparare
+1811	Al momento non c'è una prossima attività. Puoi rivedere il corso o scoprire che cosa viene dopo.
+1812	Il corso che hai scelto non è disponibile al momento. Quando è possibile, mostriamo un altro corso a cui hai accesso.
+1813	Moodle ha segnato questo corso come completato secondo le regole impostate per il corso. Il numero delle attività è mostrato a parte. Il completamento indica che hai partecipato e rispettato quelle regole; da solo non dimostra che padroneggi la materia.
+1814	Tutte le attività conteggiate sono complete. Moodle non ha ancora segnato il corso come completato; potrebbero esserci altre regole del corso o operazioni ancora in corso.
+1815	Il completamento delle attività segue le regole Moodle di questo corso. Il completamento del corso può avere altri requisiti.
+1816	Il mio Hearth
+1817	Visita il mio Hearth
+1818	Puoi conoscere gli Hearth. Entrare è facoltativo e puoi sempre continuare a imparare.
+1819	Hai scelto di decidere più tardi. Il tuo invito resta in sospeso; scegli un Hearth quando vuoi.
+1820	Completa l'attività secondo i requisiti del corso
+1821	Completa l'attività con un voto sufficiente
+1822	Hai qualche difficoltà?
+1823	Fare domande fa parte dell'imparare.
+1824	Classifica Campfire del mese
+1825	Classifica per mese
+1826	Mese precedente
+1827	Mese successivo
+1828	Posizione {1}
+1829	{1} XP di squadra
+1830	Hai dato un contributo di {1} XP di squadra
+1831	Fai parte dei
+1832	XP di squadra di questo mese
+1833	posto questo mese
+1834	Spento
+1835	{1}º
+1836	{1}º
+1837	{1}º
+1838	giorno
+1839	giorni
+1840	ora
+1841	ore
+1842	minuto
+1843	minuti
+1844	Il tuo
+1845	XP di squadra
+1846	Non ancora acceso
+1847	Il tuo contributo
+1848	Trova un corso
+1849	Scegli il tuo Campfire
+1850	Conosci le squadre
+1851	Accendi la miccia.
+1852	La tua miccia sta bruciando.
+1853	Bum. Miccia bruciata.
+1854	Supera un quiz o ricevi un voto per un lavoro per accendere la miccia di {month}.
+1855	{1} XP alla bomba grande.
+1856	Hai fatto esplodere tutte e tre le bombe. Una nuova miccia arriva il 1 {next}.
+1857	La miccia di questo mese
+1858	La bomba che dà ogni grado
+1859	Bronzo
+1860	Argento
+1861	Hai fatto esplodere tutte e tre le bombe e hai lanciato +{blast} XP sul fuoco dei {team}. Una nuova miccia arriva il 1 {next}.
+1862	Le mini bombe danno {mini1} e {mini2} Embers; la bomba grande ne dà {big} e lancia +{blast} XP sul fuoco dei {team}. La miccia è lunga uguale per tutti: {goal} XP al mese. La bruciano le attività che superi o per cui ricevi un voto.
+1863	Bum! Badge {grade} di {month}, +{embers} Embers e +{blast} XP lanciati sul fuoco dei {team}.
+1864	Ultime esplosioni
+1865	Un pacco ogni {1} giorni, con premi per almeno {2} Embers.
+1866	Un pacco deve contenere premi per almeno {1} Embers.
+1867	Un pacco ogni {1} giorni.
+1868	I pacchi partono il primo giorno di ogni mese.
+1869	Il tuo pacco
+1870	Riscatta
+1871	Il tuo pacco è ordinato!
+1872	Lo stiamo preparando per la spedizione: {items}. Ordinato il {date}.
+1873	Il tuo pacco è in viaggio!
+1874	Lo abbiamo spedito il {date}: {items}.
+1875	Il tuo pacco non è stato spedito
+1876	Non abbiamo potuto spedire il tuo ultimo pacco, quindi hai di nuovo i suoi {1} Embers.
+1877	Hai già un pacco che aspetta di essere spedito.
+1878	È troppo presto per un altro pacco.
+1879	Quel pacco era vuoto. Scegli prima i tuoi premi.
+1880	Quel pacco costa più Embers di quelli che hai risparmiato.
+1881	Quel pacco era troppo piccolo. Aggiungi altri premi e riprova.
+1882	Dove dobbiamo spedirlo?
+1883	Chiedi a un genitore o tutore di compilare questa parte con te. Tutto ciò che c'è nel pacco viene spedito insieme a questo indirizzo.
+1884	Torna al negozio
+1885	Indirizzo di spedizione
+1886	Nome sul pacco
+1887	Via e numero civico
+1888	Interno, scala o edificio (se c'è)
+1889	Città
+1890	Stato o provincia
+1891	Codice postale o ZIP
+1892	Scegli un paese
+1893	Forse non possiamo spedire nel tuo paese. Se non possiamo, riavrai i tuoi Embers.
+1894	Sono il genitore o tutore di questo studente e Ignite può usare questo indirizzo per spedire questo pacco.
+1895	Ignite usa questo indirizzo solo per spedire questo pacco. Solo lo staff di Ignite può vederlo e viene cancellato appena il pacco è spedito.
+1896	Gara
+1897	Partecipa alla gara
+1898	Vedi la mia partecipazione
+1899	Torna alle gare
+1900	{1}º posto
+1901	{1}º posto
+1902	{1}º posto
+1903	Apri la partecipazione
+1904	Salvato, non ancora consegnato
+1905	Ricontrolla il tuo lavoro, poi consegnalo.
+1906	✓ Consegnato
+1907	È stato consegnato per la valutazione e riceverai un messaggio quando il tuo feedback sarà pronto. Ora puoi passare al prossimo passo.
+1908	Lo valuterà una persona
+1909	Sol ha chiesto delle modifiche
+1910	Leggi il feedback, correggi quelle parti, poi consegna di nuovo.
+1911	Servono modifiche
+1912	✓ Completo
+1913	Il tuo feedback è qui sotto. Puoi passare al prossimo passo.
+1914	Hai un codice regalo?
+1915	Scrivilo qui per aggiungere i suoi Embers ai tuoi. Ogni codice funziona una volta sola.
+1916	Aggiungi Embers
+1917	Non conosciamo quel codice. Controlla ogni lettera e numero, poi riprova.
+1918	Quel codice è già stato usato. Ogni codice funziona una volta sola.
+1919	Hai già usato quel codice, quindi i suoi Embers sono già nel tuo totale.
+1920	Quel codice non funziona più. Se pensi che dovrebbe funzionare, scrivi a {1}.
+1921	Hai fatto molti tentativi. Aspetta un'ora, poi riprova.
+1922	Questa funzione di Ignite non è disponibile al momento. Puoi continuare a usare Moodle e i tuoi corsi.
+1923	Non fai parte di un Hearth. Puoi continuare a imparare e scegliere più tardi.
+1924	Il tuo Hearth al momento non è attivo. La tua appartenenza è salvata.
+1925	I nuovi XP di squadra vanno alla tua nuova squadra. Gli XP di squadra che hai già guadagnato restano a quella vecchia. I tuoi XP, badge e corsi restano tuoi.
+1926	Vuoi entrare nei {a}?
+1927	Conferma la mia scelta
+1928	Torna agli Hearth
+1929	Scegli i {a}
+1930	Il tuo Hearth attuale
+1931	Sfida condivisa attuale
+1932	In questo momento nessun Hearth accetta nuovi membri. Puoi continuare a imparare e tornare più tardi.
+1933	Cambia Hearth
+1934	Non c'è una sfida condivisa per il periodo attuale. Continua a sviluppare le tue abilità.
+1935	Al momento non c'è una tappa condivisa per te. Puoi continuare con il resto del tuo studio.
+1936	Prova la prossima tappa valida
+1937	Gestisci i miei badge in Moodle
+1938	Immagine in attesa di approvazione
+1939	Oggetto da collezione principale per il corso completato
+1940	Data di assegnazione
+1941	Data di scadenza
+1942	Assegnato da
+1943	Criteri reali del badge in Moodle
+1944	Completamento del corso confermato da Moodle
+1945	Il completamento e l'assegnazione del badge sono due cose separate. La valutazione o le operazioni di Moodle possono richiedere tempo. Un badge in attesa non è un badge ottenuto, e mentre aspetti puoi continuare a imparare.
+1946	Traguardo raggiunto! Moodle ha confermato questo badge nella tua collezione.
+1947	Stiamo aggiornando i conteggi condivisi. Lo studio salvato e i tuoi contributi restano intatti.
+1948	Hearth
+1949	Nessuna squadra ha guadagnato XP questo mese. Non c'è un campione.
+1950	Nessuna squadra ha ancora guadagnato XP questo mese.
+1951	Scegli un Campfire
+1952	Trofei della Coppa Campfire
+1953	Le mie Coppe Campfire
+1954	Una correzione è in fase di revisione. La classifica mostra i punteggi pubblicati.
+1955	Questa classifica è in attesa del controllo di fine mese.
+1956	Vedi la classifica e scegli più tardi
+1957	Trova un corso per sostenere la tua squadra
+1958	Hearth precedente
+1959	Hearth successivo
+1960	Precedente: {a}
+1961	Entra nei {a}
+1962	Stai per entrare nei {a}.
+1963	Cambia squadra
+1964	Gli XP di squadra che hai già guadagnato restano ai {a}.
+1965	Resto nella mia squadra
+1966	Scegli un cappello per il tuo Sol.
+1967	Torna alla mia foto
+1968	Domande e commenti
+1969	La tua domanda o il tuo commento
+1970	Fai una domanda o condividi un pensiero su questa pagina
+1971	Pubblica
+1972	Sol, l'assistente IA di Ignite, legge ogni commento prima che i compagni lo vedano.
+1973	Sol, l'assistente IA di Ignite, legge ogni commento prima che i compagni lo vedano e risponde quando può. Sol può sbagliare.
+1974	Sol ha risposto al tuo commento.
+1975	Assistente IA
+1976	La tua risposta
+1977	Pubblica la risposta
+1978	Vota a favore
+1979	Ordina i commenti
+1980	I più votati
+1981	I più recenti
+1982	Mostra altri commenti
+1983	Ancora nessun commento.
+1984	Ancora nessun commento. Fai la prima domanda.
+1985	Eliminare questo commento?
+1986	Tieni
+1987	Questo commento è stato eliminato.
+1988	Sol sta leggendo il tuo commento. I compagni lo vedranno tra un minuto o due.
+1989	Solo tu puoi vedere questo commento.
+1990	Ora i compagni possono vedere il tuo commento.
+1991	{1} caratteri rimasti
+1992	Prima scrivi qualcosa.
+1993	È troppo lungo. Resta sotto i {1} caratteri.
+1994	Hai pubblicato molto nell'ultima ora. Riprova tra un po'.
+1995	Quel commento non c'è più. Ricarica la pagina per vedere i più recenti.
+1996	L'invio non è riuscito. Controlla la connessione e riprova.
+1997	Il tuo commento
+1998	Modificato
+1999	Il tuo commento è aggiornato.
+2000	Ora il forum Campfire si può solo leggere. Un adulto di Ignite deve prima controllare una cosa.
+2001	Questa settimana tre tuoi post sono stati rimandati indietro, quindi non puoi pubblicare finché un adulto di Ignite non li guarda. Puoi ancora leggere tutto.
+2002	Non puoi pubblicare finché un adulto di Ignite non guarda qualcosa che hai scritto. Nel forum Campfire non è permesso spostare una chat in un posto privato, chiedere foto o scrivere qualsiasi cosa di tipo sessuale. Puoi ancora leggere tutto.
+2003	Scegli prima il Campfire di una squadra, poi potrai pubblicare. La tua squadra appare accanto al tuo nome.
+2004	Contiene qualcosa che non è sicuro condividere qui. Modificalo e invialo di nuovo.
+2005	Scuola superiore
+2006	Università
+2007	Tutti gli altri
+2008	Sol ha letto il tuo post in Campfire e per ora puoi vederlo solo tu. Modificalo e invialo di nuovo.
+2009	Per ora non puoi pubblicare in Campfire
+2010	Un adulto di Ignite deve guardare qualcosa che hai scritto prima che tu possa pubblicare di nuovo. Puoi ancora leggere tutto.
+2011	Abbiamo letto ciò che hai scritto
+2012	Solo tu e gli adulti di Ignite potete vedere questo post.
+2013	Il tuo post è pubblicato
+2014	Un adulto di Ignite ha letto il tuo post in Campfire e ora tutti possono vederlo.
+2015	Il tuo post resta nascosto
+2016	Un adulto di Ignite ha letto il tuo post in Campfire e lo ha lasciato nascosto.
+2017	Puoi pubblicare di nuovo in Campfire
+2018	Un adulto di Ignite ha controllato e ora puoi pubblicare di nuovo.
+2019	Piattaforma di studio
+2020	Compiti a casa
+2021	Successi
+2022	Consigli
+2023	Varie
+2024	Qualcuno ha segnalato questo post: {a}
+2025	Inizia un post
+2026	Titolo
+2027	Di che cosa vuoi parlare?
+2028	Il tuo post
+2029	Aggiungi altro, se vuoi
+2030	Scrivi con gentilezza e non rivelare la tua scuola, la tua città e i tuoi profili social. Sol legge ogni post prima che lo vedano gli altri.
+2031	Ordina i post
+2032	Nuovi
+2033	Mostra i post su
+2034	Scegli un tag
+2035	{1} risposta
+2036	{1} risposte
+2037	Leggi di più
+2038	Leggi di meno
+2039	Mostra altri post
+2040	Ancora nessun post. Scrivi tu il primo!
+2041	Ancora nessun post con questo tag.
+2042	Sondaggio
+2043	Aggiungi un sondaggio
+2044	La tua domanda
+2045	Scelta {1}
+2046	Aggiungi una scelta
+2047	Rimuovi il sondaggio
+2048	Se cambi le scelte, i voti ripartono da zero.
+2049	{1} voto
+2050	{1} voti
+2051	Cambia voto
+2052	Vedi i risultati
+2053	Il tuo voto è arrivato.
+2054	Il tuo post è aggiornato.
+2055	Eliminare questo post?
+2056	Eliminare questa risposta?
+2057	Questo post è stato eliminato.
+2058	Segnala
+2059	Che cosa non va?
+2060	È scortese o offensivo
+2061	Condivide o chiede qualcosa di privato
+2062	Non mi fa sentire al sicuro o mi mette a disagio
+2063	La foto di questa persona non va bene
+2064	Invia segnalazione
+2065	Grazie per avercelo detto. Sol controllerà. Non diciamo mai chi ha fatto la segnalazione.
+2066	Grazie per avercelo detto. Ora la foto è nascosta e un adulto di Ignite controllerà. Non diciamo mai chi ha fatto la segnalazione.
+2067	Sol lo sta leggendo. Tutti lo vedranno tra un minuto o due.
+2068	Puoi vederlo solo tu. Modificalo per inviarlo di nuovo.
+2069	Solo tu e gli adulti di Ignite potete vederlo.
+2070	Il tuo post è pubblicato. Ora tutti possono vederlo.
+2071	Fissa in alto
+2072	Non fissare più
+2073	Il post che hai aperto
+2074	Scegli il Campfire di una squadra
+2075	Dai un titolo al tuo post.
+2076	Scegli un tag per il tuo post.
+2077	È troppo lungo. Accorcialo un po'.
+2078	Metti almeno due scelte nel tuo sondaggio.
+2079	Due delle tue scelte sono uguali. Cambiane una.
+2080	Quel post non c'è più. Ricarica la pagina per vedere i più recenti.
+2081	Ora il forum Campfire si può solo leggere. Ricarica la pagina per vedere perché.
+2082	In questo momento non puoi pubblicare. Ricarica la pagina per vedere perché.
+2083	Scegli prima il Campfire di una squadra, poi potrai pubblicare.
+2084	Scegli prima che cosa non va.
+2085	Registrati con {a}
+2086	Hai già un account Ignite Learning, quindi lo abbiamo collegato a {a} invece di crearne un secondo. Continua ad accedere con quell'indirizzo email e la password che hai appena scelto.
+2087	Feedback sulla bozza
+2088	Prima di iniziare
+2089	Sol è un'IA, cioè un programma per computer. Sol non è una persona e può sbagliare.
+2090	Lo staff di Ignite può leggere ciò che scrivete tu e Sol. Questo aiuta a proteggere gli studenti. Le chat vengono eliminate dopo {1} giorni.
+2091	Sol può vedere come stai andando in questo corso: che cosa hai finito, i tuoi punteggi nei quiz e il feedback che Sol ti ha dato. Così Sol può aiutarti meglio.
+2092	Non condividere il tuo nome completo, l'indirizzo, il numero di telefono, le password o foto di te.
+2093	OK, ho capito
+2094	Non ha funzionato. Riprova.
+2095	Ciao! Sono Sol, un assistente IA per i tuoi corsi Ignite. Fammi domande su questa lezione, oppure evidenzia delle parole nella pagina e te le spiego. Posso rispondere nella tua lingua.
+2096	Non so andare avanti
+2097	Usa il mio lavoro salvato
+2098	Chiedi a Sol delle parole evidenziate
+2099	{1} messaggi rimasti oggi
+2100	Hai usato tutti i tuoi messaggi per oggi. Torna domani!
+2101	Sol riposa fino al mese prossimo. Il tuo insegnante può ancora aiutarti.
+2102	È troppo lungo per Sol. Invia un pezzo più breve.
+2103	Prima incolla la tua bozza.
+2104	Sol controlla il tuo lavoro con la griglia di valutazione di questo compito, preparata da chi ha creato il corso. Puoi leggerla in "Come viene valutato" in questa pagina.
+2105	Sol controlla il tuo lavoro con le istruzioni di questo compito, preparate da chi ha creato il corso.
+2106	Guarda il tuo lavoro parte per parte e ti dice che cosa funziona, che cosa correggere e come farlo.
+2107	Le persone di Ignite intervengono quando Sol non è sicuro e quando anche il secondo tentativo ha bisogno di modifiche. Quando una persona valuta il tuo lavoro, conta il suo voto e non quello di Sol.
+2108	Sol è un'IA e può sbagliare, quindi puoi anche chiedere una persona. Ci vuole più tempo e il suo feedback potrebbe essere meno dettagliato di quello di Sol.
+2109	Sol non ha trovato nessun lavoro da leggere in ciò che hai consegnato. Se hai incollato un link, aprilo e controlla che porti al tuo documento, non alla pagina del compito. Nel tuo file Google fai clic su Share (Condividi), cambia "General access" (Accesso generale) in "Anyone with the link" (Chiunque abbia il link), fai clic su Copy link (Copia link) e incolla quel link. Puoi anche caricare il tuo lavoro come PDF, file Word o foto. Poi consegnalo di nuovo.
+2110	Sol non è riuscito ad aprire il tuo link. Nel tuo file Google fai clic su Share (Condividi), cambia "General access" (Accesso generale) in "Anyone with the link" (Chiunque abbia il link) e fai clic su Done (Fine). Poi consegna di nuovo il lavoro. Puoi anche scaricare il tuo lavoro come PDF e caricare quel file.
+2111	Rifai {a} con parole tue.
+2112	Abbiamo letto il tuo lavoro e alcune parti vengono da un chatbot IA. Per esempio, c'è scritto:
+2113	Qui parla un chatbot, non è la tua risposta.
+2114	Hai aperto e consegnato {1} compiti in {2} minuti. È troppo poco tempo per leggere le lezioni e scrivere le tue risposte.
+2115	In questo corso conta ciò che pensi tu. Vanno bene risposte brevi e semplici, vanno bene gli errori in inglese e puoi scrivere in qualsiasi lingua.
+2116	Che cosa fare
+2117	Leggi di nuovo la lezione.
+2118	Rispondi da te a ogni domanda, con dettagli presi dalla lezione.
+2119	Torna qui, premi Modifica consegna, togli il vecchio lavoro e consegna quello nuovo.
+2120	Non c'è ancora un voto, quindi questo non ti penalizza. Se pensi che ci siamo sbagliati, diccelo:
+2121	Ciao {first}, abbiamo letto il tuo lavoro per {name} e alcune parti vengono da un chatbot IA. Rifallo con parole tue. Vanno bene risposte brevi e semplici, e puoi scrivere in qualsiasi lingua.
+2122	Ciao {first}, hai aperto e consegnato {count} compiti in {minutes} minuti. Rifai {name} con calma. Vanno bene risposte brevi e semplici, e puoi scrivere in qualsiasi lingua.
+2123	Apri {a} nel tuo corso per vedere che cosa fare.
+2124	Rifai anche {a}.
+2125	Sol, l'assistente IA di Ignite, ha letto il tuo post in "{forum}".
+2126	Per ora solo tu e lo staff di Ignite potete vedere il post. Scrivi un nuovo post. Sol è un'IA e può sbagliare: se pensi che si sia sbagliato, diccelo e una persona controllerà. {human}
+2127	Per ora solo tu e lo staff di Ignite potete vedere il post. In questa discussione ogni persona può iniziare un solo post, quindi una persona di Ignite leggerà il tuo e ti aiuterà a pubblicare di nuovo. Sol è un'IA e può sbagliare: se pensi che si sia sbagliato, diccelo. {human}
+2128	Sol, l'assistente IA di Ignite, ha letto il tuo commento su "{activity}".
+2129	Per ora solo tu e lo staff di Ignite potete vedere il commento. Puoi eliminarlo e scriverne uno nuovo. Sol è un'IA e può sbagliare: se pensi che si sia sbagliato, diccelo e una persona controllerà. {human}
+2130	Riassumi questa pagina
+2131	Sol non può leggere questa pagina. Fai invece una domanda su ciò che c'è scritto.
+2132	Chat passate
+2133	Le tue chat passate in questo corso
+2134	Le chat vengono eliminate dopo {1} giorni.
+2135	Qui non ci sono ancora chat passate.
+2136	Non è stato possibile aprire le tue chat passate. Riprova.
+2137	Inizia una nuova chat
+2138	Hai riaperto questa chat. Continua a fare domande!
+2139	La memoria di Sol è disattivata, quindi le tue chat passate sono nascoste. Ignite salva comunque le chat per {1} giorni per proteggere gli studenti.
+2140	Non è stato salvato. Riprova.
+2141	{1} di {2}
+2142	La tua miccia
+2143	Il tuo badge del mese
+2144	Nessun elemento recente
+2145	Mostra altre attività
+2146	Vedi il corso
+2147	Aggiungi questo corso ai preferiti
+2148	Togli questo corso dai preferiti
+2149	Togli dalla vista
+2150	Rimetti nella vista
+2151	Corsi tolti dalla vista
+2152	Progressi nel corso:
+2153	{1}% completato
+2154	Ultimo accesso
+2155	L'attività {name} di {course} scade il {date}
+2156	{name} è in scadenza (proroga)
+2157	Tutto il giorno
+2158	Calendario del corso
+2159	Nessun evento, {date}
+2160	{num} eventi, {date}
+2161	{1} evento, {date}
+2162	In questo giorno non ci sono eventi.
+2163	Giorno successivo
+2164	Giorno precedente
+2165	Fino a
+2166	Eventi del corso
+2167	Vista del giorno: {date}
+2168	Vista dettagliata del mese: {date}
+2169	Non disponibile a meno che:
+2170	Non disponibile a meno che sia vera una di queste:
+2171	Tutte queste:
+2172	Una di queste:
+2173	Disponibile dal¦{date}
+2174	Disponibile fino al¦{date}
+2175	Disponibile fino alla fine del¦{date}
+2176	È dopo il¦{date}
+2177	È il giorno indicato o dopo:¦{date}
+2178	È prima del¦{date}
+2179	L'attività¦{name}¦è segnata come completata
+2180	L'attività¦{name}¦è completata e superata
+2181	L'attività¦{name}¦non è completata
+2182	L'attività¦{name}¦è completata ma non superata
+2183	Ottieni più di un certo punteggio in¦{name}
+2184	Hai un voto in¦{name}
+2185	(attività mancante)
+2186	Completata: {name}
+2187	Non completata: {name}
+2188	Completata (voto sufficiente raggiunto)
+2189	Completata (voto sufficiente non raggiunto)
+2190	Non completata
+2191	Fai clic su¦{name}¦per aprire la risorsa.
+2192	Fai clic sul link¦{name}¦per vedere il file.
+2193	Fai clic sul link¦{name}¦per scaricare il file.
+2194	File non trovato.
+2195	Aggiungi un nuovo tentativo
+2196	Aggiungi un nuovo tentativo partendo dalla consegna precedente
+2197	La scadenza di questo compito è passata
+2198	Il compito è in ritardo di: {left}
+2199	Il compito è stato consegnato in anticipo di {left}
+2200	Il compito è stato consegnato in ritardo di {left}
+2201	Tempo rimasto: {left}
+2202	Questo è il tentativo {1}.
+2203	Questo è il tentativo {1} ( {2} tentativi consentiti ).
+2204	Tentativi precedenti
+2205	Numero del tentativo
+2206	Scadenza prorogata
+2207	Scadenza: {date}
+2208	Puoi modificare e inviare la tua consegna anche quando il tempo è finito, ma sarà segnata in ritardo.
+2209	Per questo compito non è stato consegnato nulla
+2210	Non puoi modificare questa consegna.
+2211	Non puoi consegnare questo compito in ritardo.
+2212	Questo compito non accetta consegne
+2213	Questo compito accetterà consegne dal {date}
+2214	Le consegne per questo compito si sono chiuse il {date}
+2215	Riaperto
+2216	Non è stato consegnato nulla
+2217	({1} parole)
+2218	{1} file
+2219	Limite di parole
+2220	Il limite per questo compito è di {1} parole e tu stai cercando di consegnarne {2}. Rivedi la tua consegna e riprova.
+2221	Tipi di file accettati
+2222	Voto massimo: {1}
+2223	Caricato il {date}
+2224	Modificato il {date}
+2225	Hai già inviato questo tentativo
+2226	Questo tentativo è già terminato.
+2227	Tentativo ancora in corso
+2228	Inizia ora il quiz
+2229	Tentativi consentiti
+2230	Tentativi illimitati
+2231	Tentativi: {1}
+2232	Tentativo {1}
+2233	Primo tentativo
+2234	Ultimo tentativo
+2235	Non sono consentiti altri tentativi
+2236	Questo quiz non è disponibile al momento.
+2237	Questo quiz si è chiuso il {date}.
+2238	Il quiz non sarà disponibile fino al {date}.
+2239	Il quiz sta per chiudersi: invia ora le tue risposte.
+2240	Le tue risposte non sono state salvate
+2241	Connessione ristabilita. Puoi continuare senza problemi.
+2242	Devi aspettare fino al {date} prima di rifare questo quiz.
+2243	In ritardo di {left}
+2244	Mai inviato
+2245	Non hai il permesso di rivedere questo quiz.
+2246	La revisione del quiz non è disponibile fino al {date}.
+2247	Da valutare
+2248	Senza risposta
+2249	Non ancora valutato
+2250	Tempo impiegato
+2251	Voto per superarlo: {1} su {2}
+2252	Il tuo voto più alto finora:
+2253	Voto sufficiente
+2254	Non superato
+2255	Aggiungi la tua immagine entro il {a}. Fino ad allora puoi cambiare la tua partecipazione.
+2256	Scrivi la tua partecipazione entro il {a}. Fino ad allora puoi cambiarla.
+2257	Aggiungi un'immagine, scrivi la tua partecipazione o fai entrambe le cose entro il {a}. Fino ad allora puoi cambiarla.
+2258	Condividi il tuo link. Quando un nuovo amico crea un account e accede, riceve {1} Embers. Tu guadagni Embers a ogni tappa.
+2259	Hai guadagnato {1} Embers!
+2260	Il tuo link di invito
+2261	Copia il link di invito
+2262	Copiato! Incollalo per un amico.
+2263	Il tuo browser non lo ha copiato. Il link è selezionato qui sopra, così puoi copiarlo tu.
+2264	{1} in attesa
+2265	Embers dagli amici
+2266	{1} di {2} amici · altri {3} per {4} Embers.
+2267	{1} di {2} amico · altri {3} per {4} Embers.
+2268	Tutti i premi ottenuti
+2269	Vedi tutte le tappe
+2270	{1} amico
+2271	{1} amici
+2272	Embers
+2273	Non ancora
+2274	Le bombe esplodono a {steps} e {last} amici, e ognuna dà gli Embers che ha scritti sopra. Un amico resta in attesa finché non conferma la sua email, completa il suo account e accede. Questi Embers contano come tutti gli altri.
+2275	Ora hai il tuo link di invito! Quando un nuovo amico lo usa per creare un account e accede, riceve {1} Embers. Tu ricevi {2} Embers per il primo amico, e di più se ne porti altri.
+2276	Ottieni il mio link di invito
+2277	Entra in una squadra Campfire per avere il tuo link di invito. Quando un nuovo amico lo usa per creare un account e accede, riceve {1} Embers. Tu ricevi {2} Embers per il primo amico, e di più se ne porti altri.
+2278	Scegli un Campfire
+2279	Il tuo Campfire¦Tuo
+2280	{1}º¦con¦{2}¦XP di squadra
+2281	{1}º¦con¦{2}¦XP di squadra
+2282	{1}º¦con¦{2}¦XP di squadra
+2283	Su questo sito non segui e non insegni nessun corso.
+2284	Badge Campfire di {month}: {grade}
+2285	con¦{1}¦XP di squadra
+2286	Aperto:
+2287	Apre:
+2288	Chiuso:
+2289	Chiude:
+2290	Requisiti di completamento:
+2291	Completamento
+2292	Scelta
+2293	File
+2294	Annunci
+2295	Discussione
+2296	Iniziata da
+2297	Ultimo post
+2298	Risposte
+2299	Segui
+2300	Segui questa discussione
+2301	Non seguire più questa discussione
+2302	Link permanente
+2303	Mostra il messaggio precedente
+2304	Bloccato
+2305	Fissato
+2306	Questo forum permette a ogni persona di iniziare un solo argomento di discussione.
+2307	Elenco delle discussioni. {1} di {2} discussioni mostrate
+2308	Glossario
+2309	Wiki
+2310	Il cappello per pensare di Sol
+2311	Un cappellino da baseball color crema con Sol ricamato davanti. Indossalo nei giorni di sole, nei giorni in cui i capelli non collaborano e in tutti gli altri.
+2312	Un astuccio di tela color crema con la cerniera bianca e il logo di Ignite nell'angolo. Contiene tutte le tue penne, gli evidenziatori e quell'unica gomma che usi per predire il futuro.
+2313	Fai tentativi: {1}
+2314	Inizia discussioni: {1}
+2315	Fai tutte le parti di questa attività
+2316	Completa l'attività
+2317	Stato di completamento del corso
+2318	Corsi nella tua lingua
+2319	Le lezioni e i quiz dei nostri sei corsi aperti ora ci sono in altre {1} lingue. Premi il globo in alto nella pagina per scegliere la tua.
+2320	Slide, video, Kahoot, Quizlet e Google Docs sono ancora in inglese, per ora.
+2321	Inviti
+2322	La tua email
+2323	Guadagna carte regalo
+2324	{1}¦studenti
+2325	${1}¦in totale
+2326	{1} cifre
+2327	Persona singola
+2328	Organizzazione
+2329	${1} e oltre
+2330	Non sembra un vero indirizzo email. Intendevi questo?
+1693	Agli studenti non viene mai chiesto di raccontare storie personali nei lavori consegnati. I mentor non sono psicologi abilitati e non possono offrire sostegno psicologico personale.

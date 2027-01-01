@@ -1,0 +1,633 @@
+481	Znajdź czas na naukę i na to, co lubisz. Wypróbuj sposoby na planowanie tygodnia, utrzymanie skupienia i nieodkładanie wszystkiego na później.
+482	Opracowanie:¦Shivmanas Kamarsu
+483	Tak! Mały krok z wyznaczonym dniem jest dużo łatwiej zacząć niż jeden ogromny projekt.
+484	Dowiedz się, co zaplanować, zanim wydarzy się coś nagłego. Poznaj zasady bezpieczeństwa w domu, podstawy pierwszej pomocy i sposoby przygotowania się na katastrofę.
+485	Opracowanie:¦Alliyah Battad (Lyra)
+486	Dowiedz się, na co uważać w sieci: od podejrzanych wiadomości po wprowadzające w błąd posty. Wyrób sobie nawyki, które chronią Twoje konta i pomagają sprawdzać to, co czytasz.
+487	Opracowanie:¦Akshay Kolluru
+488	Decyzje o pieniądzach podejmujemy codziennie. Dowiedz się, jak działają wydawanie, oszczędzanie i handel i jak łączą się z całą gospodarką.
+489	Potrzeby
+490	Zachcianki
+491	Wyjmij z potrzeb (monety: {1})
+492	Włóż do potrzeb (monety: {1})
+493	Wyjmij z zachcianek (monety: {1})
+494	Włóż do zachcianek (monety: {1})
+495	Wyjmij z oszczędności (monety: {1})
+496	Włóż do oszczędności (monety: {1})
+497	Nie musisz mieć zaplanowanej całej przyszłości. Poznaj różne zawody i znajdź sposoby na rozwijanie swoich zainteresowań.
+498	Nadaj pomysłowi wygląd i głos. Łącz słowa, kolory i układ, aby tworzyć projekty, które ludzie zrozumieją i zapamiętają.
+499	Zbadaj grupę docelową
+500	Opracowanie:¦Dhruv Agarwal
+501	Opracowanie:¦Rashell Gutierrez Meza
+502	Poznaj codzienną stronę prowadzenia małej firmy: planowanie zadań, prowadzenie zapisów i kontrolowanie, ile pieniędzy wpływa, a ile wypływa.
+503	Opracowanie:¦Benjamin Oluwadamilare Oluyemi
+504	Nabierz swobody w mówieniu przed innymi. Ćwicz jasne przekazywanie myśli, uważne słuchanie i odpowiadanie na pytania.
+505	Opracowanie:¦Anisa Doshi Chandra
+506	Dowiedz się, jak działają rynki, czym jest ryzyko i jak ludzie inwestują przez dłuższy czas. Ćwicz tylko na pieniądzach na niby.
+507	Opracowanie:¦Marcus Chan
+508	Stwórz własną grę w Scratchu. Ożyw postacie, dodaj zasady i odkryj, co naprawić, gdy coś nie działa.
+509	Ożyw postacie
+510	Opracowanie:¦Jake Hu
+511	Zobacz, co potrafi AI, gdzie popełnia błędy i jak korzystać z niej z głową. Dowiedz się więcej o prywatności, stronniczości i treściach, które wyglądają na prawdziwe, ale takie nie są.
+512	Sześć tygodni
+513	Opracowanie:¦Kevin Liu
+514	Zamień proste szkice w projekty {1}D w Onshape. Potem zbuduj coś z części, które ze sobą współpracują, przetestuj to i zmień, gdy zmieni się plan.
+515	Opracowanie:¦Imoleayo Babatunde
+516	Opracowanie:¦Achyut Karthikeyan
+517	Opracowanie:¦Ridwanullah Ashiru
+518	Napisz swoje pierwsze programy w Pythonie i poczuj, jak działa kod. Podziel problem na kroki, które komputer potrafi wykonać.
+519	Pętle
+520	Opracowanie:¦Yuenching Shao
+521	Opracowanie:¦Daniel Yeh
+522	Twórz historie, które łatwo śledzić, od pierwszego pomysłu po końcowy montaż. Spróbuj opowiadać je słowami, obrazem i dźwiękiem.
+523	Weź pomysł na pomoc swojej społeczności i ustal, jak go zrealizować. Wybierz cel, zaplanuj kroki i sprawdź, czego potrzebujesz.
+524	Pomagaj grupie dobrze współpracować, nawet gdy ludzie się nie zgadzają. Ćwicz dzielenie się obowiązkami, słuchanie innych i szukanie sprawiedliwego wyjścia.
+525	Dowiedz się, jak działają Twoja społeczność i władze. Przyjrzyj się lokalnym problemom, przemyśl możliwe rozwiązania i znajdź sposoby, aby zabrać głos.
+526	Opracowanie:¦Kireeti Kotha
+527	Zadaj pytanie i zobacz, dokąd prowadzą dowody. Zaplanuj badanie, zrozum dane i wyjaśnij, co z nich wynika.
+528	Opracowanie:¦Daniya Shivapur
+529	Dowiedz się, jak poruszają się rzeczy, dlaczego grawitacja jest ważna i co światło mówi nam o kosmosie. Połącz codzienną fizykę z gwiazdami i galaktykami.
+530	Osiem tygodni
+531	Opracowanie:¦Michelle Thomatis
+532	Nie musisz wcześniej znać fizyki, astronomii ani zaawansowanej matematyki.
+533	Ignite Education
+534	Zespół
+535	Wypisz się
+536	Strona
+537	Pytanie
+538	Wyniki: {1}
+539	Wyniki: {1}
+540	O programie
+541	O materiałach
+542	Rozwiąż quiz
+543	Rozwiąż quiz ponownie
+544	Kontynuuj podejście
+545	Podgląd quizu
+546	Pytanie¦{1}
+547	Pytanie {1}
+548	Jeszcze bez odpowiedzi
+549	Odpowiedź zapisana
+550	Niepełna odpowiedź
+551	Maks. punktów: {1}
+552	Punkty na {1}
+553	Punkty: {1} na {2}
+554	Dobrze
+555	Źle
+556	Częściowo dobrze
+557	Oznacz pytanie flagą
+558	Usuń flagę
+559	Nawigacja po quizie
+560	Zakończ podejście ...
+561	Następna strona
+562	Poprzednia strona
+563	Podsumowanie podejścia
+564	Wyślij wszystko i zakończ
+565	Wysłać wszystkie odpowiedzi i zakończyć?
+566	Po wysłaniu odpowiedzi nie będzie można ich zmienić.
+567	Wróć do podejścia
+568	Zakończ przegląd
+569	Przegląd
+570	Stan
+571	Zakończone
+572	W toku
+573	Rozpoczęto
+574	Czas trwania
+575	Punkty
+576	Informacja zwrotna
+577	Prawidłowa odpowiedź to:
+578	Prawidłowe odpowiedzi to:
+579	Twoja odpowiedź jest prawidłowa.
+580	Twoja odpowiedź jest nieprawidłowa.
+581	Twoja odpowiedź jest częściowo prawidłowa.
+582	Wybierz jedną:
+583	Wybierz jedną lub więcej:
+584	Odpowiedź:
+585	Odpowiedź
+586	Prawda
+587	Fałsz
+588	Wybierz odpowiedź.
+589	Odpowiedz na wszystkie części pytania.
+590	Najwyższa ocena: {1} / {2}.
+591	Twoja ocena końcowa za ten quiz to {1}/{2}.
+592	Dozwolona liczba podejść: {1}
+593	Limit czasu: {1} min
+594	Aby zaliczyć: {1}
+595	Pozostały czas
+596	Dodaj pracę
+597	Edytuj pracę
+598	Usuń pracę
+599	Status pracy
+600	Status oceniania
+601	Pozostały czas
+602	Ostatnia zmiana
+603	Komentarze do pracy
+604	Nie przesłano jeszcze żadnej pracy
+605	Brak podejścia
+606	Przesłano do oceny
+607	Bez oceny
+608	Ocenione
+609	Data oceny
+610	Ocena od
+611	Wersja robocza (nieprzesłana)
+612	Prześlij zadanie
+613	Tekst online
+614	Przesłane pliki
+615	Maksymalny rozmiar pliku: {1} MB, maksymalna liczba plików: {2}
+616	Możesz przeciągnąć i upuścić tu pliki, aby je dodać.
+617	Dodaj...
+618	Wybierz plik...
+619	Upuść pliki tutaj
+620	Potwierdź przesłanie
+621	Na pewno chcesz przesłać swoją pracę do oceny? Potem nie będzie już można nic zmienić.
+622	Obecna ocena
+623	Komentarze zwrotne
+624	Oznacz jako zrobione
+625	Do zrobienia
+626	Do zrobienia:
+627	Otrzymaj ocenę
+628	Prześlij pracę
+629	Otrzymaj ocenę zaliczającą
+630	Napisz posty na forum: {1}
+631	Przejdź ćwiczenie do końca
+632	Odpowiedz
+633	Opublikuj na forum
+634	Dodaj temat dyskusji
+635	Temat
+636	Wiadomość
+637	Załącznik
+638	Szukaj wiadomości
+639	Otwórz
+640	Coś poszło nie tak
+641	Spróbuj ponownie
+642	Jesteś na liście uczestników tego kursu.
+643	Edytuj: {1}
+644	Witaj, {1}
+645	Zaliczone kamienie milowe: {1}
+646	Poziom {1}
+647	+{1} zwykłych XP
+648	Puchar Campfire · {1}
+649	Remis: {1}
+650	Ognie: {1}
+651	Odznaka Campfire: {1}
+652	Tygodnie: {1}
+653	Kursy: {1}
+654	Start: {1}
+655	Seria tygodni: {1}
+656	Embers: {1}
+657	Odznaka: {1}
+658	Po {1} Embers
+659	Zrobione: {1} z {2}
+660	Do zrobienia: {1}
+661	Ćwiczenia: {1}
+662	Ile: {1}
+663	O jeden mniej: {1}
+664	O jeden więcej: {1}
+665	Strona {1} z {2}
+666	Zgłoś pracę do: {1}
+667	Zagłosuj do: {1}
+668	Otwarcie: {1}
+669	Koniec: {1}
+670	Głosowanie: {1}
+671	Praca {1}
+672	Dalej: {1}
+673	Krok {1} z {2}
+674	Krok {1}: {2}
+675	Krok {1}: {2} (gotowe)
+676	Do oceny: {1}
+677	Do oceny: {1}
+678	Prace ocenione przez Sola: {1}.
+679	Zgłoszenie od: {1}
+680	{1} – odpowiedź na „{2}”
+681	Ankieta tygodnia: {1}
+682	Oddano: {1}
+683	Napisano: {1}
+684	Podgląd: {1}
+685	Bum! +{1} Embers
+686	Tygodnie: {1}
+687	Panel boczny
+688	Sklep
+689	Więcej
+690	Nie masz powiadomień
+691	Zobacz wszystko
+692	Nieprzeczytane rozmowy: {1}
+693	AT
+694	Kalendarz
+695	Pliki prywatne
+696	Raporty
+697	Dołącz do Campfire, aby dostać własny link z zaproszeniem. Zaproś kogoś, a oboje dostaniecie Embers.
+698	Kogo będziesz reprezentować?
+699	Masz pomysł, który chcesz wypróbować, nawet jeśli jeszcze nie wiesz, jak to zadziała? Forgelings budują Ignite. Podejmują wyzwania, testują różne rzeczy i pomagają sobie ulepszać kolejne wersje.
+700	Dołącz do Forgelings
+701	Zdarza Ci się sprawdzać jedno pytanie, a skończyć na czytaniu o pięciu kolejnych? Candlelings to ciekawe świata umysły Ignite. Wymieniają się odkryciami, razem badają pomysły i znajdują miejsce dla każdego, kto chce głośno pomyśleć.
+702	Dołącz do Candlelings
+703	Machasz do kogoś, kto nie wie, gdzie usiąść? Lanternlings łączą ludzi. Zaczynają rozmowy, dopingują się nawzajem i sprawiają, że łatwiej spróbować czegoś nowego w towarzystwie.
+704	Dołącz do Lanternlings
+705	Poprzednia: Lanternlings
+706	Następna: Candlelings
+707	Na pewno?
+708	Drużynę możesz zmienić później.
+709	Wróć
+710	Skontaktuj się z pomocą strony
+711	Jak długo przechowujemy dane
+712	Wiadomości
+713	Kontakty
+714	Wybrane wiadomości:
+715	Szukaj osób i wiadomości
+716	Kontakty¦{1}
+717	Oczekujące prośby o kontakt: {1}
+718	Ustawienia
+719	Prośby¦{1}
+720	Brak kontaktów
+721	Brak próśb o kontakt
+722	Wysłano prośbę o kontakt
+723	Przestrzeń osobista
+724	Zapisuj tu szkice wiadomości, linki, notatki itp., aby wrócić do nich później.
+725	Nie można wysyłać wiadomości
+726	Nie masz uprawnień do wysyłania wiadomości w tej rozmowie
+727	Usuń u mnie i u wszystkich innych
+728	Zablokuj
+729	Usuń
+730	Dodaj
+731	Wyślij prośbę o kontakt
+732	Przyjmij i dodaj do kontaktów
+733	Odrzuć
+734	OK
+735	Z gwiazdką
+736	łączna liczba rozmów
+737	Masz nieprzeczytane rozmowy
+738	Brak rozmów z gwiazdką
+739	Grupa
+740	Brak rozmów grupowych
+741	Prywatne
+742	Brak prywatnych rozmów
+743	Osoby spoza kontaktów
+744	Wczytaj więcej
+745	Wiadomości
+746	Brak wyników
+747	Prywatność
+748	Możesz ograniczyć, kto może do Ciebie pisać
+749	Przyjmuj wiadomości od:
+750	Tylko moje kontakty
+751	Moje kontakty i wszyscy z moich kursów
+752	Ustawienia powiadomień
+753	Ogólne
+754	Wysyłaj klawiszem Enter
+755	Usuń wybrane wiadomości
+756	Ten użytkownik jest przez Ciebie zablokowany.
+757	Odblokuj użytkownika
+758	ignite
+759	Pokaż okno powiadomień, brak nowych powiadomień
+760	Okno powiadomień
+761	Pokaż lub ukryj panel wiadomości
+762	Poziom {1}. {2} z {3} zwykłych XP do poziomu {4}
+763	{1} z {2} zwykłych XP do poziomu {3}
+764	Menu użytkownika
+765	Użytkownik
+766	Zamknij panel
+767	Zobacz paleniska
+768	Anuluj wybór wiadomości
+769	Szukaj
+770	Napisz wiadomość...
+771	Ostatnie
+772	Buźki i emocje
+773	Ludzie i ciało
+774	Zwierzęta i przyroda
+775	Jedzenie i picie
+776	Podróże i miejsca
+777	Przedmioty
+778	Symbole
+779	Flagi
+780	Pokaż lub ukryj wybór emoji
+781	Tryb edycji
+782	Bloki
+783	Pomiń kalendarz
+784	Lista kursów
+785	Nowe wydarzenie
+786	◀︎¦Listopad
+787	Styczeń¦▶︎
+788	Poniedziałek
+789	Pon.
+790	Piątek
+791	Pt.
+792	Niedziela
+793	Niedz.
+794	Brak wydarzeń, wtorek, {1} grudnia
+795	Brak wydarzeń, środa, {1} grudnia
+796	Brak wydarzeń, czwartek, {1} grudnia
+797	Brak wydarzeń, piątek, {1} grudnia
+798	Brak wydarzeń, sobota, {1} grudnia
+799	Brak wydarzeń, niedziela, {1} grudnia
+800	Brak wydarzeń, poniedziałek, {1} grudnia
+801	Pełny kalendarz¦Importuj lub eksportuj kalendarze
+802	Pomiń ostatnio otwierane
+803	Ostatnio otwierane
+804	Otwórz panel bloków
+805	Sol jest tu, aby pomagać
+806	Sol to Twój pomocnik AI w każdym kursie. Otwórz kurs i zaznacz dowolne słowa, a Sol je wyjaśni lub przetłumaczy.
+807	Zobacz minutowe oprowadzanie
+808	Główne bloki treści
+809	Pomiń przegląd kursów
+810	Przegląd kursów
+811	Nie masz jeszcze żadnych kursów.
+812	Gdy zapiszesz się na kurs, pojawi się on tutaj.
+813	Pomiń oś czasu
+814	Oś czasu
+815	Najbliższe dni: {1}
+816	Wszystkie
+817	Po terminie
+818	Termin
+819	Najbliższe miesiące: {1}
+820	Sortuj według dat
+821	Sortuj według kursów
+822	Szukaj według typu lub nazwy ćwiczenia
+823	Wyczyść pole wyszukiwania
+824	Żadne ćwiczenie nie wymaga działania
+825	Brak kursów w toku
+826	Pokaż więcej kursów
+827	Zamknij panel bloków
+828	Poprzedni miesiąc: listopad
+829	Następny miesiąc: styczeń
+830	Najbliższe dni: {1}, filtruj oś czasu według daty
+831	Filtruj oś czasu według daty
+832	Filtr: wszystkie
+833	Filtr: po terminie
+834	Filtr: najbliższe dni: {1}
+835	Filtr: najbliższe miesiące: {1}
+836	Sortuj według dat: sortowanie osi czasu
+837	Sortuj elementy osi czasu
+838	Sortowanie: według dat
+839	Sortowanie: według kursów
+840	Kategoria
+841	Zestawy kompetencji
+842	Żaden kurs nie pasuje do tych filtrów. Spróbuj wybrać „Wszystkie”.
+843	Samodzielny zapis
+844	Wybierz swoje palenisko.
+845	Co rozpala Twoją iskrę?
+846	Wybierz Campfire, który chcesz wspierać podczas nauki. Gdy za ćwiczenie dostajesz {1} zwykłych XP, zachowujesz całe {2}, a Twoja drużyna zdobywa {3} drużynowych XP w walce o Puchar tego miesiąca.
+847	Każde palenisko ma taki sam dostęp do dostępnych kursów. Twoje postępy w nauce należą do Ciebie.
+848	Wybiorę później
+849	Przejdź do moich kursów
+850	Ukryj okno powiadomień
+851	Wymień swoje Embers na prawdziwe gadżety Ignite, na przykład naklejki, długopisy i pluszowego Sola, a my wyślemy je pocztą. Embers zdobywasz za bomby i za miejsce Twojej drużyny w Pucharze Campfire w każdym miesiącu.
+852	Zapisane Embers
+853	Rozpałka
+854	Jeszcze {1}
+855	Błyszcząca kremowa przypinka z Solem. Przypnij ją do plecaka, aby wszyscy wiedzieli, że należysz do Ignite!
+856	Kremowe karteczki samoprzylepne z Solem w rogu. Na przypomnienia, listy zadań albo zwykłe bazgroły.
+857	Wycinana naklejka z Solem z białą obwódką. Przyklej ją na laptop, butelkę, zeszyt, gdziekolwiek chcesz.
+858	Płomień
+859	Przypinka z twardej emalii z błyszczącymi złotymi liniami wokół każdej warstwy płomienia Sola.
+860	Przezroczysta akrylowa zawieszka z Solem na złotym obrotowym karabińczyku. Przypnij ją do kluczy lub torby i pokaż wszystkim, że szkoła nie jest tak fajna jak Ty.
+861	Bursztynowy długopis z kremowym uchwytem i malutką zawieszką z Solem przy klipsie. Z tym długopisem dostaniesz {1} z każdego testu (bez gwarancji).
+862	Żar
+863	Kremowy notes ze sztucznej skóry z logo Ignite i pomarańczową gumką. Na notatki z lekcji, plany projektów i wszystkie Twoje palące pytania.
+864	Miękki pluszowy Sol wielkości dłoni z haftowanymi oczami i srebrnym łańcuszkiem kulkowym. Zabieraj go wszędzie.
+865	Ognisko
+866	Kremowa płócienna torba z pomarańczowymi uchwytami i pełnym logo Ignite. Noś ją w ręce lub na ramieniu. Ta nagroda Ci się należy.
+867	Embers zapisane na Rozpałkę
+868	Embers zapisane na Płomień
+869	Embers zapisane na Żar
+870	Embers zapisane na Ognisko
+871	Przywróć domyślny wygląd strony
+872	Zmień wygląd swojego Sola
+873	Profil użytkownika
+874	Twój poziom
+875	{1} XP łącznie
+876	{1} XP do poziomu {2}
+877	Wydaj je w Sklepie
+878	Jeszcze bez Campfire
+879	Wybierz drużynę, którą chcesz wspierać
+880	Kolekcja odznak
+881	Odznaki miesiąca
+882	Jeszcze niezdobyta
+883	Odznaki Campfire
+884	Dane użytkownika
+885	Edytuj profil
+886	{1}¦(Widoczne dla innych uczestników kursu)
+887	Strefa czasowa
+888	Szkoła testowa
+889	Rodzic
+890	Ścieżka nawigacji
+891	Pokaż okno powiadomień, nowe powiadomienia: {1}
+892	Samodzielny zapis jako „Uczeń”
+893	Kod zapisu nie jest potrzebny.
+894	Kursy, w których biorę udział
+895	Nazwa kursu
+896	Edytuj profil
+897	Zwiń wszystko
+898	Rozwiń wszystko
+899	Imię
+900	Nazwisko
+901	Adres e-mail
+902	Widoczność adresu e-mail
+903	Widoczny dla wszystkich
+904	Widoczny dla uczestników kursu
+905	Zdjęcie użytkownika
+906	Zdjęcie użytkownika
+907	Ubierz Sola i ustaw go jako swoje zdjęcie. Wybierz dla niego czapkę.
+908	Obecne zdjęcie
+909	Brak
+910	Nowe zdjęcie
+911	Maksymalny rozmiar pliku: {1} MB, maksymalna liczba plików: {2}¦– przeciąganie i upuszczanie nie działa
+912	Akceptowane typy plików:
+913	Pliki graficzne do optymalizacji, na przykład odznaki¦.gif .jpe .jpeg .jpg .png .webp
+914	Opis zdjęcia
+915	Dodatkowe imiona i nazwiska
+916	Dodatkowe imiona i nazwiska
+917	Imię – wymowa
+918	Nazwisko – wymowa
+919	Drugie imię
+920	Inne imię
+921	Zainteresowania
+922	Lista zainteresowań
+923	Opcjonalne
+924	Numer ID
+925	Telefon
+926	Telefon komórkowy
+927	Adres
+928	Pomoc: widoczność adresu e-mail
+929	Pomoc: opis
+930	Pomoc: nowe zdjęcie
+931	Pomoc: ustaw plik główny
+932	Pokaż folder z ikonami plików
+933	Pokaż folder ze szczegółami plików
+934	Pokaż folder jako drzewo plików
+935	Pomoc: lista zainteresowań
+936	Zaktualizuj profil
+937	W tym polu możesz napisać coś o sobie. Tekst pojawi się na stronie Twojego profilu i inni będą mogli go zobaczyć.
+938	Konto użytkownika
+939	Zmień hasło
+940	Preferowany język
+941	Ustawienia forum
+942	Ustawienia edytora
+943	Ustawienia kalendarza
+944	Ustawienia banku treści
+945	Ustawienia wiadomości
+946	Ustawienia powiadomień
+947	Blogi
+948	Ustawienia bloga
+949	Blogi zewnętrzne
+950	Zarejestruj blog zewnętrzny
+951	Odznaki
+952	Zarządzaj odznakami
+953	Ustawienia odznak
+954	Ustawienia plecaka
+955	Wybierz powiadomienie z listy z boku, aby zobaczyć więcej szczegółów
+956	Pomiń legendę wydarzeń
+957	Legenda wydarzeń
+958	Ukryj wydarzenia strony
+959	Ukryj wydarzenia kategorii
+960	Ukryj wydarzenia kursu
+961	Ukryj wydarzenia grupy
+962	Ukryj wydarzenia użytkownika
+963	Ukryj inne wydarzenia
+964	Nadchodzące wydarzenia
+965	Miesiąc
+966	Dzień
+967	Termin: A
+968	Sobota, {1} stycznia {2}, {3} PM
+969	Wydarzenie kursu
+970	Test: zadanie {1}
+971	Importuj lub eksportuj kalendarze
+972	Wydarzenie ćwiczenia
+973	Kiedy
+974	Sobota, {1} stycznia {2}
+975	Typ wydarzenia
+976	Wyłącz powiadomienia
+977	Ustawienie
+978	Strona
+979	Wymaga konfiguracji
+980	E-mail
+981	Zadanie
+982	Powiadomienia o zadaniach
+983	Powiadomienie o zbliżającym się terminie zadania
+984	Powiadomienie o zadaniu po terminie
+985	Powiadomienie o zadaniach z terminem za {1} dni
+986	Powiadomienia o informacjach zwrotnych
+987	Przypomnienie o informacji zwrotnej
+988	Forum
+989	Posty z obserwowanych forów
+990	Skróty obserwowanych forów
+991	Lekcja
+992	Powiadomienie o ocenie wypracowania z lekcji
+993	Quiz
+994	Quiz wkrótce się otworzy
+995	System
+996	Powiadomienia o nowym logowaniu
+997	Kurs ukończony
+998	Zmiany w treści kursu
+999	Powiadomienia dla osób otrzymujących odznaki
+1000	Powiadomienia dla osób tworzących odznaki
+1001	Komentarz do planu nauki
+1002	Komentarz do kompetencji
+1003	Wnioski z modeli prognozujących
+1004	Powiadomienie o prośbach o kontakt
+1005	Powiadomienia o ocenach
+1006	Harmonogramy własnych raportów
+1007	Zawsze włączone
+1008	Wiadomość powitalna po zapisie na kurs
+1009	Zapisy ręczne
+1010	Powiadomienia o końcu zapisu ręcznego
+1011	Powiadomienia o końcu zapisu samodzielnego
+1012	Forum Ignite
+1013	Ktoś odpowiedział na Twój post w Campfire
+1014	Zawsze wyłączone
+1015	Co się stało z Twoim postem w Campfire
+1016	Coś w Campfire czeka na osobę dorosłą
+1017	Coś poważnego w Campfire czeka na osobę dorosłą
+1018	Rejestracja w Ignite
+1019	Rejestrację połączono z istniejącym kontem
+1020	Mentor Sol w Ignite
+1021	Rozmowa ucznia z Solem wymaga uwagi osoby odpowiedzialnej za ochronę uczniów
+1022	Sol zbliża się do miesięcznego budżetu lub go przekroczył
+1023	Praca, post na forum lub komentarz wymaga uwagi człowieka
+1024	Tygodniowe podsumowanie korzystania uczniów z Sola
+1025	Sol sprawdził Twoją pracę i potrzebny jest jeszcze jeden krok
+1026	Twój post na forum lub komentarz wymaga zmiany, zanim zobaczą go inni z kursu
+1027	Prywatność danych
+1028	Wyniki realizacji wniosków o dane
+1029	Konfiguracja wiadomości przychodzących
+1030	Wiadomość z potwierdzeniem, że wiadomość przychodząca jest od Ciebie
+1031	Ostrzeżenie, gdy nie udało się przetworzyć wiadomości przychodzącej
+1032	Potwierdzenie, że wiadomość została przetworzona
+1033	„Harmonogramy własnych raportów” w kanale „E-mail”: zawsze włączone
+1034	„Ktoś odpowiedział na Twój post w Campfire” w kanale „E-mail”: zawsze wyłączone
+1035	„Co się stało z Twoim postem w Campfire” w kanale „E-mail”: zawsze wyłączone
+1036	„Coś w Campfire czeka na osobę dorosłą” w kanale „E-mail”: zawsze wyłączone
+1037	Zarządzaj odznakami
+1038	Moje odznaki
+1039	Moje odznaki ze strony Ignite Test
+1040	Szukaj według nazwy
+1041	Obecnie nie ma odznak, które można zdobyć.
+1042	Moje odznaki z innych stron
+1043	Aby pokazać odznaki zewnętrzne, musisz¦połączyć się z plecakiem¦.
+1044	Zmień ustawienia plecaka
+1045	Pomoc: moje odznaki z tej strony
+1046	Wyczyść
+1047	Pomoc: moje odznaki z innych stron
+1048	Tutaj widać odznaki z Twojego zewnętrznego plecaka.
+1049	Rozwiń wszystko
+1050	Zwiń wszystko
+1051	Otwórz spis treści kursu
+1052	Ostatnia zmiana: środa, {1} grudnia {2}, {3} PM
+1053	←¦Wstecz
+1054	Opcje spisu treści kursu
+1055	Zamknij spis treści kursu
+1056	Spis treści kursu
+1057	Krok {1}: P
+1058	Krok {1}: A
+1059	Krok {1}: Q
+1060	Krok {1}: F
+1061	Krok {1}: U
+1062	Krok {1}: L
+1063	Krok {1}: B
+1064	Termin:
+1065	Jeszcze nieoddane
+1066	Pozostało: {1} dni {2} godz.
+1067	Test: quiz {1}
+1068	Metoda oceniania: najwyższa ocena
+1069	Nie dodano jeszcze żadnych pytań
+1070	Wróć do kursu
+1071	Otwórz: otwórz lekcję
+1072	Otwiera się w nowej karcie. Ta strona pozostanie otwarta, więc możesz do niej wrócić.
+1073	Test: lekcja {1}
+1074	Ta lekcja nie jest jeszcze gotowa.
+1075	Test: forum {1}
+1076	Szukaj na forach
+1077	Obserwuj forum
+1078	Na tym forum nie ma jeszcze tematów dyskusji.
+1079	Pomoc: szukaj
+1080	Zaawansowane
+1081	Aby po prostu wyszukać w tekście jedno lub kilka słów, wpisz je, oddzielając spacjami. Liczą się wszystkie słowa dłuższe niż dwa znaki.
+1082	Aby otworzyć wyszukiwanie zaawansowane, naciśnij przycisk wyszukiwania, nie wpisując nic w pole.
+1083	Pomiń spis treści
+1084	Spis treści
+1085	Książka
+1086	Drukuj książkę
+1087	(Otwiera się w nowym oknie)
+1088	Drukuj ten rozdział
+1089	Test: książka {1}
+1090	Otwiera się w nowym oknie
+1091	Uczestnicy
+1092	Kompetencje
+1093	Dalej: P
+1094	Ukończone kroki w sekcji Ogólne: {1} z {2}.
+1095	Czytaj, oglądaj lub ćwicz
+1096	Praca pisemna
+1097	Plan sekcji
+1098	Wybierz sekcję Ogólne
+1099	Wybierz ćwiczenie P
+1100	Czytaj
+1101	Wybierz ćwiczenie A
+1102	Zrób
+1103	Termin:¦sobota, {1} stycznia {2}, {3} PM
+1104	Wybierz ćwiczenie Q
+1105	Wybierz ćwiczenie F
+1106	Dyskutuj
+1107	Wybierz ćwiczenie U
+1108	Odkrywaj
+1109	Adres URL
+1110	Wybierz ćwiczenie L
+1111	Wybierz ćwiczenie B
+1112	Wybierz sekcję Nowa sekcja
+1113	Nowa sekcja

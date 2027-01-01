@@ -1,0 +1,591 @@
+417	Ember¦Livello
+418	Flare¦Livello
+419	Solaris¦Livello
+420	Cobalt¦Livello
+421	Nova¦Livello
+422	Scorri¦oppure usa ↑ / ↓¦per vedere i livelli di sponsorizzazione.
+423	Che cosa rende possibile la sponsorizzazione Nova
+424	Termometro delle sponsorizzazioni
+425	Livello Ember, ${1}–${2}
+426	Livello Flare, ${1}–${2}
+427	Livello Solaris, ${1}–${2}
+428	Livello Cobalt, ${1}–${2}
+429	Livello Nova, ${1}+
+430	Chiudi le istruzioni per spostarti tra le sponsorizzazioni
+431	Muro dei sostenitori
+432	{1} Embers
+433	Dona¦${1}
+434	Scorri¦oppure usa ↑ / ↓¦per vedere i livelli di donazione.
+435	Dona ${1}, livello Ember
+436	Dona ${1}, livello Flare
+437	Dona ${1}, livello Solaris
+438	Dona ${1}, livello Cobalt
+439	Che cosa rende possibile la donazione Nova
+440	Dona ${1}, livello Nova
+441	Termometro delle donazioni
+442	Livello Ember, ${1}
+443	Livello Flare, ${1}
+444	Livello Solaris, ${1}
+445	Livello Cobalt, ${1}
+446	Livello Nova, ${1}
+447	Chiudi le istruzioni per spostarti tra le donazioni
+448	${1} danno {2} Embers
+449	Ember
+450	Flare
+451	Solaris
+452	Cobalt
+453	Nova
+454	Altro
+455	Errore {1}
+456	Livelli di sponsorizzazione
+457	Torna al livello Flare
+458	Avanti, livello Cobalt
+459	Torna al livello Ember
+460	Avanti, livello Solaris
+461	Torna al livello Solaris
+462	Avanti, livello Nova
+463	Torna al livello Cobalt
+464	Livelli di donazione
+465	Trova modi per gestire lo stress di ogni giorno e riprenderti quando le cose vanno male. Fai pratica con situazioni inventate, senza raccontare storie personali.
+466	Durata
+467	Cinque settimane
+468	Stato
+469	Di¦Emma Zhou
+470	Impara a dire che cosa ti va bene e a rispettare i limiti degli altri. Fai pratica nel fare amicizia, leggere i segnali sociali e gestire la pressione dei coetanei.
+471	Sei settimane, {1}-{2} ore a settimana
+472	Di¦Nikhil Tadepalli
+473	Impara
+474	Gioca
+475	Fai pratica
+476	Concludi
+477	Avanti:¦Gioca
+478	(fatto)
+479	Avanti:¦Fai pratica
+480	Avanti:¦Concludi
+481	Trova tempo per la scuola e per le cose che ti piacciono. Prova diversi modi per pianificare la settimana, restare concentrato e smettere di rimandare tutto a dopo.
+482	Di¦Shivmanas Kamarsu
+483	Sì! Un piccolo passo con un giorno preciso è molto più facile da iniziare di un unico progetto enorme.
+484	Scopri che cosa preparare prima che arrivi un'emergenza. Impara le basi della sicurezza in casa, il primo soccorso di base e come prepararti a un disastro.
+485	Di¦Alliyah Battad (Lyra)
+486	Scopri a che cosa stare attento online, dai messaggi sospetti ai post ingannevoli. Prendi l'abitudine di proteggere i tuoi account e di controllare ciò che leggi.
+487	Di¦Akshay Kolluru
+488	Ogni giorno dobbiamo decidere come usare i soldi. Impara come funzionano la spesa, il risparmio e il commercio, e come si collegano all'economia in generale.
+489	Bisogni
+490	Desideri
+491	Togli {1} monete dai Bisogni
+492	Metti {1} monete nei Bisogni
+493	Togli {1} monete dai Desideri
+494	Metti {1} monete nei Desideri
+495	Togli {1} monete dai Risparmi
+496	Metti {1} monete nei Risparmi
+497	Non devi avere già pianificato tutto il tuo futuro. Scopri diverse carriere e trova modi per seguire i tuoi interessi.
+498	Dai a un'idea un aspetto e una voce. Unisci parole, colori e layout per creare design che le persone capiscono e ricordano.
+499	Studia un pubblico
+500	Di¦Dhruv Agarwal
+501	Di¦Rashell Gutierrez Meza
+502	Scopri il lato quotidiano di una piccola impresa: pianificare le attività, tenere i registri e sapere quali soldi entrano e quali escono.
+503	Di¦Benjamin Oluwadamilare Oluyemi
+504	Impara a parlare davanti agli altri con più tranquillità. Lavora su come farti capire, ascoltare bene e rispondere alle domande.
+505	Di¦Anisa Doshi Chandra
+506	Impara come funzionano i mercati, che cosa significa rischio e come le persone investono nel tempo. Fai pratica solo con soldi finti.
+507	Di¦Marcus Chan
+508	Crea un gioco tutto tuo in Scratch. Dai vita ai personaggi, aggiungi regole e capisci che cosa correggere quando qualcosa non va.
+509	Dai vita ai personaggi
+510	Di¦Jake Hu
+511	Scopri che cosa sa fare l'IA, dove sbaglia e come usarla con attenzione. Impara a conoscere la privacy, i pregiudizi e i contenuti che sembrano veri ma non lo sono.
+512	Sei settimane
+513	Di¦Kevin Liu
+514	Trasforma semplici schizzi in design {1}D con Onshape. Poi costruisci qualcosa con parti che funzionano insieme, provalo e modificalo quando il piano cambia.
+515	Di¦Imoleayo Babatunde
+516	Di¦Achyut Karthikeyan
+517	Di¦Ridwanullah Ashiru
+518	Scrivi i tuoi primi programmi in Python e scopri come funziona il codice. Dividi un problema in passi che un computer può seguire.
+519	Cicli
+520	Di¦Yuenching Shao
+521	Di¦Daniel Yeh
+522	Crea storie facili da seguire, dalla prima idea al montaggio finale. Prova a raccontarle con parole, immagini e suoni.
+523	Parti da un'idea per aiutare la tua comunità e trova il modo di realizzarla. Scegli un obiettivo, pianifica i passi e capisci che cosa ti serve.
+524	Aiuta un gruppo a lavorare bene insieme, anche quando le persone non sono d'accordo. Fai pratica nel dividere le responsabilità, ascoltare gli altri e trovare una soluzione giusta per andare avanti.
+525	Scopri come funzionano la tua comunità e il governo. Osserva i problemi locali, pensa a possibili soluzioni e trova modi per far sentire la tua voce.
+526	Di¦Kireeti Kotha
+527	Segui una domanda e scopri dove portano le prove. Pianifica una ricerca, interpreta i dati e spiega che cosa hai scoperto.
+528	Di¦Daniya Shivapur
+529	Scopri come si muovono le cose, perché la gravità è importante e che cosa ci dice la luce sullo spazio. Collega la fisica di ogni giorno alle stelle e alle galassie.
+530	Otto settimane
+531	Di¦Michelle Thomatis
+532	Non servono esperienza in fisica o astronomia né matematica avanzata.
+533	Ignite Education
+534	Team
+535	Annulla l'iscrizione
+536	Pagina
+537	Domanda
+538	{1} risultati
+539	{1} risultato
+540	Panoramica del programma
+541	Panoramica delle risorse
+542	Inizia il quiz
+543	Rifai il quiz
+544	Continua il tuo tentativo
+545	Anteprima del quiz
+546	Domanda¦{1}
+547	Domanda {1}
+548	Non ancora risposto
+549	Risposta salvata
+550	Risposta incompleta
+551	Punteggio massimo: {1}
+552	Punti massimi: {1}
+553	Punteggio: {1} su {2}
+554	Corretta
+555	Sbagliata
+556	In parte corretta
+557	Contrassegna la domanda
+558	Togli il contrassegno
+559	Navigazione del quiz
+560	Termina il tentativo ...
+561	Pagina successiva
+562	Pagina precedente
+563	Riepilogo del tentativo
+564	Invia tutto e termina
+565	Inviare tutte le risposte e terminare?
+566	Dopo aver inviato le risposte, non potrai più cambiarle.
+567	Torna al tentativo
+568	Termina la revisione
+569	Rivedi
+570	Stato
+571	Terminato
+572	In corso
+573	Iniziato
+574	Durata
+575	Punteggio
+576	Feedback
+577	La risposta corretta è:
+578	Le risposte corrette sono:
+579	La tua risposta è corretta.
+580	La tua risposta è sbagliata.
+581	La tua risposta è in parte corretta.
+582	Scegli una risposta:
+583	Scegli una o più risposte:
+584	Risposta:
+585	Risposta
+586	Vero
+587	Falso
+588	Scegli una risposta.
+589	Rispondi a tutte le parti della domanda.
+590	Voto più alto: {1} / {2}.
+591	Il tuo voto finale per questo quiz è {1}/{2}.
+592	Tentativi consentiti: {1}
+593	Tempo massimo: {1} min
+594	Per superarlo: {1}
+595	Tempo rimasto
+596	Aggiungi consegna
+597	Modifica consegna
+598	Rimuovi consegna
+599	Stato della consegna
+600	Stato della valutazione
+601	Tempo rimasto
+602	Ultima modifica
+603	Commenti alla consegna
+604	Non hai ancora consegnato nulla
+605	Nessun tentativo
+606	Consegnato per la valutazione
+607	Non valutato
+608	Valutato
+609	Valutato il
+610	Valutato da
+611	Bozza (non consegnata)
+612	Consegna il compito
+613	Testo online
+614	Consegna di file
+615	Dimensione massima dei file: {1} MB, numero massimo di file: {2}
+616	Puoi trascinare i file qui per aggiungerli.
+617	Aggiungi...
+618	Scegli un file...
+619	Trascina i file qui
+620	Conferma la consegna
+621	Vuoi davvero consegnare il tuo lavoro per la valutazione? Non potrai più modificarlo.
+622	Voto attuale
+623	Commenti di feedback
+624	Segna come fatto
+625	Da fare
+626	Da fare:
+627	Ricevi un voto
+628	Fai una consegna
+629	Ricevi un voto sufficiente
+630	Scrivi post nel forum: {1}
+631	Segui l'attività fino alla fine
+632	Rispondi
+633	Pubblica nel forum
+634	Aggiungi un argomento di discussione
+635	Oggetto
+636	Messaggio
+637	Allegato
+638	Cerca nei messaggi
+639	Apri
+640	Qualcosa è andato storto
+641	Riprova
+642	Ora partecipi al corso.
+643	Modifica {1}
+644	Ti diamo il benvenuto, {1}
+645	Tappe valide: {1}
+646	Livello {1}
+647	+{1} XP normali
+648	Coppa Campfire · {1}
+649	{1} a pari merito
+650	Fuochi di {1}
+651	Badge Campfire {1}
+652	{1} settimane
+653	{1} corsi
+654	In arrivo: {1}
+655	Serie di {1} settimane
+656	{1} Ember
+657	Badge {1}
+658	{1} Embers ciascuno
+659	{1} di {2} fatti
+660	{1} da fare
+661	{1} attività
+662	Quantità: {1}
+663	Uno in meno: {1}
+664	Uno in più: {1}
+665	Pagina {1} di {2}
+666	Partecipa entro il {1}
+667	Vota entro il {1}
+668	Apre il {1}
+669	Finita il {1}
+670	Vota in {1}
+671	Partecipazione {1}
+672	Avanti: {1}
+673	Passo {1} di {2}
+674	Passo {1}: {2}
+675	Passo {1}: {2} (fatto)
+676	{1} da valutare
+677	{1} da valutare
+678	Sol ha valutato {1}.
+679	Segnalazione di {1}:
+680	{1} ha risposto a "{2}"
+681	Sondaggio settimanale: {1}
+682	Consegnato il {1}
+683	Scritto il {1}
+684	Anteprima: {1}
+685	Bum! +{1} Embers
+686	{1} settimane
+687	Pannello laterale
+688	Negozio
+689	Altro
+690	Non hai notifiche
+691	Vedi tutto
+692	Ci sono {1} conversazioni non lette
+693	AT
+694	Calendario
+695	File privati
+696	Rapporti
+697	Entra in un Campfire per avere il tuo link di invito. Porta un amico e riceverete entrambi degli Embers.
+698	Chi rappresenterai?
+699	Hai un'idea che vuoi provare, anche se stai ancora capendo come funziona? I Forgelings sono i costruttori di Ignite. Accettano sfide, fanno prove e si aiutano a migliorare la versione successiva.
+700	Entra nei Forgelings
+701	Ti capita di cercare una risposta e finire per leggere altre cinque cose? I Candlelings sono le menti curiose di Ignite. Si scambiano scoperte, esplorano idee insieme e fanno spazio a chi vuole ragionare ad alta voce.
+702	Entra nei Candlelings
+703	Sei tu che fai un cenno a chi non sa dove sedersi? I Lanternlings uniscono le persone. Iniziano conversazioni, fanno il tifo gli uni per gli altri e rendono più facile provare qualcosa di nuovo con un amico.
+704	Entra nei Lanternlings
+705	Precedente: Lanternlings
+706	Successivo: Candlelings
+707	Confermi?
+708	Potrai cambiare squadra più avanti.
+709	Torna indietro
+710	Contatta l'assistenza del sito
+711	Riepilogo sulla conservazione dei dati
+712	Messaggi
+713	Contatti
+714	Messaggi selezionati:
+715	Cerca persone e messaggi
+716	Contatti¦{1}
+717	Ci sono {1} richieste di contatto in attesa
+718	Impostazioni
+719	Richieste¦{1}
+720	Nessun contatto
+721	Nessuna richiesta di contatto
+722	Richiesta di contatto inviata
+723	Spazio personale
+724	Salva bozze di messaggi, link, appunti e altro da usare più tardi.
+725	Impossibile inviare messaggi
+726	Non hai il permesso di inviare messaggi in questa conversazione
+727	Elimina per me e per tutti gli altri
+728	Blocca
+729	Rimuovi
+730	Aggiungi
+731	Invia richiesta di contatto
+732	Accetta e aggiungi ai contatti
+733	Rifiuta
+734	OK
+735	Preferiti
+736	conversazioni in totale
+737	Ci sono conversazioni non lette
+738	Nessuna conversazione preferita
+739	Gruppo
+740	Nessuna conversazione di gruppo
+741	Privato
+742	Nessuna conversazione privata
+743	Persone fuori dai contatti
+744	Carica altro
+745	Messaggi
+746	Nessun risultato
+747	Privacy
+748	Puoi limitare chi può scriverti
+749	Accetta messaggi da:
+750	Solo i miei contatti
+751	I miei contatti e chiunque sia nei miei corsi
+752	Preferenze di notifica
+753	Generale
+754	Usa Invio per inviare
+755	Elimina i messaggi selezionati
+756	Hai bloccato questo utente.
+757	Sblocca utente
+758	ignite
+759	Mostra la finestra delle notifiche, nessuna nuova notifica
+760	Finestra delle notifiche
+761	Apri o chiudi i messaggi
+762	Livello {1}. {2} di {3} XP normali verso il livello {4}
+763	{1} di {2} XP normali verso il livello {3}
+764	Menu utente
+765	Utente
+766	Chiudi pannello
+767	Scopri gli Hearth
+768	Annulla la selezione dei messaggi
+769	Avvia la ricerca
+770	Scrivi un messaggio...
+771	Recenti
+772	Faccine ed emozioni
+773	Persone e corpo
+774	Animali e natura
+775	Cibo e bevande
+776	Viaggi e luoghi
+777	Oggetti
+778	Simboli
+779	Bandiere
+780	Apri o chiudi le emoji
+781	Modalità modifica
+782	Blocchi
+783	Salta Calendario
+784	Elenco dei corsi
+785	Nuovo evento
+786	◀︎¦Novembre
+787	Gennaio¦▶︎
+788	Lunedì
+789	Lun
+790	Venerdì
+791	Ven
+792	Domenica
+793	Dom
+794	Nessun evento, martedì {1} dicembre
+795	Nessun evento, mercoledì {1} dicembre
+796	Nessun evento, giovedì {1} dicembre
+797	Nessun evento, venerdì {1} dicembre
+798	Nessun evento, sabato {1} dicembre
+799	Nessun evento, domenica {1} dicembre
+800	Nessun evento, lunedì {1} dicembre
+801	Calendario completo¦Importa o esporta calendari
+802	Salta Elementi aperti di recente
+803	Elementi aperti di recente
+804	Apri il pannello dei blocchi
+805	Sol è qui per aiutarti
+806	Sol è il tuo assistente IA in ogni corso. Apri un corso, poi evidenzia delle parole e Sol te le spiega o te le traduce.
+807	Fai il tour di un minuto
+808	Blocchi del contenuto principale
+809	Salta Panoramica dei corsi
+810	Panoramica dei corsi
+811	Non partecipi a nessun corso.
+812	Quando ti iscrivi a un corso, lo vedi qui.
+813	Salta Sequenza temporale
+814	Sequenza temporale
+815	Prossimi {1} giorni
+816	Tutto
+817	In ritardo
+818	Scadenza
+819	Prossimi {1} mesi
+820	Ordina per data
+821	Ordina per corso
+822	Cerca per tipo o nome dell'attività
+823	Cancella la ricerca
+824	Nessuna attività da fare
+825	Nessun corso in svolgimento
+826	Mostra altri corsi
+827	Chiudi il pannello dei blocchi
+828	Mese precedente: novembre
+829	Mese successivo: gennaio
+830	Prossimi {1} giorni: filtra la sequenza per data
+831	Filtra la sequenza per data
+832	Opzione di filtro: tutto
+833	Opzione di filtro: in ritardo
+834	Opzione di filtro: prossimi {1} giorni
+835	Opzione di filtro: prossimi {1} mesi
+836	Ordina per data: ordina la sequenza
+837	Ordina la sequenza
+838	Opzione: ordina per data
+839	Opzione: ordina per corso
+840	Categoria
+841	Quadri delle competenze
+842	Nessun corso corrisponde a questi filtri. Prova a scegliere Tutto.
+843	Iscrizione autonoma
+844	Scegli il tuo Hearth.
+845	Che cosa accende la tua scintilla?
+846	Scegli un Campfire da sostenere mentre impari. Quando un'attività ti dà {1} XP normali, tieni tutti e {2} e la tua squadra guadagna {3} XP di squadra per la Coppa di questo mese.
+847	Ogni Hearth ha lo stesso accesso ai corsi disponibili. I tuoi progressi nello studio appartengono a te.
+848	Scegli più tardi
+849	Vai ai miei corsi
+850	Nascondi la finestra delle notifiche
+851	Scambia i tuoi Embers con veri gadget di Ignite, come adesivi, penne e un peluche di Sol: te li spediamo noi. Guadagni Embers con le bombe e con il posto della tua squadra nella Coppa Campfire di ogni mese.
+852	Embers risparmiati
+853	Legnetti
+854	Ne mancano {1}
+855	Una spilla lucida color crema con Sol. Attaccala allo zaino, così tutti sapranno che fai parte di Ignite!
+856	Foglietti adesivi color crema con Sol in un angolo. Usali per promemoria, liste di cose da fare o disegnini a caso.
+857	Un adesivo di Sol sagomato con il bordo bianco. Mettilo sul portatile, sulla borraccia, sul quaderno, dove vuoi.
+858	Fiamma
+859	Una spilla di smalto rigido con linee dorate e lucide intorno a ogni strato della fiamma di Sol.
+860	Un ciondolo di Sol in acrilico trasparente con un moschettone girevole dorato. Aggancialo alle chiavi o alla borsa e mostra a tutti che sei più cool della scuola.
+861	Una penna a scatto color ambra con impugnatura crema e un piccolo ciondolo di Sol che dondola dalla clip. Con questa penna prenderai {1} in tutte le verifiche (nessuna garanzia).
+862	Vampata
+863	Un quaderno in similpelle color crema con il logo di Ignite e un elastico arancione. Per appunti, progetti e tutte le tue domande brucianti.
+864	Un morbido peluche di Sol grande come il palmo della mano, con occhi ricamati e una catenella di palline argentate. Portalo ovunque.
+865	Falò
+866	Una borsa di tela color crema con manici arancioni e il logo di Ignite completo. Portala a mano o in spalla. Questa te la sei meritata.
+867	Embers risparmiati verso Legnetti
+868	Embers risparmiati verso Fiamma
+869	Embers risparmiati verso Vampata
+870	Embers risparmiati verso Falò
+871	Ripristina la pagina predefinita
+872	Personalizza il tuo Sol
+873	Profilo utente
+874	Il tuo livello
+875	{1} XP in totale
+876	{1} XP al livello {2}
+877	Spendili nel negozio
+878	Ancora nessun Campfire
+879	Scegli una squadra da sostenere
+880	Collezione di badge
+881	Badge del mese
+882	Non ancora ottenuto
+883	Badge Campfire
+884	Dettagli utente
+885	Modifica profilo
+886	{1}¦(Visibile agli altri partecipanti del corso)
+887	Fuso orario
+888	Scuola di prova
+889	Genitore
+890	Percorso di navigazione
+891	Mostra la finestra delle notifiche, {1} nuove notifiche
+892	Iscrizione autonoma come 'Studente'
+893	Non serve nessuna chiave di iscrizione.
+894	Corsi che seguo
+895	Nome del corso
+896	Modifica profilo
+897	Comprimi tutto
+898	Espandi tutto
+899	Nome
+900	Cognome
+901	Indirizzo email
+902	Visibilità dell'email
+903	Visibile a tutti
+904	Visibile ai partecipanti del corso
+905	Immagine dell'utente
+906	Immagine dell'utente
+907	Vesti Sol e usalo come immagine. Scegli un cappello per lui.
+908	Immagine attuale
+909	Nessuna
+910	Nuova immagine
+911	Dimensione massima dei file: {1} MB, numero massimo di file: {2}¦- trascinamento dei file non supportato
+912	Tipi di file accettati:
+913	Immagini da ottimizzare, come i badge¦.gif .jpe .jpeg .jpg .png .webp
+914	Descrizione dell'immagine
+915	Altri nomi
+916	Altri nomi
+917	Nome - pronuncia
+918	Cognome - pronuncia
+919	Secondo nome
+920	Nome alternativo
+921	Interessi
+922	Elenco degli interessi
+923	Facoltativo
+924	Numero ID
+925	Telefono
+926	Cellulare
+927	Indirizzo
+928	Aiuto su Visibilità dell'email
+929	Aiuto su Descrizione
+930	Aiuto su Nuova immagine
+931	Aiuto su Imposta file principale
+932	Mostra la cartella con le icone dei file
+933	Mostra la cartella con i dettagli dei file
+934	Mostra la cartella come albero di file
+935	Aiuto su Elenco degli interessi
+936	Aggiorna profilo
+937	In questa casella puoi scrivere qualcosa su di te. Gli altri lo vedranno sulla pagina del tuo profilo.
+938	Account utente
+939	Cambia password
+940	Lingua preferita
+941	Preferenze del forum
+942	Preferenze dell'editor
+943	Preferenze del calendario
+944	Preferenze del deposito dei contenuti
+945	Preferenze dei messaggi
+946	Preferenze di notifica
+947	Blog
+948	Preferenze del blog
+949	Blog esterni
+950	Registra un blog esterno
+951	Badge
+952	Gestisci badge
+953	Preferenze dei badge
+954	Impostazioni del backpack
+955	Scegli dall'elenco delle notifiche a lato per vedere più dettagli
+956	Salta Legenda degli eventi
+957	Legenda degli eventi
+958	Nascondi gli eventi del sito
+959	Nascondi gli eventi della categoria
+960	Nascondi gli eventi del corso
+961	Nascondi gli eventi del gruppo
+962	Nascondi gli eventi dell'utente
+963	Nascondi gli altri eventi
+964	Prossimi eventi
+965	Mese
+966	Giorno
+967	A è in scadenza
+968	Sabato {1} gennaio {2}, {3} PM
+969	Evento del corso
+970	Compito di prova {1}
+971	Importa o esporta calendari
+972	Evento dell'attività
+973	Quando
+974	Sabato {1} gennaio {2}
+975	Tipo di evento
+976	Disattiva le notifiche
+977	Preferenza
+978	Web
+979	Da configurare
+980	Email
+981	Compito
+982	Notifiche dei compiti
+983	Notifica di compito in scadenza
+984	Notifica di compito in ritardo
+985	Notifica dei compiti che scadono tra {1} giorni
+986	Notifiche di feedback
+987	Promemoria per il feedback
+988	Forum
+989	Post dei forum che segui
+990	Riepiloghi dei forum che segui
+991	Lezione
+992	Notifica di tema della lezione valutato
+993	Quiz
+994	Il quiz apre presto
+995	Sistema
+996	Notifiche di nuovi accessi
+997	Corso completato
+998	Modifiche ai contenuti del corso
+999	Notifiche per chi riceve i badge
+1000	Notifiche per chi crea i badge
+1001	Commento su un piano di apprendimento
+1002	Commento su una competenza
+1003	Informazioni create dai modelli di previsione
+1004	Notifica di richieste di contatto
+1005	Notifiche dei voti
+1006	Invii programmati dei rapporti personalizzati
+1007	Bloccato su attivo

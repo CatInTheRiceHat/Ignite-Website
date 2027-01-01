@@ -1,0 +1,474 @@
+1857	Die Zündschnur dieses Monats
+1858	Welche Bombe welche Stufe gibt
+1859	Bronze
+1860	Silber
+1861	Du hast alle drei Bomben gezündet und dem Feuer des Teams {team} +{blast} XP gebracht. Eine neue Zündschnur kommt am 1. {next}.
+1862	Die kleinen Bomben bringen {mini1} und {mini2} Embers; die große bringt {big} und dazu +{blast} XP für das Feuer des Teams {team}. Die Zündschnur ist für alle gleich lang: {goal} XP pro Monat. Sie brennt ab, wenn du Aktivitäten bestehst oder eine Note dafür bekommst.
+1863	Bumm! {grade}-Abzeichen für {month}, +{embers} Embers und +{blast} XP für das Feuer des Teams {team}.
+1864	Neueste Explosionen
+1865	Ein Paket alle {1} Tage, mit Preisen für mindestens {2} Embers.
+1866	In ein Paket müssen Preise für mindestens {1} Embers.
+1867	Ein Paket alle {1} Tage.
+1868	Pakete werden am ersten Tag jedes Monats verschickt.
+1869	Dein Paket
+1870	Einlösen
+1871	Dein Paket ist bestellt!
+1872	Wir machen es für die Post fertig: {items}. Bestellt am {date}.
+1873	Dein Paket ist unterwegs!
+1874	Wir haben es am {date} verschickt: {items}.
+1875	Dein Paket wurde nicht verschickt
+1876	Wir konnten dein letztes Paket nicht verschicken. Deshalb hast du die {1} Embers wieder zurück.
+1877	Du hast schon ein Paket, das auf den Versand wartet.
+1878	Es ist noch zu früh für ein weiteres Paket.
+1879	Das Paket war leer. Such dir zuerst deine Preise aus.
+1880	Das Paket kostet mehr Embers, als du gespart hast.
+1881	Das Paket war zu klein. Füge mehr Preise hinzu und versuch es noch mal.
+1882	Wohin sollen wir es schicken?
+1883	Bitte ein Elternteil oder deinen Vormund, das mit dir auszufüllen. Alles in deinem Paket geht zusammen an diese Adresse.
+1884	Zurück zum Shop
+1885	Postadresse
+1886	Name auf dem Paket
+1887	Straße und Hausnummer
+1888	Wohnung, Einheit oder Gebäude (falls vorhanden)
+1889	Stadt oder Ort
+1890	Bundesland oder Provinz
+1891	Postleitzahl
+1892	Land auswählen
+1893	Vielleicht können wir nicht in dein Land liefern. Wenn es nicht geht, bekommst du deine Embers zurück.
+1894	Ich bin Elternteil oder Vormund dieser lernenden Person, und Ignite darf diese Adresse nutzen, um dieses Paket zu verschicken.
+1895	Ignite nutzt diese Adresse nur, um dieses Paket zu verschicken. Nur das Ignite-Team kann sie sehen, und sie wird gelöscht, sobald das Paket verschickt ist.
+1896	Match
+1897	Beim Match mitmachen
+1898	Meine Einsendung ansehen
+1899	Zurück zu den Matches
+1900	{1}. Platz
+1901	{1}. Platz
+1902	{1}. Platz
+1903	Einsendung öffnen
+1904	Gespeichert, noch nicht abgegeben
+1905	Sieh deine Arbeit noch mal durch und gib sie dann ab.
+1906	✓ Abgegeben
+1907	Deine Arbeit ist zur Bewertung abgegeben. Du bekommst eine Nachricht, wenn dein Feedback da ist. Du kannst jetzt mit dem nächsten Schritt weitermachen.
+1908	Ein Mensch bewertet das
+1909	Sol bittet um Änderungen
+1910	Lies das Feedback, verbessere diese Teile und gib die Arbeit dann noch mal ab.
+1911	Änderungen nötig
+1912	✓ Fertig
+1913	Dein Feedback steht unten. Du kannst mit dem nächsten Schritt weitermachen.
+1914	Hast du einen Geschenkcode?
+1915	Gib ihn hier ein, dann bekommst du seine Embers dazu. Jeder Code funktioniert einmal.
+1916	Embers hinzufügen
+1917	Diesen Code kennen wir nicht. Prüfe jeden Buchstaben und jede Zahl und versuch es dann noch mal.
+1918	Dieser Code wurde schon benutzt. Jeder Code funktioniert einmal.
+1919	Du hast diesen Code schon benutzt. Seine Embers sind also schon mitgezählt.
+1920	Dieser Code funktioniert nicht mehr. Schreib an {1}, wenn du denkst, dass er gehen sollte.
+1921	Das waren viele Versuche. Warte eine Stunde und versuch es dann noch mal.
+1922	Diese Ignite-Funktion ist zurzeit nicht verfügbar. Moodle und deine Kurse kannst du weiter nutzen.
+1923	Du bist noch keiner Feuerstelle beigetreten. Du kannst weiterlernen und später wählen.
+1924	Deine Feuerstelle ist zurzeit nicht aktiv. Deine Mitgliedschaft ist gespeichert.
+1925	Neue Team-XP gehen an dein neues Team. Die Team-XP, die du schon verdient hast, bleiben bei deinem alten. Deine eigenen XP, Abzeichen und Kurse behältst du.
+1926	Dem Team {a} beitreten?
+1927	Meine Wahl bestätigen
+1928	Zurück zu den Feuerstellen
+1929	{a} wählen
+1930	Deine aktuelle Feuerstelle
+1931	Aktuelle gemeinsame Herausforderung
+1932	Gerade nimmt keine Feuerstelle neue Mitglieder auf. Du kannst weiterlernen und später wiederkommen.
+1933	Feuerstelle wechseln
+1934	Für diesen Zeitraum gibt es keine gemeinsame Herausforderung. Arbeite weiter an deinen eigenen Fähigkeiten.
+1935	Gerade gibt es für dich keinen gemeinsamen Meilenstein. Du kannst mit dem anderen Lernen weitermachen.
+1936	Den nächsten passenden Meilenstein versuchen
+1937	Meine Abzeichen in Moodle verwalten
+1938	Bild wartet auf Freigabe
+1939	Haupt-Sammelstück für den Kursabschluss
+1940	Verdient am
+1941	Gültig bis
+1942	Vergeben von
+1943	Eigentliche Abzeichen-Regeln in Moodle
+1944	Kursabschluss von Moodle bestätigt
+1945	Abschluss und Abzeichen sind zwei getrennte Dinge. Die Bewertung oder die Verarbeitung in Moodle kann dauern. Ein ausstehendes Abzeichen ist noch kein verdientes Abzeichen, und du kannst weiterlernen, während du wartest.
+1946	Geschafft! Moodle hat dieses Abzeichen in deiner Sammlung bestätigt.
+1947	Die gemeinsamen Zahlen werden gerade aktualisiert. Was du gelernt und beigetragen hast, bleibt gespeichert.
+1948	Feuerstelle
+1949	Kein Team hat diesen Monat XP verdient. Es gibt kein Siegerteam.
+1950	Diesen Monat hat noch kein Team XP verdient.
+1951	Campfire auswählen
+1952	Pokale vom Campfire Cup
+1953	Meine Campfire Cups
+1954	Eine Korrektur wird geprüft. Die Rangliste zeigt die veröffentlichten Stände.
+1955	Diese Rangliste wartet noch auf den Monatsabschluss.
+1956	Rangliste ansehen und später wählen
+1957	Finde einen Kurs, um dein Team zu unterstützen
+1958	Vorige Feuerstelle
+1959	Nächste Feuerstelle
+1960	Zurück: {a}
+1961	Dem Team {a} beitreten
+1962	Du bist dabei, dem Team {a} beizutreten.
+1963	Team wechseln
+1964	Die Team-XP, die du schon verdient hast, bleiben beim Team {a}.
+1965	Mein Team behalten
+1966	Such deinem Sol einen Hut aus.
+1967	Zurück zu meinem Foto
+1968	Fragen und Kommentare
+1969	Deine Frage oder dein Kommentar
+1970	Stell eine Frage oder teile einen Gedanken zu dieser Seite
+1971	Posten
+1972	Sol, die KI-Hilfe von Ignite, liest jeden Kommentar, bevor die anderen im Kurs ihn sehen.
+1973	Sol, die KI-Hilfe von Ignite, liest jeden Kommentar, bevor die anderen im Kurs ihn sehen, und antwortet, wenn es geht. Sol kann falschliegen.
+1974	Sol hat auf deinen Kommentar geantwortet.
+1975	KI-Hilfe
+1976	Deine Antwort
+1977	Antwort posten
+1978	Hochstimmen
+1979	Kommentare sortieren
+1980	Beliebteste
+1981	Neueste
+1982	Mehr Kommentare anzeigen
+1983	Noch keine Kommentare.
+1984	Noch keine Kommentare. Stell die erste Frage.
+1985	Diesen Kommentar löschen?
+1986	Behalten
+1987	Dieser Kommentar wurde gelöscht.
+1988	Sol liest deinen Kommentar. Die anderen im Kurs sehen ihn in ein bis zwei Minuten.
+1989	Nur du kannst diesen Kommentar sehen.
+1990	Die anderen im Kurs können deinen Kommentar jetzt sehen.
+1991	Noch {1} Zeichen
+1992	Schreib zuerst etwas.
+1993	Das ist zu lang. Bleib unter {1} Zeichen.
+1994	Du hast in der letzten Stunde viel gepostet. Versuch es in einer Weile noch mal.
+1995	Diesen Kommentar gibt es nicht mehr. Lade die Seite neu, um das Neueste zu sehen.
+1996	Das hat nicht geklappt. Prüfe deine Verbindung und versuch es noch mal.
+1997	Dein Kommentar
+1998	Bearbeitet
+1999	Dein Kommentar ist aktualisiert.
+2000	Im Campfire-Forum kann man gerade nur lesen. Eine erwachsene Person von Ignite muss erst etwas prüfen.
+2001	Drei deiner Beiträge wurden diese Woche zurückgeschickt. Deshalb kannst du nichts posten, bis eine erwachsene Person von Ignite nachgesehen hat. Lesen kannst du weiterhin alles.
+2002	Du kannst nichts posten, bis eine erwachsene Person von Ignite etwas angesehen hat, das du geschrieben hast. Im Campfire-Forum ist es nicht erlaubt, einen Chat an einen privaten Ort zu verlegen, nach Fotos zu fragen oder etwas Sexuelles zu schreiben. Lesen kannst du weiterhin alles.
+2003	Wähle zuerst ein Team-Campfire, dann kannst du posten. Dein Team steht neben deinem Namen.
+2004	Darin steht etwas, das man hier nicht sicher teilen kann. Ändere es und schick es noch mal.
+2005	Highschool
+2006	College
+2007	Alle anderen
+2008	Sol hat deinen Beitrag im Campfire gelesen, und im Moment kannst nur du ihn sehen. Ändere ihn und schick ihn noch mal.
+2009	Du kannst im Campfire gerade nichts posten
+2010	Eine erwachsene Person von Ignite muss etwas ansehen, das du geschrieben hast, bevor du wieder posten kannst. Lesen kannst du weiterhin alles.
+2011	Wir haben gelesen, was du geschrieben hast
+2012	Nur du und die Erwachsenen von Ignite können diesen Beitrag sehen.
+2013	Dein Beitrag ist online
+2014	Eine erwachsene Person von Ignite hat deinen Beitrag im Campfire gelesen, und jetzt können ihn alle sehen.
+2015	Dein Beitrag bleibt verborgen
+2016	Eine erwachsene Person von Ignite hat deinen Beitrag im Campfire gelesen und lässt ihn verborgen.
+2017	Du kannst im Campfire wieder posten
+2018	Eine erwachsene Person von Ignite hat nachgesehen, und du kannst wieder posten.
+2019	Lernplattform
+2020	Hausaufgaben
+2021	Erfolge
+2022	Rat
+2023	Sonstiges
+2024	Jemand hat diesen Beitrag gemeldet: {a}
+2025	Beitrag starten
+2026	Titel
+2027	Worüber willst du reden?
+2028	Dein Beitrag
+2029	Schreib mehr dazu, wenn du willst
+2030	Sei freundlich und verrate nicht deine Schule, deinen Ort oder deine Social-Media-Konten. Sol liest jeden Beitrag, bevor andere ihn sehen.
+2031	Beiträge sortieren
+2032	Neu
+2033	Beiträge zeigen über
+2034	Tag auswählen
+2035	{1} Antwort
+2036	{1} Antworten
+2037	Mehr lesen
+2038	Weniger lesen
+2039	Mehr Beiträge anzeigen
+2040	Noch keine Beiträge. Mach den Anfang!
+2041	Noch keine Beiträge mit diesem Tag.
+2042	Umfrage
+2043	Umfrage hinzufügen
+2044	Deine Frage
+2045	Antwort {1}
+2046	Antwort hinzufügen
+2047	Umfrage entfernen
+2048	Wenn du die Antworten änderst, beginnt die Abstimmung von vorn.
+2049	{1} Stimme
+2050	{1} Stimmen
+2051	Stimme ändern
+2052	Ergebnisse ansehen
+2053	Deine Stimme ist da.
+2054	Dein Beitrag ist aktualisiert.
+2055	Diesen Beitrag löschen?
+2056	Diese Antwort löschen?
+2057	Dieser Beitrag wurde gelöscht.
+2058	Melden
+2059	Was stimmt nicht?
+2060	Es ist gemein oder verletzend
+2061	Es verrät etwas Privates oder fragt danach
+2062	Es wirkt nicht sicher, oder ich fühle mich unwohl damit
+2063	Das Foto der Person ist nicht okay
+2064	Meldung senden
+2065	Danke, dass du uns Bescheid sagst. Sol sieht es sich an. Wir verraten nie, wer etwas gemeldet hat.
+2066	Danke, dass du uns Bescheid sagst. Das Foto der Person ist jetzt verborgen, und eine erwachsene Person von Ignite sieht es sich an. Wir verraten nie, wer etwas gemeldet hat.
+2067	Sol liest das gerade. In ein bis zwei Minuten sehen es alle.
+2068	Nur du kannst das sehen. Bearbeite es, um es noch mal zu schicken.
+2069	Nur du und die Erwachsenen von Ignite können das sehen.
+2070	Dein Beitrag ist online. Jetzt können ihn alle sehen.
+2071	Anpinnen
+2072	Nicht mehr anpinnen
+2073	Der Beitrag, den du geöffnet hast
+2074	Wähle ein Team-Campfire
+2075	Gib deinem Beitrag einen Titel.
+2076	Wähle einen Tag für deinen Beitrag.
+2077	Das ist zu lang. Mach es etwas kürzer.
+2078	Gib deiner Umfrage mindestens zwei Antworten.
+2079	Zwei deiner Antworten sind gleich. Ändere eine davon.
+2080	Diesen Beitrag gibt es nicht mehr. Lade die Seite neu, um das Neueste zu sehen.
+2081	Im Campfire-Forum kann man gerade nur lesen. Lade die Seite neu, um zu sehen, warum.
+2082	Du kannst gerade nichts posten. Lade die Seite neu, um zu sehen, warum.
+2083	Wähle zuerst ein Team-Campfire, dann kannst du posten.
+2084	Wähle zuerst aus, was nicht stimmt.
+2085	Mit {a} registrieren
+2086	Du hast schon ein Konto bei Ignite Learning. Deshalb haben wir es mit {a} verbunden, statt ein zweites zu erstellen. Melde dich jetzt mit dieser E-Mail-Adresse und dem Passwort an, das du gerade gewählt hast.
+2087	Feedback zum Entwurf
+2088	Bevor du anfängst
+2089	Sol ist eine KI, also ein Computerprogramm. Sol ist kein Mensch, und Sol kann Fehler machen.
+2090	Das Ignite-Team kann lesen, was du und Sol schreiben. Das hilft, Lernende zu schützen. Chats werden nach {1} Tagen gelöscht.
+2091	Sol kann sehen, wie es in diesem Kurs bei dir läuft: was du geschafft hast, deine Quiz-Punkte und das Feedback, das Sol dir gegeben hat. So kann Sol dir besser helfen.
+2092	Teile nicht deinen vollen Namen, deine Adresse, deine Telefonnummer, Passwörter oder Fotos von dir.
+2093	OK, ich habe verstanden
+2094	Das hat nicht geklappt. Bitte versuch es noch mal.
+2095	Hi! Ich bin Sol, eine KI-Hilfe für deine Ignite-Kurse. Frag mich etwas zu dieser Lektion oder markiere Wörter auf der Seite, dann erkläre ich sie. Ich kann in deiner Sprache antworten.
+2096	Ich komme nicht weiter
+2097	Meine gespeicherte Arbeit nutzen
+2098	Sol nach den markierten Wörtern fragen
+2099	Heute noch {1} Nachrichten
+2100	Du hast alle deine Nachrichten für heute verbraucht. Komm morgen wieder!
+2101	Sol macht Pause bis zum nächsten Monat. Deine Lehrkraft kann dir weiterhin helfen.
+2102	Das ist zu lang für Sol. Bitte schick ein kürzeres Stück.
+2103	Füge zuerst deinen Entwurf ein.
+2104	Sol prüft deine Arbeit anhand des Bewertungsrasters dieser Aufgabe. Das haben die Menschen festgelegt, die den Kurs gemacht haben. Du findest es auf dieser Seite unter „So wird bewertet“.
+2105	Sol prüft deine Arbeit anhand der Anleitung dieser Aufgabe. Die haben die Menschen festgelegt, die den Kurs gemacht haben.
+2106	Sol geht deine Arbeit Teil für Teil durch und sagt dir, was gut ist, was du verbessern musst und wie das geht.
+2107	Menschen bei Ignite springen ein, wenn Sol nicht sicher ist und wenn auch ein zweiter Versuch noch Änderungen braucht. Wenn ein Mensch deine Arbeit bewertet, zählt seine Note und nicht die von Sol.
+2108	Sol ist eine KI und kann Fehler machen, deshalb kannst du auch nach einem Menschen fragen. Das dauert länger, und das Feedback ist vielleicht weniger ausführlich als das von Sol.
+2109	Sol konnte in deiner Abgabe keine Arbeit zum Lesen finden. Wenn du einen Link eingefügt hast, öffne ihn und prüfe, ob er zu deinem eigenen Dokument führt und nicht zur Aufgabenseite. Klick in deiner Google-Datei auf „Share“ (Freigeben), ändere „General access“ (Allgemeiner Zugriff) zu „Anyone with the link“ (Alle mit dem Link), klick auf „Copy link“ (Link kopieren) und füge diesen Link ein. Du kannst deine Arbeit auch als PDF, Word-Datei oder Foto hochladen. Gib sie dann noch mal ab.
+2110	Sol konnte deinen Link nicht öffnen. Klick in deiner Google-Datei auf „Share“ (Freigeben), ändere „General access“ (Allgemeiner Zugriff) zu „Anyone with the link“ (Alle mit dem Link) und klick auf „Done“ (Fertig). Gib deine Arbeit dann noch mal ab. Du kannst deine Arbeit auch als PDF herunterladen und diese Datei hochladen.
+2111	Bitte mach {a} noch mal in deinen eigenen Worten.
+2112	Wir haben deine Arbeit gelesen, und Teile davon stammen von einem KI-Chatbot. Zum Beispiel steht dort:
+2113	Da spricht ein Chatbot, das ist nicht deine Antwort.
+2114	Du hast {1} Aufgaben innerhalb von {2} Minuten geöffnet und abgegeben. Das ist zu schnell, um die Lektionen zu lesen und eigene Antworten zu schreiben.
+2115	In diesem Kurs geht es darum, was du denkst. Kurze, einfache Antworten sind okay, Fehler im Englischen sind okay, und du kannst in jeder Sprache schreiben.
+2116	Was du tun sollst
+2117	Lies die Lektion noch mal.
+2118	Beantworte jede Frage selbst, mit Einzelheiten aus der Lektion.
+2119	Komm hierher zurück, klick auf „Abgabe bearbeiten“, nimm deine alte Arbeit heraus und gib deine neue ab.
+2120	Es gibt noch keine Note, das hier schadet dir also nicht. Wenn du denkst, dass wir falschliegen, sag uns Bescheid:
+2121	Hi {first}, wir haben deine Arbeit für {name} gelesen, und Teile davon stammen von einem KI-Chatbot. Bitte mach sie noch mal in deinen eigenen Worten. Kurze, einfache Antworten sind okay, und du kannst in jeder Sprache schreiben.
+2122	Hi {first}, du hast {count} Aufgaben innerhalb von {minutes} Minuten geöffnet und abgegeben. Bitte mach {name} noch mal und nimm dir Zeit. Kurze, einfache Antworten sind okay, und du kannst in jeder Sprache schreiben.
+2123	Öffne {a} in deinem Kurs, um zu sehen, was du tun sollst.
+2124	Bitte mach auch {a} noch mal.
+2125	Sol, die KI-Hilfe von Ignite, hat deinen Beitrag in „{forum}“ gelesen.
+2126	Im Moment können nur du und das Ignite-Team den Beitrag sehen. Bitte schreib einen neuen Beitrag. Sol ist eine KI und kann Fehler machen: Wenn du denkst, dass Sol falschliegt, sag uns Bescheid, dann schaut ein Mensch nach. {human}
+2127	Im Moment können nur du und das Ignite-Team den Beitrag sehen. In dieser Diskussion kann jede Person nur einen Beitrag starten. Deshalb liest ein Mensch bei Ignite deinen Beitrag und hilft dir, noch mal zu posten. Sol ist eine KI und kann Fehler machen: Wenn du denkst, dass Sol falschliegt, sag uns Bescheid. {human}
+2128	Sol, die KI-Hilfe von Ignite, hat deinen Kommentar zu „{activity}“ gelesen.
+2129	Im Moment können nur du und das Ignite-Team den Kommentar sehen. Du kannst ihn löschen und einen neuen schreiben. Sol ist eine KI und kann Fehler machen: Wenn du denkst, dass Sol falschliegt, sag uns Bescheid, dann schaut ein Mensch nach. {human}
+2130	Diese Seite zusammenfassen
+2131	Sol kann diese Seite nicht lesen. Stell stattdessen eine Frage dazu.
+2132	Alte Chats
+2133	Deine alten Chats in diesem Kurs
+2134	Chats werden nach {1} Tagen gelöscht.
+2135	Hier gibt es noch keine alten Chats.
+2136	Deine alten Chats konnten nicht geöffnet werden. Bitte versuch es noch mal.
+2137	Neuen Chat starten
+2138	Du bist wieder in diesem Chat. Frag ruhig weiter!
+2139	Sols Gedächtnis ist aus, deshalb sind deine alten Chats verborgen. Ignite speichert Chats trotzdem {1} Tage lang, um Lernende zu schützen.
+2140	Das wurde nicht gespeichert. Bitte versuch es noch mal.
+2141	{1} von {2}
+2142	Deine Zündschnur
+2143	Dein Monatsabzeichen
+2144	Nichts zuletzt geöffnet
+2145	Mehr Aktivitäten anzeigen
+2146	Kurs ansehen
+2147	Kurs mit Stern markieren
+2148	Stern vom Kurs entfernen
+2149	Aus der Ansicht entfernen
+2150	Wieder in der Ansicht zeigen
+2151	Aus der Ansicht entfernte Kurse
+2152	Kursfortschritt:
+2153	{1}% geschafft
+2154	Zuletzt geöffnet
+2155	Aktivität {name} in {course} ist fällig am {date}
+2156	{name} ist fällig (verlängert)
+2157	Ganztägig
+2158	Kurskalender
+2159	Keine Termine, {date}
+2160	{num} Termine, {date}
+2161	{1} Termin, {date}
+2162	An diesem Tag gibt es keine Termine.
+2163	Nächster Tag
+2164	Voriger Tag
+2165	Bis
+2166	Kurstermine
+2167	Tagesansicht: {date}
+2168	Ausführliche Monatsansicht: {date}
+2169	Erst verfügbar, wenn:
+2170	Erst verfügbar, wenn eins davon zutrifft:
+2171	Alles davon:
+2172	Eins davon:
+2173	Verfügbar ab¦{date}
+2174	Verfügbar bis¦{date}
+2175	Verfügbar bis zum Ende von¦{date}
+2176	Es ist nach¦{date}
+2177	Es ist der folgende Tag oder später:¦{date}
+2178	Es ist vor¦{date}
+2179	Die Aktivität¦{name}¦ist als fertig markiert
+2180	Die Aktivität¦{name}¦ist fertig und bestanden
+2181	Die Aktivität¦{name}¦ist nicht fertig
+2182	Die Aktivität¦{name}¦ist fertig und nicht bestanden
+2183	Du erreichst mehr als eine bestimmte Punktzahl in¦{name}
+2184	Du hast eine Note in¦{name}
+2185	(Aktivität fehlt)
+2186	Fertig: {name}
+2187	Nicht fertig: {name}
+2188	Fertig (bestanden)
+2189	Fertig (nicht bestanden)
+2190	Nicht fertig
+2191	Klick auf¦{name}¦, um das Material zu öffnen.
+2192	Klick auf den Link¦{name}¦, um die Datei anzusehen.
+2193	Klick auf den Link¦{name}¦, um die Datei herunterzuladen.
+2194	Datei leider nicht gefunden.
+2195	Neuen Versuch hinzufügen
+2196	Neuen Versuch aus der vorigen Abgabe erstellen
+2197	Die Frist für diese Aufgabe ist jetzt vorbei
+2198	Aufgabe überfällig seit: {left}
+2199	Aufgabe abgegeben, {left} zu früh
+2200	Aufgabe abgegeben, {left} zu spät
+2201	Noch {left}
+2202	Das ist Versuch {1}.
+2203	Das ist Versuch {1} ( {2} Versuche erlaubt ).
+2204	Frühere Versuche
+2205	Nummer des Versuchs
+2206	Verlängerte Frist
+2207	Fällig am: {date}
+2208	Du kannst deine Abgabe auch nach Ablauf der Zeit bearbeiten und abgeben, aber sie wird dann als verspätet markiert.
+2209	Für diese Aufgabe wurde nichts abgegeben
+2210	Du darfst diese Abgabe nicht bearbeiten.
+2211	Diese Aufgabe kannst du nicht verspätet abgeben.
+2212	Für diese Aufgabe kann man gerade nichts abgeben
+2213	Für diese Aufgabe kann man ab {date} etwas abgeben
+2214	Abgaben für diese Aufgabe waren bis {date} möglich
+2215	Wieder geöffnet
+2216	Es wurde nichts abgegeben
+2217	({1} Wörter)
+2218	{1} Dateien
+2219	Wortgrenze
+2220	Für diese Aufgabe sind höchstens {1} Wörter erlaubt, und du willst {2} Wörter abgeben. Bitte überarbeite deine Abgabe und versuch es noch mal.
+2221	Erlaubte Dateitypen
+2222	Note von höchstens {1}
+2223	Hochgeladen: {date}
+2224	Geändert: {date}
+2225	Diesen Versuch hast du schon abgegeben
+2226	Dieser Versuch ist schon beendet.
+2227	Versuch läuft noch
+2228	Quiz jetzt starten
+2229	Erlaubte Versuche
+2230	Unbegrenzt viele Versuche
+2231	Versuche: {1}
+2232	Versuch {1}
+2233	Erster Versuch
+2234	Letzter Versuch
+2235	Keine weiteren Versuche erlaubt
+2236	Dieses Quiz ist zurzeit nicht verfügbar.
+2237	Dieses Quiz wurde am {date} geschlossen.
+2238	Das Quiz ist erst ab {date} verfügbar.
+2239	Das Quiz schließt gleich. Gib deine Antworten jetzt ab.
+2240	Deine Antworten wurden nicht gespeichert
+2241	Die Verbindung ist wieder da. Du kannst sicher weitermachen.
+2242	Du musst bis {date} warten, bevor du dieses Quiz noch mal machen kannst.
+2243	Überfällig seit {left}
+2244	Nie abgegeben
+2245	Du darfst dir dieses Quiz nicht noch mal ansehen.
+2246	Die Durchsicht dieses Quiz ist erst ab {date} möglich.
+2247	Muss noch bewertet werden
+2248	Nicht beantwortet
+2249	Noch nicht bewertet
+2250	Benötigte Zeit
+2251	Punkte zum Bestehen: {1} von {2}
+2252	Deine beste Note bisher:
+2253	Note zum Bestehen
+2254	Nicht bestanden
+2255	Füge dein Bild bis {a} hinzu. Bis dahin kannst du deine Einsendung ändern.
+2256	Schreib deine Einsendung bis {a}. Bis dahin kannst du sie ändern.
+2257	Füge bis {a} ein Bild hinzu, schreib einen Text oder mach beides. Bis dahin kannst du deine Einsendung ändern.
+2258	Teile deinen Link. Wenn jemand Neues damit ein Konto erstellt und sich anmeldet, bekommt die Person {1} Embers. Du bekommst Embers bei jedem Meilenstein.
+2259	Du hast {1} Embers verdient!
+2260	Dein Einladungslink
+2261	Einladungslink kopieren
+2262	Kopiert! Schick ihn an Freunde.
+2263	Dein Browser hat ihn nicht kopiert. Der Link ist oben markiert, du kannst ihn also selbst kopieren.
+2264	{1} ausstehend
+2265	Embers durch Freunde
+2266	{1} von {2} Freunden · noch {3} für {4} Embers.
+2267	{1} von {2} Freund · noch {3} für {4} Embers.
+2268	Alle Belohnungen verdient
+2269	Alle Meilensteine ansehen
+2270	{1} Freund
+2271	{1} Freunde
+2272	Embers
+2273	Noch nicht
+2274	Die Bomben gehen bei {steps} und {last} Freunden hoch, und jede bringt die Embers, die darauf stehen. Eine Einladung ist ausstehend, bis die Person ihre E-Mail bestätigt, ihr Konto fertigstellt und sich anmeldet. Diese Embers zählen wie alle anderen.
+2275	Du hast jetzt deinen eigenen Einladungslink! Wenn jemand Neues damit ein Konto erstellt und sich anmeldet, bekommt die Person {1} Embers. Du bekommst {2} Embers für die erste Person und mehr, wenn du mehr mitbringst.
+2276	Meinen Einladungslink holen
+2277	Tritt einem Campfire-Team bei, um deinen eigenen Einladungslink zu bekommen. Wenn jemand Neues damit ein Konto erstellt und sich anmeldet, bekommt die Person {1} Embers. Du bekommst {2} Embers für die erste Person und mehr, wenn du mehr mitbringst.
+2278	Campfire auswählen
+2279	Dein Campfire¦Deins
+2280	Platz {1}¦mit¦{2}¦Team-XP
+2281	Platz {1}¦mit¦{2}¦Team-XP
+2282	Platz {1}¦mit¦{2}¦Team-XP
+2283	Du bist auf dieser Website in keinen Kurs eingeschrieben und unterrichtest auch keinen.
+2284	Campfire-Abzeichen für {month}: {grade}
+2285	mit¦{1}¦Team-XP
+2286	Geöffnet:
+2287	Öffnet:
+2288	Geschlossen:
+2289	Schließt:
+2290	Das brauchst du zum Abschließen:
+2291	Abschluss
+2292	Auswahl
+2293	Datei
+2294	Ankündigungen
+2295	Diskussion
+2296	Gestartet von
+2297	Letzter Beitrag
+2298	Antworten
+2299	Abonnieren
+2300	Diese Diskussion abonnieren
+2301	Diese Diskussion nicht mehr abonnieren
+2302	Permalink
+2303	Vorigen Beitrag zeigen
+2304	Gesperrt
+2305	Angepinnt
+2306	In diesem Forum kann jede Person ein Diskussionsthema starten.
+2307	Liste der Diskussionen. {1} von {2} Diskussionen werden angezeigt
+2308	Glossar
+2309	Wiki
+2310	Sols Denkkappe
+2311	Eine cremefarbene Baseballkappe mit aufgesticktem Sol vorne. Trag sie an sonnigen Tagen, an Tagen mit schlimmen Haaren und an allen Tagen dazwischen.
+2312	Ein cremefarbenes Stoffmäppchen mit weißem Reißverschluss und dem Ignite-Logo in der Ecke. Platz für alle deine Stifte, Textmarker und den einen Radiergummi, mit dem du die Zukunft vorhersagst.
+2313	Versuche machen: {1}
+2314	Diskussionen starten: {1}
+2315	Alle Teile dieser Aktivität machen
+2316	Die Aktivität abschließen
+2317	Status des Kursabschlusses
+2318	Kurse in deiner Sprache
+2319	Die Lektionen und Quizze in unseren sechs offenen Kursen gibt es jetzt in {1} weiteren Sprachen. Klick oben auf der Seite auf die Weltkugel, um deine auszuwählen.
+2320	Folien, Videos, Kahoots, Quizlets und Google Docs sind vorerst noch auf Englisch.
+2321	Einladungen
+2322	Deine E-Mail
+2323	Geschenkkarten verdienen
+2324	{1}¦Lernende
+2325	${1}¦insgesamt
+2326	{1} Ziffern
+2327	Einzelperson
+2328	Organisation
+2329	Ab ${1}
+2330	Das sieht nicht nach einer echten E-Mail-Adresse aus. Meintest du diese?

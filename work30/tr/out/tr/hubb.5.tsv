@@ -1,0 +1,184 @@
+2147	Bu kursu yıldızla
+2148	Kursun yıldızını kaldır
+2149	Görünümden kaldır
+2150	Görünüme geri al
+2151	Görünümden kaldırılan kurslar
+2152	Kurs ilerlemesi:
+2153	{1}% tamamlandı
+2154	Son erişim
+2155	{course} kursundaki {name} etkinliği için son tarih: {date}
+2156	{name} için son tarih (ek süre)
+2157	Tüm gün
+2158	Kurs takvimi
+2159	Etkinlik yok, {date}
+2160	{num} etkinlik, {date}
+2161	{1} etkinlik, {date}
+2162	Bu gün etkinlik yok.
+2163	Sonraki gün
+2164	Önceki gün
+2165	Şu zamana kadar:
+2166	Kurs etkinlikleri
+2167	Gün görünümü: {date}
+2168	Ayrıntılı ay görünümü: {date}
+2169	Şu koşul sağlanmadan açılmaz:
+2170	Şunlardan biri sağlanmadan açılmaz:
+2171	Şunların hepsi:
+2172	Şunlardan herhangi biri:
+2173	Açılacağı tarih:¦{date}
+2174	Açık olduğu son tarih:¦{date}
+2175	Şu günün sonuna kadar açık:¦{date}
+2176	Şu tarihten sonra:¦{date}
+2177	Şu tarihte veya sonra:¦{date}
+2178	Şu tarihten önce:¦{date}
+2179	Etkinlik¦{name}¦tamamlandı olarak işaretlenmiş olmalı
+2180	Etkinlik¦{name}¦tamamlanmış ve geçilmiş olmalı
+2181	Etkinlik¦{name}¦tamamlanmamış olmalı
+2182	Etkinlik¦{name}¦tamamlanmış ama geçilememiş olmalı
+2183	Şunda belirli bir puanın üstüne çıkmalısın:¦{name}
+2184	Şundan bir not almış olmalısın:¦{name}
+2185	(eksik etkinlik)
+2186	Tamamlandı: {name}
+2187	Tamamlanmadı: {name}
+2188	Tamamlandı (geçme notu alındı)
+2189	Tamamlandı (geçme notu alınmadı)
+2190	Tamamlanmadı
+2191	Kaynağı açmak için¦{name}¦bağlantısına tıkla.
+2192	Dosyayı görmek için¦{name}¦bağlantısına tıkla.
+2193	Dosyayı indirmek için¦{name}¦bağlantısına tıkla.
+2194	Üzgünüz, dosya bulunamadı.
+2195	Yeni deneme ekle
+2196	Önceki teslime dayanan yeni bir deneme ekle
+2197	Bu ödevin son tarihi geçti
+2198	Ödevin gecikme süresi: {left}
+2199	Ödev {left} erken teslim edildi
+2200	Ödev {left} geç teslim edildi
+2201	{left} kaldı
+2202	Bu, {1}. deneme.
+2203	Bu, {1}. deneme ( {2} deneme hakkı var ).
+2204	Önceki denemeler
+2205	Deneme numarası
+2206	Ek süreli son tarih
+2207	Son tarih: {date}
+2208	Süre sınırı dolduktan sonra da teslimini düzenleyip gönderebilirsin, ama geç teslim olarak işaretlenir.
+2209	Bu ödev için hiçbir şey teslim edilmedi
+2210	Bu teslimi düzenleme iznin yok.
+2211	Bu ödevi geç teslim edemezsin.
+2212	Bu ödev teslim kabul etmiyor
+2213	Bu ödev için teslimlerin başlayacağı tarih: {date}
+2214	Bu ödev için teslimlerin kapandığı tarih: {date}
+2215	Yeniden açıldı
+2216	Hiçbir şey teslim edilmedi
+2217	({1} kelime)
+2218	{1} dosya
+2219	Kelime sınırı
+2220	Bu ödevin kelime sınırı {1} kelime, sen ise {2} kelime teslim etmeye çalışıyorsun. Lütfen çalışmanı gözden geçirip tekrar dene.
+2221	Kabul edilen dosya türleri
+2222	{1} üzerinden not
+2223	Yüklendi: {date}
+2224	Değiştirildi: {date}
+2225	Bu denemeyi zaten teslim ettin
+2226	Bu deneme zaten bitirilmiş.
+2227	Deneme hâlâ sürüyor
+2228	Quizi şimdi çöz
+2229	Deneme hakkı
+2230	Sınırsız deneme
+2231	Denemeler: {1}
+2232	Deneme {1}
+2233	İlk deneme
+2234	Son deneme
+2235	Başka deneme hakkı yok
+2236	Bu quiz şu anda açık değil.
+2237	Bu quizin kapandığı tarih: {date}.
+2238	Quiz şu tarihe kadar açılmayacak: {date}.
+2239	Quiz kapanıyor, yanıtlarını şimdi göndermelisin.
+2240	Yanıtların kaydedilmedi
+2241	Ağ bağlantısı geri geldi. Güvenle devam edebilirsin.
+2242	Bu quizi tekrar çözmek için şu tarihe kadar beklemelisin: {date}.
+2243	Gecikme: {left}
+2244	Hiç gönderilmedi
+2245	Bu quizi inceleme iznin yok.
+2246	Quiz incelemesi şu tarihe kadar açılmayacak: {date}.
+2247	Notlandırılması gerekiyor
+2248	Yanıtlanmadı
+2249	Henüz notlandırılmadı
+2250	Harcanan süre
+2251	Geçme notu: {2} üzerinden {1}
+2252	Şimdiye kadarki en yüksek notun:
+2253	Geçer not
+2254	Kaldı
+2255	Resmini ekle, son tarih {a}. O zamana kadar katılımını değiştirebilirsin.
+2256	Katılımını yaz, son tarih {a}. O zamana kadar onu değiştirebilirsin.
+2257	Bir resim ekle, katılımını yaz veya ikisini de yap, son tarih {a}. O zamana kadar onu değiştirebilirsin.
+2258	Bağlantını paylaş. Yeni bir arkadaşın hesap açıp giriş yaptığında {1} Embers alır. Sen de her ara hedefte Embers kazanırsın.
+2259	{1} Embers kazandın!
+2260	Davet bağlantın
+2261	Davet bağlantısını kopyala
+2262	Kopyalandı! Bir arkadaşına yapıştır.
+2263	Tarayıcın bağlantıyı kopyalamadı. Bağlantı yukarıda seçili, onu kendin kopyalayabilirsin.
+2264	{1} bekliyor
+2265	Arkadaşlardan gelen Embers
+2266	{1} / {2} arkadaş · {4} Embers için {3} arkadaş daha.
+2267	{1} / {2} arkadaş · {4} Embers için {3} arkadaş daha.
+2268	Bütün ödüller kazanıldı
+2269	Bütün ara hedefleri gör
+2270	{1} arkadaş
+2271	{1} arkadaş
+2272	Embers
+2273	Henüz değil
+2274	Bombalar {steps} ve {last} arkadaşta patlar; her biri üzerinde yazan kadar Embers verir. Arkadaşın e-postasını onaylayıp hesabını tamamlayana ve giriş yapana kadar bekliyor görünür. Bu Embers, diğerlerinin hepsi gibi sayılır.
+2275	Artık kendi davet bağlantın var! Yeni bir arkadaşın onunla hesap açıp giriş yaptığında {1} Embers alır. Sen ilk arkadaşın için {2} Embers alırsın, daha çok arkadaş getirdikçe daha fazlasını kazanırsın.
+2276	Davet bağlantımı al
+2277	Kendi davet bağlantını almak için bir Campfire takımına katıl. Yeni bir arkadaşın onunla hesap açıp giriş yaptığında {1} Embers alır. Sen ilk arkadaşın için {2} Embers alırsın, daha çok arkadaş getirdikçe daha fazlasını kazanırsın.
+2278	Bir Campfire seç
+2279	Campfire'ın¦Seninki
+2280	{1}. sırada,¦toplam¦{2}¦Takım XP'si
+2281	{1}. sırada,¦toplam¦{2}¦Takım XP'si
+2282	{1}. sırada,¦toplam¦{2}¦Takım XP'si
+2283	Bu sitede hiçbir kursa kayıtlı değilsin ve hiçbir kursta öğretmen değilsin.
+2284	{month} Campfire rozeti: {grade}
+2285	toplam¦{1}¦Takım XP'si
+2286	Açıldı:
+2287	Açılış:
+2288	Kapandı:
+2289	Kapanış:
+2290	Tamamlama koşulları:
+2291	Tamamlama
+2292	Seçim
+2293	Dosya
+2294	Duyurular
+2295	Tartışma
+2296	Başlatan
+2297	Son gönderi
+2298	Yanıtlar
+2299	Abone ol
+2300	Bu tartışmaya abone ol
+2301	Bu tartışmanın aboneliğinden çık
+2302	Kalıcı bağlantı
+2303	Üst gönderiyi göster
+2304	Kilitli
+2305	İğnelendi
+2306	Bu forumda herkes bir tartışma konusu başlatabilir.
+2307	Tartışma listesi. {2} tartışmadan {1} tanesi gösteriliyor
+2308	Sözlük
+2309	Wiki
+2310	Sol’s Thinking Cap şapka
+2311	Önünde Sol işlemesi olan krem rengi bir beyzbol şapkası. Güneşli günlerde, saçının kötü olduğu günlerde ve aradaki her gün tak.
+2312	Beyaz fermuarlı, köşesinde Ignite logosu olan krem rengi bir bez kalemlik. Bütün kalemlerini, fosforlu kalemlerini ve fal baktığın o tek silgiyi içine alır.
+2313	Deneme yap: {1}
+2314	Tartışma başlat: {1}
+2315	Bu etkinliğin bütün bölümlerini yap
+2316	Etkinliği tamamla
+2317	Kurs tamamlama durumu
+2318	Senin dilinde kurslar
+2319	Açık olan altı kursumuzdaki dersler ve quizler artık {1} dilde daha var. Kendi dilini seçmek için sayfanın üstündeki dünya simgesine bas.
+2320	Slaytlar, videolar, Kahoot'lar, Quizlet'ler ve Google Docs belgeleri şimdilik hâlâ İngilizce.
+2321	Davetler
+2322	E-postan
+2323	Hediye kartı kazan
+2324	{1}¦öğrenci
+2325	${1}¦toplam
+2326	{1} rakam
+2327	Bireysel
+2328	Kuruluş
+2329	${1} ve üstü
+2330	Bu gerçek bir e-posta adresine benzemiyor. Bunu mu demek istedin?

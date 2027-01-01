@@ -1,0 +1,224 @@
+861	Bursztynowy długopis z kremowym uchwytem i malutką zawieszką z Solem przy klipsie. Z tym długopisem każdy test napiszesz na {1} (bez gwarancji).
+1114	Włącz Ignite
+1115	Pierwsze kroki
+1116	Paleniska
+1117	Indywidualne etapy Heat (eksperymentalne)
+1118	Powiązanie zainteresowań i ścieżek nauki (JSON)
+1119	Nie udało się teraz zapisać zmiany. Spróbuj ponownie.
+1120	Paleniska Ignite
+1121	Stały kod paleniska
+1122	Pełna nazwa
+1123	Kolor akcentu
+1124	Emblemat
+1125	Aktywne
+1126	Użyj sześcioznakowego koloru szesnastkowego, na przykład #{1}. Kontrast koloru z bielą musi wynosić co najmniej {2}. Przynależność zawsze oznaczamy także tekstem, nie tylko grafiką.
+1127	Wybierz kolor #RRGGBB o kontraście z bielą co najmniej {1}.
+1128	Twoja strona główna Ignite
+1129	Znajdź swoją następną iskrę
+1130	Twoje kursy
+1131	Pierwsze kroki
+1132	Pierwsze kroki w Ignite
+1133	Etapy pierwszych kroków
+1134	Kilka szybkich wyborów pomoże Ci znaleźć praktyczną umiejętność do wypróbowania. Możesz teraz to pominąć, wrócić później albo w każdej chwili zmienić swoje zainteresowania.
+1135	Wybierz najwyżej trzy albo samo „Jeszcze się zastanawiam”. Te wybory nie zapisują Cię na kursy.
+1136	Jeszcze się zastanawiam.
+1137	Wybierz najwyżej trzy zainteresowania albo samo „Jeszcze się zastanawiam”.
+1138	Na razie bez celu
+1139	Na razie pomiń
+1140	Wybiorę ścieżkę startową później
+1141	Nie ma teraz dostępnych dla Ciebie pasujących ścieżek startowych. Przejrzyj katalog kursów albo zmień swoje zainteresowania. Twój dostęp do kursów się nie zmienił.
+1142	Otwórz ćwiczenie
+1143	Otwórz kurs
+1144	Zobacz opcje zapisu
+1145	Twoje wybory są zapisane. Zacznij naukę, kiedy chcesz. Przynależność do paleniska i odznaki nigdy nie blokują następnego kroku.
+1146	Nie ma jeszcze dostępnego dla Ciebie wyzwania na start. Administrator musi ustawić odpowiednie ćwiczenie z zasadami ukończenia. Możesz teraz skorzystać z dostępnej ścieżki startowej albo przejrzeć katalog kursów.
+1147	Zacznij pierwsze wyzwanie
+1148	Przejdź na stronę główną Ignite
+1149	Edytuj moje zainteresowania
+1150	Zapisz moje zainteresowania
+1151	Pomoc i oprowadzanie po stronie
+1152	Twoje zaproszenie do paleniska
+1153	Palenisko to społeczność, w której wspieramy się w nauce i czujemy się u siebie. Każde palenisko ma taki sam dostęp do dostępnych przedmiotów. Twoje zainteresowania, kursy, odznaki i postępy pozostają Twoje. Możesz wybrać palenisko teraz lub później.
+1154	Poznaj paleniska
+1155	Twoje zaproszenie do paleniska nie jest teraz dostępne albo masz już palenisko. Ucz się dalej i zaglądaj na stronę główną Ignite, kiedy chcesz.
+1156	Kiedy zapraszać uczniów do paleniska
+1157	Wyzwania na start i wyniki poleceń (JSON)
+1158	Poznaj Ignite
+1159	„Pierwsze kroki” zapisują każdy etap. Użyj „Wstecz”, aby coś sprawdzić, „Na razie pomiń”, aby wyjść, albo „Edytuj moje zainteresowania” na stronie głównej Ignite, aby później zmienić wybory.
+1160	Zaproszenie do paleniska pojawi się na stronie głównej Ignite, gdy będzie dostępne. „Wybiorę później” nie blokuje nauki i zostawia link, dzięki któremu możesz wrócić.
+1161	Ta ścieżka startowa nie jest już dostępna. Wybierz inną dostępną ścieżkę albo przejdź do katalogu kursów.
+1162	Wybierz aktywne palenisko. Mogło się zmienić od otwarcia tej strony.
+1163	Twój wybór paleniska jest zapisany. Ucz się dalej we własnym tempie.
+1164	Centrum Twojego paleniska
+1165	Grafika maskotki czeka na zatwierdzenie
+1166	Krótka nazwa
+1167	Zaproszenie z charakterem
+1168	Zatwierdzona maskotka z zestawu
+1169	Używaj tylko zatwierdzonych grafik PNG, JPEG lub WebP, do {1} MB i {2} × {3} pikseli. Przesłane pliki zastępują wybór z zestawu; usuń przesłany plik, aby użyć wyboru z zestawu. Sol musi pozostać zwarty i całkowicie bez ust, z niezmienionymi oczami i malutkimi, krótkimi kończynami. Bez nosa, brwi, palców, długich kończyn i zmian wyrazu twarzy. Nie zdecydowano jeszcze, czy będą cztery wersje Sola, czy osobni towarzysze.
+1170	Użyj jednego prawidłowego obrazu PNG, JPEG lub WebP, do {1} MB i {2} × {3} pikseli.
+1171	Opisy i teksty o charakterze mogą mieć najwyżej {1} znaków.
+1172	Sprawdź proponowane tożsamości palenisk
+1173	Wspólne wyzwania paleniska
+1174	Utwórz okres wyzwania
+1175	Wyłącz
+1176	Okres rozpoczęty – konfiguracja zablokowana
+1177	Nazwa wyzwania
+1178	Użyj prawidłowej, jednoznacznej daty YYYY-MM-DD HH:MM i strefy czasowej IANA. Unikaj godzin, które przy zmianie czasu powtarzają się lub nie istnieją.
+1179	Wpisz niepowtarzające się wiersze w postaci ID modułu kursu:complete lub ID modułu kursu:pass.
+1180	Nie udało się zapisać wyzwania. Sprawdź ustawienia ukończenia, początek i koniec okresu, nakładanie się okresów, cel i podane ID ćwiczeń.
+1181	Wygląd odznak Campfire (JSON)
+1182	Wyróżnione odznaki
+1183	Odznaki do wyróżnienia
+1184	Wybierz najwyżej trzy odznaki albo usuń wybór, aby nie wyróżniać żadnej. Aby wybrać kilka opcji, użyj Ctrl (Windows) lub Command (Mac) z klawiszami strzałek i spacją. Zapisać można tylko dostępne odznaki, które masz.
+1185	Wybierz najwyżej trzy różne dostępne odznaki, które masz. Któraś odznaka mogła stać się niedostępna; odśwież stronę, aby zobaczyć obecne opcje.
+1186	Nie masz jeszcze dostępnych zdobytych odznak do wyróżnienia. Podczas budowania kolekcji Twoje kursy pozostają otwarte.
+1187	Kontynuuj ten kurs
+1188	Wróć do Campfire
+1189	Ten przedmiot kolekcjonerski nie jest dla Ciebie dostępny. Wróć do Campfire, aby zobaczyć swoją obecną kolekcję.
+1190	Panel ucznia Ignite
+1191	Co dalej
+1192	Otwórz kurs i wymagania
+1193	Postęp jest niedostępny, bo w tym kursie nie ma ćwiczeń ze śledzeniem ukończenia.
+1194	Postęp jest niedostępny, bo Twoja rola w tym kursie nie jest śledzona jako rola ucznia.
+1195	Śledzenie ukończenia jest wyłączone. Postęp jest niedostępny, ale nadal możesz otwierać dostępne ćwiczenia.
+1196	Następne ćwiczenie nie jest jeszcze dostępne. Otwórz kurs, aby sprawdzić wymagania. Późniejsze ćwiczenia nie pozwalają pominąć tego kroku.
+1197	Zaliczone
+1198	Jeszcze niezaliczone
+1199	Misje
+1200	Sposób prezentacji nigdy nie zmienia ocen, podejść, ukończenia ani odznak w systemie. Przypisz istniejące ćwiczenia z tego kursu, z włączonym systemowym śledzeniem ukończenia. Po zapisaniu przypisań ćwiczeń nie można zmienić; aby zastąpić przypisanie, wyłącz misję. Odpowiedzi do sprawdzianów i informacje zwrotne trzymaj w samym ćwiczeniu, gdzie działają zasady udostępniania i przeglądu. Wpisz tu ogólne wskazówki dydaktyczne, a nie zastrzeżone rozwiązania sprawdzianów.
+1201	Ten krok nie jest jeszcze dostępny. Otwórz kurs, aby sprawdzić wymagania.
+1202	Ukończone zgodnie z ustawionymi zasadami ćwiczenia
+1203	Jeszcze nieukończone
+1204	Informacja zwrotna z oceną jest dostępna
+1205	Przesłane – czeka na informację zwrotną
+1206	Wersja robocza – nieprzesłana
+1207	Skonfiguruj systemowe odznaki kursu
+1208	Śledzenie ukończenia jest niedostępne dla tego ćwiczenia lub tej roli. Twoja zapisana praca pozostaje bez zmian; nadal możesz normalnie poruszać się po kursie.
+1209	Zwykłe XP za odpowiednie ćwiczenie
+1210	Zwykłe XP za ćwiczenie bez oceny
+1211	Najwięcej XP miesięcznie za czytanki
+1212	Zwykłe XP na poziom
+1213	Wynik zmienił się od otwarcia tego przeglądu. Odśwież stronę poprawek, aby sprawdzić aktualną tabelę.
+1214	do pierwszych drużynowych XP
+1215	aż któraś drużyna przekroczy {1}
+1216	Dołącz do jednej z trzech drużyn, a ukończone ćwiczenia pomogą rozpalić jej ogień.
+1217	Dla kogo
+1218	Temat
+1219	Zobacz kurs
+1220	Miesięczny lont i Embers
+1221	Długość miesięcznego lontu (XP)
+1222	Drużynowy wybuch dużej bomby (XP)
+1223	Jeszcze bez serii
+1224	Zalicz quiz do niedzieli, aby ją utrzymać
+1225	Zalicz quiz w tym tygodniu, aby ją zacząć
+1226	Złoto
+1227	Zapisany Ember
+1228	Masz dość Embers, aby to dostać!
+1229	Masz dość Embers na jedną z tych rzeczy!
+1230	Ignite: widok ucznia
+1231	Ustaw swoje konto tak, jakby należało do ucznia, a potem otwórz Campfire lub stronę główną, aby zobaczyć to, co widzą uczniowie. To naprawdę zmienia Campfire Twojego konta; konta innych osób pozostają bez zmian. Zdobyte już XP zostają w drużynie, dla której je zdobyto.
+1232	Twoje konto nie ma Campfire, więc Campfire pokazuje wybór drużyny.
+1233	Teraz otwarte:
+1234	Paleniska są wyłączone w ustawieniach Ignite, więc nie ma Campfire do zmiany.
+1235	Lont na stronie głównej
+1236	Udawaj, że Twoje konto zdobyło w tym miesiącu trochę XP, i patrz, jak lont spala się na stronie głównej. To zabawa na niby, tylko dla Ciebie, do wylogowania: żadne XP się nie zapisują, wyniki drużyn się nie zmieniają i nikt inny tego nie widzi. Sklep pokazuje Embers, które dałoby tyle XP.
+1237	Spalaj od
+1238	do
+1239	XP
+1240	Odtwórz na stronie głównej
+1241	Wróć do moich prawdziwych XP
+1242	Miesięczny lont jest wyłączony w ustawieniach Ignite.
+1243	Szlaki kursów na stronie głównej
+1244	Kurs ukończony
+1245	Ostatnio otwarte
+1246	Zacznij
+1247	Otwórz lekcję
+1248	Wróć do nauki
+1249	Powtórz kurs
+1250	Jesteś tutaj
+1251	Ostatnio tutaj
+1252	Ćwiczenia: {1}
+1253	Na razie nic tu nie ma
+1254	Jeszcze nieotwarte
+1255	Tu zaczyna się Twoja pierwsza iskra
+1256	Dodaj pierwszy kurs
+1257	Nie wiesz, od czego zacząć? Przejrzyj kursy i znajdź coś, co rozpali Twoją ciekawość.
+1258	Twój Campfire
+1259	Jeszcze bez odznak Campfire.
+1260	Edytuj kursy
+1261	Ocena:
+1262	Jeszcze bez oceny
+1263	Certyfikaty
+1264	Odbierz certyfikat
+1265	Certyfikat możesz odebrać, gdy wszystkie ćwiczenia są zrobione i ocenione, a ocena końcowa wynosi {1}% lub więcej.
+1266	Certyfikat ukończenia
+1267	Wymiana w Sklepie
+1268	Najmniejsza paczka ze Sklepu
+1269	Dni między paczkami ze Sklepu
+1270	Zamówienia ze Sklepu
+1271	Ile sztuk?
+1272	Wybierz nagrody, a potem wymień Embers na wszystkie naraz.
+1273	To więcej Embers, niż masz. Wyjmij coś.
+1274	Następną paczkę możesz zapełnić, gdy ta zostanie wysłana.
+1275	Na stronie widoku ucznia udajesz, że masz XP, więc wymiana jest wyłączona, dopóki nie wrócisz do swoich prawdziwych XP.
+1276	Wypełnij to pole.
+1277	To pole musi zaznaczyć rodzic lub opiekun.
+1278	Zespół: paczki czekające na wysłanie: {1}
+1279	Oznaczono jako wysłane. Adres został usunięty.
+1280	Anulowano. Embers wróciły do ucznia, a adres został usunięty.
+1281	Usunięte konto
+1282	Rywalizuj z innymi w konkursach Ignite i zdobądź zaszczytny tytuł Strażnika Pochodni.
+1283	Otwarte konkursy
+1284	Nie ma teraz żadnych konkursów. Zajrzyj tu wkrótce!
+1285	Poprzednie konkursy
+1286	Następne konkursy
+1287	Zakończone konkursy
+1288	Zagłosuj
+1289	Już otwarte
+1290	Bierzesz udział!
+1291	Głos oddany!
+1292	Oddaj głos
+1293	Zobacz mój głos
+1294	Zobacz konkurs
+1295	Pokaż więcej
+1296	Pokaż mniej
+1297	Przypnij nowy konkurs
+1298	Rozpocznij głosowanie
+1299	Edytuj konkurs
+1300	Twój konkurs jest na tablicy.
+1301	Konkurs został zapisany.
+1302	Ten konkurs ma już zwycięzców, więc nie można go zmienić.
+1303	Nie można otworzyć tego obrazu. Spróbuj JPG lub PNG.
+1304	Wybierz liczbę od {1} do {2}.
+1305	Wybierz dzień, który się jeszcze nie skończył.
+1306	Galeria Płomieni
+1307	Oto osoby i prace, które wygrały wcześniejsze konkursy.
+1308	Nie ma jeszcze Strażników Pochodni. Pierwsze miejsce może być Twoje!
+1309	Strażnik Pochodni
+1310	Tajny Strażnik Pochodni
+1311	Tajny zwycięzca
+1312	Wybierz zwycięzców
+1313	Zmień zwycięzców
+1314	Nikt nie zgłosił pracy do tego konkursu.
+1315	Przyznaj miejsce
+1316	Dla tego ucznia nie ma zgody w pytaniu o media, więc ściana nie pokaże jego imienia ani pracy.
+1317	Ta praca nie ma obrazu ani tekstu, więc ściana pokaże Sola.
+1318	Masz jeden głos i nie możesz go zmienić, więc wybierz mądrze.
+1319	Prace już są! Wybierz swoją ulubioną.
+1320	Prace już są! Głosowanie zacznie się, gdy nasz zespół je przejrzy.
+1321	Głosowanie się skończyło. Teraz czas na zwycięzców!
+1322	Głosowanie wkrótce
+1323	Zwycięzcy wkrótce
+1324	Twoja praca
+1325	Twój głos
+1326	Twój głos został oddany!
+1327	Twój głos w tym konkursie jest już oddany.
+1328	Głosowanie na to nie jest teraz otwarte.
+1329	Na tę pracę można głosować.
+1330	Praca została zdjęta, a oddane na nią głosy usunięto.
+1331	Przejrzyste strony kursu
+1332	Ostatni krok
+1333	Wróć do kursu
+1334	Przeczytaj, co trzeba zrobić, a potem dodaj link lub pliki.
+1335	Przeczytaj, co trzeba zrobić, a potem napisz odpowiedź.
+1336	Przeczytaj, co trzeba zrobić, a potem dodaj pliki.

@@ -1,0 +1,416 @@
+1	Vai al contenuto principale
+2	Trova il tuo fuoco. Impara cose utili per la vita.
+3	Forse ti hanno già chiesto che cosa vuoi fare da grande. Ma per capire il tuo futuro devi prima conoscere te.
+4	Ignite è uno spazio per esplorare ciò che ti interessa e crescere con la pratica. Vediamo che cosa accende la scintilla.
+5	Che bello rivederti
+6	Accedi a Ignite Learning
+7	Accedi con Google
+8	Accedi con Microsoft
+9	OPPURE
+10	Nome utente o email
+11	Password
+12	Password dimenticata?
+13	Accedi
+14	Registrati
+15	Informativa sui cookie
+16	Non hai effettuato l'accesso.
+17	Regole
+18	Realizzato con¦Moodle
+19	Ignite Learning
+20	Scrivi il tuo nome utente o la tua email
+21	Scrivi la tua password
+22	Mostra piè di pagina
+23	Reimposta la password
+24	Per reimpostare la password, scrivi qui sotto il tuo nome utente o il tuo indirizzo email. Se ti troviamo nel database, riceverai un'email con le istruzioni per accedere di nuovo.
+25	Cerca per nome utente
+26	Nome utente
+27	oppure
+28	Cerca per indirizzo email
+29	Indirizzo email
+30	Ignite
+31	Prima di continuare devi accettare tutte queste regole.
+32	Chiudi questa notifica
+33	Accetta le regole seguenti:
+34	Mi impegno a comportarmi con gentilezza, a non condividere le mie informazioni private, a tenere le conversazioni su Ignite, a parlare se qualcosa non va e a fare i compiti da me.
+35	Se vuoi leggere il testo, apri il documento completo:¦Accordo per la sicurezza degli studenti¦.
+36	Accetto l'Accordo per la sicurezza¦degli studenti.
+37	Avviso su Sol, mentor IA
+38	Capisco che Sol è un'IA, non una persona. Può sbagliare, le mie chat con Sol vengono salvate e Sol non è un servizio di emergenza.
+39	Se vuoi leggere il testo, apri il documento completo:¦Avviso su Sol, mentor IA¦.
+40	Accetto l'Avviso su Sol,¦mentor IA.
+41	Capisco quali informazioni raccoglie Ignite, perché lo fa e come chiedere di cancellarle.
+42	Se vuoi leggere il testo, apri il documento completo:¦Informativa sulla privacy¦.
+43	Accetto l'Informativa¦sulla privacy.
+44	Se vuoi leggere il testo, apri il documento completo:¦Permesso del genitore o tutore¦.
+45	Accetto il Permesso del genitore¦o tutore.
+46	Obbligatorio
+47	Navigazione del sito
+48	### Accordo per la sicurezza degli studenti¦----¦### Avviso su Sol, mentor IA¦----¦### Informativa sulla privacy¦----¦### Permesso del genitore o tutore¦----
+49	Usiamo queste informazioni per gestire i tuoi corsi, darti feedback, contattare un tuo genitore o tutore quando serve, proteggere gli studenti e migliorare Ignite. Il nostro rapporto annuale usa solo i totali, come il numero di scuole e di paesi.
+50	Regole di Ignite
+51	Nome
+52	Tipo
+53	Consenso dell'utente
+54	Regole del sito
+55	Utenti che hanno effettuato l'accesso
+56	Regole di terze parti
+57	Informativa sulla privacy
+58	Altre regole
+59	Riepilogo
+60	Testo completo
+61	Torna su
+62	Crea un account
+63	Registrati con Google
+64	Registrati con Microsoft
+65	Nome
+66	Cognome
+67	Email (di nuovo)
+68	La password deve avere almeno {1} caratteri, almeno {2} cifra/e, almeno {3} lettera/e minuscola/e e almeno {4} lettera/e maiuscola/e
+69	Almeno {1} caratteri
+70	Almeno {1} numero
+71	Almeno {1} lettera minuscola
+72	Almeno {1} lettera maiuscola
+73	Conferma la password
+74	Città
+75	Paese
+76	Classe
+77	Scegli...
+78	Scuola dell'infanzia
+79	{1}ª classe
+80	{1}ª classe
+81	{1}ª classe
+82	{1}ª classe
+83	Università, primo anno
+84	Università, secondo anno
+85	Università, terzo anno
+86	Università, ultimo anno
+87	Università, {1}º anno o successivo
+88	Studente di laurea magistrale
+89	Studente di dottorato
+90	Scuola professionale
+91	Anno di pausa o fuori dalla scuola
+92	Scuola
+93	Genitore o tutore
+94	Ci serve per ogni studente che non frequenta l'università e non è adulto.
+95	Nome e cognome del genitore o tutore
+96	Scrivi il nome di un genitore o tutore.
+97	Rapporto con lo studente
+98	Madre
+99	Padre
+100	Tutore legale
+101	Scegli una risposta.
+102	Email del genitore o tutore
+103	Scrivi l'email di un genitore o tutore.
+104	Telefono del genitore o tutore (facoltativo)
+105	Ignite può usare screenshot, registrazioni o lavori degli studenti (senza cognomi) nelle newsletter, sul nostro sito o sui social media?
+106	Sì, do il permesso
+107	No, non do il permesso
+108	Come ci hai conosciuto? (facoltativo)
+109	Scuola o insegnante
+110	Amici o familiari
+111	Social media
+112	Ricerca online
+113	Pubblicità online
+114	Organizzazione della comunità
+115	Chi ti ha parlato di noi? (facoltativo)
+116	Altri campi
+117	Domanda di sicurezza
+118	Accedi
+119	Non hai effettuato l'accesso. (¦Accedi¦)
+120	Mostra password
+121	Se non ne hai una, scrivi scuola a casa o non vado a scuola
+122	Comprimi
+123	Espandi
+124	Aiuto
+125	Aiuto su reCAPTCHA
+126	reCAPTCHA
+127	Campo obbligatorio
+128	la verifica recaptcha scade tra due minuti
+129	Manca il nome
+130	Manca il cognome
+131	Manca il nome utente
+132	Manca l'indirizzo email
+133	Manca la password
+134	Verifica reCAPTCHA non riuscita, riprova.
+135	Manca il motivo
+136	Indirizzo email non valido
+137	Il nome utente può contenere solo lettere minuscole e numeri, trattino basso (_), trattino (-), punto (.) o chiocciola (@).
+138	Sono ammesse solo lettere minuscole
+139	Questo nome utente esiste già, scegline un altro
+140	Questo indirizzo email è già registrato.
+141	Recupera il nome utente o la password
+142	Scegli un paese
+143	Annulla
+144	Continua
+145	Esci
+146	Crea un nuovo account
+147	Crea il mio nuovo account
+148	Hai dimenticato il nome utente o la password?
+149	Cerca
+150	Imposta password
+151	Scrivi qui sotto la tua nuova password, poi salva le modifiche.
+152	Nuova password
+153	La tua password è stata impostata.
+154	Conferma il tuo account
+155	Email di conferma inviata
+156	La tua registrazione è confermata
+157	La registrazione è già stata confermata
+158	Grazie
+159	Invia di nuovo l'email di conferma
+160	Salva modifiche
+161	Sì
+162	No
+163	Scegli
+164	Accedi al sito
+165	Home
+166	Dashboard
+167	I miei corsi
+168	Corsi
+169	Profilo
+170	Voti
+171	Preferenze
+172	altro
+173	Caricamento
+174	Errore
+175	Home del sito
+176	Notifiche
+177	Indietro
+178	Avanti
+179	Precedente
+180	Salva
+181	Invia
+182	Modifica
+183	Elimina
+184	Oggi
+185	Corso
+186	Attività
+187	Attività
+188	Descrizione
+189	Fai clic qui per entrare nel tuo corso
+190	Nessun corso
+191	Corsi disponibili
+192	Cerca corsi
+193	Segna tutto come letto
+194	Reimposta
+195	Mostra
+196	Nascondi
+197	Visualizza
+198	Completa
+199	Completato
+200	La tua sessione è scaduta. Accedi di nuovo.
+201	C'è stato un errore del server che riguarda la tua sessione. Accedi di nuovo o riavvia il browser.
+202	Sessione scaduta
+203	Non è corretto. Riprova.
+204	Il CAPTCHA serve a impedire gli abusi da parte di programmi automatici. Segui le istruzioni per confermare che sei una persona. Potresti dover spuntare una casella, scrivere i caratteri che vedi in un'immagine o scegliere tra più immagini. Se non capisci le immagini, puoi provare con un altro CAPTCHA o con un CAPTCHA audio.
+205	Errore durante l'aggiornamento, password non cambiata
+206	Qui devi inserire un valore.
+207	Qui devi inserire un indirizzo email valido.
+208	Sicurezza
+209	Modifica password
+210	Dai il consenso
+211	Documenti delle regole
+212	Per domande sulle regole, contatta il responsabile della privacy.
+213	Bozza
+214	Osservazioni
+215	Opzioni di iscrizione
+216	Iscrivimi a questo corso
+217	Non puoi iscriverti da te a questo corso.
+218	Iscrivimi
+219	Data di inizio
+220	Questo account è in attesa di conferma via email.
+221	Collega i tuoi account
+222	Non è arrivata nessuna informazione sull'utente. Il servizio OAuth {1} potrebbe essere configurato male.
+223	Le informazioni ricevute non contengono un nome utente e un indirizzo email. Il servizio OAuth {1} potrebbe essere configurato male.
+224	L'autenticazione non è riuscita.
+225	Non abbiamo trovato un account con il tuo indirizzo email.
+226	Su questo sito esiste già un utente con questo nome utente. Se è il tuo account, accedi con nome utente e password e aggiungilo come accesso collegato nella pagina delle preferenze.
+227	Utente autenticato dal provider.
+228	Segna come completato
+229	Fatto
+230	Se hai scritto un nome utente corretto o un indirizzo email unico, dovresti ricevere un'email.
+231	Contiene istruzioni semplici per confermare e completare il cambio della password. Se hai ancora problemi, contatta l'amministratore del sito.
+232	I dati che hai scritto non corrispondono a nessun account esistente.
+233	Controlla le informazioni che hai scritto, poi riprova. Se hai ancora problemi, contatta l'amministratore del sito.
+234	Dovresti ricevere un'email al tuo indirizzo¦{1}
+235	Abbiamo inviato un'email al tuo indirizzo¦{1}¦.¦Contiene istruzioni semplici per confermare e completare il cambio della password. Se hai ancora problemi, contatta l'amministratore del sito.
+236	Contiene istruzioni semplici per completare la registrazione.
+237	Se hai ancora problemi, contatta l'amministratore del sito.
+238	Completa il tuo account
+239	Abbiamo aggiunto alcune domande alla registrazione dopo che hai creato il tuo account. Rispondi per continuare.
+240	Ultimo passo! Rispondi a queste brevi domande e puoi entrare.
+241	Abbiamo cambiato l'elenco delle classi, quindi scegli di nuovo la tua.
+242	Devi rispondere a ogni domanda.
+243	Ignite può condividere i tuoi lavori?
+244	Ignite può condividere i tuoi lavori?¦Lavori, screenshot e registrazioni (senza cognomi) nelle newsletter, sul nostro sito e sui social media.
+245	Lavori, screenshot e registrazioni (senza cognomi) nelle newsletter, sul nostro sito e sui social media.
+246	Salva e continua
+247	Controlla questo indirizzo email.
+248	È uguale all'email dello studente. Scrivine una diversa.
+249	Va bene anche scuola a casa o nessuna
+250	Spunta questa casella per continuare.
+251	Controlla la tua email
+252	Abbiamo inviato un link a¦{1}¦. Aprilo per finire di creare il tuo account.
+253	Non lo trovi? Guarda nella cartella spam o scrivi a¦{1}¦.
+254	Torna all'accesso
+255	È la prima volta qui? Crea prima un account.
+256	Non ha funzionato. Scegli di nuovo Google o Microsoft.
+257	Più di un account usa questo indirizzo email. Accedi con il tuo nome utente e la tua password.
+258	Il tuo account è pronto
+259	Le password non sono uguali
+260	Facoltativo per chi frequenta l'università.
+261	Questa pagina non è qui.
+262	Il link potrebbe essere vecchio, oppure la pagina è stata spostata. Da qui puoi tornare alla home.
+263	Torna alla home
+264	Qualcosa è andato storto
+265	Questo corso non è ancora aperto. Torna a controllare presto!
+266	Iscriviti ora
+267	In arrivo
+268	Programma
+269	Sol
+270	Risorse
+271	Gare
+272	Campfire
+273	Dona
+274	Chi siamo
+275	Archivio
+276	Sostenitori
+277	Più di {1} studenti iscritti e più di {2} in fase di iscrizione.¦Il Learning Hub è aperto!¦Partecipa ora!
+278	Gennaio {1}
+279	Giugno {1}
+280	Dicembre {1}
+281	+{1} punti
+282	Meno del {1}%
+283	Guarda
+284	Learning Hub
+285	Home di Ignite
+286	Cofondatore¦,
+287	Scuola superiore, diploma {1}
+288	Comunicazione e parlare in pubblico
+289	Impatto sociale e sviluppo di progetti
+290	Autore del corso
+291	Relazioni, limiti e abilità sociali
+292	Introduzione all'economia e all'educazione finanziaria
+293	Leadership, lavoro di squadra e risoluzione dei conflitti
+294	Cybersicurezza, sicurezza online e alfabetizzazione mediatica
+295	Esplorare le carriere e pianificare il percorso
+296	Design {1}D e basi del CAD
+297	Resilienza e gestione dello stress
+298	Università, laurea {1}
+299	Educazione civica e azione nella comunità
+300	Sviluppo di giochi (Scratch)
+301	Introduzione all'informatica (Python)
+302	Introduzione alla fisica e all'astronomia
+303	Imprenditoria e creazione d'impresa
+304	Alfabetizzazione sull'IA
+305	Preparazione alle emergenze e sicurezza
+306	Produttività, gestione del tempo e organizzazione
+307	Introduzione al mercato azionario e agli investimenti
+308	Marketing, branding e design digitale
+309	Ricerca scientifica
+310	Stagista
+311	Costruisci¦abilità¦per¦la vita.
+312	Esplora i corsi
+313	Io
+314	Risultati dell'estate {1}
+315	Studenti
+316	Settimane
+317	Mentor
+318	Conosci il team
+319	Al secondo posto, per poco:¦Introduzione all'economia e all'educazione finanziaria
+320	Dal vivo, estate {1}
+321	Sei corsi sono già aperti. Altri sei aprono a gennaio {1}.
+322	Già aperti¦·¦Quando vuoi tu
+323	Da solo¦·¦Varia da corso a corso
+324	I primi sei corsi durano sei settimane ciascuno, con circa {1}-{2} ore a settimana. Altri corsi possono essere più brevi o più lunghi.
+325	Segui lezioni settimanali, esercizi, quiz e lavori pratici. Usa il feedback per migliorare il tuo lavoro e arrivare a un progetto finale.
+326	Estate {1}¦·¦In diretta
+327	Dal vivo¦·¦Due settimane
+328	Cinque sessioni da {1} minuti a settimana, dal lunedì al venerdì, più un po' di lavoro fuori dalle lezioni.
+329	Impara insieme agli altri con lezioni dal vivo, pratica guidata, discussioni e compiti pratici che portano a un progetto finale.
+330	Fissa obiettivi, pianifica la settimana e batti le distrazioni con un sistema che funziona per te.
+331	Metti limiti, leggi i segnali sociali e gestisci la pressione dei coetanei. Alla fine avrai la tua guida personale all'amicizia.
+332	Guadagnare, fare un budget, risparmiare e comprare in modo intelligente. Alla fine avrai il tuo piano dei soldi.
+333	Studia un pubblico, crea un marchio e pianificane il lancio.
+334	Impara come funzionano i mercati e che cosa significa rischio, usando solo soldi finti.
+335	Aiuta un gruppo a lavorare bene insieme, anche quando le persone non sono d'accordo. Alla fine pianificherai il tuo club.
+336	Altri sei aprono a gennaio {1}
+337	Lezioni dal vivo nell'estate {1}
+338	Creazione di contenuti e storytelling digitale
+339	Prova una lezione di Produttività, gestione del tempo e organizzazione
+340	Prova una lezione di Relazioni, limiti e abilità sociali
+341	Prova una lezione di Introduzione all'economia e all'educazione finanziaria
+342	Prova una lezione di Marketing, branding e design digitale
+343	Prova una lezione di Introduzione al mercato azionario e agli investimenti
+344	Prova una lezione di Leadership, lavoro di squadra e risoluzione dei conflitti
+345	Ti presentiamo Sol
+346	La felpa prestata
+347	Un limite è qualcosa che stabilisci per proteggere il tuo tempo, i tuoi sentimenti e le tue cose.
+348	Assistente IA per lo studio
+349	Ciao! Sono Sol, un assistente IA per i tuoi corsi Ignite. Fammi domande su questa lezione, oppure evidenzia delle parole nella pagina e te le spiego. Posso rispondere nella tua lingua.
+350	Ho bisogno di aiuto
+351	Controlla la mia bozza
+352	Invia
+353	Lingua
+354	La stessa del mio messaggio
+355	English
+356	Français
+357	Kiswahili
+358	Hausa
+359	Oʻzbekcha
+360	Sol è un'IA e può sbagliare.
+361	Parla con una persona
+362	Ti serve aiuto adesso?
+363	Chiedi a Sol
+364	Fai una domanda su questa lezione
+365	Spiega
+366	Più semplice
+367	Esempio
+368	Traduci
+369	Tu
+370	Dammi un aiuto più grande
+371	Incolla qui la tua bozza
+372	Ricevi feedback
+373	Mostrami un esempio simile
+374	Non sei da solo. Qui trovi aiuto.
+375	Parlane con un adulto di cui ti fidi, come un genitore, un insegnante o un parente. Se sei in pericolo in questo momento, chiama il numero di emergenza del tuo paese.
+376	Chiudi
+377	Spiega: “Un limite è qualcosa che stabilisci per proteggere il tuo tempo, i tuoi sentimenti e le tue cose.”
+378	Disegna la prossima felpa di Ignite
+379	Uno studente
+380	Forgelings
+381	I costruttori di Ignite.
+382	Candlelings
+383	Le menti curiose di Ignite.
+384	Lanternlings
+385	Quelli che uniscono le persone.
+386	Spilla a bottone Tutto fuoco
+387	Foglietti adesivi Idee bollenti
+388	Adesivo di Sol Resta con noi
+389	Spilla dorata Sol-ida
+390	Portachiavi Sol in viaggio
+391	Un ciondolo di Sol in acrilico trasparente
+392	Penna Inchiostro di fuoco
+393	Astuccio Scatola di fiammiferi
+394	Quaderno Domande brucianti
+395	Sol, anima gemella
+396	Borsa Porta la fiaccola
+397	Insegnanti
+398	Al secondo posto, per poco:¦Produttività, gestione del tempo e organizzazione
+399	Dal {1} gennaio {2}
+400	Statistiche dell'estate {1}
+401	Ricerca scientifica
+402	Austin Zhao, membro del team di Ignite
+403	Elaine Che, membro del team di Ignite
+404	Michael Zhao, membro del team di Ignite
+405	Ivan Satsuta, membro del team di Ignite
+406	Julie Ye, membro del team di Ignite
+407	Vivaan Gupta, membro del team di Ignite
+408	Edwin Wu, membro del team di Ignite
+409	Achyut Karthikeyan, membro del team di Ignite
+410	Emma Zhou, membro del team di Ignite
+411	David He, membro del team di Ignite
+412	Visita Doorstop Education (si apre in una nuova scheda)
+413	Visita Quadron (si apre in una nuova scheda)
+414	Logo di Quadron
+415	Visita Innovate Education (si apre in una nuova scheda)
+416	Logo di Innovate Education

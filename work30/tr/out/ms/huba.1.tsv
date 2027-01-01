@@ -1,0 +1,464 @@
+1	Langkau ke kandungan utama
+2	Cari semangat anda. Bina kemahiran untuk hidup.
+3	Anda mungkin pernah ditanya, apa yang anda mahu jadi apabila besar nanti. Tetapi untuk merancang masa depan, mulakan dengan mengenali diri sendiri.
+4	Ignite ialah ruang untuk meneroka minat anda dan berkembang melalui latihan. Mari lihat apa yang mencetuskan semangat anda.
+5	Selamat kembali
+6	Log masuk ke Ignite Learning
+7	Log masuk dengan Google
+8	Log masuk dengan Microsoft
+9	ATAU
+10	Nama pengguna atau e-mel
+11	Kata laluan
+12	Lupa kata laluan?
+13	Log masuk
+14	Daftar
+15	Notis kuki
+16	Anda belum log masuk.
+17	Dasar
+18	Dikuasakan oleh¦Moodle
+19	Ignite Learning
+20	Masukkan nama pengguna atau e-mel anda
+21	Masukkan kata laluan anda
+22	Tunjukkan pengaki
+23	Tetapkan Semula Kata Laluan
+24	Untuk menetapkan semula kata laluan, hantar nama pengguna atau alamat e-mel anda di bawah. Jika rekod anda ada dalam pangkalan data, kami akan menghantar e-mel ke alamat e-mel anda dengan arahan untuk mendapatkan akses semula.
+25	Cari dengan nama pengguna
+26	Nama pengguna
+27	atau
+28	Cari dengan alamat e-mel
+29	Alamat e-mel
+30	Ignite
+31	Sebelum meneruskan, anda perlu mengakui semua dasar ini.
+32	Tutup pemberitahuan ini
+33	Sila bersetuju dengan dasar yang berikut:
+34	Saya bersetuju untuk bersikap baik, merahsiakan maklumat peribadi saya, berbual hanya di Ignite, bersuara jika ada sesuatu yang terasa tidak kena, dan membuat kerja saya sendiri.
+35	Sila rujuk¦Perjanjian Keselamatan Pelajar¦penuh jika anda mahu membaca teksnya.
+36	Saya bersetuju dengan Perjanjian¦Keselamatan Pelajar.
+37	Notis Mentor AI Sol
+38	Saya faham bahawa Sol ialah AI, bukan manusia. Sol boleh membuat kesilapan, sembang saya dengan Sol disimpan, dan Sol bukan perkhidmatan kecemasan.
+39	Sila rujuk¦Notis Mentor AI Sol¦penuh jika anda mahu membaca teksnya.
+40	Saya bersetuju dengan Notis¦Mentor AI Sol.
+41	Saya faham maklumat apa yang dikumpulkan oleh Ignite, sebabnya, dan cara meminta maklumat itu dipadamkan.
+42	Sila rujuk¦Notis Privasi¦penuh jika anda mahu membaca teksnya.
+43	Saya bersetuju dengan Notis¦Privasi.
+44	Sila rujuk¦Kebenaran Ibu Bapa atau Penjaga¦penuh jika anda mahu membaca teksnya.
+45	Saya bersetuju dengan Kebenaran¦Ibu Bapa atau Penjaga.
+46	Wajib
+47	Navigasi laman
+48	### Perjanjian Keselamatan Pelajar¦----¦### Notis Mentor AI Sol¦----¦### Notis Privasi¦----¦### Kebenaran Ibu Bapa atau Penjaga¦----
+49	Kami menggunakan maklumat ini untuk mengendalikan kursus anda, memberikan maklum balas, menghubungi ibu bapa atau penjaga anda apabila perlu, menjaga keselamatan pelajar dan menambah baik Ignite. Laporan tahunan kami hanya menggunakan jumlah keseluruhan, seperti bilangan sekolah dan negara.
+50	Dasar Ignite
+51	Nama
+52	Jenis
+53	Keizinan pengguna
+54	Dasar laman
+55	Pengguna yang disahkan
+56	Dasar pihak ketiga
+57	Dasar privasi
+58	Dasar lain
+59	Ringkasan
+60	Dasar penuh
+61	Kembali ke atas
+62	Cipta Akaun
+63	Daftar dengan Google
+64	Daftar dengan Microsoft
+65	Nama pertama
+66	Nama akhir
+67	E-mel (sekali lagi)
+68	Kata laluan mesti mengandungi sekurang-kurangnya {1} aksara, sekurang-kurangnya {2} digit, sekurang-kurangnya {3} huruf kecil, sekurang-kurangnya {4} huruf besar
+69	Sekurang-kurangnya {1} aksara
+70	Sekurang-kurangnya {1} nombor
+71	Sekurang-kurangnya {1} huruf kecil
+72	Sekurang-kurangnya {1} huruf besar
+73	Sahkan kata laluan
+74	Bandar/pekan
+75	Negara
+76	Gred sekolah
+77	Pilih...
+78	Tadika
+79	Gred {1}
+80	Gred {1}
+81	Gred {1}
+82	Gred {1}
+83	Kolej Tahun Pertama
+84	Kolej Tahun Kedua
+85	Kolej Tahun Ketiga
+86	Kolej Tahun Keempat
+87	Kolej Tahun {1} atau Lebih
+88	Pelajar Sarjana
+89	Pelajar PhD
+90	Sekolah Vokasional atau Kemahiran
+91	Tahun Rehat (Gap Year) atau Tidak Bersekolah
+92	Sekolah
+93	Ibu Bapa atau Penjaga
+94	Kami memerlukannya untuk setiap pelajar yang bukan pelajar kolej atau orang dewasa.
+95	Nama Penuh Ibu Bapa atau Penjaga
+96	Sila masukkan nama ibu, bapa atau penjaga.
+97	Hubungan dengan Pelajar
+98	Ibu
+99	Bapa
+100	Penjaga yang sah
+101	Sila pilih satu.
+102	E-mel Ibu Bapa atau Penjaga
+103	Sila masukkan e-mel ibu, bapa atau penjaga.
+104	Telefon Ibu Bapa atau Penjaga (Pilihan)
+105	Bolehkah Ignite menggunakan tangkapan skrin, rakaman atau hasil kerja pelajar (tanpa nama akhir) dalam surat berita, di laman web kami atau di media sosial?
+106	Ya, saya memberikan kebenaran
+107	Tidak, saya tidak memberikan kebenaran
+108	Bagaimanakah anda mengetahui tentang kami? (pilihan)
+109	Sekolah atau guru
+110	Kawan atau keluarga
+111	Media sosial
+112	Carian dalam talian
+113	Iklan dalam talian
+114	Organisasi komuniti
+115	Siapakah yang mengesyorkan kami kepada anda? (pilihan)
+116	Medan lain
+117	Soalan keselamatan
+118	Log Masuk
+119	Anda belum log masuk. (¦Log masuk¦)
+120	Tunjukkan kata laluan
+121	Jika tiada, tulis belajar di rumah atau tidak bersekolah
+122	Runtuhkan
+123	Kembangkan
+124	Bantuan
+125	Bantuan untuk reCAPTCHA
+126	reCAPTCHA
+127	Medan wajib
+128	cabaran recaptcha tamat dalam dua minit
+129	Nama pertama belum diisi
+130	Nama akhir belum diisi
+131	Nama pengguna belum diisi
+132	Alamat e-mel belum diisi
+133	Kata laluan belum diisi
+134	Cabaran reCAPTCHA gagal, cuba lagi.
+135	Sebab belum diisi
+136	Alamat e-mel tidak sah
+137	Nama pengguna hanya boleh mengandungi huruf kecil dan nombor, garis bawah (_), tanda sempang (-), titik (.) atau simbol @ (@).
+138	Hanya huruf kecil dibenarkan
+139	Nama pengguna ini sudah wujud, pilih yang lain
+140	Alamat e-mel ini sudah didaftarkan.
+141	Dapatkan semula nama pengguna atau kata laluan yang dilupakan
+142	Pilih negara
+143	Batal
+144	Teruskan
+145	Log keluar
+146	Cipta akaun baharu
+147	Cipta akaun baharu saya
+148	Terlupa nama pengguna atau kata laluan anda?
+149	Cari
+150	Tetapkan kata laluan
+151	Sila masukkan kata laluan baharu anda di bawah, kemudian simpan perubahan.
+152	Kata laluan baharu
+153	Kata laluan anda telah ditetapkan.
+154	Sahkan akaun anda
+155	E-mel pengesahan berjaya dihantar
+156	Pendaftaran anda telah disahkan
+157	Pendaftaran sudah pun disahkan
+158	Terima kasih
+159	Hantar semula e-mel pengesahan
+160	Simpan perubahan
+161	Ya
+162	Tidak
+163	Pilih
+164	Log masuk ke laman ini
+165	Laman Utama
+166	Papan pemuka
+167	Kursus saya
+168	Kursus
+169	Profil
+170	Gred
+171	Keutamaan
+172	lagi
+173	Memuatkan
+174	Ralat
+175	Laman utama
+176	Pemberitahuan
+177	Kembali
+178	Seterusnya
+179	Sebelumnya
+180	Simpan
+181	Hantar
+182	Edit
+183	Padam
+184	Hari ini
+185	Kursus
+186	Aktiviti
+187	Aktiviti
+188	Penerangan
+189	Klik di sini untuk masuk ke kursus anda
+190	Tiada kursus
+191	Kursus yang tersedia
+192	Cari kursus
+193	Tandai semua sebagai sudah dibaca
+194	Tetapkan semula
+195	Tunjukkan
+196	Sembunyikan
+197	Lihat
+198	Selesai
+199	Selesai
+200	Sesi anda telah tamat masa. Sila log masuk semula.
+201	Terdapat ralat pelayan yang menjejaskan sesi log masuk anda. Sila log masuk semula atau mulakan semula pelayar anda.
+202	Sesi tamat tempoh
+203	Tidak betul. Sila cuba lagi.
+204	CAPTCHA digunakan untuk mencegah penyalahgunaan oleh program automatik. Ikut arahan untuk mengesahkan bahawa anda ialah manusia. Anda mungkin perlu menandai satu kotak, menaip aksara yang ditunjukkan dalam gambar atau memilih daripada satu set gambar. Jika anda tidak pasti tentang gambar itu, anda boleh cuba mendapatkan CAPTCHA lain atau CAPTCHA audio.
+205	Ralat semasa mengemas kini kata laluan, kata laluan tidak ditukar
+206	Anda mesti mengisi ruangan ini.
+207	Anda mesti memasukkan alamat e-mel yang sah di sini.
+208	Keselamatan
+209	Edit kata laluan
+210	Beri keizinan
+211	Dokumen dasar
+212	Untuk sebarang soalan tentang dasar, sila hubungi pegawai privasi.
+213	Draf
+214	Catatan
+215	Pilihan pendaftaran
+216	Daftarkan saya dalam kursus ini
+217	Anda tidak boleh mendaftarkan diri sendiri dalam kursus ini.
+218	Daftarkan saya
+219	Tarikh mula
+220	Akaun ini sedang menunggu pengesahan e-mel.
+221	Pautkan akaun anda
+222	Tiada maklumat pengguna diterima. Perkhidmatan OAuth {1} mungkin tidak dikonfigurasikan dengan betul.
+223	Maklumat pengguna yang diterima tidak mengandungi nama pengguna dan alamat e-mel. Perkhidmatan OAuth {1} mungkin tidak dikonfigurasikan dengan betul.
+224	Proses pengesahan gagal.
+225	Akaun dengan alamat e-mel anda tidak dapat ditemukan.
+226	Sudah ada pengguna di laman ini dengan nama pengguna ini. Jika ini akaun anda, log masuk dengan nama pengguna dan kata laluan anda, kemudian tambahkannya sebagai log masuk terpaut melalui halaman keutamaan anda.
+227	Pengguna berjaya disahkan dengan penyedia.
+228	Tandai sebagai selesai
+229	Selesai
+230	Jika anda memasukkan nama pengguna yang betul atau alamat e-mel yang unik, satu e-mel sepatutnya telah dihantar kepada anda.
+231	E-mel itu mengandungi arahan mudah untuk mengesahkan dan melengkapkan pertukaran kata laluan ini. Jika anda masih menghadapi masalah, sila hubungi pentadbir laman.
+232	Butiran pengguna yang anda berikan tidak sepadan dengan mana-mana akaun pengguna yang ada.
+233	Sila semak maklumat yang anda masukkan, kemudian cuba lagi. Jika anda masih menghadapi masalah, sila hubungi pentadbir laman.
+234	Satu e-mel sepatutnya telah dihantar ke alamat anda di¦{1}
+235	Satu e-mel telah dihantar ke alamat anda di¦{1}¦.¦E-mel itu mengandungi arahan mudah untuk mengesahkan dan melengkapkan pertukaran kata laluan ini. Jika anda masih menghadapi masalah, hubungi pentadbir laman.
+236	E-mel itu mengandungi arahan mudah untuk melengkapkan pendaftaran anda.
+237	Jika anda masih menghadapi masalah, hubungi pentadbir laman.
+238	Lengkapkan Akaun Anda
+239	Kami menambah beberapa soalan pendaftaran selepas anda membuat akaun. Sila jawab soalan itu untuk meneruskan.
+240	Langkah terakhir! Jawab beberapa soalan ringkas ini dan anda boleh masuk.
+241	Kami telah menukar senarai gred sekolah, jadi sila pilih gred anda sekali lagi.
+242	Setiap soalan perlu dijawab.
+243	Bolehkah Ignite berkongsi hasil kerja anda?
+244	Bolehkah Ignite berkongsi hasil kerja anda?¦Hasil kerja, tangkapan skrin dan rakaman (tanpa nama akhir) dalam surat berita, di laman web kami dan di media sosial.
+245	Hasil kerja, tangkapan skrin dan rakaman (tanpa nama akhir) dalam surat berita, di laman web kami dan di media sosial.
+246	Simpan dan Teruskan
+247	Sila semak alamat e-mel ini.
+248	E-mel ini sama dengan e-mel pelajar. Sila masukkan e-mel yang lain.
+249	Boleh tulis belajar di rumah atau tiada
+250	Tandai kotak ini untuk meneruskan.
+251	Semak E-mel Anda
+252	Kami telah menghantar pautan ke¦{1}¦. Buka pautan itu untuk melengkapkan akaun anda.
+253	Tidak jumpa? Lihat dalam folder spam anda, atau tulis kepada¦{1}¦.
+254	Kembali ke Log Masuk
+255	Baru di sini? Cipta akaun dahulu.
+256	Percubaan itu tidak berjaya. Sila pilih Google atau Microsoft sekali lagi.
+257	Lebih daripada satu akaun menggunakan alamat e-mel itu. Sila log masuk dengan nama pengguna dan kata laluan anda sendiri.
+258	Akaun Anda Sudah Sedia
+259	Kata laluan ini tidak sepadan
+260	Pilihan bagi pelajar kolej.
+261	Halaman Ini Tiada di Sini.
+262	Pautan itu mungkin sudah lama, atau halaman ini mungkin telah dipindahkan. Anda boleh kembali ke laman utama dari sini.
+263	Kembali ke Laman Utama
+264	Ada Sesuatu yang Tidak Kena
+265	Kursus ini belum dibuka. Semak semula tidak lama lagi!
+266	Daftar Sekarang
+267	Akan Datang
+268	Program
+269	Sol
+270	Sumber
+271	Pertandingan
+272	Campfire
+273	Derma
+274	Tentang Kami
+275	Rekod
+276	Penyokong
+277	{1}+ pelajar telah mendaftar dan {2}+ sedang mendaftar.¦Hab Pembelajaran sudah dibuka!¦Sertai sekarang!
+278	Januari {1}
+279	Jun {1}
+280	Disember {1}
+281	+{1} mata
+282	Bawah {1}%
+283	Tonton
+284	Hab Pembelajaran
+285	Laman utama Ignite
+286	Pengasas bersama¦,
+287	Sekolah Menengah Atas, Kelas {1}
+288	Komunikasi & Pengucapan Awam
+289	Impak Sosial & Pembangunan Projek
+290	Pembangun Kursus
+291	Hubungan, Batasan & Kemahiran Sosial
+292	Pengenalan Ekonomi & Celik Kewangan
+293	Kepimpinan, Kerja Berpasukan & Penyelesaian Konflik
+294	Keselamatan Siber, Keselamatan Dalam Talian & Literasi Media
+295	Penerokaan Kerjaya & Perancangan Laluan
+296	Asas Reka Bentuk {1}D & CAD
+297	Daya Tahan & Pengurusan Stres
+298	Universiti, Kelas {1}
+299	Literasi Sivik & Tindakan Komuniti
+300	Pembangunan Permainan (Scratch)
+301	Pengenalan Sains Komputer (Python)
+302	Pengenalan Fizik & Astronomi
+303	Keusahawanan & Pembinaan Perniagaan
+304	Literasi AI
+305	Persediaan Kecemasan & Keselamatan
+306	Produktiviti, Pengurusan Masa & Organisasi
+307	Pengenalan Pasaran Saham dan Pelaburan
+308	Pemasaran, Penjenamaan & Reka Bentuk Digital
+309	Penyelidikan Saintifik
+310	Pelatih
+311	Bina¦Kemahiran¦untuk¦Hidup.
+312	Terokai Kursus
+313	Saya
+314	Keputusan Musim Panas {1}
+315	Pelajar
+316	Minggu
+317	Mentor
+318	Kenali Pasukan Kami
+319	Di tempat kedua, hampir sama popular:¦Pengenalan Ekonomi & Celik Kewangan
+320	Secara Langsung, Musim Panas {1}
+321	Enam kursus sudah dibuka sekarang. Enam lagi dibuka pada Januari {1}.
+322	Dibuka Sekarang¦·¦Ikut Masa Sendiri
+323	Belajar sendiri¦·¦Berbeza mengikut kursus
+324	Enam kursus pertama mengambil masa enam minggu setiap satu, kira-kira {1} hingga {2} jam seminggu. Kursus lain mungkin lebih pendek atau lebih panjang.
+325	Ikuti pelajaran mingguan, latihan, kuiz dan kerja amali. Gunakan maklum balas untuk memperbaiki kerja anda dan bergerak ke arah projek akhir.
+326	Musim Panas {1}¦·¦Belajar Serentak
+327	Secara langsung¦·¦Dua Minggu
+328	Lima sesi {1} minit setiap minggu, Isnin hingga Jumaat, serta sedikit kerja di luar kelas.
+329	Belajar bersama-sama melalui pelajaran langsung, latihan berpandu, perbincangan dan tugas amali yang membawa kepada projek akhir.
+330	Tetapkan matlamat, rancang minggu anda dan atasi gangguan dengan sistem yang sesuai untuk anda.
+331	Tetapkan batas, baca isyarat sosial dan hadapi tekanan rakan sebaya. Akhiri dengan buku panduan persahabatan anda sendiri.
+332	Cari pendapatan, buat bajet, simpan wang dan beli-belah dengan bijak. Akhiri dengan pelan wang anda sendiri.
+333	Selidik khalayak, reka jenama dan rancang pelancarannya.
+334	Pelajari cara pasaran berfungsi dan maksud risiko, dengan menggunakan wang olok-olok sahaja.
+335	Bantu kumpulan bekerja dengan baik bersama-sama, walaupun ahli tidak sependapat. Akhiri dengan merancang kelab anda sendiri.
+336	Enam Lagi Dibuka pada Januari {1}
+337	Kelas Langsung pada Musim Panas {1}
+338	Penciptaan Kandungan & Penceritaan Digital
+339	Cuba satu pelajaran daripada Produktiviti, Pengurusan Masa & Organisasi
+340	Cuba satu pelajaran daripada Hubungan, Batasan & Kemahiran Sosial
+341	Cuba satu pelajaran daripada Pengenalan Ekonomi & Celik Kewangan
+342	Cuba satu pelajaran daripada Pemasaran, Penjenamaan & Reka Bentuk Digital
+343	Cuba satu pelajaran daripada Pengenalan Pasaran Saham dan Pelaburan
+344	Cuba satu pelajaran daripada Kepimpinan, Kerja Berpasukan & Penyelesaian Konflik
+345	Kenali Sol
+346	Hoodie yang Dipinjam
+347	Batasan ialah had yang anda tetapkan untuk melindungi masa, perasaan dan barang anda.
+348	Pembantu Pembelajaran AI
+349	Hai! Saya Sol, pembantu AI untuk kursus Ignite anda. Tanya saya tentang pelajaran ini, atau serlahkan mana-mana perkataan di halaman ini dan saya akan menerangkannya. Saya boleh menjawab dalam bahasa anda.
+350	Saya Tersekat
+351	Semak Draf Saya
+352	Hantar
+353	Bahasa
+354	Sama Seperti Mesej Saya
+355	English
+356	Français
+357	Kiswahili
+358	Hausa
+359	Oʻzbekcha
+360	Sol ialah AI dan boleh tersilap.
+361	Bercakap dengan Seseorang
+362	Perlu Bantuan Sekarang?
+363	Tanya Sol
+364	Tanya tentang pelajaran ini
+365	Terangkan
+366	Lebih mudah
+367	Contoh
+368	Terjemah
+369	Anda
+370	Beri Saya Petunjuk yang Lebih Jelas
+371	Tampalkan Draf Anda di Sini
+372	Dapatkan Maklum Balas
+373	Tunjukkan Contoh yang Serupa
+374	Anda tidak keseorangan. Bantuan ada di sini.
+375	Beritahu orang dewasa yang anda percayai, seperti ibu bapa, guru atau saudara. Jika anda dalam bahaya sekarang, hubungi nombor kecemasan tempatan anda.
+376	Tutup
+377	Terangkan: “Batasan ialah had yang anda tetapkan untuk melindungi masa, perasaan dan barang anda.”
+378	Reka Hoodie Ignite yang Seterusnya
+379	Seorang pelajar
+380	Forgelings
+381	Para pembina Ignite.
+382	Candlelings
+383	Mereka yang penuh rasa ingin tahu di Ignite.
+384	Lanternlings
+385	Mereka yang menyatukan orang ramai.
+386	Lencana Butang Bersemangat
+387	Nota Lekat Pendapat Hangat
+388	Pelekat Sol Setia
+389	Pin Emas Sol
+390	Rantai Kunci Sol ke Mana-mana
+391	Perhiasan gantung Sol akrilik jernih
+392	Pen Dakwat Membara
+393	Bekas Pensel Kotak Mancis
+394	Buku Nota Soalan Membara
+395	Teman Setia Sol
+396	Beg Tote Pembawa Obor
+397	Guru
+398	Di tempat kedua, hampir sama popular:¦Produktiviti, Pengurusan Masa & Organisasi
+399	Dari Januari {1}, {2}
+400	Statistik Musim Panas {1}
+401	Penyelidikan Sains
+402	Austin Zhao, ahli pasukan Ignite
+403	Elaine Che, ahli pasukan Ignite
+404	Michael Zhao, ahli pasukan Ignite
+405	Ivan Satsuta, ahli pasukan Ignite
+406	Julie Ye, ahli pasukan Ignite
+407	Vivaan Gupta, ahli pasukan Ignite
+408	Edwin Wu, ahli pasukan Ignite
+409	Achyut Karthikeyan, ahli pasukan Ignite
+410	Emma Zhou, ahli pasukan Ignite
+411	David He, ahli pasukan Ignite
+412	Lawati Doorstop Education (dibuka dalam tab baharu)
+413	Lawati Quadron (dibuka dalam tab baharu)
+414	Logo Quadron
+415	Lawati Innovate Education (dibuka dalam tab baharu)
+416	Logo Innovate Education
+417	Tahap¦Ember
+418	Tahap¦Flare
+419	Tahap¦Solaris
+420	Tahap¦Cobalt
+421	Tahap¦Nova
+422	Tatal¦atau gunakan ↑ / ↓¦untuk meneroka tahap tajaan.
+423	Impak tajaan Nova
+424	Termometer tajaan
+425	Tahap Ember, ${1}–${2}
+426	Tahap Flare, ${1}–${2}
+427	Tahap Solaris, ${1}–${2}
+428	Tahap Cobalt, ${1}–${2}
+429	Tahap Nova, ${1}+
+430	Tutup arahan navigasi tajaan
+431	Dinding Penyokong
+432	{1} Embers
+433	Derma¦${1}
+434	Tatal¦atau gunakan ↑ / ↓¦untuk meneroka tahap derma.
+435	Derma ${1}, Tahap Ember
+436	Derma ${1}, Tahap Flare
+437	Derma ${1}, Tahap Solaris
+438	Derma ${1}, Tahap Cobalt
+439	Impak derma Nova
+440	Derma ${1}, Tahap Nova
+441	Termometer derma
+442	Tahap Ember, ${1}
+443	Tahap Flare, ${1}
+444	Tahap Solaris, ${1}
+445	Tahap Cobalt, ${1}
+446	Tahap Nova, ${1}
+447	Tutup arahan navigasi derma
+448	${1} memberikan {2} Embers
+449	Ember
+450	Flare
+451	Solaris
+452	Cobalt
+453	Nova
+454	Lain-lain
+455	Ralat {1}
+456	Tahap tajaan
+457	Kembali ke Tahap Flare
+458	Seterusnya, Tahap Cobalt
+459	Kembali ke Tahap Ember
+460	Seterusnya, Tahap Solaris
+461	Kembali ke Tahap Solaris
+462	Seterusnya, Tahap Nova
+463	Kembali ke Tahap Cobalt
+464	Tahap derma

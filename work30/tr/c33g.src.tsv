@@ -1,0 +1,280 @@
+11854	Choose KPIs that connect to an objective
+11855	A¦key performance indicator (KPI)¦is a measure that helps track progress toward an objective. Begin with the decision or question, then choose the smallest set of useful measures. If the goal is qualified bookings, relevant KPIs might include completed bookings, cost per completed booking, and the share of bookings the team can serve. Impressions might be useful context, but they are not a substitute for completed bookings.
+11856	A¦baseline¦is a previous or starting value used for comparison. A¦target¦is an intended result. Use them only when they are real and defined. Do not make up a baseline or target so a chart looks finished. If there is no reliable comparison yet, show the current result and say that it is the first measurement.
+11857	Write down the metric definitions
+11858	For each KPI, record what event is counted, its numerator and denominator, the source, the date range, timezone, attribution window, and any exclusions. If the number comes from a survey or estimate, label it. If some data are missing, show that rather than treating missing entries as zeros. A report also needs to say whether it counts all visitors or only unique visitors.
+11859	Use equivalent time periods when comparing weeks or months. A holiday week, price change, tracking update, or new traffic source can change the numbers. Note those changes so someone reading the chart does not assume the periods were identical.
+11860	Pick a visual that fits the question
+11861	A line chart is often useful for a trend over time. Bars help compare categories or versions. A table can be better when exact values matter. Label the axes and units, include the date range, and use captions when the chart needs context. Bar charts usually need a zero baseline; cropping the axis can make a small difference look huge.
+11862	Do not rely on color alone to distinguish a series. Use direct labels or patterns where helpful, check contrast, and make the chart understandable in grayscale. Avoid decorative 3D effects. Be careful with dual-axis charts: two lines moving together on different scales can look connected even when the evidence does not show a relationship.
+11863	Read a funnel as a place to investigate
+11864	A funnel shows counts as people move through steps, such as impressions, clicks, landing-page visits, form starts, and completed requests. Add the rate from one stage to the next, but label how you calculated it. The counts help show where a drop-off appears. They do not automatically explain why it happened.
+11865	If impressions stay similar but clicks drop, you might check whether the audience or creative changed. If clicks stay similar but completed forms fall, inspect the page, device mix, load time, form errors, and traffic quality. Those are possible places to look, not confirmed causes. Verify that the tracking is working before recommending a redesign.
+11866	Write a report people can act on
+11867	A useful report says what happened, what evidence supports it, what remains uncertain, and what action you recommend. For example: “Completed requests fell from 24 to 17 this week. The form completion rate also declined on mobile, and the form changed on Tuesday. I recommend checking for mobile errors before changing the ad.” That statement gives the reader a next step without pretending that the cause is settled.
+11868	Separate description from causation. “Requests fell after the page update” describes timing. “The update caused the decline” is a stronger claim and needs stronger evidence. Include sample sizes and missing data, and note if tracking changed. A screenshot of a chart without metric definitions is hard for anyone else to check.
+11869	Try it: make a one-page dashboard
+11870	Use the fictional campaign from lesson 5.2. Create three KPIs that connect to the campaign objective, a small funnel with counts and stage rates, a source note, and one recommendation. Add the date range and define what counts as a conversion. Include one caveat about the data. Ask a friend or family member what decision the dashboard supports. If they cannot tell, remove extra metrics or rewrite the labels.
+11871	A chart shows more clicks this week but does not show the date range, click definition, or campaign changes. Can you conclude that the creative improved? No. You need consistent definitions and context, and possibly a fair comparison, before making that claim.
+11872	A dashboard starts with a decision
+11873	Define the decision
+11874	Choose one main KPI
+11875	Show the trend or funnel
+11876	Write the next action
+11877	Clicks hold steady while form submissions fall. What should the dashboard help you investigate?
+11878	Show form starts and completions by device and check whether tracking or a form change explains the drop.
+11879	5.4 · Growth Marketing
+11880	Growth is a learning loop, not a bag of tricks
+11881	Visual guide · Choose a growth experiment
+11882	Acquisition¦Test a clearer landing-page message with new visitors.
+11883	Retention¦Ask returning customers what makes the service useful again.
+11884	Try it:¦Write one hypothesis, one measure and a stopping rule.
+11885	By the end of this lesson, you should be able to¦turn evidence into a testable growth idea, choose a sensible experiment, and tell the difference between attracting a customer and keeping one. Plan for about 25 minutes of reading and 30 minutes for the practice.
+11886	Growth marketing looks at the whole customer journey: acquisition (how people find you), activation (whether they reach a first useful moment), retention (whether they return or stay), referral (whether they recommend you), and revenue (whether the service can support itself). These stages are connected. More advertising can bring more visitors, but it cannot repair a confusing sign-up, a late delivery, or a product that does not solve the problem. If people arrive and leave, the useful question is where their experience stops working.
+11887	Start with a real signal
+11888	A growth idea should begin with something you observed: a support question, interview, drop-off in a measured journey, or repeated customer behavior. Separate evidence from your explanation of it. “Nine of twelve people asked when the repair estimate would be ready” is evidence. “They will book if we add a progress bar” is a hypothesis to test. The first is a record of what happened; the second is a possible explanation and solution.
+11889	Write the hypothesis in a way that could prove you wrong:¦Because [specific evidence], we believe [change] for [audience] will improve [one primary outcome], while keeping [guardrail] within an acceptable range.¦For example: “Because several interviewees said they hesitate to request a repair before seeing the likely price, showing a clearly labeled example estimate may increase completed, qualified requests without increasing confusion about the final cost.” The guardrail matters: a change that increases clicks but also creates misleading expectations is not a good result.
+11890	Design a fair test
+11891	Before launching, decide what counts as success. Define the audience, the exact event you will count, the comparison, the length of the test, and what else you will watch. If you change the headline, price, page layout, and audience all at once, you will not know which change mattered. When the audience and traffic allow it, randomly show different versions to comparable people. If a randomized test is not practical, you can still learn through interviews, a small prototype, or a clearly described before-and-after comparison—but be honest about the limits.
+11892	Choose one primary metric tied to the goal. Add guardrails such as refunds, complaints, unsubscribes, support requests, or time to serve each customer. A metric can improve while the experience gets worse. For example, a more alarming headline might increase form starts but also bring in people who expected something the service cannot provide. Track both outcomes before deciding.
+11893	Set a decision rule before you see the results. Decide what size of improvement would be useful, what evidence you need, and when you will stop. A result that is too small to matter may not be worth the cost of building the change. A tiny sample can swing sharply by chance, so do not treat a handful of responses as proof. Statistical significance, when you can calculate it, still does not tell you whether the change is worthwhile, fair, or affordable. If the result is unclear, call it inconclusive and plan a better test rather than claiming a win.
+11894	Look beyond the first click
+11895	Retention means customers continue using a service or maintain a relationship over a defined period. Always state what “retained” means and which period you are measuring. A weekly study group might count someone who returns the following week; a seasonal service may need a longer window. A cohort groups people who share a starting point, such as the month they signed up. Comparing cohorts can reveal whether newer customers have a different experience, but first check for changes in price, audience, season, or tracking.
+11896	Referrals can help when people are satisfied and the invitation is relevant. A clear referral offer should explain any reward and its conditions; it should not pressure customers to invite friends or hide incentives. A growth loop is a repeated process where one customer’s use can help another person discover or benefit from the service. For instance, a shared project might naturally invite a teammate. That is a possibility to investigate, not proof that every customer will invite someone. Measure whether the loop actually happens and whether the invited person receives real value.
+11897	Prioritize without pretending to predict
+11898	When a team has more ideas than time, compare each idea’s possible impact, confidence in the evidence, effort, and risk. A simple score can help a group explain its choices, but it is not a forecast. A cheap interview that resolves a major uncertainty may be more useful than a large campaign built on an untested assumption. Write down whose needs might be missed, what could go wrong, and what you would do if the result is negative.
+11899	Try it: choose your first experiment
+11900	Use the fictional campaign from lesson 5.2. Write two growth hypotheses: one about helping people reach a first useful moment and one about keeping them engaged. For each, name the evidence, audience, change, primary metric, and guardrail. Rank the two by impact, confidence, effort, and risk, explaining your rating in a sentence. Then design the first test: describe the comparison, the event you will count, how long you will run it, and the decision rule. Finish with three possible outcomes—promising, disappointing, and inconclusive—and say what the team should do after each.
+11901	An email subject line increases opens, but fewer people complete the sign-up form and more unsubscribe. Was the experiment a success? Not based on opens alone. Look at the intended outcome and the guardrails together, then investigate whether the email made a promise the sign-up page did not fulfill.
+11902	Build a growth experiment
+11903	Find a bottleneck
+11904	Write a testable hypothesis
+11905	Choose a metric and guardrail
+11906	Decide from results
+11907	You want to show example prices. Pick a metric and guardrail.
+11908	Measure qualified estimate requests and watch for increased confusion or complaints about fees.
+11909	5.5 · Marketing Optimization
+11910	Improve the system without chasing noise
+11911	Visual guide · Run a fair optimization test
+11912	1 · Hypothesis¦A clearer headline may help¦→
+11913	2 · Test¦Compare two versions¦→
+11914	3 · Measure¦Use the same conversion definition¦→
+11915	4 · Decide¦Review uncertainty and limits
+11916	Try it:¦What would you keep constant when testing a headline?
+11917	By the end of this lesson, you should be able to¦investigate a performance change, make a responsible budget recommendation, and record what the evidence can and cannot tell you. Plan for about 25 minutes to read and 30 minutes for the simulation.
+11918	Optimization means improving a system toward a clear goal. It does not mean changing something every time a number moves. Before reacting to a lower conversion rate, ask whether the data are being collected the same way, whether the audience or time period changed, and whether the customer experience changed. A tracking error can look like a marketing failure. A seasonal shift can look like a sudden creative problem. The first job is to check what actually happened.
+11919	Find the bottleneck before prescribing a fix
+11920	Work through the problem in order. First, verify that the event and denominator are defined consistently. Then find the stage of the journey where the biggest meaningful change appears. Compare useful segments, such as mobile and desktop, only when you have a reason and enough information to avoid misleading conclusions. Finally, inspect the experience itself. A mobile sign-up decline after a page update is a reason to try the form on a phone, not immediate proof that the audience is wrong.
+11921	Write down several explanations before choosing one. Suppose clicks are steady but completed requests fall. Possible explanations include a broken form, a confusing price, slower page loading, a change in traffic quality, or a measurement issue. These are hypotheses, not conclusions. Check the simplest evidence first: test the form, review event logs, and compare the same device and source across the periods. A good recommendation matches the strength of the evidence. “Check the mobile form today” may be justified; “rebuild the whole campaign” may not be.
+11922	Allocate budget with trade-offs in mind
+11923	When comparing channels, do not look only at average cost from the past. A channel that performed well with a small budget may become less efficient as spending increases or the available audience gets saturated. Consider the marginal result: what extra qualified outcome might the next amount of spending produce? Also ask whether the team can serve the people it attracts. A cheap lead that never responds or cannot be helped is not automatically a bargain.
+11924	For a classroom budget decision, use fictional figures and state your assumptions. Give each channel a purpose, define the outcome, and reserve a modest amount for learning if uncertainty matters. Agree on a review date and a stop rule before the money is spent. For example, the team might pause a test if tracking breaks, complaints rise beyond a set level, or the service reaches capacity. A stop rule protects both the budget and the people receiving the campaign. It is not a guarantee that the test will work.
+11925	Use customer data with care
+11926	Collect only information needed for a clear purpose. Limit who can access it, avoid putting private details into class presentations, and delete or anonymize records when they are no longer needed. A dashboard that combines names, locations, and small groups can still identify someone even if the names are removed. Use aggregate examples in student work and do not collect sensitive information just because a tool makes it possible. Before using real tracking or advertising, check current official requirements and get appropriate guidance.
+11927	Keep an improvement log
+11928	For each change, record the problem, evidence, hypothesis, change made, result, limitation, and next action. Include tests that did not work. That record helps a team avoid repeating the same idea and makes it easier to learn from an unexpected result. Do not select only favorable dates or quietly remove disappointing results. If a measurement was faulty, explain what failed and why the data cannot be compared. Clear notes make a project more useful to the next person who picks it up.
+11929	Try it: diagnose before you spend
+11930	A fictional campaign’s reported cost per request doubles the week a tracking update is made. Draft three possible explanations, then write the first verification step for each. Which one would you check first, and why? Next, imagine the mobile form has a confirmed error. Recommend an action for the next day, then a separate action for the next month. Name one guardrail and one fact you still need before moving more budget. Your response should show the difference between an immediate fix, a longer-term test, and an assumption.
+11931	Clicks increased, but qualified requests stayed flat and support complaints rose. Should the team increase spending because the ad is getting attention? No. Review the quality of the requests and the complaints, verify tracking, and investigate the customer experience before scaling. Attention is only useful when it helps the right people reach a good outcome.
+11932	Diagnose before changing spend
+11933	Verify tracking
+11934	Find the changed stage
+11935	Inspect the user experience
+11936	Test a targeted fix
+11937	Mobile requests fell after a new form went live. What should you do before adjusting targeting?
+11938	Try submitting on a phone and verify the event fires. A form or tracking defect may explain the drop.
+11939	Case study · Fictional SaaS campaign
+11940	Fictional SaaS campaign: choose what to test next
+11941	All figures below are fictional and created for practice.¦A small scheduling software team wants to bring in qualified trial users. “Qualified” means a person fits the intended small-business audience and completes the basic setup. The team has a limited budget, and its staff can support only a certain number of new trials each week. Your task is not to find one magic channel. It is to read the data, make a careful recommendation, and name what you still need to learn. Allow about 45 minutes.
+11942	The table shows one short campaign period. The platform counted impressions and clicks; the team separately recorded trials and qualified trials. Before comparing channels, make sure everyone agrees on what “trial” and “qualified” mean and that the same date range and attribution rules were used.
+11943	Channel
+11944	Spend
+11945	Clicks
+11946	Trials
+11947	Qualified trials
+11948	Social
+11949	Newsletter
+11950	Read the numbers in context
+11951	Start with click-through rate (clicks divided by impressions), then click-to-trial conversion (trials divided by clicks), cost per trial (spend divided by trials), and cost per qualified trial (spend divided by qualified trials). Search has a 4% click-through rate, 10% click-to-trial conversion, $5 per trial, and $10 per qualified trial. Social has a 2% click-through rate, 6% conversion, about $4.17 per trial, and about $16.67 per qualified trial. The newsletter has a 3% click-through rate, 15% conversion, about $4.44 per trial, and about $6.67 per qualified trial.
+11952	Those calculations answer different questions. Social produced the most clicks and trials, but it also had the highest cost per qualified trial in this snapshot. The newsletter had the lowest cost per qualified trial, but it spent only $200. We do not know whether a larger newsletter placement would reach the same kind of readers or keep the same performance. Search appears to bring more qualified trials per dollar than social in this period, but a single period is not a reliable prediction by itself. The figures also say nothing yet about who stays, pays, or needs expensive support.
+11953	Make a recommendation you can defend
+11954	Write a short recommendation for the next two weeks. State the objective, what you would keep, pause, or test, and why. One reasonable approach is to protect the channels that appear to bring qualified users, place a small cap on an expanded newsletter test, and investigate why social produces many trials but fewer qualified ones. Another recommendation could be defensible if it explains the trade-offs and uses a clear stop rule. Avoid moving the whole budget based on one short snapshot.
+11955	Propose one experiment. For example, compare a more specific social message with the current message while holding the audience and landing page steady. Define the audience, the one change, the primary metric, a guardrail, and the length of the test. If you test a bigger newsletter placement, state that the audience and placement have changed; the old cost per qualified trial is not a promise about the new one. Decide in advance what result would justify keeping the change and what you will do if the result is too small to interpret.
+11956	Ask what is missing
+11957	Before calling any channel profitable, ask how the team defines qualification, whether the channels use the same attribution window, what happens after a trial, how many people convert to paying customers, and whether staff can support additional users. Also ask whether refunds, cancellations, or support requests differ by channel. A campaign that brings in many poorly matched trials may cost more to serve than it earns. A campaign with fewer users may be more valuable if those users reach a real outcome and remain satisfied.
+11958	Write your decision memo
+11959	In one page, include your calculations, recommendation, experiment plan, one risk, and two missing facts you would request from the team. Separate what the table shows from what you infer. For example, “newsletter cost per qualified trial is lowest in this snapshot” is a calculation; “the newsletter is the best channel” is a broader claim that needs more evidence. Finish with a sentence describing what you would change if new evidence contradicted your recommendation.
+11960	Activity · Campaign analytics simulator
+11961	Build and stress-test a simple campaign model
+11962	Use fictional numbers only.¦This exercise is a spreadsheet simulation, not a forecast for a real campaign. Allow about 40 minutes. The goal is to make assumptions visible, link the calculations correctly, and notice how uncertain inputs affect a recommendation.
+11963	Create four input cells: budget ($500), cost per thousand impressions ($10 CPM), click-through rate (2%), and click-to-conversion rate (5%). Enter percentages as decimals in formulas (2% = 0.02). Give each input a label and a clear unit. Then create output rows for estimated impressions, clicks, conversions, cost per click, and cost per conversion.
+11964	Set up the formulas
+11965	Estimated impressions = budget ÷ CPM × 1,000. Estimated clicks = impressions × click-through rate. Estimated conversions = clicks × click-to-conversion rate. Cost per click = budget ÷ clicks. Cost per conversion = budget ÷ conversions. With the starting assumptions, the sheet should show 50,000 impressions, 1,000 clicks, 50 conversions, $0.50 per click, and $10 per conversion. If a denominator is zero, show “not available” instead of an error or a made-up value.
+11966	Use cell references so that changing an assumption updates the outputs. Avoid typing the same input number into several formulas; that makes the sheet harder to check and easier to break. Add a note beside each formula explaining what it represents. If you work with a partner, ask them to trace one output back to its input cells without your help.
+11967	Run three scenarios
+11968	First, lower the click-through rate from 2% to 1% while keeping the other assumptions fixed. Then restore 2% and lower the click-to-conversion rate from 5% to 2%. Finally, create a third scenario where both rates change. Record impressions, clicks, conversions, and cost per conversion for each. Explain which assumption changed the result most and why. Notice that lowering the click-through rate changes the estimated number of visits, while lowering the conversion rate changes how many visits become outcomes. In this simplified model, both can affect cost per conversion, but neither explains why the rate might change in real life.
+11969	Check the limits of the model
+11970	The simulation assumes that CPM, click-through rate, and conversion rate stay constant as spending changes. Real audiences can become saturated; placements can vary; people do not behave like identical units; and attribution may be incomplete. The model does not prove that an advertisement caused a conversion. It also ignores refunds, customer quality, service costs, and whether the team can handle the demand. Label the sheet “Educational simulation—not a campaign forecast” so a reader does not mistake tidy formulas for certainty.
+11971	Turn your sheet into a short explanation
+11972	Write a short paragraph with your baseline result, the scenario that changed most, one recommendation, and two limitations. Do not say “we will get 50 customers.” Say “under these assumptions, the sheet estimates 50 conversions.” That small wording change matters: one describes a model output; the other sounds like a promise.
+11973	Your spreadsheet predicts twice as many conversions when the budget doubles. Does that mean the campaign will actually deliver twice as many? No. The model holds performance rates constant, but real costs, audience size, and conversion behavior can change as spending grows. Explain that limitation in the report.
+11974	Activity · Optimize a budget allocation
+11975	Make a budget plan that can change with new evidence
+11976	Fictional classroom exercise only.¦Allow about 35 minutes. You have $1,000 to allocate across search, social, and newsletter placements using the case-study data. Your goal is qualified trial users, not the biggest click count. Historical costs are a starting point for discussion, not a promise about what the next campaign will deliver.
+11977	Make a first draft
+11978	Choose an initial split and leave a small reserve for learning or unexpected costs. For each channel, write the amount, the reason it deserves that amount, and the main uncertainty. Using the snapshot’s historical cost per qualified trial, you can calculate an illustrative estimate: planned spend divided by that cost. Label every estimate as conditional: “If the past average repeated, this spend would correspond to…” Never write it as a guaranteed number of customers.
+11979	Before committing the full amount, check whether the team can support the trials, whether “qualified” is defined consistently, and whether results are comparable across placements. If you do not know, list it as a question rather than quietly assuming the answer.
+11980	Stress-test the plan
+11981	Now change two assumptions: newsletter cost per qualified trial rises by 50%, and social trial quality improves by 25%. Recalculate the illustrative outcomes. Explain whether you would change your allocation. You may keep your original plan if you explain why the evidence still supports it; changing numbers automatically is not the point. The point is to see whether your decision depends on an assumption that could easily be wrong.
+11982	Set a review rule
+11983	Choose an outcome to monitor, such as cost per qualified trial, and one guardrail, such as support capacity or complaint rate. Pick a review date and write what would cause you to pause, continue, or run another test. A reasonable rule might pause a channel if tracking stops working, the audience is clearly mismatched, or costs exceed a pre-agreed ceiling after enough comparable results have accumulated. The rule should be specific enough that a teammate could apply it without guessing.
+11984	Peer review
+11985	Ask a friend or family member to identify the riskiest assumption in your plan. They might point out that newsletter inventory changes at higher spend, that the social audience was not well qualified, or that the team has not tracked what happens after a trial. Revise your plan so the first step gathers evidence about that uncertainty before the full budget is committed.
+11986	Write a short rationale for yourself
+11987	Include your allocation, calculations, assumptions, stress-test result, review rule, and one question you would ask the team before launch. Finish by separating your strongest fact from your weakest inference. A useful budget plan is clear about why it might be wrong and what evidence would change it.
+11988	Resources and Week 5 Review
+11989	Week 5 toolkit: measure, test, and explain
+11990	Keep the tools from this week together: a metric dictionary, formula sheet, funnel dashboard, experiment log, and budget scenarios. When a number appears in a report, a reader should be able to see where it came from, what it counts, and what it leaves out. A spreadsheet is useful because its formulas can be inspected; platform documentation is useful for checking what the platform calls a click or conversion.
+11991	Key terms
+11992	Click-through rate (CTR)
+11993	Clicks divided by impressions. It describes how often an impression led to a click under the chosen platform definition. It does not tell you whether the click came from the right audience.
+11994	Customer acquisition cost (CAC)
+11995	Relevant acquisition costs divided by the number of customers acquired over a defined period and basis. State which costs and customers you include; do not confuse trial users with paying customers.
+11996	Lifetime value (LTV)
+11997	An estimate of the value of a customer relationship over time. It depends on assumptions about retention, revenue, and costs. Treat it as an estimate, not a guaranteed amount.
+11998	A group of people who share a starting event or period, such as the month they began a trial. Cohorts can help compare experiences, provided you account for other changes between groups.
+11999	Guardrail
+12000	A measure watched alongside the primary outcome to catch harm or unwanted trade-offs, such as complaints, unsubscribes, refunds, or staff workload.
+12001	Before you share a chart
+12002	Check the title, date range, units, source, denominator, and metric definition. Make sure missing data are visible and that the scale does not exaggerate a small difference. If people can be identified from a small group, combine or remove the detail before sharing. Write one sentence about what you cannot conclude from the chart.
+12003	Week 5 wrap-up
+12004	This week’s main idea is that a metric is only useful when it helps answer a real question. Choose a few measures tied to the objective, examine the customer journey, and investigate unusual changes before assigning a cause. Use experiments to reduce uncertainty; use guardrails to notice trade-offs; and keep both successful and unsuccessful results in your log. A descriptive chart can show that two things changed together, but it does not by itself prove that one caused the other.
+12005	For your review, submit a short performance report that separates observed results, calculations, simulated scenarios, hypotheses, and recommendations. Include the decision you think the evidence supports, one uncertainty, and what you would check next. Make sure a friend or family member can follow your reasoning without needing to guess what your metrics mean.
+12006	Study the results of the made-up software company campaign in the Week 5 case study, then recommend what to try next.
+12007	Make these things:
+12008	A spreadsheet.¦Copy in the numbers from the case study and use formulas we can see.
+12009	A list of what each number means.
+12010	These results for each channel:¦click-through rate (CTR), the share of clicks that became trials, cost per click (CPC), cost per trial, and cost per qualified trial.
+12011	A one-page dashboard.¦Charts with clear labels, units, and dates.
+12012	A 700 to 1,000 word explanation.¦What the numbers say, and what they can't tell you.
+12013	A plan for spending $1,000.¦Split it between channels and keep some for testing. Then show two "what if" versions, for example if clicks cost 20% more.
+12014	One idea to test.¦What you think will happen and how you would check.
+12015	Limits.¦Any privacy or data problems to keep in mind.
+12016	Use the case study numbers exactly, and label them as made up.
+12017	Don't make up sales, repeat customers, or customer lifetime value (LTV).
+12018	Explain why you can't work out return on ad spend (ROAS) or return on investment (ROI) from this data. Some of the money information is missing.
+12019	If a formula divides by zero, write "not available," not 0.
+12020	Check that your channel amounts add up to the total.
+12021	Math and definitions (30 points):¦correct formulas and units
+12022	Dashboard (20 points):¦easy to read and helps someone decide
+12023	Explanation (20 points):¦focuses on qualified trials and is honest about what is uncertain
+12024	Budget and test (20 points):¦adds up, has two "what if" versions, and a test with a guardrail
+12025	Showing your work (10 points):¦we can follow your numbers, and you note privacy limits
+12026	This quiz checks the main ideas from Week 5.
+12027	A person sees an ad three times. Which statement can be true?
+12028	Three distinct people necessarily
+12029	One impression and three purchases
+12030	Reach always equals impressions
+12031	Three impressions and one reached person under the reporting definition
+12032	Impressions count displays; reach estimates distinct exposed people or accounts.
+12033	Correct. Impressions count displays; reach estimates distinct exposed people or accounts.
+12034	Review the explanation: Impressions count displays; reach estimates distinct exposed people or accounts.
+12035	A campaign has 600 clicks from 30,000 impressions. What is CTR?
+12036	Correct. 600 / 30,000 × 100 = 2%.
+12037	Review the explanation: 600 / 30,000 × 100 = 2%.
+12038	There are 30 conversions from 600 clicks. What is click-to-conversion rate?
+12039	30 / 600 × 100 = 5%; the denominator must be labeled.
+12040	Correct. 30 / 600 × 100 = 5%; the denominator must be labeled.
+12041	Review the explanation: 30 / 600 × 100 = 5%; the denominator must be labeled.
+12042	Media spend is $300 and clicks are 600. What is CPC?
+12043	CPC = media spend / clicks = 300 / 600 = $0.50.
+12044	Correct. CPC = media spend / clicks = 300 / 600 = $0.50.
+12045	Review the explanation: CPC = media spend / clicks = 300 / 600 = $0.50.
+12046	Spend is $300 and 30 new customers are acquired. What is media-only acquisition cost?
+12047	300 / 30 = $10. Full CAC may include other relevant sales and marketing costs.
+12048	Correct. 300 / 30 = $10. Full CAC may include other relevant sales and marketing costs.
+12049	Review the explanation: 300 / 30 = $10. Full CAC may include other relevant sales and marketing costs.
+12050	Attributed revenue is $1,200 and ad spend is $300. What is ROAS?
+12051	60% ROI automatically
+12052	400 dollars of profit
+12053	ROAS = attributed revenue / ad spend = 4. It does not account for product margins or all costs.
+12054	Correct. ROAS = attributed revenue / ad spend = 4. It does not account for product margins or all costs.
+12055	Review the explanation: ROAS = attributed revenue / ad spend = 4. It does not account for product margins or all costs.
+12056	Contribution before media is $480 and media spend is $300. Under the stated incremental teaching assumption, media ROI is what?
+12057	Net contribution after media is $180; 180 / 300 × 100 = 60%. Other costs and attribution assumptions still matter.
+12058	Correct. Net contribution after media is $180; 180 / 300 × 100 = 60%. Other costs and attribution assumptions still matter.
+12059	Review the explanation: Net contribution after media is $180; 180 / 300 × 100 = 60%. Other costs and attribution assumptions still matter.
+12060	A campaign has zero clicks. How should CPC be reported?
+12061	Undefined or not calculable, with the reason
+12062	Zero
+12063	Infinite profit
+12064	One dollar
+12065	Division by zero is undefined; reporting zero would falsely imply free clicks.
+12066	Correct. Division by zero is undefined; reporting zero would falsely imply free clicks.
+12067	Review the explanation: Division by zero is undefined; reporting zero would falsely imply free clicks.
+12068	Which dashboard KPI best fits a goal of qualified trial acquisition?
+12069	Logo impressions alone
+12070	All comments regardless of meaning
+12071	Number of internal meetings
+12072	Cost per qualified trial
+12073	The KPI should reflect the actual objective and qualification definition.
+12074	Correct. The KPI should reflect the actual objective and qualification definition.
+12075	Review the explanation: The KPI should reflect the actual objective and qualification definition.
+12076	Which chart best shows a weekly trend?
+12077	A 3D bar with hidden units
+12078	A random icon grid
+12079	A clearly labeled line chart
+12080	An unlabeled decorative pie
+12081	Lines can show ordered time trends when axes, intervals and units are clear.
+12082	Correct. Lines can show ordered time trends when axes, intervals and units are clear.
+12083	Review the explanation: Lines can show ordered time trends when axes, intervals and units are clear.
+12084	Mobile conversions fall after a tracking update. What should happen first?
+12085	Remove the disappointing dates
+12086	Verify event definitions and reproduce the task before assigning cause
+12087	Immediately double spend
+12088	Declare the audience uninterested
+12089	Measurement changes and user experience errors can mimic demand changes.
+12090	Correct. Measurement changes and user experience errors can mimic demand changes.
+12091	Review the explanation: Measurement changes and user experience errors can mimic demand changes.
+12092	Which growth hypothesis is testable?
+12093	Showing an estimate example may improve qualified requests without increasing fee confusion
+12094	A better brand will grow somehow
+12095	Everyone will like the new color
+12096	Growth is guaranteed
+12097	A testable hypothesis names the change, audience, outcome, evidence and guardrail.
+12098	Correct. A testable hypothesis names the change, audience, outcome, evidence and guardrail.
+12099	Review the explanation: A testable hypothesis names the change, audience, outcome, evidence and guardrail.
+12100	What does a retention cohort help compare?
+12101	Unrelated totals without a common basis
+12102	Only logo preferences
+12103	Guaranteed lifetime value
+12104	Customers with a shared starting period or event
+12105	Cohorts improve like-for-like comparison of behavior over time.
+12106	Correct. Cohorts improve like-for-like comparison of behavior over time.
+12107	Review the explanation: Cohorts improve like-for-like comparison of behavior over time.
+12108	Newsletter cost per qualified trial was $6.67. What can be assumed about doubling spend?
+12109	Cost must fall to zero
+12110	Profit is proven
+12111	Nothing guarantees the same marginal cost or twice the outcomes
+12112	Qualified trials must double
+12113	Historical averages may change with saturation, audience mix and capacity.
+12114	Correct. Historical averages may change with saturation, audience mix and capacity.
+12115	Review the explanation: Historical averages may change with saturation, audience mix and capacity.
+12116	What is a responsible student analytics practice?
+12117	Treat tiny groups as anonymous automatically
+12118	Use necessary aggregate or fictional data and state limitations
+12119	Publish private participant records
+12120	Collect identifiers just in case
+12121	Data minimization, access control and awareness of reidentification risk support responsible use.
+12122	Correct. Data minimization, access control and awareness of reidentification risk support responsible use.
+12123	Review the explanation: Data minimization, access control and awareness of reidentification risk support responsible use.
+12124	Use this Quizlet to review Week 5's content.
+12125	Build and present a complete brand launch project. Refine your strategy, create a coherent campaign, define measurement, and explain decisions with evidence. Includes a startup launch case, consistency review, launch decision exercise, and final checklist.
+12126	6.1 · Developing the Brand
+12127	Resolve the strategy before launch
+12128	Visual guide · Trace the brand strategy
+12129	1 · Evidence¦Customers value predictable pickup¦→
+12130	2 · Audience¦Students between classes¦→
+12131	3 · Promise¦Lunch ready near class¦→
+12132	4 · Identity¦Clear language and timing
+12133	Try it:¦Link one identity choice to evidence from your own project.

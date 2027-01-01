@@ -1,0 +1,436 @@
+455	Erro {1}
+456	Níveis de patrocínio
+457	Voltar ao nível Flare
+458	Próximo: nível Cobalt
+459	Voltar ao nível Ember
+460	Próximo: nível Solaris
+461	Voltar ao nível Solaris
+462	Próximo: nível Nova
+463	Voltar ao nível Cobalt
+464	Níveis de doação
+465	Descubra formas de lidar com o estresse do dia a dia e de se recuperar quando algo dá errado. Pratique com situações inventadas, sem contar histórias pessoais.
+466	Duração
+467	Cinco semanas
+468	Situação
+469	Por¦Emma Zhou
+470	Aprenda a dizer com o que você se sente bem e a respeitar os limites dos outros. Pratique fazer amigos, entender sinais sociais e lidar com a pressão dos colegas.
+471	Seis semanas, {1} a {2} horas por semana
+472	Por¦Nikhil Tadepalli
+473	Aprender
+474	Jogar
+475	Praticar
+476	Terminar
+477	Próximo:¦Jogar
+478	(feito)
+479	Próximo:¦Praticar
+480	Próximo:¦Terminar
+481	Arrume tempo para os estudos e para o que você gosta de fazer. Experimente formas de planejar sua semana, manter o foco e parar de deixar tudo para depois.
+482	Por¦Shivmanas Kamarsu
+483	Isso! Um passo pequeno com dia marcado é muito mais fácil de começar do que um projeto gigante.
+484	Saiba o que planejar antes que uma emergência aconteça. Conheça a segurança em casa, os primeiros socorros básicos e formas de se preparar para um desastre.
+485	Por¦Alliyah Battad (Lyra)
+486	Saiba com o que tomar cuidado na internet, de mensagens suspeitas a posts enganosos. Crie hábitos para proteger suas contas e conferir o que você lê.
+487	Por¦Akshay Kolluru
+488	Decisões sobre dinheiro aparecem todo dia. Aprenda como funcionam gastar, economizar e trocar, e como isso se liga à economia em geral.
+489	Necessidades
+490	Desejos
+491	Tirar {1} moedas de Necessidades
+492	Colocar {1} moedas em Necessidades
+493	Tirar {1} moedas de Desejos
+494	Colocar {1} moedas em Desejos
+495	Tirar {1} moedas da Poupança
+496	Colocar {1} moedas na Poupança
+497	Você não precisa ter todo o seu futuro planejado. Conheça diferentes carreiras e descubra formas de seguir seus interesses.
+498	Dê a uma ideia uma aparência e uma voz. Junte palavras, cores e layouts para criar designs que as pessoas entendam e lembrem.
+499	Pesquisar um público
+500	Por¦Dhruv Agarwal
+501	Por¦Rashell Gutierrez Meza
+502	Aprenda o dia a dia de uma pequena empresa: planejar tarefas, manter registros e saber o que entra e o que sai.
+503	Por¦Benjamin Oluwadamilare Oluyemi
+504	Sinta-se mais à vontade para falar na frente dos outros. Treine passar sua mensagem, ouvir bem e responder a perguntas.
+505	Por¦Anisa Doshi Chandra
+506	Aprenda como os mercados funcionam, o que é risco e como as pessoas investem ao longo do tempo. Pratique só com dinheiro de mentira.
+507	Por¦Marcus Chan
+508	Faça seu próprio jogo no Scratch. Dê vida aos personagens, crie regras e descubra o que consertar quando algo dá errado.
+509	Dar vida aos personagens
+510	Por¦Jake Hu
+511	Veja o que a IA consegue fazer, onde ela erra e como usá-la com cuidado. Aprenda sobre privacidade, viés e conteúdos que parecem reais, mas não são.
+512	Seis semanas
+513	Por¦Kevin Liu
+514	Transforme esboços simples em designs {1}D no Onshape. Depois monte algo com peças que funcionam juntas, teste e ajuste quando o plano mudar.
+515	Por¦Imoleayo Babatunde
+516	Por¦Achyut Karthikeyan
+517	Por¦Ridwanullah Ashiru
+518	Escreva seus primeiros programas em Python e entenda como o código funciona. Divida um problema em passos que um computador consiga seguir.
+519	Loops (repetições)
+520	Por¦Yuenching Shao
+521	Por¦Daniel Yeh
+522	Crie histórias que as pessoas consigam acompanhar, da primeira ideia à edição final. Experimente contá-las com palavras, imagens e sons.
+523	Pegue uma ideia para ajudar sua comunidade e descubra como colocá-la em prática. Escolha um objetivo, planeje os passos e veja do que você precisa.
+524	Ajude um grupo a trabalhar bem junto, mesmo quando as pessoas discordam. Pratique dividir responsabilidades, ouvir os outros e achar um caminho justo.
+525	Conheça como funcionam sua comunidade e seu governo. Observe problemas locais, pense em possíveis soluções e descubra formas de se manifestar.
+526	Por¦Kireeti Kotha
+527	Siga uma pergunta e veja aonde as evidências levam. Planeje uma investigação, entenda os dados e explique o que você descobriu.
+528	Por¦Daniya Shivapur
+529	Descubra como as coisas se movem, por que a gravidade importa e o que a luz nos conta sobre o espaço. Ligue a física do dia a dia às estrelas e galáxias.
+530	Oito semanas
+531	Por¦Michelle Thomatis
+532	Não é preciso ter experiência com física ou astronomia nem saber matemática avançada.
+533	Ignite Education
+534	Equipe
+535	Cancelar inscrição
+536	Página
+537	Pergunta
+538	{1} resultados
+539	{1} resultado
+540	Visão geral do programa
+541	Visão geral dos recursos
+542	Fazer o quiz
+543	Refazer o quiz
+544	Continuar sua tentativa
+545	Pré-visualizar o quiz
+546	Pergunta¦{1}
+547	Pergunta {1}
+548	Ainda não respondida
+549	Resposta salva
+550	Resposta incompleta
+551	Vale {1}
+552	Pontos de um total de {1}
+553	Nota {1} de {2}
+554	Correto
+555	Incorreto
+556	Parcialmente correto
+557	Marcar pergunta
+558	Desmarcar pergunta
+559	Navegação do quiz
+560	Finalizar tentativa ...
+561	Próxima página
+562	Página anterior
+563	Resumo da tentativa
+564	Enviar tudo e finalizar
+565	Enviar todas as respostas e finalizar?
+566	Depois de enviar suas respostas, você não vai poder mudá-las.
+567	Voltar à tentativa
+568	Finalizar revisão
+569	Revisão
+570	Estado
+571	Finalizado
+572	Em andamento
+573	Início
+574	Duração
+575	Pontos
+576	Feedback
+577	A resposta correta é:
+578	As respostas corretas são:
+579	Sua resposta está correta.
+580	Sua resposta está incorreta.
+581	Sua resposta está parcialmente correta.
+582	Escolha uma:
+583	Escolha uma ou mais:
+584	Resposta:
+585	Resposta
+586	Verdadeiro
+587	Falso
+588	Selecione uma resposta.
+589	Responda a todas as partes da pergunta.
+590	Nota mais alta: {1} / {2}.
+591	Sua nota final neste quiz é {1}/{2}.
+592	Tentativas permitidas: {1}
+593	Tempo limite: {1} min
+594	Para passar: {1}
+595	Tempo restante
+596	Adicionar entrega
+597	Editar entrega
+598	Remover entrega
+599	Situação da entrega
+600	Situação da avaliação
+601	Tempo restante
+602	Última modificação
+603	Comentários da entrega
+604	Nada foi entregue ainda
+605	Nenhuma tentativa
+606	Enviado para avaliação
+607	Sem nota
+608	Avaliado
+609	Avaliado em
+610	Avaliado por
+611	Rascunho (não enviado)
+612	Enviar tarefa
+613	Texto online
+614	Envio de arquivos
+615	Tamanho máximo do arquivo: {1} MB, número máximo de arquivos: {2}
+616	Você pode arrastar e soltar arquivos aqui para adicioná-los.
+617	Adicionar...
+618	Escolher um arquivo...
+619	Solte os arquivos aqui
+620	Confirmar entrega
+621	Tem certeza de que quer enviar seu trabalho para avaliação? Você não vai poder fazer mais mudanças.
+622	Nota atual
+623	Comentários do feedback
+624	Marcar como feito
+625	A fazer
+626	A fazer:
+627	Receber uma nota
+628	Fazer uma entrega
+629	Receber nota para passar
+630	Publicar no fórum: {1}
+631	Ir até o fim da atividade
+632	Responder
+633	Publicar no fórum
+634	Adicionar tópico de discussão
+635	Assunto
+636	Mensagem
+637	Anexo
+638	Buscar mensagens
+639	Abrir
+640	Algo deu errado
+641	Tentar de novo
+642	Você está inscrito no curso.
+643	Editar {1}
+644	Boas-vindas, {1}
+645	Marcos que contam: {1}
+646	Nível {1}
+647	+{1} XP normal
+648	Copa Campfire · {1}
+649	Empate: {1}
+650	Fogueiras de {1}
+651	Emblema Campfire de {1}
+652	{1} semanas
+653	{1} cursos
+654	Chega em {1}
+655	Sequência de {1} semanas
+656	{1} Ember
+657	Emblema de {1}
+658	{1} Embers cada
+659	{1} de {2} feitas
+660	{1} a fazer
+661	{1} atividades
+662	Quantos: {1}
+663	Um a menos: {1}
+664	Um a mais: {1}
+665	Página {1} de {2}
+666	Participe até {1}
+667	Vote até {1}
+668	Abre em {1}
+669	Terminou em {1}
+670	Votar em {1}
+671	Inscrição {1}
+672	Próximo: {1}
+673	Passo {1} de {2}
+674	Passo {1}: {2}
+675	Passo {1}: {2} (feito)
+676	{1} para avaliar
+677	{1} para avaliar
+678	O Sol avaliou {1}.
+679	{1} denunciou:
+680	{1} respondeu a "{2}"
+681	Enquete da semana: {1}
+682	Entregue em {1}
+683	Escrito em {1}
+684	Prévia: {1}
+685	Bum! +{1} Embers
+686	{1} semanas
+687	Painel lateral
+688	Loja
+689	Mais
+690	Você não tem notificações
+691	Ver tudo
+692	Há {1} conversas não lidas
+693	AT
+694	Calendário
+695	Arquivos particulares
+696	Relatórios
+697	Entre em um Campfire para ter seu próprio link de convite. Traga um amigo e vocês dois ganham Embers.
+698	Quem você vai representar?
+699	Tem uma ideia que quer testar, mesmo sem saber ainda como ela funciona? Os Forgelings são quem constrói o Ignite. Eles encaram desafios, fazem testes e se ajudam a deixar a próxima versão melhor.
+700	Entrar nos Forgelings
+701	Você já pesquisou uma pergunta e acabou lendo sobre mais cinco? Os Candlelings são as mentes curiosas do Ignite. Eles trocam descobertas, exploram ideias juntos e abrem espaço para quem quer pensar em voz alta.
+702	Entrar nos Candlelings
+703	É você quem chama a pessoa que não sabe onde sentar? Os Lanternlings unem as pessoas. Eles puxam conversa, torcem uns pelos outros e fazem ser mais fácil tentar algo novo com um amigo.
+704	Entrar nos Lanternlings
+705	Anterior: Lanternlings
+706	Próximo: Candlelings
+707	Tem certeza?
+708	Você pode mudar de equipe depois.
+709	Voltar
+710	Falar com o suporte do site
+711	Resumo da retenção de dados
+712	Mensagens
+713	Contatos
+714	Mensagens selecionadas:
+715	Buscar pessoas e mensagens
+716	Contatos¦{1}
+717	Há {1} pedidos de contato pendentes
+718	Configurações
+719	Pedidos¦{1}
+720	Nenhum contato
+721	Nenhum pedido de contato
+722	Pedido de contato enviado
+723	Espaço pessoal
+724	Salve rascunhos de mensagens, links, notas etc. para ver depois.
+725	Não é possível enviar mensagens
+726	Você não tem permissão para enviar mensagens nesta conversa
+727	Excluir para mim e para todos
+728	Bloquear
+729	Remover
+730	Adicionar
+731	Enviar pedido de contato
+732	Aceitar e adicionar aos contatos
+733	Recusar
+734	OK
+735	Favoritas
+736	total de conversas
+737	Há conversas não lidas
+738	Nenhuma conversa favorita
+739	Grupo
+740	Nenhuma conversa em grupo
+741	Particular
+742	Nenhuma conversa particular
+743	Fora dos contatos
+744	Carregar mais
+745	Mensagens
+746	Nenhum resultado
+747	Privacidade
+748	Você pode limitar quem pode mandar mensagens para você
+749	Aceitar mensagens de:
+750	Só dos meus contatos
+751	Dos meus contatos e de qualquer pessoa dos meus cursos
+752	Preferências de notificação
+753	Geral
+754	Usar Enter para enviar
+755	Excluir mensagens selecionadas
+756	Você bloqueou este usuário.
+757	Desbloquear usuário
+758	ignite
+759	Mostrar janela de notificações, sem novas notificações
+760	Janela de notificações
+761	Abrir ou fechar o painel de mensagens
+762	Nível {1}. {2} de {3} XP normal para o nível {4}
+763	{1} de {2} XP normal para o nível {3}
+764	Menu do usuário
+765	Usuário
+766	Fechar painel
+767	Ver as Lareiras
+768	Cancelar seleção de mensagens
+769	Fazer busca
+770	Escreva uma mensagem...
+771	Recentes
+772	Carinhas e emoções
+773	Pessoas e corpo
+774	Animais e natureza
+775	Comida e bebida
+776	Viagem e lugares
+777	Objetos
+778	Símbolos
+779	Bandeiras
+780	Abrir ou fechar emojis
+781	Modo de edição
+782	Blocos
+783	Pular Calendário
+784	Lista de cursos
+785	Novo evento
+786	◀︎¦novembro
+787	janeiro¦▶︎
+788	Segunda-feira
+789	Seg
+790	Sexta-feira
+791	Sex
+792	Domingo
+793	Dom
+794	Nenhum evento, terça-feira, {1} de dezembro
+795	Nenhum evento, quarta-feira, {1} de dezembro
+796	Nenhum evento, quinta-feira, {1} de dezembro
+797	Nenhum evento, sexta-feira, {1} de dezembro
+798	Nenhum evento, sábado, {1} de dezembro
+799	Nenhum evento, domingo, {1} de dezembro
+800	Nenhum evento, segunda-feira, {1} de dezembro
+801	Calendário completo¦Importar ou exportar calendários
+802	Pular Itens acessados recentemente
+803	Itens acessados recentemente
+804	Abrir painel de blocos
+805	O Sol está aqui para ajudar
+806	O Sol é a IA que ajuda você em todos os cursos. Abra um curso e selecione qualquer palavra: o Sol explica ou traduz.
+807	Faça o tour de um minuto
+808	Blocos de conteúdo principal
+809	Pular Visão geral dos cursos
+810	Visão geral dos cursos
+811	Você não está inscrito em nenhum curso.
+812	Quando você se inscrever em um curso, ele vai aparecer aqui.
+813	Pular Linha do tempo
+814	Linha do tempo
+815	Próximos {1} dias
+816	Tudo
+817	Atrasadas
+818	Prazo
+819	Próximos {1} meses
+820	Ordenar por data
+821	Ordenar por curso
+822	Buscar por tipo ou nome da atividade
+823	Limpar busca
+824	Nenhuma atividade pendente
+825	Nenhum curso em andamento
+826	Mostrar mais cursos
+827	Fechar painel de blocos
+828	Mês anterior: novembro
+829	Próximo mês: janeiro
+830	Próximos {1} dias: filtrar linha do tempo por data
+831	Filtrar linha do tempo por data
+832	Opção de filtro: Tudo
+833	Opção de filtro: Atrasadas
+834	Opção de filtro: Próximos {1} dias
+835	Opção de filtro: Próximos {1} meses
+836	Ordenar por data: ordenar itens da linha do tempo
+837	Ordenar itens da linha do tempo
+838	Opção: ordenar por data
+839	Opção: ordenar por curso
+840	Categoria
+841	Estruturas de competências
+842	Nenhum curso corresponde a esses filtros. Tente escolher Tudo.
+843	Autoinscrição
+844	Escolha sua Lareira.
+845	O que acende sua faísca?
+846	Escolha um Campfire para apoiar enquanto aprende. Quando uma atividade rende {1} XP normal, você fica com todos os {2} e sua equipe ganha {3} XP de equipe para a Copa deste mês.
+847	Todas as Lareiras têm o mesmo acesso aos cursos elegíveis. Seu progresso é seu.
+848	Escolher depois
+849	Ir para Meus cursos
+850	Ocultar janela de notificações
+851	Troque seus Embers por produtos de verdade do Ignite, como adesivos, canetas e um Sol de pelúcia, e nós mandamos pelo correio. Você ganha Embers com as bombas e com a posição da sua equipe na Copa Campfire de cada mês.
+852	Embers guardados
+853	Gravetos
+854	Faltam {1}
+855	Um broche redondo do Sol, creme e brilhante. Coloque na mochila para todo mundo saber que você faz parte do Ignite!
+856	Notas adesivas creme com o Sol no cantinho. Use para lembretes, listas de tarefas ou rabiscos.
+857	Um adesivo recortado do Sol com borda branca. Cole no laptop, na garrafa de água, no caderno, onde quiser.
+858	Chama
+859	Um pin de esmalte duro com linhas douradas brilhantes em volta de cada camada da chama do Sol.
+860	Um pingente do Sol em acrílico transparente com fecho giratório dourado. Prenda nas chaves ou na bolsa e mostre a todos que você é mais legal que a escola.
+861	Uma caneta retrátil âmbar com apoio creme e um pequeno pingente do Sol balançando no clipe. Com esta caneta você vai tirar {1} em todas as provas (sem garantia).
+862	Labareda
+863	Um caderno creme de couro sintético com o logotipo do Ignite e um elástico laranja. Para anotações de aula, planos de projetos e todas as suas perguntas ardentes.
+864	Um Sol de pelúcia macio, do tamanho da palma da mão, com olhos bordados e uma correntinha prateada de bolinhas. Leve-o para todo lado.
+865	Fogueira
+866	Uma sacola de lona creme com alças laranja e o logotipo completo do Ignite. Leve na mão ou no ombro. Esta você conquistou.
+867	Embers guardados para Gravetos
+868	Embers guardados para Chama
+869	Embers guardados para Labareda
+870	Embers guardados para Fogueira
+871	Voltar a página ao padrão
+872	Personalize seu Sol
+873	Perfil do usuário
+874	Seu nível
+875	{1} XP no total
+876	{1} XP para o nível {2}
+877	Gaste na Loja
+878	Nenhum Campfire ainda
+879	Escolha uma equipe para apoiar
+880	Coleção de emblemas
+881	Emblemas do mês
+882	Ainda não conquistado
+883	Emblemas Campfire
+884	Dados do usuário
+885	Editar perfil
+886	{1}¦(Visível para outros participantes do curso)
+887	Fuso horário
+888	Escola de teste
+889	Pai ou mãe
+890	Trilha de navegação

@@ -1,0 +1,216 @@
+1121	Mã Hearth cố định
+1122	Tên đầy đủ
+1123	Màu nhấn
+1124	Biểu tượng
+1125	Đang hoạt động
+1126	Dùng mã màu hex sáu ký tự, như #{1}. Màu phải có độ tương phản ít nhất {2} so với màu trắng. Tư cách thành viên luôn được thể hiện bằng cả chữ lẫn hình.
+1127	Chọn một màu #RRGGBB có độ tương phản ít nhất {1} so với màu trắng.
+1128	Trang chủ Ignite của bạn
+1129	Tìm điều thú vị tiếp theo
+1130	Khóa học của bạn
+1131	Bắt đầu
+1132	Bắt đầu với Ignite
+1133	Các bước bắt đầu
+1134	Vài lựa chọn nhanh sẽ giúp bạn tìm một kỹ năng thực tế để thử. Bạn có thể bỏ qua bây giờ, tiếp tục sau, hoặc đổi sở thích bất cứ lúc nào.
+1135	Chọn tối đa ba mục, hoặc chỉ chọn “Mình vẫn đang tìm hiểu”. Các lựa chọn này không ghi danh bạn vào khóa học nào.
+1136	Mình vẫn đang tìm hiểu.
+1137	Chọn tối đa ba sở thích, hoặc chỉ chọn “Mình vẫn đang tìm hiểu”.
+1138	Chưa đặt mục tiêu
+1139	Tạm bỏ qua
+1140	Chọn lộ trình bắt đầu sau
+1141	Hiện chưa có lộ trình bắt đầu nào phù hợp với bạn. Hãy khám phá danh mục khóa học hoặc cập nhật sở thích. Quyền vào các khóa học của bạn không thay đổi.
+1142	Mở hoạt động
+1143	Mở khóa học
+1144	Xem các cách ghi danh
+1145	Các lựa chọn của bạn đã được lưu. Hãy bắt đầu học khi bạn sẵn sàng. Việc vào Hearth hay có huy hiệu không bao giờ cản bước tiếp theo của bạn.
+1146	Hiện chưa có thử thách khởi đầu cho bạn. Quản trị viên cần thiết lập một hoạt động đủ điều kiện có quy tắc hoàn thành. Bây giờ bạn có thể dùng lộ trình bắt đầu hiện có hoặc khám phá danh mục khóa học.
+1147	Bắt đầu thử thách đầu tiên
+1148	Đến trang chủ Ignite
+1149	Sửa sở thích của tôi
+1150	Lưu sở thích của tôi
+1151	Trợ giúp và hướng dẫn giao diện
+1152	Lời mời vào Hearth của bạn
+1153	Hearth là một cộng đồng học tập, nơi bạn được động viên và thấy mình thuộc về. Mọi Hearth đều được vào các môn học đủ điều kiện như nhau. Sở thích, khóa học, huy hiệu và tiến độ vẫn là của riêng bạn. Bạn có thể chọn một Hearth bây giờ hoặc để sau.
+1154	Gặp gỡ các Hearth
+1155	Lời mời vào Hearth của bạn hiện chưa có, hoặc bạn đã có Hearth rồi. Cứ tiếp tục học và ghé trang chủ Ignite bất cứ khi nào bạn muốn.
+1156	Khi nào mời người học vào Hearth
+1157	Thử thách khởi đầu và kết quả gợi ý (JSON)
+1158	Làm quen với Ignite
+1159	Phần Bắt đầu lưu lại từng bước. Dùng Quay lại để xem lại, Tạm bỏ qua để rời đi, hoặc Sửa sở thích của tôi ở trang chủ Ignite để đổi lựa chọn sau này.
+1160	Lời mời vào Hearth sẽ hiện trên trang chủ Ignite khi có. Nếu bấm Chọn sau, bạn vẫn học bình thường và có một link để quay lại.
+1161	Lộ trình bắt đầu đó không còn nữa. Hãy chọn một lộ trình khác hoặc tiếp tục đến danh mục khóa học.
+1162	Hãy chọn một Hearth đang hoạt động. Có thể Hearth đó đã thay đổi từ lúc trang này mở ra.
+1163	Lựa chọn Hearth của bạn đã được lưu. Cứ học theo nhịp của riêng bạn.
+1164	Trang Hearth của bạn
+1165	Hình linh vật đang chờ duyệt
+1166	Tên ngắn
+1167	Lời mời theo tính cách
+1168	Linh vật có sẵn đã duyệt
+1169	Chỉ dùng hình PNG, JPEG hoặc WebP đã được duyệt, tối đa {1} MB và {2} × {3} pixel. Hình tải lên sẽ thay cho hình có sẵn; xóa hình tải lên để dùng lại hình có sẵn. Sol phải luôn nhỏ gọn và hoàn toàn không có miệng, mắt giữ nguyên và tay chân ngắn tũn. Không có mũi, lông mày, ngón tay, tay chân dài hay nét mặt bị thay đổi. Dùng bốn phiên bản Sol hay các bạn đồng hành riêng vẫn chưa được quyết định.
+1170	Dùng một hình PNG, JPEG hoặc WebP hợp lệ, tối đa {1} MB và {2} × {3} pixel.
+1171	Phần mô tả và phần tính cách chỉ được dài tối đa {1} ký tự.
+1172	Xem lại các bộ nhận diện Hearth được đề xuất
+1173	Thử thách chung của Hearth
+1174	Tạo một kỳ thử thách
+1175	Ngừng kích hoạt
+1176	Kỳ đã bắt đầu — Cấu hình đã khóa
+1177	Tên thử thách
+1178	Dùng ngày giờ hợp lệ, rõ ràng theo dạng YYYY-MM-DD HH:MM và một múi giờ IANA. Tránh các giờ bị lặp hoặc không tồn tại khi đổi giờ mùa hè.
+1179	Nhập các dòng không trùng nhau theo dạng course-module ID:complete hoặc course-module ID:pass.
+1180	Không lưu được thử thách. Hãy kiểm tra cài đặt hoàn thành, mốc đầu và cuối kỳ, phần trùng thời gian, chỉ tiêu và các ID hoạt động đã liệt kê.
+1181	Cách trình bày huy hiệu Campfire (JSON)
+1182	Huy hiệu nổi bật
+1183	Huy hiệu muốn trưng bày
+1184	Chọn tối đa ba huy hiệu, hoặc bỏ chọn hết để không trưng bày huy hiệu nào. Dùng Ctrl (Windows) hoặc Command (Mac) với các phím mũi tên và phím cách để chọn nhiều mục. Chỉ lưu được những huy hiệu còn dùng được mà bạn đang có.
+1185	Chọn tối đa ba huy hiệu khác nhau, còn dùng được mà bạn đang có. Một huy hiệu có thể đã không còn dùng được; hãy tải lại trang này để xem các lựa chọn hiện tại.
+1186	Chưa có huy hiệu nào bạn đã đạt được để trưng bày. Các khóa học vẫn mở trong lúc bạn xây bộ sưu tập.
+1187	Tiếp tục khóa học này
+1188	Quay lại Campfire
+1189	Bạn chưa dùng được món sưu tầm này. Hãy quay lại Campfire để xem bộ sưu tập hiện tại của bạn.
+1190	Bảng điều khiển của người học Ignite
+1191	Tiếp theo
+1192	Mở khóa học và các yêu cầu
+1193	Không xem được tiến độ vì khóa học này không có hoạt động nào theo dõi việc hoàn thành.
+1194	Không xem được tiến độ vì vai trò của bạn trong khóa học này không được theo dõi như người học.
+1195	Tính năng theo dõi hoàn thành đang tắt. Không xem được tiến độ; bạn vẫn có thể mở các hoạt động hiện có.
+1196	Hoạt động tiếp theo chưa mở. Hãy mở khóa học để xem các yêu cầu. Các hoạt động sau đó không được dùng để bỏ qua bước này.
+1197	Đã tính
+1198	Chưa tính
+1199	Nhiệm vụ
+1200	Phần trình bày không bao giờ làm thay đổi điểm, lượt làm bài, việc hoàn thành hay huy hiệu gốc. Hãy gắn với các hoạt động có sẵn trong khóa học này, có bật tính năng hoàn thành gốc. Không thể sửa phần gắn hoạt động sau khi lưu; hãy ngừng kích hoạt một nhiệm vụ để thay phần gắn đó. Giữ đáp án và nhận xét của bài đánh giá trong hoạt động gốc, nơi áp dụng các quy tắc công bố và xem lại. Chỉ nhập hướng dẫn giảng dạy chung ở đây, không nhập đáp án cần giữ kín.
+1201	Bước này chưa mở. Hãy mở khóa học để xem các yêu cầu.
+1202	Hoàn thành theo các quy tắc đã đặt cho hoạt động
+1203	Chưa hoàn thành
+1204	Đã có nhận xét kèm điểm
+1205	Đã nộp — đang chờ nhận xét
+1206	Bản nháp — chưa nộp
+1207	Cấu hình huy hiệu gốc của khóa học
+1208	Không theo dõi được việc hoàn thành cho hoạt động hoặc vai trò người học này. Bài đã lưu của bạn vẫn còn nguyên; bạn vẫn dùng được các trang của khóa học như thường.
+1209	XP thường cho mỗi hoạt động đủ điều kiện
+1210	XP thường cho mỗi hoạt động không có điểm
+1211	XP tối đa mỗi tháng từ bài đọc
+1212	XP thường cho mỗi cấp
+1213	Kết quả đã thay đổi từ lúc phần xem lại này được mở. Hãy tải lại trang chỉnh sửa để xem bảng xếp hạng mới nhất.
+1214	cho đến XP đội đầu tiên
+1215	cho đến khi có một đội trên {1}
+1216	Vào một trong ba đội, và các hoạt động bạn hoàn thành sẽ giúp thắp lửa cho đội.
+1217	Dành cho ai
+1218	Chủ đề
+1219	Xem khóa học
+1220	Ngòi nổ hằng tháng và Embers
+1221	Độ dài ngòi nổ hằng tháng (XP)
+1222	XP đội từ bom lớn (XP)
+1223	Chưa có chuỗi nào
+1224	Đạt một bài trắc nghiệm trước hết Chủ Nhật để giữ chuỗi
+1225	Đạt một bài trắc nghiệm tuần này để bắt đầu một chuỗi
+1226	Vàng
+1227	Ember đã để dành
+1228	Bạn có đủ cho món này!
+1229	Bạn có đủ cho một trong những món này!
+1230	Xem Ignite như người học
+1231	Đặt tài khoản của chính bạn vào vị trí của người học, rồi mở Campfire hoặc Trang chủ để xem họ thấy gì. Thao tác này thật sự đổi Campfire của tài khoản bạn; không ảnh hưởng đến tài khoản của ai khác. XP bạn đã kiếm được vẫn thuộc về đội mà bạn đã kiếm cho.
+1232	Tài khoản của bạn chưa có Campfire, nên Campfire hiện phần chọn đội.
+1233	Đang mở:
+1234	Hearth đang tắt trong cài đặt Ignite, nên không có Campfire nào để đổi.
+1235	Ngòi nổ trên Trang chủ
+1236	Giả vờ tài khoản của bạn đã kiếm được một ít XP trong tháng này và xem ngòi nổ cháy trên Trang chủ. Đây chỉ là giả lập, chỉ mình bạn thấy, cho đến khi bạn đăng xuất: không lưu XP, không đổi điểm của đội nào và không ai khác nhìn thấy. Cửa hàng sẽ hiện số Embers mà chừng đó XP mang lại.
+1237	Cháy từ
+1238	đến
+1239	XP
+1240	Chạy thử trên Trang chủ
+1241	Quay lại XP thật của tôi
+1242	Ngòi nổ hằng tháng đang tắt trong cài đặt Ignite.
+1243	Lộ trình khóa học trên Trang chủ
+1244	Đã hoàn thành khóa học
+1245	Mở lần cuối
+1246	Bắt đầu
+1247	Mở bài học
+1248	Học tiếp
+1249	Xem lại khóa học
+1250	Bạn đang ở đây
+1251	Bạn đã ở đây
+1252	{1} hoạt động
+1253	Chưa có gì ở đây
+1254	Chưa mở
+1255	Tia lửa đầu tiên của bạn bắt đầu từ đây
+1256	Thêm khóa học đầu tiên
+1257	Chưa biết bắt đầu từ đâu? Hãy khám phá các khóa học và tìm điều khiến bạn tò mò.
+1258	Campfire của bạn
+1259	Chưa có huy hiệu Campfire nào.
+1260	Sửa khóa học
+1261	Điểm:
+1262	Chưa có điểm
+1263	Chứng nhận
+1264	Nhận chứng nhận
+1265	Bạn có thể nhận chứng nhận khi mọi hoạt động đã xong và đã được chấm, với điểm cuối khóa từ {1}% trở lên.
+1266	Chứng nhận hoàn thành
+1267	Đổi quà ở Cửa hàng
+1268	Gói quà nhỏ nhất ở Cửa hàng
+1269	Số ngày giữa các gói quà
+1270	Đơn hàng ở Cửa hàng
+1271	Bao nhiêu?
+1272	Chọn các phần thưởng, rồi đổi tất cả cùng một lúc.
+1273	Số này nhiều hơn số Embers bạn để dành. Hãy bỏ bớt món nào đó ra.
+1274	Bạn có thể xếp gói tiếp theo khi gói này đã được gửi đi.
+1275	Bạn đang giả lập XP ở trang xem như người học, nên chưa đổi quà được cho đến khi bạn quay lại XP thật.
+1276	Vui lòng điền vào ô này.
+1277	Phụ huynh hoặc người giám hộ cần đánh dấu vào ô này.
+1278	Nhân viên: {1} gói quà đang chờ gửi đi
+1279	Đã đánh dấu là đã gửi. Địa chỉ đã được xóa.
+1280	Đã hủy. Người học đã được trả lại Embers và địa chỉ đã được xóa.
+1281	Tài khoản đã xóa
+1282	Thi đấu với bạn bè trong các cuộc thi của Ignite để giành danh hiệu Người cầm đuốc mà khoe nhé.
+1283	Các cuộc thi đang mở
+1284	Hiện chưa có cuộc thi nào. Bạn quay lại sau nhé!
+1285	Cuộc thi trước
+1286	Cuộc thi tiếp
+1287	Cuộc thi đã qua
+1288	Bỏ phiếu
+1289	Đang mở
+1290	Bạn đã tham gia!
+1291	Bạn đã bỏ phiếu!
+1292	Gửi phiếu
+1293	Xem phiếu của tôi
+1294	Xem cuộc thi
+1295	Hiện thêm
+1296	Thu gọn
+1297	Ghim cuộc thi mới
+1298	Mở một cuộc bỏ phiếu
+1299	Sửa cuộc thi
+1300	Cuộc thi của bạn đã lên bảng.
+1301	Đã lưu cuộc thi.
+1302	Cuộc thi này đã có người thắng, nên không thể thay đổi nữa.
+1303	Không mở được ảnh này. Hãy thử ảnh JPG hoặc PNG.
+1304	Chọn một số từ {1} đến {2}.
+1305	Chọn một ngày chưa qua.
+1306	Sảnh Lửa Danh Vọng
+1307	Đây là những người và tác phẩm từng thắng các cuộc thi.
+1308	Chưa có Người cầm đuốc nào. Người đầu tiên có thể là bạn!
+1309	Người cầm đuốc
+1310	Một Người cầm đuốc bí mật
+1311	Một người thắng bí mật
+1312	Chọn người thắng
+1313	Đổi người thắng
+1314	Chưa ai gửi bài dự thi cho cuộc thi này.
+1315	Trao thứ hạng
+1316	Học viên này chưa trả lời có cho câu hỏi về truyền thông, nên bức tường sẽ không hiện tên hay bài của bạn ấy.
+1317	Bài dự thi này không có ảnh hay chữ, nên bức tường sẽ hiện Sol thay vào đó.
+1318	Bạn có một phiếu và không đổi được, nên hãy chọn kỹ nhé.
+1319	Các bài dự thi đã có đủ! Chọn bài bạn thích nhất nhé.
+1320	Các bài dự thi đã có đủ! Phần bỏ phiếu sẽ mở khi đội ngũ của chúng tôi xem xong các bài.
+1321	Đã hết giờ bỏ phiếu. Sắp công bố người thắng!
+1322	Sắp mở bỏ phiếu
+1323	Sắp có người thắng
+1324	Bài dự thi của bạn
+1325	Phiếu của bạn
+1326	Đã ghi nhận phiếu của bạn!
+1327	Bạn đã bỏ phiếu trong cuộc thi này rồi.
+1328	Hiện mục này chưa mở bỏ phiếu.
+1329	Bài dự thi đã được đưa lên để bỏ phiếu.
+1330	Bài dự thi đã được gỡ xuống, và các phiếu của bài đã bị xóa.
+1331	Trang khóa học gọn gàng
+1332	Bước cuối
+1333	Quay lại khóa học
+1334	Đọc xem cần làm gì, rồi thêm link hoặc tệp của bạn.
+1335	Đọc xem cần làm gì, rồi viết câu trả lời của bạn.
+1336	Đọc xem cần làm gì, rồi thêm tệp của bạn.
