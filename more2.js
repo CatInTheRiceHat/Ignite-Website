@@ -1,11 +1,11 @@
 /* ignite-more-languages: adds course languages and newer sentences to the Hub without changing its translate.js.
-   Data: files tnew-N.js, <language>-hub-N.json, <language>-c<course>-N.json and ov-1.json attached to page 1130. Delete this block to undo. */
+   Data: files tnew-N.js, <language>-hub-N.json, <language>-c<course>-N.json and ov-N.json attached to page 1130. Delete this block to undo. */
 (function () {
   var N = '2', B = '/pluginfile.php/8701/mod_page/content/0/', COURSES = '1 11 16 22 25 31 33';
   var NEW = [];
   var is = {}; NEW.forEach(function (l) { is[l[0]] = 1; });
   var real = window.fetch, extra = null, on = false;
-  function more() { return extra || (extra = real.call(window, B + 'ov-1.json').then(function (r) { return r.json(); }).catch(function () { return {}; })); }
+  function more() { return extra || (extra = real.call(window, B + 'ov-' + N + '.json').then(function (r) { return r.json(); }).catch(function () { return {}; })); }
   window.fetch = function (u) {
     var t = typeof u === 'string' ? u : '', m = on && /^(?:courses\/(\d+)\/)?([a-z]+)\.json$/.exec(t);
     if (m) return real.call(window, is[m[2]] ? B + m[2] + (m[1] ? '-c' + m[1] : '-hub') + '-' + N + '.json' : '/ignite-assets/translate/' + t);
