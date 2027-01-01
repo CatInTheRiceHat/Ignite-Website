@@ -419,3 +419,16 @@ body.ignite-gs [data-region="grading-actions-form"] [name="savechanges"], body.i
     body.ignite-gs [data-region="grading-navigation"] { gap: .75rem; padding: .75rem 0; }
     body.ignite-gs [data-region="user-selector"] .alignment { justify-content: center; margin: 0 auto; }
 }
+
+/* Code typed in Markdown (three backticks and a language) looks like the dark boxes already in the Python course. Moodle's own
+   Code highlighter filter finds the words to color. On paper it stays Moodle's light box, because browsers leave backgrounds out. */
+@media screen {
+  body pre[class*="language-"] { margin: 0 0 1rem; padding: 16px; overflow-x: auto; border: 1px solid #45474e; border-radius: 8px; background: #2b2d31; color: #e5e7eb; font: 14px/1.6 monospace; white-space: pre; tab-size: 4; text-shadow: none; }
+  body pre[class*="language-"] code { padding: 0; background: none; color: inherit; font: inherit; white-space: inherit; text-shadow: none; }
+  body pre[class*="language-"] .prism-token { background: none; color: inherit; }
+  body pre[class*="language-"] .prism-token.prism-comment { color: #aeb4c0; }
+  body pre[class*="language-"] .prism-token.prism-string { color: #9ed69e; }
+  body pre[class*="language-"] .prism-token:is(.prism-keyword, .prism-boolean) { color: #c6a5e8; }
+  body pre[class*="language-"] .prism-token:is(.prism-number, .prism-class-name) { color: #f5c18b; }
+  body pre[class*="language-"] .prism-token:is(.prism-function, .prism-builtin) { color: #bbc8ff; }
+}
