@@ -1,0 +1,10 @@
+Group M (slidesa, slidesc, slidesd), pa: small doubts, none changes an answer.
+Names: Ari ਐਰੀ, Cam ਕੈਮ, Raj ਰਾਜ, Tim ਟਿਮ, Tony ਟੋਨੀ, Jayden ਜੇਡਨ, Mr. Okafor ਮਿਸਟਰ ਓਕਾਫੋਰ (honorific plural).
+14366: the "net" wordplay does not work in Punjabi, so it is explained instead.
+14647: SMART words match the c16b quiz wording.
+15545: example roles may not match the Role Bank wording in the docs parts.
+15590: the forming/storming rhyme keeps the English terms.
+15988-16133 and later: course name in file titles is ਰਿਸ਼ਤੇ (Relationships), as in the hub.
+16183: "When ___" is given as ਜਦੋਂ ਤੂੰ ___, matching the full boundary statement.
+16478: Punjabi question words sit inside the sentence, so "start with" is given as "contain".
+16706-16747: telling = ਮਦਦ ਲਈ ਦੱਸਣਾ, tattling = ਐਵੇਂ ਸ਼ਿਕਾਇਤ ਲਾਉਣਾ.

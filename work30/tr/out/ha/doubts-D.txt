@@ -1,0 +1,8 @@
+6795: English numbers do not fit together (predicted 40 in a 30-minute period, error +10, took 60). Kept as written.
+6810-6811: English example is garbled (disruption of 4 minutes, then 5 + 4; "Of these 5 minutes"). Numbers kept, repeated 5 dropped.
+6697: garbled graph example (50%, 20 and 14, 6). Kept as written.
+6976: English says Monday's estimate was 4 LESS than observed, but the table shows estimated 30, observed 26. Translated to match the table.
+6978: "12 and 6 mins - with and without preparation" is reversed against the table. Translated to match the table.
+7156, 7219, 7266: stray DOI piece "38002-1)" left out.
+7158: "when you last successfully used something" taken as "the last time by which you can use it".
+7216: "available well before then" taken as "available only well before then".

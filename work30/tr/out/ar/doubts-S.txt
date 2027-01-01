@@ -1,0 +1,6 @@
+- "red flag" for scams = علامة التحذير, as in the live Economics documents; the glossary's العلامة الحمراء is the friendship-course term.
+- "Good" (a thing you buy) = سلعة, as in the live Economics lessons; the glossary line "Good (economics...) = جيدة" is the wrong sense (it means "fine/well").
+- Arrows "→" in right-to-left sentences are written "←", as in the live documents (slidesa 14206, 14216, 14580; slidesb 14898, 15115).
+- slidesa 13909 is a lone "A", copied as is.
+- "Two hours / 2 attempts" are written as Arabic dual words (14035, 14853, 15004), so the check lists them as number differences.
+- slidesb 15255 is cut off in the English ("Has someone ever given"); the full sentence is 15256.

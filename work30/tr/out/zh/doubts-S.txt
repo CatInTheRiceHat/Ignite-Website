@@ -1,0 +1,4 @@
+Glossary words/zh.tsv: "Good (economics...)" = 好 is wrong; used 商品 (as in live lesson titles). "Challenge (optional)" = 短处 fits only teammate cards; "OPTIONAL CHALLENGE" = 可选挑战.
+Matched to the live economics lessons: revenue 营业收入, wage 工资, salary 薪水, flexible 弹性, Save-Spend-Share 储蓄–消费–分享.
+"1 million" = 100 万, "3 million" = 300 万, "$1.16 million" = $116 万 (15073), as in the live quiz.
+15255: the English breaks off mid-sentence; 15256 is the full version.

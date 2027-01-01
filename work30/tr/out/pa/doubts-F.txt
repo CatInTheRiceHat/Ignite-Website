@@ -1,0 +1,12 @@
+8202: "stopped adhering to" read as the place where the reader lost the thread.
+8209: duplicated, garbled example merged into one clear one.
+8281, 8479: "calendar graph" read as rescheduling the graph check.
+8323: English contradicts itself (four blocks: two happened, one replaced, one without resources); translated as far as it makes sense.
+8329: second set (4 of 6) treated as another occasion.
+8533: "four occasions ... except" is ambiguous.
+8659: "capacity" read as how much work she takes on.
+8669: "practice" read as training practice.
+8787: "Do not re-fallback" read as do not keep returning to the back-up plan.
+8853: "then goes to collect" read as he then leaves.
+8913: short course name not in huba/hubb; built from the full course name there (306).
+Names not in the glossary: Nina ਨੀਨਾ, Rae ਰੇਅ, Kei ਕੇਈ, Maria ਮਾਰੀਆ, Jamie ਜੇਮੀ, Ari ਐਰੀ, Wren ਰੈੱਨ, Noa ਨੋਆ.

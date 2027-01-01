@@ -1,0 +1,3 @@
+15590, slidesc: "they all rhyme" is true only in English; the Arabic says the English names rhyme and gives both.
+15683-15687, slidesc: the verbs follow the gender of the animal, assuming the order Turtle, Teddy Bear, Shark, Fox, Owl.
+16621, slidesd: the line found from an earlier run was reworded as a command, to match the lines beside it.

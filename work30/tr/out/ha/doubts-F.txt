@@ -1,0 +1,10 @@
+Group F (c22g, c22h, c22i), Hausa. The English source is often garbled; the clear meaning was translated.
+8096-8097: rubric cells "4 2+ targets..." and "2 suitable plans": number 4 read as the points, "2" left as in the English (points or a count).
+8402: "denominator" given as jimilla (the whole a percentage is taken from), English in brackets.
+8329: "four out of six (around 67%)" read as another week, so the comparison makes sense.
+8657: Ari's "within thirty active minutes prior to work" read as before her job.
+8787, 8788, 8790: "re-fallback" read as piling up / fallback options.
+8853: "then goes to collect" has no object in English; given as "goes to fetch something else".
+8615, 8296: matching tasks with unclear English; worded so the two lists are plain.
+8738, 8891: "this module" given as this week / this course.
+Terms not in the glossary: recovery = farfaɗowa; transfer/handover = miƙa aiki; capture = (wurin) tarawa; waiting for = ana jira; self-testing = gwada kai; spaced practice = atisaye a tazara; interleaving = cakuɗa tambayoyi; self-regulated learning = koyo mai sarrafa kai; planner = littafin tsari; device/electronic = na'ura.

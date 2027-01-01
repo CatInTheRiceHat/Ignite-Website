@@ -1,0 +1,5 @@
+c16b 6091 / 6096: the English "An¦unce bag of pretzels" lost its "8-o"; Moodle seems to have turned "8-o" into a "surprise" emoticon (6096 is probably its alt text). The Hausa line writes "oza 8" in full, but the emoticon may still show between the two pieces. The source question should be fixed.
+kahoota 17210/17211 "Green"/"Red": translated as good sign / warning sign (friendship flags). If the same strings are also answers in a traffic-light game, they should be "Koren wuta"/"Jan wuta".
+kahoota 17490 "Smart": "Wayo (smart)" serves both the S-in-SMART question and "smart or scam".
+kahoota 17378/17559: worded so that the shared answer "More" (hub 689, "Ƙari") and "Less" ("Ragi") both complete the sentence.
+Summer is "bazara", ounce is "oza".

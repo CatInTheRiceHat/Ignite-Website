@@ -1,0 +1,7 @@
+Scarcity: glossary has "दुर्लभता", but the live Hindi economics lessons, quizzes and titles use "अभाव" everywhere. Slides use "अभाव".
+Goods: glossary line "Good" = "अच्छा" is wrong for economics; slides use "वस्तुएँ", as the live quizzes do.
+Red flag: economics slides use "खतरे का निशान" like the live economics quizzes, not "लाल झंडा" (relationships course).
+Revenue = "कुल बिक्री", flexible expense = "बदलने वाला खर्च", unit price = "इकाई कीमत", as in the live quizzes.
+14380 and 15184 were already in slidesa.1 / slidesb.1 and were kept.
+15255: the English line is cut off in the source ("Has someone ever given"); translated as cut. 15256 is the full version.
+15072-15074: one sentence over three boxes; the order works in Hindi only if the boxes are read in order.

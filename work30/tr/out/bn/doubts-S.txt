@@ -1,0 +1,5 @@
+words/bn.tsv, "choice" = পোল and "Good (economics)" = ভালো are wrong there. I used পছন্দ and পণ্য, as in the live economics lessons.
+Glossary "red flag" = লাল পতাকা; for scam red flags I used বিপদ সংকেত, as in the live Money Lab 5 and poster.
+Terms missing from the glossary (opportunity cost, supply, demand, revenue, checking account and so on) follow the live economics, investing and leadership lessons.
+14366 The fishing-net pun on "net" has no Bengali match; only the meaning is kept.
+15255 is a cut-off copy of 15256 in the English, so it ends mid-sentence.

@@ -1,0 +1,9 @@
+Group I (c33d, c33e, c33f), terms not in the glossary or used differently. Other parts should match these:
+- contrast: glossary has "bambancin launi" (colour contrast). Lesson 3.1 says contrast is not only about colour, so the general design idea is "bambanci (contrast)"; text/background contrast is "bambancin launi".
+- visual hierarchy: glossary term "jerin muhimmancin gani", shortened to "jerin muhimmanci" when the English says only "hierarchy".
+- proximity = kusanci; alignment = daidaita layi; balance = daidaito; repetition = maimaitawa. If a quiz answer "Proximity" sits in another part, use "Kusanci (proximity)" (question 11173).
+- quantitative data = bayanan adadi; qualitative data = bayanan bayyanawa; primary research = bincike na farko; secondary research = bincike na biyu.
+- impression = nunawa; reach = isa; engagement = hulɗar mutane; denominator = adadin da ake rabawa da shi; dashboard = allon bayanai; KPI = muhimmin ma'auni; contribution margin = ragowar gudummawa.
+- user flow = hanyar mai amfani; information architecture = tsarin bayanai; UI = fuskar amfani.
+- "A¦user flow¦is..." became "Abin da ake kira¦...¦", because a piece may not be empty.
+- 11114 "text alternative" = bayani a rubuce (text alternative).

@@ -1,0 +1,5 @@
+- words/bn.tsv: "choice" = পোল and "Good (economics)" = ভালো look wrong (should be পছন্দ and পণ্য). Not used in slidesc/slidesd.
+- 16539 names the "Stop and Think" slide as "থামুন আর ভাবুন"; the heading itself (13944) is in slidesa, please keep the same words there.
+- 15823: the boy Tim is written টিম (Tim), because টিম also means "team".
+- Parts are "অংশ" in Leadership and "পার্ট" in the Boundaries Playbook, as in the live lessons.
+- 15590: the rhyme only works in English, so the line says the English names rhyme.

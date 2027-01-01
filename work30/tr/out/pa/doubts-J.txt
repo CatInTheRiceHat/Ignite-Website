@@ -1,0 +1,5 @@
+Group J (c33g, c33h, videoa), Punjabi
+- Words not in the glossary: impressions ਇੰਪ੍ਰੈਸ਼ਨ, reach ਪਹੁੰਚ, cohort ਕੋਹੋਰਟ, attribution ਐਟ੍ਰੀਬਿਊਸ਼ਨ (explained at 11858), denominator ਹੇਠਲੀ ਸੰਖਿਆ (denominator), contribution ਯੋਗਦਾਨ, brand voice ਬ੍ਰਾਂਡ ਦੀ ਆਵਾਜ਼, campaign asset ਇਸ਼ਤਿਹਾਰੀ ਚੀਜ਼, task owner ਜ਼ਿੰਮੇਵਾਰ ਬੰਦਾ, "zero waste" ਜ਼ੀਰੋ ਕੂੜਾ, consistency ਇਕਸਾਰਤਾ, pilot ਛੋਟੇ ਪੱਧਰ ’ਤੇ ਅਜ਼ਮਾਉਣਾ. Slides and worksheets should use the same.
+- 12056: "the stated incremental teaching assumption" is written out: suppose all of this money came because of the ads.
+- 18044-18376: video titles keep the English in brackets, so the checker flags the repeated digits in 18083, 18139, 18153; fine.
+- First-person sample sentences (18136, 18159, 18233) use masculine forms because Punjabi needs a gender.

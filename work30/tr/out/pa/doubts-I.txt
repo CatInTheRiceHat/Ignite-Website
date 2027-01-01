@@ -1,0 +1,8 @@
+Group I, pa (c33d c33e c33f): doubts
+- Shared words with no agreed wording in the glossary; used here in c33f: quantitative ਗਿਣਾਤਮਕ, qualitative ਗੁਣਾਤਮਕ, primary ਪ੍ਰਾਇਮਰੀ ਖੋਜ, secondary ਸੈਕੰਡਰੀ ਖੋਜ, desirable ਲੋਕਾਂ ਦੀ ਚਾਹਤ ਵਾਲਾ, CPA ਪ੍ਰਤੀ ਪ੍ਰਾਪਤੀ ਲਾਗਤ, control group ਕੰਟਰੋਲ ਗਰੁੱਪ, treatment group ਟ੍ਰੀਟਮੈਂਟ ਗਰੁੱਪ. English is in brackets at the definitions.
+- 11173-11182: the right answer "Proximity" is not in c33e; it looks like the shared line 9655 in c33a, which has English in brackets, so the other choices have it too.
+- 11630: the number choices are not in the file (they are numbers only).
+- 11683: English says "exits"; translated as "exists".
+- 11735: the English line is short and unclear ("treatments are imposed directly onto people"); translated as: researchers themselves change something for people.
+- 11736: English calls A/B testing a comparison of "two or more" versions; kept.
+- "software" is ਸਾਫਟਵੇਅਰ here and ਸੌਫਟਵੇਅਰ in c33g.

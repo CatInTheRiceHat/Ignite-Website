@@ -1,0 +1,8 @@
+12959, 12982, 13223: a bold break falls inside the amount in the English ("$¦180", "$¦60"); breaks kept in the same number, money written normally.
+12970, 12982: the English lacks the "$" ("50", "180 goal"); written as $50 and $180.
+13855-13856: English list numbers jump from 3 to 5; numbers kept as in the English.
+13445-13520: study guide English is garbled; the clear meaning is given.
+13682: this row describes the "Voice" cue; its label is not among the lines.
+12735 onward (Case Studies 4 and 5): the English says the fair is "four days away" on different days and names Friday elsewhere; translated as written.
+"Scripts" in "My Boundary Scripts" = ਹੱਦਾਂ ਦੱਸਣ ਵਾਲੇ ਮੇਰੇ ਵਾਕ, "Respecting Others" = ਦੂਜਿਆਂ ਦਾ ਆਦਰ, "Boundaries in Action" = ਹੱਦਾਂ ਅਸਲ ਵਰਤੋਂ ਵਿੱਚ, as in doubts-A.
+Alex (13235) is masculine, as in c16.

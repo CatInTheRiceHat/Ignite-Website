@@ -1,0 +1,5 @@
+Terms used in c33g, c33h, videoa that the glossary does not have:
+impressions = yawan bayyanar talla; reach = yawan mutanen da aka kai gare su; dashboard = allon bayanai; tracking = bin diddigi; KPI = muhimmin ma'aunin aiki (KPI); denominator = lambar ƙasa ta rabon; cohort = rukunin mafari ɗaya / rukuni (cohort); spreadsheet = maƙunsar lissafi; booking = ajiyar wuri; testimonial = shaidar abokin ciniki; pilot = ƙaramin gwajin farko; trials = masu gwaji; channel = kafa; portfolio (of work) = kundin ayyuka; zero waste = babu shara ko kaɗan; decision log = littafin shawarwari.
+"Conversions" stays in English in formulas and counts after it is explained as "ɗaukar matakin da ake so".
+11998: the English line lacks its own heading ("Cohort"); the word is given in brackets inside the definition.
+videoa: video titles are translated with the English title in brackets.

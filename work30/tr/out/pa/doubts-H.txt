@@ -1,0 +1,6 @@
+Product life cycle stages (not in glossary): ਸ਼ੁਰੂਆਤ (introduction), ਵਾਧਾ (growth), ਸਿਖਰ (maturity), ਗਿਰਾਵਟ (decline). Groups I, J, slides, worksheets should use the same.
+Also not in glossary: mission ਮਕਸਦ, vision ਸੁਪਨਾ, values ਕਦਰਾਂ-ਕੀਮਤਾਂ, positioning map ਬਾਜ਼ਾਰ ਵਿੱਚ ਥਾਂ ਦਾ ਨਕਸ਼ਾ, product development ਉਤਪਾਦ ਦਾ ਵਿਕਾਸ, product validation ਉਤਪਾਦ ਦੇ ਵਿਚਾਰ ਦੀ ਪੁਸ਼ਟੀ, competitive advantage ਮੁਕਾਬਲੇ ਵਿੱਚ ਬੜ੍ਹਤ, generic goods ਆਮ ਵਸਤਾਂ, brand voice ਬ੍ਰਾਂਡ ਦੀ ਆਵਾਜ਼, brand recognition ਬ੍ਰਾਂਡ ਦਾ ਪਛਾਣਿਆ ਜਾਣਾ, impressions ਇੰਪ੍ਰੈਸ਼ਨ.
+10649: private-label brand is "ਪ੍ਰਾਈਵੇਟ-ਲੇਬਲ ਬ੍ਰਾਂਡ" in this answer, because the glossary wording ("the store's own brand") gives the answer away. 10518 teaches both names.
+9602, 9927, 9992: lab tools are translated with the English name in brackets: ਨਮੂਨਾ ਗਾਹਕ ਬਣਾਓ, ਬ੍ਰਾਂਡ ਦੀ ਪਛਾਣ ਦਾ ਸਟੂਡੀਓ, ਇਸ਼ਤਿਹਾਰ ਡਿਜ਼ਾਈਨ ਸਟੂਡੀਓ, ਮੁਹਿੰਮ ਸਿਮੂਲੇਟਰ, ਲੈਂਡਿੰਗ ਪੇਜ ਦੀ ਚੁਣੌਤੀ. Groups I (11158, 11535) should match.
+9966: source says "See 1.3" for positioning, but positioning is taught in 1.5. Kept as written.
+10362: fragment after a number shown elsewhere on the page ("120 | Tested the product"), worded to follow the number.

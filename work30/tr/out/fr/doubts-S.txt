@@ -1,0 +1,3 @@
+14998: glossary has Incomplete = Incomplet (used here); the live course 16 has "Non terminé" in at least one place.
+14366: the English pun on "net" (fishing net) does not work in French; the plain meaning is given instead.
+15255: the English line is cut off (same text as 15256); translated as a cut-off line that matches the start of 15256.

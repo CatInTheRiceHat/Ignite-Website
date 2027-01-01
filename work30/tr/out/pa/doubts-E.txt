@@ -1,0 +1,12 @@
+Group E (c22d, c22e, c22f), Punjabi
+- The English of many reading paragraphs is garbled; translated by its clear meaning.
+- Quiz lines 7296+7299, 7303+7305, 7671+7674, 7678+7680, 7692+7693, 7699+7703, 8039+8042, 8046+8048, 8053+8054, 8060+8064, 8067+8070: in the English both read as right answers (short and long version). Translated as written; worth checking whether both are shown in one question.
+- 7598: "record" taken as an audio recording. 7764: stray capitals in "The Nature of" ignored.
+- 7558: check.py flags "6-6 ਮਿੰਟ" (6 minutes each); intended.
+- 8009 says both sets had three paragraphs, but the table (8012, 8014) shows two and three explanations; kept, the source needs a fix.
+- 8016, 8019: "re-start message" = the re-start note (glossary term).
+- 7829, 7957: stray code "38002-1" in the English left out (check.py flags the numbers).
+- "slack" and "buffer" both = ਵਾਧੂ ਰੱਖਿਆ ਸਮਾਂ.
+- "transport" is written as bus/vehicle (ਬੱਸ ਜਾਂ ਗੱਡੀ) or travel (ਆਉਣ-ਜਾਣ), whichever fits.
+- Cory has no stated gender in this part; masculine used. Reem, Eden: feminine.
+- Names not in the glossary: Brandon ਬ੍ਰੈਂਡਨ, Eden ਈਡਨ, Grace ਗ੍ਰੇਸ, Hassan ਹਸਨ, Trina ਟ੍ਰੀਨਾ, Jo ਜੋਅ, Cass ਕੈਸ, Anya ਆਨਿਆ, Elian ਐਲਿਅਨ, Tasha ਤਾਸ਼ਾ.

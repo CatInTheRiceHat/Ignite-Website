@@ -1,0 +1,6 @@
+c22d-c22f: much of the English is garbled; the clear meaning was translated.
+7829, 7957: stray "38002-1" (piece of a DOI) left out.
+7295-7299: both 7296 and 7299 are specific goals with a date; 7299 reads as the keyed answer. Translated as written.
+7522: "slack" = lokacin kariya (glossary: buffer time), English given in brackets once.
+7481 and others: "laboratory" = dakin kwamfuta where the story is about computers, dakin gwaji for science.
+7879, 7896: "parent" = iyayenta (gender not stated).

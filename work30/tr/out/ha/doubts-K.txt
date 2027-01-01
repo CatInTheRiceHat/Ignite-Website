@@ -1,0 +1,3 @@
+- Plan section titles not in the glossary, as written in docsa/b/c: My Decision-Making = Yadda Nake Yanke Shawara; My Budget and Savings Goal = Kasafin Kuɗina da Burin Ajiyata; Smart Banking and Shopping = Banki da Sayayya Cikin Hikima; My Boundary Scripts = Kalmomin Iyakokina; Respecting Others = Girmama Wasu; My Friendship Skills = Ƙwarewar Abotata; My Pressure and Online Plan = Shirina na Matsin Lamba da Intanet. Slides should match.
+- "Our Conflict Game Plan" uses the glossary's "Our Conflict Plan" wording.
+- 12970 and 12982 have garbled dollar signs in English; written as $50 and burin $180.

@@ -1,0 +1,8 @@
+Group B (c11a, c11b, c11c), ha. None of these should make an answer wrong.
+- "boss" (as against "leader") = "mai ba da umarni kawai (boss)", following c1a 2624. It is close to "ba da umarni" (directing style), so the English is kept in brackets.
+- "I'm not the club president": Hausa "shugaba" is both leader and president, so "muƙamin shugabar kulob (club president)" is used (4094-4096).
+- Role names, not in the glossary; docsa/slidesc should match: Booth Designer = Mai Zana Rumfa; Planner and Timekeeper = Mai Tsara Shiri da Kula da Lokaci; Planner = Mai Tsara Shiri; Sign-Up Coordinator = Mai Kula da Rajista; Greeter and Recruiter = Mai Tarba da Jawo Mambobi; Game Host = Mai Gudanar da Wasa; Supplies Manager = Mai Kula da Kayan Aiki; Idea Collector = Mai Tattara Ra'ayoyi; Booth Greeter = Mai Tarba a Rumfa; Role Bank = Jerin Ayyuka (Role Bank).
+- Slide titles quoted here; slidesc should match: "Five Styles Up Close" = Duba Salo Biyar Daga Kusa; "Work-It-Out Method at a Glance" = Hanyar Warware Matsala a Taƙaice; "Four Causes" = Abubuwa Huɗu da Ke Jawo Rikici; "Stop and think" = Ku tsaya ku yi tunani; "Think about it" = Ku yi tunani a kai.
+- "Our Conflict Game Plan" = Shirinmu na Warware Rikici (glossary "Our Conflict Plan").
+- 4543: the stage names rhyme only in English, so the line says so.
+- Kim has no stated gender in 4604-4613 (masculine used); feminine in 4922-4931 ("she").

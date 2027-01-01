@@ -1,0 +1,5 @@
+15255: English line is cut off mid-sentence ("3. Has anyone ever given"); 15256 is the full line. Translated as cut off.
+17664: English has a stray closing quote; an opening quote was added so the pair matches.
+17830: English calls Sam "her"; kept masculine per the rules.
+17842-17843: "recognition" = being recognised (ਪਛਾਣੇ ਜਾਣਾ), kept apart from brand identity (ਬ੍ਰਾਂਡ ਦੀ ਪਛਾਣ).
+17980: "Gain" in the ROI formula is translated as the amount received back (ਮਿਲੀ ਰਕਮ), which is what makes the formula right.

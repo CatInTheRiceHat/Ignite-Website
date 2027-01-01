@@ -1,0 +1,4 @@
+- "Reflection": words/hi.tsv says मनन, but the live Hindi lessons say आत्म-चिंतन (Leadership Part 5) and रिफ़्लेक्शन (Relationships Playbook). The slides follow the live lessons, course by course.
+- "Work-It-Out Method": the live lessons use both "Work-It-Out तरीका" and "मामला सुलझाने का तरीका (Work-It-Out Method)". The slides use both too: the long one where the term is introduced, the short one elsewhere.
+- Students talking to each other use तुम; the slides speak to the reader with आप. Sample first-person lines use the masculine, as the live lessons do.
+- Cedar Creek Middle School stays in English, as in the live lessons.
