@@ -56,10 +56,13 @@
             return Math.max(0, Math.min(scene.bombs.length - 3, 3 * Math.floor(gone / 3)));
         };
 
+        /** Where the words under a bomb stand: as close to it as they can, and clear of the bigger badge once it has gone off. */
+        const below = (bomb, value) => bomb.radius * (value >= bomb.at ? 1.5 : 1) + 19;
+
         /**
          * Draw the fuse to fit its box: one straight, unbroken rope ending at the big bomb, with the bombs sitting on it.
          * Three bombs fill the box. A rope with more, which stand evenly apart, runs on past its edge. In a lane the drawing itself
-         * is wider than its box, a bomb is bigger the more it is worth, and under each is what it takes and what they come to together.
+         * is wider than its box, a bomb is bigger the more it is worth, and right under each is what they come to together.
          */
         function layout() {
             const width = Math.max(300, Math.round(svg.parentElement.clientWidth));
@@ -87,8 +90,6 @@
                 left = edge + 8;
                 total = Math.max((wide ? 176 : 128) * marks.length, width - left - edge - 60);
             }
-            // The words under the bombs stand on one line, clear of the biggest badge.
-            const below = Math.max(...radii) * 1.5 + 19;
             const full = lane ? Math.round(left + total + left + 52) : width;
             goal = Number(home.dataset.goal);
             svg.replaceChildren();
@@ -109,7 +110,8 @@
             draw(flame, 'path', { class: 'fuse__flame-shape', d: 'M0 7C-13 7-17-6-9-17-6-11-3-14 0-33 7-20 17-11 13 0 11 7 6 7 0 7Z' });
             draw(flame, 'path', { class: 'fuse__flame-shape fuse__flame-core', d: 'M0 6C-7 6-9-1-4-9-3-6-1-7 0-17 4-10 9-4 7 1 6 6 3 6 0 6Z' });
 
-            const under = ['steps', 'totals'].map(name => lane && home.dataset[name] ? home.dataset[name].split('|') : []);
+            // Without a sum, as of dollars and euros, it is how many referrals the bomb takes.
+            const under = lane ? (home.dataset.totals || home.dataset.steps || '').split('|') : [];
             const bombs = marks.map((at, index) => {
                 // Outside a lane all bombs are drawn the same size; the last one is the big bomb, with the louder blast.
                 const big = index === marks.length - 1;
@@ -138,12 +140,16 @@
                 draw(medal, 'circle', { r: radius * .92 });
                 draw(medal, 'polygon', { class: 'fuse__star', points: star(5, radius * .84, radius * .44) });
                 draw(medal, 'text', { class: 'fuse__count', 'font-size': size(.6, 2.2) }).textContent = word;
-                under.forEach((lines, line) => lines[index] && (draw(group, 'text', { class: line ? 'fuse__step fuse__sum' : 'fuse__step',
-                    y: below + line * 24 }).textContent = lines[index]));
-                return { at, big, group, centre, radius, along, says: home.dataset['boom' + (index + 1)] };
+                const sum = under[index] ? draw(group, 'text', { class: home.dataset.totals ? 'fuse__step fuse__sum' : 'fuse__step' }) : null;
+                if (sum) {
+                    sum.textContent = under[index];
+                }
+                return { at, big, group, centre, radius, along, sum, says: home.dataset['boom' + (index + 1)] };
             });
             svg.style.width = lane ? full + 'px' : '';
-            scene = { width: full, height: lane ? Math.round(level + below + 34) : wide ? 124 : 82, left, level, many, ash, bombs, flame, total, lane, fx: draw(svg, 'g') };
+            // Room for the lowest words, which a bomb that has gone off pushes down.
+            const low = Math.max(...bombs.map(bomb => below(bomb, Number(home.dataset.xp))));
+            scene = { width: full, height: lane ? Math.round(level + low + 12) : wide ? 124 : 82, left, level, many, ash, bombs, flame, total, lane, fx: draw(svg, 'g') };
             paint(shown);
         }
 
@@ -169,6 +175,7 @@
             flame.classList.toggle('is-out', !alight);
             bombs.forEach((bomb, index) => {
                 bomb.group.classList.toggle('is-exploded', value >= bomb.at);
+                bomb.sum?.setAttribute('y', below(bomb, value));
                 bomb.group.classList.toggle('is-away', !lane && (index < row || index >= Math.ceil(row) + 3));
             });
             scene.along = left + burnt;
