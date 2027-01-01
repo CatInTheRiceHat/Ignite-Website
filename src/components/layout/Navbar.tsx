@@ -16,7 +16,7 @@ const focusStyles = 'focus-visible:outline-none focus-visible:ring-2 focus-visib
 const barFocus = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--primary-orange)]';
 
 /** The languages whose own short name is clearer than their code. */
-const SHORT_NAMES: Record<string, string> = { zh: '中文', ja: '日本語' };
+const SHORT_NAMES: Record<string, string> = { zh: '中文', ja: '日本語', ko: '한국어' };
 
 /**
  * The language menu: a globe with the language in use, such as EN, and a white list under it. public/translate/translate.js
@@ -93,7 +93,7 @@ const LanguageMenu = ({ onOpen }: { onOpen: () => void }) => {
         <ChevronDown className={`h-4 w-4 flex-none transition-transform motion-reduce:transition-none max-[359px]:hidden ${open ? 'rotate-180' : ''}`} strokeWidth={2.5} aria-hidden="true" />
       </button>
       {open && (
-        <ul translate="no" className="absolute -right-12 top-[calc(100%+0.75rem)] z-[60] grid max-h-[calc(100dvh-7rem)] w-72 grid-cols-2 gap-1 overflow-y-auto rounded-2xl border border-orange-100 bg-white p-2 font-sans text-lg font-bold shadow-[0_12px_36px_rgba(26,26,46,0.12)] menu:right-0 menu:w-80">
+        <ul translate="no" className="absolute -right-12 top-[calc(100%+0.75rem)] z-[60] grid max-h-[calc(100dvh-11.5rem)] w-72 grid-cols-2 gap-1 overflow-y-auto overscroll-contain rounded-2xl border border-orange-100 bg-white p-2 font-sans text-lg font-bold shadow-[0_12px_36px_rgba(26,26,46,0.12)] menu:right-0 menu:max-h-[calc(100dvh-7rem)] menu:w-[27rem] menu:grid-cols-3">
           {choices.map(({ code, name }) => (
             <li key={code}>
               <button
@@ -199,7 +199,7 @@ const Navbar = () => {
         className="absolute top-full left-0 right-0 h-[3px] bg-[var(--primary-orange)] origin-left z-50"
       />
       <div className="max-w-[83rem] mx-auto px-4 h-20 md:h-24 lg:h-[6.5rem] flex items-center justify-between transition-[height] duration-300">
-        <Link to="/" onClick={closeMenus} aria-label="Ignite home" className={`flex flex-none items-center gap-2 rounded-lg text-[1.4rem] md:text-[1.65rem] lg:text-[1.85rem] xl:text-[2.1rem] font-rammetto text-[var(--primary-orange)] group ${focusStyles}`}>
+        <Link to="/" onClick={closeMenus} aria-label="Ignite home" className={`flex flex-none items-center gap-2 rounded-lg text-[1.4rem] md:text-[1.65rem] lg:text-[1.85rem] xl:text-[2.1rem] brand-name text-[var(--primary-orange)] group ${focusStyles}`}>
           <img
             src="/mascots/Logo.webp"
             alt=""
@@ -317,13 +317,13 @@ const Navbar = () => {
           <RedirectArrow size={16} className="hidden transition-transform group-hover:translate-x-1 md:block lg:h-5 lg:w-5" />
         </Link>
         <div className="flex h-11 items-center justify-center bg-[#2E2E4D] transition-colors hover:bg-[var(--primary-orange-dark)]">
-          <Link to="/donate" onClick={closeMenus} className={`flex h-full items-center gap-2 px-2 decoration-2 underline-offset-4 hover:underline lg:gap-3 ${barFocus}`}>
-            <Heart className="hidden h-4 w-4 flex-none min-[350px]:block lg:h-5 lg:w-5" aria-hidden="true" />
-            <span><span className="hidden md:inline">Help keep Ignite free. </span>Donate<span className="hidden md:inline">!</span></span>
+          <Link to="/donate" onClick={closeMenus} className={`flex h-full min-w-0 items-center gap-2 px-2 decoration-2 underline-offset-4 hover:underline lg:gap-3 ${barFocus}`}>
+            <Heart className="hidden h-4 w-4 flex-none min-[350px]:block max-md:[html:not([lang=en])_&]:hidden lg:h-5 lg:w-5" aria-hidden="true" />
+            <span className="max-md:[html:not([lang=en])_&]:text-sm max-md:[html:not([lang=en])_&]:leading-tight max-[359px]:[html:not([lang=en])_&]:text-xs"><span className="hidden md:inline">Help keep Ignite free. </span>Donate<span className="hidden md:inline">!</span></span>
           </Link>
           {/* Each amount has the color of its tier, as in the donation window it opens. */}
           {DONATION_AMOUNTS.map((amount, index) => (
-            <Link key={amount} to={`/donate?amount=${amount}`} onClick={closeMenus} aria-label={`Donate ${formatDollars(amount)}`} className={`group flex h-full items-center px-0.5 min-[390px]:px-1 md:px-1.5 ${barFocus}`}>
+            <Link key={amount} to={`/donate?amount=${amount}`} onClick={closeMenus} aria-label={`Donate ${formatDollars(amount)}`} className={`group flex h-full flex-none items-center px-0.5 min-[390px]:px-1 md:px-1.5 ${barFocus}`}>
               <span style={{ backgroundColor: tierLooks[index].color }} className="flex h-7 items-center rounded-full px-2 text-[var(--text-charcoal)] decoration-2 underline-offset-2 group-hover:underline md:px-3">{formatDollars(amount)}</span>
             </Link>
           ))}

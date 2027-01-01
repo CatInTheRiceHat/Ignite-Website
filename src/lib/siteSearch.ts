@@ -74,9 +74,12 @@ const FILLER = new Set('a am an and are at be can could do does for from how i i
 /** Letters that people write in more than one way, in Amharic (the first row of each pair stands for the second) and in Arabic script. */
 const AMHARIC: [number, number][] = [[0x1220, 0x1230], [0x1210, 0x1200], [0x1280, 0x1200], [0x12d0, 0x12a0], [0x1340, 0x1338]];
 const ARABIC: Record<string, string> = { ى: 'ي', ی: 'ي', ې: 'ي', ک: 'ك', ة: 'ه', ہ: 'ه', ھ: 'ه', ۀ: 'ه', ـ: '' };
+const LATIN: Record<string, string> = { ı: 'i', ł: 'l', đ: 'd', ɓ: 'b', ɗ: 'd', ƙ: 'k', ƴ: 'y', ß: 'ss' };
 const fold = (text: string) => text.toLowerCase().normalize('NFKD')
-  // Accents, the apostrophe, the small Arabic vowels and the dot under some Hindi and Bangla letters, which many leave out.
-  .replace(/[\u0300-\u036f\u064b-\u065f\u0670\u093c\u09bc’']/g, '')
+  // Accents, the apostrophe, the small Arabic vowels and the dot under some Hindi, Punjabi and Bangla letters, which many leave out.
+  .replace(/[\u0300-\u036f\u064b-\u065f\u0670\u093c\u0a3c\u09bc’']/g, '')
+  // Letters that many type without their stroke or hook.
+  .replace(/[ıłđɓɗƙƴß]/g, (letter) => LATIN[letter])
   .replace(/[\u0629\u0640\u0649\u06a9\u06be\u06c0\u06c1\u06cc\u06d0]/g, (letter) => ARABIC[letter])
   .replace(/[\u1210-\u1217\u1220-\u1227\u1280-\u1287\u12d0-\u12d7\u1340-\u1347]/g, (letter) => {
     const code = letter.charCodeAt(0);
@@ -84,17 +87,17 @@ const fold = (text: string) => text.toLowerCase().normalize('NFKD')
     return String.fromCharCode(code - from + to);
   });
 
-/** Chinese and Japanese write no spaces between words. */
-const spaceless = (word: string) => /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(word);
+/** Chinese, Japanese and Thai write no spaces between words. */
+const spaceless = (word: string) => /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/u.test(word);
 const split = (text: string) => fold(text).split(/[^\p{L}\p{N}\p{M}ー]+/u).filter(Boolean)
   // "The", which Arabic writes as part of the word.
   .map((word) => word.replace(/^ال(?=.{3})/, ''));
 
-/** The words of a search. Chinese and Japanese are cut up by the browser, or into pairs of letters where it cannot. */
+/** The words of a search. Chinese, Japanese and Thai are cut up by the browser, or into pairs of letters where it cannot. */
 const readQuery = (query: string, language: string) => split(query).flatMap((word) => {
   if (!spaceless(word) || word.length < 3) return [word];
   if (typeof Intl.Segmenter === 'function') {
-    return [...new Intl.Segmenter(/[ぁ-ヿ]/.test(word) ? 'ja' : language === 'ja' ? 'ja' : 'zh', { granularity: 'word' }).segment(word)].map(({ segment }) => segment);
+    return [...new Intl.Segmenter(/\p{Script=Thai}/u.test(word) ? 'th' : /[ぁ-ヿ]/.test(word) || language === 'ja' ? 'ja' : 'zh', { granularity: 'word' }).segment(word)].map(({ segment }) => segment);
   }
   return Array.from({ length: word.length - 1 }, (_, i) => word.slice(i, i + 2));
 });
@@ -118,6 +121,8 @@ const related = (asked: string) => (word: string) => {
 };
 
 interface Words { filler: Set<string>; danger: string[]; meanings: { english: string; words: string[][] }[] }
+/** Words alone, with one space between them, so that a danger phrase with a space at an end only fits where a word ends. */
+const phrase = (text: string) => fold(text).replace(/[^\p{L}\p{N}\p{M}]+/gu, ' ');
 /** What the search needs to read a language other than English. */
 export interface SearchLanguage {
   code: string;
@@ -143,7 +148,7 @@ const textCode = (text: string) => {
 export function buildSearchLanguage(code: string, lists: Record<string, SearchWords>, translations: Record<string, unknown> = {}): SearchLanguage {
   const words = Object.fromEntries(Object.entries(lists).map(([language, { filler, danger, meanings }]) => [language, {
     filler: new Set(filler.flatMap(split)),
-    danger: danger.map(fold),
+    danger: danger.map(phrase),
     meanings: meanings.map(([english, local]) => ({ english, words: local.map(split) })),
   }]));
   const translate = (text: string) => { const found = text && translations[textCode(text)]; return typeof found === 'string' ? found : ''; };
@@ -172,12 +177,12 @@ const meaningsOf = ({ meanings }: Words, asked: string, typed: string[], whole: 
     : same(asked)(parts[0]) || (!whole && asked.length > 2 && started(asked)(parts[0]))
 ))).map(({ english }) => english);
 
-/** One letter is enough to search for in Chinese and Japanese, as in "钱". */
-export const isSearch = (query: string) => query.trim().length > 1 || spaceless(query);
+/** One letter is enough to search for in Chinese, Japanese and Korean, as in "钱" and "돈". */
+export const isSearch = (query: string) => query.trim().length > 1 || /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}가-힣]/u.test(query);
 
 /** True when someone may be in danger, in any of our languages, so that the page shows a helpline first. */
 export const mayBeInDanger = (query: string, language?: SearchLanguage | null) => needsHelpNow(query)
-  || (!!language && Object.values(language.words).some(({ danger }) => danger.some((words) => fold(query).includes(words))));
+  || (!!language && Object.values(language.words).some(({ danger }) => danger.some((words) => phrase(` ${query} `).includes(words))));
 
 /** What fits the words someone typed, best first. It reads the English words, and with a language also the words of that one. */
 export function searchSite(query: string, limit = 8, language?: SearchLanguage | null): SearchEntry[] {

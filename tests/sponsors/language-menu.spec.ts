@@ -6,7 +6,7 @@ test('the language list is solid white, inside the screen, and changes the langu
   await button.click();
   const list = page.locator('[data-language-menu] ul');
   await expect(list).toHaveCSS('background-color', 'rgb(255, 255, 255)');
-  await expect(list.getByRole('button')).toHaveCount(15);
+  await expect(list.getByRole('button')).toHaveCount(31);
   const box = (await list.boundingBox())!;
   const screen = page.viewportSize()!;
   expect(box.x).toBeGreaterThanOrEqual(0);

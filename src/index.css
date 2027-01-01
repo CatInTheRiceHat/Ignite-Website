@@ -200,6 +200,13 @@ body[data-menu-open] sol-widget {
     /* How tall the menu with its dark bar is. The rows in Navbar.tsx add up to this, and every page keeps clear of it. */
     --header: 10.75rem;
   }
+  /* The heading fonts lack some letters of these languages, which would mix two fonts inside one word. */
+  html:is([lang="ru"], [lang="uk"], [lang="vi"], [lang="ha"]) { --font-heading: var(--font-body); --font-title: var(--font-body); }
+  html:is([lang="ru"], [lang="uk"], [lang="vi"], [lang="ha"]) .font-rammetto { font-weight: 800; }
+  /* The name beside the logo looks the same in every language. */
+  .brand-name, .sponsors-brand { font-family: 'Rammetto One', sans-serif !important; font-weight: 400 !important; }
+  /* Long words in other languages break on the narrowest phones instead of leaving the screen. */
+  @media (max-width: 359px) { html:not([lang="en"]) body { overflow-wrap: anywhere; hyphens: auto; } }
   @media (min-width: 768px) { :root { --header: 11.5rem; } }
   @media (min-width: 1024px) { :root { --header: 12rem; } }
 
