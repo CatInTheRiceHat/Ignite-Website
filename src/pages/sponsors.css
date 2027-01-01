@@ -113,6 +113,8 @@ body:has(.sponsors-journey) > sol-widget { display: none !important; }
 }
 @media (min-width: 901px) {
   .sponsor-tier-card h2 { white-space: nowrap; }
+  /* "Tier" is a longer word in many other languages. */
+  html:not([lang="en"]) .sponsor-tier-card h2 { white-space: normal; font-size: clamp(21px, 1.9vw, 29px); }
 }
 @media (min-width: 901px) and (max-width: 1180px) {
   /* Ember's card is narrower here, so it also clears the big bulb. */
