@@ -63,6 +63,7 @@ const F30 = [
 ["11Wllm5ox2ysP2TN1kdGj2tVmEKuZHYaeGlSbb2TKOVY", "s", "Relationships - Week 6 Slideshow: Your Playbook", "Relationships", 1]];
 const TIGHT30 = { zh: 1, ja: 1, th: 1 };
 const sq30_ = s => s.replace(/[\s\u200b¦~⏎]+/g, '');
+const clean30_ = s => String(s).replace(/\uE001/g, '').replace(/\uE000/g, '"');
 const names30_ = l => l[2] + ' (' + l[1] + ')';
 
 function setup30() {
@@ -76,9 +77,9 @@ function setup30() {
 }
 
 function table30_(lang) {
-  const s = book_().getSheetByName('T30'), head = s.getRange(1, 1, 1, s.getLastColumn()).getValues()[0], n = s.getLastRow() - 1;
+  const s = book_().getSheetByName('T30'), head = s.getRange(1, 1, 1, s.getLastColumn()).getValues()[0].map(clean30_), n = s.getLastRow() - 1;
   const en = s.getRange(2, 1, n, 1).getValues(), to = s.getRange(2, head.indexOf(lang) + 1, n, 1).getValues(), o = {};
-  en.forEach((r, i) => { if (to[i][0] !== '') o[sq30_(String(r[0]))] = [String(r[0]).split('¦'), String(to[i][0]).split('¦')]; });
+  en.forEach((r, i) => { const a = clean30_(r[0]), b = clean30_(to[i][0]); if (b) o[sq30_(a)] = [a.split('¦'), b.split('¦')]; });
   return o;
 }
 
