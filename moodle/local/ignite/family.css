@@ -117,8 +117,9 @@ body:has(.hero) main { margin-top: 1.25rem; }
     html:has(.one .check) { font-size: clamp(100%, min(2.1svh, 2.2vw), 150%); }
     .one:has(.check) .is-letter { height: clamp(4.5rem, 19svh, 11rem); }
 }
-/* All of it is on one white card over the season's picture. */
-html:has(.one) { display: grid; min-height: 100vh; min-height: 100svh; background: var(--cream); }
+/* All of it is on one white card over the season's picture. Browser extensions put empty elements of their own beside the card, and
+   without align-content each of them takes an equal part of the free space and pushes the card up. */
+html:has(.one) { display: grid; align-content: center; min-height: 100vh; min-height: 100svh; background: var(--cream); }
 body:has(.one) { width: min(100% - 2rem, 40rem); margin: auto; margin-block: max(1rem, 2.5svh); align-self: center; border-radius: 1.5rem; background: #fff; }
 body:has(.one) main { width: 100%; }
 body:has(.one) footer { padding-block: clamp(.5rem, 2svh, 1rem); }
