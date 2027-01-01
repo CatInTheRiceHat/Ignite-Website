@@ -504,7 +504,7 @@
 
   /** The Learning Hub has no place set aside, so one is made: beside the account menu, in the corner of a sign-in card, or as the first question of sign-up. */
   function hubPlace() {
-    if (!/^page-/.test(document.body.id) || document.querySelector('[data-ignite-language]')) return;
+    if (!/^page-/.test(document.body.id) || document.querySelector('[data-ignite-language]:not(pre)')) return;
     var bar = document.querySelector('nav.navbar #usernavigation');
     var card = document.querySelector('.login-container') ||
       (/^page-admin-tool-policy-/.test(document.body.id) && document.querySelector('#region-main'));
@@ -518,7 +518,8 @@
     if (form) form.parentNode.insertBefore(place, form); else home.insertBefore(place, home.firstChild);
   }
 
-  function menus() { document.querySelectorAll('[data-ignite-language]').forEach(menu); }
+  /** A lesson's code box carries the same attribute, for the language of its code, so a <pre> is never a place for the menu. */
+  function menus() { document.querySelectorAll('[data-ignite-language]:not(pre)').forEach(menu); }
 
   window.IgniteTranslate = {
     menu: menu, use: use, key: hash, normal: normal,
