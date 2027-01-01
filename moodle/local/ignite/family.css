@@ -25,7 +25,16 @@ main { display: grid; gap: 1.25rem; width: min(100% - 2rem, 64rem); margin: 0 au
 .said { padding: 1rem 1.5rem; border-radius: 1.25rem; background: var(--peach); font-weight: 700; }
 .said--good { background: #e6f8d8; }
 
-.hero { display: grid; grid-template-columns: 1fr minmax(0, 17rem); align-items: center; gap: 1.5rem; background: none; }
+/* The season's picture, like Log In. It has a layer of its own the size of the screen, because iPhones would stretch it over the whole
+   of a long page. Every word stands on a box, so that it can be read in any season. */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--cream) center / cover no-repeat; }
+.is-winter::before { background-image: url(pix/season-winter.webp); }
+.is-spring::before { background-image: url(pix/season-spring.webp); }
+.is-summer::before { background-image: url(pix/season-summer.webp); }
+.is-fall::before { background-image: url(pix/season-fall.webp); }
+body:has(.hero) .top { width: fit-content; margin: 1.25rem auto; padding: .5rem 1.5rem; border-radius: 2rem; background: #fff; }
+
+.hero { display: grid; grid-template-columns: 1fr minmax(0, 17rem); align-items: center; gap: 1.5rem; }
 .hero h1 + p { margin-top: .5rem; }
 
 .live { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
@@ -95,7 +104,7 @@ main { display: grid; gap: 1.25rem; width: min(100% - 2rem, 64rem); margin: 0 au
 .gifts__state b { font-weight: 800; line-height: 1.35; }
 .gifts__state span { font-size: 1rem; line-height: 1.35; }
 
-.faq { padding-block: .25rem 0; background: none; }
+.faq { padding-bottom: .75rem; }
 .faq details { border-top: 2px solid var(--peach); }
 .faq h2 { margin-bottom: .75rem; }
 .faq summary { padding: .85rem 0; font-weight: 700; cursor: pointer; }
@@ -110,15 +119,9 @@ main { display: grid; gap: 1.25rem; width: min(100% - 2rem, 64rem); margin: 0 au
     html:has(.one .check) { font-size: clamp(100%, min(2.1svh, 2.2vw), 150%); }
     .one:has(.check) .is-letter { height: clamp(4.5rem, 19svh, 11rem); }
 }
-/* All of it is on one white card over the season's picture, like Log In. The picture has a layer of its own the size of the screen,
-   because iPhones would stretch it over the whole of a long page. */
+/* All of it, the logo too, is on one white card over the season's picture. */
 html:has(.one) { display: grid; min-height: 100vh; min-height: 100svh; background: var(--cream); }
 body:has(.one) { width: min(100% - 2rem, 40rem); margin: auto; margin-block: max(1rem, 2.5svh); align-self: center; border-radius: 1.5rem; background: #fff; }
-body:has(.one)::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--cream) center / cover no-repeat; }
-.is-winter:has(.one)::before { background-image: url(pix/season-winter.webp); }
-.is-spring:has(.one)::before { background-image: url(pix/season-spring.webp); }
-.is-summer:has(.one)::before { background-image: url(pix/season-summer.webp); }
-.is-fall:has(.one)::before { background-image: url(pix/season-fall.webp); }
 body:has(.one) main { width: 100%; }
 body:has(.one) .top { padding-block: clamp(.5rem, 2svh, 1.5rem) clamp(.5rem, 1.5svh, 1rem); }
 body:has(.one) footer { padding-block: clamp(.5rem, 2svh, 1rem); }
@@ -132,10 +135,12 @@ body:has(.one) footer { padding-block: clamp(.5rem, 2svh, 1rem); }
 .check input { width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--orange); }
 .wrong { color: #b3261e; font-weight: 700; }
 
-.after { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; padding: .25rem clamp(1.25rem, 4vw, 2.25rem) 0; font-size: 1rem; }
+.after { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; padding: 1rem clamp(1.25rem, 4vw, 2.25rem) 0; border-radius: 1.75rem 1.75rem 0 0; background: #fff; font-size: 1rem; }
 .after form { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
 .plain { min-height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 footer { padding: 1rem 1rem 1.25rem; font-size: 1rem; text-align: center; overflow-wrap: anywhere; }
+/* One box together with the row above it. */
+body:has(.hero) footer { width: min(100% - 2rem, 64rem); margin: 0 auto 1.25rem; border-radius: 0 0 1.75rem 1.75rem; background: #fff; }
 
 @media (max-width: 600px) {
     .hero { grid-template-columns: 1fr; justify-items: center; text-align: center; }
