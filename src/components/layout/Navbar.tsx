@@ -86,7 +86,7 @@ const LanguageMenu = ({ onOpen }: { onOpen: () => void }) => {
           onOpen();
           setChoices([...(menu()?.options ?? [])].map((option) => ({ code: option.value, name: option.text })));
         }}
-        className={`flex h-11 items-center gap-1.5 rounded-full bg-[#FFE6CC] pl-3 pr-2.5 text-[var(--text-charcoal)] transition-colors hover:bg-[var(--primary-orange)] hover:text-white max-[359px]:gap-1 max-[359px]:px-2 ${focusStyles}`}
+        className={`flex h-11 items-center gap-1.5 rounded-full pl-3 pr-2.5 text-[var(--text-charcoal)] transition-colors hover:bg-orange-50 hover:text-[var(--primary-orange)] max-[359px]:gap-1 max-[359px]:px-2 ${focusStyles}`}
       >
         <Globe className="h-6 w-6 flex-none max-[359px]:h-5 max-[359px]:w-5" aria-hidden="true" />
         <span translate="no" className="text-base font-extrabold leading-none">{SHORT_NAMES[language] ?? language.toUpperCase()}</span>
