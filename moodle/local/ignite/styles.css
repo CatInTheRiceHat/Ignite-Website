@@ -269,13 +269,11 @@ body.ignite-cp-course .course-content .activity-item:hover .activityname a { tex
 body.ignite-cp-course .course-content .activity-grid { align-items: center; }
 body.ignite-cp-course .course-content .activity-grid > :is(.activity-icon, .activity-name-area) { align-self: center !important; margin-top: 0; margin-bottom: 0; }
 body.ignite-cp-course .course-content .activity-grid :is(.activitytitle, .activityname) { align-self: center; margin: 0; padding-top: 0; padding-bottom: 0; }
-/* Here the colour fills the whole box, pale, and the icon is navy. What comes next is a shade stronger, and what is done
-   keeps the green from the live footer. */
-body.ignite-cp-course .course-content .activity-item { --pale: var(--cp-read-box); --next: #fff1b0; }
-body.ignite-cp-course .course-content :is(.modtype_assign, .modtype_forum, .modtype_wiki, .modtype_workshop, .modtype_data) .activity-item { --pale: var(--cp-write-box); --next: #ffdcbd; }
-body.ignite-cp-course .course-content .modtype_quiz .activity-item:not([data-activityname*="Practice"]) { --pale: var(--cp-exam-box); --next: #ffd2d9; }
+/* Here the colour fills the whole box, pale, and the icon is navy. What is done keeps the green from the live footer. */
+body.ignite-cp-course .course-content .activity-item { --pale: var(--cp-read-box); }
+body.ignite-cp-course .course-content :is(.modtype_assign, .modtype_forum, .modtype_wiki, .modtype_workshop, .modtype_data) .activity-item { --pale: var(--cp-write-box); }
+body.ignite-cp-course .course-content .modtype_quiz .activity-item:not([data-activityname*="Practice"]) { --pale: var(--cp-exam-box); }
 html body.ignite-cp-course .course-content li.activity:not(.ics-done, .modtype_label, .modtype_subsection) .activity-item { border-radius: 12px; background: var(--pale); }
-html body.ignite-cp-course .course-content li.activity.ignite-cp__now .activity-item { border-radius: 12px; background: var(--next); }
 body.ignite-cp-course .course-content li.activity .activityiconcontainer { --line: #1a1a2e; }
 /* The live footer's "ignite-course-simple" block puts a word such as Read or Quiz on each activity, and a Next bar under it.
    Here the colour and the button say the same, so those two step aside; its cards, green for done, stay. */
