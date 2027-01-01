@@ -1,0 +1,3 @@
+c33g: impressions = "tera", to match the course glossary (9669). Revenue = "hasil", which also means "result", so "(revenue)" is added where the two could be confused.
+c33g 12056: "incremental teaching assumption" is explained in plain words; the numbers and answer are unchanged.
+videoa: upstander = "pembela", bystander = "pemerhati" (not in the glossary, English in brackets).

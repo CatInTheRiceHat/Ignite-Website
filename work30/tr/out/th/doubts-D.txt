@@ -1,0 +1,9 @@
+6795: English mixes the numbers (40 predicted, 30 minute period, +10, 60). Translated as: predicted 30, worked 40, error +10, 60 on the clock, which fits the lesson's rule (actual minus predicted).
+6810-6811: English sums do not add up ("4 minutes" between 5.30 and 5.39; "24 minutes" of work). Translated as written. Source should be checked.
+6825-6829, 6816: garbled fragments, translated by the likely meaning.
+6976: English says Monday's estimate was 4 less than observed, but the table shows observed (26) under estimated (30). Translated to match the table.
+6978: "with and without preparation" translated to match the table: 12 minutes without, 6 with.
+7156, 7219, 7266: stray "38002-1" (part of a broken reference link) left out, so the check lists them under NUMBERS DIFFER.
+7214-7250: the English "key points" means milestones here; used the glossary word for milestone.
+6913/6916, 6919/6922 etc.: two right-looking answers in a row, probably from two versions of the quiz; both translated as written.
+Names not in the glossary: Keisha คีชา, Dion ดิออน, Leah ลีอาห์, Reed รีด, Tien เทียน, Sana ซานา, Ibrahim อิบราฮิม, Jo โจ, Rei เรอิ, Devin เดวิน, Harper ฮาร์เปอร์, Kian เคียน, Luz ลูซ, Mika มิกา, Malik มาลิก, Marnie มาร์นี, Dilan ดีลัน, Max แม็กซ์, Lina ลินา.

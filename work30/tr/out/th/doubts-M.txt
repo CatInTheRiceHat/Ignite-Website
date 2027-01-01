@@ -1,0 +1,9 @@
+16410: "lol" is written "555" as in c25a/b; the checker flags it as a number. Correct as is.
+16049, 16088, 16201: "at 9" means 9 in the evening; written "9 p.m." as in c25b, because "9 โมง" would mean morning in Thai.
+14366: the English pun on "net" (fishing net) is explained in a short bracket.
+14612: the sister's age is not stated; translated as older sister (พี่สาว).
+14014-14017, 14022-14027: two-column slide ("Yes to ... / No to ..."), worded as choose / then you do not get.
+15884: the title is cut off in English ("The Day After the Post"); the full c1a title is used.
+15590: "they all rhyme" is true only of the English stage names, so the English is shown.
+16031 uses the c25a wording of the slide title. Slide titles quoted in c11 (Five Styles Up Close, Four Causes, At a Glance) are: ดูห้าสไตล์ใกล้ ๆ (15689), สี่สาเหตุที่พบบ่อยของความขัดแย้ง (15650), ภาพรวมวิธีแก้ปัญหาด้วยกัน (15798).
+Names not in the glossary: Tony โทนี, Cam แคม, Ari อารี, Raj ราจ, Tim ทิม, Jayden เจย์เดน.

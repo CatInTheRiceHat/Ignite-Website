@@ -1,0 +1,4 @@
+c33a 9669: "Impressions" = Tera (Impressions), not in the glossary; c33f uses the same word.
+c33b 9966: English says positioning is in lesson 1.3, but the lesson that covers it is 1.5. Translated as written.
+c33b 10002: Google buttons kept in English with the Malay meaning in brackets.
+c33c 10540-10582: life cycle stages = pengenalan, pertumbuhan, kematangan, kemerosotan (not in the glossary).

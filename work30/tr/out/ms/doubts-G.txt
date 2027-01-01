@@ -1,0 +1,4 @@
+slidesb 14909, 14912, 14915: "Q1-3" is "S1-3" (S = Soalan). The ms worksheets (docs parts) should number questions the same way.
+slidesb 15255: the English stops in the middle of a sentence ("Has someone ever given"); the Malay stops at the same place. 15256 has the full text.
+c31a 9024: the wrong answer "A stock exchange in Russia" plays on "bear"; the joke does not carry over, but the answer is still clearly wrong.
+c31a 8950, 9036, 9320: Moodle button names kept in English with the Malay meaning in brackets. If Moodle shows Malay buttons, change them.

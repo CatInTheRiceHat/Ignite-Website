@@ -1,0 +1,7 @@
+Terms not in the glossary that I chose (c33a-f, slides and docs should match):
+impressions = การแสดงผล; reach = การเข้าถึง; cohort = กลุ่มที่เริ่มพร้อมกัน (cohort); attribution window = ช่วงเวลาที่ใช้นับว่าผลมาจากโฆษณา (attribution window)
+click-to-conversion rate = อัตราจากคลิกเป็นคอนเวอร์ชัน; stop rule = กฎการหยุด; decision rule = กฎการตัดสินใจ; numerator/denominator = ตัวตั้ง/ตัวหาร
+newsletter = จดหมายข่าว; search channel = ช่องทางค้นหา; testimonial = คำรีวิว; zero waste = ไม่สร้างขยะเลย (zero waste); contribution = เงินส่วนที่เหลือหลังหักต้นทุนผันแปร (contribution)
+"By the end of this lesson, you should be able to" = เมื่อจบบทเรียนนี้ คุณควรจะสามารถ
+In Marketing text a space follows ¦ where a sentence goes on after bold words (Thai shows it as typed).
+Video titles were not in c1a; c31a and slidesa contain some of the same titles, see videoa for my wording.

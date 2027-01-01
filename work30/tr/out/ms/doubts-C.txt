@@ -1,0 +1,4 @@
+c16b 6091/6096: the English is garbled ("An¦unce bag", "surprise"). It looks like "8-o" was turned into a smiley picture. I put "8" in the first piece and translated 6096 as "terkejut"; the picture may still show between the pieces. Better fixed in the English source.
+kahoota 16877: Malay has one word for hearing/listening, so both English words are in brackets.
+kahoota 17037: the glossary wording for "reflect back" contains "kata sendiri" (own words), so the question avoids that phrase.
+Answers that are only a term carry the English in brackets; wrong answers in the same set do too. Answer words shared with other parts (Ignoring, Mean, Too loose...) should follow the same pattern there.

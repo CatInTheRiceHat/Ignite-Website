@@ -1,0 +1,7 @@
+8202: English question "which assertion have you stopped adhering to?" is garbled; translated as "at which claim did you stop being able to follow?"
+8209: quotation marks garbled in English; translated as an example conclusion plus the reviewer's comment.
+8329: 4 of 6 (67%) vs 3 of 4 (75%); translated as a comparison of two cases.
+8470/8479 "hold-over", 8461 "on-hold" and 8266 "waiting for" all use 'menunggu'.
+8787 "Do not re-fallback" is garbled; translated as "do not pile work up again", from the paragraph below it.
+"capture" has no glossary word: used 'catatan pantas'. "task list" = senarai tugas, "to-do list" = senarai tugasan (glossary).
+"spaced practice" = latihan berjarak (glossary has only "spaced repetition" = ulangan berjarak); "self-testing" = uji diri; "interleaving" = latihan berselang-seli.

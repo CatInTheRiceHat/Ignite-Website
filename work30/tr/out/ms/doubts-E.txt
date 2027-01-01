@@ -1,0 +1,5 @@
+7829, 7957 (c22f): left out the stray "38002-1" after the Gollwitzer and Sheeran source (leftover of a citation code), so the check says NUMBERS DIFFER.
+7966 (c22f): "Re-attempts allow time to explore alternative options" is garbled; translated as "limit the attempts so there is still time to explore other options", following the heading "When to stop re-applying responses".
+7649 (c22e): "22 minutes may still be 'wasted'" translated literally as wasted; the meaning may be "left over" (110 - 88 = 22).
+7494 (c22d): wrong choice "Email the approved graph"; the graph is not approved yet, so it stays wrong.
+7522 (c22d): "slack" is translated everywhere as masa penampan (buffer time).

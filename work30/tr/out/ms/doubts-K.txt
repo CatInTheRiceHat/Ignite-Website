@@ -1,0 +1,5 @@
+12959, 12970, 12982, 13223: the English has lost or misplaced $ signs (bold splits). Written as $50, $180 and $60 here.
+13855: the English numbered list jumps from 3 to 5. Numbers kept.
+12642 onward: "club fair" = pameran kelab, "booth" = gerai (not in the glossary). Lessons and quizzes should match.
+13300: "legit" = sah (not in the glossary).
+12871: "Our Conflict Game Plan" uses the glossary title "Our Conflict Plan" (Pelan Konflik Kami).

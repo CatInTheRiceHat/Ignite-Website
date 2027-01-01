@@ -1,0 +1,144 @@
+11855	Istilah¦petunjuk prestasi utama (key performance indicator, KPI)¦merujuk kepada ukuran yang membantu menjejak kemajuan ke arah sesuatu objektif. Mulakan dengan keputusan atau soalan, kemudian pilih set ukuran berguna yang paling kecil. Jika matlamatnya ialah tempahan yang layak, KPI yang relevan mungkin termasuk tempahan yang selesai, kos setiap tempahan yang selesai, dan bahagian tempahan yang mampu dilayan oleh pasukan. Paparan (impressions) mungkin berguna sebagai konteks, tetapi paparan tidak boleh menggantikan tempahan yang selesai.
+11856	Istilah¦garis dasar (baseline)¦merujuk kepada nilai terdahulu atau nilai permulaan yang digunakan untuk perbandingan. Istilah¦sasaran (target)¦pula merujuk kepada hasil yang ingin dicapai. Gunakan kedua-duanya hanya apabila nilainya benar dan jelas maksudnya. Jangan reka garis dasar atau sasaran semata-mata supaya carta nampak siap. Jika belum ada perbandingan yang boleh dipercayai, tunjukkan hasil semasa dan nyatakan bahawa ini ukuran yang pertama.
+11964	Sediakan formula
+11965	Anggaran paparan = bajet ÷ CPM × 1,000. Anggaran klik = paparan × kadar klik lalu. Anggaran penukaran = klik × kadar penukaran klik. Kos setiap klik = bajet ÷ klik. Kos setiap penukaran = bajet ÷ penukaran. Dengan andaian permulaan, hamparan itu sepatutnya menunjukkan 50,000 paparan, 1,000 klik, 50 penukaran, $0.50 setiap klik, dan $10 setiap penukaran. Jika penyebut ialah sifar, tunjukkan “tidak tersedia”, bukan ralat atau nilai rekaan.
+11966	Gunakan rujukan sel supaya output dikemas kini apabila andaian diubah. Elakkan menaip angka input yang sama dalam beberapa formula; hal itu menjadikan hamparan lebih sukar disemak dan lebih mudah rosak. Tambahkan nota di sebelah setiap formula untuk menerangkan maksudnya. Jika anda bekerja dengan pasangan, minta dia menjejak satu output kembali kepada sel inputnya tanpa bantuan anda.
+11967	Jalankan tiga senario
+11968	Mula-mula, turunkan kadar klik lalu daripada 2% kepada 1% sambil mengekalkan andaian lain. Kemudian kembalikan kepada 2% dan turunkan kadar penukaran klik daripada 5% kepada 2%. Akhir sekali, cipta senario ketiga di mana kedua-dua kadar berubah. Catatkan paparan, klik, penukaran dan kos setiap penukaran bagi setiap senario. Jelaskan andaian mana yang paling banyak mengubah hasil dan mengapa. Perhatikan bahawa menurunkan kadar klik lalu mengubah anggaran bilangan lawatan, manakala menurunkan kadar penukaran mengubah berapa banyak lawatan yang menjadi hasil. Dalam model ringkas ini, kedua-duanya boleh mempengaruhi kos setiap penukaran, tetapi kedua-duanya tidak menjelaskan mengapa kadar itu mungkin berubah dalam kehidupan sebenar.
+11969	Semak had model
+11970	Simulasi ini mengandaikan bahawa CPM, kadar klik lalu dan kadar penukaran tidak berubah apabila perbelanjaan berubah. Khalayak sebenar boleh menjadi tepu; penempatan boleh berbeza-beza; manusia tidak bertindak seperti unit yang serupa; dan atribusi mungkin tidak lengkap. Model ini tidak membuktikan bahawa sesuatu iklan menyebabkan penukaran. Model ini juga tidak mengambil kira bayaran balik, kualiti pelanggan, kos perkhidmatan, dan sama ada pasukan mampu menangani permintaan. Labelkan hamparan itu “Simulasi pendidikan—bukan ramalan kempen” supaya pembaca tidak menyangka formula yang kemas bermaksud kepastian.
+11971	Jadikan hamparan anda satu penjelasan ringkas
+11972	Tulis satu perenggan pendek dengan hasil garis dasar anda, senario yang paling banyak berubah, satu syor dan dua had. Jangan tulis “kita akan mendapat 50 pelanggan.” Tulis “berdasarkan andaian ini, hamparan menganggarkan 50 penukaran.” Perubahan kecil pada ayat itu penting: satu menerangkan output model; satu lagi berbunyi seperti janji.
+11973	Hamparan anda meramalkan dua kali ganda penukaran apabila bajet digandakan. Adakah itu bermaksud kempen sebenar akan memberikan dua kali ganda? Tidak. Model ini menganggap kadar prestasi tetap sama, tetapi kos sebenar, saiz khalayak dan tingkah laku penukaran boleh berubah apabila perbelanjaan bertambah. Jelaskan had itu dalam laporan.
+11974	Aktiviti · Optimumkan peruntukan bajet
+11975	Buat pelan bajet yang boleh berubah apabila ada bukti baharu
+11976	Latihan kelas rekaan sahaja.¦Peruntukkan kira-kira 35 minit. Anda mempunyai $1,000 untuk dibahagikan antara penempatan carian, media sosial dan surat berita dengan menggunakan data kajian kes. Matlamat anda ialah pengguna percubaan yang layak, bukan bilangan klik yang paling besar. Kos lalu ialah titik mula untuk perbincangan, bukan janji tentang apa yang akan dihasilkan oleh kempen seterusnya.
+11977	Buat draf pertama
+11978	Pilih pembahagian awal dan tinggalkan sedikit simpanan untuk pembelajaran atau kos yang tidak dijangka. Bagi setiap saluran, tulis jumlahnya, sebab saluran itu wajar menerima jumlah tersebut, dan ketidakpastian utamanya. Dengan menggunakan kos lalu setiap percubaan yang layak dalam gambaran itu, anda boleh mengira satu anggaran sebagai contoh: perbelanjaan yang dirancang dibahagi dengan kos itu. Labelkan setiap anggaran sebagai bersyarat: “Jika purata lalu berulang, perbelanjaan ini akan bersamaan dengan…” Jangan sekali-kali menulisnya sebagai bilangan pelanggan yang dijamin.
+11979	Sebelum memperuntukkan jumlah penuh, semak sama ada pasukan dapat menyokong percubaan itu, sama ada “layak” ditakrifkan secara konsisten, dan sama ada hasil boleh dibandingkan antara penempatan. Jika anda tidak tahu, senaraikannya sebagai soalan, jangan andaikan jawapannya secara senyap-senyap.
+11980	Uji ketahanan pelan
+11981	Sekarang ubah dua andaian: kos setiap percubaan yang layak bagi surat berita naik sebanyak 50%, dan kualiti percubaan media sosial bertambah baik sebanyak 25%. Kira semula hasil contoh itu. Jelaskan sama ada anda akan mengubah peruntukan anda. Anda boleh mengekalkan pelan asal jika anda menjelaskan mengapa bukti masih menyokongnya; mengubah angka secara automatik bukan tujuannya. Tujuannya ialah melihat sama ada keputusan anda bergantung pada andaian yang mudah tersilap.
+11982	Tetapkan peraturan semakan
+11983	Pilih satu hasil untuk dipantau, seperti kos setiap percubaan yang layak, dan satu metrik kawalan, seperti kapasiti sokongan atau kadar aduan. Pilih tarikh semakan dan tulis apa yang akan menyebabkan anda berhenti sementara, meneruskan atau menjalankan satu lagi ujian. Peraturan yang munasabah mungkin menghentikan sementara sesuatu saluran jika penjejakan tidak lagi berfungsi, khalayaknya jelas tidak sepadan, atau kos melebihi had yang dipersetujui lebih awal selepas cukup hasil yang setanding terkumpul. Peraturan itu patut cukup khusus supaya rakan sepasukan boleh menggunakannya tanpa meneka.
+11984	Semakan rakan
+11985	Minta kawan atau ahli keluarga mengenal pasti andaian yang paling berisiko dalam pelan anda. Mereka mungkin menegur bahawa ruang iklan surat berita berubah apabila perbelanjaan lebih tinggi, bahawa khalayak media sosial kurang layak, atau bahawa pasukan belum menjejak apa yang berlaku selepas percubaan. Ubah suai pelan anda supaya langkah pertama mengumpulkan bukti tentang ketidakpastian itu sebelum bajet penuh diperuntukkan.
+11986	Tulis penjelasan ringkas untuk diri sendiri
+11987	Sertakan peruntukan, pengiraan, andaian, hasil ujian ketahanan, peraturan semakan, dan satu soalan yang akan anda tanya kepada pasukan sebelum pelancaran. Akhiri dengan mengasingkan fakta anda yang paling kuat daripada kesimpulan anda yang paling lemah. Pelan bajet yang berguna menyatakan dengan jelas mengapa pelan itu mungkin salah dan bukti apa yang akan mengubahnya.
+11988	Sumber dan Ulang Kaji Minggu 5
+11989	Kit alat Minggu 5: ukur, uji dan jelaskan
+11990	Simpan semua alat minggu ini bersama-sama: kamus metrik, helaian formula, papan pemuka corong, log eksperimen dan senario bajet. Apabila satu angka muncul dalam laporan, pembaca patut dapat melihat dari mana datangnya, apa yang dikira, dan apa yang tidak dimasukkan. Hamparan berguna kerana formulanya boleh diperiksa; dokumentasi platform berguna untuk menyemak apa yang dipanggil klik atau penukaran oleh platform itu.
+11991	Istilah utama
+11992	Kadar klik lalu (click-through rate, CTR)
+11993	Klik dibahagi dengan paparan. Kadar ini menerangkan berapa kerap paparan membawa kepada klik mengikut definisi platform yang dipilih. Kadar ini tidak memberitahu anda sama ada klik itu datang daripada khalayak yang tepat.
+11994	Kos pemerolehan pelanggan (customer acquisition cost, CAC)
+11995	Kos pemerolehan yang berkaitan dibahagi dengan bilangan pelanggan yang diperoleh dalam tempoh dan asas yang ditetapkan. Nyatakan kos dan pelanggan yang anda masukkan; jangan kelirukan pengguna percubaan dengan pelanggan berbayar.
+11996	Nilai sepanjang hayat pelanggan (lifetime value, LTV)
+11997	Anggaran nilai hubungan dengan pelanggan dari masa ke masa. Nilai ini bergantung pada andaian tentang pengekalan, hasil dan kos. Anggap nilai ini sebagai anggaran, bukan jumlah yang dijamin.
+11998	Sekumpulan orang yang berkongsi peristiwa atau tempoh permulaan yang sama, seperti bulan mereka memulakan percubaan. Kohort boleh membantu membandingkan pengalaman, asalkan anda mengambil kira perubahan lain antara kumpulan.
+11999	Metrik kawalan (guardrail)
+12000	Ukuran yang dipantau bersama hasil utama untuk mengesan kemudaratan atau tukar ganti yang tidak diingini, seperti aduan, berhenti melanggan, bayaran balik atau beban kerja kakitangan.
+12001	Sebelum anda berkongsi carta
+12002	Semak tajuk, julat tarikh, unit, sumber, penyebut dan definisi metrik. Pastikan data yang tiada kelihatan dan skala tidak membesar-besarkan perbezaan yang kecil. Jika orang boleh dikenal pasti daripada kumpulan kecil, gabungkan atau buang butiran itu sebelum berkongsi. Tulis satu ayat tentang apa yang tidak boleh anda simpulkan daripada carta itu.
+12003	Rumusan Minggu 5
+12004	Idea utama minggu ini ialah metrik hanya berguna apabila metrik itu membantu menjawab soalan yang sebenar. Pilih beberapa ukuran yang terikat dengan objektif, teliti perjalanan pelanggan, dan siasat perubahan luar biasa sebelum menetapkan puncanya. Gunakan eksperimen untuk mengurangkan ketidakpastian; gunakan metrik kawalan untuk mengesan tukar ganti; dan simpan hasil yang berjaya dan yang tidak berjaya dalam log anda. Carta deskriptif boleh menunjukkan bahawa dua perkara berubah bersama, tetapi carta itu sendiri tidak membuktikan bahawa satu menyebabkan yang lain.
+12005	Untuk ulang kaji anda, hantar laporan prestasi pendek yang mengasingkan hasil yang diperhatikan, pengiraan, senario simulasi, hipotesis dan syor. Sertakan keputusan yang anda rasa disokong oleh bukti, satu ketidakpastian, dan apa yang akan anda semak seterusnya. Pastikan kawan atau ahli keluarga dapat mengikuti penaakulan anda tanpa perlu meneka maksud metrik anda.
+12006	Kaji hasil kempen syarikat perisian rekaan dalam kajian kes Minggu 5, kemudian syorkan apa yang patut dicuba seterusnya.
+12007	Buat perkara berikut:
+12008	Satu hamparan.¦Salin angka daripada kajian kes dan gunakan formula yang boleh kami lihat.
+12009	Satu senarai maksud setiap angka.
+12010	Hasil berikut bagi setiap saluran:¦kadar klik lalu (CTR), bahagian klik yang menjadi percubaan, kos setiap klik (CPC), kos setiap percubaan, dan kos setiap percubaan yang layak.
+12011	Papan pemuka satu halaman.¦Carta dengan label, unit dan tarikh yang jelas.
+12012	Penjelasan sepanjang 700 hingga 1,000 patah perkataan.¦Apa yang ditunjukkan oleh angka, dan apa yang tidak dapat diberitahu oleh angka itu.
+12013	Pelan untuk membelanjakan $1,000.¦Bahagikan antara saluran dan simpan sedikit untuk ujian. Kemudian tunjukkan dua versi "bagaimana jika", contohnya jika kos klik naik 20%.
+12014	Satu idea untuk diuji.¦Apa yang anda jangka akan berlaku dan cara anda akan menyemaknya.
+12015	Had.¦Apa-apa masalah privasi atau data yang perlu diingat.
+12016	Gunakan angka kajian kes dengan tepat, dan labelkannya sebagai rekaan.
+12017	Jangan reka jualan, pelanggan berulang atau nilai sepanjang hayat pelanggan (LTV).
+12018	Jelaskan mengapa anda tidak dapat mengira pulangan perbelanjaan iklan (ROAS) atau pulangan pelaburan (ROI) daripada data ini. Sebahagian maklumat wang tiada.
+12019	Jika sesuatu formula membahagi dengan sifar, tulis "tidak tersedia", bukan 0.
+12020	Pastikan jumlah bagi semua saluran anda sama dengan jumlah keseluruhan.
+12021	Matematik dan definisi (30 mata):¦formula dan unit yang betul
+12022	Papan pemuka (20 mata):¦mudah dibaca dan membantu seseorang membuat keputusan
+12023	Penjelasan (20 mata):¦memberi tumpuan kepada percubaan yang layak dan jujur tentang apa yang tidak pasti
+12024	Bajet dan ujian (20 mata):¦jumlahnya tepat, ada dua versi "bagaimana jika", dan ada ujian dengan metrik kawalan
+12025	Menunjukkan jalan kerja (10 mata):¦kami boleh mengikuti angka anda, dan anda mencatatkan had privasi
+12026	Kuiz ini menyemak idea utama daripada Minggu 5.
+12027	Seseorang melihat satu iklan tiga kali. Kenyataan yang manakah boleh jadi benar?
+12028	Semestinya tiga orang yang berbeza
+12029	Satu paparan dan tiga pembelian
+12030	Jangkauan sentiasa sama dengan paparan
+12031	Tiga paparan dan satu orang yang dijangkau mengikut definisi pelaporan
+12032	Paparan (impressions) mengira berapa kali iklan dipaparkan; jangkauan (reach) menganggarkan bilangan orang atau akaun berbeza yang melihatnya.
+12035	Satu kempen mendapat 600 klik daripada 30,000 paparan. Berapakah CTR?
+12036	Betul. 600 / 30,000 × 100 = 2%.
+12037	Semak penjelasan ini: 600 / 30,000 × 100 = 2%.
+12038	Terdapat 30 penukaran daripada 600 klik. Berapakah kadar penukaran klik?
+12039	30 / 600 × 100 = 5%; penyebutnya mesti dilabel.
+12042	Perbelanjaan media ialah $300 dan klik ialah 600. Berapakah CPC?
+12043	CPC = perbelanjaan media / klik = 300 / 600 = $0.50.
+12046	Perbelanjaan ialah $300 dan 30 pelanggan baharu diperoleh. Berapakah kos pemerolehan untuk media sahaja?
+12047	300 / 30 = $10. CAC penuh mungkin termasuk kos jualan dan pemasaran lain yang berkaitan.
+12050	Hasil yang diatribusikan ialah $1,200 dan perbelanjaan iklan ialah $300. Berapakah ROAS?
+12051	ROI 60% secara automatik
+12052	Keuntungan 400 dolar
+12053	ROAS = hasil yang diatribusikan / perbelanjaan iklan = 4. ROAS tidak mengambil kira margin produk atau semua kos.
+12056	Sumbangan sebelum media ialah $480 dan perbelanjaan media ialah $300. Mengikut andaian pengajaran yang dinyatakan, iaitu sumbangan itu ialah tambahan hasil iklan, berapakah ROI media?
+12057	Sumbangan bersih selepas media ialah $180; 180 / 300 × 100 = 60%. Kos lain dan andaian atribusi masih penting.
+12060	Satu kempen mendapat sifar klik. Bagaimanakah CPC patut dilaporkan?
+12061	Tidak tertakrif atau tidak boleh dikira, beserta sebabnya
+12062	Sifar
+12063	Keuntungan tanpa had
+12064	Satu dolar
+12065	Pembahagian dengan sifar tidak tertakrif; melaporkan sifar akan memberi gambaran palsu bahawa klik itu percuma.
+12068	KPI papan pemuka yang manakah paling sesuai dengan matlamat mendapatkan percubaan yang layak?
+12069	Paparan logo sahaja
+12070	Semua komen tanpa mengira maksudnya
+12071	Bilangan mesyuarat dalaman
+12072	Kos setiap percubaan yang layak
+12073	KPI patut mencerminkan objektif sebenar dan definisi kelayakan.
+12076	Carta yang manakah paling baik untuk menunjukkan trend mingguan?
+12077	Carta bar 3D dengan unit yang tersembunyi
+12078	Grid ikon rawak
+12079	Carta garis yang dilabel dengan jelas
+12080	Carta pai hiasan tanpa label
+12081	Garis boleh menunjukkan trend masa yang tersusun apabila paksi, selang dan unit jelas.
+12084	Penukaran melalui telefon menurun selepas kemas kini penjejakan. Apakah yang patut dibuat dahulu?
+12085	Buang tarikh yang mengecewakan
+12086	Sahkan definisi peristiwa dan ulangi tugas itu sebelum menetapkan puncanya
+12087	Gandakan perbelanjaan dengan serta-merta
+12088	Isytiharkan bahawa khalayak tidak berminat
+12089	Perubahan pengukuran dan ralat pengalaman pengguna boleh nampak seperti perubahan permintaan.
+12092	Hipotesis pertumbuhan yang manakah boleh diuji?
+12093	Menunjukkan contoh anggaran mungkin menambah permintaan yang layak tanpa menambah kekeliruan tentang yuran
+12094	Jenama yang lebih baik akan berkembang entah bagaimana
+12095	Semua orang akan suka warna baharu itu
+12096	Pertumbuhan dijamin
+12097	Hipotesis yang boleh diuji menamakan perubahan, khalayak, hasil, bukti dan metrik kawalan.
+12100	Apakah yang dapat dibandingkan dengan bantuan kohort pengekalan?
+12101	Jumlah yang tidak berkaitan tanpa asas yang sama
+12102	Pilihan logo sahaja
+12103	Nilai sepanjang hayat yang dijamin
+12104	Pelanggan yang mempunyai tempoh atau peristiwa permulaan yang sama
+12105	Kohort membantu membandingkan tingkah laku dari masa ke masa dengan lebih setara.
+12108	Kos setiap percubaan yang layak bagi surat berita ialah $6.67. Apakah yang boleh diandaikan jika perbelanjaan digandakan?
+12109	Kos mesti turun kepada sifar
+12110	Keuntungan sudah terbukti
+12111	Tiada jaminan kos tambahan yang sama atau dua kali ganda hasil
+12112	Percubaan yang layak mesti berganda
+12113	Purata lalu mungkin berubah disebabkan ketepuan, campuran khalayak dan kapasiti.
+12116	Apakah amalan analitik pelajar yang bertanggungjawab?
+12117	Anggap kumpulan yang sangat kecil tanpa nama secara automatik
+12118	Gunakan data agregat yang perlu atau data rekaan dan nyatakan hadnya
+12119	Terbitkan rekod peribadi peserta
+12120	Kumpulkan maklumat pengenalan diri untuk berjaga-jaga
+12121	Mengehadkan data yang dikumpulkan, mengawal akses dan menyedari risiko orang dikenal pasti semula menyokong penggunaan yang bertanggungjawab.
+12124	Gunakan Quizlet ini untuk mengulang kaji kandungan Minggu 5.
+12125	Bina dan bentangkan projek pelancaran jenama yang lengkap. Perhalusi strategi anda, cipta kempen yang selaras, tentukan pengukuran, dan jelaskan keputusan dengan bukti. Termasuk kes pelancaran syarikat baharu, semakan konsistensi, latihan keputusan pelancaran dan senarai semak akhir.
+12126	6.1 · Membangunkan Jenama
+12127	Muktamadkan strategi sebelum pelancaran
+12128	Panduan visual · Jejaki strategi jenama
+12129	1 · Bukti¦Pelanggan menghargai masa pengambilan yang boleh dijangka¦→
+12130	2 · Khalayak¦Pelajar antara waktu kelas¦→
+12131	3 · Janji¦Makan tengah hari siap berhampiran kelas¦→
+12132	4 · Identiti¦Bahasa dan masa yang jelas
+12133	Cubalah:¦Kaitkan satu pilihan identiti dengan bukti daripada projek anda sendiri.

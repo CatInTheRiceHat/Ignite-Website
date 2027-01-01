@@ -1,0 +1,9 @@
+The English of these lines has mistakes in its sums; translated as written:
+6612: two 12-minute tasks, "only 20 minutes are indicated".
+6795: predicted 40 minutes for a 30-minute period, error +10, yet "in fact work took 60 minutes".
+6810-6811: answer does not follow from the question (4 minutes of disruption, then "of these 5 minutes, 5 ..."; working time 24; "remaining 4").
+6697: "fallen by 50%", 20 and 14 items, 6 not recognised.
+Changed on purpose: 6960-6975 stray letters (Dayy, 26d, beforehand.r) dropped; 7156, 7219, 7266 stray code "38002-1)" after a source title dropped.
+Key points (c22c 7211-7248) = milestones, translated "pencapaian penting" as in the glossary.
+7028: "draft a brief example" read as Sana's help for the robot group.
+6586, 6626, 6816: fragments in the English, translated as fragments.

@@ -1,0 +1,6 @@
+2995-2998: the same "fill the blank" answers must fit after "saya rasa ___"; wrong answers keep their type (judgment, need, not a feeling).
+2727, 2728, 2732, 3733: Moodle buttons use the hub's Malay wording with the English in brackets.
+2757, 3832: "10 p.m." / "9 p.m." written as "pukul 10 malam" / "pukul 9 malam".
+2735: slide title "What each one sounds like" translated as "Bunyi setiap jenis batasan"; the slides part (slides helper) should match.
+3721, 4007: Playbook part names and "Boundaries in Action" should match slides/docs parts.
+3678: "one grade older" given as "setahun lebih tua di sekolah".

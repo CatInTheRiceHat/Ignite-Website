@@ -1,0 +1,9 @@
+Group D (c22a, c22b, c22c), Tamil. The English in these parts is often garbled; I translated the clear meaning.
+6567: English unclear ("Provide an example where there are two points"). Written as: give an example for two of them.
+6795: English mixes up the numbers. Written to fit the lesson's rule (error = actual - predicted): predicted 30, worked 40, error +10, 60 by the clock.
+6810-6811: English numbers do not add up (interruption 5.30-5.39 is 9 minutes, text says 4; working time 20 becomes 24). Numbers kept as in English. Source should be checked.
+6976: English says Monday's estimate was 4 min less than observed; the table says estimated 30, observed 26. Tamil follows the table (observed 4 less).
+6983: two aspects "changed on the same day": kept.
+7156, 7219, 7266: stray "38002-1" after the study title left out (broken link text).
+7208-7250: "key points" is used for milestones; Tamil uses the glossary word for milestone (மைல்கல்).
+Names not in the glossary: Rei ரெய், Keisha கீஷா, Dion டியான், Leah லியா, Reed ரீட், Tien டியென், Devin டெவின், Harper ஹார்ப்பர், Kian கியான், Sana சனா, Ibrahim இப்ராஹிம், Jo ஜோ, Luz லூஸ், Mika மிகா, Malik மாலிக், Marnie மார்னி, Dilan டிலான், Max மேக்ஸ், Lina லீனா (same spelling as Lena).
