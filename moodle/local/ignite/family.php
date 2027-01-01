@@ -143,7 +143,9 @@ if (($stop = $token('stop')) !== '') {
 }
 http_response_code($status);
 $file = static fn(string $name): string => (new moodle_url('/local/ignite/' . $name, ['v' => filemtime(__DIR__ . '/' . $name)]))->out(false);
-$page += ['sol' => $file('pix/family.webp'), 'letter' => $file('pix/family-mail.webp'), 'logo' => $file('pix/family-logo.webp'), 'styles' => $file('family.css'),
+// The season in London, like Log In: winter starts on December 1, spring on March 1, and so on.
+$season = ['winter', 'spring', 'summer', 'fall'][intdiv((int)(new DateTime('now', new DateTimeZone('Europe/London')))->format('n') % 12, 3)];
+$page += ['season' => $season, 'sol' => $file('pix/family.webp'), 'letter' => $file('pix/family-mail.webp'), 'logo' => $file('pix/family-logo.webp'), 'styles' => $file('family.css'),
     'typoscript' => (new moodle_url('/local/ignite_signup/email-typo.js', ['v' => @filemtime(__DIR__ . '/../ignite_signup/email-typo.js')]))->out(false),
     'script' => $file('family.js'), 'fusestyles' => $file('fuse-home.css'), 'fusescript' => $file('fuse-home.js')];
 header('Content-Type: text/html; charset=utf-8');

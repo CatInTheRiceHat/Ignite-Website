@@ -101,19 +101,31 @@ main { display: grid; gap: 1.25rem; width: min(100% - 2rem, 64rem); margin: 0 au
 .faq summary { padding: .85rem 0; font-weight: 700; cursor: pointer; }
 .faq details p { padding-bottom: 1rem; }
 
-/* A page with a single box stands in the middle of the screen, at the same text size as every other page. */
+/* A page with a single box is one screen, with everything in its middle. All of it grows and shrinks with the screen, and it only
+   scrolls where it would become too small to read. */
 @media (min-width: 601px) {
     .send { display: flex; flex-wrap: wrap; gap: 1rem 1.75rem; }
-    /* This one has more to say. */
-    .one:has(.check) .is-letter { height: clamp(4.5rem, 15svh, 7rem); }
+    html:has(.one) { font-size: clamp(100%, min(2.4svh, 2.2vw), 150%); }
+    /* These two have more to say. */
+    html:has(.one .check) { font-size: clamp(100%, min(2.1svh, 2.2vw), 150%); }
+    .one:has(.check) .is-letter { height: clamp(4.5rem, 19svh, 11rem); }
 }
-body:has(.one) { display: flex; flex-direction: column; justify-content: center; min-height: 100vh; min-height: 100svh; }
+/* All of it is on one white card over the season's picture, like Log In. The picture has a layer of its own the size of the screen,
+   because iPhones would stretch it over the whole of a long page. */
+html:has(.one) { display: grid; min-height: 100vh; min-height: 100svh; background: var(--cream); }
+body:has(.one) { width: min(100% - 2rem, 40rem); margin: auto; margin-block: max(1rem, 2.5svh); align-self: center; border-radius: 1.5rem; background: #fff; }
+body:has(.one)::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--cream) center / cover no-repeat; }
+.is-winter:has(.one)::before { background-image: url(pix/season-winter.webp); }
+.is-spring:has(.one)::before { background-image: url(pix/season-spring.webp); }
+.is-summer:has(.one)::before { background-image: url(pix/season-summer.webp); }
+.is-fall:has(.one)::before { background-image: url(pix/season-fall.webp); }
+body:has(.one) main { width: 100%; }
 body:has(.one) .top { padding-block: clamp(.5rem, 2svh, 1.5rem) clamp(.5rem, 1.5svh, 1rem); }
 body:has(.one) footer { padding-block: clamp(.5rem, 2svh, 1rem); }
-.one { display: grid; justify-items: center; gap: clamp(.5rem, 1.8svh, 1rem); width: min(100%, 38rem); margin: 0 auto; padding-block: clamp(1rem, 3.5svh, 2.25rem); line-height: 1.5; text-align: center; text-wrap: balance; }
+.one { display: grid; justify-items: center; gap: clamp(.5rem, 1.8svh, 1rem); width: min(100%, 40rem); margin: 0 auto; padding-block: 0 .25rem; line-height: 1.5; text-align: center; text-wrap: balance; }
 .one h1 { font-size: clamp(1.5rem, 5vw, 2.25rem); }
-.one img { width: auto; height: clamp(4rem, 14svh, 7rem); }
-.one .is-letter { height: clamp(5rem, 18svh, 9rem); }
+.one img { width: auto; height: clamp(4rem, 16svh, 9.5rem); }
+.one .is-letter { height: clamp(5rem, 26svh, 14rem); }
 .one form { display: grid; justify-items: center; gap: inherit; width: 100%; }
 .one form > label:not(.check) { justify-self: start; margin-bottom: -.35rem; padding-left: 1.25rem; font-weight: 700; }
 .check { display: grid; grid-template-columns: 1.5rem 1fr; align-items: start; gap: .75rem; width: 100%; padding: 1rem 1.25rem; border-radius: 1.25rem; background: var(--cream); font-size: 1rem; text-align: left; text-wrap: wrap; cursor: pointer; }
