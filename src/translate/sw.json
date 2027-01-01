@@ -320,11 +320,8 @@
 "Hi, We’re the Ones Who Started This!": "Habari, Sisi Ndio Tulioanzisha Hii!",
 "We go to high school in California. We do homework, then we do Ignite.": "Tunasoma shule ya sekondari huko California. Tunafanya kazi za shule, kisha tunafanya Ignite.",
 "Runs the big picture": "Anasimamia mwelekeo wote",
-"Taught marketing and productivity": "Alifundisha masoko na ufanisi wa kazi",
 "Builds the website and the Learning Hub": "Anajenga tovuti na Kituo cha Kujifunza",
-"Taught project and nonprofit building": "Alifundisha kujenga miradi na mashirika yasiyotafuta faida",
 "Keeps everything moving": "Anahakikisha kila kitu kinaendelea",
-"Taught science research": "Alifundisha utafiti wa kisayansi",
 "Before Ignite": "Kabla ya Ignite",
 "Our First Try Wasn’t Even Ignite.": "Jaribio Letu la Kwanza Halikuwa Hata Ignite.",
 "It was a school club called Saratoga Synergy. It was there to connect young people with adults and help them form that connection, and it didn’t work out.": "Lilikuwa klabu ya shule iliyoitwa Saratoga Synergy. Lengo lake lilikuwa kuwaunganisha vijana na watu wazima na kuwasaidia kujenga uhusiano huo, lakini halikufanikiwa.",
@@ -1040,7 +1037,6 @@
 "Get a gift code by email, or give without Embers.": "Pata msimbo wa zawadi kwa barua pepe, au changia bila Embers.",
 "Share the code with your child or another Ignite learner.": "Mpe mtoto wako au mwanafunzi mwingine wa Ignite msimbo huo.",
 "Light up the whole sky. Help us create new free courses and open more opportunities for students around the world.": "Angaza anga lote. Tusaidie kutengeneza kozi mpya za bure na kufungua fursa zaidi kwa wanafunzi duniani kote.",
-"Representing an organization? Explore sponsorships": "Unawakilisha shirika? Angalia udhamini",
 "Keep the Fire¦Burning.": "Uache Moto¦Uendelee Kuwaka.",
 "Help us keep Ignite free for every learner, everywhere. Your contribution supports the development of free courses, learning resources, and opportunities for students around the world.": "Tusaidie kuifanya Ignite iendelee kuwa bure kwa kila mwanafunzi, kila mahali. Mchango wako unasaidia kutengeneza kozi za bure, nyenzo za kujifunzia na fursa kwa wanafunzi duniani kote.",
 "As a thank-you, you can gift Embers to an Ignite learner of your choice.": "Kama shukrani, unaweza kumpa Embers mwanafunzi wa Ignite unayemchagua.",
@@ -3503,5 +3499,9 @@
 "Courses in Your Language": "Kozi kwa Lugha Yako",
 "The lessons and quizzes in our six open courses now come in {1} more languages. Press the globe at the top of the page to pick yours.": "Masomo na majaribio ya kozi zetu sita zilizo wazi sasa yanapatikana kwa lugha nyingine {1}. Bonyeza alama ya dunia juu ya ukurasa ili kuchagua yako.",
 "Slides, videos, Kahoots, Quizlets and Google Docs are still in English for now.": "Slaidi, video, Kahoot, Quizlet na Google Docs bado ziko kwa Kiingereza kwa sasa.",
-"Share Ignite and earn gift cards when new students join. Parents and college students can get their own referral link and {1}-digit code.": "Shiriki Ignite upate kadi za zawadi wanafunzi wapya wanapojiunga. Wazazi na wanafunzi wa chuo wanaweza kupata kiungo chao cha mwaliko na msimbo wa tarakimu {1}."
+"Share Ignite and earn gift cards when new students join. Parents and college students can get their own referral link and {1}-digit code.": "Shiriki Ignite upate kadi za zawadi wanafunzi wapya wanapojiunga. Wazazi na wanafunzi wa chuo wanaweza kupata kiungo chao cha mwaliko na msimbo wa tarakimu {1}.",
+"Individual": "Mtu binafsi",
+"Organization": "Shirika",
+"${1} and up": "Kuanzia ${1}",
+"Who is giving?": "Nani anachangia?"
 }

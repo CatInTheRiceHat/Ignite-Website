@@ -33,7 +33,6 @@ export default function Donate() {
     <ThermometerJourney
       purpose="donation"
       ranges={DONATION_AMOUNTS.map(formatDollars)}
-      headerLink={{ to: '/sponsors', text: 'Representing an organization? Explore sponsorships' }}
       intro={<>
         <h1>Keep the Fire<br />Burning.</h1>
         <p className="donate-lead">Help us keep Ignite free for every learner, everywhere. Your contribution supports the development of free courses, learning resources, and opportunities for students around the world.</p>

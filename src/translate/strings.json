@@ -320,11 +320,8 @@
 "Hi, We’re the Ones Who Started This!",
 "We go to high school in California. We do homework, then we do Ignite.",
 "Runs the big picture",
-"Taught marketing and productivity",
 "Builds the website and the Learning Hub",
-"Taught project and nonprofit building",
 "Keeps everything moving",
-"Taught science research",
 "Before Ignite",
 "Our First Try Wasn’t Even Ignite.",
 "It was a school club called Saratoga Synergy. It was there to connect young people with adults and help them form that connection, and it didn’t work out.",
@@ -1040,7 +1037,6 @@
 "Get a gift code by email, or give without Embers.",
 "Share the code with your child or another Ignite learner.",
 "Light up the whole sky. Help us create new free courses and open more opportunities for students around the world.",
-"Representing an organization? Explore sponsorships",
 "Keep the Fire¦Burning.",
 "Help us keep Ignite free for every learner, everywhere. Your contribution supports the development of free courses, learning resources, and opportunities for students around the world.",
 "As a thank-you, you can gift Embers to an Ignite learner of your choice.",
@@ -3522,5 +3518,9 @@
 "New to Ignite? Enter their {1}-digit code, then make your free account.",
 "{1}-Digit Code",
 "{1} digits",
-"Share Ignite and earn gift cards when new students join. Parents and college students can get their own referral link and {1}-digit code."
+"Share Ignite and earn gift cards when new students join. Parents and college students can get their own referral link and {1}-digit code.",
+"Individual",
+"Organization",
+"${1} and up",
+"Who is giving?"
 ]

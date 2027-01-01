@@ -320,11 +320,8 @@
 "Hi, We’re the Ones Who Started This!": "¡Hola! Esto lo empezamos nosotros.",
 "We go to high school in California. We do homework, then we do Ignite.": "Vamos a la secundaria en California. Hacemos la tarea y luego trabajamos en Ignite.",
 "Runs the big picture": "Dirige la visión general",
-"Taught marketing and productivity": "Enseñó marketing y productividad",
 "Builds the website and the Learning Hub": "Crea el sitio web y el Centro de Aprendizaje",
-"Taught project and nonprofit building": "Enseñó a crear proyectos y organizaciones sin fines de lucro",
 "Keeps everything moving": "Hace que todo siga avanzando",
-"Taught science research": "Enseñó investigación científica",
 "Before Ignite": "Antes de Ignite",
 "Our First Try Wasn’t Even Ignite.": "Nuestro primer intento ni siquiera fue Ignite.",
 "It was a school club called Saratoga Synergy. It was there to connect young people with adults and help them form that connection, and it didn’t work out.": "Era un club escolar llamado Saratoga Synergy. Su idea era conectar a jóvenes con adultos y ayudarlos a crear esa relación, pero no funcionó.",
@@ -1040,7 +1037,6 @@
 "Get a gift code by email, or give without Embers.": "Recibe un código de regalo por correo o dona sin Embers.",
 "Share the code with your child or another Ignite learner.": "Comparte el código con tu hijo o hija, o con otro estudiante de Ignite.",
 "Light up the whole sky. Help us create new free courses and open more opportunities for students around the world.": "Ilumina todo el cielo. Ayúdanos a crear nuevos cursos gratis y abrir más oportunidades para estudiantes de todo el mundo.",
-"Representing an organization? Explore sponsorships": "¿Representas a una organización? Explora los patrocinios",
 "Keep the Fire¦Burning.": "Mantén el fuego¦encendido.",
 "Help us keep Ignite free for every learner, everywhere. Your contribution supports the development of free courses, learning resources, and opportunities for students around the world.": "Ayúdanos a que Ignite siga siendo gratis para todos los estudiantes, en todas partes. Tu aporte apoya la creación de cursos gratis, recursos de aprendizaje y oportunidades para estudiantes de todo el mundo.",
 "As a thank-you, you can gift Embers to an Ignite learner of your choice.": "Como agradecimiento, puedes regalar Embers al estudiante de Ignite que elijas.",
@@ -3503,5 +3499,9 @@
 "Courses in Your Language": "Cursos en tu idioma",
 "The lessons and quizzes in our six open courses now come in {1} more languages. Press the globe at the top of the page to pick yours.": "Las lecciones y los cuestionarios de nuestros seis cursos abiertos ya están en {1} idiomas más. Toca el globo terráqueo en la parte de arriba de la página para elegir el tuyo.",
 "Slides, videos, Kahoots, Quizlets and Google Docs are still in English for now.": "Las diapositivas, los videos, los Kahoots, los Quizlets y los documentos de Google siguen en inglés por ahora.",
-"Share Ignite and earn gift cards when new students join. Parents and college students can get their own referral link and {1}-digit code.": "Comparte Ignite y gana tarjetas de regalo cuando se unan nuevos estudiantes. Los padres y los universitarios pueden obtener su propio enlace de invitación y un código de {1} dígitos."
+"Share Ignite and earn gift cards when new students join. Parents and college students can get their own referral link and {1}-digit code.": "Comparte Ignite y gana tarjetas de regalo cuando se unan nuevos estudiantes. Los padres y los universitarios pueden obtener su propio enlace de invitación y un código de {1} dígitos.",
+"Individual": "Persona",
+"Organization": "Organización",
+"${1} and up": "Desde ${1}",
+"Who is giving?": "¿Quién dona?"
 }

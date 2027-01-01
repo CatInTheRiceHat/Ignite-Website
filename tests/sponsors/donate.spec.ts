@@ -93,8 +93,14 @@ test('the page has no sponsorship offers and both pages link the right way', asy
   await page.goto('/donate');
   const words = (await page.locator('.sponsors-stage').textContent())!;
   expect(words).not.toMatch(/founding|corporate|advertis|ELC|meeting|partnership/i);
-  await page.getByRole('link', { name: 'Representing an organization? Explore sponsorships' }).click();
+  // The switch is in front of the scrolling hint, so it works before anything else is pressed.
+  const choice = (name: string) => page.getByRole('navigation', { name: 'Who is giving?' }).getByRole('link', { name });
+  await expect(choice('Individual')).toHaveAttribute('aria-current', 'page');
+  await choice('Organization').click();
   await expect(page).toHaveURL(/\/sponsors$/);
+  await expect(choice('Organization')).toHaveAttribute('aria-current', 'page');
+  await choice('Individual').click();
+  await expect(page).toHaveURL(/\/donate$/);
   await page.goto('/faq');
   const footer = page.locator('footer').getByRole('link');
   const names = await footer.allTextContents();

@@ -4,10 +4,10 @@ import StaffImage from '../ui/staff-image';
 import { internCount, teamMembers } from '../../data/mentors';
 
 // Plain words for what each founder does. Add a `note` with something in their own words when they have written one.
-const founders: { name: string; does: string; taught: string; note?: string; tilt: number }[] = [
-  { name: 'Austin Zhao', does: 'Runs the big picture', taught: 'Taught marketing and productivity', tilt: -4 },
-  { name: 'Elaine Che', does: 'Builds the website and the Learning Hub', taught: 'Taught project and nonprofit building', tilt: 2.5 },
-  { name: 'Michael Zhao', does: 'Keeps everything moving', taught: 'Taught science research', tilt: -2 },
+const founders: { name: string; does: string; note?: string; tilt: number }[] = [
+  { name: 'Austin Zhao', does: 'Runs the big picture', tilt: -4 },
+  { name: 'Elaine Che', does: 'Builds the website and the Learning Hub', tilt: 2.5 },
+  { name: 'Michael Zhao', does: 'Keeps everything moving', tilt: -2 },
 ];
 
 const story = [
@@ -35,7 +35,7 @@ export default function Founders() {
               <StaffImage src={teamMembers.find((member) => member.name === founder.name)?.image} alt={founder.name} width={400} height={400} loading="lazy" className="aspect-square w-full object-cover" />
               <h3 className="mt-5 text-2xl">{founder.name}</h3>
               <p className="mt-1 text-lg font-bold leading-snug">{founder.does}</p>
-              <p className="mt-2 text-base leading-relaxed text-[var(--text-light)]">{founder.note ?? founder.taught}</p>
+              {founder.note && <p className="mt-2 text-base leading-relaxed text-[var(--text-light)]">{founder.note}</p>}
             </motion.li>
           ))}
         </ul>
