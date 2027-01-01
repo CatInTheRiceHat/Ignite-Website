@@ -63,7 +63,7 @@ const F30 = [
 ["11Wllm5ox2ysP2TN1kdGj2tVmEKuZHYaeGlSbb2TKOVY", "s", "Relationships - Week 6 Slideshow: Your Playbook", "Relationships", 1]];
 const TIGHT30 = { zh: 1, ja: 1, th: 1 };
 const sq30_ = s => s.replace(/[\s\u200b¦~⏎]+/g, '');
-const clean30_ = s => String(s).replace(/\uE001/g, '').replace(/\uE000/g, '"');
+const cells30_ = s => String(s).replace(/\uE000/g, '"').split('\uE001').slice(1).map(x => x.trim());
 const names30_ = l => l[2] + ' (' + l[1] + ')';
 
 function setup30() {
@@ -76,11 +76,11 @@ function setup30() {
   Logger.log(rows.length + ' files to make');
 }
 
-function table30_(lang) { // each cell of T30 holds several languages, with tabs between them
-  const s = book_().getSheetByName('T30'), n = s.getLastRow(), head = s.getRange(1, 1, 1, s.getLastColumn()).getValues()[0].map(h => clean30_(h).split('\t').map(x => x.trim()));
+function table30_(lang) { // each cell of T30 holds several languages, each after the mark U+E001
+  const s = book_().getSheetByName('T30'), n = s.getLastRow(), head = s.getRange(1, 1, 1, s.getLastColumn()).getValues()[0].map(cells30_);
   const c = head.findIndex(h => h.includes(lang)), i = head[c].indexOf(lang), o = {};
   const en = s.getRange(2, 1, n - 1, 1).getValues(), to = c ? s.getRange(2, c + 1, n - 1, 1).getValues() : en;
-  en.forEach((r, k) => { const a = clean30_(String(r[0]).split('\t')[0]), b = clean30_(String(to[k][0]).split('\t')[i] || ''); if (b) o[sq30_(a)] = [a.split('¦'), b.split('¦')]; });
+  en.forEach((r, k) => { const a = cells30_(r[0])[0] || '', b = cells30_(to[k][0])[i] || ''; if (b) o[sq30_(a)] = [a.split('¦'), b.split('¦')]; });
   Logger.log(lang + ': ' + Object.keys(o).length + ' texts');
   return o;
 }
