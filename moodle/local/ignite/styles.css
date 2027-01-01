@@ -193,13 +193,13 @@ a.ignite-cp__back:hover, a.ignite-cp__on:hover { color: #1a1a2e; text-decoration
 .ignite-cp__line > :last-child { white-space: nowrap; }
 .ignite-cp__week { color: #1a1a2e; font-weight: 800; }
 /* The step bar: each step has the colour and the thin edge of its box on the course page, green once it is done. The step on
-   the page is a vibrant version of the same colour. */
+   the page is a slightly stronger shade of the same colour. */
 .ignite-cp__bar { display: flex; gap: 9px; margin: 0; padding: 0; list-style: none; }
 .ignite-cp__bar.is-many { gap: 6px; }
-.ignite-cp__bar li { --pale: var(--cp-read-box); --line: #ffcb2b; flex: 1; }
-.ignite-cp__bar .is-write { --pale: var(--cp-write-box); --line: #f07b2a; }
-.ignite-cp__bar .is-exam { --pale: var(--cp-exam-box); --line: #ff5c6c; }
-.ignite-cp__bar .is-done { --pale: var(--cp-done-box); --line: #3fcf6a; }
+.ignite-cp__bar li { --pale: var(--cp-read-box); --line: #ffe78f; flex: 1; }
+.ignite-cp__bar .is-write { --pale: var(--cp-write-box); --line: #ffc794; }
+.ignite-cp__bar .is-exam { --pale: var(--cp-exam-box); --line: #ffa29a; }
+.ignite-cp__bar .is-done { --pale: var(--cp-done-box); --line: #a6e5b4; }
 .ignite-cp__bar a { position: relative; display: block; height: 10px; border: 1px solid #efe6df; border-radius: 5px; background: var(--pale); }
 .ignite-cp__bar .is-done a { border-color: #d5ead9; }
 /* A taller area to tap than the bar itself. */
