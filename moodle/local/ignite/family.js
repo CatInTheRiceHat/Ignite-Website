@@ -57,7 +57,8 @@
     send.querySelectorAll('[data-copied]').forEach((to) => {
         to.closest('li').hidden = false;
         to.addEventListener('click', async() => {
-            const copied = copy(send.dataset.message) || await navigator.clipboard?.writeText(send.dataset.message).then(() => true, () => false);
+            const message = to.dataset.message ?? send.dataset.message;
+            const copied = copy(message) || await navigator.clipboard?.writeText(message).then(() => true, () => false);
             sent.textContent = copied ? to.dataset.copied : send.dataset.failed;
         });
     });
