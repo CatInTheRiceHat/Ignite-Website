@@ -746,9 +746,46 @@ if ($argv[2] === 'open') {
     // Whoever has an account goes the usual way.
     $kid = student('mum@example.test', ['email' => 'kid@example.test']);
     check(!$type('kid@example.test') && !$row('kid@example.test'), 'A student below college still cannot take part alone');
-    check(!$type(get_admin()->email) && !$row(core_text::strtolower(get_admin()->email)), 'nor can staff');
     person(['email' => 'shut@example.test', 'suspended' => 1]);
-    check(!$type('shut@example.test'), 'nor somebody whose account was closed');
+    check(!$type('shut@example.test') && !$row('shut@example.test'), 'nor somebody whose account was closed');
+
+    // Staff.
+    $staff = static function(string $email, string $role = '', array $change = []) use ($DB): stdClass {
+        $user = person(['email' => $email, 'firstname' => 'Robin', 'lastname' => 'Staff'] + $change);
+        $role === '' || role_assign($DB->get_field('role', 'id', ['shortname' => $role], MUST_EXIST), $user->id, context_system::instance()->id);
+        return $user;
+    };
+    $robin = $staff('robin@example.test', 'manager');
+    $mails = $type('Robin@example.test');
+    $works = $row('robin@example.test');
+    check(count($mails) === 1 && $mails[0]->to === 'robin@example.test' && $mails[0]->subject === 'Welcome to Ignite Referrals', 'Staff get the welcome like everyone else');
+    check(family::guest((int)$works->userid) && $works->state === family::JOINED && (int)family::staff((int)$works->userid)->id === (int)$robin->id && family::staff((int)$new->userid) === null,
+        'They take part like somebody without an account, and are known as staff');
+    check(family_links::read(token($mails[0], 'key'), 'view')->parent->id === $works->id && !preg_match($about, $plain($mails[0]->text)), 'Their button opens their page, and there is no word of a family or of Embers');
+    check(count($type('robin@example.test')) === 1 && $DB->count_records('local_ignite_refparent', ['email' => 'robin@example.test']) === 1, 'Typing it again brings a new link and no second row');
+    $admin = get_admin();
+    $was = $admin->email;
+    $DB->set_field('user', 'email', 'boss@example.test', ['id' => $admin->id]);
+    check(count($type('boss@example.test')) === 1 && (int)family::staff((int)$row('boss@example.test')->userid)->id === (int)$admin->id, 'So do administrators');
+    $DB->set_field('user', 'email', $was, ['id' => $admin->id]);
+    $look = person(['email' => 'look@example.test']);
+    $old = get_config('local_ignite', 'previewers');
+    set_config('previewers', (string)$look->id, 'local_ignite');
+    check(count($type('look@example.test')) === 1, 'and whoever looks at courses without joining them');
+    set_config('previewers', (string)$old, 'local_ignite');
+    $staff('gone@example.test', 'manager', ['suspended' => 1]);
+    check(!$type('gone@example.test') && !$row('gone@example.test'), 'but not once their account is closed');
+    set_config('allowaccountssameemail', 1);
+    $staff('shared@example.test', 'manager');
+    student('aunt@example.test', ['email' => 'shared@example.test']);
+    check(!$type('shared@example.test') && !$row('shared@example.test'), 'nor with an address that a student below college signs in with too');
+    student('sam@example.test');
+    $sam = $staff('sam@example.test', 'manager');
+    check($type('sam@example.test')[0]->subject === 'Welcome to Ignite Family Referrals' && !family::guest((int)$row('sam@example.test')->userid), 'Staff with a child on Ignite take part for the child');
+    set_config('familyopen', 0, 'local_ignite');
+    $staff('later@example.test', 'manager');
+    check(!$type('later@example.test') && count($type('robin@example.test')) === 1, 'With the switch off no new staff can start, and those who have go on');
+    set_config('familyopen', 1, 'local_ignite');
     $mails = $type('mum@example.test');
     check($mails[0]->subject === 'Welcome to Ignite Family Referrals' && (int)$row('mum@example.test')->userid === (int)$kid->id, 'A parent on Ignite takes part for their child, as before');
     person(['email' => 'half@example.test', 'confirmed' => 0]);
@@ -782,6 +819,19 @@ if ($argv[2] === 'open') {
     check(substr_count($desk, 'Not on Ignite') >= 4 && str_contains($desk, 'new@example.test') && str_contains($desk, 'name="familyopen" value="1" checked') && !str_contains($desk, '[['), 'Staff see them in both lists, and the switch');
     check(array_column(family_desk::data('', 'other@')['families'], 'email') === ['other@example.test'] && array_column(family_desk::data('', 'mum@')['families'], 'email') === ['mum@example.test'], 'and can search for them');
     check(family_desk::resend((int)$new->id) === 'sent' && post()[0]->to === 'new@example.test', 'and send them their link');
+
+    $them2 = (object)['id' => (int)$works->userid];
+    check(referrals::inviter(referrals::code($them2->id)) === $them2->id, 'A staff member’s code is known');
+    set_config('giftreview', 0, 'local_ignite');
+    friends($them2, 5);
+    $card2 = cards($them2)[5];
+    $flags = explode(',', $card2->flags);
+    check($card2->state === 'review' && in_array('staff', $flags, true) && !in_array('guest', $flags, true) && !post(), 'Their gift card waits for approval too, also when nobody else’s does');
+    set_config('giftreview', 1, 'local_ignite');
+    check(!$DB->record_exists_select('local_ignite_refgrant', 'friends > 0 AND userid = ?', [$robin->id]), 'and their own account gets no Embers');
+    $desk = $OUTPUT->render_from_template('local_ignite/family_desk', family_desk::data('', 'robin@'));
+    check(substr_count($desk, 'Robin Staff (staff)') === 2 && str_contains($desk, 'user/profile.php?id=' . $robin->id) && str_contains($desk, 'This person is on the Ignite staff') && !str_contains($desk, '[['),
+        'The approval page says who it is and that they are staff');
 
     // The gift card.
     approve($them);

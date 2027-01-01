@@ -133,7 +133,9 @@ final class family_desk {
 
     private static function student(\stdClass $row): array {
         if (family::guest((int)$row->userid)) {
-            return ['name' => self::say('guest'), 'url' => null];
+            $staff = family::staff((int)$row->userid);
+            return $staff ? ['name' => self::say('staff', trim($staff->firstname . ' ' . $staff->lastname)),
+                'url' => (new \moodle_url('/user/profile.php', ['id' => $staff->id]))->out(false)] : ['name' => self::say('guest'), 'url' => null];
         }
         return $row->userid > 0 && $row->firstname !== null && !$row->deleted ? ['name' => trim($row->firstname . ' ' . $row->lastname),
             'url' => (new \moodle_url('/user/profile.php', ['id' => $row->userid]))->out(false)] : ['name' => self::say('erased'), 'url' => null];

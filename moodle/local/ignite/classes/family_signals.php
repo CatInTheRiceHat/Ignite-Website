@@ -12,7 +12,7 @@ defined('MOODLE_INTERNAL') || die();
  */
 final class family_signals {
     /** Each has a text, giftflag_ and its name. "changed" is added by family_rewards when the address changed after the claim. */
-    public const ALL = ['guest', 'college', 'grade', 'same', 'household', 'inbox', 'burst', 'network', 'moved', 'many', 'changed'];
+    public const ALL = ['guest', 'staff', 'college', 'grade', 'same', 'household', 'inbox', 'burst', 'network', 'moved', 'many', 'changed'];
     /** This many friends who qualified within an hour. */
     private const BURST = 5;
     /** This many friends on the learner's own internet address, if they are at least half of them. For a guest, on any one address. */
@@ -24,6 +24,7 @@ final class family_signals {
     public static function of(int $userid, int $friends, string $email): array {
         global $DB;
         $guest = family::guest($userid);
+        $staff = $guest && family::staff($userid) !== null;
         $student = $guest ? null : $DB->get_record('user', ['id' => $userid], 'id, email, lastip', MUST_EXIST);
         // An account that was erased since is left out. It stays in the count.
         $list = $DB->get_records_sql("SELECT r.id, r.timequalified, u.email, u.lastip FROM {local_ignite_referral} r JOIN {user} u ON u.id = r.userid
@@ -41,7 +42,9 @@ final class family_signals {
         }
         $found = [
             // Anyone with an email address can be one, so a person always looks before money goes out.
-            'guest' => $guest,
+            'guest' => $guest && !$staff,
+            // Whoever approves gift cards should know when it is for one of the team.
+            'staff' => $staff,
             // They chose the grade themselves, so a person always looks before money goes out.
             'college' => $college,
             // The sign-up page asks a college student for no parent, so the grade may have been another one then.

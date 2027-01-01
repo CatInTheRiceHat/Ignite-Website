@@ -19,7 +19,8 @@ defined('MOODLE_INTERNAL') || die();
  * there is a parent on the account as well, either can, and whoever says yes first is the one: the same friends never pay twice.
  *
  * With "familyopen" on, somebody who isn't on Ignite at all can take part as well. The code calls them a guest. They have a link, a
- * count and gift cards like everyone else, but no learner, so no Embers.
+ * count and gift cards like everyone else, but no learner, so no Embers. Staff take part the same way, because their accounts are no
+ * learner's either.
  */
 final class family {
     /** The parent or guardian's address, by profile field short name. It comes from the sign-up page. */
@@ -57,6 +58,23 @@ final class family {
     /** Whether this number stands for a guest, and not for a learner. */
     public static function guest(int $userid): bool {
         return $userid > self::GUESTS;
+    }
+
+    /** @return \stdClass[] the confirmed accounts that sign in with this address. Brothers and sisters can share one */
+    private static function accounts(string $email): array {
+        global $DB;
+        return $email === '' ? [] : $DB->get_records_select('user', 'LOWER(TRIM(email)) = ? AND deleted = 0 AND confirmed = 1', [$email], 'id');
+    }
+
+    /** Whether this is a staff account: an open one that is not a learner's. */
+    private static function works(\stdClass $user): bool {
+        return !$user->suspended && !isguestuser($user) && !referrals::eligible($user);
+    }
+
+    /** The account of the staff member behind a guest's number, or null when it is somebody who isn't on Ignite. */
+    public static function staff(int $userid): ?\stdClass {
+        $staff = array_filter(self::guest($userid) ? self::accounts(self::address($userid)) : [], [self::class, 'works']);
+        return reset($staff) ?: null;
     }
 
     /** An address as it is kept and compared, or nothing if it is not one. */
@@ -226,7 +244,7 @@ final class family {
     /**
      * Someone typed an address on the page to get a link. The page itself says the same whatever it was, and leaves the looking
      * up to the task, so that neither its words nor its speed tells who is a parent here. This is that task. With $guests, an
-     * address that isn't on Ignite starts as a guest. Returns false when there were too many new ones today and this one has to wait.
+     * address that isn't on Ignite, or is a staff member's, starts as a guest. Returns false when there were too many new ones today and this one has to wait.
      */
     public static function requested(string $email, bool $guests = false): bool {
         global $DB;
@@ -238,8 +256,8 @@ final class family {
         if (!$row && ($students = self::students($email))) {
             $row = access::locked('family:' . sha1($email), static fn(): \stdClass => self::row((int)$students[0]->id, $email));
         }
-        // A student below college, or staff, has an account but can't take part with it, and is no guest either.
-        if (!$row && $guests && self::open() && !$DB->record_exists_select('user', 'LOWER(TRIM(email)) = ? AND deleted = 0 AND confirmed = 1', [$email])) {
+        // A student below college has an account but can't take part with it, and is no guest either.
+        if (!$row && $guests && self::open() && !array_filter(self::accounts($email), static fn(\stdClass $user): bool => !self::works($user))) {
             if ($DB->count_records_select('local_ignite_refparent', 'userid > ? AND timecreated > ?', [self::GUESTS, time() - DAYSECS]) >= self::DAILY) {
                 return false;
             }
