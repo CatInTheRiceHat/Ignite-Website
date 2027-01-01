@@ -320,11 +320,8 @@
 "Hi, We’re the Ones Who Started This!": "مرحبًا، نحن من بدأ هذا!",
 "We go to high school in California. We do homework, then we do Ignite.": "ندرس في مدرسة ثانوية في كاليفورنيا. ننهي واجباتنا، ثم نعمل على Ignite.",
 "Runs the big picture": "إدارة الصورة الكاملة",
-"Taught marketing and productivity": "تدريس التسويق والإنتاجية",
 "Builds the website and the Learning Hub": "بناء الموقع ومنصة التعلّم",
-"Taught project and nonprofit building": "تدريس بناء المشاريع والمنظمات غير الربحية",
 "Keeps everything moving": "الحفاظ على سير كل الأمور",
-"Taught science research": "تدريس البحث العلمي",
 "Before Ignite": "قبل Ignite",
 "Our First Try Wasn’t Even Ignite.": "محاولتنا الأولى لم تكن Ignite أصلًا.",
 "It was a school club called Saratoga Synergy. It was there to connect young people with adults and help them form that connection, and it didn’t work out.": "كانت ناديًا مدرسيًا اسمه Saratoga Synergy. كان هدفه أن يجمع الشباب بالكبار ويساعدهم على بناء هذه العلاقة، لكنه لم ينجح.",
@@ -1040,7 +1037,6 @@
 "Get a gift code by email, or give without Embers.": "احصل على رمز هدية بالبريد الإلكتروني، أو تبرّع بدون Embers.",
 "Share the code with your child or another Ignite learner.": "شارك الرمز مع طفلك أو مع متعلم آخر في Ignite.",
 "Light up the whole sky. Help us create new free courses and open more opportunities for students around the world.": "أضئ السماء كلها. ساعدنا على إنشاء دورات مجانية جديدة وفتح المزيد من الفرص للطلاب حول العالم.",
-"Representing an organization? Explore sponsorships": "هل تمثّل مؤسسة؟ استكشف الرعاية",
 "Keep the Fire¦Burning.": "أبقِ الشعلة¦مشتعلة.",
 "Help us keep Ignite free for every learner, everywhere. Your contribution supports the development of free courses, learning resources, and opportunities for students around the world.": "ساعدنا على إبقاء Ignite مجانيًا لكل متعلم في كل مكان. مساهمتك تدعم تطوير الدورات المجانية والموارد التعليمية والفرص للطلاب حول العالم.",
 "As a thank-you, you can gift Embers to an Ignite learner of your choice.": "تعبيرًا عن شكرنا، يمكنك إهداء Embers إلى متعلم في Ignite من اختيارك.",
@@ -3503,5 +3499,9 @@
 "Courses in Your Language": "دورات بلغتك",
 "The lessons and quizzes in our six open courses now come in {1} more languages. Press the globe at the top of the page to pick yours.": "دروس دوراتنا الست المفتوحة واختباراتها القصيرة متاحة الآن بـ {1} لغة أخرى. اضغط على الكرة الأرضية أعلى الصفحة لاختيار لغتك.",
 "Slides, videos, Kahoots, Quizlets and Google Docs are still in English for now.": "العروض التقديمية ومقاطع الفيديو وألعاب Kahoot وQuizlet ومستندات Google ما زالت بالإنجليزية حاليًا.",
-"Share Ignite and earn gift cards when new students join. Parents and college students can get their own referral link and {1}-digit code.": "شارك Ignite واكسب بطاقات هدايا عندما ينضم طلاب جدد. يمكن لأولياء الأمور وطلاب الجامعات الحصول على رابط دعوة خاص بهم ورمز من {1} أرقام."
+"Share Ignite and earn gift cards when new students join. Parents and college students can get their own referral link and {1}-digit code.": "شارك Ignite واكسب بطاقات هدايا عندما ينضم طلاب جدد. يمكن لأولياء الأمور وطلاب الجامعات الحصول على رابط دعوة خاص بهم ورمز من {1} أرقام.",
+"Individual": "فرد",
+"Organization": "مؤسسة",
+"${1} and up": "من {1}$ فأكثر",
+"Who is giving?": "من المتبرع؟"
 }

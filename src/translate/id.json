@@ -320,11 +320,8 @@
 "Hi, We’re the Ones Who Started This!": "Hai, Kamilah yang Memulai Semua Ini!",
 "We go to high school in California. We do homework, then we do Ignite.": "Kami siswa SMA di California. Kami mengerjakan PR, lalu mengerjakan Ignite.",
 "Runs the big picture": "Mengatur gambaran besarnya",
-"Taught marketing and productivity": "Pernah mengajar pemasaran dan produktivitas",
 "Builds the website and the Learning Hub": "Membangun situs web dan Learning Hub",
-"Taught project and nonprofit building": "Pernah mengajar pembuatan proyek dan organisasi nirlaba",
 "Keeps everything moving": "Menjaga semuanya tetap berjalan",
-"Taught science research": "Pernah mengajar penelitian sains",
 "Before Ignite": "Sebelum Ignite",
 "Our First Try Wasn’t Even Ignite.": "Percobaan Pertama Kami Bahkan Bukan Ignite.",
 "It was a school club called Saratoga Synergy. It was there to connect young people with adults and help them form that connection, and it didn’t work out.": "Itu klub sekolah bernama Saratoga Synergy. Tujuannya menghubungkan anak muda dengan orang dewasa dan membantu mereka membangun hubungan itu, tapi ternyata tidak berhasil.",
@@ -1040,7 +1037,6 @@
 "Get a gift code by email, or give without Embers.": "Dapatkan kode hadiah lewat email, atau berdonasi tanpa Embers.",
 "Share the code with your child or another Ignite learner.": "Bagikan kodenya kepada anakmu atau siswa Ignite lain.",
 "Light up the whole sky. Help us create new free courses and open more opportunities for students around the world.": "Terangi seluruh langit. Bantu kami membuat kursus gratis baru dan membuka lebih banyak kesempatan bagi siswa di seluruh dunia.",
-"Representing an organization? Explore sponsorships": "Mewakili sebuah organisasi? Lihat pilihan sponsor",
 "Keep the Fire¦Burning.": "Jaga Api Tetap¦Menyala.",
 "Help us keep Ignite free for every learner, everywhere. Your contribution supports the development of free courses, learning resources, and opportunities for students around the world.": "Bantu kami menjaga Ignite tetap gratis untuk setiap siswa, di mana pun. Kontribusimu mendukung pengembangan kursus gratis, materi belajar, dan kesempatan bagi siswa di seluruh dunia.",
 "As a thank-you, you can gift Embers to an Ignite learner of your choice.": "Sebagai ucapan terima kasih, kamu bisa menghadiahkan Embers kepada siswa Ignite pilihanmu.",
@@ -3503,5 +3499,9 @@
 "Courses in Your Language": "Kursus dalam Bahasamu",
 "The lessons and quizzes in our six open courses now come in {1} more languages. Press the globe at the top of the page to pick yours.": "Pelajaran dan kuis di enam kursus kami yang terbuka kini tersedia dalam {1} bahasa lain. Tekan gambar bola dunia di bagian atas halaman untuk memilih bahasamu.",
 "Slides, videos, Kahoots, Quizlets and Google Docs are still in English for now.": "Slide, video, Kahoot, Quizlet, dan Google Docs untuk sementara masih dalam bahasa Inggris.",
-"Share Ignite and earn gift cards when new students join. Parents and college students can get their own referral link and {1}-digit code.": "Bagikan Ignite dan dapatkan kartu hadiah saat siswa baru bergabung. Orang tua dan mahasiswa bisa mendapatkan tautan undangan sendiri dan kode {1} digit."
+"Share Ignite and earn gift cards when new students join. Parents and college students can get their own referral link and {1}-digit code.": "Bagikan Ignite dan dapatkan kartu hadiah saat siswa baru bergabung. Orang tua dan mahasiswa bisa mendapatkan tautan undangan sendiri dan kode {1} digit.",
+"Individual": "Perorangan",
+"Organization": "Organisasi",
+"${1} and up": "Mulai ${1}",
+"Who is giving?": "Siapa yang memberi?"
 }

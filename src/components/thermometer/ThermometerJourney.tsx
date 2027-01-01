@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { animate, motion, transform, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import type { MotionStyle, MotionValue } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUp } from 'lucide-react';
+import GivingSwitch from '../donate/GivingSwitch';
 import { RedirectArrow } from '../ui/redirect-arrow';
 import { art, ART_REVISION, tierLooks as tiers } from './tiers';
 import '../../pages/sponsors.css';
@@ -151,7 +152,7 @@ interface ThermometerJourneyProps {
   /** The amount of each tier, from Ember to Nova. */
   ranges: readonly string[];
   /** The link at the top right. */
-  headerLink: { to: string; text: string };
+  headerLink?: { to: string; text: string };
   /** The words beside the thermometer on the first screen. */
   intro: ReactNode;
   /** The box across from Nova's card. */
@@ -288,10 +289,12 @@ export default function ThermometerJourney({ purpose, ranges, headerLink, intro,
 
       <header className="sponsors-header">
         <Link to="/" aria-label="Ignite home" className="sponsors-brand"><img src={`/mascots/Logo.png?v=${ART_REVISION}`} width="32" height="32" alt="" />Ignite</Link>
-        <Link to={headerLink.to} className="sponsors-back">{headerLink.text} <RedirectArrow size={16} /></Link>
+        {headerLink && <Link to={headerLink.to} className="sponsors-back">{headerLink.text} <RedirectArrow size={16} /></Link>}
       </header>
+      {!phone && <GivingSwitch purpose={purpose} />}
 
       <motion.div className="sponsors-intro" style={{ opacity: introOpacity, visibility: introVisibility }}>
+        {phone && <GivingSwitch purpose={purpose} />}
         {intro}
       </motion.div>
 

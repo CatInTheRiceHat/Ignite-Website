@@ -320,11 +320,8 @@
 "Hi, We’re the Ones Who Started This!": "Hi, Kami ang Nagsimula Nito!",
 "We go to high school in California. We do homework, then we do Ignite.": "High school students kami sa California. Gumagawa kami ng homework, tapos Ignite naman.",
 "Runs the big picture": "Namamahala sa kabuuan",
-"Taught marketing and productivity": "Nagturo ng marketing at productivity",
 "Builds the website and the Learning Hub": "Gumagawa ng website at ng Learning Hub",
-"Taught project and nonprofit building": "Nagturo ng paggawa ng project at nonprofit",
 "Keeps everything moving": "Tinitiyak na tuloy-tuloy ang lahat",
-"Taught science research": "Nagturo ng science research",
 "Before Ignite": "Bago ang Ignite",
 "Our First Try Wasn’t Even Ignite.": "Hindi Pa Nga Ignite ang Una Naming Sinubukan.",
 "It was a school club called Saratoga Synergy. It was there to connect young people with adults and help them form that connection, and it didn’t work out.": "School club ito na tinawag na Saratoga Synergy. Para ito sa pag-uugnay ng mga kabataan at adult at pagtulong sa kanilang mabuo ang koneksyong iyon, pero hindi ito nagtagumpay.",
@@ -1040,7 +1037,6 @@
 "Get a gift code by email, or give without Embers.": "Kumuha ng gift code sa email, o magbigay nang walang Embers.",
 "Share the code with your child or another Ignite learner.": "Ibahagi ang code sa anak mo o sa ibang Ignite learner.",
 "Light up the whole sky. Help us create new free courses and open more opportunities for students around the world.": "Paliwanagin ang buong langit. Tulungan kaming gumawa ng mga bagong libreng course at magbukas ng mas maraming oportunidad para sa mga estudyante sa buong mundo.",
-"Representing an organization? Explore sponsorships": "Kumakatawan sa isang organisasyon? Tingnan ang mga sponsorship",
 "Keep the Fire¦Burning.": "Panatilihing¦Nag-aalab ang Apoy.",
 "Help us keep Ignite free for every learner, everywhere. Your contribution supports the development of free courses, learning resources, and opportunities for students around the world.": "Tulungan kaming panatilihing libre ang Ignite para sa bawat learner, saan man. Sinusuportahan ng kontribusyon mo ang paggawa ng mga libreng course, learning resource at oportunidad para sa mga estudyante sa buong mundo.",
 "As a thank-you, you can gift Embers to an Ignite learner of your choice.": "Bilang pasasalamat, puwede kang magregalo ng Embers sa isang Ignite learner na pipiliin mo.",
@@ -3503,5 +3499,9 @@
 "Courses in Your Language": "Mga Course sa Wika Mo",
 "The lessons and quizzes in our six open courses now come in {1} more languages. Press the globe at the top of the page to pick yours.": "Ang mga lesson at quiz sa anim naming bukas na course ay nasa {1} pang wika na ngayon. Pindutin ang globo sa itaas ng page para piliin ang sa iyo.",
 "Slides, videos, Kahoots, Quizlets and Google Docs are still in English for now.": "Nasa English pa rin sa ngayon ang mga slide, video, Kahoot, Quizlet at Google Docs.",
-"Share Ignite and earn gift cards when new students join. Parents and college students can get their own referral link and {1}-digit code.": "Ibahagi ang Ignite at makakuha ng mga gift card kapag may sumaling bagong estudyante. Puwedeng kumuha ang mga magulang at estudyante sa kolehiyo ng sarili nilang referral link at code na may {1} numero."
+"Share Ignite and earn gift cards when new students join. Parents and college students can get their own referral link and {1}-digit code.": "Ibahagi ang Ignite at makakuha ng mga gift card kapag may sumaling bagong estudyante. Puwedeng kumuha ang mga magulang at estudyante sa kolehiyo ng sarili nilang referral link at code na may {1} numero.",
+"Individual": "Indibidwal",
+"Organization": "Organisasyon",
+"${1} and up": "${1} pataas",
+"Who is giving?": "Sino ang magbibigay?"
 }

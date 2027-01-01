@@ -320,11 +320,8 @@
 "Hi, We’re the Ones Who Started This!": "ሰላም፣ ይህን የጀመርነው እኛ ነን!",
 "We go to high school in California. We do homework, then we do Ignite.": "በካሊፎርኒያ የሁለተኛ ደረጃ ተማሪዎች ነን። የቤት ሥራችንን እንሠራለን፣ ከዚያ Igniteን እንሠራለን።",
 "Runs the big picture": "አጠቃላይ አቅጣጫውን ይመራሉ",
-"Taught marketing and productivity": "ማርኬቲንግ እና ውጤታማነትን አስተምረዋል",
 "Builds the website and the Learning Hub": "ድረ ገጹን እና የመማሪያ ማዕከሉን ይገነባሉ",
-"Taught project and nonprofit building": "የፕሮጀክት እና ለትርፍ ያልተቋቋመ ድርጅት ግንባታን አስተምረዋል",
 "Keeps everything moving": "ሁሉም ነገር እንዲቀጥል ያደርጋሉ",
-"Taught science research": "ሳይንሳዊ ምርምርን አስተምረዋል",
 "Before Ignite": "ከIgnite በፊት",
 "Our First Try Wasn’t Even Ignite.": "የመጀመሪያ ሙከራችን Ignite እንኳ አልነበረም።",
 "It was a school club called Saratoga Synergy. It was there to connect young people with adults and help them form that connection, and it didn’t work out.": "Saratoga Synergy የሚባል የትምህርት ቤት ክበብ ነበር። ዓላማው ወጣቶችን ከአዋቂዎች ጋር ማገናኘት እና ያንን ግንኙነት እንዲፈጥሩ መርዳት ነበር፤ ግን አልተሳካም።",
@@ -1040,7 +1037,6 @@
 "Get a gift code by email, or give without Embers.": "የስጦታ ኮድ በኢሜይል ያግኙ፣ ወይም ያለ Embers ይስጡ።",
 "Share the code with your child or another Ignite learner.": "ኮዱን ለልጅዎ ወይም ለሌላ የIgnite ተማሪ ያካፍሉ።",
 "Light up the whole sky. Help us create new free courses and open more opportunities for students around the world.": "ሰማዩን ሁሉ ያብሩ። አዳዲስ ነፃ ኮርሶችን እንድንፈጥር እና በዓለም ዙሪያ ላሉ ተማሪዎች ተጨማሪ ዕድሎችን እንድንከፍት ይርዱን።",
-"Representing an organization? Explore sponsorships": "ድርጅት ይወክላሉ? ስፖንሰርነቶችን ይመልከቱ",
 "Keep the Fire¦Burning.": "እሳቱ እንደነደደ¦እንዲቀጥል ያድርጉ።",
 "Help us keep Ignite free for every learner, everywhere. Your contribution supports the development of free courses, learning resources, and opportunities for students around the world.": "Ignite በሁሉም ቦታ ላለ ተማሪ ሁሉ ነፃ ሆኖ እንዲቀጥል ይርዱን። አስተዋጽኦዎ በዓለም ዙሪያ ላሉ ተማሪዎች ነፃ ኮርሶችን፣ የመማሪያ መርጃዎችን እና ዕድሎችን ለማዘጋጀት ይረዳል።",
 "As a thank-you, you can gift Embers to an Ignite learner of your choice.": "እንደ ምስጋና፣ ለመረጡት የIgnite ተማሪ Embers በስጦታ መስጠት ይችላሉ።",
@@ -3503,5 +3499,9 @@
 "Courses in Your Language": "ኮርሶች በቋንቋዎ",
 "The lessons and quizzes in our six open courses now come in {1} more languages. Press the globe at the top of the page to pick yours.": "በስድስቱ ክፍት ኮርሶቻችን ያሉት ትምህርቶች እና ፈተናዎች አሁን በተጨማሪ {1} ቋንቋዎች ይገኛሉ። የእርስዎን ለመምረጥ በገጹ ላይኛው ክፍል ያለውን የዓለም ሉል ይጫኑ።",
 "Slides, videos, Kahoots, Quizlets and Google Docs are still in English for now.": "ስላይዶች፣ ቪዲዮዎች፣ Kahoot፣ Quizlet እና Google Docs ለአሁኑ በእንግሊዝኛ ናቸው።",
-"Share Ignite and earn gift cards when new students join. Parents and college students can get their own referral link and {1}-digit code.": "Igniteን ለሌሎች ያጋሩ እና አዲስ ተማሪዎች ሲቀላቀሉ የስጦታ ካርዶችን ያግኙ። ወላጆች እና የኮሌጅ ተማሪዎች የራሳቸውን የግብዣ አገናኝ እና ባለ {1} አሃዝ ኮድ ማግኘት ይችላሉ።"
+"Share Ignite and earn gift cards when new students join. Parents and college students can get their own referral link and {1}-digit code.": "Igniteን ለሌሎች ያጋሩ እና አዲስ ተማሪዎች ሲቀላቀሉ የስጦታ ካርዶችን ያግኙ። ወላጆች እና የኮሌጅ ተማሪዎች የራሳቸውን የግብዣ አገናኝ እና ባለ {1} አሃዝ ኮድ ማግኘት ይችላሉ።",
+"Individual": "ግለሰብ",
+"Organization": "ድርጅት",
+"${1} and up": "${1} እና ከዚያ በላይ",
+"Who is giving?": "ማን ነው የሚለግሰው?"
 }
