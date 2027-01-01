@@ -77,7 +77,7 @@ final class family_mail {
                 }
                 $mark = ['local_ignite_refparent', 'timewelcomed', [(int)$parent->id]];
                 $values += ['first_name' => $own ? $name : self::parent_name($parent), 'referral_link' => referrals::link(referrals::code((int)$parent->userid)),
-                    'gift_milestones' => self::milestones($own)];
+                    'gift_milestones' => ($own && !$guest ? get_string('family_mail_embers', 'local_ignite') . ' ' : '') . self::milestones($own)];
                 break;
             case 'milestone':
                 $new = family_rewards::on() ? $DB->get_records('local_ignite_refreward', ['userid' => $parent->userid, 'state' => 'available', 'timenotified' => 0], 'friends') : [];

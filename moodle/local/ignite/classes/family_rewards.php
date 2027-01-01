@@ -10,8 +10,8 @@ use local_ignite\giftcards\routes;
 defined('MOODLE_INTERNAL') || die();
 
 /**
- * Gift cards for parents: one for each milestone of a learner's referrals, once in a lifetime. The count is the one in
- * referrals.
+ * Gift cards for parents: one for each milestone of a learner's referrals, once in a lifetime. They stand beside the learner's
+ * Embers and never touch them. The count is the one in referrals.
  *
  *   available -> review or approved -> sending -> sent
  *                review -> rejected    sending -> pending, unsure or failed
@@ -48,7 +48,7 @@ final class family_rewards {
     private const WATCH = 7 * DAYSECS;
     private const AT_ONCE = 20;
 
-    /** Whether gift cards are offered. */
+    /** Whether gift cards are offered. The switch has nothing to do with the learners' Embers. */
     public static function on(): bool {
         return family::on() && access::enabled('giftcards');
     }
@@ -99,7 +99,7 @@ final class family_rewards {
 
     // Unlocking.
 
-    /** A friend of this learner has just qualified. Whatever goes wrong here, the friend still counts, and the task tries again. */
+    /** A friend of this learner has just qualified. Whatever goes wrong here, the learner's Embers are safe, and the task tries again. */
     public static function reached(int $userid): void {
         try {
             self::unlock($userid);
