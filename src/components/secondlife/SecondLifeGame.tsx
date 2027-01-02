@@ -336,7 +336,7 @@ export default function SecondLifeGame() {
       <section className="sl-layer" data-away={flag(screen !== 'intro' && screen !== 'loading' && screen !== 'failed' && screen !== 'signin')}>
         <div ref={boxes.intro} className="mt-[clamp(4.2rem,11vh,7.5rem)] flex max-w-[40rem] flex-col items-center px-5 text-center">
           <p className="sl-label text-base text-white/85">Daily Game #{String(game?.number ?? gameNumber(dayKey())).padStart(3, '0')}</p>
-          <h1 className="mt-1 font-rammetto leading-none [font-size:clamp(2.8rem,11vw,5.5rem)]">Second Life</h1>
+          <h1 className="-mb-[.075em] mt-[calc(.25rem-.075em)] font-rammetto leading-[1.15] [font-size:clamp(2.8rem,11vw,5.5rem)]">Second Life</h1>
           <p className="mt-4 font-display text-xl font-bold sm:text-2xl">Give everyday objects a second life.</p>
           {/* Someone who comes back in the middle of the day's game has read the rest, and their fire needs the room. */}
           {!played && <p className="mt-2 text-lg text-white/90">Five objects, 30 seconds each. Think of the most creative new use that would really work, and the campfire shows what it is worth.</p>}
