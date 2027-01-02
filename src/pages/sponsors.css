@@ -73,8 +73,8 @@ body:has(.sponsors-journey) > sol-widget { display: none !important; }
 .sponsor-tier-description { min-height: 3em; margin: 22px 0 0; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.6; }
 .sponsor-founding { display: table; margin: 22px 0 0; padding: 7px 12px; border-radius: 8px; border: 1px solid #FCF8FF; background: transparent; font-size: clamp(14px, 1.3vw, 19px); font-weight: 800; }
 .sponsors-header { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; padding: 28px 5%; z-index: 5; }
-/* In front of the scrolling hint, so that it can be read and pressed from the start. */
-.giving-switch { position: absolute; top: 16px; left: 50%; translate: -50% 0; z-index: 9; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; min-width: 310px; padding: 5px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 6px 24px #352b2933; }
+/* In front of the scrolling hint, so that it can be read and pressed from the start. Its top is level with the top of the letters in the link on the right. */
+.giving-switch { position: absolute; top: 33px; left: 50%; translate: -50% 0; z-index: 9; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; min-width: 310px; padding: 5px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 6px 24px #352b2933; }
 .giving-switch a { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 50px; padding: 4px 18px; border-radius: 999px; color: var(--text-charcoal); text-align: center; line-height: 1.25; transition: background 0.2s; }
 .giving-switch a:hover { background: #FFE6CC; }
 .giving-switch a[aria-current] { background: var(--primary-orange); color: #FFFFFF; }

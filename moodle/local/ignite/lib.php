@@ -38,6 +38,26 @@ function local_ignite_after_require_login($courseorid, $autologinguest, $cm, $se
     }
 }
 
+/** Native callback: the course menu at the left gets short names, see \local_ignite\course_menu. */
+function local_ignite_override_webservice_execution($function, $params) {
+    if (($function->name ?? '') !== 'core_courseformat_get_state' || !class_exists(\local_ignite\course_menu::class)) {
+        return false; // Nothing is overridden: Moodle goes on to run the real function.
+    }
+    // Moodle stops at the first plugin with an answer, so the others, which may refuse the call, are asked from here.
+    $answer = false;
+    foreach (get_plugins_with_function('override_webservice_execution') as $plugins) {
+        foreach ($plugins as $callback) {
+            if ($answer === false && $callback !== __FUNCTION__) {
+                $answer = $callback($function, $params);
+            }
+        }
+    }
+    if ($answer === false) {
+        $answer = call_user_func_array([$function->classname, $function->methodname], $params);
+    }
+    return \local_ignite\course_menu::answer($answer);
+}
+
 /** Shared approved configuration artwork; no personal uploads or remote asset URLs. */
 function local_ignite_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload, array $options = []): void {
     global $DB;

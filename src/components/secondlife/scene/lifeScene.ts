@@ -7,10 +7,11 @@ import { loadSol } from '../../sol/solModel';
 import {
   brushTexture, createAir, createContact, createForest, createGlow, createGrass, createLand, createSky, createStars, glowTexture, ground, model, paint, prop, seeded, type Air, type Tree,
 } from '../../home/camp/kit';
-import { daylightAt } from '../daylight';
+import { dawnAt, daylightAt } from '../daylight';
 import { breathe } from '../../home/camp/pace';
 import { createStage } from '../../home/camp/stage';
 import { createFire } from './fire';
+import { createSlam } from './slam';
 import { arc, createPuppet, createThrows, GRAVITY, restPose, type Act } from './throws';
 
 // The camp of Second Life: the campfire in the middle, a pile of firewood on the left where Sol throws from, pines and far mountains
@@ -49,8 +50,8 @@ export interface Life {
   rest: (on: boolean) => void;
   /** Slow motion, for the page where the throws are tried out. */
   pace: (speed: number) => void;
-  /** For the same page: holds the camp at one time of day, from 0 (night) to 1 (day). `null` follows the clock again. */
-  daylight: (value: number | null) => void;
+  /** For the same page: holds the camp at one time of day, from 0 (night) to 1 (day), with `dawn` of the sunrise. `null` follows the clock again. */
+  daylight: (value: number | null, dawn?: number) => void;
   dispose: () => void;
 }
 
@@ -66,8 +67,10 @@ const LOG = { long: 1.05, thick: 0.17 };
 /** The camp at night and in the day. Between the two it is a blend, by the player's own clock (../daylight). */
 const NIGHT = { fog: '#6d4787', thick: 0.0105, top: '#2a1b6c', mid: '#8449b0', low: '#f2a08f', sunHigh: -0.05, sunlight: 0.6, stars: 0.7, around: '#9384dc', aroundStrong: 1.3, above: '#c3a8ff', aboveStrong: 0.95, rim: '#b48be6' };
 const DAY = { fog: '#9cc8ea', thick: 0.0078, top: '#1a4fb4', mid: '#2f74d4', low: '#bfe5fa', sunHigh: 1.25, sunlight: 0.3, stars: 0, around: '#e6eeff', aroundStrong: 2.3, above: '#fff0d2', aboveStrong: 2.6, rim: '#fff6e0' };
+/** The sunrise, which is laid over the blend of the two in the morning: a pink and gold sky, and the sun low on the right. */
+const DAWN = { fog: '#e8a9a8', top: '#a35fb4', mid: '#ff9d86', low: '#ffcf80', around: '#d9b6e0', above: '#ffc890', rim: '#ffc9a0', hills: '#ffc2c4', sun: new Vector3(0.11, 0.115, -1), sunlight: 0.4 };
 /** In the day the camp dims while the fire shows what an answer earned, so that the fire's color and the words stand out as they do at night. */
-const DIM = { sky: 0.15, light: 0.32 };
+const DIM = { sky: 0.15, dawnSky: 0.45, light: 0.32 };
 /** A short hush between the log landing and the fire starting to climb. */
 const HUSH = 0.8;
 /** How high the foot of the flame is. */
@@ -84,6 +87,7 @@ const land = (x: number, z: number) => (ground(x, z) - (z < -16 ? (-z - 16) * 0.
  */
 function createMountains() {
   const group = new Group();
+  const [plain, pink] = [new Color('#ffffff'), new Color(DAWN.hills)];
   const rows = [
     { far: 176, low: 26, high: 60, seed: 1.3, night: ['#7d5bb5', '#f3b9c4', '#c98aa8'], day: ['#6f93c9', '#ffffff', '#a9cdea'] },
     { far: 166, low: 18, high: 44, seed: 4.1, night: ['#5b3f96', '#b58fd6', '#9a6aa6'], day: ['#557fb4', '#cfe2f2', '#8fbbdc'] },
@@ -124,13 +128,13 @@ function createMountains() {
   }
   return {
     group,
-    /** `day` is how much daylight there is, 0 to 1. `dark` dims the mountains, 0 to 1. */
-    light: (day: number, dark: number) => {
+    /** `day` is how much daylight there is, 0 to 1, and `dawn` how much of the sunrise. `dark` dims the mountains, 0 to 1. */
+    light: (day: number, dawn: number, dark: number) => {
       for (const { shown, night, day: sunny, look } of painted) {
         const colors = shown.array as Float32Array;
         for (let i = 0; i < colors.length; i++) colors[i] = night[i] + (sunny[i] - night[i]) * day;
         shown.needsUpdate = true;
-        look.color.setScalar(1 - dark);
+        look.color.lerpColors(plain, pink, dawn).multiplyScalar(1 - dark);
       }
     },
   };
@@ -275,6 +279,7 @@ export async function createLife(canvas: HTMLCanvasElement, hooks: LifeHooks): P
 
   // ---- Fire ----
   const fire = createFire(scene, air, glow, FIRE, small);
+  const slam = createSlam(scene);
   const around = new AmbientLight(NIGHT.around, NIGHT.aroundStrong);
   const above = new DirectionalLight(NIGHT.above, NIGHT.aboveStrong);
   above.position.set(-10, 18, 12);
@@ -288,38 +293,45 @@ export async function createLife(canvas: HTMLCanvasElement, hooks: LifeHooks): P
   scene.add(emberPoints);
 
   // ---- Day and night ----
-  const tones = Object.fromEntries((['fog', 'top', 'mid', 'low', 'around', 'above', 'rim'] as const).map((name) => [name, [new Color(NIGHT[name]), new Color(DAY[name])]])) as Record<'fog' | 'top' | 'mid' | 'low' | 'around' | 'above' | 'rim', [Color, Color]>;
-  const lit = { day: -1, dim: -1, lamps: 1 };
-  /** Paints the camp for `day`, from 0 (night) to 1 (day). `dim` is 1 while the fire shows what an answer earned. */
-  const light = (day: number, dim: number) => {
-    if (Math.abs(day - lit.day) < 0.002 && Math.abs(dim - lit.dim) < 0.002) return;
-    const [dark, less] = [DIM.sky * dim * day, 1 - DIM.light * dim * day];
-    fog.color.lerpColors(...tones.fog, day).multiplyScalar(1 - dark);
+  const tones = Object.fromEntries((['fog', 'top', 'mid', 'low', 'around', 'above', 'rim'] as const).map((name) => [name, [new Color(NIGHT[name]), new Color(DAY[name]), new Color(DAWN[name])]])) as Record<'fog' | 'top' | 'mid' | 'low' | 'around' | 'above' | 'rim', [Color, Color, Color]>;
+  const lit = { day: -1, dawn: -1, dim: -1, lamps: 1 };
+  /** Paints the camp for `day`, from 0 (night) to 1 (day), and `dawn`, how much of the sunrise there is. `dim` is 1 while the fire shows what an answer earned. */
+  const light = (day: number, dawn: number, dim: number) => {
+    const blend = (color: Color, [night, sunny, rosy]: [Color, Color, Color]) => color.lerpColors(night, sunny, day).lerp(rosy, dawn);
+    if (Math.abs(day - lit.day) < 0.002 && Math.abs(dawn - lit.dawn) < 0.002 && Math.abs(dim - lit.dim) < 0.002) return;
+    const [dark, less] = [dim * MathUtils.lerp(DIM.sky * day, DIM.dawnSky, dawn), 1 - DIM.light * dim * day];
+    blend(fog.color, tones.fog).multiplyScalar(1 - dark);
     fog.density = MathUtils.lerp(NIGHT.thick, DAY.thick, day);
-    for (const name of ['top', 'mid', 'low'] as const) sky.colors[name].value.lerpColors(...tones[name], day).multiplyScalar(1 - dark);
+    for (const name of ['top', 'mid', 'low'] as const) blend(sky.colors[name].value, tones[name]).multiplyScalar(1 - dark);
     // At night the sun has just set behind the mountains, so only its glow is left. In the day it is high, above the picture.
     // On its way up and down it keeps to the left, clear of the words in the middle of the sky.
     sky.colors.sun.value.set(MathUtils.lerp(-0.42, -0.82, MathUtils.smoothstep(day, 0, 0.2)), MathUtils.lerp(NIGHT.sunHigh, DAY.sunHigh, day), -1);
-    sky.colors.sunlight.value = MathUtils.lerp(NIGHT.sunlight, DAY.sunlight, day) * (1 - dark);
+    sky.colors.sunlight.value = MathUtils.lerp(NIGHT.sunlight, DAY.sunlight, day) * (1 - MathUtils.smoothstep(dawn, 0, 0.2)) * (1 - dark);
+    // The sun rises on the other side. The glow on the left has faded out before it changes sides, and back in after.
+    if (dawn > 0.2) {
+      sky.colors.sun.value.copy(DAWN.sun);
+      sky.colors.sunlight.value = DAWN.sunlight * MathUtils.smoothstep(dawn, 0.2, 0.7) * (1 - dark);
+    }
     stars.look.uniforms.show.value = MathUtils.lerp(NIGHT.stars, DAY.stars, 1 - (1 - day) ** 2);
-    mountains.light(day, dark);
-    around.color.lerpColors(...tones.around, day);
+    mountains.light(day, dawn, dark);
+    blend(around.color, tones.around);
     around.intensity = MathUtils.lerp(NIGHT.aroundStrong, DAY.aroundStrong, day) * less;
-    above.color.lerpColors(...tones.above, day);
+    blend(above.color, tones.above);
     above.intensity = MathUtils.lerp(NIGHT.aboveStrong, DAY.aboveStrong, day) * less;
-    air.rim.value.lerpColors(...tones.rim, day);
+    blend(air.rim.value, tones.rim);
     // The lamps and the drifting embers are for the dark.
     const lamps = 1 - 0.85 * day;
     tentLight.intensity = tent ? 15 * lamps : 0;
     lamp.light.intensity = lantern ? 9 * lamps : 0;
     lamp.halo.material.opacity = 0.4 * lamps;
     emberPoints.material.opacity = 0.85 * (1 - 0.5 * day);
-    Object.assign(lit, { day, dim, lamps });
+    Object.assign(lit, { day, dawn, dim, lamps });
   };
   /** The time of day the preview page asked for, if it asked. */
   let heldDay: number | null = null;
-  let [daylight, dimmed, lookedAt] = [daylightAt(), 0, 0];
-  light(daylight, 0);
+  let heldDawn = 0;
+  let [daylight, dawn, dimmed, lookedAt] = [daylightAt(), dawnAt(), 0, 0];
+  light(daylight, dawn, 0);
 
   // ---- Sol ----
   const sol = await solFile.catch((problem) => { stage.dispose(); throw problem; });
@@ -417,17 +429,28 @@ export async function createLife(canvas: HTMLCanvasElement, hooks: LifeHooks): P
     fire.climb(level, after, (name, at) => { if (name !== 'erupt') flared = { stage: at, last: at === level }; hooks.cue(name, at); }, () => shown(level));
   };
   const dropLog = () => {
+    slam.hide();
     if (log) log.visible = false;
     log = null;
     flight.on = false;
     logShade.visible = false;
   };
+  /** How high the middle of the comic book burst is. It comes up out of the fire: its lowest points reach the stones. */
+  let slamHigh = 0;
+  /** Straight behind the fire as the camera sees it, so that the burst is always in the middle of the fire. */
+  const behindFire = () => spare.set(FIRE.x - camera.position.x, 0, FIRE.z - camera.position.z).setLength(1.7).add(FIRE).setY(slamHigh);
   function land_() {
     dropLog();
     if (phase !== 'throwing') return;
     phase = 'hush';
     landedAt = clock;
     fire.impact();
+    // The comic book burst is as big in the picture wherever the camera is, and a little smaller on a narrow screen, where the longest
+    // word has to fit.
+    const far = MathUtils.clamp(camera.position.distanceTo(spare.set(FIRE.x, 2, FIRE.z)) / 11.4, 1, 1.7);
+    const wide = (camera.aspect < 0.95 ? 3.8 : 4.5) * far;
+    slamHigh = 0.38 * wide;
+    slam.hit(wide);
     hooks.cue('impact', 1);
     hooks.landed();
   }
@@ -484,9 +507,9 @@ export async function createLife(canvas: HTMLCanvasElement, hooks: LifeHooks): P
     lamp.look.knobs.glow.value = (0.9 + Math.sin(clock * 3.1) * 0.06) * lit.lamps;
 
     // Day and night follow the player's clock, which is looked at every few seconds.
-    if (clock >= lookedAt) { lookedAt = clock + 5; daylight = heldDay ?? daylightAt(); }
+    if (clock >= lookedAt) { lookedAt = clock + 5; daylight = heldDay ?? daylightAt(); dawn = heldDay === null ? dawnAt() : heldDawn; }
     dimmed += ((phase === 'hush' || phase === 'climbing' || phase === 'shown' ? 1 : 0) - dimmed) * (1 - Math.exp(-step * 2.4));
-    light(daylight, dimmed);
+    light(daylight, dawn, dimmed);
 
     embers.forEach((ember, i) => {
       const drift = (clock * ember.speed + ember.seed) % 1;
@@ -516,6 +539,7 @@ export async function createLife(canvas: HTMLCanvasElement, hooks: LifeHooks): P
       now.aim.z + spare.z * Math.cos(sway) - spare.x * Math.sin(sway) + lift * 1.1,
     );
     camera.lookAt(spare.copy(now.aim).setY(now.aim.y + lift * 0.62));
+    slam.update(step, behindFire());
   };
 
   /** Works out where the camera wants to be for a fire this tall. `open` is true while nothing but the sky is above the fire. */
@@ -597,6 +621,7 @@ export async function createLife(canvas: HTMLCanvasElement, hooks: LifeHooks): P
       skipped = false;
       turned = kind === 3;
       dropLog();
+      slam.say(kind);
       // Sol is away fetching the log. If not, Sol hurries off first and comes back with it.
       act = away ? chain(throws.perform(kind), watch()) : chain(throws.leave(true), throws.perform(kind), watch());
       leaving = false;
@@ -672,7 +697,7 @@ export async function createLife(canvas: HTMLCanvasElement, hooks: LifeHooks): P
     },
     rest: (on) => { if (on) stage.rest(); else stage.stir(); },
     pace: (value) => { speed = value; },
-    daylight: (value) => { heldDay = value; lookedAt = 0; },
+    daylight: (value, rising = 0) => { heldDay = value; heldDawn = rising; lookedAt = 0; },
     dispose: () => {
       gone = true;
       sol.dispose();

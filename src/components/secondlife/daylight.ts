@@ -13,12 +13,26 @@ export function daylightAt(when: Date = new Date()): number {
   return rise(5.5, 7.5) * (1 - rise(17.5, 19.5));
 }
 
-/** The same for a part of the page: it is looked up again every minute, so the page changes with the camp. */
-export function useDaylight(): number {
-  const [day, setDay] = useState(() => daylightAt());
+/**
+ * How much of the sunrise there is to see, by the same clock: 0 before 5:30 in the morning, 1 at 6:30, and 0 again from 7:30. The
+ * evening has none, so the two halves of the day do not look the same.
+ */
+export function dawnAt(when: Date = new Date()): number {
+  if (when.getHours() >= 12) return 0;
+  const day = daylightAt(when);
+  return 4 * day * (1 - day);
+}
+
+/** The daylight and the sunrise for a part of the page: they are looked up again every minute, so the page changes with the camp. */
+export function useDaylight() {
+  const [sky, setSky] = useState(() => ({ day: daylightAt(), dawn: dawnAt() }));
   useEffect(() => {
-    const timer = window.setInterval(() => setDay(daylightAt()), 60_000);
+    const look = () => setSky((old) => {
+      const now = { day: daylightAt(), dawn: dawnAt() };
+      return now.day === old.day && now.dawn === old.dawn ? old : now;
+    });
+    const timer = window.setInterval(look, 60_000);
     return () => window.clearInterval(timer);
   }, []);
-  return day;
+  return sky;
 }

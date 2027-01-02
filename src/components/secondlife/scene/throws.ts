@@ -25,6 +25,8 @@ const still = {
   squash: 0,
   /** Each arm: raised, and swung forward. Arm 0 is the one that holds the log. */
   raise0: 0, fore0: 0, raise1: 0, fore1: 0,
+  /** The free arm reaches out from the body, because Sol's arms are short and hardly show past it. */
+  reach1: 0,
   /** Each foot lifted. A foot that lifts high swings out to its own side, like a leg kicked up from the hip. */
   foot0: 0, foot1: 0,
   gazeX: 0, gazeY: 0,
@@ -55,6 +57,8 @@ export function createPuppet(sol: SolModel, size: number) {
   const pose: Pose = { ...still };
   const feet = ['footL', 'footR'].map((name) => sol.root.getObjectByName(name)!);
   const arms = sol.hands.map((hand) => hand.parent!);
+  const shoulder = arms[1].position.clone();
+  const reach = new Vector3();
   const shadow = sol.root.children[1] as Mesh<Mesh['geometry'], MeshBasicMaterial>;
   // What the hand holds turns in here, so a log can keep its direction while the arm swings.
   const grip = new Group();
@@ -89,6 +93,8 @@ export function createPuppet(sol: SolModel, size: number) {
         const [raise, fore] = i ? [pose.raise1, pose.fore1] : [pose.raise0, pose.fore0];
         arm.quaternion.setFromAxisAngle(UP, -way * fore).multiply(swing.setFromAxisAngle(AHEAD, way * (raise + Math.sin(clock * 2.1 + way) * 0.04)));
       });
+      // It slides out the way it points.
+      arms[1].position.copy(shoulder).addScaledVector(reach.copy(sol.hands[1].position).normalize().applyQuaternion(arms[1].quaternion), pose.reach1);
       feet.forEach((foot, i) => {
         // Sol's feet sit under a body that is wider than they are: lifted straight up, a foot slides inside the body and is gone.
         // So the higher a foot lifts, the more it swings out to its own side, and it always shows.
@@ -181,7 +187,7 @@ export function createThrows(puppet: Puppet, camp: Camp) {
   function* whileFlying(each: () => void = follow): Act { while (camp.flying()) { each(); yield; } }
   /** Follows the log to the fire. The fire is hit the moment the log gets there, whatever Sol is still doing. */
   function* untilLanded(each: () => void = follow): Act { yield* whileFlying(each); camp.land(); }
-  const upright: Goal = { y: 0, lean: 0, roll: 0, twist: 0, squash: 0, raise0: 0, fore0: 0, raise1: 0, fore1: 0, foot0: 0, foot1: 0, logFore: 0, logOut: 0.2, logAway: 0 };
+  const upright: Goal = { y: 0, lean: 0, roll: 0, twist: 0, squash: 0, raise0: 0, fore0: 0, raise1: 0, fore1: 0, reach1: 0, foot0: 0, foot1: 0, logFore: 0, logOut: 0.2, logAway: 0 };
   /**
    * After a hard landing Sol bounces like a ball: up and down the way things really fall, each bounce lower than the last,
    * thin in the air and squashed flat every time the ground is touched, with the arms flying up.
@@ -415,8 +421,15 @@ export function createThrows(puppet: Puppet, camp: Camp) {
     yield* to(0.25, { squash: 0, lean: 0 }, spring);
   }
 
-  /** Slings the log sideways at the stump. It knocks off the top, spins, and drops into the fire, and Sol's eyes go with it all the way. */
+  /**
+   * Looks round at the stump and has an idea. Then Sol slings the log sideways at it. It knocks off the top, spins, and drops into the
+   * fire, and Sol's eyes go with it all the way.
+   */
   function* bank(): Act {
+    // The look: a quick turn to the stump, and the face with the light bulb.
+    puppet.feel('idea');
+    yield* together(to(0.26, { yaw: nearest(pose.yaw, toward(camp.stump.x, camp.stump.z)), gazeX: 0, gazeY: 0 }), one(to(0.11, { y: 0.14 }, settle), to(0.15, { y: 0 }, gather)));
+    yield* wait(0.42);
     // The stump is off to one side, so Sol throws across the body.
     const square = nearest(pose.yaw, toward(camp.stump.x, camp.stump.z) - 1.25);
     yield* together(to(0.34, { yaw: square, gazeX: 0.9, gazeY: 0.1 }), one(to(0.14, { y: 0.12 }, settle), to(0.2, { y: 0 }, gather)));
@@ -605,9 +618,10 @@ export function createThrows(puppet: Puppet, camp: Camp) {
       }
       function* wave(): Act {
         puppet.feel('happy');
-        yield* to(0.3, { raise1: 1.9, roll: -0.07 }, spring);
-        yield* wait(1.7, (_, t) => { pose.raise1 = 1.9 + Math.sin(t * 11) * 0.32; });
-        yield* to(0.35, { raise1: 0, roll: 0 });
+        // Out to the side, not straight up: a raised arm is hidden against Sol's own body.
+        yield* to(0.3, { raise1: 1.05, reach1: 0.11, roll: -0.07 }, spring);
+        yield* wait(1.7, (_, t) => { pose.raise1 = 1.05 + Math.sin(t * 11) * 0.5; });
+        yield* to(0.35, { raise1: 0, reach1: 0, roll: 0 });
       }
       /** Sways from foot to foot with the arms going up and down in turn, bobbing on every beat, and ends on a jump. */
       function* dance(): Act {

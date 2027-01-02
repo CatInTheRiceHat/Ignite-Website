@@ -49,8 +49,8 @@ function useCounted(value: number, still: boolean) {
 
 export default function SecondLifeGame() {
   const still = useReducedMotion() ?? false;
-  /** How much daylight the camp has by the player's clock. The dark layer under the words is lighter in the day. */
-  const day = useDaylight();
+  /** The daylight and the sunrise of the camp by the player's clock. The dark layer under the words is lighter in the day, and warmer at sunrise. */
+  const { day, dawn } = useDaylight();
   const life = useRef<Life | null>(null);
   const sound = useRef<Sound | null>(null);
   if (!sound.current) sound.current = createSound();
@@ -284,7 +284,7 @@ export default function SecondLifeGame() {
   const close = screen === 'throw' || screen === 'reveal';
 
   return (
-    <main className="second-life" translate="no" style={{ '--sl-day': day } as CSSProperties}>
+    <main className="second-life" translate="no" style={{ '--sl-day': day, '--sl-dawn': dawn } as CSSProperties}>
       <Camp
         life={life}
         still={still}

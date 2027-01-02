@@ -14,16 +14,21 @@ body:has(.second-life) > sol-widget { visibility: hidden !important; }
 
 /* The top of the camp is a little darker under the words, so they stay easy to read over the trees. --sl-day is how much daylight
    the camp has, from 0 to 1: in the day the layer is lighter, so the sky stays blue, and it does not thin while a rating shows, because
-   the pale rating colors need a darker sky behind them than the day's. */
+   the pale rating colors need a darker sky behind them than the day's. --sl-dawn is how much of the sunrise there is: it turns the
+   layer from purple to a warm plum, so that the pink sky does not look gray under it, and it reaches
+   lower, because the sky is brightest just above the mountains, where the words are on a phone. */
 .sl-veil {
   --lift: calc(1 - .45 * var(--sl-day, 0));
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(rgb(24 14 62 / calc(.78 * var(--lift))), rgb(24 14 62 / calc(.5 * var(--lift))) 34%, rgb(24 14 62 / 0) 62%);
+  --red: calc(24 + 76 * var(--sl-dawn, 0));
+  --green: calc(14 + 10 * var(--sl-dawn, 0));
+  --blue: calc(62 + 16 * var(--sl-dawn, 0));
+  background: linear-gradient(rgb(var(--red) var(--green) var(--blue) / calc(.78 * var(--lift))), rgb(var(--red) var(--green) var(--blue) / calc(.5 * var(--lift) + .2 * var(--sl-dawn, 0))) calc(34% + 14% * var(--sl-dawn, 0)), rgb(var(--red) var(--green) var(--blue) / 0) calc(62% + 8% * var(--sl-dawn, 0)));
   transition: opacity .6s var(--sl-ease);
 }
-.sl-veil[data-thin] { opacity: calc(.35 + .65 * var(--sl-day, 0)); }
+.sl-veil[data-thin] { opacity: calc(.35 + .65 * max(var(--sl-day, 0), var(--sl-dawn, 0))); }
 /* Under the words at the bottom of the screen, where the fire lights the ground brightly. */
 .sl-veil-low { background: linear-gradient(to top, rgba(24, 14, 62, .82), rgba(24, 14, 62, .45) 20%, rgba(24, 14, 62, 0) 40%); opacity: 0; }
 .sl-veil-low[data-on] { opacity: 1; }

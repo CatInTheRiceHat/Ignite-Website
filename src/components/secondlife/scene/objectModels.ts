@@ -5,9 +5,9 @@ import {
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 
-// A small model for every everyday object of Second Life (src/secondlife/shared/objects.ts), under the same id. Some have a
-// finished, painted model in a file (public/second life/objects). Every one also has a model put together here from a few plain
-// shapes in flat colors, which needs no file: it is shown for the objects without a file, and when a file cannot be fetched.
+// A small model for every everyday object of Second Life (src/secondlife/shared/objects.ts), under the same id. Each has a
+// finished model in a file (public/second life/objects). Each also has a model put together here from a few plain shapes in flat
+// colors, which needs no file: it is shown when the file cannot be fetched.
 
 type Spot = [number, number, number];
 type Shape = 'box' | 'ball' | 'rod' | 'ring' | 'cup' | 'pipe' | 'dome';
@@ -124,11 +124,17 @@ const rad = (spot: Spot = HERE) => spot.map(MathUtils.degToRad) as Spot;
 export const hasModel = (id: string) => id in MODELS;
 
 /**
- * The objects that have a finished model in a file, and how each leans, in degrees, to show well. The files are Tripo models made
- * small for the web: about 6,000 triangles and one small picture each, around 100 KB.
+ * The finished models in files, one for every object, and how each leans, in degrees, to show well. Most are Tripo models. The ones
+ * whose exact shape matters (a die, a paperclip, a clothespin, a skateboard) were built by hand. All are made small for the web:
+ * about 6,000 triangles and small pictures, around 100 KB each.
  */
 const FILES: Record<string, Spot> = {
-  pan: [22, 0, 0], mitten: [0, 0, 0], shoelace: [0, 0, 0], funnel: [0, 0, 0],
+  sock: [0, 0, 0], paperclip: [0, 0, -24], mug: [8, 0, 0], spoon: [0, 0, -32], 'rubber-band': [-24, 0, 0], shoebox: [10, 0, 0], bottle: [0, 0, -10], umbrella: [0, 0, -14], pencil: [0, 0, -30], clothespin: [0, 0, -18],
+  toothbrush: [0, 0, -30], hanger: [0, 0, 0], 'egg-carton': [16, 0, 0], newspaper: [0, 0, -8], 'tin-can': [8, 0, 0], shoelace: [0, 0, 0], key: [0, 0, 28], button: [0, 0, 0], fork: [0, 0, -32], tube: [18, 0, 48],
+  bucket: [8, 0, 0], brick: [6, 0, 0], 'tennis-ball': [0, 0, 0], chopsticks: [0, 0, -32], jar: [6, 0, 0], 'ice-tray': [28, 0, 0], pillow: [0, 0, 0], belt: [10, 0, 0], candle: [0, 0, 0], comb: [0, 0, 12],
+  straw: [0, 0, -8], pan: [22, 0, 0], ladder: [0, 0, -12], book: [0, 0, -8], balloon: [0, 0, 0], scarf: [0, 0, 0], 'bottle-cap': [32, 0, 0], ruler: [0, 0, -32], sponge: [14, 0, 0], disc: [0, 0, 0],
+  towel: [0, 0, 0], 'flower-pot': [6, 0, 0], tire: [0, 0, 0], chair: [4, 0, 0], cap: [6, 0, 0], mitten: [0, 0, 0], 'rolling-pin': [0, 0, 24], funnel: [0, 0, 0], 'cutting-board': [0, 0, -14], envelope: [0, 0, -8],
+  tape: [0, 0, 0], marble: [0, 0, 0], dice: [8, 0, 0], basket: [8, 0, 0], clipboard: [0, 0, -8], spatula: [0, 0, -32], 'watering-can': [0, 0, 0], skateboard: [10, 0, 14], 'hula-hoop': [-16, 0, 0], blanket: [10, 0, 0],
 };
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 const fetched = new Map<string, Promise<Object3D | null>>();

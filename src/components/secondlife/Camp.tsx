@@ -24,7 +24,7 @@ export default function Camp({ life, hooks, still, level, points, onKind }: {
   const latest = useRef({ hooks, onKind });
   latest.current = { hooks, onKind };
   // For the flat camp, and for the color behind the 3D camp while it loads. The 3D camp looks at the clock itself.
-  const day = useDaylight();
+  const { day, dawn } = useDaylight();
 
   useEffect(() => {
     if (still) { setKind('flat'); latest.current.onKind('flat'); return; }
@@ -60,6 +60,7 @@ export default function Camp({ life, hooks, still, level, points, onKind }: {
   return (
     <div aria-hidden="true" className="absolute inset-0 overflow-hidden bg-[linear-gradient(#2a1b6c,#8449b0_46%,#f2a08f_74%,#5a3a70_74%,#3b2a52)]">
       <div className="absolute inset-0 bg-[linear-gradient(#1a4fb4,#2f74d4_46%,#bfe5fa_74%,#5f7f4a_74%,#4a6a3c)]" style={{ opacity: day }} />
+      <div className="absolute inset-0 bg-[linear-gradient(#a35fb4,#e88a78_46%,#b0604e_74%,#6b5548_74%,#4f4138)]" style={{ opacity: dawn }} />
       {kind !== 'flat' && <canvas ref={canvas} className={`absolute inset-0 h-full w-full transition-opacity duration-700 ${kind === '3d' ? 'opacity-100' : 'opacity-0'}`} />}
       {kind === 'flat' && (
         <div className="absolute inset-x-0 bottom-[6%] flex items-end justify-center gap-[6vw]">
