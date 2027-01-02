@@ -150,6 +150,10 @@
     // A phone has its list of apps. A computer gets the file.
     const touch = !matchMedia('(hover: hover) and (pointer: fine)').matches;
     const ready = async() => {
+        // Safari runs this script before it has read the fonts' stylesheet, and then finds no font to load. By the page's load event it has.
+        if (document.readyState !== 'complete') {
+            await new Promise((done) => addEventListener('load', done, {once: true}));
+        }
         await Promise.all([`400 92px ${TITLE}`, `700 41px ${BODY}`, `800 37px ${BODY}`].map((font) => document.fonts.load(font)));
         await Promise.all([...pictures.querySelectorAll('button')].map(async(press) => {
             const art = press.parentElement.querySelector('img');
