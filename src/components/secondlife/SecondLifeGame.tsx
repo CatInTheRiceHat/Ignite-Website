@@ -358,11 +358,11 @@ export default function SecondLifeGame() {
 
       {/* A round: the object, the clock and the one answer */}
       <section className="sl-layer sl-layer-round" data-away={flag(screen !== 'round')}>
-        <form ref={boxes.round} className="sl-round mt-14 flex w-full max-w-[36rem] flex-col items-center px-4 text-center sm:mt-3" onSubmit={(event: FormEvent) => { event.preventDefault(); sound.current?.press(); submit(text); }}>
+        <form ref={boxes.round} className="sl-round mt-14 flex w-full max-w-[36rem] flex-col items-center px-4 text-center sm:mt-[var(--bar-top)]" onSubmit={(event: FormEvent) => { event.preventDefault(); sound.current?.press(); submit(text); }}>
           {/* The round, the clock and the total. On a wide screen they stand in the top bar's own line, between the logo and the sound
               button; on a phone, right under it. The clock has the middle column to itself, so it is over the middle of the ring
               whatever stands to its left and right. */}
-          <div className="sl-label grid h-9 w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center text-base sm:h-11 sm:max-w-[calc(100vw-22.5rem)] sm:text-lg">
+          <div className="sl-label grid h-9 w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center text-base sm:h-11 sm:max-w-[calc(100vw-2*var(--bar-left)-19.5rem)] sm:text-lg">
             <span className="justify-self-start">Round {round + 1}/{ROUNDS}</span>
             <span role="timer" aria-label={`${left} seconds left`} className="relative top-[2px] font-rammetto text-3xl leading-none tabular-nums" style={{ color: left <= 5 ? '#F5A49B' : undefined }}>{left}</span>
             <span className="justify-self-end">Total {shownTotal}</span>
@@ -432,7 +432,7 @@ export default function SecondLifeGame() {
       )}
 
       {/* Presses go through the empty part of the bar, to the link back to the Hub that the results put there. */}
-      <header ref={bar} className="pointer-events-none absolute inset-x-0 top-0 z-10 flex [&>*]:pointer-events-auto items-center justify-between px-4 py-3 sm:px-6">
+      <header ref={bar} className="sl-bar pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between [&>*]:pointer-events-auto">
         <Link to="/" aria-label="Ignite home" className="brand-name flex items-center gap-2 font-rammetto text-xl text-white"><img src="/mascots/Logo.png" width="32" height="32" alt="" />Ignite</Link>
         <div className="flex items-center gap-2 sm:gap-3">
           {/* While a log is thrown and scored, the total so far is in this corner: the Next Round button stands alone under the fire. */}

@@ -10,7 +10,16 @@ body:has(.second-life) > sol-widget { visibility: hidden !important; }
   background: #2a1b6c;
   color: #fff;
   --sl-ease: cubic-bezier(.2, .8, .2, 1);
+  /* How far the top bar stands from the top of the screen, and from its sides. */
+  --bar-top: .75rem;
+  --bar-left: 1rem;
+  --bar-right: 1rem;
 }
+@media (min-width: 640px) { .second-life { --bar-left: 1.5rem; --bar-right: 1.5rem; } }
+/* With room to spare it stands as far in as the bar of the Sponsors page. The picture of the sound button is 10px smaller than
+   the button on each side, so the button goes that much further out, and both ends of the bar look equally far in. */
+@media (min-width: 768px) { .second-life { --bar-top: clamp(.75rem, 3.5vh, 1.75rem); --bar-left: 5vw; --bar-right: calc(5vw - 10px); } }
+.sl-bar { padding: var(--bar-top) var(--bar-right) var(--bar-top) var(--bar-left); }
 
 /* The top of the camp is a little darker under the words, so they stay easy to read over the trees. --sl-day is how much daylight
    the camp has, from 0 to 1: in the day the layer is lighter, so the sky stays blue, and it does not thin while a rating shows, because
@@ -141,9 +150,9 @@ body:has(.second-life) > sol-widget { visibility: hidden !important; }
 }
 /* The way back to the Learning Hub, in the top right corner beside the sound button. It looks like the link in the corner of the
    Sponsors page. On a wide screen it stays there. On a narrower one the results pass under that corner, so it scrolls away with them. */
-.sl-hub { position: absolute; top: .75rem; right: 4.25rem; display: inline-flex; min-height: 44px; align-items: center; gap: 8px; border-radius: .5rem; font-size: clamp(14px, .7vw + 10px, 21px); font-weight: 800; line-height: 1.35; white-space: nowrap; color: #fff; }
+.sl-hub { position: absolute; top: var(--bar-top); right: calc(var(--bar-right) + 3.25rem); display: inline-flex; min-height: 44px; align-items: center; gap: 8px; border-radius: .5rem; font-size: clamp(14px, .7vw + 10px, 21px); font-weight: 800; line-height: 1.35; white-space: nowrap; color: #fff; }
 .sl-hub svg { width: 1.2em; height: 1.2em; }
-@media (min-width: 640px) { .sl-hub { right: 5rem; } }
+@media (min-width: 640px) { .sl-hub { right: calc(var(--bar-right) + 3.5rem); } }
 @media (min-width: 1280px) { .sl-hub { position: fixed; } }
 @media (max-width: 389px) { .sl-hub-long { display: none; } }
 /* The total, the curve and the five rounds: never higher than the screen. When there is too little room, the curve gives way. */
