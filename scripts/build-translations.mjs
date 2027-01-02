@@ -2,7 +2,8 @@
 // Run: node scripts/build-translations.mjs   Add --report to list what each language is missing.
 // Add --courses <folder> to write the lesson files of the Learning Hub's courses there too, as <folder>/<course id>/<language>.json.
 // They are only for the Hub, so they stay out of public/.
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+// Add --questions as well to put the Try It questions inside the lessons (moodle/local/ignite/questions/) in those files.
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 
@@ -56,8 +57,13 @@ if (folder) {
   const { courses, unlinked } = JSON.parse(readFileSync(`${from}texts.json`, 'utf8'));
   // Moodle links the name of an activity only for students who can open it, so such a sentence is filed without its link as well.
   const plain = (text) => text.split('¦').reduce((all, piece) => all + (/^[\s.,:;!?)\]’”»…।۔؟،؛።፣፤፥]/.test(piece) || /[\s(\[‘“«]$/.test(all) ? '' : ' ') + piece);
+  const withQuestions = process.argv.includes('--questions');
+  // A question, its answers and what is said to each of them.
+  const asked = (value, name) => typeof value === 'string' ? (/^(ask|text|why|hint)$/.test(name) ? [value] : [])
+    : Object.entries(value ?? {}).flatMap(([key, inner]) => asked(inner, Array.isArray(value) ? name : key));
   for (const file of readdirSync(from).filter((name) => name !== 'texts.json' && name.endsWith('.json')).sort()) {
     const translated = JSON.parse(readFileSync(from + file, 'utf8'));
+    const answers = withQuestions ? JSON.parse(readFileSync(`${root}src/translate/questions/${file}`, 'utf8')) : {};
     for (const [id, texts] of Object.entries(courses)) {
       const out = {};
       const filed = new Map();
@@ -81,6 +87,13 @@ if (folder) {
       for (const [english, linked] of Object.entries(unlinked)) {
         // Chinese, Japanese and Thai write no spaces between words, so their pieces already hold the spaces they need.
         if (texts.includes(linked) && translated[linked]) add(english, /^(zh|ja|th)\.json$/.test(file) ? translated[linked].replaceAll('¦', '') : plain(translated[linked]));
+      }
+      const questions = `${root}moodle/local/ignite/questions/${id}.json`;
+      if (withQuestions && existsSync(questions)) {
+        for (const english of new Set(asked(JSON.parse(readFileSync(questions, 'utf8'))))) {
+          if (translated[english] && texts.includes(english) || strings.includes(english)) continue;
+          if (answers[english]) add(english, answers[english]); else missing += 1;
+        }
       }
       mkdirSync(`${folder}/${id}`, { recursive: true });
       writeFileSync(`${folder}/${id}/${file}`, JSON.stringify(out));

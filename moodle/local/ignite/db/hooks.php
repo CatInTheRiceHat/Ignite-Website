@@ -15,6 +15,9 @@ $callbacks = [
         'callback' => '\local_ignite\course_catalog::look'],
     ['hook' => \core\hook\output\before_footer_html_generation::class,
         'callback' => '\local_ignite\first_lesson::footer'],
+    // After first_lesson::footer, which puts a slideshow in its place.
+    ['hook' => \core\hook\output\before_footer_html_generation::class,
+        'callback' => '\local_ignite\questions::footer', 'priority' => 50],
     ['hook' => \core\hook\output\before_footer_html_generation::class,
         'callback' => '\local_ignite\xp::activity_receipt', 'priority' => 160],
     // After an activity's XP line and before its comments: the way to the next step.

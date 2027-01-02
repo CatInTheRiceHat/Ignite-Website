@@ -929,6 +929,23 @@ $string['cp_form_hint'] = 'Google Docs or Slides: click Share, choose Anyone wit
 $string['cp_form_files'] = 'Upload Your Files';
 $string['cp_form_orfiles'] = 'Or Upload Files';
 
+$string['questions'] = 'Questions Inside Lessons';
+$string['questions_desc'] = 'Puts short real-life questions inside the lessons, after the part they belong to. Learners tap an answer, see why it is right or wrong, and can try again or skip. They give no XP and nothing is saved. The questions are in the plugin’s questions folder, one file for each course. Switching this off takes them away and puts Google’s own slideshow buttons back.';
+$string['try_title'] = 'Try It';
+$string['try_right'] = 'That’s Right!';
+$string['try_wrong'] = 'Not Quite';
+$string['try_check'] = 'Check My Answer';
+$string['try_more'] = 'There’s more to find.';
+$string['try_all'] = 'Pick all the right answers.';
+$string['try_order'] = 'Tap them in order.';
+$string['try_back'] = 'Back';
+$string['try_next'] = 'Next Slide';
+$string['try_slide'] = 'Slide {number} of {total}';
+$string['try_full'] = 'Full Screen';
+$string['try_on'] = 'Next Question';
+$string['try_skip'] = 'Skip';
+$string['try_part'] = '{number} of {total}';
+
 $string['gradingscreen'] = 'Clear Grading Screen';
 $string['gradingscreen_desc'] = 'Shows staff a tidier version of the screen where they grade an assignment: what was handed in, what Sol told the student, a short row for each score with the total under them, and a plain box for feedback. Moodle still saves the scores and the feedback. Switching this off puts Moodle’s own screen back.';
 $string['gs_backqueue'] = 'Needs a Person';

@@ -1,0 +1,60 @@
+/* The Try It questions inside a lesson, and the buttons of a slideshow (questions.js), in a light orange. */
+.ignite-try { margin: 1.75rem 0; padding: 1.25rem; border-radius: 12px; background: #ffecd9; color: #1a1a2e; text-align: start; scroll-margin: 5rem 0 6.5rem; }
+/* The site's language script marks each text that runs from right to left. The box then turns as a whole. */
+.ignite-try:has([dir="rtl"]) { direction: rtl; }
+.ignite-try__head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: .35rem; }
+.ignite-try__count { color: #4a4a5e; font-weight: 700; white-space: nowrap; }
+.ignite-try h3.ignite-try__title { margin: 0; color: #1a1a2e; font-size: 1.25rem; font-weight: 800; }
+.ignite-try p { margin: 0; }
+.ignite-try__ask { font-size: 1.0625rem; line-height: 1.5; }
+.ignite-try__ask:focus { outline: 0; }
+.ignite-try p.ignite-try__how { margin-top: .35rem; color: #4a4a5e; font-weight: 700; }
+.ignite-try pre.ignite-try__code { margin: .75rem 0 0; padding: .75rem .9rem; border: 1px solid #d9d0c5; border-radius: 10px; background: #fff; color: #1a1a2e; font-size: .95rem; line-height: 1.5; overflow-x: auto; }
+.ignite-try__choices { display: grid; gap: .5rem; margin: .9rem 0 0; }
+.ignite-try__choice { display: flex; align-items: center; gap: .75rem; width: 100%; min-height: 3rem; padding: .6rem .9rem; border: 1px solid #d9d0c5; border-radius: 10px; background: #fff; color: #1a1a2e; font: inherit; line-height: 1.4; text-align: start; }
+.ignite-try__sign { flex: 0 0 1.6rem; display: grid; place-items: center; height: 1.6rem; border: 2px solid #8a8a99; border-radius: 50%; background: #fff; font-size: 1rem; font-weight: 800; line-height: 1; }
+.ignite-try__one.is-all .ignite-try__sign { border-radius: 5px; }
+.ignite-try__choice[aria-pressed="true"] { border-color: #1a1a2e; }
+.ignite-try__choice[aria-pressed="true"] .ignite-try__sign { border-color: #1a1a2e; background: #1a1a2e; color: #fff; }
+.ignite-try__choice.is-right { border-color: #2e7d4f; background: #e2f9e6; }
+.ignite-try__choice.is-wrong { border-color: #b8394a; background: #ffe5e9; }
+.ignite-try__choice.is-right .ignite-try__sign { border-color: #2e7d4f; background: #2e7d4f; color: #fff; }
+.ignite-try__choice.is-wrong .ignite-try__sign { border-color: #b8394a; background: #b8394a; color: #fff; }
+.ignite-try__choice:focus-visible { outline: 3px solid #1a1a2e; outline-offset: 2px; }
+.ignite-try__one.is-done .ignite-try__choice { cursor: default; }
+@media (hover: hover) { .ignite-try__one:not(.is-done) .ignite-try__choice:hover { border-color: #1a1a2e; } }
+.ignite-try__foot { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: .9rem; scroll-margin: 5rem 0 6.5rem; }
+.ignite-try__foot:empty { display: none; }
+.ignite-try__skip { min-height: 2.75rem; padding: .5rem 0; border: 0; background: none; color: #4a4a5e; font-weight: 700; text-decoration: underline; }
+.ignite-try__skip:hover { color: #1a1a2e; }
+.ignite-try__say.is-right, .ignite-try__say.is-wrong { margin-top: .9rem; line-height: 1.5; }
+.ignite-try__say { scroll-margin: 5rem 0 6.5rem; }
+.ignite-try__say strong { display: block; font-size: 1.0625rem; }
+
+/* The site's footer hides Moodle's own words around a link by giving them no size. */
+.ignite-show { font-size: 1rem; }
+.ignite-show__stage { position: relative; aspect-ratio: 16 / 9; border-radius: 1rem; overflow: hidden; background: #1a1a2e; scroll-margin: 5rem 0 9.5rem; }
+/* A little larger than its box: Google leaves a thin black line at the edges. */
+.ignite-show__stage .ignite-slides { position: absolute; inset: -3px; width: calc(100% + 6px); max-width: none; height: calc(100% + 6px); aspect-ratio: auto; border-radius: 0; }
+.ignite-show__cover { position: absolute; inset: 0; cursor: pointer; }
+.ignite-show__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem 1rem; margin-top: .75rem; }
+.ignite-show__bar .btn { min-height: 2.75rem; padding: .5rem 1.25rem; }
+.ignite-show__count { min-width: 8rem; color: #4a4a5e; font-weight: 700; text-align: center; }
+.ignite-show__full { padding: .5rem; border: 0; background: none; color: #4a4a5e; font-weight: 700; text-decoration: underline; }
+.ignite-show__full:hover { color: #1a1a2e; }
+.ignite-show__link { margin: .75rem 0 0; text-align: center; }
+.ignite-show__link:empty { display: none; }
+.ignite-show__ask .ignite-try { margin: 1rem 0 0; }
+.ignite-show:fullscreen { overflow: auto; padding: 1rem; background: #fff; }
+.ignite-show:fullscreen .ignite-show__stage { width: min(100%, calc((100vh - 6rem) * 16 / 9)); margin-inline: auto; }
+.ignite-show:fullscreen .ignite-show__ask { max-width: 60rem; margin-inline: auto; }
+@media (max-width: 36rem) {
+    .ignite-try { padding: 1rem; scroll-margin-top: 7.5rem; }
+    .ignite-show__stage { scroll-margin-top: 7.5rem; }
+    .ignite-try__foot .btn { width: 100%; }
+    /* In the middle: the button that opens the course menu floats at the left edge. */
+    .ignite-try__skip { margin: 0 auto; }
+    .ignite-show__bar { gap: .5rem; }
+    .ignite-show__bar .btn { padding-inline: 1rem; }
+    .ignite-show__count { flex: 1; min-width: 0; }
+}
