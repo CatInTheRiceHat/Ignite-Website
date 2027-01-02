@@ -134,7 +134,7 @@ function Tier({ index, range, card, novaPanel, purpose, active, atIntro, fit, la
           {nova && <span className="sponsor-nova-eyes" />}
         </motion.div>
       </motion.div>
-    </div> : <>
+    </div> : <div className="sponsor-copy">
     {nova && <motion.div className="sponsor-nova-impact" role="region" aria-label={`Nova ${purpose} impact`} tabIndex={visible ? 0 : -1} style={phone && !visible ? { pointerEvents: 'none' } : undefined} animate={{ opacity: visible ? 1 : 0, y: visible || reduced ? 0 : 24 }} transition={{ duration: reduced ? 0 : 0.65, delay: reduced ? 0 : 0.18 }}>
       {novaPanel}
     </motion.div>}
@@ -142,7 +142,7 @@ function Tier({ index, range, card, novaPanel, purpose, active, atIntro, fit, la
       <h2 id={`tier-${tier.name.toLowerCase()}`}>{tier.name} <span className="sponsor-tier-word">Tier</span></h2>
       <p className="sponsor-tier-range">{range}</p>
       {card(index, cardVisible)}
-    </motion.div></>}
+    </motion.div></div>}
   </motion.section>;
 }
 

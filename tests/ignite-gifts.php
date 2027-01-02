@@ -113,7 +113,7 @@ namespace {
     }
     check(supporters::tidy("  <b>Bob</b>\n Smith\u{202E} ") === 'Bob Smith', 'Tags, line breaks and hidden characters are taken out');
     // The same amounts as DONATION_AMOUNTS on the website.
-    foreach ([100 => 'Ember', 500 => 'Ember', 999 => 'Ember', 1000 => 'Flare', 2500 => 'Solaris', 4999 => 'Solaris', 5000 => 'Cobalt', 10000 => 'Nova', 250000 => 'Nova'] as $cents => $tier) {
+    foreach ([100 => 'Ember', 500 => 'Ember', 999 => 'Ember', 1000 => 'Flare', 2500 => 'Solaris', 4999 => 'Solaris', 5000 => 'Lumen', 10000 => 'Nova', 250000 => 'Nova'] as $cents => $tier) {
         check(supporters::tier($cents) === $tier, "$cents cents is $tier");
     }
 

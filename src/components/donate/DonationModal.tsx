@@ -52,7 +52,7 @@ export default function DonationModal({ amount, onClose }: { amount: number; onC
               <input type="radio" name="amount" value={DONATION_AMOUNTS[index]} checked={choice === DONATION_AMOUNTS[index]} onChange={() => setChoice(DONATION_AMOUNTS[index])} />
               <b>{formatDollars(DONATION_AMOUNTS[index])}</b> <span>{tier.name}</span>
             </label>)}
-            <label>
+            <label data-light={look.light || undefined}>
               <input type="radio" name="amount" value="other" checked={choice === 'other'} onChange={() => setChoice('other')} />
               <b>Other</b> <span>Any amount</span>
             </label>

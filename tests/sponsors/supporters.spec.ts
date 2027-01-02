@@ -6,7 +6,7 @@ test.beforeEach(({ page }) => page.addInitScript(() => sessionStorage.setItem('i
 
 test('the Wall of Supporters goes from Nova down to Ember, with names as text and the same space everywhere', async ({ page }) => {
   await page.route(HUB, (route) => route.fulfill({
-    json: { tiers: { Ember: ['<b>The Rivera Family</b>', 'Supporter One'], Flare: [], Cobalt: 'nonsense', Nova: ['Supporter Two', 7] } },
+    json: { tiers: { Ember: ['<b>The Rivera Family</b>', 'Supporter One'], Flare: [], Lumen: 'nonsense', Nova: ['Supporter Two', 7] } },
     headers: { 'Access-Control-Allow-Origin': '*' },
   }));
   await page.emulateMedia({ reducedMotion: 'reduce' });

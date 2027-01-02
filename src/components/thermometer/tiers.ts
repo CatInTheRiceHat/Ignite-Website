@@ -11,6 +11,6 @@ export const tierLooks = [
   { name: 'Ember', temperature: 'Red hot', color: '#F5A49B', light: false },
   { name: 'Flare', temperature: 'Orange hot', color: '#FFBC87', light: false },
   { name: 'Solaris', temperature: 'Golden hot', color: '#F8DB8A', light: false },
-  { name: 'Cobalt', temperature: 'White hot', color: '#EEF3FA', light: true },
+  { name: 'Lumen', temperature: 'White hot', color: '#EEF3FA', light: true },
   { name: 'Nova', temperature: 'Blue hot', color: '#9DBFF2', light: false },
 ] as const;

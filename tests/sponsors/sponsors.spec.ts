@@ -9,7 +9,7 @@ const tiers = [
   ['Ember', '$250–$999', 'rgb(245, 164, 155)'],
   ['Flare', '$1,000–$4,999', 'rgb(255, 188, 135)'],
   ['Solaris', '$5,000–$9,999', 'rgb(248, 219, 138)'],
-  ['Cobalt', '$10,000–$49,999', 'rgb(238, 243, 250)'],
+  ['Lumen', '$10,000–$49,999', 'rgb(238, 243, 250)'],
   ['Nova', '$50,000+', 'rgb(157, 191, 242)'],
 ];
 
@@ -100,7 +100,7 @@ test('the camera climbs through the original PNGs and the five exact tiers', asy
     const card = tier.locator('.sponsor-tier-card');
     await expect(card).toHaveCSS('opacity', '1');
     // White words cannot be read on the white tier, so its words are dark.
-    const ink = isPhone(page) ? 'rgb(0, 0, 0)' : name === 'Cobalt' ? 'rgb(53, 43, 41)' : 'rgb(255, 255, 255)';
+    const ink = isPhone(page) ? 'rgb(0, 0, 0)' : name === 'Lumen' ? 'rgb(53, 43, 41)' : 'rgb(255, 255, 255)';
     await expect(card).toHaveCSS('background-color', isPhone(page) ? 'rgba(255, 255, 255, 0.75)' : color);
     await expect(card).toHaveCSS('color', ink);
     await expect(card.locator('h2')).toHaveCSS('color', ink);
@@ -174,7 +174,7 @@ test('Nova looms largest with a bottom fade and the finale holds', async ({ page
   if (isPhone(page)) {
     expect(card!.y + card!.height).toBeLessThan(impact!.y);
     expect(nova!.y).toBeGreaterThanOrEqual(impact!.y + impact!.height - 1);
-  } else expect(card!.y + card!.height / 2).toBeCloseTo(impact!.y + impact!.height / 2, 0);
+  } else expect(card!.y + card!.height).toBeCloseTo(impact!.y + impact!.height, 0); // On computers the tier's box ends level with the dark box.
   expect(card!.x).toBeGreaterThanOrEqual(0);
   expect(card!.y).toBeGreaterThanOrEqual(0);
   expect(card!.y + card!.height).toBeLessThanOrEqual(screen.height);

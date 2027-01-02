@@ -6,7 +6,7 @@ const tiers = [
   ['Ember', '$5', '50 Embers'],
   ['Flare', '$10', '100 Embers'],
   ['Solaris', '$25', '250 Embers'],
-  ['Cobalt', '$50', '500 Embers'],
+  ['Lumen', '$50', '500 Embers'],
   ['Nova', '$100', '1,000 Embers'],
 ];
 const dialog = (page: Page) => page.getByRole('dialog', { name: 'Make a Donation' });

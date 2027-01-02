@@ -14,7 +14,7 @@ final class supporters {
     private const LONGEST = 60;
     private const SHORTEST = 2;
     /** The tiers of the website's Donate page, and the donation in cents each one starts at. */
-    private const TIERS = ['Nova' => 10000, 'Cobalt' => 5000, 'Solaris' => 2500, 'Flare' => 1000, 'Ember' => 0];
+    private const TIERS = ['Nova' => 10000, 'Lumen' => 5000, 'Solaris' => 2500, 'Flare' => 1000, 'Ember' => 0];
     /** A name with one of these in it waits for staff. The first ones count anywhere in a name, the others only as a word of their own. */
     private const ANYWHERE = ['fuck', 'bullshit', 'cunt', 'nigger', 'nigga', 'faggot', 'bitch', 'whore', 'pornhub', 'hitler', 'rapist', 'pussy', 'asshole'];
     private const ALONE = ['shit', 'shitty', 'ass', 'fag', 'dick', 'cock', 'penis', 'vagina', 'sex', 'sexy', 'tits', 'boobs', 'slut', 'rape', 'porn', 'nazi',
