@@ -1711,8 +1711,8 @@ if ($argv[2] === 'page') {
     $public = referrals::link(referrals::code((int)$guest->userid));
     [$message, $apps] = $sent($page);
     // The whole messages, word for word, as they were asked for. The number is always the one of the moment.
-    $topics = ' managing money, investing, leadership, relationships, marketing, AI, coding and more.';
-    $more = ' managing money, investing, leadership, healthy relationships, time management, marketing, entrepreneurship, AI, coding, online safety and more.';
+    $topics = ' managing money, time and stress, healthy relationships, leadership and more.';
+    $more = ' managing money, managing your time, handling stress, healthy relationships, setting boundaries, leadership, staying safe online and more.';
     $gift = "Bonus: you can earn gifts by sharing your own link. I can earn them too when you join with mine!";
     $first = ['parent' => 'Hi! My child has been learning life skills on Ignite, and I thought your family might like it. It’s completely free, for any age.',
         'college' => 'Hey! I’ve been learning life skills on Ignite and thought you’d like it. It’s completely free, for any age.',
@@ -1720,16 +1720,16 @@ if ($argv[2] === 'page') {
     $now = static fn(): string => match ($open = \local_ignite\course_catalog::open()) {
         0 => '', 1 => '1 course is open now in 15 languages, and the rest are on the way.', default => "$open courses are open now in 15 languages, and the rest are on the way."};
     $whole = static fn(string $who, string $link, bool $gifts = true): string => $first[$who] . "\n\n"
-        . rtrim('There are 18 courses planned on ' . ($who === 'college' ? 'stuff school never really taught me:' : 'things schools don’t always teach:') . $topics . ' ' . $now())
+        . rtrim('There are 18 courses planned on essential life skills ' . ($who === 'college' ? 'school never really taught me:' : 'schools don’t always teach:') . $topics . ' ' . $now())
         . ($gifts ? "\n\n$gift" : '') . "\n\n$link";
     $wall = static fn(string $who, string $link, bool $gifts = true): string => ['parent' => 'My child has been learning life skills on Ignite, and it’s', 'college' => 'I’ve been learning life skills on Ignite, and it’s',
-        'guest' => 'Ignite teaches life skills online, and it’s'][$who] . " completely free. No fees, no trial, no catch.\n\nThere are 18 courses planned on things "
+        'guest' => 'Ignite teaches life skills online, and it’s'][$who] . " completely free. No fees, no trial, no catch.\n\nThere are 18 courses planned on essential life skills "
         . ($who === 'college' ? 'school never really taught me:' : 'schools don’t always teach:') . "$more\n\n"
         . ltrim($now() . ' Anyone of any age can join and go at their own pace, and there’s an AI mentor named Sol to help if you get stuck.') . ($gifts ? "\n\n$gift" : '') . "\n\n$link";
     $mailed = static fn(string $who, string $link, bool $gifts = true): string => "Hi,\n\n" . ['parent' => 'My child has been learning life skills on Ignite, and I thought your family, or a student you know, might like it. Everything',
         'college' => 'I’ve been learning life skills on Ignite and thought you, or a student you know, might like it. Everything',
         'guest' => 'I wanted to share Ignite because I thought you, or a student you know, might like it. It teaches life skills online. Everything'][$who]
-        . " is completely free, and it’s open to any age.\n\nThere are 18 courses planned, including:\n\nManaging money and investing\nLeadership and teamwork\nHealthy relationships and boundaries\nTime management and handling stress\nMarketing and entrepreneurship\nAI, coding and online safety\n\n"
+        . " is completely free, and it’s open to any age.\n\nThere are 18 courses planned on essential life skills, including:\n\nManaging money\nTime management and handling stress\nHealthy relationships and boundaries\nLeadership and teamwork\nStaying safe online\n\n"
         . ltrim($now() . ' You go at your own pace, and an AI mentor named Sol can help if you get stuck.') . "\n\nHere’s my link:\n$link" . ($gifts ? "\n\n$gift" : '');
     $facebook = static function(stdClass $page): string {
         preg_match('~facebook\.com/sharer[^>]*data-message="([^"]*)"~', $page->body, $found);
@@ -1749,12 +1749,24 @@ if ($argv[2] === 'page') {
         parse_str((string)parse_url($address, PHP_URL_QUERY), $given);
         return $given['text'] ?? '';
     };
-    $onx = static fn(string $link, bool $gifts = true): string => '18 life skills courses for any age, all completely free: money, investing, leadership, marketing, AI, coding and more. '
+    $onx = static fn(string $link, bool $gifts = true): string => '18 completely free courses on essential life skills for any age: money, time, stress, relationships, leadership and more. '
         . match ($open = \local_ignite\course_catalog::open()) { 0 => 'Coming to Ignite in 15 languages.', 1 => '1 is open on Ignite now, in 15 languages.', default => "$open are open on Ignite now, in 15 languages."}
         . ($gifts ? "\n\nBonus: you can earn gifts by sharing your own link. I can too when you join with mine!" : '') . "\n\n$link";
     check($posted($apps[3]) === $onx($public), 'X opens with the short message');
     parse_str((string)parse_url($apps[1], PHP_URL_QUERY), $given);
     check($given === ['u' => $public] && !str_contains(implode(' ', $apps), 'key='), 'Facebook gets the link, and no app the private one');
+    // What is written on the two pictures. The QR code is checked against one made here from the public link.
+    $picture = static function(stdClass $page): array {
+        preg_match('~id="family-image" data-image="([^"]*)"~', $page->body, $found);
+        return json_decode(html_entity_decode($found[1] ?? '', ENT_QUOTES), true) ?? [];
+    };
+    $drawn = $picture($page);
+    require_once($CFG->libdir . '/tcpdf/tcpdf_barcodes_2d.php');
+    $qr = (new TCPDF2DBarcode($public, 'QRCODE,M'))->getBarcodeArray()['bcode'];
+    $code = referrals::code((int)$guest->userid);
+    check($drawn['qr'] === array_map('implode', $qr) && count($qr) > 20 && $drawn['code'] === $code && str_contains($drawn['how'], " $code "), 'The pictures have the sharer’s own QR code and code');
+    $counts = static fn(): array => array_map(static fn(array $one): string => implode(' ', $one), $picture($visit($base))['counts']);
+    check(!str_contains(json_encode($drawn), 'key=') && !preg_match('~gift|Ember~i', json_encode($drawn)), 'and neither the private link nor a word about gifts');
     set_config('giftcards', 0, 'local_ignite');
     check($sent($visit($base))[0] === $whole('guest', $public, false), 'Without gift cards the message doesn’t mention gifts');
     check($facebook($visit($base)) === $wall('guest', $public, false), 'nor does the one for Facebook');
@@ -1794,7 +1806,8 @@ if ($argv[2] === 'page') {
     require_once($CFG->dirroot . '/course/lib.php');
     // All of them closed, then one open, two, and one again: nothing but the courses themselves changes in between.
     $DB->set_field('enrol', 'customint6', 0, ['enrol' => 'self']);
-    check(\local_ignite\course_catalog::open() === 0 && $right() && str_contains($sent($visit($base))[0], "coding and more.\n\nBonus: "), 'Without an open course no message has a number');
+    check(\local_ignite\course_catalog::open() === 0 && $right() && str_contains($sent($visit($base))[0], "leadership and more.\n\nBonus: "), 'Without an open course no message has a number');
+    check($counts() === ['18 courses planned', '15 languages'], 'nor do the pictures');
     $course();
     check(\local_ignite\course_catalog::open() === 1 && $right() && str_contains($sent($visit($base))[0], " and more. 1 course is open now in 15 languages"), 'One course is one course, in all three messages');
     $second = $course();
@@ -1808,6 +1821,7 @@ if ($argv[2] === 'page') {
     $course([], false);
     $open = $before + 3;
     check(\local_ignite\course_catalog::open() === $open && $right() && str_contains($sent($visit($base))[0], " $open courses are open now "), 'Only the courses that anyone new can join now are counted');
+    check($counts() === ['18 courses planned', "$open open now", '15 languages'], 'and the pictures have the same number');
     $draw = static function(string $agent) use ($public): array {
         $curl = curl_init($public);
         curl_setopt_array($curl, [CURLOPT_RETURNTRANSFER => true, CURLOPT_HEADER => true, CURLOPT_USERAGENT => $agent]);

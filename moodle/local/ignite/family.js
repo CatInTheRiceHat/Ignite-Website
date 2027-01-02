@@ -68,6 +68,126 @@
         navigator.share({text: send.dataset.text, url: send.dataset.link}).catch(() => {});
     });
 
+    // The two pictures. Their art is a file, and the words, the numbers and the QR code are written on it here, so that each is this person's own.
+    const pictures = document.getElementById('family-image');
+    const shown = document.getElementById('family-image-said');
+    const give = JSON.parse(pictures.dataset.image);
+    const TITLE = '"Rammetto One", sans-serif';
+    const BODY = 'Nunito, sans-serif';
+    // Where the lines stand, in the middle of their height. A story keeps clear of the top and the bottom, where the apps have their own buttons.
+    const places = {
+        post: {title: 200, lead: 401, leadsize: 41, card: 788, counts: 1218},
+        story: {title: 420, lead: 623, leadsize: 45, card: 1148, counts: 1582},
+    };
+    const draw = async(name, art) => {
+        const at = places[name];
+        await art.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = art.naturalWidth;
+        canvas.height = art.naturalHeight;
+        const pen = canvas.getContext('2d');
+        pen.drawImage(art, 0, 0);
+        const write = (text, x, middle, font, color, align = 'center') => {
+            pen.font = font;
+            pen.fillStyle = color;
+            pen.textAlign = align;
+            const size = pen.measureText(text);
+            pen.fillText(text, x, middle + (size.fontBoundingBoxAscent - size.fontBoundingBoxDescent) / 2);
+            return size.width;
+        };
+        const wrap = (text, font, width) => {
+            pen.font = font;
+            return text.split(' ').reduce((lines, word) => {
+                const longer = lines.length ? `${lines.at(-1)} ${word}` : word;
+                return lines.length && pen.measureText(longer).width <= width ? [...lines.slice(0, -1), longer] : [...lines, word];
+            }, []);
+        };
+        write(give.title, 540, at.title, `400 92px ${TITLE}`, '#fff');
+        write(give.free, 540, at.title + 103, `400 92px ${TITLE}`, '#FFB25E');
+        const font = `700 ${at.leadsize}px ${BODY}`;
+        // As narrow as it can be without another line, so that the lines are about equally long.
+        const rows = wrap(give.lead, font, 920).length;
+        let width = 920;
+        while (width > 400 && wrap(give.lead, font, width - 10).length === rows) {
+            width -= 10;
+        }
+        wrap(give.lead, font, width).forEach((line, index) => write(line, 540, at.lead + index * at.leadsize * 1.3, font, '#fff'));
+        // Whole pixels for each module, or the edges blur and it scans worse.
+        const module = Math.floor(290 / give.qr.length);
+        const inset = Math.round((290 - module * give.qr.length) / 2);
+        pen.fillStyle = '#1A1A2E';
+        give.qr.forEach((row, y) => [...row].forEach((on, x) => {
+            if (on === '1') {
+                pen.fillRect(100 + inset + x * module, at.card + 36 + inset + y * module, module, module);
+            }
+        }));
+        write(give.scan, 430, at.card + 102, `400 50px ${TITLE}`, '#F07B2A', 'left');
+        // The code and the address are bolder than the words around them.
+        const weight = (word) => `${word === give.code || word.endsWith('.org') ? 800 : 700} 37px ${BODY}`;
+        pen.font = weight('');
+        const space = pen.measureText(' ').width;
+        let x = 430;
+        let y = at.card + 169;
+        give.how.split(' ').forEach((word) => {
+            pen.font = weight(word);
+            const wide = pen.measureText(word).width;
+            if (x > 430 && x + wide > 980) {
+                x = 430;
+                y += 48;
+            }
+            write(word, x, y, weight(word), '#1A1A2E', 'left');
+            x += wide + space;
+        });
+        give.counts.forEach(({number, words}, index) => {
+            const middle = 64 + 952 * (index + .5) / give.counts.length;
+            write(String(number), middle, at.counts, `400 62px ${TITLE}`, '#FFB25E');
+            write(words, middle, at.counts + 55, `700 35px ${BODY}`, '#fff');
+        });
+        return new Promise((done, failed) => {
+            canvas.toBlob((blob) => blob ? done(new File([blob], `ignite-${name}.jpg`, {type: 'image/jpeg'})) : failed(new Error('No picture')), 'image/jpeg', .92);
+        });
+    };
+    // A phone has its list of apps. A computer gets the file.
+    const touch = !matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const ready = async() => {
+        await Promise.all([`400 92px ${TITLE}`, `700 41px ${BODY}`, `800 37px ${BODY}`].map((font) => document.fonts.load(font)));
+        await Promise.all([...pictures.querySelectorAll('button')].map(async(press) => {
+            const art = press.parentElement.querySelector('img');
+            const file = await draw(press.dataset.image, art);
+            const url = URL.createObjectURL(file);
+            const apps = touch && !!navigator.canShare?.({files: [file]});
+            art.src = url;
+            press.textContent = apps ? press.textContent : press.dataset.save;
+            press.disabled = false;
+            const save = (copied) => {
+                const to = document.createElement('a');
+                to.href = url;
+                to.download = file.name;
+                to.click();
+                shown.textContent = copied ? pictures.dataset.saved : pictures.dataset.savedonly;
+            };
+            press.addEventListener('click', () => {
+                const copied = copy(send.dataset.message);
+                shown.textContent = '';
+                if (!apps) {
+                    save(copied);
+                    return;
+                }
+                shown.textContent = copied ? pictures.dataset.copied : '';
+                navigator.share({files: [file]}).catch((error) => {
+                    // Closing the list is fine. Anything else, and they still get the picture.
+                    if (error.name !== 'AbortError') {
+                        save(copied);
+                    }
+                });
+            });
+        }));
+    };
+    pictures.hidden = false;
+    ready().catch(() => {
+        pictures.hidden = true;
+    });
+
     const parts = [...document.querySelectorAll('.live')];
     // What was last received, because the fuse is drawn into it afterwards. This script runs before the one that draws it.
     const had = parts.map((part) => part.innerHTML);

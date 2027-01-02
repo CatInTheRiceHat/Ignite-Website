@@ -64,7 +64,7 @@ final class family_page {
         $guest = family::guest($userid);
         $rewards = self::cards($offered, $have) + self::embers($qualified, $guest ? [] : referrals::grants($userid), $own, $guest, !$own && family::siblings($userid));
         return self::progress($qualified, $offered, $have, $own, $guest) + self::fuse($qualified, $offered, $have, $own, $guest) + ['qualified' => number_format($qualified), 'pending' => number_format($pending),
-            'link' => referrals::link(referrals::code($userid)), 'send' => self::send(referrals::link(referrals::code($userid)), $own, $guest, (bool)$offered), 'code' => referrals::code($userid), 'key' => 'family-' . substr(hash('sha256', referrals::code($userid)), 0, 12), 'form' => family_links::form(), 'url' => family_links::url(),
+            'link' => referrals::link(referrals::code($userid)), 'send' => self::send(referrals::link(referrals::code($userid)), $own, $guest, (bool)$offered), 'image' => self::image(referrals::link(referrals::code($userid)), referrals::code($userid)), 'code' => referrals::code($userid), 'key' => 'family-' . substr(hash('sha256', referrals::code($userid)), 0, 12), 'form' => family_links::form(), 'url' => family_links::url(),
             'words' => self::words($account), 'mail' => (bool)$parent->mail, 'hasrewards' => $rewards['hasgifts'] || $rewards['hasembers']] + $rewards;
     }
 
@@ -105,6 +105,25 @@ final class family_page {
             'sms' => $to('sms:?&', ['body' => $message]),
             // Mail programs only know a line break by both of its characters.
             'email' => $to('mailto:?', ['subject' => self::say('send_subject'), 'body' => str_replace("\n", "\r\n", $email)])];
+    }
+
+    /**
+     * What family.js writes on the two pictures to share: the words, the sharer's own code, its QR code as rows of modules, and the
+     * same counts as in the messages. Without an open course there is no number for it, and once all are open nothing is planned.
+     */
+    private static function image(string $link, string $code): string {
+        global $CFG;
+        require_once($CFG->libdir . '/tcpdf/tcpdf_barcodes_2d.php');
+        $open = course_catalog::open();
+        $count = static fn(int $number, string $words): array => ['number' => $number, 'words' => self::say($words)];
+        $counts = [$count(self::PLANNED, $open >= self::PLANNED ? 'image_openall' : 'image_planned')];
+        if ($open && $open < self::PLANNED) {
+            $counts[] = $count($open, 'image_open');
+        }
+        $counts[] = $count(self::LANGUAGES, 'image_languages');
+        $qr = (new \TCPDF2DBarcode($link, 'QRCODE,M'))->getBarcodeArray();
+        return json_encode(['title' => self::say('image_title'), 'free' => self::say('image_free'), 'lead' => self::say('image_lead'), 'scan' => self::say('image_scan'),
+            'how' => self::say('image_code', $code), 'code' => $code, 'counts' => $counts, 'qr' => array_map('implode', $qr['bcode'])], JSON_THROW_ON_ERROR);
     }
 
     /**

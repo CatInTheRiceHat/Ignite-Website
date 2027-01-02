@@ -26,7 +26,8 @@ header('X-Robots-Tag: noindex, nofollow');
 // The address of this page can hold a private link, so no other website may be told it.
 header('Referrer-Policy: no-referrer');
 header('X-Content-Type-Options: nosniff');
-header("Content-Security-Policy: default-src 'none'; img-src 'self' data:; script-src 'self'; connect-src 'self'; style-src 'self' https://fonts.googleapis.com; " .
+// The two pictures to share are drawn by family.js, and the browser shows them from a blob: address.
+header("Content-Security-Policy: default-src 'none'; img-src 'self' data: blob:; script-src 'self'; connect-src 'self'; style-src 'self' https://fonts.googleapis.com; " .
     "font-src https://fonts.gstatic.com; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
 
 $go = static function(array $params = []): never {
@@ -159,7 +160,7 @@ http_response_code($status);
 $file = static fn(string $name): string => (new moodle_url('/local/ignite/' . $name, ['v' => filemtime(__DIR__ . '/' . $name)]))->out(false);
 // The season in London, like Log In: winter starts on December 1, spring on March 1, and so on.
 $season = ['winter', 'spring', 'summer', 'fall'][intdiv((int)(new DateTime('now', new DateTimeZone('Europe/London')))->format('n') % 12, 3)];
-$page += ['season' => $season, 'sol' => $file('pix/family.webp'), 'letter' => $file('pix/family-mail.webp'), 'logo' => $file('pix/family-logo.webp'), 'styles' => $file('family.css'),
+$page += ['season' => $season, 'sol' => $file('pix/family.webp'), 'letter' => $file('pix/family-mail.webp'), 'postart' => $file('pix/share-post.webp'), 'storyart' => $file('pix/share-story.webp'), 'logo' => $file('pix/family-logo.webp'), 'styles' => $file('family.css'),
     'typoscript' => (new moodle_url('/local/ignite_signup/email-typo.js', ['v' => @filemtime(__DIR__ . '/../ignite_signup/email-typo.js')]))->out(false),
     'script' => $file('family.js'), 'fusestyles' => $file('fuse-home.css'), 'fusescript' => $file('fuse-home.js')];
 header('Content-Type: text/html; charset=utf-8');
