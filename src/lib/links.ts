@@ -11,6 +11,9 @@ export const LEARNING_HUB_CONTINUE_URL = `${LEARNING_HUB_URL}/local/ignite_signu
 export const SECOND_LIFE_PATH = '/second-life';
 export const SECOND_LIFE_SIGN_IN_URL = import.meta.env.VITE_SECOND_LIFE_SIGN_IN_URL?.trim()
   || (import.meta.env.DEV ? '/api/second-life/sign-in' : `${LEARNING_HUB_URL}/local/ignite/play.php`);
+// Someone new is sent to make an account first. They end up in the Hub, where Home shows the game's card on top.
+export const SECOND_LIFE_SIGN_UP_URL = import.meta.env.VITE_SECOND_LIFE_SIGN_UP_URL?.trim()
+  || (import.meta.env.DEV ? '/api/second-life/sign-in' : LEARNING_HUB_SIGNUP_URL);
 // Empty until the family referral portal is ready for real families: the referral section on
 // /confirmation and its footer link stay hidden while this is unset.
 export const REFERRAL_PORTAL_URL = import.meta.env.VITE_REFERRAL_PORTAL_URL?.trim() ?? '';

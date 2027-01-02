@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProp
 import { useReducedMotion } from 'framer-motion';
 import { Volume2, VolumeX } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { SECOND_LIFE_SIGN_IN_URL } from '../../lib/links';
+import { SECOND_LIFE_SIGN_IN_URL, SECOND_LIFE_SIGN_UP_URL } from '../../lib/links';
 import { dayKey, gameNumber } from '../../secondlife/shared/daily';
 import { objectById } from '../../secondlife/shared/objects';
 import { cleanAnswer, type GameView, type Reply, type ResultsView } from '../../secondlife/shared/protocol';
@@ -50,6 +50,11 @@ function useCounted(value: number, still: boolean) {
     return () => cancelAnimationFrame(frame);
   }, [value, still]);
   return shown;
+}
+
+/** Under a button that asks for a new account: the way in for someone who already has one. */
+function LogIn({ className = '' }: { className?: string }) {
+  return <p className={`text-base ${className}`}>Already have an account? <a className="inline-block rounded px-1 py-2 font-bold underline underline-offset-4 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#F8DB8A]" href={SECOND_LIFE_SIGN_IN_URL}>Log In</a></p>;
 }
 
 export default function SecondLifeGame() {
@@ -337,9 +342,11 @@ export default function SecondLifeGame() {
           {!played && <p className="mt-2 text-lg text-white/90">Five objects, 30 seconds each. Think of the most creative new use that would really work, and the campfire shows what it is worth.</p>}
           {screen === 'loading' && <p role="status" className="mt-6 text-lg">Lighting the fire…</p>}
           {screen === 'failed' && <button type="button" className="sl-button mt-6" onClick={() => void load()}>Try Again</button>}
+          {/* The game is a way into the Hub, so someone who is not signed in is asked to make an account first. Log In is for those who have one. */}
           {screen === 'signin' && <>
-            <a className="sl-button mt-6" href={SECOND_LIFE_SIGN_IN_URL}>Sign In to Play</a>
+            <a className="sl-button mt-6" href={SECOND_LIFE_SIGN_UP_URL}>Sign Up to Play</a>
             <p className="mt-3 text-base font-bold">It is free with an Ignite account.</p>
+            <LogIn />
           </>}
           {screen === 'intro' && <button type="button" className="sl-button mt-6" disabled={busy} onClick={() => void begin(played)}>{played ? `Continue With Round ${played + 1}/${ROUNDS}` : 'Play Today’s Game'}</button>}
           {screen === 'intro' && game?.guest && <p className="mt-3 text-base font-bold">Try one round now. Sign in to play all five.</p>}
@@ -399,11 +406,11 @@ export default function SecondLifeGame() {
           <p key={shown ? `points ${round}` : 'no points'} className={`sl-points font-rammetto [font-size:clamp(1.9rem,7vw,3.4rem)] ${shown ? 'sl-rise' : 'invisible'}`} style={{ animationDelay: '.45s' }} aria-hidden="true">+{shown?.points ?? 0}</p>
           <p role="status" className="sr-only">{shown ? `${rating?.name ?? 'No score'}, plus ${shown.points} points. ${shown.reason}` : ''}</p>
         </div>
-        {/* Under the fire there is only the button. Why an answer earned what it did is read out above, and shown with the five rounds at the end. */}
+        {/* Under the fire there is only the button, and for a visitor the way in under it. Why an answer earned what it did is read out above, and shown with the five rounds at the end. */}
         <div className="mb-[max(clamp(2.5rem,6.5vh,3.5rem),env(safe-area-inset-bottom))] flex w-full max-w-[40rem] flex-col items-center gap-4 px-4 text-center">
           {problem && <p role="alert" className="text-lg font-bold">{problem}</p>}
           {game && usedUp(game)
-            ? <a ref={onward} className="sl-button" href={SECOND_LIFE_SIGN_IN_URL}>Sign In to Play All Five</a>
+            ? <><a ref={onward} className="sl-button" href={SECOND_LIFE_SIGN_UP_URL}>Sign Up to Play All Five</a><LogIn className="-mt-3" /></>
             : <button ref={onward} type="button" className="sl-button" disabled={busy || screen !== 'reveal'} onClick={() => { if (round + 1 < ROUNDS) void begin(round + 1); else { sound.current?.press(); showResults(); } }}>{round + 1 < ROUNDS ? 'Next Round' : 'See My Results'}</button>}
         </div>
       </section>
