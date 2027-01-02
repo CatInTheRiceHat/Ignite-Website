@@ -141,9 +141,10 @@ export default function Results({ game, results, still, nextAt, onNewDay }: {
           </div>
         )}
 
-        <button type="button" className="sl-button mt-7" onClick={() => void copy()}>{copied === 'yes' ? 'Copied' : 'Copy My Result'}</button>
-        <p role="status" className="mt-2 min-h-6 text-sm text-white/85">{copied === 'yes' ? 'Your result is copied. It gives away nothing about today’s objects.' : copied === 'failed' ? 'This browser did not allow copying. Select the text below.' : ''}</p>
-        <pre className="mt-1 select-all whitespace-pre-wrap text-center font-sans text-base leading-relaxed text-white/90">{words}</pre>
+        {/* The button says Copied by itself, so nothing is written under it. Only a browser that refuses to copy gets a line, because then the text has to be selected by hand. */}
+        <button type="button" className="sl-button mt-3" onClick={() => void copy()}>{copied === 'yes' ? 'Copied' : 'Copy My Result'}</button>
+        <p role="status" className={copied === 'failed' ? 'mt-3.5 text-sm text-white/85' : 'sr-only'}>{copied === 'yes' ? 'Your result is copied.' : copied === 'failed' ? 'This browser did not allow copying. Select the text below.' : ''}</p>
+        <pre className="mt-3.5 select-all whitespace-pre-wrap text-center font-sans text-base leading-relaxed text-white/90">{words}</pre>
 
         <div className="mt-7">
           {countdown.over
