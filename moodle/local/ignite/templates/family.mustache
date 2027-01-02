@@ -54,6 +54,21 @@
         </ul>
         <p id="family-send-said" class="share__said" role="status"></p>
         <p class="send__how">{{#str}}family_send_how, local_ignite{{/str}}</p>
+        <div class="pictures" id="family-image" data-image="{{image}}" data-copied="{{#str}}family_image_copied, local_ignite{{/str}}" data-saved="{{#str}}family_image_saved, local_ignite{{/str}}" data-savedonly="{{#str}}family_image_savedonly, local_ignite{{/str}}" hidden>
+            <h3>{{#str}}family_image, local_ignite{{/str}}</h3>
+            <p class="send__how">{{#str}}family_image_how, local_ignite{{/str}}</p>
+            <div class="pictures__two">
+                <div>
+                    <img src="{{postart}}" alt="{{#str}}family_image_postalt, local_ignite{{/str}}" width="1080" height="1350">
+                    <button type="button" class="button" data-image="post" data-save="{{#str}}family_image_postsave, local_ignite{{/str}}" disabled>{{#str}}family_image_post, local_ignite{{/str}}</button>
+                </div>
+                <div>
+                    <img src="{{storyart}}" alt="{{#str}}family_image_storyalt, local_ignite{{/str}}" width="1080" height="1920">
+                    <button type="button" class="button" data-image="story" data-save="{{#str}}family_image_storysave, local_ignite{{/str}}" disabled>{{#str}}family_image_story, local_ignite{{/str}}</button>
+                </div>
+            </div>
+            <p id="family-image-said" class="share__said" role="status"></p>
+        </div>
         <p class="share__code">{{#str}}family_code, local_ignite{{/str}}&ensp;<strong translate="no">{{code}}</strong></p>
         <p class="private">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v10H5z"/></svg>
