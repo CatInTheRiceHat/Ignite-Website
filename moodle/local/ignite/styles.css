@@ -432,3 +432,10 @@ body.ignite-gs [data-region="grading-actions-form"] [name="savechanges"], body.i
   body pre[class*="language-"] .prism-token:is(.prism-number, .prism-class-name) { color: #f5c18b; }
   body pre[class*="language-"] .prism-token:is(.prism-function, .prism-builtin) { color: #bbc8ff; }
 }
+
+/* What is picked and turns orange has white text: the page you are on in the course menu, and the other places where Moodle
+   picks black. Boost's styles load after these, so each one names its place more closely than Boost does. */
+#courseindex .courseindex-item.pageitem, #courseindex .courseindex-item.pageitem :is(.courseindex-link, .courseindex-chevron, [data-for="section_title"], .courseindex-locked) { color: #fff; }
+body .moremenu .dropdownmoremenu > .dropdown-menu .dropdown-menu .dropdown-item:is(:hover, :focus), body .course-content .divider .btn.add-content:is(:hover, :focus) { color: #fff; }
+body .btn-subtle-primary { --bs-btn-hover-color: #fff; }
+body #course-category-listings .listing-pagination .yui3-button.active-page { --bs-btn-color: #fff; --bs-btn-hover-color: #fff; --bs-btn-active-color: #fff; --bs-btn-disabled-color: #fff; }

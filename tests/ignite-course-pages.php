@@ -1,6 +1,6 @@
 <?php
 // Checks the course pages' own decisions without a Moodle site: which step comes next, what colour a step has, and what an
-// assignment says at the top. Run with: php tests/ignite-course-pages.php
+// assignment says at the top, and the short names in the course menu. Run with: php tests/ignite-course-pages.php
 namespace {
     if (PHP_SAPI !== 'cli') {
         exit(1);
@@ -8,6 +8,7 @@ namespace {
     define('MOODLE_INTERNAL', true);
     $plugin = __DIR__ . '/../moodle/local/ignite';
     require $plugin . '/classes/course_pages.php';
+    require $plugin . '/classes/course_menu.php';
     $checks = 0;
     function same($is, $should, string $message): void {
         global $checks;
@@ -18,6 +19,27 @@ namespace {
     }
     $step = static fn(int $id, bool $done = false, bool $tracked = true): array => ['id' => $id, 'done' => $done, 'tracked' => $tracked];
     use local_ignite\course_pages as pages;
+
+    // The course menu: the week by its number and the activity by its kind, with the title only where two would be called the same.
+    $menu = static fn(array $names): array => local_ignite\course_menu::short($names);
+    same($menu(['Reader: Marketing Fundamentals', 'Assignment: Market Research Report', 'Quiz: Marketing Fundamentals', 'Announcements']),
+        ['Reader', 'Assignment', 'Quiz', 'Announcements'], 'The kind is enough');
+    same($menu(['Practice Quiz: Active Listening', 'Practice Quiz: I-Statements: Part 2', 'Quiz: Time &amp; Focus at 10:30']),
+        ['Practice Quiz Active Listening', 'Practice Quiz I-Statements: Part 2', 'Quiz'], 'Two of a kind keep their titles');
+    same($menu([7 => 'Week One: Your Patterns', 9 => 'Gravity Check', 11 => 'Gravity Check']),
+        [7 => 'Your Patterns', 9 => 'Gravity Check', 11 => 'Gravity Check'], 'An activity is not called Week 1 inside Week 1');
+    foreach (['Week One' => 'Week 1', 'Week Twelve' => 'Week 12', 'Week Onederful' => 'Week Onederful', 'Module One' => 'Module One'] as $name => $short) {
+        same(local_ignite\course_menu::week($name), $short, "The short name of $name");
+    }
+    $state = json_decode(json_encode(['course' => ['id' => 5], 'section' => [
+        ['id' => 20, 'title' => 'Start Here', 'component' => null, 'cmlist' => []],
+        ['id' => 21, 'title' => 'Week One: What Is AI?', 'component' => null, 'cmlist' => [1, 2, 3, 99]],
+        ['id' => 22, 'title' => 'Lesson: AI Around You', 'component' => 'mod_subsection', 'cmlist' => [4]]],
+        'cm' => [['id' => 1, 'name' => 'Lesson: AI Around You', 'delegatesectionid' => 22], ['id' => 2, 'name' => 'Lesson: How AI Learns'],
+            ['id' => 3, 'name' => 'Quiz: What Is AI?'], ['id' => 4, 'name' => 'Video: Robots']]]));
+    $state = local_ignite\course_menu::shorten($state);
+    same(array_column($state->section, 'title'), ['Start Here', 'Week 1', 'Lesson AI Around You'], 'A subsection is named among the activities of its week');
+    same(array_column($state->cm, 'name'), ['Lesson AI Around You', 'Lesson How AI Learns', 'Quiz', 'Video'], 'And every activity among its own');
 
     // Colours: every quiz is red, because practice quizzes are graded too.
     foreach (['book' => '', 'url' => '', 'lesson' => '', 'assign' => 'write', 'forum' => 'write', 'quiz' => 'exam'] as $mod => $kind) {
