@@ -603,21 +603,9 @@ namespace {
     check(fuse::prize(['lanternlings' => 0, 'forgelings' => 300, 'candlelings' => 0], 'candlelings') === 0 &&
         fuse::prize($cup, '') === 0, 'A team with no Team XP, and a learner with no team, get nothing');
 
-    // Winning has a price: the winner starts the next month behind, by how much it won by.
-    $cutfor = static fn(int $first, int $second): array => \local_ignite\campfire::cut(['lanternlings' => $second, 'forgelings' => $first, 'candlelings' => 0]);
-    check([$cutfor(65, 5), $cutfor(1, 0), $cutfor(199, 100)] === array_fill(0, 3, ['forgelings' => 50]), 'Every win by less than 100 costs 50 Team XP');
-    check([$cutfor(200, 100), $cutfor(249, 100)] === array_fill(0, 2, ['forgelings' => 100]), 'A win by 100 costs 100');
-    check([$cutfor(250, 100), $cutfor(2000, 0)] === array_fill(0, 2, ['forgelings' => 150]), 'A win by 150 or more costs 150, and never more');
-    check($cutfor(100, 100) === [] && $cutfor(0, 0) === [] && $cutfor(0, -50) === [], 'A tie for first, and a month nobody scored in, cost nothing');
-    $chain = [202612 => '{"lanternlings":5,"forgelings":65,"candlelings":0}'];
-    check(\local_ignite\campfire::cuts(202701, $chain) === ['forgelings' => 50] && \local_ignite\campfire::cuts(202612, $chain) === [] &&
-        \local_ignite\campfire::cuts(202702, $chain) === [], 'The cut is for the very next month only, across the new year too');
-    \local_ignite\access::$fuse = false;
-    check(\local_ignite\campfire::cuts(202701, $chain) === [], 'With the fuse switched off there is no cut');
-    \local_ignite\access::$fuse = true;
-    $cup = ['lanternlings' => 40, 'forgelings' => -30, 'candlelings' => 0];
-    check(fuse::prize($cup, 'forgelings', 50) === 30 && fuse::prize($cup, 'candlelings') === 0,
-        'A team that earned Team XP is paid for its place even when the cut leaves it below zero');
+    // Winning costs nothing: last month's winner starts the new month at 0 like everyone else.
+    check(!method_exists(\local_ignite\campfire::class, 'cuts') && fuse::prize(['lanternlings' => 40, 'forgelings' => 0, 'candlelings' => 0], 'forgelings') === 0,
+        'No team starts a month behind, so a team is paid for its place only when it has Team XP');
 
     // The fuse began last month. Its Cup is published: Lanternlings 1st, Forgelings 2nd, Candlelings 3rd.
     $one = $period->modify('-1 month');
@@ -703,7 +691,7 @@ namespace {
 
     // A member's Campfire page shows this month's Campfire badge beside the countdown: not earned until the Heat ends.
     $row = static fn(string $code, bool $mine): array => ['code' => $code, 'name' => \local_ignite\campfire::TEAMS[$code], 'halves' => 0,
-        'rank' => 1, 'ownhalves' => 0, 'needed' => 0, 'cut' => 0, 'representing' => $mine, 'total' => '0', 'own' => '0'];
+        'rank' => 1, 'ownhalves' => 0, 'needed' => 0, 'representing' => $mine, 'total' => '0', 'own' => '0'];
     $standings = ['rows' => [$row('lanternlings', false), $row('forgelings', true), $row('candlelings', false)],
         'rolloverseconds' => 90000, 'learnurl' => '/courses', 'feed' => []];
     $today = (new DateTimeImmutable('@' . time()))->setTimezone(new DateTimeZone(\local_ignite\campfire::TIMEZONE));
@@ -719,17 +707,15 @@ namespace {
         'The Campfire page has this month’s Campfire badge, not earned yet, with the month’s picture where there is one');
     check(\local_ignite\campfire::home($standings)['prizes'] === ((int)$today->format('Ym') < 202701 ? 'Graded activities earn 20 Team XP and readings earn 5.' :
         'Only each team’s top 10 earners count toward its fire. Graded activities earn 20 Team XP. Readings earn 5, up to 100 a month.') . ' When the Heat ends, everyone who passed a quiz or ' .
-        'assignment gets Embers: 100 for 1st, 50 for 2nd, 30 for 3rd. Winners start the next month 50 to 150 Team XP behind.',
-        'The Campfire page says how Team XP is earned, what each place is worth and what winning costs');
-    check(\local_ignite\campfire::home($standings)['cut'] === '' && \local_ignite\campfire::home($standings)['unlituntil'] === 'until the first Team XP',
-        'With nobody behind, the Campfire page says nothing about a cut');
-    $cutboard = $standings;
-    $cutboard['rows'][1] = ['halves' => -30, 'total' => '-30', 'ownhalves' => 20, 'own' => '20', 'cut' => 50, 'rank' => 3] + $cutboard['rows'][1];
-    $behind = \local_ignite\campfire::home($cutboard);
-    $lastname = $today->modify('first day of last month')->format('F');
-    check($behind['cut'] === "The Forgelings won $lastname, so they started " . $today->format('F') . ' 50 Team XP behind.' && !$behind['lit'] &&
-        $behind['unlituntil'] === 'until a team is above 0' && $behind['fires'][1]['size'] === '0' && $behind['teamxp'] === '-30' &&
-        str_contains($behind['contribution'], '100% of the Forgelings'), 'A team below zero has no flame, and is told why and what it has earned');
+        'assignment gets Embers: 100 for 1st, 50 for 2nd, 30 for 3rd.',
+        'The Campfire page says how Team XP is earned and what each place is worth, and nothing about winners starting behind');
+    check(!array_key_exists('cut', \local_ignite\campfire::home($standings)) && \local_ignite\campfire::home($standings)['unlituntil'] === 'until the first Team XP',
+        'The Campfire page has no line about a team that started behind');
+    $earning = $standings;
+    $earning['rows'][1] = ['halves' => 10, 'total' => '10', 'ownhalves' => 10, 'own' => '10'] + $earning['rows'][1];
+    $after = \local_ignite\campfire::home($earning);
+    check($after['lit'] && $after['teamxp'] === '10' && $after['fires'][1]['size'] === '1.000' && str_contains($after['contribution'], '100% of the Forgelings'),
+        'Last month’s winner shows the Team XP it has earned this month, with its fire lit');
     // From January 2027 a team's score is its best ten members, so 67 members have no head start on 12.
     $many = array_combine(range(1, 14), [5, 50, 45, 20, 15, 10, 10, 10, 5, 5, 5, 5, 200, 30]);
     $few = [21 => 45, 22 => 10, 23 => 5];

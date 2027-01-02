@@ -282,8 +282,6 @@ final class xp {
             return self::team_points(0);
         }
         $month = self::month(time());
-        $total = campfire::total(campfire::added($month)[$houseid] ?? [], $month);
-        $cut = campfire::cuts($month)[array_search($houseid, campfire::ids(), true)] ?? 0;
-        return self::team_points($total - $cut);
+        return self::team_points(campfire::total(campfire::added($month)[$houseid] ?? [], $month));
     }
 }

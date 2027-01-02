@@ -34,12 +34,9 @@ final class fuse {
         return array_sum(array_slice(self::DROPS, 0, $bombs));
     }
 
-    /**
-     * The Embers a team's place in a month's published Cup gives its members. Teams that tie share the better place.
-     * The cut is what last month's winner started behind, so a team that earned Team XP is paid even if it ends below zero.
-     */
-    public static function prize(array $totals, string $team, int $cut = 0): int {
-        return ($totals[$team] ?? 0) + $cut > 0 ? self::PLACES[campfire::ranks($totals)[$team]] ?? 0 : 0;
+    /** The Embers a team's place in a month's published Cup gives its members. Teams that tie share the better place. */
+    public static function prize(array $totals, string $team): int {
+        return ($totals[$team] ?? 0) > 0 ? self::PLACES[campfire::ranks($totals)[$team]] ?? 0 : 0;
     }
 
     /** A whole-week number for a moment in Campfire time. Weeks run Monday to Sunday. */
@@ -274,7 +271,7 @@ final class fuse {
         foreach ($cups as $key => $totals) {
             $code = $codes[$sides[$key] ?? 0] ?? '';
             $totals = json_decode($totals, true);
-            $prize = self::prize($totals, $code, campfire::cuts((int)$key, $published)[$code] ?? 0);
+            $prize = self::prize($totals, $code);
             $paid = !empty($xp[$key]) ? $prize : 0;
             $balance += $paid;
             // The same place gives the month's Campfire badge its grade: Gold for 1st, Silver for 2nd, Bronze for 3rd. Readings are enough for it.

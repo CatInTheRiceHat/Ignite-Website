@@ -32,7 +32,7 @@ it('says the same as the plugin', () => {
   expect(xp).toContain('DEFAULT_OPEN_MONTH = 100;'); expect(HUB_GUIDE).toContain('up to 100 XP a month');
   const campfire = plugin('classes/campfire.php');
   expect(campfire).toContain('TOP = 10;'); expect(HUB_GUIDE).toContain('top 10 earners');
-  expect(campfire).toContain('CUTS = [150 => 150, 100 => 100, 0 => 50];'); expect(HUB_GUIDE).toContain('50 to 150 Team XP behind');
+  expect(campfire).not.toContain('CUTS'); expect(HUB_GUIDE).not.toContain('behind');
   expect(plugin('classes/ballot.php')).toContain('DAYS = 14;'); expect(HUB_GUIDE).toContain('about two weeks');
   expect(plugin('classes/shop.php')).toContain('DEFAULT_MINIMUM = 500;'); expect(HUB_GUIDE).toContain('at least 500 Embers');
   const words = plugin('lang/en/local_ignite.php');

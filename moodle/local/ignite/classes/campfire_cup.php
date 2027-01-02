@@ -53,9 +53,6 @@ final class campfire_cup {
             }
         }
         $totals = array_map(static fn(array $members): int => campfire::total($members, $month), $added);
-        foreach (campfire::cuts($month) as $team => $cut) {
-            $totals[$team] -= $cut;
-        }
         $winners = campfire::winners($totals);
         $recipients = [];
         foreach ($contributions as $userid => $points) {
