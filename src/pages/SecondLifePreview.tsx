@@ -115,7 +115,7 @@ export default function SecondLifePreview() {
   const [speed, setSpeed] = useState(1);
   const [aside, setAside] = useState(true);
   const [still, setStill] = useState(false);
-  const [held, setHeld] = useState<number | null>(null);
+  const [held, setHeld] = useState('By The Clock');
   const [note, setNote] = useState('Loading the camp…');
   const [points, setPoints] = useState(0);
   const [words, setWords] = useState(0.1);
@@ -184,7 +184,7 @@ export default function SecondLifePreview() {
           {[[0.1, 'Top Bar'], [0.42, 'Rating'], [0.56, 'Round']].map(([value, name]) => <button key={name} type="button" className={value === words ? chosen : button} onClick={() => { setWords(value as number); life.current?.words(value as number); }}>{name}</button>)}
           <button type="button" className={still ? chosen : button} onClick={() => setStill(!still)}>Flat Camp</button>
           <span className="ms-3">Time of day:</span>
-          {([[null, 'By The Clock'], [0, 'Night'], [0.5, 'Sunset'], [1, 'Day']] as const).map(([value, name]) => <button key={name} type="button" className={value === held ? chosen : button} onClick={() => { setHeld(value); life.current?.daylight(value); }}>{name}</button>)}
+          {([['By The Clock', null, 0], ['Night', 0, 0], ['Sunrise', 0.5, 1], ['Day', 1, 0], ['Sunset', 0.5, 0]] as const).map(([name, value, dawn]) => <button key={name} type="button" className={name === held ? chosen : button} onClick={() => { setHeld(name); life.current?.daylight(value, dawn); }}>{name}</button>)}
         </div>
         </>}
       </div>

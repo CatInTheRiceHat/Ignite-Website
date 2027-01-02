@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { daylightAt } from '../../src/components/secondlife/daylight';
+import { dawnAt, daylightAt } from '../../src/components/secondlife/daylight';
 
 const at = (hour: number, minute = 0) => daylightAt(new Date(2027, 0, 1, hour, minute));
 
@@ -20,5 +20,12 @@ describe('the daylight of the camp', () => {
     for (const value of [...morning, ...evening]) { expect(value).toBeGreaterThanOrEqual(0); expect(value).toBeLessThanOrEqual(1); }
     expect(at(6, 30)).toBeCloseTo(0.5, 5);
     expect(at(18, 30)).toBeCloseTo(0.5, 5);
+  });
+
+  it('has a sunrise around half past six in the morning, and none at any other time', () => {
+    const dawn = (hour: number, minute = 0) => dawnAt(new Date(2027, 0, 1, hour, minute));
+    expect(dawn(6, 30)).toBeCloseTo(1, 5);
+    expect(dawn(6)).toBeGreaterThan(0.4);
+    for (const [hour, minute] of [[0, 0], [5, 30], [7, 30], [12, 0], [17, 45], [18, 30], [19, 15], [23, 0]]) expect(dawn(hour, minute)).toBe(0);
   });
 });
