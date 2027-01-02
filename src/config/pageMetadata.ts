@@ -34,7 +34,6 @@ export const pageMetadata: Record<string, { title: string; description: string }
   '/donate': { title: 'Donate | Ignite Education', description: 'Help keep Ignite free for every learner. Give any amount from $1, and pass on Embers to an Ignite learner of your choice as our thank-you.' },
   '/referrals': { title: 'Referrals | Ignite Education', description: 'Share Ignite and earn gift cards when new students join. Parents and college students can get their own referral link and 6-digit code.' },
   '/supporters': { title: 'Wall of Supporters | Ignite Education', description: 'Meet the people whose donations keep Ignite free for every learner, from Ember to Nova.' },
-  '/second-life': { title: 'Second Life, a Daily Creativity Game | Ignite Education', description: 'Five everyday objects a day, 30 seconds each. Give every object its most creative new use, watch the campfire score it, and see how you rank.' },
   '/donate/thank-you': { title: 'Your Donation | Ignite Education', description: 'What happens after you donate to Ignite Education.' },
   '/confirmation': confirmationMetadata,
   '/thank-you': confirmationMetadata,

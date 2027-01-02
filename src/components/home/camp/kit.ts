@@ -371,39 +371,23 @@ export function createStars(air: Air, count: number, random: () => number) {
 
 // ---- Fire ----
 
-/**
- * One flat flame like the campfire in the drawn pictures: a round bottom, a tip that curls, a lick on each side, and three colors. It always faces the camera.
- * A scene can give it a clock of its own, so that its fire can burn faster, and change the colors in `look`. Left alone, it is the orange campfire.
- */
-export function createFlame(air: Air, size: number, time: { value: number } = air.time) {
+/** One flat flame like the campfire in the drawn pictures: a round bottom, a tip that curls, a lick on each side, and three colors. It always faces the camera. */
+export function createFlame(air: Air, size: number) {
   const group = new Group();
   const lit = { value: 0 };
-  // Each of the three colors runs from the bottom of the flame to its top. They are the numbers that reach the screen, so nothing converts them.
-  const look = {
-    outerLow: { value: new Vector3(0.97, 0.5, 0.17) }, outerHigh: { value: new Vector3(0.88, 0.3, 0.13) },
-    innerLow: { value: new Vector3(1, 0.77, 0.33) }, innerHigh: { value: new Vector3(0.98, 0.58, 0.19) },
-    heartLow: { value: new Vector3(1, 0.96, 0.82) }, heartHigh: { value: new Vector3(1, 0.87, 0.53) },
-    /** A darker line along the outside, and how strong it is. */
-    edge: { value: new Vector3() }, edged: { value: 0 },
-    /** How wide the flame is next to its own shape. */
-    wide: { value: 1 },
-    /** How far in front of its own place the flame is drawn, as a share of its size. */
-    front: { value: 0.34 },
-  };
   const mesh = new Mesh(new PlaneGeometry(1.3, 1.3).translate(0, 0.6, 0), new ShaderMaterial({
-    transparent: true, depthWrite: false, uniforms: { time, lit, ...look },
-    vertexShader: `uniform float lit; uniform float wide; uniform float front; varying vec2 vSpot;
+    transparent: true, depthWrite: false, uniforms: { time: air.time, lit },
+    vertexShader: `uniform float lit; varying vec2 vSpot;
       void main(){
         vSpot = position.xy;
         vec3 up = (modelViewMatrix * vec4(0., 1., 0., 0.)).xyz; float big = length(up);
         vec4 view = modelViewMatrix * vec4(0., 0., 0., 1.);
-        view.xyz += vec3(1., 0., 0.) * big * position.x * mix(.35, 1., lit) * wide + up * position.y * lit;
+        view.xyz += vec3(1., 0., 0.) * big * position.x * mix(.35, 1., lit) + up * position.y * lit;
         // A little in front of the logs, so they do not cut through it.
-        view.z += big * front;
+        view.z += big * .34;
         gl_Position = projectionMatrix * view;
       }`,
     fragmentShader: `uniform float time; uniform float lit; varying vec2 vSpot;
-      uniform vec3 outerLow; uniform vec3 outerHigh; uniform vec3 innerLow; uniform vec3 innerHigh; uniform vec3 heartLow; uniform vec3 heartHigh; uniform vec3 edge; uniform float edged;
       // Below 0 inside one lick of the flame: round at the bottom, pointed at the top. \`lean\` bends it.
       float lick(vec2 p, float tall, float wide, float lean, float beat){
         float k = clamp(p.y / tall, 0., 1.);
@@ -426,17 +410,16 @@ export function createFlame(air: Air, size: number, time: { value: number } = ai
         float inner = flame((vSpot - vec2(0., .025)) / vec2(.7, .68), time + .35);
         float heart = flame((vSpot - vec2(0., .045)) / vec2(.4, .38), time + .7);
         float h = vSpot.y;
-        vec3 color = mix(outerLow, outerHigh, smoothstep(.1, .95, h));
-        color = mix(color, edge, edged * smoothstep(-.055, -.012, outer));
-        color = mix(color, mix(innerLow, innerHigh, smoothstep(.05, .66, h)), fill(inner));
-        color = mix(color, mix(heartLow, heartHigh, smoothstep(.05, .38, h)), fill(heart));
+        vec3 color = mix(vec3(.97, .5, .17), vec3(.88, .3, .13), smoothstep(.1, .95, h));
+        color = mix(color, mix(vec3(1., .77, .33), vec3(.98, .58, .19), smoothstep(.05, .66, h)), fill(inner));
+        color = mix(color, mix(vec3(1., .96, .82), vec3(1., .87, .53), smoothstep(.05, .38, h)), fill(heart));
         gl_FragColor = vec4(color, fill(outer) * smoothstep(0., .05, lit));
       }`,
   }));
   mesh.scale.setScalar(size);
   mesh.renderOrder = 4;
   group.add(mesh);
-  return { group, lit, look };
+  return { group, lit };
 }
 
 /** Sparks that keep drifting up from the fire. */

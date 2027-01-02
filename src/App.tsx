@@ -37,10 +37,6 @@ const CourseDemo = lazy(() => import('./pages/CourseDemo'));
 const loadSponsors = () => import('./pages/Sponsors');
 const loadDonate = () => import('./pages/Donate');
 const EmailStudio = lazy(() => import('./pages/admin/EmailStudio'));
-const SecondLife = lazy(() => import('./pages/SecondLife'));
-/** Where the throws, the fire and the results of Second Life are tried out. It only exists while developing. */
-const SECOND_LIFE_PREVIEW = '/second-life/preview';
-const SecondLifePreview = import.meta.env.DEV ? lazy(() => import('./pages/SecondLifePreview')) : null;
 
 function PageRedirect({ to }: { to: string }) {
   const { search, hash } = useLocation();
@@ -57,7 +53,7 @@ function AdminArea({ children }: { children: ReactNode }) {
 function App() {
   const [loading, setLoading] = useState(() => {
     if (EMAIL_STUDIO_ENABLED && isAdminPath(window.location.pathname)) return false;
-    if ([DEMO_PATH, LEGACY_DEMO_PATH, '/sponsors', '/donate', '/donate/thank-you', '/second-life', SECOND_LIFE_PREVIEW, ENROLL_PATH, '/confirmation', '/thank-you', '/unsubscribe', '/privacy', '/terms'].includes(window.location.pathname.replace(/\/+$/, ''))) return false;
+    if ([DEMO_PATH, LEGACY_DEMO_PATH, '/sponsors', '/donate', '/donate/thank-you', ENROLL_PATH, '/confirmation', '/thank-you', '/unsubscribe', '/privacy', '/terms'].includes(window.location.pathname.replace(/\/+$/, ''))) return false;
     if (introBypassed) return false;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
     if (introDebugEnabled) return true;
@@ -111,8 +107,6 @@ function App() {
               <Route path="/donate" element={<SceneLoader key="donate" load={loadDonate} />} />
               {REFERRALS_PAGE_OPEN && <Route path="/referrals" element={<Referrals />} />}
               <Route path="/supporters" element={<Supporters />} />
-              <Route path="/second-life" element={<Suspense fallback={<p data-page-loading role="status" className="p-12 text-center">Opening Second Life…</p>}><SecondLife /></Suspense>} />
-              {SecondLifePreview && <Route path={SECOND_LIFE_PREVIEW} element={<Suspense fallback={null}><SecondLifePreview /></Suspense>} />}
               <Route path="/donate/thank-you" element={<DonationThankYou />} />
               <Route path="/confirmation" element={<ThankYou />} />
               <Route path="/thank-you" element={<PageRedirect to="/confirmation" />} />
