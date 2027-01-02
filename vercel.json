@@ -22,7 +22,7 @@
       "dest": "/demo/index.html"
     },
     {
-      "src": "/(about|team|mentors|overview|sol|resources|courses|courses/[a-z0-9-]+|faq|statistics|hiring|records|partnerships|sponsors|donate|donate/thank-you|referrals|supporters|confirmation|thank-you|unsubscribe|privacy|terms)/?",
+      "src": "/(about|team|mentors|overview|sol|resources|courses|courses/[a-z0-9-]+|faq|statistics|hiring|records|partnerships|sponsors|donate|donate/thank-you|referrals|supporters|second-life|confirmation|thank-you|unsubscribe|privacy|terms)/?",
       "dest": "/index.html"
     },
     {
@@ -49,6 +49,9 @@
       "maxDuration": 30
     },
     "api/suggest.ts": {
+      "maxDuration": 30
+    },
+    "api/second-life.ts": {
       "maxDuration": 30
     },
     "api/status.ts": {

@@ -41,7 +41,7 @@ const Layout = ({ children }: LayoutProps) => {
     if (canonical) canonical.href = url;
   }, [pathname]);
 
-  if (['/sponsors', '/donate', '/donate/thank-you', '/confirmation', '/thank-you', '/unsubscribe'].includes(pathname.replace(/\/+$/, ''))) return <main>{children}</main>;
+  if (['/sponsors', '/donate', '/donate/thank-you', '/second-life', '/second-life/preview', '/confirmation', '/thank-you', '/unsubscribe'].includes(pathname.replace(/\/+$/, ''))) return <main>{children}</main>;
 
   return (
     <div className="flex flex-col min-h-screen">
