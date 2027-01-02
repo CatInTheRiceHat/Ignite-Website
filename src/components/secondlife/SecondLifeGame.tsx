@@ -8,7 +8,7 @@ import { objectById } from '../../secondlife/shared/objects';
 import { cleanAnswer, type GameView, type Reply, type ResultsView } from '../../secondlife/shared/protocol';
 import { colorOf, FREE_ROUNDS, MAX_ANSWER, ratingOf, ROUND_SECONDS, ROUNDS, type Level } from '../../secondlife/shared/ratings';
 import { SceneLoading } from '../SceneLoader';
-import { ask, failureWords, GameFailure, needsSignIn } from './api';
+import { ask, failureWords, GameFailure, needsSignIn, noteSignedIn } from './api';
 import Camp from './Camp';
 import { useDaylight } from './daylight';
 import ObjectPicture from './ObjectPicture';
@@ -120,6 +120,7 @@ export default function SecondLifeGame() {
     setProblem('');
     try {
       const reply = await ask({ action: 'state' });
+      noteSignedIn(!reply.game.guest);
       take(reply);
       const { done, current } = reply.game;
       setTotal(reply.game.total);
@@ -130,7 +131,7 @@ export default function SecondLifeGame() {
       else if (current) showRound(current.round, current.leftMs);
       else setScreen(usedUp(reply.game) ? 'signin' : 'intro');
     } catch (failure) {
-      if (needsSignIn(failure)) { setGame(null); setScreen('signin'); return; }
+      if (needsSignIn(failure)) { noteSignedIn(false); setGame(null); setScreen('signin'); return; }
       setProblem(failureWords(failure));
       setScreen('failed');
     }
@@ -348,8 +349,8 @@ export default function SecondLifeGame() {
             <p className="mt-3 text-base font-bold">It is free with an Ignite account.</p>
             <LogIn />
           </>}
-          {screen === 'intro' && <button type="button" className="sl-button mt-6" disabled={busy} onClick={() => void begin(played)}>{played ? `Continue With Round ${played + 1}/${ROUNDS}` : 'Play Today’s Game'}</button>}
-          {screen === 'intro' && game?.guest && <p className="mt-3 text-base font-bold">Try one round now. Sign in to play all five.</p>}
+          {screen === 'intro' && <button type="button" className="sl-button mt-6" disabled={busy} onClick={() => void begin(played)}>{played ? `Continue With Round ${played + 1}/${ROUNDS}` : game?.guest ? 'Play One Round' : 'Play Today’s Game'}</button>}
+          {screen === 'intro' && game?.guest && <p className="mt-3 text-base font-bold">Sign in to play all five.</p>}
           {problem && screen !== 'throw' && screen !== 'reveal' && <p role="alert" className="mt-4 text-lg font-bold">{problem}</p>}
           {!played && screen !== 'signin' && <p className="mt-5 text-sm text-white/75">An AI scores your answers, so please leave out names and other personal details.</p>}
         </div>

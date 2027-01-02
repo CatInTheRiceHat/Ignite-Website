@@ -54,6 +54,23 @@ export async function ask(request: GameRequest, tries = 4): Promise<Reply> {
 /** Nobody is signed in to the Learning Hub in this browser, or not any more. */
 export const needsSignIn = (problem: unknown) => problem instanceof GameFailure && problem.code === 'sign_in';
 
+const SIGNED_IN_KEY = 'ignite-second-life-signed-in';
+/** As long as the Hub's pass lasts (moodle/local/ignite/classes/second_life.php). */
+const PASS_LASTS = 12 * 3600 * 1000;
+
+/** Remembers in this browser whether the game found the player signed in, for the pages that only link to it: they cannot see the pass. */
+export function noteSignedIn(signedIn: boolean) {
+  try {
+    if (signedIn) localStorage.setItem(SIGNED_IN_KEY, String(Date.now()));
+    else localStorage.removeItem(SIGNED_IN_KEY);
+  } catch { /* Then those pages speak to a visitor. */ }
+}
+
+/** Whether the player was signed in when the game was last open here. Only for what a page says, never for what it allows. */
+export function wasSignedIn() {
+  try { return Date.now() - Number(localStorage.getItem(SIGNED_IN_KEY)) < PASS_LASTS; } catch { return false; }
+}
+
 /** What to tell the player when the server could not help. */
 export function failureWords(problem: unknown) {
   const code = problem instanceof GameFailure ? problem.code : 'offline';

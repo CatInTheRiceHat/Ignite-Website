@@ -3,6 +3,7 @@ import { MessagesSquare, ShoppingBag, Trophy, Zap, type LucideIcon } from 'lucid
 import { RedirectArrow } from '../components/ui/redirect-arrow';
 import SuggestCourse from '../components/courses/SuggestCourse';
 import SummerResults from '../components/program/SummerResults';
+import { wasSignedIn } from '../components/secondlife/api';
 import EmberIcon from '../components/secondlife/EmberIcon';
 import { sampleWeek } from '../config/courseDemo';
 import { COURSE_LAUNCH_DAY, coursesAreOpen, LIVE_COURSES_SEASON, NEXT_COURSES_DAY, nextCoursesAreOpen } from '../config/launch';
@@ -68,6 +69,7 @@ const questions = [
 
 const Enroll = () => {
   const open = coursesAreOpen();
+  const signedIn = wasSignedIn();
   const nextOpen = nextCoursesAreOpen();
   const ways = [
     { ...courseFormats.independent, status: open ? 'Open Now' : `Opens ${COURSE_LAUNCH_DAY}` },
@@ -223,8 +225,8 @@ const Enroll = () => {
               </li>
             ))}
           </ul>
-          <Link to={SECOND_LIFE_PATH} className="mt-8 inline-flex min-h-14 items-center justify-center rounded-full bg-[var(--primary-orange)] px-8 py-4 font-sans text-button font-bold text-white shadow-button-depth transition-colors hover:bg-[var(--primary-orange-dark)]">Play Today’s Game</Link>
-          <p className="mt-4 text-balance text-lg font-bold">Try one round now. Sign in to play all five.</p>
+          <Link to={SECOND_LIFE_PATH} className="mt-8 inline-flex min-h-14 items-center justify-center rounded-full bg-[var(--primary-orange)] px-8 py-4 font-sans text-button font-bold text-white shadow-button-depth transition-colors hover:bg-[var(--primary-orange-dark)]">{signedIn ? 'Play Today’s Game' : 'Play One Round'}</Link>
+          {!signedIn && <p className="mt-4 text-balance text-lg font-bold">Sign in to play all five.</p>}
         </div>
       </section>
 
