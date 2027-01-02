@@ -226,14 +226,15 @@ a.fuse-chip span { text-decoration: underline; text-underline-offset: .2em; }
     margin-bottom: 1.25rem;
     padding: clamp(1.25rem, 3vw, 2.25rem);
     border-radius: 1.5rem;
-    background: #1a1a2e url("pix/second-life.webp") right bottom / cover no-repeat;
+    background: #1a1a2e url("pix/second-life-cover.webp") left center / cover no-repeat;
     color: #fff8f0;
     font: 400 1.0625rem/1.55 Nunito, system-ui, sans-serif;
 }
-.life-home::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #1a1a2e; opacity: .4; }
+/* Night behind the words, and Sol and the fire as they were painted. */
+.life-home::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #1a1a2ecc 20%, #1a1a2e00 48%); }
 .life-home p { margin: 0; }
 .life-home__eyebrow { font-size: .8125rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-.life-home h2 { margin: .25rem 0 .35rem; color: #fff8f0; font: 400 clamp(1.75rem, 5cqi, 2.75rem)/1.15 "Rammetto One", Poppins, system-ui, sans-serif; }
+.life-home h2 { max-width: 28.75rem; margin: .25rem 0 .35rem; color: #fff8f0; font: 400 clamp(1.75rem, 5cqi, 2.75rem)/1.15 "Rammetto One", Poppins, system-ui, sans-serif; }
 .life-home__words { max-width: min(31rem, 46cqi); font-weight: 600; text-wrap: balance; }
 .life-home a.life-home__go {
     display: inline-flex;
@@ -252,9 +253,17 @@ a.fuse-chip span { text-decoration: underline; text-underline-offset: .2em; }
 }
 .life-home a.life-home__go:hover { background: #d46a20; }
 .life-home a.life-home__go:focus-visible { outline: 3px solid #fff8f0; outline-offset: 3px; }
-/* On a narrow card the camp is under the button. */
+/* Sol stays in the picture, beside the words. */
+@container ignite-dashboard (max-width: 45rem) {
+    .life-home { background-position-x: 14%; }
+}
+@container ignite-dashboard (max-width: 41rem) {
+    .life-home { background-position-x: 22%; }
+}
+/* On a narrow card Sol and the fire are under the button. */
 @container ignite-dashboard (max-width: 34rem) {
-    .life-home { padding-bottom: 31cqi; background-image: url("pix/second-life-phone.webp"); }
+    .life-home { padding-bottom: 51cqi; background-image: url("pix/second-life-cover-phone.webp"); background-position: center bottom; background-size: 100% auto; }
+    .life-home::before { content: none; }
     .life-home__words { max-width: none; }
 }
 
