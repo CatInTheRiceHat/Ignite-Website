@@ -106,7 +106,7 @@ test('the camera climbs through the original PNGs and the five exact tiers', asy
     await expect(card.locator('h2')).toHaveCSS('color', ink);
     await expect(card.locator('h2')).toHaveText(`${name} Tier`);
     await expect(card.locator('.sponsor-tier-range')).toHaveText(range);
-    await expect(page.locator('.sponsor-character').nth(i).locator('img')).toHaveAttribute('src', `/sponsors/sponsorship/${name}.png?v=20270101-1650`);
+    await expect(page.locator('.sponsor-character').nth(i).locator('img')).toHaveAttribute('src', `/sponsors/sponsorship/${name}.png?v=20270101-1715`);
     await expect.poll(async () => (await glass.boundingBox())!.x).toBeCloseTo(opening!.x, 0);
     // The original, shorter thermometer shows one tier at a time.
     if (i > 0) await expect(page.locator('.sponsor-tier-card').nth(i - 1)).toHaveCSS('opacity', '0');

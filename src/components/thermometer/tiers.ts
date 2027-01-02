@@ -1,5 +1,5 @@
 const ART = '/sponsors/sponsorship/';
-export const ART_REVISION = '20270101-1650';
+export const ART_REVISION = '20270101-1715';
 export const art = (name: string) => `${ART}${encodeURIComponent(name)}?v=${ART_REVISION}`;
 
 /**
