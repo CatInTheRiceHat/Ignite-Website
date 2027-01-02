@@ -2,6 +2,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import { describe, expect, it, vi } from 'vitest';
 import { createGame, GameError, GRACE_SECONDS } from '../../server/secondlife/game';
 import { createSecondLifeHandler } from '../../server/secondlife/http';
+import { passSecret, readPass, signPass } from '../../server/secondlife/pass';
 import { cleanLabel, practiceJudge, readVerdict, type Idea, type Verdict } from '../../server/secondlife/judge';
 import { memoryStore, pairs } from '../../server/secondlife/store';
 import { objectsFor } from '../../src/secondlife/shared/daily';
@@ -280,10 +281,12 @@ describe('POST /api/second-life', () => {
   const player = token(7);
   const keys = {
     ANTHROPIC_API_KEY: 'test-key', WEBSITE_BASE_URL: 'https://ignite.test', ALLOWED_ORIGINS: 'https://ignite.test', UPSTASH_REDIS_REST_URL: 'https://redis.test',
-    UPSTASH_REDIS_REST_TOKEN: 'test-token', RATE_LIMIT_SALT: 's'.repeat(40),
+    UPSTASH_REDIS_REST_TOKEN: 'test-token', RATE_LIMIT_SALT: 's'.repeat(40), SOL_MENTOR_SECRET: 'm'.repeat(40),
   };
-  async function call(body: unknown, { env = {}, origin = 'http://127.0.0.1:5190', method = 'POST', store = memoryStore(), fetcher }: { env?: Record<string, string>; origin?: string; method?: string; store?: ReturnType<typeof memoryStore>; fetcher?: typeof fetch } = {}) {
-    const headers: Record<string, string> = { origin, 'content-type': 'application/json', 'x-vercel-forwarded-for': '203.0.113.9' };
+  /** The cookie the Learning Hub gives someone who is signed in there. */
+  const pass = (env: Record<string, string>, who = player, until = START / 1000 + 3600) => `other=1; ignite_second_life=${signPass(passSecret({ ...env, VERCEL: undefined })!, who, until)}`;
+  async function call(body: unknown, { env = {}, origin = 'http://127.0.0.1:5190', method = 'POST', store = memoryStore(), fetcher, cookie = pass(env) }: { env?: Record<string, string>; origin?: string; method?: string; store?: ReturnType<typeof memoryStore>; fetcher?: typeof fetch; cookie?: string } = {}) {
+    const headers: Record<string, string> = { origin, cookie, 'content-type': 'application/json', 'x-vercel-forwarded-for': '203.0.113.9' };
     const sent: { status: number; body: string; headers: Record<string, unknown> } = { status: 0, body: '', headers: {} };
     const res = { setHeader: (name: string, value: unknown) => { sent.headers[name] = value; }, end: (text: string) => { sent.body = text; }, set statusCode(value: number) { sent.status = value; } };
     const failing: typeof fetch = async () => { throw new Error('No network in tests.'); };
@@ -293,24 +296,55 @@ describe('POST /api/second-life', () => {
 
   it('plays with the practice judge on a computer with no keys, and says so', async () => {
     const store = memoryStore();
-    const state = await call({ action: 'state', player }, { store });
+    const state = await call({ action: 'state' }, { store });
     expect(state.status).toBe(200);
     expect(state.headers['Cache-Control']).toBe('no-store');
     expect(state.json.game).toMatchObject({ day: DAY, practice: true, rounds: [] });
-    await call({ action: 'start', player, round: 0 }, { store });
-    const scored = await call({ action: 'answer', player, round: 0, answer: 'bonfire  hold a door open' }, { store });
+    await call({ action: 'start', round: 0 }, { store });
+    const scored = await call({ action: 'answer', round: 0, answer: 'bonfire  hold a door open' }, { store });
     expect(scored.json.game.rounds[0]).toMatchObject({ answer: 'bonfire hold a door open', level: 4, points: 75 });
-    expect((await call({ action: 'results', player }, { store })).json.error.code).toBe('not_finished');
+    expect((await call({ action: 'results' }, { store })).json.error.code).toBe('not_finished');
+  });
+
+  it('lets in only people who are signed in to the Learning Hub, and tells the page to ask them to', async () => {
+    const live = { env: { ...keys, VERCEL: '1', VERCEL_ENV: 'production' }, origin: 'https://ignite.test' };
+    const asked = { status: 401, json: { error: { code: 'sign_in' } } };
+    const good = pass(live.env), other = `ignite_second_life=${signPass('x'.repeat(40), player, START / 1000 + 3600)}`;
+    expect((await call({ action: 'state' }, { ...live, cookie: good })).status).toBe(200);
+    for (const cookie of ['', 'ignite_second_life=', 'ignite_second_life=a.b.c', other, pass(live.env, player, START / 1000), good.replace(player, token(8)), good.replace(String(START / 1000 + 3600), String(START / 1000 + 7200)), good.slice(0, -1)]) {
+      expect(await call({ action: 'state' }, { ...live, cookie }), cookie).toMatchObject(asked);
+      expect(await call({ action: 'start', round: 0, player }, { ...live, cookie }), cookie).toMatchObject(asked);
+    }
+    // Without the secret it shares with the Hub the website lets nobody in, rather than everybody.
+    expect(await call({ action: 'state' }, { ...live, env: { ...live.env, SOL_MENTOR_SECRET: 'short' }, cookie: good })).toMatchObject({ status: 503, json: { error: { code: 'unavailable' } } });
+  });
+
+  it('knows the player by the pass alone: one account has one game on every device', async () => {
+    const store = memoryStore();
+    await call({ action: 'start', round: 0 }, { store });
+    await call({ action: 'answer', round: 0, answer: 'flame  a lamp shade' }, { store });
+    expect((await call({ action: 'state' }, { store, cookie: pass({}, player, START / 1000 + 60) })).json.game.rounds).toHaveLength(1);
+    // Naming another player in the request changes nothing, and another account has a game of its own.
+    expect((await call({ action: 'state', player: token(9) }, { store })).json.game.rounds).toHaveLength(1);
+    expect((await call({ action: 'state' }, { store, cookie: pass({}, token(9)) })).json.game.rounds).toHaveLength(0);
+  });
+
+  it('reads the pass the Hub signs', () => {
+    // tests/ignite-second-life.php has the Hub sign this very one.
+    const signed = signPass('0123456789abcdef0123456789abcdef', 'bf38a6fdf02a2a5ad1d6b4bd9bd7e9b0', 1800000000);
+    expect(signed).toBe('bf38a6fdf02a2a5ad1d6b4bd9bd7e9b0.1800000000.a620f12b8ed47da36dabd3c262bda02348f4edcd9f7da8466204bc114423588c');
+    expect(readPass(`ignite_second_life=${signed}`, '0123456789abcdef0123456789abcdef', 1799999999000)).toBe('bf38a6fdf02a2a5ad1d6b4bd9bd7e9b0');
+    expect(readPass(`ignite_second_life=${signed}`, '0123456789abcdef0123456789abcdef', 1800000000000)).toBeNull();
   });
 
   it('fails closed on the website without its keys, and never uses the practice judge there', async () => {
-    expect(await call({ action: 'state', player }, { env: { VERCEL: '1' } })).toMatchObject({ status: 503, json: { error: { code: 'unavailable' } } });
+    expect(await call({ action: 'state' }, { env: { VERCEL: '1' } })).toMatchObject({ status: 503, json: { error: { code: 'unavailable' } } });
     const store = memoryStore();
     const live = { env: { ...keys, VERCEL: '1', VERCEL_ENV: 'production' }, origin: 'https://ignite.test', store };
-    expect((await call({ action: 'state', player }, live)).json.game.practice).toBeUndefined();
-    await call({ action: 'start', player, round: 0 }, live);
+    expect((await call({ action: 'state' }, live)).json.game.practice).toBeUndefined();
+    await call({ action: 'start', round: 0 }, live);
     // The real judge is asked, and a failure there is an error for the player, not a made-up score.
-    expect(await call({ action: 'answer', player, round: 0, answer: 'inferno idea here' }, live)).toMatchObject({ status: 502, json: { error: { code: 'judge_unavailable' } } });
+    expect(await call({ action: 'answer', round: 0, answer: 'inferno idea here' }, live)).toMatchObject({ status: 502, json: { error: { code: 'judge_unavailable' } } });
   });
 
   it('asks the judge with the day’s object and reads its verdict', async () => {
@@ -325,8 +359,8 @@ describe('POST /api/second-life', () => {
       }), { status: 200, headers: { 'content-type': 'application/json' } });
     };
     const live = { env: { ...keys, VERCEL: '1', VERCEL_ENV: 'production' }, origin: 'https://ignite.test', store, fetcher };
-    await call({ action: 'start', player, round: 0 }, live);
-    const scored = await call({ action: 'answer', player, round: 0, answer: 'wedge a door open' }, live);
+    await call({ action: 'start', round: 0 }, live);
+    const scored = await call({ action: 'answer', round: 0, answer: 'wedge a door open' }, live);
     expect(scored.json.game.rounds[0]).toMatchObject({ level: 4, points: 75, reason: 'Clever use of its shape.' });
     expect(requests).toHaveLength(1);
     expect(requests[0].url).toContain('/v1/messages');
@@ -339,11 +373,11 @@ describe('POST /api/second-life', () => {
   });
 
   it('refuses other websites, other methods and broken requests', async () => {
-    expect((await call({ action: 'state', player }, { origin: 'https://elsewhere.example' })).status).toBe(403);
-    expect((await call({ action: 'state', player }, { origin: '' })).status).toBe(403);
-    expect((await call({ action: 'state', player }, { env: { ...keys, VERCEL: '1' }, origin: 'http://localhost:5173' })).status).toBe(403);
-    expect((await call({ action: 'state', player }, { method: 'GET' })).status).toBe(405);
-    expect((await call({ action: 'state', player: 'someone' })).status).toBe(400);
-    expect((await call({ action: 'answer', player, round: 0, answer: 'x'.repeat(5000) })).status).toBe(413);
+    expect((await call({ action: 'state' }, { origin: 'https://elsewhere.example' })).status).toBe(403);
+    expect((await call({ action: 'state' }, { origin: '' })).status).toBe(403);
+    expect((await call({ action: 'state' }, { env: { ...keys, VERCEL: '1' }, origin: 'http://localhost:5173' })).status).toBe(403);
+    expect((await call({ action: 'state' }, { method: 'GET' })).status).toBe(405);
+    expect((await call({ action: 'cheat' })).status).toBe(400);
+    expect((await call({ action: 'answer', round: 0, answer: 'x'.repeat(5000) })).status).toBe(413);
   });
 });

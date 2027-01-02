@@ -37,7 +37,7 @@ final class dashboard {
             'onboarding' => access::enabled('onboarding'),
             'hearthsenabled' => access::enabled('houses'), 'passportenabled' => access::enabled('passport'),
             'course' => false, 'primary' => false, 'recommendations' => [], 'hearth' => false,
-            'heat' => false, 'offer' => false, 'deferred' => false, 'fuse' => false, 'pick' => false,
+            'heat' => false, 'offer' => false, 'deferred' => false, 'fuse' => false, 'pick' => false, 'secondlife' => false,
             'selectionunavailable' => !empty($prefs->targetkey) && !isset($courses[$chosenid]),
         ];
         if ($course) {
@@ -69,6 +69,9 @@ final class dashboard {
         if (access::enabled('fuse')) {
             $data['fuse'] = fuse::current();
             $data['pick'] = campfire::pick() ?? false;
+            if (access::enabled('secondlife')) {
+                $data['secondlife'] = ['url' => (new \moodle_url('/local/ignite/play.php'))->out(false)];
+            }
         }
         // Home only needs the welcome/action. Hidden sections must not read badges or consume invitations.
         if ($summaryonly) { return $data; }

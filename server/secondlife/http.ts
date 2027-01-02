@@ -6,6 +6,7 @@ import { readConfig } from '../sol/config.js';
 import { BodyTooLarge, readBody } from '../sol/http.js';
 import { createGame, GameError, type Game } from './game.js';
 import { judgeAnswer, practiceJudge } from './judge.js';
+import { passSecret, readPass } from './pass.js';
 import { memoryStore, redisStore, type Store } from './store.js';
 
 type Dependencies = {
@@ -33,6 +34,7 @@ let localStore: Store | null = null;
 /**
  * POST /api/second-life is the whole game: where a player's day stands, starting a round, rating an answer, and the day's results.
  * On the website it needs the same keys as Sol and fails closed without them. Answers are never written to a log.
+ * Every request needs the pass the Learning Hub gives to people who are signed in there (./pass.ts).
  */
 export function createSecondLifeHandler(dependencies: Dependencies = {}) {
   return async (req: IncomingMessage & { body?: unknown }, res: ServerResponse) => {
@@ -54,10 +56,13 @@ export function createSecondLifeHandler(dependencies: Dependencies = {}) {
     const onVercel = env.VERCEL === '1';
     const config = readConfig(env);
     // The practice judge and the memory of one process are for development. The website never falls back to them.
-    if (!config && onVercel) return fail(503, 'unavailable');
+    const secret = passSecret(env);
+    if ((!config && onVercel) || !secret) return fail(503, 'unavailable');
     const origin = String(req.headers.origin || '');
     if (!(config?.allowedOrigins.includes(origin) || (!onVercel && isLocalPage(origin)))) return fail(403, 'origin_not_allowed');
     if (!/^application\/json(?:\s*;|$)/i.test(String(req.headers['content-type'] || ''))) return fail(415, 'invalid_content_type');
+    const player = readPass(req.headers.cookie, secret, now());
+    if (!player) return fail(401, 'sign_in');
     let asked: GameRequest;
     try { asked = parseRequest(await readBody(req, MAX_REQUEST_BYTES)); }
     catch (error) { return error instanceof BodyTooLarge ? fail(413, 'too_large') : fail(400, 'invalid_input'); }
@@ -83,10 +88,10 @@ export function createSecondLifeHandler(dependencies: Dependencies = {}) {
       const visitor = `${prefix}:asks:${createHmac('sha256', salt).update(`address:${ip}`).digest('hex').slice(0, 32)}:${minute}`;
       const [asks] = await store.run([['INCR', visitor], ['EXPIRE', visitor, 120]]);
       if (Number(asks) > REQUESTS_PER_MINUTE) return fail(429, 'rate_limited', 60 - Math.floor((now() / 1000) % 60));
-      if (asked.action === 'state') return send(200, await game.state(asked.player));
-      if (asked.action === 'start') return send(200, await game.start(asked.player, asked.round, ip));
-      if (asked.action === 'answer') return send(200, await game.answer(asked.player, asked.round, asked.answer));
-      return send(200, await game.results(asked.player));
+      if (asked.action === 'state') return send(200, await game.state(player));
+      if (asked.action === 'start') return send(200, await game.start(player, asked.round, ip));
+      if (asked.action === 'answer') return send(200, await game.answer(player, asked.round, asked.answer));
+      return send(200, await game.results(player));
     } catch (error) {
       if (error instanceof GameError) return fail(error.status, error.code, error.retryAfter);
       // Deliberately nothing about the request in the log: it may hold what a player typed.

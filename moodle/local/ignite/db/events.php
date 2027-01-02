@@ -9,6 +9,7 @@ $observers = [
     ['eventname' => '\\core\\event\\course_module_completion_updated',
         'callback' => '\\local_ignite\\xp::observe', 'internal' => false],
     ['eventname' => '\core\event\user_deleted', 'callback' => '\local_ignite\observer::user_deleted'],
+    ['eventname' => '\core\event\user_loggedout', 'callback' => '\local_ignite\second_life::signed_out'],
     // An account made through a friend's invite link. This one runs at once, while the visitor still has the link's code.
     ['eventname' => '\core\event\user_created', 'callback' => '\local_ignite\referral_signup::created'],
 ];

@@ -60,11 +60,12 @@ export interface Reply { game: GameView; results?: ResultsView }
 export type Failure = { error: { code: string; retryAfter?: number } };
 
 export type GameRequest =
-  | { action: 'state' | 'results'; player: string }
-  | { action: 'start'; player: string; round: number }
-  | { action: 'answer'; player: string; round: number; answer: string };
+  | { action: 'state' | 'results' }
+  | { action: 'start'; round: number }
+  | { action: 'answer'; round: number; answer: string };
 
 export const MAX_REQUEST_BYTES = 2000;
+/** A player's number. It comes from the pass of the Learning Hub, never from the page (server/secondlife/pass.ts). */
 export const isPlayer = (value: unknown): value is string => typeof value === 'string' && /^[a-f0-9]{32}$/.test(value);
 
 /** An answer as it is kept: one line, no invisible characters, not longer than allowed. */
@@ -79,13 +80,13 @@ export const answerKey = (answer: string) => cleanAnswer(answer).toLowerCase().n
 /** Reads what a page sent. Throws when it is not a request. */
 export function parseRequest(body: unknown): GameRequest {
   const sent = body as Record<string, unknown> | null;
-  if (!sent || typeof sent !== 'object' || !isPlayer(sent.player)) throw new Error('Invalid request.');
-  const { action, player } = sent as { action: unknown; player: string };
-  if (action === 'state' || action === 'results') return { action, player };
+  if (!sent || typeof sent !== 'object') throw new Error('Invalid request.');
+  const { action } = sent;
+  if (action === 'state' || action === 'results') return { action };
   const round = sent.round;
   if (typeof round !== 'number' || !Number.isInteger(round) || round < 0 || round >= ROUNDS) throw new Error('Invalid request.');
-  if (action === 'start') return { action, player, round };
-  if (action === 'answer' && typeof sent.answer === 'string' && sent.answer.length <= MAX_ANSWER * 4) return { action, player, round, answer: cleanAnswer(sent.answer) };
+  if (action === 'start') return { action, round };
+  if (action === 'answer' && typeof sent.answer === 'string' && sent.answer.length <= MAX_ANSWER * 4) return { action, round, answer: cleanAnswer(sent.answer) };
   throw new Error('Invalid request.');
 }
 

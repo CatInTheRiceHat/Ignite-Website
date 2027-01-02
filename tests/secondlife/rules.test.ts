@@ -7,7 +7,6 @@ import { colorOf, MAX_ANSWER, MAX_SCORE, pointsFor, RATINGS, ROUND_SECONDS, ROUN
 import { curveAt, dayCurve, percentBeaten, playersIn, rarityCap, REAL_PLAYERS, scoreCurve, shareText, similarShare, typicalDay, type Histogram } from '../../src/secondlife/shared/score';
 
 const at = (iso: string) => Date.parse(iso);
-const player = 'a'.repeat(32);
 
 describe('ratings', () => {
   it('has the five fire ratings with the donation tier colors and the agreed points', () => {
@@ -179,11 +178,11 @@ describe('what the page sends', () => {
   });
 
   it('reads the four requests and refuses everything else', () => {
-    expect(parseRequest({ action: 'state', player })).toEqual({ action: 'state', player });
-    expect(parseRequest({ action: 'start', player, round: 2 })).toEqual({ action: 'start', player, round: 2 });
-    expect(parseRequest({ action: 'answer', player, round: 4, answer: ' a  kite tail ' })).toEqual({ action: 'answer', player, round: 4, answer: 'a kite tail' });
-    for (const bad of [null, {}, { action: 'state', player: 'me' }, { action: 'start', player, round: 5 }, { action: 'start', player, round: 1.5 }, { action: 'answer', player, round: 0 },
-      { action: 'answer', player, round: 0, answer: 'x'.repeat(MAX_ANSWER * 4 + 1) }, { action: 'delete', player }]) {
+    // Who is playing comes from the pass the Learning Hub signed, so a player named here is left out.
+    expect(parseRequest({ action: 'state', player: 'a'.repeat(32) })).toEqual({ action: 'state' });
+    expect(parseRequest({ action: 'start', round: 2 })).toEqual({ action: 'start', round: 2 });
+    expect(parseRequest({ action: 'answer', round: 4, answer: ' a  kite tail ' })).toEqual({ action: 'answer', round: 4, answer: 'a kite tail' });
+    for (const bad of [null, {}, { action: 'start', round: 5 }, { action: 'start', round: 1.5 }, { action: 'answer', round: 0 }, { action: 'answer', round: 0, answer: 'x'.repeat(MAX_ANSWER * 4 + 1) }, { action: 'delete' }]) {
       expect(() => parseRequest(bad)).toThrow();
     }
   });

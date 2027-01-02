@@ -2,10 +2,12 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProp
 import { useReducedMotion } from 'framer-motion';
 import { Volume2, VolumeX } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { SECOND_LIFE_SIGN_IN_URL } from '../../lib/links';
+import { dayKey, gameNumber } from '../../secondlife/shared/daily';
 import { objectById } from '../../secondlife/shared/objects';
 import { cleanAnswer, type GameView, type Reply, type ResultsView } from '../../secondlife/shared/protocol';
 import { colorOf, MAX_ANSWER, ratingOf, ROUND_SECONDS, ROUNDS, type Level } from '../../secondlife/shared/ratings';
-import { ask, failureWords, GameFailure } from './api';
+import { ask, failureWords, GameFailure, needsSignIn } from './api';
 import Camp from './Camp';
 import { useDaylight } from './daylight';
 import ObjectPicture from './ObjectPicture';
@@ -15,9 +17,10 @@ import { createSound, soundWanted, type Sound } from './sound';
 import './secondlife.css';
 
 // The game itself: five rounds, one object each, 30 seconds a round, one answer a round. The server keeps the clock and the score
-// (server/secondlife). This page shows where the game stands, sends each answer once, and lets the camp act out what it earned.
+// (server/secondlife), and lets in only people who are signed in to the Learning Hub. This page shows where the game stands, sends
+// each answer once, and lets the camp act out what it earned.
 
-type Screen = 'loading' | 'failed' | 'intro' | 'round' | 'throw' | 'reveal' | 'results';
+type Screen = 'loading' | 'failed' | 'signin' | 'intro' | 'round' | 'throw' | 'reveal' | 'results';
 /** Once around the countdown ring, in the units of its drawing. */
 const AROUND = 2 * Math.PI * 74;
 
@@ -112,6 +115,7 @@ export default function SecondLifeGame() {
       else if (current) showRound(current.round, current.leftMs);
       else setScreen('intro');
     } catch (failure) {
+      if (needsSignIn(failure)) { setGame(null); setScreen('signin'); return; }
       setProblem(failureWords(failure));
       setScreen('failed');
     }
@@ -147,6 +151,7 @@ export default function SecondLifeGame() {
       if (current) showRound(current.round, current.leftMs);
       else setScreen('intro');
     } catch (failure) {
+      if (needsSignIn(failure)) { void load(); return; }
       setProblem(failureWords(failure));
     } finally {
       setBusy(false);
@@ -178,8 +183,8 @@ export default function SecondLifeGame() {
       } else reveal(result.level);
     } catch (failure) {
       setWaiting(false);
-      // The day changed while the round was open: show the new day.
-      if (failure instanceof GameFailure && failure.code === 'not_started') { void load(); return; }
+      // The day changed while the round was open, or the player signed out of the Hub: show where that leaves them.
+      if (needsSignIn(failure) || (failure instanceof GameFailure && failure.code === 'not_started')) { void load(); return; }
       setProblem(failureWords(failure));
     }
   }, [take, reveal, load]);
@@ -298,18 +303,22 @@ export default function SecondLifeGame() {
       <div className="sl-veil sl-veil-low" data-on={flag(close)} />
 
       {/* Before the first round, and when a player comes back between rounds */}
-      <section className="sl-layer" data-away={flag(screen !== 'intro' && screen !== 'loading' && screen !== 'failed')}>
+      <section className="sl-layer" data-away={flag(screen !== 'intro' && screen !== 'loading' && screen !== 'failed' && screen !== 'signin')}>
         <div ref={boxes.intro} className="mt-[clamp(4.2rem,11vh,7.5rem)] flex max-w-[40rem] flex-col items-center px-5 text-center">
-          {game && <p className="sl-label text-base text-white/85">Daily Game #{String(game.number).padStart(3, '0')}</p>}
+          <p className="sl-label text-base text-white/85">Daily Game #{String(game?.number ?? gameNumber(dayKey())).padStart(3, '0')}</p>
           <h1 className="mt-1 font-rammetto leading-none [font-size:clamp(2.8rem,11vw,5.5rem)]">Second Life</h1>
           <p className="mt-4 font-display text-xl font-bold sm:text-2xl">Give everyday objects a second life.</p>
           {/* Someone who comes back in the middle of the day's game has read the rest, and their fire needs the room. */}
           {!played && <p className="mt-2 text-lg text-white/90">Five objects, 30 seconds each. Think of the most creative new use that would really work, and the campfire shows what it is worth.</p>}
           {screen === 'loading' && <p role="status" className="mt-6 text-lg">Lighting the fire…</p>}
           {screen === 'failed' && <button type="button" className="sl-button mt-6" onClick={() => void load()}>Try Again</button>}
+          {screen === 'signin' && <>
+            <a className="sl-button mt-6" href={SECOND_LIFE_SIGN_IN_URL}>Sign In to Play</a>
+            <p className="mt-3 text-base font-bold">It is free with an Ignite account.</p>
+          </>}
           {screen === 'intro' && <button type="button" className="sl-button mt-6" disabled={busy} onClick={() => void begin(played)}>{played ? `Continue With Round ${played + 1}/${ROUNDS}` : 'Play Today’s Game'}</button>}
           {problem && screen !== 'throw' && screen !== 'reveal' && <p role="alert" className="mt-4 text-lg font-bold">{problem}</p>}
-          {!played && <p className="mt-5 text-sm text-white/75">An AI scores your answers, so please leave out names and other personal details.</p>}
+          {!played && screen !== 'signin' && <p className="mt-5 text-sm text-white/75">An AI scores your answers, so please leave out names and other personal details.</p>}
         </div>
       </section>
 

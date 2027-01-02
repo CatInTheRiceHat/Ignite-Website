@@ -25,6 +25,8 @@ Hall of Flame (students also write Hall of Flames or Hall of Fame): the wall of 
 
 Embers and the Shop: Embers are points students save up, from fuse bombs, their team's place, Matches and gift codes. Their count is on Home, on their profile and on the Shop tab. The Shop tab shows the prizes, such as stickers, pens and a Sol plush, and what each costs. A package needs at least 500 Embers of prizes. The Shop page itself shows whether students can cash in right now. A gift code is typed into the "Have a Gift Code?" box there.
 
+Second Life: Ignite's daily game, on the website at /second-life. The Play Today’s Game button on Home opens it, and only people signed in to the Hub can play. Each day has one game of five everyday objects, 30 seconds each: the player types a creative new use for the object, and an AI rates it from 10 to 100 points. Its points are not XP or Embers. Do not think up answers for the game for a student.
+
 Profile: shows the student's level, XP, team and badges, and has the Customize Your Sol button for their picture.
 
 Language: the globe menu changes the language of the Hub.`;

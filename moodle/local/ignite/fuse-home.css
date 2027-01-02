@@ -215,6 +215,49 @@ a.fuse-chip span { text-decoration: underline; text-underline-offset: .2em; }
 .camp-pick a.camp-pick__go:hover { background: #d46a20; }
 .camp-pick a.camp-pick__go:focus-visible { outline: 3px solid #fff8f0; outline-offset: 3px; }
 
+/* Second Life, the daily game, right above the fuse: the game's own camp under one see-through layer, with its fire on the right. */
+.life-home {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 1.25rem;
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    border-radius: 1.5rem;
+    background: #1a1a2e url("pix/second-life.webp") right bottom / cover no-repeat;
+    color: #fff8f0;
+    font: 400 1.0625rem/1.55 Nunito, system-ui, sans-serif;
+}
+.life-home::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #1a1a2e; opacity: .4; }
+.life-home p { margin: 0; }
+.life-home__eyebrow { font-size: .8125rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.life-home h2 { margin: .25rem 0 .35rem; color: #fff8f0; font: 400 clamp(1.75rem, 5cqi, 2.75rem)/1.15 "Rammetto One", Poppins, system-ui, sans-serif; }
+.life-home__words { max-width: min(31rem, 46cqi); font-weight: 600; text-wrap: balance; }
+.life-home a.life-home__go {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    margin-top: 1.25rem;
+    padding: .7rem 1.4rem;
+    border-radius: 2rem;
+    background: #f07b2a;
+    color: #fff;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.4;
+    text-decoration: none;
+}
+.life-home a.life-home__go:hover { background: #d46a20; }
+.life-home a.life-home__go:focus-visible { outline: 3px solid #fff8f0; outline-offset: 3px; }
+/* On a narrow card the camp is under the button. */
+@container ignite-dashboard (max-width: 34rem) {
+    .life-home { padding-bottom: 31cqi; background-image: url("pix/second-life-phone.webp"); }
+    .life-home__words { max-width: none; }
+}
+
 @container fuse-home (max-width: 34rem) {
     .fuse-home__chips { width: 100%; }
     .fuse-chip { flex: 1 1 9rem; }

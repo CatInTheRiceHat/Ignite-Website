@@ -1,0 +1,11 @@
+{{!
+    @template local_ignite/second_life
+    The daily game, right above the month's fuse on Home. Example context (json):
+    {"url":"#"}
+}}
+<section class="life-home" aria-labelledby="life-home-title">
+    <p class="life-home__eyebrow">{{#str}}secondlife_eyebrow, local_ignite{{/str}}</p>
+    <h2 id="life-home-title">{{#str}}secondlife_title, local_ignite{{/str}}</h2>
+    <p class="life-home__words">{{#str}}secondlife_words, local_ignite{{/str}}</p>
+    <a class="life-home__go" href="{{url}}">{{#str}}secondlife_go, local_ignite{{/str}}</a>
+</section>

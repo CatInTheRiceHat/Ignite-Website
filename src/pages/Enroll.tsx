@@ -3,11 +3,13 @@ import { MessagesSquare, ShoppingBag, Trophy, Zap, type LucideIcon } from 'lucid
 import { RedirectArrow } from '../components/ui/redirect-arrow';
 import SuggestCourse from '../components/courses/SuggestCourse';
 import SummerResults from '../components/program/SummerResults';
+import EmberIcon from '../components/secondlife/EmberIcon';
 import { sampleWeek } from '../config/courseDemo';
 import { COURSE_LAUNCH_DAY, coursesAreOpen, LIVE_COURSES_SEASON, NEXT_COURSES_DAY, nextCoursesAreOpen } from '../config/launch';
 import { coursePath } from '../data/courseDetails';
 import { courseFormats, developmentCourses, launchCourses, liveCourses, nextCourses, SUGGESTIONS_OPEN, type DevelopmentCourse } from '../data/program';
-import { LEARNING_HUB_SIGNUP_URL, LEARNING_HUB_URL } from '../lib/links';
+import { LEARNING_HUB_SIGNUP_URL, LEARNING_HUB_URL, SECOND_LIFE_PATH } from '../lib/links';
+import { RATINGS, type Level } from '../secondlife/shared/ratings';
 
 const headingStyles = 'text-balance font-rammetto text-3xl/[1.35] md:text-5xl/[1.35]';
 
@@ -197,6 +199,32 @@ const Enroll = () => {
             <p className="mt-6 text-lg leading-relaxed text-white/80">Sol is in beta and can make mistakes. Tell us when something looks wrong and we will fix it.</p>
             <Link to="/sol" className="mt-6 inline-flex min-h-12 items-center rounded text-lg font-bold underline decoration-[var(--primary-orange)] decoration-2 underline-offset-4">Meet Sol and see our AI safety rules</Link>
           </div>
+        </div>
+      </section>
+
+      {/* The picture is the game's own camp at night. The words keep to its sky, over Sol and the fire. */}
+      <section className="relative isolate overflow-hidden bg-[var(--text-charcoal)] px-4 pb-72 pt-16 text-center text-white sm:pb-80 lg:min-h-[52vw]" aria-labelledby="enroll-second-life-heading">
+        <picture>
+          <source media="(max-width: 639px)" srcSet="/backgrounds/Second%20Life%20Phone.webp" />
+          <source media="(max-width: 1023px)" srcSet="/backgrounds/Second%20Life%20Tablet.webp" />
+          <img src="/backgrounds/Second%20Life.webp" alt="" width={2000} height={1200} loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover object-bottom" />
+        </picture>
+        <div className="absolute inset-0 -z-10 bg-[rgb(26_26_46/0.35)]" />
+        <div className="mx-auto max-w-3xl">
+          <h2 id="enroll-second-life-heading" translate="no" className={`${headingStyles} text-white`}>Second Life</h2>
+          <p className="mt-3 text-balance font-display text-xl font-bold md:text-2xl">Give everyday objects a second life.</p>
+          <p className="mx-auto mt-4 max-w-2xl text-balance text-lg font-semibold leading-relaxed">A new game every day: five everyday objects, 30 seconds each. Think of the most creative new use that would really work, and the campfire shows what it is worth.</p>
+          <ul translate="no" className="mt-7 flex justify-center sm:gap-x-6">
+            {RATINGS.map(({ id, name, points }, index) => (
+              <li key={id} className="flex w-16 flex-col items-center font-bold sm:w-20">
+                <EmberIcon level={index + 1 as Level} />
+                <span className="mt-2">{name}</span>
+                <span>+{points}</span>
+              </li>
+            ))}
+          </ul>
+          <Link to={SECOND_LIFE_PATH} className="mt-8 inline-flex min-h-14 items-center justify-center rounded-full bg-[var(--primary-orange)] px-8 py-4 font-sans text-button font-bold text-white shadow-button-depth transition-colors hover:bg-[var(--primary-orange-dark)]">Play Today’s Game</Link>
+          <p className="mt-4 text-balance text-lg font-bold">Sign in to the Learning Hub to play.</p>
         </div>
       </section>
 

@@ -1,24 +1,7 @@
-import { isPlayer, type Failure, type GameRequest, type Reply } from '../../secondlife/shared/protocol';
+import type { Failure, GameRequest, Reply } from '../../secondlife/shared/protocol';
 
 // How the game page talks to /api/second-life. Nothing is scored in the browser: the page sends an answer and is told what it earned.
-
-const PLAYER_KEY = 'ignite-second-life-player';
-
-/**
- * Who is playing: a random number this browser made up and keeps. It says nothing about the person, and it is all the server needs
- * to give one player one game a day. A browser that cannot keep it still plays, until the page is closed.
- */
-let player = '';
-export function playerToken() {
-  if (player) return player;
-  try {
-    const kept = localStorage.getItem(PLAYER_KEY);
-    if (isPlayer(kept)) return player = kept;
-  } catch { /* Made anew below. */ }
-  player = [...crypto.getRandomValues(new Uint8Array(16))].map((part) => part.toString(16).padStart(2, '0')).join('');
-  try { localStorage.setItem(PLAYER_KEY, player); } catch { /* Kept for this visit only. */ }
-  return player;
-}
+// Who is playing is in a cookie from the Learning Hub, which the browser sends along and this page cannot read.
 
 export class GameFailure extends Error {
   code: string;
@@ -30,16 +13,12 @@ export class GameFailure extends Error {
   }
 }
 
-/** A request without who is asking: that is added here. */
-type Without<Each, Key extends PropertyKey> = Each extends unknown ? Omit<Each, Key> : never;
-type Ask = Without<GameRequest, 'player'>;
-
-async function once(ask: Ask, seconds: number): Promise<Reply> {
+async function once(ask: GameRequest, seconds: number): Promise<Reply> {
   const stop = new AbortController();
   const timer = setTimeout(() => stop.abort(), seconds * 1000);
   try {
     const answer = await fetch('/api/second-life', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...ask, player: playerToken() }), signal: stop.signal,
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(ask), signal: stop.signal,
     });
     const body = await answer.json().catch(() => null) as Reply | Failure | null;
     if (!body) throw new GameFailure('offline');
@@ -61,7 +40,7 @@ const pause = (seconds: number) => new Promise((done) => setTimeout(done, second
  * Asks the server, and asks again a few times when the problem is one that passes. Asking twice is safe: a round's first answer is
  * its only answer, and sending it again gives the same score back.
  */
-export async function ask(request: Ask, tries = 4): Promise<Reply> {
+export async function ask(request: GameRequest, tries = 4): Promise<Reply> {
   for (let attempt = 1; ; attempt++) {
     try {
       return await once(request, request.action === 'answer' ? 35 : 15);
@@ -71,6 +50,9 @@ export async function ask(request: Ask, tries = 4): Promise<Reply> {
     }
   }
 }
+
+/** Nobody is signed in to the Learning Hub in this browser, or not any more. */
+export const needsSignIn = (problem: unknown) => problem instanceof GameFailure && problem.code === 'sign_in';
 
 /** What to tell the player when the server could not help. */
 export function failureWords(problem: unknown) {
