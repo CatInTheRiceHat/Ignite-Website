@@ -6,8 +6,8 @@ export const LEARNING_HUB_URL = 'https://learn.ignitefindyourfire.org';
 export const LEARNING_HUB_SIGNUP_URL = `${LEARNING_HUB_URL}/login/signup.php`;
 // The Hub's page with the last sign-up questions. Once they are answered it goes on to what the person had pressed.
 export const LEARNING_HUB_CONTINUE_URL = `${LEARNING_HUB_URL}/local/ignite_signup/details.php`;
-// Second Life, the daily game. Playing needs a sign-in: this page of the Hub asks for one, then comes back to the game with the
-// pass that opens it. While developing there is no Hub, so scripts/dev-sol.ts stands in for that page.
+// Second Life, the daily game. The first round is open to everyone, the rest needs a sign-in: this page of the Hub asks for one,
+// then comes back to the game with the pass that opens it. While developing there is no Hub, so scripts/dev-sol.ts stands in for it.
 export const SECOND_LIFE_PATH = '/second-life';
 export const SECOND_LIFE_SIGN_IN_URL = import.meta.env.VITE_SECOND_LIFE_SIGN_IN_URL?.trim()
   || (import.meta.env.DEV ? '/api/second-life/sign-in' : `${LEARNING_HUB_URL}/local/ignite/play.php`);

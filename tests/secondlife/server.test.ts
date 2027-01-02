@@ -2,7 +2,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import { describe, expect, it, vi } from 'vitest';
 import { createGame, GameError, GRACE_SECONDS } from '../../server/secondlife/game';
 import { createSecondLifeHandler } from '../../server/secondlife/http';
-import { passSecret, readPass, signPass } from '../../server/secondlife/pass';
+import { guestCookie, passSecret, readGuest, readPass, signPass } from '../../server/secondlife/pass';
 import { cleanLabel, practiceJudge, readVerdict, type Idea, type Verdict } from '../../server/secondlife/judge';
 import { memoryStore, pairs } from '../../server/secondlife/store';
 import { objectsFor } from '../../src/secondlife/shared/daily';
@@ -306,17 +306,85 @@ describe('POST /api/second-life', () => {
     expect((await call({ action: 'results' }, { store })).json.error.code).toBe('not_finished');
   });
 
-  it('lets in only people who are signed in to the Learning Hub, and tells the page to ask them to', async () => {
+  it('lets only people who are signed in to the Learning Hub past the first round, and tells the page to ask them to', async () => {
     const live = { env: { ...keys, VERCEL: '1', VERCEL_ENV: 'production' }, origin: 'https://ignite.test' };
     const asked = { status: 401, json: { error: { code: 'sign_in' } } };
     const good = pass(live.env), other = `ignite_second_life=${signPass('x'.repeat(40), player, START / 1000 + 3600)}`;
     expect((await call({ action: 'state' }, { ...live, cookie: good })).status).toBe(200);
     for (const cookie of ['', 'ignite_second_life=', 'ignite_second_life=a.b.c', other, pass(live.env, player, START / 1000), good.replace(player, token(8)), good.replace(String(START / 1000 + 3600), String(START / 1000 + 7200)), good.slice(0, -1)]) {
-      expect(await call({ action: 'state' }, { ...live, cookie }), cookie).toMatchObject(asked);
-      expect(await call({ action: 'start', round: 0, player }, { ...live, cookie }), cookie).toMatchObject(asked);
+      expect((await call({ action: 'state' }, { ...live, cookie })).json.game, cookie).toMatchObject({ guest: true, rounds: [] });
+      for (const request of [{ action: 'start', round: 1, player }, { action: 'answer', round: 1, answer: 'a lamp' }, { action: 'results' }]) expect(await call(request, { ...live, cookie }), cookie).toMatchObject(asked);
     }
     // Without the secret it shares with the Hub the website lets nobody in, rather than everybody.
     expect(await call({ action: 'state' }, { ...live, env: { ...live.env, SOL_MENTOR_SECRET: 'short' }, cookie: good })).toMatchObject({ status: 503, json: { error: { code: 'unavailable' } } });
+  });
+
+  describe('the free round', () => {
+    /** One browser: it keeps the guest cookie it is given, and has the Hub's pass once it is signed in. */
+    const browser = (setting: Record<string, unknown> = {}) => {
+      const store = (setting.store as ReturnType<typeof memoryStore> | undefined) ?? memoryStore();
+      const jar = { guest: '', pass: '' };
+      const ask = async (request: unknown) => {
+        const reply = await call(request, { ...setting, store, cookie: [jar.guest, jar.pass].filter(Boolean).join('; ') });
+        const given = reply.headers['Set-Cookie'];
+        if (given) jar.guest = String(given).split(';')[0];
+        return reply;
+      };
+      return { jar, store, ask };
+    };
+    const signIn = { status: 401, json: { error: { code: 'sign_in' } } };
+
+    it('is open to everyone, and the second round is not', async () => {
+      const { ask, jar } = browser();
+      expect((await ask({ action: 'state' })).json.game).toMatchObject({ guest: true, rounds: [], current: null });
+      expect(jar.guest).toBe('');
+      expect((await ask({ action: 'start', round: 0 })).json.game).toMatchObject({ guest: true, current: { round: 0, leftMs: 30000 } });
+      expect(readGuest(jar.guest)).toEqual({ token: expect.stringMatching(/^[a-f0-9]{32}$/) as string, began: START });
+      expect((await ask({ action: 'answer', round: 0, answer: 'flame  a lamp shade' })).json.game).toMatchObject({ guest: true, total: 50, done: false });
+      // Starting it again, or coming back, gives no second try.
+      expect((await ask({ action: 'start', round: 0 })).json.game).toMatchObject({ current: null, rounds: [{ points: 50 }] });
+      expect((await ask({ action: 'state' })).json.game.rounds).toHaveLength(1);
+      for (const request of [{ action: 'start', round: 1 }, { action: 'answer', round: 1, answer: 'a hat' }, { action: 'results' }]) expect(await ask(request)).toMatchObject(signIn);
+    });
+
+    it('moves into the account the player signs in with, and the game goes on from there', async () => {
+      const { ask, jar } = browser();
+      await ask({ action: 'start', round: 0 });
+      await ask({ action: 'answer', round: 0, answer: 'flame  a lamp shade' });
+      jar.pass = pass({}, token(5));
+      const back = (await ask({ action: 'state' })).json.game;
+      expect(back).toMatchObject({ total: 50, rounds: [{ answer: 'flame a lamp shade' }] });
+      expect(back.guest).toBeUndefined();
+      await ask({ action: 'start', round: 1 });
+      expect((await ask({ action: 'answer', round: 1, answer: 'spark  a door stop' })).json.game).toMatchObject({ total: 75 });
+      // A second account in the same browser does not get the same round.
+      jar.pass = pass({}, token(6));
+      expect((await ask({ action: 'state' })).json.game.rounds).toHaveLength(0);
+    });
+
+    it('never touches a game the account has already begun', async () => {
+      const store = memoryStore();
+      await call({ action: 'start', round: 0 }, { store, cookie: pass({}, token(5)) });
+      await call({ action: 'answer', round: 0, answer: 'kindling  a cleaning rag' }, { store, cookie: pass({}, token(5)) });
+      const { ask, jar } = browser({ store });
+      await ask({ action: 'start', round: 0 });
+      await ask({ action: 'answer', round: 0, answer: 'inferno  a dropped earring finder' });
+      jar.pass = pass({}, token(5));
+      expect((await ask({ action: 'state' })).json.game).toMatchObject({ total: 10 });
+    });
+
+    it('is free once in a browser, and stays behind when someone signs in much later', async () => {
+      const yesterday = guestCookie({ token: token(7), began: START - 86400000 }, true);
+      expect(yesterday).toMatch(/; Path=\/api\/second-life; Max-Age=31536000; HttpOnly; SameSite=Lax; Secure$/);
+      const cookie = yesterday.split(';')[0];
+      for (const request of [{ action: 'state' }, { action: 'start', round: 0 }]) expect(await call(request, { cookie })).toMatchObject(signIn);
+      expect((await call({ action: 'state' }, { cookie: `${cookie}; ${pass({}, token(5))}` })).status).toBe(200);
+      const store = memoryStore();
+      const early = guestCookie({ token: token(7), began: START - 3600000 }, false).split(';')[0];
+      await call({ action: 'start', round: 0 }, { store, cookie: early });
+      await call({ action: 'answer', round: 0, answer: 'flame  a lamp shade' }, { store, cookie: early });
+      expect((await call({ action: 'state' }, { store, cookie: `${early}; ${pass({}, token(5))}` })).json.game.rounds).toHaveLength(0);
+    });
   });
 
   it('knows the player by the pass alone: one account has one game on every device', async () => {

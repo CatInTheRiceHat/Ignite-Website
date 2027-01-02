@@ -31,6 +31,8 @@ export interface GameView {
   done: boolean;
   /** Milliseconds until the next day starts. */
   nextInMs: number;
+  /** True for someone who has not signed in: only the first FREE_ROUNDS rounds are open to them. */
+  guest?: true;
   /** True when this computer scores with its practice judge, which only exists in development. */
   practice?: true;
 }
@@ -65,7 +67,7 @@ export type GameRequest =
   | { action: 'answer'; round: number; answer: string };
 
 export const MAX_REQUEST_BYTES = 2000;
-/** A player's number. It comes from the pass of the Learning Hub, never from the page (server/secondlife/pass.ts). */
+/** A player's number. It comes from the pass of the Learning Hub or a guest's cookie, never from the page (server/secondlife/pass.ts). */
 export const isPlayer = (value: unknown): value is string => typeof value === 'string' && /^[a-f0-9]{32}$/.test(value);
 
 /** An answer as it is kept: one line, no invisible characters, not longer than allowed. */

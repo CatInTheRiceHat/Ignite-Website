@@ -224,7 +224,7 @@ const Enroll = () => {
             ))}
           </ul>
           <Link to={SECOND_LIFE_PATH} className="mt-8 inline-flex min-h-14 items-center justify-center rounded-full bg-[var(--primary-orange)] px-8 py-4 font-sans text-button font-bold text-white shadow-button-depth transition-colors hover:bg-[var(--primary-orange-dark)]">Play Today’s Game</Link>
-          <p className="mt-4 text-balance text-lg font-bold">Sign in to the Learning Hub to play.</p>
+          <p className="mt-4 text-balance text-lg font-bold">Play the first round now. Sign in for the other four.</p>
         </div>
       </section>
 

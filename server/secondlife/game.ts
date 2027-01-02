@@ -163,6 +163,19 @@ export function createGame({ store, prefix, salt, judge, now = Date.now, perMinu
   const reply = async (key: Keys, day: string, saved: Saved): Promise<Reply> => ({ game: view(day, saved, now()), ...(saved.done ? { results: await results(key, saved) } : {}) });
 
   return {
+    /** Moves the free round someone played before signing in into their account's game, unless that game has already begun. */
+    adopt: async (token: string, guest: string): Promise<void> => {
+      const day = dayKey(now());
+      const [to, from] = [keys(day, scramble('player', token)), scramble('player', guest)];
+      const begun = (saved: Saved) => saved.rounds.length > 0 || !!saved.pending;
+      if (begun(await load(to, day, scramble('player', token)))) return;
+      const played = await load(keys(day, from), day, from);
+      if (!begun(played)) return;
+      // One free round goes to one account.
+      const [first] = await store.run([['SET', `${prefix}:${day}:moved:${from}`, '1', 'NX', 'EX', KEEP]]);
+      if (first) await save(to, played);
+    },
+
     /** Where the player's game stands today. */
     state: async (token: string): Promise<Reply> => {
       const day = dayKey(now());

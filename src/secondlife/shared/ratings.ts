@@ -15,6 +15,8 @@ export const LEVELS: readonly Level[] = [0, 1, 2, 3, 4, 5];
 export const isLevel = (value: unknown): value is Level => LEVELS.includes(value as Level);
 
 export const ROUNDS = 5;
+/** How many rounds someone can play before signing in. The rest of the game asks them to. */
+export const FREE_ROUNDS = 1;
 export const ROUND_SECONDS = 30;
 export const MAX_SCORE = ROUNDS * RATINGS[RATINGS.length - 1].points;
 /** The longest answer a player can send. */

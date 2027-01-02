@@ -6,7 +6,7 @@ import { SECOND_LIFE_SIGN_IN_URL } from '../../lib/links';
 import { dayKey, gameNumber } from '../../secondlife/shared/daily';
 import { objectById } from '../../secondlife/shared/objects';
 import { cleanAnswer, type GameView, type Reply, type ResultsView } from '../../secondlife/shared/protocol';
-import { colorOf, MAX_ANSWER, ratingOf, ROUND_SECONDS, ROUNDS, type Level } from '../../secondlife/shared/ratings';
+import { colorOf, FREE_ROUNDS, MAX_ANSWER, ratingOf, ROUND_SECONDS, ROUNDS, type Level } from '../../secondlife/shared/ratings';
 import { ask, failureWords, GameFailure, needsSignIn } from './api';
 import Camp from './Camp';
 import { useDaylight } from './daylight';
@@ -17,10 +17,12 @@ import { createSound, soundWanted, type Sound } from './sound';
 import './secondlife.css';
 
 // The game itself: five rounds, one object each, 30 seconds a round, one answer a round. The server keeps the clock and the score
-// (server/secondlife), and lets in only people who are signed in to the Learning Hub. This page shows where the game stands, sends
-// each answer once, and lets the camp act out what it earned.
+// (server/secondlife). The first round is open to everyone, the rest to people who are signed in to the Learning Hub. This page shows
+// where the game stands, sends each answer once, and lets the camp act out what it earned.
 
 type Screen = 'loading' | 'failed' | 'signin' | 'intro' | 'round' | 'throw' | 'reveal' | 'results';
+/** The free round is played: the next one needs a sign-in. */
+const usedUp = (game: GameView) => !!game.guest && game.rounds.length >= FREE_ROUNDS;
 /** Once around the countdown ring, in the units of its drawing. */
 const AROUND = 2 * Math.PI * 74;
 
@@ -68,7 +70,7 @@ export default function SecondLifeGame() {
   const [nextAt, setNextAt] = useState(0);
   const [soundOn, setSoundOn] = useState(soundWanted);
   const input = useRef<HTMLInputElement>(null);
-  const onward = useRef<HTMLButtonElement>(null);
+  const onward = useRef<HTMLButtonElement & HTMLAnchorElement>(null);
   /** The round whose answer has gone out, so that no round sends two. */
   const answered = useRef(-1);
   const safety = useRef(0);
@@ -113,7 +115,7 @@ export default function SecondLifeGame() {
       life.current?.aside(false);
       if (done) showResults();
       else if (current) showRound(current.round, current.leftMs);
-      else setScreen('intro');
+      else setScreen(usedUp(reply.game) ? 'signin' : 'intro');
     } catch (failure) {
       if (needsSignIn(failure)) { setGame(null); setScreen('signin'); return; }
       setProblem(failureWords(failure));
@@ -313,10 +315,11 @@ export default function SecondLifeGame() {
           {screen === 'loading' && <p role="status" className="mt-6 text-lg">Lighting the fire…</p>}
           {screen === 'failed' && <button type="button" className="sl-button mt-6" onClick={() => void load()}>Try Again</button>}
           {screen === 'signin' && <>
-            <a className="sl-button mt-6" href={SECOND_LIFE_SIGN_IN_URL}>Sign In to Play</a>
+            <a className="sl-button mt-6" href={SECOND_LIFE_SIGN_IN_URL}>{played ? 'Sign In to Keep Playing' : 'Sign In to Play'}</a>
             <p className="mt-3 text-base font-bold">It is free with an Ignite account.</p>
           </>}
           {screen === 'intro' && <button type="button" className="sl-button mt-6" disabled={busy} onClick={() => void begin(played)}>{played ? `Continue With Round ${played + 1}/${ROUNDS}` : 'Play Today’s Game'}</button>}
+          {screen === 'intro' && game?.guest && <p className="mt-3 text-base font-bold">Play the first round now. Sign in for the other four.</p>}
           {problem && screen !== 'throw' && screen !== 'reveal' && <p role="alert" className="mt-4 text-lg font-bold">{problem}</p>}
           {!played && screen !== 'signin' && <p className="mt-5 text-sm text-white/75">An AI scores your answers, so please leave out names and other personal details.</p>}
         </div>
@@ -376,7 +379,9 @@ export default function SecondLifeGame() {
         {/* Under the fire there is only the button. Why an answer earned what it did is read out above, and shown with the five rounds at the end. */}
         <div className="mb-[max(clamp(2.5rem,6.5vh,3.5rem),env(safe-area-inset-bottom))] flex w-full max-w-[40rem] flex-col items-center gap-4 px-4 text-center">
           {problem && <p role="alert" className="text-lg font-bold">{problem}</p>}
-          <button ref={onward} type="button" className="sl-button" disabled={busy || screen !== 'reveal'} onClick={() => { if (round + 1 < ROUNDS) void begin(round + 1); else { sound.current?.press(); showResults(); } }}>{round + 1 < ROUNDS ? 'Next Round' : 'See My Results'}</button>
+          {game && usedUp(game)
+            ? <a ref={onward} className="sl-button" href={SECOND_LIFE_SIGN_IN_URL}>Sign In to Keep Playing</a>
+            : <button ref={onward} type="button" className="sl-button" disabled={busy || screen !== 'reveal'} onClick={() => { if (round + 1 < ROUNDS) void begin(round + 1); else { sound.current?.press(); showResults(); } }}>{round + 1 < ROUNDS ? 'Next Round' : 'See My Results'}</button>}
         </div>
       </section>
 
