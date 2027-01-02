@@ -335,7 +335,7 @@ export default function SecondLifeGame() {
 
       {/* Before the first round, and when a player comes back between rounds */}
       <section className="sl-layer" data-away={flag(screen !== 'intro' && screen !== 'loading' && screen !== 'failed' && screen !== 'signin')}>
-        <div ref={boxes.intro} className="mt-[clamp(4.2rem,11vh,7.5rem)] flex max-w-[40rem] flex-col items-center px-5 text-center">
+        <div ref={boxes.intro} className="mt-[clamp(max(4.2rem,11vh),31vh-9rem,10rem)] flex max-w-[40rem] flex-col items-center px-5 text-center">
           <p className="sl-label text-base text-white/85">Daily Game #{String(game?.number ?? gameNumber(dayKey())).padStart(3, '0')}</p>
           <h1 className="-mb-[.075em] mt-[calc(.25rem-.075em)] font-rammetto leading-[1.15] [font-size:clamp(2.8rem,11vw,5.5rem)]">Second Life</h1>
           <p className="mt-4 font-display text-xl font-bold sm:text-2xl">Give everyday objects a second life.</p>
