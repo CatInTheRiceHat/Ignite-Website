@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { LEARNING_HUB_URL } from '../../lib/links';
 import { objectById } from '../../secondlife/shared/objects';
 import type { GameView, ResultsView } from '../../secondlife/shared/protocol';
 import { colorOf, MAX_SCORE, ratingOf } from '../../secondlife/shared/ratings';
 import { shareText } from '../../secondlife/shared/score';
+import { RedirectArrow } from '../ui/redirect-arrow';
 import EmberIcon from './EmberIcon';
 import ObjectPicture from './ObjectPicture';
 import ScoreCurve from './ScoreCurve';
@@ -57,6 +59,7 @@ export default function Results({ game, results, still, nextAt, onNewDay }: {
 
   return (
     <div className="sl-results">
+      <a className="sl-hub" href={LEARNING_HUB_URL}><span>Back to <span className="sl-hub-long">Learning </span>Hub</span><RedirectArrow /></a>
       <div className="mx-auto flex w-full max-w-[44rem] flex-col items-center px-5 pb-10 text-center">
         <div className="sl-first">
           <p className="sl-label text-base text-white/85">Second Life #{String(game.number).padStart(3, '0')}</p>

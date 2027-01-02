@@ -7,6 +7,7 @@ import { dayKey, gameNumber } from '../../secondlife/shared/daily';
 import { objectById } from '../../secondlife/shared/objects';
 import { cleanAnswer, type GameView, type Reply, type ResultsView } from '../../secondlife/shared/protocol';
 import { colorOf, FREE_ROUNDS, MAX_ANSWER, ratingOf, ROUND_SECONDS, ROUNDS, type Level } from '../../secondlife/shared/ratings';
+import { SceneLoading } from '../SceneLoader';
 import { ask, failureWords, GameFailure, needsSignIn } from './api';
 import Camp from './Camp';
 import { useDaylight } from './daylight';
@@ -23,6 +24,10 @@ import './secondlife.css';
 type Screen = 'loading' | 'failed' | 'signin' | 'intro' | 'round' | 'throw' | 'reveal' | 'results';
 /** The free round is played: the next one needs a sign-in. */
 const usedUp = (game: GameView) => !!game.guest && game.rounds.length >= FREE_ROUNDS;
+/** The loading screen gives way to the game after this long, even when the camp is still on its way. */
+const LONGEST_WAIT = 8000;
+/** How long the camp takes to fade in once it is drawn (Camp.tsx). */
+const CAMP_FADE = 700;
 /** Once around the countdown ring, in the units of its drawing. */
 const AROUND = 2 * Math.PI * 74;
 
@@ -55,6 +60,9 @@ export default function SecondLifeGame() {
   const sound = useRef<Sound | null>(null);
   if (!sound.current) sound.current = createSound();
   const [screen, setScreen] = useState<Screen>('loading');
+  /** The loading screen lies over the page until the game and its camp are both there. */
+  const [opening, setOpening] = useState(true);
+  const [campReady, setCampReady] = useState(false);
   const [game, setGame] = useState<GameView | null>(null);
   const [results, setResults] = useState<ResultsView>();
   const [round, setRound] = useState(0);
@@ -124,6 +132,19 @@ export default function SecondLifeGame() {
   }, [take, showRound, showResults]);
   useEffect(() => { void load(); }, [load]);
   useEffect(() => () => { sound.current?.dispose(); sound.current = null; clearTimeout(safety.current); }, []);
+  useEffect(() => {
+    if (!opening) return;
+    const timer = setTimeout(() => setOpening(false), LONGEST_WAIT);
+    return () => clearTimeout(timer);
+  }, [opening]);
+  useEffect(() => {
+    if (!opening || screen === 'loading') return;
+    // A round that was open before a refresh has its clock running, so the player gets it back at once, camp or not.
+    if (screen === 'round') { setOpening(false); return; }
+    if (!campReady) return;
+    const timer = setTimeout(() => setOpening(false), CAMP_FADE);
+    return () => clearTimeout(timer);
+  }, [opening, screen, campReady]);
   // The campfire is heard from the title screen on. It is tried the moment the page opens. Most browsers keep a page silent until
   // the visitor has pressed something on the site, and there the fire starts at the first tap, click or key, wherever it lands.
   useEffect(() => {
@@ -225,9 +246,10 @@ export default function SecondLifeGame() {
     return () => clearInterval(timer);
   }, [screen, clock, submit]);
   useEffect(() => {
+    if (opening) return;
     if (screen === 'round') input.current?.focus({ preventScroll: true });
     if (screen === 'reveal') onward.current?.focus({ preventScroll: true });
-  }, [screen, round]);
+  }, [screen, round, opening]);
 
   // The curve and the comparison grow as more players finish.
   useEffect(() => {
@@ -283,8 +305,8 @@ export default function SecondLifeGame() {
   const flag = (on: boolean) => (on ? '' : undefined);
   const close = screen === 'throw' || screen === 'reveal';
 
-  return (
-    <main className="second-life" translate="no" style={{ '--sl-day': day, '--sl-dawn': dawn } as CSSProperties}>
+  return (<>
+    <main className="second-life" translate="no" {...(opening ? { inert: '' } : {})} style={{ '--sl-day': day, '--sl-dawn': dawn } as CSSProperties}>
       <Camp
         life={life}
         still={still}
@@ -292,6 +314,7 @@ export default function SecondLifeGame() {
         points={total}
         hooks={{ cue: (name, amount) => sound.current?.cue(name, amount), landed: () => {}, revealed: reveal }}
         onKind={() => {
+          setCampReady(true);
           const { game: playing, screen: at, round: which } = now.current;
           if (playing) life.current?.restore(playing.total, at === 'round');
           life.current?.aside(at === 'throw' || at === 'reveal');
@@ -326,7 +349,7 @@ export default function SecondLifeGame() {
       </section>
 
       {/* A round: the object, the clock and the one answer */}
-      <section className="sl-layer" data-away={flag(screen !== 'round')}>
+      <section className="sl-layer sl-layer-round" data-away={flag(screen !== 'round')}>
         <form ref={boxes.round} className="sl-round mt-14 flex w-full max-w-[36rem] flex-col items-center px-4 text-center sm:mt-3" onSubmit={(event: FormEvent) => { event.preventDefault(); sound.current?.press(); submit(text); }}>
           {/* The round, the clock and the total. On a wide screen they stand in the top bar's own line, between the logo and the sound
               button; on a phone, right under it. The clock has the middle column to itself, so it is over the middle of the ring
@@ -385,7 +408,7 @@ export default function SecondLifeGame() {
         </div>
       </section>
 
-      {screen === 'results' && game && (
+      {screen === 'results' && !opening && game && (
         <Results
           game={game}
           results={results}
@@ -400,7 +423,8 @@ export default function SecondLifeGame() {
         />
       )}
 
-      <header ref={bar} className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-4 py-3 sm:px-6">
+      {/* Presses go through the empty part of the bar, to the link back to the Hub that the results put there. */}
+      <header ref={bar} className="pointer-events-none absolute inset-x-0 top-0 z-10 flex [&>*]:pointer-events-auto items-center justify-between px-4 py-3 sm:px-6">
         <Link to="/" aria-label="Ignite home" className="brand-name flex items-center gap-2 font-rammetto text-xl text-white"><img src="/mascots/Logo.png" width="32" height="32" alt="" />Ignite</Link>
         <div className="flex items-center gap-2 sm:gap-3">
           {/* While a log is thrown and scored, the total so far is in this corner: the Next Round button stands alone under the fire. */}
@@ -419,5 +443,6 @@ export default function SecondLifeGame() {
       </header>
       {game?.practice && <p className="absolute bottom-1 left-2 text-xs text-white/70">Practice scoring, on this computer only</p>}
     </main>
-  );
+    {opening && <SceneLoading />}
+  </>);
 }

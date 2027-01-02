@@ -41,11 +41,13 @@ body:has(.second-life) > sol-widget { visibility: hidden !important; }
   flex-direction: column;
   align-items: center;
   pointer-events: none;
-  transition: opacity .45s var(--sl-ease), transform .45s var(--sl-ease), visibility .45s;
+  transition: opacity .45s var(--sl-ease), transform .45s var(--sl-ease), visibility var(--hide, .45s);
 }
 .sl-layer > * { pointer-events: auto; }
 .sl-layer[data-away] { opacity: 0; transform: translateY(-2.25rem); visibility: hidden; }
 .sl-layer[data-away] > * { pointer-events: none; }
+/* A round is there from its first moment, because a box that is still hidden cannot take the cursor. */
+.sl-layer-round:not([data-away]) { --hide: 0s; }
 
 .sl-label { font-family: var(--font-heading); font-weight: 700; letter-spacing: .04em; }
 
@@ -106,7 +108,7 @@ body:has(.second-life) > sol-widget { visibility: hidden !important; }
 }
 .sl-button:hover { background: var(--primary-orange-dark); }
 .sl-button:disabled { opacity: .6; }
-.sl-button:focus-visible, .sl-plain:focus-visible, .sl-flame:focus-visible, .sl-arrow:focus-visible { outline: 3px solid #F8DB8A; outline-offset: 3px; }
+.sl-button:focus-visible, .sl-plain:focus-visible, .sl-hub:focus-visible, .sl-flame:focus-visible, .sl-arrow:focus-visible { outline: 3px solid #F8DB8A; outline-offset: 3px; }
 .sl-plain { border-radius: 9999px; padding: .6rem 1.1rem; font-weight: 700; color: #fff; text-decoration: underline; text-underline-offset: .2em; }
 
 /* What an answer earned: the round, the rating and the points, with the same gap between the letters of one line and the next.
@@ -137,6 +139,13 @@ body:has(.second-life) > sol-widget { visibility: hidden !important; }
   /* The camp shows through. */
   background: rgba(0, 0, 0, .62);
 }
+/* The way back to the Learning Hub, in the top right corner beside the sound button. It looks like the link in the corner of the
+   Sponsors page. On a wide screen it stays there. On a narrower one the results pass under that corner, so it scrolls away with them. */
+.sl-hub { position: absolute; top: .75rem; right: 4.25rem; display: inline-flex; min-height: 44px; align-items: center; gap: 8px; border-radius: .5rem; font-size: clamp(14px, .7vw + 10px, 21px); font-weight: 800; line-height: 1.35; white-space: nowrap; color: #fff; }
+.sl-hub svg { width: 1.2em; height: 1.2em; }
+@media (min-width: 640px) { .sl-hub { right: 5rem; } }
+@media (min-width: 1280px) { .sl-hub { position: fixed; } }
+@media (max-width: 389px) { .sl-hub-long { display: none; } }
 /* The total, the curve and the five rounds: never higher than the screen. When there is too little room, the curve gives way. */
 .sl-first {
   display: flex;

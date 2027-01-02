@@ -17,7 +17,18 @@ const loadPictures = () => asked ??= Promise.allSettled(FIRST_PICTURES.map((name
   return picture.decode();
 }));
 
-/** Sol on beige, until the page and its first pictures are ready. */
+/** The loading screen itself: Sol on beige. Second Life shows it too. */
+export function SceneLoading() {
+  return <div data-page-loading role="status" className="scene-loader fixed inset-0 flex flex-col items-center justify-center gap-4 bg-[var(--bg-cream)]">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcSet="/mascots/Logo.webp" />
+      <img src="/backgrounds/Loading.webp" alt="" width={144} height={144} />
+    </picture>
+    <p className="text-center font-rammetto text-3xl text-[var(--primary-orange)] md:text-4xl">Loading...</p>
+  </div>;
+}
+
+/** The loading screen, until the page and its first pictures are ready. */
 export default function SceneLoader({ load }: { load: LoadPage }) {
   const [Page, setPage] = useState<ComponentType | undefined>(() => shown.get(load));
 
@@ -33,12 +44,5 @@ export default function SceneLoader({ load }: { load: LoadPage }) {
     return () => { active = false; window.clearTimeout(timer); };
   }, [load]);
 
-  if (Page) return <Page />;
-  return <div data-page-loading role="status" className="scene-loader fixed inset-0 flex flex-col items-center justify-center gap-4 bg-[var(--bg-cream)]">
-    <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcSet="/mascots/Logo.webp" />
-      <img src="/backgrounds/Loading.webp" alt="" width={144} height={144} />
-    </picture>
-    <p className="text-center font-rammetto text-3xl text-[var(--primary-orange)] md:text-4xl">Loading...</p>
-  </div>;
+  return Page ? <Page /> : <SceneLoading />;
 }

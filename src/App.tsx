@@ -3,7 +3,7 @@ import { AnimatePresence } from 'framer-motion';
 import { BrowserRouter as Router, Navigate, Routes, Route, useLocation } from 'react-router-dom';
 import LoadingScreen from './components/LoadingScreen';
 import PageLoader from './components/PageLoader';
-import SceneLoader from './components/SceneLoader';
+import SceneLoader, { SceneLoading } from './components/SceneLoader';
 import IntroDebug from './components/IntroDebug';
 import { introBypassed, introDebugEnabled, recordIntroEvent } from './lib/introDebug';
 import Layout from './components/layout/Layout';
@@ -111,7 +111,7 @@ function App() {
               <Route path="/donate" element={<SceneLoader key="donate" load={loadDonate} />} />
               {REFERRALS_PAGE_OPEN && <Route path="/referrals" element={<Referrals />} />}
               <Route path="/supporters" element={<Supporters />} />
-              <Route path="/second-life" element={<Suspense fallback={<p data-page-loading role="status" className="p-12 text-center">Opening Second Life…</p>}><SecondLife /></Suspense>} />
+              <Route path="/second-life" element={<Suspense fallback={<SceneLoading />}><SecondLife /></Suspense>} />
               {SecondLifePreview && <Route path={SECOND_LIFE_PREVIEW} element={<Suspense fallback={null}><SecondLifePreview /></Suspense>} />}
               <Route path="/donate/thank-you" element={<DonationThankYou />} />
               <Route path="/confirmation" element={<ThankYou />} />
