@@ -1,0 +1,1618 @@
+{
+ "761": {
+  "sets": [
+   {
+    "after": "ilstoincreaseyourresponserate.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "A nursing home is a place where older people live and get care. There is a nursing home near your school. Your class wants to do direct service for the people who live there. Which plan fits?",
+      "choices": [
+       {
+        "text": "Make cards in class and mail them to the home",
+        "why": "The cards would make people smile, but your class would never meet them."
+       },
+       {
+        "text": "Play card games with the people there on Fridays",
+        "right": true
+       },
+       {
+        "text": "Raise money at school and give it to the home",
+        "why": "The money helps, but your class would not spend any time with the people who live there."
+       },
+       {
+        "text": "Collect warm socks and leave them at the front desk",
+        "why": "Socks are useful, but your class would only meet the person at the desk."
+       }
+      ],
+      "why": "Your class is in the room with the people it helps, talking and playing with them. The other plans are kind too, but they are indirect."
+     },
+     {
+      "kind": "one",
+      "ask": "Kofi wants to help children in the hospital, and he wants to start this week. He is only free late in the evening, when visitors can't go in. Which plan works for him?",
+      "choices": [
+       {
+        "text": "Make cards at home and mail them to the nurses",
+        "right": true
+       },
+       {
+        "text": "Read stories to the children in their rooms",
+        "why": "He would have to be there in person. Look at when Kofi is free."
+       },
+       {
+        "text": "Ask the hospital to let him visit at night",
+        "why": "Children need to sleep at night, and the hospital has already decided when people can visit."
+       },
+       {
+        "text": "Wait until summer, when he has free days",
+        "why": "Summer could work later, but Kofi wants to start this week."
+       }
+      ],
+      "why": "The nurses can give the cards to the children during the day. Indirect service is a good choice when you can't be there in person."
+     },
+     {
+      "kind": "one",
+      "ask": "Aylin asks 40 sports shops for used balls for a kids' club. Every shop gets the same two lines by email. Only one shop answers. What should she try next?",
+      "choices": [
+       {
+        "text": "Send the same two lines to 100 more shops",
+        "why": "She may get a few more answers, but most shops may ignore the same two lines again."
+       },
+       {
+        "text": "Stop asking, because shops don't want to help",
+        "why": "One shop did answer. Getting few answers at first is normal, even for good projects."
+       },
+       {
+        "text": "Send the same email to the same shops every day",
+        "why": "The shops already have this email. Getting it every day would only bother them."
+       },
+       {
+        "text": "Rewrite the email so it fits each shop she asks",
+        "right": true
+       }
+      ],
+      "why": "A shop is more likely to answer an email that is clearly meant for it. Aylin also learns what works, and that is a real skill."
+     }
+    ]
+   }
+  ]
+ },
+ "762": {
+  "sets": [
+   {
+    "after": "ization.Thisiswhatyouwanttodo!",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "You want to collect food for families in your town. A big food bank already does this well, and it needs more helpers. Your goal is to get food to as many families as possible. What should you do?",
+      "choices": [
+       {
+        "text": "Start the same kind of group with a new name",
+        "why": "Both groups might ask the same people for food. A new name doesn't bring more meals."
+       },
+       {
+        "text": "Start the same kind of group and work harder",
+        "why": "A small new group can't reach as many families as a big one, even if you work very hard."
+       },
+       {
+        "text": "Join the food bank as one of its helpers",
+        "right": true
+       },
+       {
+        "text": "Choose a problem that nobody works on yet",
+        "why": "Then these families get no food from you. Look at your goal and at what the food bank needs."
+       }
+      ],
+      "why": "The food bank already does this well, so your time there helps more families. You don't always have to start something new."
+     },
+     {
+      "kind": "one",
+      "ask": "Your school has a club where students help each other with math. The club has enough helpers. You also want to help students who find math hard, but in a new way. What could you start?",
+      "choices": [
+       {
+        "text": "A second club that does the same thing",
+        "why": "Students can already get that kind of help at school. Look for something they don't have yet."
+       },
+       {
+        "text": "Short math videos to watch at home",
+        "right": true
+       },
+       {
+        "text": "A math contest for the best students",
+        "why": "That is new, but those students already do well. Look at who you want to help."
+       },
+       {
+        "text": "Posters that say how good the club is",
+        "why": "Posters could bring students to the club, but they are not a new way to learn math."
+       }
+      ],
+      "why": "The goal is the same as the club's goal, but the way is new. Now students can also get help at home."
+     },
+     {
+      "kind": "all",
+      "ask": "A big group in Nadia's city already pays dentists to check people's teeth. Nadia cares about healthy teeth too, but she wants to help in a new way. Which two ideas fit?",
+      "choices": [
+       {
+        "text": "Teach young children a song about how to brush",
+        "right": true
+       },
+       {
+        "text": "Pay dentists to check people's teeth for free",
+        "why": "The big group already does this. Nadia wants to help in a new way."
+       },
+       {
+        "text": "Collect warm coats for families in winter",
+        "why": "This helps people, but it has nothing to do with teeth."
+       },
+       {
+        "text": "Make a picture guide on tooth care in three languages",
+        "right": true
+       }
+      ],
+      "why": "Both ideas work on the same problem as the big group, but in a different way. They add something new to what the big group does."
+     }
+    ]
+   },
+   {
+    "after": "elofexpertise(andthat’sokay!).",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Tomás wants to teach older people how to make video calls. He is good at teaching, but he doesn't like to advertise. Where should he offer his class?",
+      "choices": [
+       {
+        "text": "In a park, with posters to invite people",
+        "why": "People would have to see the posters and then come to the park. That takes a lot of advertising."
+       },
+       {
+        "text": "In a rented room in the center of the city",
+        "why": "Even a good room stays empty until people hear about the class and travel there."
+       },
+       {
+        "text": "In his family's garage, with an ad online",
+        "why": "He would have to write ads and ask strangers to come to his home."
+       },
+       {
+        "text": "In a home where many older people live",
+        "right": true
+       }
+      ],
+      "why": "The people he wants to teach are already there. He brings the class to them, so he doesn't have to find an audience first."
+     },
+     {
+      "kind": "one",
+      "ask": "Lin and three friends live in four different countries. They want to help the children in one shelter, a place for families who have no home. They can't travel. Which plan works for all four?",
+      "choices": [
+       {
+        "text": "Each one records stories and sends them online",
+        "right": true
+       },
+       {
+        "text": "They play with the children there on Saturdays",
+        "why": "All four would have to travel there every week, and they can't."
+       },
+       {
+        "text": "The one who lives closest goes, and the others wait",
+        "why": "Then only one of them helps. Look for something all four can do from home."
+       },
+       {
+        "text": "They wait until they all live in the same city",
+        "why": "That may take years. There is a way to help from four countries now."
+       }
+      ],
+      "why": "They can record and send stories from anywhere in the world. That's why indirect service is easier when people live far apart."
+     },
+     {
+      "kind": "one",
+      "ask": "Zainab is 13 and wants to help sick animals. She has no special training, and this is her first project. Which plan can she really do this year?",
+      "choices": [
+       {
+        "text": "Open a free clinic for pets on weekends",
+        "why": "A clinic needs animal doctors, a building and medicine. That is too much for a first project."
+       },
+       {
+        "text": "Give medicine to street cats that look sick",
+        "why": "The wrong medicine can hurt a cat. Only someone with training should do this."
+       },
+       {
+        "text": "Collect old towels for an animal clinic nearby",
+        "right": true
+       },
+       {
+        "text": "Build a home for every lost pet in her town",
+        "why": "That needs a building, workers and money every day. It is very big for a first project."
+       }
+      ],
+      "why": "People with training care for the animals, and Zainab helps them do it. A first project can be small and still be useful."
+     }
+    ]
+   }
+  ]
+ },
+ "763": {
+  "sets": [
+   {
+    "after": "otectyoursafetyandpeaceofmind.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "A shop owner gets two emails. Both ask for old paint for a kids' art club. One comes from an address with the club's name. The other comes from \"gamerking2014.\" Which one will the owner probably trust more?",
+      "choices": [
+       {
+        "text": "The first, because the club must have paid for it",
+        "why": "You can also make a free address with a club's name. Look at what the name tells the owner."
+       },
+       {
+        "text": "The second, because it sounds more friendly",
+        "why": "Anyone can use a name like that, and it says nothing about an art club."
+       },
+       {
+        "text": "Both the same, because they ask for the same thing",
+        "why": "They ask for the same paint, but the owner also sees who each email comes from."
+       },
+       {
+        "text": "The first, because it looks like a real group",
+        "right": true
+       }
+      ],
+      "why": "The owner can see right away which group is writing. An address with the group's name makes you look more official."
+     },
+     {
+      "kind": "one",
+      "ask": "Two friends start a group that fixes bikes for free. They have no money yet. Right now, they only need to send a few emails. Which email address should they use?",
+      "choices": [
+       {
+        "text": "A free one with the group's name in it",
+        "right": true
+       },
+       {
+        "text": "A paid one with extra tools for business",
+        "why": "The extra tools could help later. Look at how much money they have and what they need now."
+       },
+       {
+        "text": "The personal one that one friend already has",
+        "why": "It's free, but every stranger they write to would get that friend's personal address."
+       },
+       {
+        "text": "None, until they can pay for a good one",
+        "why": "They can write to people today. A good address doesn't have to cost money."
+       }
+      ],
+      "why": "It costs nothing, it shows the group's name, and it keeps their personal addresses private."
+     },
+     {
+      "kind": "one",
+      "ask": "Hana wrote to 30 companies from her personal email to ask for plants for a school garden. Now people she doesn't know write to her there every day, and she feels worried. What should she do?",
+      "choices": [
+       {
+        "text": "Make a new personal address and send it to them",
+        "why": "The same people would then have her new personal address too."
+       },
+       {
+        "text": "Write back to each person and ask them to stop",
+        "why": "That tells strangers that she reads their messages. She doesn't have to do this alone."
+       },
+       {
+        "text": "Use a group address from now on and tell an adult",
+        "right": true
+       },
+       {
+        "text": "Stop the garden project, so nobody writes to her",
+        "why": "The garden isn't the problem. Look at which address all these people have."
+       }
+      ],
+      "why": "A group address keeps her personal one private from now on. An adult can help with the messages she already got."
+     }
+    ]
+   }
+  ]
+ },
+ "764": {
+  "sets": [
+   {
+    "after": "urfontofchoiceintoyourproject!",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Your school's animal club has a website. At the top, the club's name is in a dark blue box. Which color makes the name easiest to read?",
+      "choices": [
+       {
+        "text": "Black",
+        "why": "Black and dark blue are both dark, so the name would be hard to see."
+       },
+       {
+        "text": "White",
+        "right": true
+       },
+       {
+        "text": "Dark purple",
+        "why": "Purple and blue can look nice together, but both are dark here."
+       },
+       {
+        "text": "Dark green",
+        "why": "Green fits an animal club, but dark letters are hard to see in a dark box."
+       }
+      ],
+      "why": "White letters are easy to see on a dark color. That's why a dark accent color works well for a box like this."
+     },
+     {
+      "kind": "all",
+      "ask": "Your friend's page for a book club has nine bright colors and six fonts. A font is a style of letters. The text is big, but visitors still say that the page is hard to read. Which two changes will help?",
+      "choices": [
+       {
+        "text": "Use one font for the whole page",
+        "right": true
+       },
+       {
+        "text": "Make all of the text even bigger",
+        "why": "The text is already big. Look at what else visitors see on the page."
+       },
+       {
+        "text": "Choose three colors that look good together",
+        "right": true
+       },
+       {
+        "text": "Add more photos of books",
+        "why": "Photos would put even more colors on a page that already has nine."
+       }
+      ],
+      "why": "With one font and three colors, the page looks calm. Readers see the words first, not the decoration."
+     },
+     {
+      "kind": "one",
+      "ask": "Omar needs a website for his running club by Sunday. It has to be free, and he has never written code. What should he do?",
+      "choices": [
+       {
+        "text": "Learn to code and write every page himself",
+        "why": "Coding is a great skill, but it takes time to learn. He only has until Sunday."
+       },
+       {
+        "text": "Pay someone who builds websites for clubs",
+        "why": "That could look great, but his website has to be free."
+       },
+       {
+        "text": "Wait until a friend learns to build websites",
+        "why": "Sunday is close, and his friend may need months to learn."
+       },
+       {
+        "text": "Use a free website tool that is easy to learn",
+        "right": true
+       }
+      ],
+      "why": "With a tool like this, he can build a page without code and without money. He can always make a bigger site later."
+     }
+    ]
+   }
+  ]
+ },
+ "765": {
+  "sets": [
+   {
+    "after": "opportunitytofeaturethatcolor!",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "You are on the Home page of a group that gives free music lessons. You want to know who started the group and why. Which page should you open next?",
+      "choices": [
+       {
+        "text": "Join Us",
+        "why": "That page tells you how to become a helper. It isn't about how the group began."
+       },
+       {
+        "text": "News",
+        "why": "News is about what happens now. You want to know about the beginning."
+       },
+       {
+        "text": "About Us",
+        "right": true
+       },
+       {
+        "text": "Our Concerts",
+        "why": "That page is about the concerts. You want to know about the people who lead the group."
+       }
+      ],
+      "why": "\"About Us\" is where a group tells its story and shows who leads it."
+     },
+     {
+      "kind": "one",
+      "ask": "Last month, 200 students read the \"Join Us\" page of your drama club, but nobody joined. The page tells them why the club is fun, and then the text ends. What should you add first?",
+      "choices": [
+       {
+        "text": "A link to a form where they can join",
+        "right": true
+       },
+       {
+        "text": "More reasons why the club is fun",
+        "why": "200 students have already read your reasons. Look at what they can do when they finish reading."
+       },
+       {
+        "text": "Photos of the club on stage",
+        "why": "Photos are nice on this page, but students still wouldn't know how to join."
+       },
+       {
+        "text": "A list of the club's awards",
+        "why": "Awards fit better on \"About Us.\" They don't tell anyone how to join."
+       }
+      ],
+      "why": "Students who like the page need a way to say yes. A form or an email address gives them one."
+     },
+     {
+      "kind": "one",
+      "ask": "Farid's website has five pages. His group's email address is only on the Home page. A visitor on the page about river trash wants to write to the group and can't find the address. How can Farid make the address easy to find for every visitor?",
+      "choices": [
+       {
+        "text": "Make the address bigger on the Home page",
+        "why": "The visitor isn't on the Home page. Bigger letters there won't help on the other pages."
+       },
+       {
+        "text": "Put the address at the bottom of every page",
+        "right": true
+       },
+       {
+        "text": "Add the address to the page about river trash",
+        "why": "That helps this visitor, but the other three pages would still have the same problem."
+       },
+       {
+        "text": "Ask all visitors to start on the Home page",
+        "why": "Many people open a different page first, for example from a link or a search."
+       }
+      ],
+      "why": "The part at the bottom is called a footer. You make it once, and then visitors can find your address on any page."
+     }
+    ]
+   }
+  ]
+ },
+ "770": {
+  "sets": [
+   {
+    "after": "p“youthnonprofitfounderstech”.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "You want to start a coding club for kids in your town. You need good advice from someone who is likely to answer. Who should you write to first?",
+      "choices": [
+       {
+        "text": "The boss of the biggest computer company",
+        "why": "This person probably gets thousands of messages, so an answer isn't likely."
+       },
+       {
+        "text": "A famous game maker with millions of fans",
+        "why": "Game makers know a lot, but a famous one can't answer all of those fans."
+       },
+       {
+        "text": "A friend who loves games but has never taught",
+        "why": "Your friend will answer, but can't tell you how to lead a club for kids."
+       },
+       {
+        "text": "A teacher who leads a computer club nearby",
+        "right": true
+       }
+      ],
+      "why": "The teacher has done something very close to your idea and is easier to reach. It helps to start small when you look for a mentor."
+     },
+     {
+      "kind": "one",
+      "ask": "Yusuf wants to collect old musical instruments for schools. He says, \"I'll ask for advice in a year, when I know more.\" Why is it better to ask now?",
+      "choices": [
+       {
+        "text": "He can learn from mistakes that others made",
+        "right": true
+       },
+       {
+        "text": "He needs a mentor's permission to begin",
+        "why": "Nobody has to give him permission. He can begin with or without a mentor."
+       },
+       {
+        "text": "Mentors only talk to people who are new",
+        "why": "Mentors also help people later. Think about what could happen to Yusuf in that year."
+       },
+       {
+        "text": "A mentor will do the hard work for him",
+        "why": "A mentor gives advice. Yusuf still does the work himself."
+       }
+      ],
+      "why": "If he asks now, he can avoid problems that other people had. In a year, he may have made the same mistakes already."
+     },
+     {
+      "kind": "one",
+      "ask": "You want to ask a nurse for advice about your health project. A website you don't know shows one email address for her. The hospital's own website shows a different one. What should you do?",
+      "choices": [
+       {
+        "text": "Write to the address on the unknown website",
+        "why": "Anyone can put a fake address on a website. You don't know who would read your email."
+       },
+       {
+        "text": "Write to both and add your phone number",
+        "why": "If one address is fake, a stranger would have your phone number."
+       },
+       {
+        "text": "Write to the address on the hospital's website",
+        "right": true
+       },
+       {
+        "text": "Guess a third address from the nurse's name",
+        "why": "A guess may reach nobody, or a person you don't know."
+       }
+      ],
+      "why": "The hospital knows how to reach its own nurses. Always check that an address is real before you write."
+     }
+    ]
+   }
+  ]
+ },
+ "771": {
+  "sets": [
+   {
+    "after": "ou’llbedoingalotofinthefuture.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "You want advice from a photographer in your town. You have never met. Which question is best for your first email?",
+      "choices": [
+       {
+        "text": "Can you teach me everything about photos?",
+        "why": "That is too big to answer in one email. A busy person needs a smaller question."
+       },
+       {
+        "text": "What do you wish you knew when you started?",
+        "right": true
+       },
+       {
+        "text": "How much money did you earn last month?",
+        "why": "That's private, and it isn't polite to ask someone you have never met."
+       },
+       {
+        "text": "Can I call you tonight and talk for an hour?",
+        "why": "An hour is a lot to ask from someone who doesn't know you yet."
+       }
+      ],
+      "why": "It is friendly, and the photographer can answer it in a few lines. The answer can also help you avoid mistakes."
+     },
+     {
+      "kind": "order",
+      "ask": "Diego writes his first email to an art teacher he has never met. Put his sentences in order.",
+      "choices": [
+       {
+        "text": "What do you wish you knew before your first class?",
+        "place": 3
+       },
+       {
+        "text": "My name is Diego, and I lead the art club at my school.",
+        "place": 1
+       },
+       {
+        "text": "Thank you for your time. I hope to hear from you.",
+        "place": 4
+       },
+       {
+        "text": "I'm writing to you because I want to start an art class for kids.",
+        "place": 2
+       }
+      ],
+      "hint": "The teacher doesn't know Diego, so he first says who he is. Then he says why he writes, asks his question and ends with thanks.",
+      "why": "The teacher learns who Diego is and what he wants to do before she reads his question. A thank you at the end is polite."
+     },
+     {
+      "kind": "all",
+      "ask": "Amara writes to a shop she has never been to: \"We need $50 for our event. Please answer soon. Thank you, Amara.\" Which two things should she add?",
+      "choices": [
+       {
+        "text": "Who she is and what her group does",
+        "right": true
+       },
+       {
+        "text": "Her home address and her phone number",
+        "why": "These are private. A shop she doesn't know doesn't need them to answer."
+       },
+       {
+        "text": "A line that says she needs the money today",
+        "why": "It isn't polite to hurry a stranger, and the shop still wouldn't know what the money is for."
+       },
+       {
+        "text": "What the event is and why she asks this shop",
+        "right": true
+       }
+      ],
+      "why": "The shop doesn't know Amara. It needs to know who is asking and why before it can say yes."
+     }
+    ]
+   }
+  ]
+ },
+ "772": {
+  "sets": [
+   {
+    "after": "ackFoundationisanoptionforyou.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Your school's chess club wants to collect money for a trip. It has no bank account, and opening one takes many weeks. The parents' group says the club can use its account. In return, the parents' group keeps a small part of the money. Why might the club say yes?",
+      "choices": [
+       {
+        "text": "The club will keep all the money it collects",
+        "why": "Read the offer again. The parents' group keeps a small part."
+       },
+       {
+        "text": "The club won't need any adults after that",
+        "why": "The parents' group is made of adults, and they would still take care of the money."
+       },
+       {
+        "text": "The club will be in charge of the parents' group",
+        "why": "The club would only use the group's bank account. It wouldn't make decisions for the group."
+       },
+       {
+        "text": "The club can start to collect money sooner",
+        "right": true
+       }
+      ],
+      "why": "The parents' group already has an account, so the club doesn't have to open one. A sponsor helps a small nonprofit in the same way."
+     },
+     {
+      "kind": "one",
+      "ask": "A big nonprofit is your group's sponsor. Your group can use its bank account, and the sponsor keeps $7 of every $100 you collect. You collect $200. How many dollars are left for your group?",
+      "choices": [
+       {
+        "text": "$186",
+        "right": true
+       },
+       {
+        "text": "$193",
+        "why": "That takes away $7 only once. Look at how many times $100 fits into $200."
+       },
+       {
+        "text": "$200",
+        "why": "That's all the money you collected. The sponsor keeps a part of it."
+       },
+       {
+        "text": "$14",
+        "why": "That's the part the sponsor keeps. Your group gets the rest."
+       }
+      ],
+      "why": "The sponsor keeps $7 two times, which is $14. That leaves $186 for your group, so plan with $186 and not with $200."
+     },
+     {
+      "kind": "one",
+      "ask": "Ji-woo lives in South Korea. She and her father find a nonprofit in the United States that could be the sponsor of her group. What should they check before they sign?",
+      "choices": [
+       {
+        "text": "If the sponsor has many followers online",
+        "why": "Followers show that people know the sponsor. They don't tell Ji-woo what she has to do at home."
+       },
+       {
+        "text": "If they can sign now and read the papers later",
+        "why": "After you sign, you have to do what the papers say. So you need to read them first."
+       },
+       {
+        "text": "If her own country has rules she must follow too",
+        "right": true
+       },
+       {
+        "text": "If the sponsor lets her skip the rules at home",
+        "why": "A sponsor in another country can't change the rules where Ji-woo lives."
+       }
+      ],
+      "why": "A group may have to register in its own country too. It's good to check this with an adult before you sign anything."
+     }
+    ]
+   }
+  ]
+ },
+ "774": {
+  "sets": [
+   {
+    "after": "dnowisanincredibletimetostart!",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "You made a website for your skate club with a free tool. The tool gives you a free web address. A shorter address costs $15 a year, and the club has no money yet. What should you do?",
+      "choices": [
+       {
+        "text": "Build the site again with code, so it's free",
+        "why": "That's a lot of work, and a site made with code usually needs an address you pay for."
+       },
+       {
+        "text": "Use the free address for now",
+        "right": true
+       },
+       {
+        "text": "Pay the $15 with your lunch money",
+        "why": "You need that money for lunch, and the club already has an address that works."
+       },
+       {
+        "text": "Wait to share the site until you have $15",
+        "why": "People could visit your site today. A longer address doesn't stop them."
+       }
+      ],
+      "why": "The free address works today, so people can find your club. You can buy a shorter one later if the club needs it."
+     },
+     {
+      "kind": "all",
+      "ask": "Your group's website is white and dark green. Now you want to make a logo, and you aren't great at drawing. Which two are good ways to start?",
+      "choices": [
+       {
+        "text": "Copy a famous company's logo and change the name",
+        "why": "That logo belongs to someone else. People would think of that company, not of your group."
+       },
+       {
+        "text": "Use the dark green from your website",
+        "right": true
+       },
+       {
+        "text": "Take the first picture that an AI tool makes",
+        "why": "People often notice AI pictures. A first try may also not fit your group or your website."
+       },
+       {
+        "text": "Begin with a ready-made design in a design tool",
+        "right": true
+       }
+      ],
+      "why": "The green makes the logo fit your website. A design tool gives you a good start, even if you don't draw."
+     },
+     {
+      "kind": "one",
+      "ask": "Elif's group needs a logo now, and flyers and posts every month. Her classmate Noor makes great posters for school concerts and wants to help. What is the best plan?",
+      "choices": [
+       {
+        "text": "Ask Noor to join the team as its designer",
+        "right": true
+       },
+       {
+        "text": "Ask Noor for one logo and nothing more",
+        "why": "Then the logo is done, but someone still has to make flyers and posts every month."
+       },
+       {
+        "text": "Learn to draw and do all of it alone",
+        "why": "Learning is great, but Elif would have a lot of work, and Noor wants to help."
+       },
+       {
+        "text": "Wait until five more people want to join",
+        "why": "A team can grow slowly. Someone who wants to help is already there."
+       }
+      ],
+      "why": "Noor is good at this and wants to do it. One person with a clear job is a great way to start a team."
+     }
+    ]
+   }
+  ]
+ },
+ "775": {
+  "sets": [
+   {
+    "after": "breakinganyofInstagram’srules!",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Your school club is called Warm Bread Club. Your teacher opens an Instagram account for it. Which username is best?",
+      "choices": [
+       {
+        "text": "bestbakers2027",
+        "why": "It sounds fun, but people who search for your club's name won't find it."
+       },
+       {
+        "text": "wbc_9931",
+        "why": "Only people in the club would know what these letters and numbers mean."
+       },
+       {
+        "text": "warmbreadclub",
+        "right": true
+       },
+       {
+        "text": "ilovecookies",
+        "why": "Anyone who likes cookies could use this name. It doesn't say which club it is."
+       }
+      ],
+      "why": "It is the same as the club's name, so people can find the account and know that it's you."
+     },
+     {
+      "kind": "one",
+      "ask": "A group fixes old bikes and gives them to kids. It wants a short text at the top of its social media profile. Which text is best?",
+      "choices": [
+       {
+        "text": "Welcome to our page! We hope you have a great day!",
+        "why": "It's friendly, but visitors still don't know what the group does."
+       },
+       {
+        "text": "Bikes. Kids. Love. Hope. Always.",
+        "why": "It's short, but it could mean many things. Visitors can't tell if the group sells bikes or races them."
+       },
+       {
+        "text": "Three years ago, two friends found a red bike in a garden.",
+        "why": "That's a nice start for a story, but visitors would have to read a lot more to learn what the group does."
+       },
+       {
+        "text": "We fix old bikes and give them to kids for free.",
+        "right": true
+       }
+      ],
+      "why": "In one short sentence, visitors learn what the group does and who it helps."
+     },
+     {
+      "kind": "one",
+      "ask": "Your choir uses an app that shows only one link on each profile. The choir wants to share three links: its website, a form to join and a map to the next concert. What should it do?",
+      "choices": [
+       {
+        "text": "Link to one page that lists all three",
+        "right": true
+       },
+       {
+        "text": "Open three accounts, one for each link",
+        "why": "People would have to find and follow three accounts to learn about one choir."
+       },
+       {
+        "text": "Show a different link every day",
+        "why": "On most days, visitors would not find the link they need."
+       },
+       {
+        "text": "Show the map and forget the other two",
+        "why": "Then new singers wouldn't find the form to join."
+       }
+      ],
+      "why": "Visitors tap one link and then choose what they need. All three links are always there."
+     }
+    ]
+   },
+   {
+    "after": "thotheryouthnonprofitfounders!",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Your hiking group makes its first post with three pictures. The first shows the group's name. The second says what the group does. What should the third one show?",
+      "choices": [
+       {
+        "text": "The group's name again, in bigger letters",
+        "why": "People already know the name from the first picture. Think about what they want to know next."
+       },
+       {
+        "text": "How people can join or help the group",
+        "right": true
+       },
+       {
+        "text": "A funny animal, to get more likes",
+        "why": "It may get likes, but it doesn't help anyone who wants to come on a hike."
+       },
+       {
+        "text": "The phone number of each member",
+        "why": "Phone numbers are private. Anyone on the internet could see them."
+       }
+      ],
+      "why": "Someone who likes the first two pictures wants to know what to do next. The last picture tells them."
+     },
+     {
+      "kind": "one",
+      "ask": "Ravi's group cleans beaches. Its first post is a beautiful sunset with the word \"Hello!\" Many people see the post, but almost nobody follows the group. What is the main problem?",
+      "choices": [
+       {
+        "text": "The photo isn't beautiful enough",
+        "why": "The photo is beautiful. Look at what it tells people about the group."
+       },
+       {
+        "text": "The colors are not the same as on its website",
+        "why": "Posts can have their own colors. Most people who see the post don't know the website."
+       },
+       {
+        "text": "The group is still too small to post",
+        "why": "Every group starts small. A post is one way for people to learn about it."
+       },
+       {
+        "text": "The post doesn't say what the group does",
+        "right": true
+       }
+      ],
+      "why": "People only see a sunset, so they have no reason to follow. A first post should tell them what the group does."
+     },
+     {
+      "kind": "one",
+      "ask": "Your youth art group has a new account with 4 followers. You want to reach people who care about the same things. What is a good way to start?",
+      "choices": [
+       {
+        "text": "Pay a website that promises 1,000 followers",
+        "why": "Paid followers are often not real people, so they don't care about art or your group."
+       },
+       {
+        "text": "Follow 500 accounts of any kind in one day",
+        "why": "Most of them would have nothing to do with art. Look at who you want to reach."
+       },
+       {
+        "text": "Follow other youth art groups and comment kindly",
+        "right": true
+       },
+       {
+        "text": "Post nothing until you have 100 followers",
+        "why": "People need something to look at before they decide to follow you."
+       }
+      ],
+      "why": "They like the same things as you, so they may follow you too. You can also learn from each other."
+     }
+    ]
+   }
+  ]
+ },
+ "776": {
+  "sets": [
+   {
+    "after": "tsthoroughlybeforesigningthem.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "You want to teach kids how to speak in front of a group. This is your first event. Where should you ask first?",
+      "choices": [
+       {
+        "text": "At your own school, to teach younger students",
+        "right": true
+       },
+       {
+        "text": "At a company, to teach in the lunch break",
+        "why": "The people there are adults. Look at who you want to teach."
+       },
+       {
+        "text": "At a busy market, to teach on Saturday",
+        "why": "Many people walk by, but most of them didn't come to learn."
+       },
+       {
+        "text": "At a big school in another country",
+        "why": "There are many kids there, but it's very hard to get there for a first event."
+       }
+      ],
+      "why": "Your school already knows you, and the kids are already there. That makes it an easy place to start."
+     },
+     {
+      "kind": "all",
+      "ask": "Next week, you will teach a class of six-year-olds about the planets, and you want to bring a snack. Which two things should you do before that day?",
+      "choices": [
+       {
+        "text": "Ask the teacher if any child has a food allergy",
+        "right": true
+       },
+       {
+        "text": "Write a long talk with no games or pictures",
+        "why": "That could work for adults. Six-year-olds learn better with short parts, pictures and games."
+       },
+       {
+        "text": "Show the teacher your pictures and your plan",
+        "right": true
+       },
+       {
+        "text": "Make cards with your phone number for the kids",
+        "why": "Your phone number is private. The teacher can write to your group's email address."
+       }
+      ],
+      "why": "The snack has to be safe for every child, and the school has to agree to what you teach."
+     },
+     {
+      "kind": "one",
+      "ask": "You teach a free dance class for kids. Someone you don't know writes on the group's page, \"My son loved it! What is your phone number? I have a question.\" What should you do?",
+      "choices": [
+       {
+        "text": "Send your number, because the message is kind",
+        "why": "Anyone can write a kind message. You still don't know who this person is."
+       },
+       {
+        "text": "Ask for their number and call them yourself",
+        "why": "When you call, they can usually see your number."
+       },
+       {
+        "text": "Send your number, but ask them to keep it secret",
+        "why": "After you send it, you can't control who sees it."
+       },
+       {
+        "text": "Give the group's email address and tell an adult",
+        "right": true
+       }
+      ],
+      "why": "They can still ask their question, and your own number stays private. An adult who helps your group can help you answer."
+     }
+    ]
+   },
+   {
+    "after": ",you’lllikelyonlygoupfromhere.",
+    "questions": [
+     {
+      "kind": "order",
+      "ask": "You want to teach a free class on drawing comics at a library. Put the steps in order.",
+      "choices": [
+       {
+        "text": "Practice with friends after one library says yes",
+        "place": 3
+       },
+       {
+        "text": "Choose which age group the class is for",
+        "place": 1
+       },
+       {
+        "text": "Teach the class at that library",
+        "place": 4
+       },
+       {
+        "text": "Ask the libraries near you if they want the class",
+        "place": 2
+       }
+      ],
+      "hint": "A library will want to know who the class is for. Practice when you know where you will teach, and before the real day.",
+      "why": "You choose who it's for, then you ask, then you practice. On the real day, you are ready."
+     },
+     {
+      "kind": "one",
+      "ask": "You ask one library if you can hold a free chess day for teens. Two weeks later, you still have no answer. What should you do?",
+      "choices": [
+       {
+        "text": "Keep waiting, because they will answer one day",
+        "why": "Maybe, but many libraries never answer. You could wait for months."
+       },
+       {
+        "text": "Choose a new idea, because this one is bad",
+        "why": "No answer doesn't mean that the idea is bad. The library may just be busy."
+       },
+       {
+        "text": "Ask the other libraries in your area too",
+        "right": true
+       },
+       {
+        "text": "Go there on a busy day and just start",
+        "why": "The library has to agree first. Without a yes, you may have no room and no tables."
+       }
+      ],
+      "why": "Many libraries don't answer every email. The more libraries you ask, the better your chance of a yes."
+     },
+     {
+      "kind": "one",
+      "ask": "Chidi hoped that 20 people would come to his first free writing class. Only three came. All three asked when the next class is. What should he do now?",
+      "choices": [
+       {
+        "text": "Stop, because three people are too few",
+        "why": "Three people came, and they want more. Look at what they asked him."
+       },
+       {
+        "text": "Plan the next class, because this is a good start",
+        "right": true
+       },
+       {
+        "text": "Post online that 20 people came to the class",
+        "why": "That isn't true. People would stop trusting him if they learned that."
+       },
+       {
+        "text": "Wait until 20 people promise to come",
+        "why": "That could take a long time, and the three people who liked it may not wait."
+       }
+      ],
+      "why": "Most first events are small. People who want to come again show that the class was good."
+     }
+    ]
+   }
+  ]
+ },
+ "778": {
+  "sets": [
+   {
+    "after": "sIdiscussedwiththemphysically.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "A conference is a big meeting for people who care about the same topic. You live in Lisbon and want to go to one about oceans. What should you type into a search engine?",
+      "choices": [
+       {
+        "text": "ocean conference Lisbon",
+        "right": true
+       },
+       {
+        "text": "ocean",
+        "why": "You would get millions of pages about fish, water and maps. Say what kind of event you want."
+       },
+       {
+        "text": "conferences",
+        "why": "You would get meetings about every topic, in every city."
+       },
+       {
+        "text": "things to do in Lisbon",
+        "why": "You would get museums and restaurants. Say what topic you want."
+       }
+      ],
+      "why": "These words say the topic, the kind of event and the place. Exact words give you better results."
+     },
+     {
+      "kind": "one",
+      "ask": "At your school's job day, you talk to an engineer about a summer course for teens. She gives you her work email. You want to know more about the course. What should you put in your email?",
+      "choices": [
+       {
+        "text": "Only \"Hi! Do you remember me?\"",
+        "why": "She probably met many students that day. This doesn't tell her who you are or what you want."
+       },
+       {
+        "text": "Five pages about your life and your dreams",
+        "why": "She may not have time for five pages. Your question would also be hard to find."
+       },
+       {
+        "text": "A question about a job at her company",
+        "why": "That could be a good question another day. Look at what the two of you talked about."
+       },
+       {
+        "text": "Where you met and a question about the course",
+        "right": true
+       }
+      ],
+      "why": "This helps her remember your talk, and your question is easy to answer. A good follow-up email is short."
+     },
+     {
+      "kind": "one",
+      "ask": "Tariq met 12 helpful people at a conference last month. Their email addresses are still on a paper in his bag. He says, \"That day didn't help me at all.\" What should he do now?",
+      "choices": [
+       {
+        "text": "Go to a bigger conference next time",
+        "why": "He would meet more people, but the same thing could happen again."
+       },
+       {
+        "text": "Write a short email to each person he met",
+        "right": true
+       },
+       {
+        "text": "Collect more email addresses next month",
+        "why": "He already has 12 and hasn't used one of them yet."
+       },
+       {
+        "text": "Throw the paper away, because it is too late",
+        "why": "A month is not too long. People can still remember a good talk."
+       }
+      ],
+      "why": "Meeting people is only the first step. They can help him after he writes to them and they stay in contact."
+     }
+    ]
+   },
+   {
+    "after": "gwithprofessionalsinyourfield.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "A big group has great reading games for kids, but only in English. Many kids in your town speak Spanish, and so do you and your friends. What could you offer the big group?",
+      "choices": [
+       {
+        "text": "To make new reading games in English",
+        "why": "The big group already has great games in English. Look at what it doesn't have."
+       },
+       {
+        "text": "To sell its games to families in your town",
+        "why": "The games would still be hard to understand for kids who speak Spanish."
+       },
+       {
+        "text": "To help translate its games into Spanish",
+        "right": true
+       },
+       {
+        "text": "To copy its games and add your own name",
+        "why": "The games belong to the big group, so this isn't honest. The games would also still be in English."
+       }
+      ],
+      "why": "You offer something the big group doesn't have yet. More kids can play, and both groups worked on it together."
+     },
+     {
+      "kind": "one",
+      "ask": "A preschool invites you to teach a class of five-year-olds about clean water. You have 15 minutes. What should you do?",
+      "choices": [
+       {
+        "text": "Read to them from a science book for adults",
+        "why": "The words would be too hard, and the children would soon stop listening."
+       },
+       {
+        "text": "Give them a page of questions to answer",
+        "why": "Most five-year-olds can't read or write well yet."
+       },
+       {
+        "text": "Show them news videos about sick people",
+        "why": "That could scare young children. They can learn about water in a happier way."
+       },
+       {
+        "text": "Play a picture game about clean and dirty water",
+        "right": true
+       }
+      ],
+      "why": "Young children learn by playing. A short game with pictures fits their age and your 15 minutes."
+     },
+     {
+      "kind": "one",
+      "ask": "Your school club asks a large animal group to work together. It answers, \"Thank you, but we can't do that this year.\" What is a good next step?",
+      "choices": [
+       {
+        "text": "Write back and say that they are wrong",
+        "why": "They may have good reasons. If you stay polite, you can ask again next year."
+       },
+       {
+        "text": "Thank them and ask other animal groups",
+        "right": true
+       },
+       {
+        "text": "Put their logo on your posters anyway",
+        "why": "The logo would tell people that you work together, and that isn't true."
+       },
+       {
+        "text": "Decide that your club will always work alone",
+        "why": "That was one answer from one group. Others may say yes."
+       }
+      ],
+      "why": "Not every group you ask will say yes, so it helps to ask many. Being polite also means you can write to this one again."
+     }
+    ]
+   }
+  ]
+ },
+ "780": {
+  "sets": [
+   {
+    "after": "tedyourfollowersareinyourlife.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Your team needs $300 for new balls. Your coach makes a page online where people can give money. After two weeks, the page has only $5. What is the most likely reason?",
+      "choices": [
+       {
+        "text": "Nobody gives money online",
+        "why": "Many people do. Someone even gave your team $5."
+       },
+       {
+        "text": "$300 is too little to ask for",
+        "why": "Asking for more wouldn't help people find the page."
+       },
+       {
+        "text": "Very few people have seen the page",
+        "right": true
+       },
+       {
+        "text": "It was too easy to make the page",
+        "why": "People who give money don't see how long it took to make. Think about how they would find it."
+       }
+      ],
+      "why": "Thousands of other pages ask for money too. Making a page is easy, but you still have to tell people about it."
+     },
+     {
+      "kind": "one",
+      "ask": "Your class and your teacher want to sell handmade bracelets at the Saturday market. Nobody has talked to the market yet. What should you do first?",
+      "choices": [
+       {
+        "text": "Ask the market if you can sell there",
+        "right": true
+       },
+       {
+        "text": "Make 300 bracelets, so you have enough",
+        "why": "If the market says no, you would have 300 bracelets and no place to sell them."
+       },
+       {
+        "text": "Print posters with the day and the place",
+        "why": "You don't know yet if you can be there, so the posters could be wrong."
+       },
+       {
+        "text": "Decide how to spend the money you earn",
+        "why": "It's fun to plan this, but you can't earn money until you have a place to sell."
+       }
+      ],
+      "why": "You may need a permit, and the market may have no table left. When you know that you can sell there, you can plan the rest."
+     },
+     {
+      "kind": "one",
+      "ask": "Your band needs $80 for a show next week. The next market is in two months. Your music teacher can make an online page today where people can give money, and 400 people follow the band. What is the best way to get the money in time?",
+      "choices": [
+       {
+        "text": "Sell things at the next market",
+        "why": "The market is in two months, and the band needs the money next week."
+       },
+       {
+        "text": "Ask strangers in the street for money",
+        "why": "Strangers don't know the band, and this isn't a safe way to ask. Look at who already likes your music."
+       },
+       {
+        "text": "Wait and hope that someone offers it",
+        "why": "Most people don't know that the band needs $80. Someone has to ask."
+       },
+       {
+        "text": "Send your followers the link to that page",
+        "right": true
+       }
+      ],
+      "why": "The page can be ready today, an adult takes care of the money, and your followers already like the band."
+     }
+    ]
+   },
+   {
+    "after": "upwithaplanandbeginactingonit.",
+    "questions": [
+     {
+      "kind": "all",
+      "ask": "Your group plans a soccer tournament to raise money for the library. Which three things do you need to arrange before that day?",
+      "choices": [
+       {
+        "text": "A field where the teams can play",
+        "right": true
+       },
+       {
+        "text": "A grant from a big organization",
+        "why": "A grant is a different way to raise money. You can hold a tournament without one."
+       },
+       {
+        "text": "A way to tell teams about it",
+        "right": true
+       },
+       {
+        "text": "Food and water for the people who come",
+        "right": true
+       }
+      ],
+      "why": "You need a place, people who know about it, and something to eat and drink. Write it all in one document, so you don't forget anything."
+     },
+     {
+      "kind": "one",
+      "ask": "Your team wants to hold a game night. The room costs $200, and you must pay before you sell one ticket. What is the biggest risk?",
+      "choices": [
+       {
+        "text": "So many people come that the room is full",
+        "why": "Then the tickets would pay for the room. You could also stop selling tickets."
+       },
+       {
+        "text": "Too few people come, and you lose money",
+        "right": true
+       },
+       {
+        "text": "You have to spend a few evenings on the plan",
+        "why": "You know this will happen, so you can prepare for it. Look at the $200."
+       },
+       {
+        "text": "Another group holds a game night next year",
+        "why": "That's a year away, and it doesn't change what happens to your $200."
+       }
+      ],
+      "why": "You pay the $200 first and only get it back if enough people buy tickets. So ask first if your team can afford to lose it."
+     },
+     {
+      "kind": "one",
+      "ask": "Your school gives $100 to one student project. The form asks, \"What has your group done so far?\" Which answer is best?",
+      "choices": [
+       {
+        "text": "We will help 5,000 people next year.",
+        "why": "That is a plan. The form asks about what you have already done."
+       },
+       {
+        "text": "We need the money more than the others.",
+        "why": "You can't know what others need, and this doesn't say what your group has done."
+       },
+       {
+        "text": "We held two art days for 30 children.",
+        "right": true
+       },
+       {
+        "text": "We have big dreams and a beautiful logo.",
+        "why": "Dreams and a logo are nice, but they don't show that you helped anyone."
+       }
+      ],
+      "why": "It names something real that you did, with numbers. That's why it helps to hold a first event before you ask for a grant."
+     }
+    ]
+   }
+  ]
+ },
+ "784": {
+  "sets": [
+   {
+    "after": "ollowing)andphysicalcommunity.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Your table tennis club plans a free game day in your town. Your coach can write about it in one online group. Which group is the best choice?",
+      "choices": [
+       {
+        "text": "The biggest group that your coach can find",
+        "why": "Most people in a very big group may live far away or not like table tennis."
+       },
+       {
+        "text": "Table tennis players from all over the world",
+        "why": "They love the sport, but most of them can't come to your town for one day."
+       },
+       {
+        "text": "People in your town who buy and sell cars",
+        "why": "They live close, but they joined this group to talk about cars."
+       },
+       {
+        "text": "Table tennis players who live in your town",
+        "right": true
+       }
+      ],
+      "why": "They like the sport, and they live close enough to come. A small group with the right people can work better than a big one."
+     },
+     {
+      "kind": "one",
+      "ask": "Bao helps older people use their phones. Once a week, he and his mother look at a website with news from their neighborhood. What should they search for to find more people he can help?",
+      "choices": [
+       {
+        "text": "Local events for older people",
+        "right": true
+       },
+       {
+        "text": "Phones that are for sale",
+        "why": "He already knows about phones. Look at who he wants to meet."
+       },
+       {
+        "text": "Pets that are lost nearby",
+        "why": "Finding a pet is kind, but it doesn't help him meet older people who need help with a phone."
+       },
+       {
+        "text": "Phone news from other countries",
+        "why": "He wants to meet people who live close to him."
+       }
+      ],
+      "why": "The people Bao wants to help will be at these events. He can go with his mother, meet them and offer his help."
+     },
+     {
+      "kind": "one",
+      "ask": "Your group collects books for kids. Another student group does this too and has a lot of books. You want its advice, but you have never talked. Which first message is best?",
+      "choices": [
+       {
+        "text": "Please follow us and share our page today.",
+        "why": "This asks for a favor and not for advice. They don't even know you yet."
+       },
+       {
+        "text": "Your photos are great! How do you find so many books?",
+        "right": true
+       },
+       {
+        "text": "We collect books too. You should do it the way we do.",
+        "why": "You want their advice, but this message gives them yours."
+       },
+       {
+        "text": "Hi! Are you there? Please answer us soon.",
+        "why": "They can't see who you are or what you want."
+       }
+      ],
+      "why": "It starts with something kind and asks one clear question. Most people like to talk about what they do well."
+     }
+    ]
+   },
+   {
+    "after": "bothonlineandphysicalchannels.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Your group collects paint and paper for kids. At the library, you see a flyer for a free art class for kids. What is a good idea?",
+      "choices": [
+       {
+        "text": "Put your own flyer on top of it",
+        "why": "Then nobody would see the class, and its teacher might not want to work with you."
+       },
+       {
+        "text": "Start the same class on the same day",
+        "why": "Then both classes would need the same kids. Think about what your group already has."
+       },
+       {
+        "text": "Ask the class if you can work together",
+        "right": true
+       },
+       {
+        "text": "Walk past, because you can't draw well",
+        "why": "You don't have to draw to help this class. Think about what your group collects."
+       }
+      ],
+      "why": "An art class uses paint and paper, and your group has both. Flyers show you who else helps the same people."
+     },
+     {
+      "kind": "one",
+      "ask": "Your group collects old eyeglasses for people who can't see well and can't buy new ones. At school, everyone has to give a short talk about a problem in the world. Which topic helps your group the most?",
+      "choices": [
+       {
+        "text": "A problem that you know very little about",
+        "why": "You could learn something new, but your class wouldn't hear about your group."
+       },
+       {
+        "text": "Your favorite singer and her new songs",
+        "why": "Your class may like it, but it isn't a problem in the world."
+       },
+       {
+        "text": "Why your group should win a prize",
+        "why": "That is about winning. Your class would not learn about the people who need eyeglasses."
+       },
+       {
+        "text": "People who can't buy eyeglasses, and how to help",
+        "right": true
+       }
+      ],
+      "why": "Your class learns about the problem and hears how to help. Some of them may have old eyeglasses at home."
+     },
+     {
+      "kind": "one",
+      "ask": "You teach kids to ride bikes on weekends. At a family party, your uncle's friend asks what you do in your free time. Which answer will he remember best?",
+      "choices": [
+       {
+        "text": "I teach kids to ride bikes. Last week, a girl rode without help!",
+        "right": true
+       },
+       {
+        "text": "I work in an organization that supports young people.",
+        "why": "It's true, but he still doesn't know what you really do. He would need simpler words."
+       },
+       {
+        "text": "I do many different things, and it depends on the week.",
+        "why": "He asked because he wants to know. This answer doesn't tell him about the bikes."
+       },
+       {
+        "text": "Not much. I help some kids a little, but it's boring.",
+        "why": "You help kids learn something new. This makes your work sound smaller than it is."
+       }
+      ],
+      "why": "It says what you do in simple words and adds one small story. People remember stories, and he may tell someone else."
+     }
+    ]
+   }
+  ]
+ },
+ "785": {
+  "sets": [
+   {
+    "after": "meantforsituationslikethisone!",
+    "questions": [
+     {
+      "kind": "all",
+      "ask": "You took a great photo of two children at your group's art day. You want to post it online. Which two things should you do first?",
+      "choices": [
+       {
+        "text": "Ask the children if they want to be in the post",
+        "right": true
+       },
+       {
+        "text": "Write their full names under the photo",
+        "why": "That tells strangers who the children are. It makes the post less safe."
+       },
+       {
+        "text": "Make sure the art day was open to everyone",
+        "why": "Even at an open event, people can say no to a photo of them online. Think about who should decide."
+       },
+       {
+        "text": "Ask their parents if you may post it",
+        "right": true
+       }
+      ],
+      "why": "It's the children's faces, so they and their parents decide. Tell them clearly where the photo will be."
+     },
+     {
+      "kind": "one",
+      "ask": "Your mother helps you with your group. A customer wants to buy 50 of your cards and asks for a phone number. Your mother says a number would be useful. Which number should you and your mother give?",
+      "choices": [
+       {
+        "text": "Your own number, because it's the fastest way",
+        "why": "If there is a problem later, this customer still has your personal number."
+       },
+       {
+        "text": "A number that you use only for the group",
+        "right": true
+       },
+       {
+        "text": "Your mother's own number, because she's an adult",
+        "why": "It's good that she helps, but her number is personal too."
+       },
+       {
+        "text": "A friend's number, because she likes to talk",
+        "why": "Her number is personal too, even if she says yes."
+       }
+      ],
+      "why": "Customers can call the group, and nobody has to share a personal number. If there is a problem, you can stop using it."
+     },
+     {
+      "kind": "one",
+      "ask": "Your group's official papers are in its online account. Someone you don't know writes, \"I can get your group $1,000. Just send me the papers.\" What should you do?",
+      "choices": [
+       {
+        "text": "Send one paper, to see if the person is honest",
+        "why": "Even one paper could help a stranger pretend to be your group."
+       },
+       {
+        "text": "Ask for the person's name, then send them",
+        "why": "Anyone can write any name. You still wouldn't know who it is."
+       },
+       {
+        "text": "Don't send any, and show the message to an adult",
+        "right": true
+       },
+       {
+        "text": "Send them fast, before another group gets the money",
+        "why": "The money is only a promise. Think about who would have your papers after that."
+       }
+      ],
+      "why": "With these papers, a stranger could pretend to be your group. Keep them private, and let an adult help you with the message."
+     }
+    ]
+   }
+  ]
+ }
+}

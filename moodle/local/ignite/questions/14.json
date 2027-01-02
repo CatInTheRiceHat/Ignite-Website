@@ -1,0 +1,1391 @@
+{
+ "174": {
+  "sets": [
+   {
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "A star is so far away that no person can ever go there. How can astronomers still learn about it?",
+      "choices": [
+       {
+        "text": "They wait until the star comes closer to Earth",
+        "why": "The star is much too far away for that. Look for something that already reaches us."
+       },
+       {
+        "text": "They study the light that comes from the star",
+        "right": true
+       },
+       {
+        "text": "They guess, because nobody can check the answer",
+        "why": "Astronomers don't just guess. Something from the star reaches Earth."
+       },
+       {
+        "text": "They study our Sun, because all stars are the same",
+        "why": "Stars can be very different. Look for something that comes from this star."
+       }
+      ],
+      "why": "Light travels through space and reaches our telescopes. It brings information about the star."
+     },
+     {
+      "kind": "one",
+      "ask": "You watch the same star for weeks. Every three nights, it gets dim and then bright again. You're sure about what you saw, but you don't know why it happens. What should you do next?",
+      "choices": [
+       {
+        "text": "Tell everyone that a planet is the reason",
+        "why": "That's one idea, and you have no evidence for it yet."
+       },
+       {
+        "text": "Stop watching, because you found the pattern",
+        "why": "A pattern tells you what happens. You still don't know why."
+       },
+       {
+        "text": "Choose the reason that sounds most exciting",
+        "why": "An exciting reason can still be wrong. How could you check it?"
+       },
+       {
+        "text": "List possible reasons and look for evidence",
+        "right": true
+       }
+      ],
+      "why": "You have an observation and a pattern. Now you need possible explanations, and evidence that shows which one fits best."
+     },
+     {
+      "kind": "order",
+      "ask": "The internet at home is sometimes slow. You want to know why. Astronomers work step by step, and you can do the same here. Put the steps in order.",
+      "choices": [
+       {
+        "text": "Write down the times for a week and see that it's always slow at 8 p.m.",
+        "place": 2
+       },
+       {
+        "text": "Watch no movies at 8 p.m. and see if the internet is faster",
+        "place": 4
+       },
+       {
+        "text": "Notice that the internet is slow tonight",
+        "place": 1
+       },
+       {
+        "text": "Ask, \"Is it slow because we watch movies online at 8 p.m.?\"",
+        "place": 3
+       }
+      ],
+      "hint": "First you notice something, then you look for a pattern. The pattern gives you a question, and the question tells you what to test.",
+      "why": "You observe, find a pattern, ask a question and test an idea. Astronomers work in the same order with stars."
+     }
+    ]
+   }
+  ]
+ },
+ "176": {
+  "sets": [
+   {
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "You come home. The window is open, and there is water on the floor. You didn't see what happened. Which sentence is an observation?",
+      "choices": [
+       {
+        "text": "It rained in through the window",
+        "why": "You didn't see that happen. It's a possible explanation."
+       },
+       {
+        "text": "There is water on the floor",
+        "right": true
+       },
+       {
+        "text": "Someone forgot to close the window",
+        "why": "You see an open window. You don't see why it's open."
+       },
+       {
+        "text": "Someone dropped a glass of water",
+        "why": "That could be true, but you didn't see it happen."
+       }
+      ],
+      "why": "You can see the water with your own eyes. How the water got there is an inference until you have evidence."
+     },
+     {
+      "kind": "one",
+      "ask": "Samira sees two stars. One looks much brighter. She says, \"The bright one must be closer to us.\" What does she need to check her idea?",
+      "choices": [
+       {
+        "text": "A friend who thinks the same thing",
+        "why": "A friend can agree and still be wrong. Look for information about the stars."
+       },
+       {
+        "text": "Nothing, because brighter means closer",
+        "why": "A star could be brighter for another reason too."
+       },
+       {
+        "text": "Measurements of how far away the stars are",
+        "right": true
+       },
+       {
+        "text": "A photo that shows how bright they look",
+        "why": "She already knows that one looks brighter. She wants to know if it's closer."
+       }
+      ],
+      "why": "Her idea is about distance, so she needs evidence about distance. Until then, it's an inference."
+     },
+     {
+      "kind": "one",
+      "ask": "The leaves of your plant hang down. You think the plant needs water. Which fact makes your idea less likely?",
+      "choices": [
+       {
+        "text": "The soil in the pot is still very wet",
+        "right": true
+       },
+       {
+        "text": "The leaves hang down more than yesterday",
+        "why": "That tells you it's getting worse, but not why."
+       },
+       {
+        "text": "You last gave the plant water two weeks ago",
+        "why": "That supports your idea. Look for something that goes against it."
+       },
+       {
+        "text": "The plant looked better after you gave it water last month",
+        "why": "That supports your idea. Look for something that goes against it."
+       }
+      ],
+      "why": "Wet soil means the plant already has water, so the problem may be something else. Evidence can support an idea or go against it."
+     }
+    ]
+   }
+  ]
+ },
+ "179": {
+  "sets": [
+   {
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "You walk your dog 300 meters east. Then you turn around and walk 100 meters west. Where are you now?",
+      "choices": [
+       {
+        "text": "400 meters east of where you started",
+        "why": "400 meters is how far you walked in total. You didn't walk east the whole time."
+       },
+       {
+        "text": "100 meters west of where you started",
+        "why": "You did walk 100 meters west, but first you walked a long way east."
+       },
+       {
+        "text": "200 meters west of where you started",
+        "why": "Look at the direction. Did you walk farther east or farther west?"
+       },
+       {
+        "text": "200 meters east of where you started",
+        "right": true
+       }
+      ],
+      "why": "300 minus 100 is 200, and you walked farther east than west. Your displacement is 200 meters east."
+     },
+     {
+      "kind": "all",
+      "ask": "Displacement is the change in your position from the start of a trip to its end. Which two trips have zero displacement?",
+      "choices": [
+       {
+        "text": "You run once around a sports field, back to the start",
+        "right": true
+       },
+       {
+        "text": "You walk from your home to your school",
+        "why": "You end at school, not where you started."
+       },
+       {
+        "text": "You climb 20 stairs, then go back down the same 20",
+        "right": true
+       },
+       {
+        "text": "You ride 10 meters east, then 5 meters west",
+        "why": "You don't ride all the way back to the start."
+       }
+      ],
+      "why": "Both trips end where they began, so the change in position is zero. The distance isn't zero, because you still moved."
+     },
+     {
+      "kind": "one",
+      "ask": "Ebele and Jin walk from the same door to the same bus stop. Ebele walks around the park, which is 900 meters. Jin walks straight across the grass, which is 500 meters. What is the same for both of them?",
+      "choices": [
+       {
+        "text": "Only their distance",
+        "why": "Ebele walks 900 meters and Jin walks 500 meters. Those are different."
+       },
+       {
+        "text": "Only their displacement",
+        "right": true
+       },
+       {
+        "text": "Both their distance and displacement",
+        "why": "Compare 900 meters and 500 meters. Is everything the same?"
+       },
+       {
+        "text": "Nothing, because their paths are different",
+        "why": "The paths are different. But look at where each of them starts and ends."
+       }
+      ],
+      "why": "They start at the same door and end at the same stop, so their position changes by the same amount. Only the paths are different."
+     }
+    ]
+   }
+  ]
+ },
+ "182": {
+  "sets": [
+   {
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "You ride your bike 120 meters in 20 seconds. What is your speed?",
+      "choices": [
+       {
+        "text": "6 meters per second",
+        "right": true
+       },
+       {
+        "text": "100 meters per second",
+        "why": "That's 120 minus 20. Speed tells you how many meters you travel in each second."
+       },
+       {
+        "text": "140 meters per second",
+        "why": "That's 120 plus 20. You only rode 120 meters in all 20 seconds."
+       },
+       {
+        "text": "2,400 meters per second",
+        "why": "That's 120 times 20. It would be faster than a plane."
+       }
+      ],
+      "why": "120 divided by 20 is 6, so you travel 6 meters every second."
+     },
+     {
+      "kind": "one",
+      "ask": "Ngozi and Erik both run 100 meters. Ngozi needs 16 seconds, and Erik needs 20 seconds. Who is faster?",
+      "choices": [
+       {
+        "text": "Erik, because 20 is more than 16",
+        "why": "Those numbers are times, not speeds. Think about what a longer time means."
+       },
+       {
+        "text": "Erik, because he runs for longer",
+        "why": "He runs for longer, but he doesn't run any farther."
+       },
+       {
+        "text": "Ngozi, because she needs less time",
+        "right": true
+       },
+       {
+        "text": "Neither, because both run 100 meters",
+        "why": "The distance is the same. Look at the other numbers."
+       }
+      ],
+      "why": "They run the same distance, so the one who needs less time is faster."
+     },
+     {
+      "kind": "one",
+      "ask": "You push a toy car, and it rolls away from you. After 1 second, it's 3 meters away. After 2 seconds, it's 5 meters away. After 3 seconds, it's 6 meters away. What is the car doing?",
+      "choices": [
+       {
+        "text": "Speeding up, because the numbers get bigger",
+        "why": "The numbers get bigger as long as the car rolls away. Look at how much they grow each second."
+       },
+       {
+        "text": "Keeping the same speed, because it still rolls",
+        "why": "Then it would go the same distance in every second. Does it?"
+       },
+       {
+        "text": "Coming back to you, because you pushed it",
+        "why": "It's farther away after every second, so it isn't coming back."
+       },
+       {
+        "text": "Slowing down, because it goes less far each second",
+        "right": true
+       }
+      ],
+      "why": "It goes 3 meters in the first second, 2 in the next and 1 in the last. Less distance in the same time means it's slowing down."
+     }
+    ]
+   }
+  ]
+ },
+ "185": {
+  "sets": [
+   {
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "You're standing on a bus. The bus stops suddenly, and your body moves forward. Why?",
+      "choices": [
+       {
+        "text": "The bus pushes your body forward as it stops",
+        "why": "The bus is slowing down. It doesn't push you forward."
+       },
+       {
+        "text": "Your body was moving, and it tends to keep moving",
+        "right": true
+       },
+       {
+        "text": "Gravity pulls your body to the front of the bus",
+        "why": "Gravity pulls you down, not forward."
+       },
+       {
+        "text": "Your body gets lighter when the bus stops",
+        "why": "Your body stays the same. Think about what it was doing before the bus stopped."
+       }
+      ],
+      "why": "Your body resists the change in its motion. That's inertia, Newton's First Law."
+     },
+     {
+      "kind": "one",
+      "ask": "You pull an empty sled across the snow, and it speeds up quickly. Then two children sit on the sled. You pull with the same force as before. What happens?",
+      "choices": [
+       {
+        "text": "It speeds up in the same way, because the force is the same",
+        "why": "The force is the same, but something else has changed."
+       },
+       {
+        "text": "It speeds up more quickly, because it's heavier now",
+        "why": "Think about which sled is easier to pull, a light one or a heavy one."
+       },
+       {
+        "text": "It doesn't move at all, because it has mass now",
+        "why": "The empty sled had mass too, and it moved."
+       },
+       {
+        "text": "It speeds up more slowly, because it has more mass",
+        "right": true
+       }
+      ],
+      "why": "With the same force, more mass means less acceleration. That's Newton's Second Law."
+     },
+     {
+      "kind": "one",
+      "ask": "You sit on a chair with wheels and push hard against a wall. The wall doesn't move, but you roll backward. What makes you roll?",
+      "choices": [
+       {
+        "text": "The wall pushes back on you",
+        "right": true
+       },
+       {
+        "text": "Your push goes through the wall",
+        "why": "The wall stays where it is. Look for a force that acts on you."
+       },
+       {
+        "text": "The wall is weaker than you are",
+        "why": "The wall didn't move, but you did. Look for a force that acts on you."
+       },
+       {
+        "text": "The chair pulls you backward",
+        "why": "The chair has wheels, but no engine. It can't pull you."
+       }
+      ],
+      "why": "When you push the wall, it pushes you with the same force in the opposite direction. That's Newton's Third Law."
+     }
+    ]
+   }
+  ]
+ },
+ "189": {
+  "sets": [
+   {
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "You have two sheets of the same paper. You press one into a tight ball and leave the other one flat. You drop them together, and the ball lands first. Why?",
+      "choices": [
+       {
+        "text": "The paper ball has more mass",
+        "why": "Both are one sheet of the same paper, so their mass is the same."
+       },
+       {
+        "text": "Gravity doesn't pull on flat things",
+        "why": "The flat sheet falls too, so gravity pulls on it."
+       },
+       {
+        "text": "The air slows the flat sheet more",
+        "right": true
+       },
+       {
+        "text": "The air pushes the paper ball down",
+        "why": "Air doesn't make things fall faster. Think about what it does to the flat sheet."
+       }
+      ],
+      "why": "Gravity pulls on both in the same way, but the flat sheet meets more air resistance. Without air, they would land together."
+     },
+     {
+      "kind": "all",
+      "ask": "An astronaut takes a bag of tools from Earth to the Moon. Gravity is weaker on the Moon. Which two sentences about the bag are true there?",
+      "choices": [
+       {
+        "text": "It has less weight than on Earth",
+        "right": true
+       },
+       {
+        "text": "It has less mass than on Earth",
+        "why": "Nobody takes any tools out of the bag. Think about what mass measures."
+       },
+       {
+        "text": "It has the same weight as on Earth",
+        "why": "Weight is the force of gravity on the bag. Look at what is different on the Moon."
+       },
+       {
+        "text": "It has the same mass as on Earth",
+        "right": true
+       }
+      ],
+      "why": "Mass is how much matter is in the bag, and that doesn't change. Weight is the pull of gravity, and that's weaker on the Moon."
+     },
+     {
+      "kind": "one",
+      "ask": "Your friend says, \"When a ball falls from a high place, it falls at 9.8 meters per second all the way down.\" Imagine that there is no air. What is wrong with this?",
+      "choices": [
+       {
+        "text": "The ball falls at 9.8 meters per second only on the Moon",
+        "why": "9.8 is the number for Earth. Look at what it tells you about the speed."
+       },
+       {
+        "text": "The ball gets faster every second while it falls",
+        "right": true
+       },
+       {
+        "text": "The ball gets slower every second while it falls",
+        "why": "Gravity pulls the ball down the whole time. Think about what that does to its speed."
+       },
+       {
+        "text": "The ball falls at 9.8 meters per second only if it's heavy",
+        "why": "Without air, heavy and light things fall in the same way."
+       }
+      ],
+      "why": "Each second, its speed grows by about 9.8 meters per second. After two seconds, it's already about 19.6 meters per second."
+     }
+    ]
+   }
+  ]
+ },
+ "241": {
+  "sets": [
+   {
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Your little brother asks, \"Why doesn't the Moon fall down on us?\" Which answer is right?",
+      "choices": [
+       {
+        "text": "There's no gravity out where the Moon is",
+        "why": "Earth's gravity reaches the Moon. Without it, the Moon would move away from us."
+       },
+       {
+        "text": "The Moon doesn't have enough mass to fall",
+        "why": "Things with little mass fall too, and the Moon has a lot of mass. Think about how it moves."
+       },
+       {
+        "text": "The light of the Sun holds the Moon in place",
+        "why": "Light doesn't hold the Moon. Think about gravity and motion."
+       },
+       {
+        "text": "It also moves sideways, so it goes around Earth",
+        "right": true
+       }
+      ],
+      "why": "The Moon falls around Earth, not down to us. Gravity bends its path, and its sideways motion keeps it going around. It has done this for billions of years."
+     },
+     {
+      "kind": "one",
+      "ask": "In a video, astronauts float inside the International Space Station. A classmate says, \"There's no gravity up there.\" Why do the astronauts really float?",
+      "choices": [
+       {
+        "text": "They're too far away for Earth to pull on them",
+        "why": "Earth's gravity still acts on the station. It keeps the station in orbit."
+       },
+       {
+        "text": "The air inside the station lifts them up",
+        "why": "The air doesn't make them float. Think about how the station moves."
+       },
+       {
+        "text": "They and the station are falling together",
+        "right": true
+       },
+       {
+        "text": "Gravity up there pushes things away from Earth",
+        "why": "Gravity always pulls. It doesn't push."
+       }
+      ],
+      "why": "The station and the people inside it are in the same free fall around Earth. That's why they seem to have no weight."
+     },
+     {
+      "kind": "one",
+      "ask": "A satellite goes around Earth in a circle at a steady speed. Kwame says, \"Its speed doesn't change, so no force is acting on it.\" Why is Kwame wrong?",
+      "choices": [
+       {
+        "text": "The satellite changes direction all the time",
+        "right": true
+       },
+       {
+        "text": "The satellite's engine pushes it all the time",
+        "why": "A satellite doesn't need an engine to stay in orbit. Look at the shape of its path."
+       },
+       {
+        "text": "The satellite gets faster with every circle",
+        "why": "The story says that its speed is steady. Look at the shape of its path."
+       },
+       {
+        "text": "The satellite loses mass with every circle",
+        "why": "Going around Earth doesn't change its mass. Look at the shape of its path."
+       }
+      ],
+      "why": "To go around in a circle, a satellite has to turn all the time. That's a change in velocity, and gravity is the force that causes it."
+     }
+    ]
+   }
+  ]
+ },
+ "244": {
+  "sets": [
+   {
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "In a movie, a spaceship explodes in empty space. People in a second ship nearby see a flash and hear a loud bang. What did the movie get wrong?",
+      "choices": [
+       {
+        "text": "They shouldn't see the flash",
+        "why": "Light can travel through empty space. That's how we see the stars."
+       },
+       {
+        "text": "They shouldn't hear the bang",
+        "right": true
+       },
+       {
+        "text": "They should hear the bang first",
+        "why": "Nothing here is faster than light. Think about what sound needs to travel."
+       },
+       {
+        "text": "They should see the flash the next day",
+        "why": "The second ship is nearby, and light is very fast."
+       }
+      ],
+      "why": "Sound needs air or another material to travel through, and there's almost none in space. Light doesn't need any."
+     },
+     {
+      "kind": "one",
+      "ask": "Sunlight needs about 8 minutes to reach Earth. At 12:00, there is a bright flash on the Sun. When does the light of the flash reach Earth?",
+      "choices": [
+       {
+        "text": "At 12:00",
+        "why": "The light still has to travel to Earth."
+       },
+       {
+        "text": "At about 11:52",
+        "why": "That's before the flash happens."
+       },
+       {
+        "text": "At about 1:00",
+        "why": "The light doesn't need an hour. Look at the number in the story."
+       },
+       {
+        "text": "At about 12:08",
+        "right": true
+       }
+      ],
+      "why": "The light leaves the Sun at 12:00 and travels for about 8 minutes. We always see the Sun as it was 8 minutes ago."
+     },
+     {
+      "kind": "all",
+      "ask": "Deepa's jacket has stripes that shine when the light of a car hits them. When there is no light, the stripes stay dark. Which two things in space shine in the same way?",
+      "choices": [
+       {
+        "text": "The planet Venus",
+        "right": true
+       },
+       {
+        "text": "The Sun",
+        "why": "The Sun doesn't need light from something else. The stripes do."
+       },
+       {
+        "text": "A planet near another star",
+        "right": true
+       },
+       {
+        "text": "A star in another galaxy",
+        "why": "Even a very distant star shines without any help. The stripes don't."
+       }
+      ],
+      "why": "The stripes and the planets both reflect light that comes from somewhere else. Stars make their own light."
+     }
+    ]
+   }
+  ]
+ },
+ "245": {
+  "sets": [
+   {
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "In science class, you look at a lamp with a gas inside. Its light makes a pattern of lines. Your teacher has a chart with the line patterns of ten gases. How can you find out which gas is in the lamp?",
+      "choices": [
+       {
+        "text": "Compare its lines with the patterns on the chart",
+        "right": true
+       },
+       {
+        "text": "Measure how bright the light of the lamp is",
+        "why": "The chart doesn't show how bright a gas is. Look at what it does show."
+       },
+       {
+        "text": "Choose the gas that is most common in the air",
+        "why": "The lamp could hold any of the ten gases. Look at its light."
+       },
+       {
+        "text": "Choose the pattern with the most lines",
+        "why": "More lines doesn't mean it's the right gas."
+       }
+      ],
+      "why": "Each gas has its own pattern. Astronomers do the same with starlight to learn which elements are in a star."
+     },
+     {
+      "kind": "one",
+      "ask": "Hugo sees a star that looks red. He writes four ideas about it. Which idea does the red color support?",
+      "choices": [
+       {
+        "text": "It has more iron in it than a blue-white star",
+        "why": "Lines in a star's spectrum show which elements it has. A red color alone doesn't show iron."
+       },
+       {
+        "text": "It must be moving away from us very quickly",
+        "why": "That would be a redshift, a shift in the star's light. It's not the same as a star that looks red."
+       },
+       {
+        "text": "Its surface is cooler than a blue-white star's",
+        "right": true
+       },
+       {
+        "text": "Its surface is hotter than a blue-white star's",
+        "why": "Red means hot on a water tap. Think about what it means for stars."
+       }
+      ],
+      "why": "The color of a star is a clue about the temperature of its surface. Red stars are generally cooler than blue-white ones."
+     },
+     {
+      "kind": "one",
+      "ask": "An astronomer looks at two galaxies. The light of galaxy A is shifted to longer wavelengths, a redshift. The light of galaxy B is shifted to shorter wavelengths, a blueshift. Which galaxy is probably moving toward us?",
+      "choices": [
+       {
+        "text": "Galaxy A, because its light has a redshift",
+        "why": "Look again at what longer wavelengths tell you about motion."
+       },
+       {
+        "text": "Galaxy B, because its light has a blueshift",
+        "right": true
+       },
+       {
+        "text": "Both, because the light of both is shifted",
+        "why": "The light shifted in two different ways. Look at what each way means."
+       },
+       {
+        "text": "Neither, because light can't show motion",
+        "why": "Light can show motion. Look at what each shift means."
+       }
+      ],
+      "why": "Light shifts to shorter wavelengths when its source moves toward us. A redshift can mean that the source moves away."
+     }
+    ]
+   }
+  ]
+ },
+ "247": {
+  "sets": [
+   {
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Your science club wants to see a very faint galaxy. It can buy a telescope with a wide mirror or one with a narrow mirror. Both cost the same. Which one should it buy?",
+      "choices": [
+       {
+        "text": "The narrow one, because it makes things bigger",
+        "why": "A narrow mirror doesn't make things bigger. And this galaxy is faint, not only small."
+       },
+       {
+        "text": "The narrow one, because less light is clearer",
+        "why": "The galaxy is already faint. Less light would make it harder to see."
+       },
+       {
+        "text": "Either one, because the mirror doesn't matter",
+        "why": "Think about what a mirror does with the light in a telescope."
+       },
+       {
+        "text": "The wide one, because it collects more light",
+        "right": true
+       }
+      ],
+      "why": "A faint object sends us very little light. A wide mirror collects more of it, so you can see the galaxy better."
+     },
+     {
+      "kind": "one",
+      "ask": "Astronomers want to study new stars that are hidden behind thick dust in space. Which telescope should they use?",
+      "choices": [
+       {
+        "text": "A visible light telescope on a high mountain",
+        "why": "The dust is out in space, far above any mountain. Visible light can't get through it."
+       },
+       {
+        "text": "An infrared telescope",
+        "right": true
+       },
+       {
+        "text": "A visible light telescope in space",
+        "why": "Above our air, the dust would still be in front of the stars."
+       },
+       {
+        "text": "A visible light telescope with a huge mirror",
+        "why": "It collects more visible light, but that light can't get through the dust."
+       }
+      ],
+      "why": "Infrared telescopes can study regions that are hidden by dust. The best telescope depends on the question you ask."
+     },
+     {
+      "kind": "all",
+      "ask": "Your classmate asks why people send telescopes into space, when it's so much work. Which two reasons are true?",
+      "choices": [
+       {
+        "text": "In space, they're close to the stars, so stars look big",
+        "why": "Stars are so far away that this makes almost no difference. Think about what's around Earth."
+       },
+       {
+        "text": "Earth's air can make images less clear",
+        "right": true
+       },
+       {
+        "text": "Earth's air blocks some kinds of light",
+        "right": true
+       },
+       {
+        "text": "Telescopes are easier to repair in space",
+        "why": "It's easier to repair a telescope on the ground."
+       }
+      ],
+      "why": "Above the air, a telescope can get clearer images and detect light that never reaches the ground."
+     }
+    ]
+   }
+  ]
+ },
+ "298": {
+  "sets": [
+   {
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "In a movie, astronauts land on Jupiter and walk on the ground. What did the movie get wrong?",
+      "choices": [
+       {
+        "text": "Jupiter is too small to land on",
+        "why": "Jupiter is the largest planet in our Solar System."
+       },
+       {
+        "text": "Jupiter is a ball of hard ice",
+        "why": "Jupiter isn't made of ordinary ice. Think about what it's mostly made of."
+       },
+       {
+        "text": "Jupiter has no solid ground",
+        "right": true
+       },
+       {
+        "text": "Jupiter is a star, not a planet",
+        "why": "Jupiter is a planet. The only star in our Solar System is the Sun."
+       }
+      ],
+      "why": "Jupiter is a gas giant, made mostly of hydrogen and helium. It doesn't have a solid surface like Earth's."
+     },
+     {
+      "kind": "one",
+      "ask": "Two planets orbit the same star. Planet A is closer to the star and has almost no atmosphere. Planet B is farther away and has a thick atmosphere that traps heat. Could planet B be hotter than planet A?",
+      "choices": [
+       {
+        "text": "Yes, because its atmosphere traps heat",
+        "right": true
+       },
+       {
+        "text": "Yes, because planets far from a star are hotter",
+        "why": "Being far away doesn't make a planet hotter. Look at what else is different."
+       },
+       {
+        "text": "No, because the closest planet is always hottest",
+        "why": "Distance matters, but it isn't the only thing. Think about Venus and Mercury."
+       },
+       {
+        "text": "No, because an atmosphere always cools a planet",
+        "why": "Look at what this atmosphere does with heat."
+       }
+      ],
+      "why": "A thick atmosphere can trap so much heat that the farther planet is hotter. That's why Venus is hotter than Mercury."
+     },
+     {
+      "kind": "one",
+      "ask": "A team wants to send a robot that drives on solid ground and looks for places where rivers once flowed. Which planet is the best choice?",
+      "choices": [
+       {
+        "text": "Saturn",
+        "why": "Saturn is a gas giant, so the robot would have no solid ground."
+       },
+       {
+        "text": "Uranus",
+        "why": "Uranus has water in it, but the robot would have no solid ground."
+       },
+       {
+        "text": "Mercury",
+        "why": "Mercury has solid ground. But do we have evidence that water flowed there?"
+       },
+       {
+        "text": "Mars",
+        "right": true
+       }
+      ],
+      "why": "Mars is a rocky planet, and there's evidence that liquid water once flowed across its surface."
+     }
+    ]
+   }
+  ]
+ },
+ "299": {
+  "sets": [
+   {
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Under Jonas's bed, tiny bits of dust touch each other, stick together and become bigger balls of dust. Which part of planet formation is similar to this?",
+      "choices": [
+       {
+        "text": "A big cloud of gas collapses and makes a star",
+        "why": "That's how the star forms. Look at what the dust does under the bed."
+       },
+       {
+        "text": "Small grains collide and make bigger clumps",
+        "right": true
+       },
+       {
+        "text": "A large planet pulls in a lot of gas",
+        "why": "That happens much later. The dust under the bed is still very small."
+       },
+       {
+        "text": "A planet slowly moves closer to its star",
+        "why": "Nothing moves to a new orbit here. Look at what the tiny bits do."
+       }
+      ],
+      "why": "Planets start small too. Dust and small grains in the disk collide and stick together, and the clumps grow."
+     },
+     {
+      "kind": "order",
+      "ask": "How can a planet form? Put the steps in order.",
+      "choices": [
+       {
+        "text": "Planetesimals collide and merge into a protoplanet",
+        "place": 4
+       },
+       {
+        "text": "Gas and dust make a disk around a young star",
+        "place": 1
+       },
+       {
+        "text": "Clumps grow into larger objects called planetesimals",
+        "place": 3
+       },
+       {
+        "text": "Tiny grains in the disk stick together in clumps",
+        "place": 2
+       }
+      ],
+      "hint": "Things get bigger at every step. Start with the disk, because everything else comes from it.",
+      "why": "A disk of dust makes clumps, the clumps grow into planetesimals, and those merge into a protoplanet. It takes millions of years."
+     },
+     {
+      "kind": "one",
+      "ask": "Far from a young star, it's so cold that water freezes into solid grains. Close to the star, it's too warm for that. What does this mean for planets that grow far from the star?",
+      "choices": [
+       {
+        "text": "They have more solid material to grow from",
+        "right": true
+       },
+       {
+        "text": "They can't grow, because ice always melts",
+        "why": "It's very cold there. What happens to ice in the cold?"
+       },
+       {
+        "text": "They stay small, because cold stops growth",
+        "why": "Cold doesn't stop a planet from growing. Think about what the ice adds."
+       },
+       {
+        "text": "They become stars, because there's more water",
+        "why": "Water doesn't make a star. Think about what frozen grains can become."
+       }
+      ],
+      "why": "The ice adds to the rock and metal, so the cores of planets can grow larger. Some of them can then attract a lot of gas."
+     }
+    ]
+   }
+  ]
+ },
+ "301": {
+  "sets": [
+   {
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "A tall dancer and a small child hold hands and spin around. The child moves in a big circle. The dancer moves a little too. How is this similar to a star and its planet?",
+      "choices": [
+       {
+        "text": "The star and the planet are the same size",
+        "why": "The dancer and the child aren't the same size. Look at how each of them moves."
+       },
+       {
+        "text": "The planet blocks the light of its star",
+        "why": "That can happen too, but nobody blocks any light here. Look at how the dancer moves."
+       },
+       {
+        "text": "The planet's pull makes its star move a little",
+        "right": true
+       },
+       {
+        "text": "The star doesn't move, but the planet does",
+        "why": "Look at the dancer again. Does only the child move?"
+       }
+      ],
+      "why": "A planet pulls on its star with gravity, so the star moves a little. Astronomers can see this movement in the star's light."
+     },
+     {
+      "kind": "all",
+      "ask": "Astronomers can't see a planet, but it passes in front of its star again and again. Each time, the star looks a little dimmer. They measure how much dimmer it gets, and when. Which two things can they learn from this?",
+      "choices": [
+       {
+        "text": "About how big the planet is",
+        "right": true
+       },
+       {
+        "text": "What the planet's ground looks like",
+        "why": "They don't see the planet itself. They only see the light of the star."
+       },
+       {
+        "text": "If the planet has oceans",
+        "why": "The star gets dimmer with or without oceans. Think about what they measure."
+       },
+       {
+        "text": "How long the planet needs for one orbit",
+        "right": true
+       }
+      ],
+      "why": "A bigger planet blocks more light. The time until the planet passes again shows how long one orbit takes. This is the transit method."
+     },
+     {
+      "kind": "one",
+      "ask": "You read this headline: \"Planet found in the habitable zone! There is life out there!\" What is wrong with the headline?",
+      "choices": [
+       {
+        "text": "No planet can be in a star's habitable zone",
+        "why": "Some planets are in this zone. Think about what that does and doesn't tell us."
+       },
+       {
+        "text": "The habitable zone is too hot for liquid water",
+        "why": "In this zone, liquid water could be possible. Is that enough for the headline?"
+       },
+       {
+        "text": "The right distance from a star doesn't prove life",
+        "right": true
+       },
+       {
+        "text": "Planets near other stars have never been found",
+        "why": "Scientists have found many of them. Look at what the headline says about life."
+       }
+      ],
+      "why": "In the habitable zone, a planet could have liquid water. But its air, its surface and its chemistry matter too, so nobody knows yet."
+     }
+    ]
+   }
+  ]
+ },
+ "453": {
+  "sets": [
+   {
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "A cloud of gas pulls together and gets very hot. But nuclear fusion hasn't started in its core. A friend says, \"Look, a new star!\" Is your friend right?",
+      "choices": [
+       {
+        "text": "Not yet, because fusion has to start first",
+        "right": true
+       },
+       {
+        "text": "Not yet, because a star has to be solid",
+        "why": "Stars aren't solid. They form from gas. Look at what hasn't happened yet."
+       },
+       {
+        "text": "Yes, because everything hot in space is a star",
+        "why": "Other things in space can be hot too. Look at what hasn't happened yet."
+       },
+       {
+        "text": "Yes, because stars are made of gas",
+        "why": "Gas is a good start, but something still has to happen in the core."
+       }
+      ],
+      "why": "Until fusion starts in its core, it's a protostar. That means a star that is still developing."
+     },
+     {
+      "kind": "one",
+      "ask": "You fill a balloon with air and close it. The rubber pushes in, and the air inside pushes out. The two are balanced, so the balloon keeps its size. What keeps a star balanced in a similar way?",
+      "choices": [
+       {
+        "text": "Light pulls in, and gravity pushes out",
+        "why": "Gravity never pushes. Think about which way it pulls."
+       },
+       {
+        "text": "Hot gas pulls in, and cold space pushes out",
+        "why": "Think about the air in the balloon. Which way does the gas in a star push?"
+       },
+       {
+        "text": "Pressure pulls in, and gravity pushes out",
+        "why": "Look at the directions. Which way does gravity pull?"
+       },
+       {
+        "text": "Gravity pulls in, and pressure pushes out",
+        "right": true
+       }
+      ],
+      "why": "Gravity pulls the star's material inward, and the pressure of the hot inside pushes outward. This balance keeps a star stable for a very long time."
+     },
+     {
+      "kind": "one",
+      "ask": "Two clouds of gas are far apart. In each one, gravity pulls the gas together. Cloud A gathers a lot of mass. Cloud B stops growing when it still has very little mass. What probably happens to cloud B?",
+      "choices": [
+       {
+        "text": "It becomes a star, but it needs more time",
+        "why": "More time doesn't add any mass. Think about what the core needs."
+       },
+       {
+        "text": "It becomes a star as bright as the one in cloud A",
+        "why": "Cloud A has much more mass. Think about what mass does to the core."
+       },
+       {
+        "text": "Its core never gets hot enough to make a star",
+        "right": true
+       },
+       {
+        "text": "It explodes, because it has too little mass",
+        "why": "Having little mass doesn't make a cloud explode. Think about what the core needs."
+       }
+      ],
+      "why": "Mass makes the core hot and dense. Without enough mass, hydrogen fusion can't keep going, so cloud B doesn't become a star."
+     }
+    ]
+   }
+  ]
+ },
+ "455": {
+  "sets": [
+   {
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Priyanka makes a poster about stars for younger students. She paints the hottest star red and the coolest star blue, like the colors on a water tap. What should she change?",
+      "choices": [
+       {
+        "text": "Nothing, because red means hot for stars too",
+        "why": "Red means hot on a water tap. Think about what blue light means for stars."
+       },
+       {
+        "text": "Paint the hottest star blue and the coolest one red",
+        "right": true
+       },
+       {
+        "text": "Paint all the stars yellow, like our Sun",
+        "why": "Stars have different colors, and the color is a clue about the temperature."
+       },
+       {
+        "text": "Paint the hottest star orange and not red",
+        "why": "Orange stars have cooler surfaces than white or blue ones."
+       }
+      ],
+      "why": "For stars, blue means a hotter surface than red. That's the opposite of a water tap."
+     },
+     {
+      "kind": "one",
+      "ask": "At night, a small lamp next to you looks brighter than a huge stadium light far away. What does this show you about stars?",
+      "choices": [
+       {
+        "text": "The brightest star in the sky must be the biggest",
+        "why": "Is the lamp bigger than the stadium light? Look at where each one is."
+       },
+       {
+        "text": "A star that is far away always makes less light",
+        "why": "The stadium light is far away, but it makes much more light than the lamp."
+       },
+       {
+        "text": "All the stars in the sky make the same light",
+        "why": "The lamp and the stadium light don't make the same light, and stars don't either."
+       },
+       {
+        "text": "A star can look bright just because it's close to us",
+        "right": true
+       }
+      ],
+      "why": "How bright a star looks depends on its distance too, not only on how much light it makes."
+     },
+     {
+      "kind": "one",
+      "ask": "A big truck has a large fuel tank, but it uses fuel very fast. A small car has a small tank, but it uses fuel slowly. Which star is similar to the truck?",
+      "choices": [
+       {
+        "text": "A small red star, because it uses fuel fast",
+        "why": "A small red star uses its fuel slowly."
+       },
+       {
+        "text": "A small red star, because it's the hottest",
+        "why": "Red stars are cooler than blue ones. Look at how the truck uses fuel."
+       },
+       {
+        "text": "A massive blue star, because it uses fuel fast",
+        "right": true
+       },
+       {
+        "text": "A massive blue star, because it needs no fuel",
+        "why": "Every star needs fuel to shine. Look at how the truck uses fuel."
+       }
+      ],
+      "why": "A massive blue star is much hotter and brighter than a small red one, and it uses its fuel much faster."
+     }
+    ]
+   }
+  ]
+ },
+ "456": {
+  "sets": [
+   {
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Your little cousin asks, \"Will our Sun become a black hole one day?\" What is the right answer?",
+      "choices": [
+       {
+        "text": "Yes, because every star becomes a black hole",
+        "why": "Only some stars can do that. It depends on their mass."
+       },
+       {
+        "text": "No, because the Sun doesn't have enough mass",
+        "right": true
+       },
+       {
+        "text": "Yes, because the Sun is a massive star",
+        "why": "The Sun is huge for us, but the stars that the lesson calls massive have much more mass."
+       },
+       {
+        "text": "No, because the Sun will never change",
+        "why": "The Sun will change too, but very slowly, over billions of years."
+       }
+      ],
+      "why": "Only massive stars can end as black holes. The Sun will shine for billions of years, and at the very end, a small white dwarf will be left."
+     },
+     {
+      "kind": "order",
+      "ask": "Your teacher shows you four pictures from the life of a star like our Sun. Put them in order.",
+      "choices": [
+       {
+        "text": "The star grows and becomes a red giant",
+        "place": 3
+       },
+       {
+        "text": "A cloud of gas and dust starts to gather",
+        "place": 1
+       },
+       {
+        "text": "Only a small white dwarf is left",
+        "place": 4
+       },
+       {
+        "text": "The star shines steadily, like our Sun today",
+        "place": 2
+       }
+      ],
+      "hint": "Our Sun is in the steady stage now. Think about what came before that. The smallest stage is the last one.",
+      "why": "The gas gathers, the star shines steadily, it grows into a red giant, and a white dwarf is left. Our Sun is in the steady stage now, and it will stay there for billions of years."
+     },
+     {
+      "kind": "one",
+      "ask": "Chloe says, \"There is no connection between old stars and me.\" Which fact best shows that she is wrong?",
+      "choices": [
+       {
+        "text": "Many atoms in her body were made by earlier stars",
+        "right": true
+       },
+       {
+        "text": "Some small stars can shine for trillions of years",
+        "why": "That's true, but it doesn't connect the stars to Chloe."
+       },
+       {
+        "text": "Her body makes light in the same way as a star",
+        "why": "Fusion makes a star shine, and it doesn't happen in our bodies."
+       },
+       {
+        "text": "Massive stars are much hotter than our Sun",
+        "why": "That's true, but it's only about stars. Look for a fact that is about Chloe too."
+       }
+      ],
+      "why": "Stars make many elements and send them out into space. This material can become part of new stars, planets and even people."
+     }
+    ]
+   }
+  ]
+ },
+ "493": {
+  "sets": [
+   {
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "At a museum, Selin sees a photo of a galaxy. It has a clear oval shape and no arms. Most of its stars are old. What kind of galaxy is it?",
+      "choices": [
+       {
+        "text": "Spiral",
+        "why": "A spiral galaxy has curved arms. Look at the shape in the photo."
+       },
+       {
+        "text": "Irregular",
+        "why": "An irregular galaxy has no clear shape. This galaxy has a clear shape."
+       },
+       {
+        "text": "Elliptical",
+        "right": true
+       },
+       {
+        "text": "Not a galaxy, because it has no arms",
+        "why": "Not every galaxy has arms. Look at the shape and the stars."
+       }
+      ],
+      "why": "Elliptical galaxies have round or oval shapes and mostly older stars."
+     },
+     {
+      "kind": "all",
+      "ask": "Light can't get out of a black hole, so astronomers can't see it directly. Which two clues could show them that a black hole is there?",
+      "choices": [
+       {
+        "text": "Stars nearby move in an unusual way",
+        "right": true
+       },
+       {
+        "text": "A bright light shines out from inside it",
+        "why": "Light can't get out of a black hole. Look at what happens around it."
+       },
+       {
+        "text": "One part of the sky looks empty",
+        "why": "An empty place could just be empty. Look for something that strong gravity does."
+       },
+       {
+        "text": "Gas around it gets extremely hot",
+        "right": true
+       }
+      ],
+      "why": "The black hole's gravity changes the things around it. Astronomers can study those changes."
+     },
+     {
+      "kind": "one",
+      "ask": "In a video game, your spaceship crosses the event horizon of a black hole. Then you use more power, turn around and fly home. What is wrong with this?",
+      "choices": [
+       {
+        "text": "Nothing can come back after it crosses that line",
+        "right": true
+       },
+       {
+        "text": "The ship should come out on the other side",
+        "why": "A black hole isn't an empty hole that you can fly through."
+       },
+       {
+        "text": "The ship needs a bigger engine to get home",
+        "why": "Not even light can get out. Would a bigger engine help?"
+       },
+       {
+        "text": "A black hole is empty, so the ship can't reach it",
+        "why": "A black hole has a huge amount of mass in a very small area."
+       }
+      ],
+      "why": "The event horizon is the boundary of a black hole. Past it, gravity is so strong that not even light can get out."
+     }
+    ]
+   }
+  ]
+ },
+ "495": {
+  "sets": [
+   {
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "You make a class project about a planet near another star. One page says, \"This planet is huge, hot and amazing.\" What should you add so that people can trust it?",
+      "choices": [
+       {
+        "text": "More exciting words, like \"incredible\"",
+        "why": "These words sound good, but they don't show that it's true."
+       },
+       {
+        "text": "A list of your favorite planets",
+        "why": "Your project is about this planet. What would help people believe this page?"
+       },
+       {
+        "text": "A bigger title in bright colors",
+        "why": "More people may look at the page, but it doesn't help them trust it."
+       },
+       {
+        "text": "How scientists know that it's hot",
+        "right": true
+       }
+      ],
+      "why": "A good explanation says what we know and how we know it. People can trust it more when they see the evidence."
+     },
+     {
+      "kind": "one",
+      "ask": "In your project you write, \"A planet orbits this star.\" Your teacher asks for evidence. Which sentence should you add?",
+      "choices": [
+       {
+        "text": "The star gets a little dimmer every five days",
+        "right": true
+       },
+       {
+        "text": "Many people believe that this star has planets",
+        "why": "People can believe something that isn't true. Look for something that was measured."
+       },
+       {
+        "text": "Astronomers have found planets near many other stars",
+        "why": "That's true, but it doesn't show anything about this star."
+       },
+       {
+        "text": "It would be exciting to find a planet there",
+        "why": "That's a feeling. It doesn't show that a planet is there."
+       }
+      ],
+      "why": "Somebody measured this, and it supports the idea that a planet passes in front of the star every five days."
+     },
+     {
+      "kind": "one",
+      "ask": "Years ago, astronomers found no planet near a star. This year, with a better telescope, they found a small one. A classmate says, \"So we can't trust science.\" What is the best answer?",
+      "choices": [
+       {
+        "text": "The first astronomers were only guessing",
+        "why": "The story doesn't say that they were guessing. Look at what is new this year."
+       },
+       {
+        "text": "A better tool gave them new evidence",
+        "right": true
+       },
+       {
+        "text": "The planet was not there years ago",
+        "why": "Planets need millions of years to form. Look at what is new this year."
+       },
+       {
+        "text": "The new telescope must be wrong",
+        "why": "A better telescope can show things that were too faint before."
+       }
+      ],
+      "why": "Scientists change their ideas when they get new evidence. That's a reason to trust science more, not less."
+     }
+    ]
+   }
+  ]
+ }
+}

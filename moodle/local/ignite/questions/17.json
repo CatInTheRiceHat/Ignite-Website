@@ -1,0 +1,563 @@
+{
+ "451": {
+  "sets": [
+   {
+    "after": "illoutput\"123\"withoutanewline.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "You make a small game. You want to show the player's score, but the screen shows the word \"points\". What should you change?",
+      "code": "points = 10\npoints = points + 5\nprint(\"points\")",
+      "choices": [
+       {
+        "text": "Change the first line to points = 15",
+        "why": "The last line would still show the word \"points\". Look at what you put inside print()."
+       },
+       {
+        "text": "Take the quotes out of the last line",
+        "right": true
+       },
+       {
+        "text": "Write int(\"points\") inside print()",
+        "why": "int() can turn \"15\" into a number, but it can't do that with a word. You'd get an error."
+       },
+       {
+        "text": "Move the last line to the top",
+        "why": "You'd still see the word \"points\". The order of the lines isn't the problem."
+       }
+      ],
+      "why": "With quotes, Python shows the word itself. Without quotes, it looks for the variable called points and shows the number in it, 15."
+     },
+     {
+      "kind": "one",
+      "ask": "You want to give 23 stickers to 4 friends. Each friend gets the same number of whole stickers, and you keep the rest. Which line shows how many stickers each friend gets?",
+      "choices": [
+       {
+        "text": "print(23 / 4)",
+        "why": "This shows 5.75, and you can't give someone 0.75 of a sticker."
+       },
+       {
+        "text": "print(23 - 4)",
+        "why": "This shows 19. It only takes 4 stickers away."
+       },
+       {
+        "text": "print(23 ** 4)",
+        "why": "This shows 279841. ** means power. It doesn't share the stickers."
+       },
+       {
+        "text": "print(23 // 4)",
+        "right": true
+       }
+      ],
+      "why": "// divides and ignores the remainder. Each friend gets 5 stickers, and you keep the other 3."
+     },
+     {
+      "kind": "one",
+      "ask": "This program should add two scores. You type 5, and then you type 3. It shows 53, but you want 8. What should you change?",
+      "code": "a = input()\nb = input()\nprint(a + b)",
+      "choices": [
+       {
+        "text": "Write int(input()) in lines 1 and 2",
+        "right": true
+       },
+       {
+        "text": "Write print(a, b) in the last line",
+        "why": "This would show 5 3. It puts the scores next to each other, but it doesn't add them."
+       },
+       {
+        "text": "Write a * b in the last line",
+        "why": "Python can't multiply two pieces of text. You'd get an error."
+       },
+       {
+        "text": "Type 5.0 and 3.0, not 5 and 3",
+        "why": "You'd see 5.03.0, so that doesn't add them. Look at what input() gives you."
+       }
+      ],
+      "why": "input() gives you a string, and + joins two strings. int() turns each one into a number, so + adds them."
+     }
+    ]
+   }
+  ]
+ },
+ "527": {
+  "sets": [
+   {
+    "after": "(\"Numberislessthanorequalto0\")",
+    "questions": [
+     {
+      "kind": "all",
+      "ask": "You're making an escape game. The player types a number to open a door. Which two numbers open the door?",
+      "code": "number = int(input())\nif number > 10 and number != 15:\n    print(\"The door opens!\")\nelse:\n    print(\"Try again.\")",
+      "choices": [
+       {
+        "text": "15",
+        "why": "15 is greater than 10, but look at the part after the word \"and\"."
+       },
+       {
+        "text": "12",
+        "right": true
+       },
+       {
+        "text": "10",
+        "why": "Look at the > sign. 10 isn't greater than 10."
+       },
+       {
+        "text": "20",
+        "right": true
+       }
+      ],
+      "why": "12 and 20 are both greater than 10, and neither one is 15. With the word \"and\", both parts must be True."
+     },
+     {
+      "kind": "one",
+      "ask": "This program asks for your name. Bao presses Enter and types nothing. What does the program show?",
+      "code": "name = input()\nif name:\n    print(\"Hello\", name)\nelse:\n    print(\"Please type a name\")",
+      "choices": [
+       {
+        "text": "Hello",
+        "why": "That line runs when name has something in it. Look at what Bao typed."
+       },
+       {
+        "text": "Nothing at all",
+        "why": "When an \"if\" has an \"else\", one of the two parts always runs."
+       },
+       {
+        "text": "Please type a name",
+        "right": true
+       },
+       {
+        "text": "An error message",
+        "why": "Python allows an empty name. It can still use it after the word \"if\"."
+       }
+      ],
+      "why": "Bao's name is an empty string. After the word \"if\", something empty counts as False, so Python runs the \"else\" part."
+     },
+     {
+      "kind": "one",
+      "ask": "A ticket costs $5 for children under 12, $8 for ages 12 to 17 and $12 for adults. But this program shows $8 for a child who is 10. Python reads the conditions from top to bottom. What is the problem?",
+      "code": "age = 10\nif age < 18:\n    print(\"$8\")\nelif age < 12:\n    print(\"$5\")\nelse:\n    print(\"$12\")",
+      "choices": [
+       {
+        "text": "Python reads age < 18 first, and it's already True",
+        "right": true
+       },
+       {
+        "text": "Python thinks that 10 is not less than 12",
+        "why": "10 is less than 12, and Python knows that. Look at which condition comes first."
+       },
+       {
+        "text": "The program needs an \"else\" after each condition",
+        "why": "One \"else\" is enough. It's for everyone who didn't fit a condition. Look at the order of the lines."
+       },
+       {
+        "text": "The age should be in quotes, like \"10\"",
+        "why": "With quotes, 10 is text, and Python can't compare text with the number 18. You'd get an error."
+       }
+      ],
+      "why": "Python uses the first condition that's True and skips the rest. If age < 12 comes first, the child pays $5."
+     }
+    ]
+   }
+  ]
+ },
+ "590": {
+  "sets": [
+   {
+    "after": ":type,var2:type)->return_type:",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Tomas and a friend write a program for a school café. These four lines all do the same thing. Which one follows the lesson's rules about spaces and is easiest for his friend to read?",
+      "choices": [
+       {
+        "text": "total=price*count+extra",
+        "why": "It works, but without spaces, it's hard to see where each part starts."
+       },
+       {
+        "text": "total = price*count+ extra",
+        "why": "Look at each sign. The = has two spaces, the * has none, and the + has one."
+       },
+       {
+        "text": "total =price * count +extra",
+        "why": "Look at the = and the +. They have a space on only one side."
+       },
+       {
+        "text": "total = price * count + extra",
+        "right": true
+       }
+      ],
+      "why": "Every sign has one space on each side, so each part is easy to see. Python runs all four, but people have to read them."
+     },
+     {
+      "kind": "one",
+      "ask": "Your teammate wrote this function, and you want to use it. What do the type hints tell you?",
+      "code": "def total_price(tickets: int, price: float) -> float:\n    return tickets * price",
+      "choices": [
+       {
+        "text": "It needs two ints, and gives back a float",
+        "why": "The part about the float is right. Read the hint after each name inside the parentheses again."
+       },
+       {
+        "text": "It needs one number, and gives back two",
+        "why": "Look inside the parentheses. There are two names, and each one has a hint."
+       },
+       {
+        "text": "It needs an int and a float, and gives back a float",
+        "right": true
+       },
+       {
+        "text": "It stops with an error if you use the wrong type",
+        "why": "Hints are only notes for people. Python doesn't check them when the program runs."
+       }
+      ],
+      "why": "The hints inside the parentheses are for what you give the function. The hint after the arrow is for what you get back."
+     },
+     {
+      "kind": "one",
+      "ask": "Noor uses type hints that say int. Then she gives the function two strings by mistake. What does the program show?",
+      "code": "def add_points(first: int, second: int) -> int:\n    return first + second\n\nprint(add_points(\"10\", \"5\"))",
+      "choices": [
+       {
+        "text": "15",
+        "why": "Hints don't turn strings into numbers. Look at the quotes in the last line."
+       },
+       {
+        "text": "105",
+        "right": true
+       },
+       {
+        "text": "An error about the type hints",
+        "why": "Hints are notes for people. Python doesn't stop when a value doesn't fit them."
+       },
+       {
+        "text": "10 5",
+        "why": "Look at the + in the function. It doesn't add a space between the two."
+       }
+      ],
+      "why": "Hints don't check or change the values. \"10\" and \"5\" are still strings, so + joins them."
+     }
+    ]
+   }
+  ]
+ },
+ "609": {
+  "sets": [
+   {
+    "after": "beusedinforloops#prints'01234'",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Your exercise timer should count 1, 2, 3, 4, 5. This code stops at 4. What should the first line be?",
+      "code": "for i in range(1, 5):\n    print(i)",
+      "choices": [
+       {
+        "text": "for i in range(1, 6):",
+        "right": true
+       },
+       {
+        "text": "for i in range(6):",
+        "why": "This counts to 5, but it starts at 0. Your timer should start at 1."
+       },
+       {
+        "text": "for i in range(2, 6):",
+        "why": "This counts to 5, but it starts at 2. Your timer should start at 1."
+       },
+       {
+        "text": "for i in range(5):",
+        "why": "This counts 0, 1, 2, 3, 4. Look at where it starts and where it stops."
+       }
+      ],
+      "why": "The first number is where you start. range() stops before the second number, so you write 6 to count to 5."
+     },
+     {
+      "kind": "one",
+      "ask": "You already have milk at home, so you want your shopping program to skip it. What does this code print?",
+      "code": "for item in [\"milk\", \"bread\", \"milk\", \"eggs\"]:\n    if item == \"milk\":\n        continue\n    print(item)",
+      "choices": [
+       {
+        "text": "milk, then milk",
+        "why": "Those are the two items that match the condition. Look at what \"continue\" does with them."
+       },
+       {
+        "text": "bread, then milk, then eggs",
+        "why": "The loop checks every item, so it checks the second milk too."
+       },
+       {
+        "text": "Nothing, because milk comes first",
+        "why": "That would happen with \"break\". Look at what \"continue\" does."
+       },
+       {
+        "text": "bread, then eggs",
+        "right": true
+       }
+      ],
+      "why": "When the item is milk, \"continue\" skips the print line and goes to the next item. The other two items get printed."
+     },
+     {
+      "kind": "one",
+      "ask": "In your game, the player has 3 lives. This code should count down and then stop. But it prints \"Lives: 3\" again and again and never stops. What is missing?",
+      "code": "lives = 3\nwhile lives > 0:\n    print(\"Lives:\", lives)",
+      "choices": [
+       {
+        "text": "A bigger number in the first line",
+        "why": "With more lives, the condition is still True, so the loop still never stops."
+       },
+       {
+        "text": "The word \"continue\" at the end of the loop",
+        "why": "\"continue\" goes to the next cycle of the loop. It doesn't stop the loop."
+       },
+       {
+        "text": "A line in the loop that takes away one life",
+        "right": true
+       },
+       {
+        "text": "An \"if\" in the loop that checks for 0 lives",
+        "why": "The while line already checks the lives each time. Look at the number that gets printed."
+       }
+      ],
+      "why": "The number of lives is always 3, so the condition is always True. If you take away one life each time, the loop prints 3, 2, 1 and stops."
+     }
+    ]
+   }
+  ]
+ },
+ "623": {
+  "sets": [
+   {
+    "after": "ks,justrememberitforfutureuse.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "You want to play the second song on your list, \"Rain\". This code shows \"Home\". What should the last line be?",
+      "code": "songs = [\"Sky\", \"Rain\", \"Home\", \"Gold\"]\nprint(songs[2])",
+      "choices": [
+       {
+        "text": "print(songs[3])",
+        "why": "This shows \"Gold\". Look at which position \"Sky\" has."
+       },
+       {
+        "text": "print(songs[2:])",
+        "why": "The : makes a slice. This shows a list with \"Home\" and \"Gold\"."
+       },
+       {
+        "text": "print(songs[1])",
+        "right": true
+       },
+       {
+        "text": "print(songs[\"Rain\"])",
+        "why": "A list needs a position number in the brackets. With a word, you get an error."
+       }
+      ],
+      "why": "Positions start at 0. \"Sky\" is at 0, so the second song, \"Rain\", is at 1."
+     },
+     {
+      "kind": "one",
+      "ask": "Your shopping list has a mistake. You want juice, not tea, and the list should still have three items. Which line fixes it?",
+      "code": "shopping = [\"rice\", \"tea\", \"apples\"]",
+      "choices": [
+       {
+        "text": "shopping.append(\"juice\")",
+        "why": "This adds juice at the end. You'd have four items, and tea would still be there."
+       },
+       {
+        "text": "shopping[1] = \"juice\"",
+        "right": true
+       },
+       {
+        "text": "shopping[2] = \"juice\"",
+        "why": "Count from 0. This takes out the apples, and tea would still be there."
+       },
+       {
+        "text": "shopping = \"juice\"",
+        "why": "This replaces the whole list with one word. The rice and the apples are gone too."
+       }
+      ],
+      "why": "Tea is at position 1. When you put a new value there, it replaces tea, so the list still has three items."
+     },
+     {
+      "kind": "one",
+      "ask": "This list has your steps from Monday to Friday. Which code gives you only Wednesday, Thursday and Friday?",
+      "code": "steps = [4200, 6100, 5300, 8000, 7500]",
+      "choices": [
+       {
+        "text": "steps[:3]",
+        "why": "This gives you the first three days, from Monday to Wednesday."
+       },
+       {
+        "text": "steps[3:]",
+        "why": "This gives you only Thursday and Friday. Count the positions from 0."
+       },
+       {
+        "text": "steps[2:4]",
+        "why": "This gives you only Wednesday and Thursday. A slice stops before the second number."
+       },
+       {
+        "text": "steps[2:]",
+        "right": true
+       }
+      ],
+      "why": "Monday is at 0, so Wednesday is at 2. With no number after the :, the slice goes to the end of the list."
+     }
+    ]
+   },
+   {
+    "after": "sofmatchesduringthetournament.",
+    "questions": [
+     {
+      "kind": "all",
+      "ask": "You write a program for a school event. Which two of these jobs fit a set best?",
+      "choices": [
+       {
+        "text": "Count the different people who came, even if some signed in twice",
+        "right": true
+       },
+       {
+        "text": "Show who came first, second and third",
+        "why": "For that, you need the order, and a set doesn't keep an order."
+       },
+       {
+        "text": "Check if a person is invited",
+        "right": true
+       },
+       {
+        "text": "Look up each guest's table number by name",
+        "why": "You need a name and a number that belong together. A set only keeps single values."
+       }
+      ],
+      "why": "A set keeps each name only once, so the count is right. You can also ask if a name is in it. Neither job needs an order."
+     },
+     {
+      "kind": "one",
+      "ask": "In your game, the last line should show how many ropes the player has. There's no rope in the bag, so the program stops with an error. What should you write in the last line to show 0?",
+      "code": "bag = {\"apples\": 3, \"keys\": 1}\nprint(bag[\"rope\"])",
+      "choices": [
+       {
+        "text": "print(bag.get(\"rope\", 0))",
+        "right": true
+       },
+       {
+        "text": "print(bag[\"rope\", 0])",
+        "why": "Brackets need a key that's in the bag. This one isn't there, so you'd still get an error."
+       },
+       {
+        "text": "print(bag.get(0, \"rope\"))",
+        "why": "This looks for a key called 0 and shows the word rope. Look at the order inside the parentheses."
+       },
+       {
+        "text": "print(\"rope\" in bag)",
+        "why": "This checks if there's a rope, so it shows False, not a number."
+       }
+      ],
+      "why": "get() looks for \"rope\" and doesn't find it, so it gives you the 0 you wrote. The game doesn't stop."
+     },
+     {
+      "kind": "one",
+      "ask": "This dictionary keeps each player's scores in a list. Lina plays one more game and gets 55. What does the code print?",
+      "code": "games = {\"Lina\": [40, 90], \"Omar\": [70]}\ngames[\"Lina\"].append(55)\nprint(games[\"Lina\"][-1])\nprint(max(games[\"Lina\"]))",
+      "choices": [
+       {
+        "text": "90, then 90",
+        "why": "The second number is right. For the first one, look at where append() puts the new score."
+       },
+       {
+        "text": "55, then 90",
+        "right": true
+       },
+       {
+        "text": "55, then 55",
+        "why": "The first number is right. For the second one, look at all of Lina's scores, not only the new one."
+       },
+       {
+        "text": "90, then 55",
+        "why": "You have the right two numbers. Look again at what [-1] gives you and what max() gives you."
+       }
+      ],
+      "why": "append(55) puts 55 at the end of Lina's list, and [-1] gives the last score. Her highest score is still 90."
+     }
+    ]
+   }
+  ]
+ },
+ "624": {
+  "sets": [
+   {
+    "after": "swer.Thetotalshouldbe25points.",
+    "questions": [
+     {
+      "kind": "order",
+      "ask": "This program shows four messages. Put them in the order you see them on the screen.",
+      "code": "def cheer(team):\n    print(\"Go\", team)\n\nprint(\"Ready?\")\ncheer(\"Red\")\ncheer(\"Blue\")\nprint(\"Start!\")",
+      "choices": [
+       {
+        "text": "Go Blue",
+        "place": 3
+       },
+       {
+        "text": "Ready?",
+        "place": 1
+       },
+       {
+        "text": "Start!",
+        "place": 4
+       },
+       {
+        "text": "Go Red",
+        "place": 2
+       }
+      ],
+      "hint": "When Python reads \"def\", it only remembers the function. It shows nothing yet. Follow the lines below the function from top to bottom.",
+      "why": "Python remembers the function, but it shows nothing until you call it. Then the last four lines run from top to bottom."
+     },
+     {
+      "kind": "one",
+      "ask": "A movie ticket costs $10. Some people have a discount, which means they pay less. What does this code print?",
+      "code": "def price(tickets, discount=0):\n    return tickets * 10 - discount\n\nprint(price(3))\nprint(price(3, discount=5))",
+      "choices": [
+       {
+        "text": "An error, then 25",
+        "why": "The first call gives no discount, and that's allowed. Look at the first line of the function."
+       },
+       {
+        "text": "25, then 25",
+        "why": "Only the second call has a discount of 5. Look at what the first call gives the function."
+       },
+       {
+        "text": "30, then 25",
+        "right": true
+       },
+       {
+        "text": "30, then 30",
+        "why": "The first number is right. Look at what the second call gives the function."
+       }
+      ],
+      "why": "The first call gives no discount, so Python uses 0. The second call gives 5, so the price is $5 less."
+     },
+     {
+      "kind": "one",
+      "ask": "You buy 3 pizzas for $8 each and add $2 for delivery. This code shows 24, and then it stops with an error. What should you change?",
+      "code": "def total(price, count):\n    print(price * count)\n\ncost = total(8, 3)\nprint(cost + 2)",
+      "choices": [
+       {
+        "text": "Use \"return\" in the function, not \"print\"",
+        "right": true
+       },
+       {
+        "text": "Write print(cost) before the last line",
+        "why": "This would show None, and you'd still get the error."
+       },
+       {
+        "text": "Write count=3 in the first line",
+        "why": "A default value helps when you leave something out. This call already gives both numbers."
+       },
+       {
+        "text": "Write cost * 2 in the last line",
+        "why": "You'd get an error with * too. Look at what the function gives back to cost."
+       }
+      ],
+      "why": "\"print\" only shows 24 on the screen. \"return\" sends 24 back to your program, so cost is 24 and the last line shows 26."
+     }
+    ]
+   }
+  ]
+ }
+}

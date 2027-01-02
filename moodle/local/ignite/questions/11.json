@@ -1,0 +1,1526 @@
+{
+ "126": {
+  "slides": [
+   "slide01",
+   "slide02",
+   "slide03",
+   "slide04",
+   "slide05",
+   "slide06",
+   "slide07",
+   "slide08",
+   "slide09",
+   "slide10",
+   "slide11",
+   "slide12",
+   "slide13",
+   "slide14",
+   "slide15",
+   "slide16",
+   "slide17",
+   "slide18",
+   "slide19",
+   "slide20",
+   "slide21",
+   "slide22",
+   "slide23",
+   "slide24",
+   "slide25",
+   "slide26"
+  ],
+  "links": {
+   "slide07": {
+    "text": "Watch the Video",
+    "url": "https://www.ted.com/talks/drew_dudley_everyday_leadership"
+   }
+  },
+  "sets": [
+   {
+    "slide": "slide09",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "After a school concert, a teacher puts Hugo in charge of cleaning the gym. Then the teacher leaves. Hugo sits down and looks at his phone. Amina says, \"Let's start with the chairs,\" and everyone starts to help her. Who is leading the group?",
+      "choices": [
+       {
+        "text": "Hugo, because the teacher put him in charge",
+        "why": "Hugo has the title. Look at what he does after the teacher leaves."
+       },
+       {
+        "text": "Amina, because she gets people working on the job",
+        "right": true
+       },
+       {
+        "text": "The teacher, because the teacher gave them the job",
+        "why": "The teacher gave them the job and left. Look at what happens in the gym after that."
+       },
+       {
+        "text": "Nobody, because the group didn't vote for a leader",
+        "why": "A group can have a leader without a vote. Look at what each person in the gym does."
+       }
+      ],
+      "why": "Amina helps the group move toward its goal, a clean gym. She has no title, but leading is something you do."
+     },
+     {
+      "kind": "one",
+      "ask": "You're in charge of the drinks table at a school sports day. It was your job to buy cups, and you forgot. Now nobody can get a drink, and your team asks what happened. What would a good leader say?",
+      "choices": [
+       {
+        "text": "\"We should all make a better list next time.\"",
+        "why": "\"We\" makes it sound like everyone forgot. Think about whose job it was to buy the cups."
+       },
+       {
+        "text": "\"Nobody reminded me to buy the cups.\"",
+        "why": "That puts the blame on your team. They didn't know that you needed a reminder."
+       },
+       {
+        "text": "\"I forgot the cups. I'll go and buy them now.\"",
+        "right": true
+       },
+       {
+        "text": "\"It's only cups. Let's all stay calm and wait.\"",
+        "why": "Staying calm is good, but your team still doesn't know what happened, and people are still waiting."
+       }
+      ],
+      "why": "You say that it was your mistake, and then you fix it. Good leaders do that. They don't blame other people."
+     },
+     {
+      "kind": "one",
+      "ask": "Kofi leads the group that builds the stage for a school play. He needs everyone on Saturday, but two people say they might not come. Which answer sounds most like a good leader?",
+      "choices": [
+       {
+        "text": "\"I'm in charge of this group, so I need you to be here at 9.\"",
+        "why": "Being in charge isn't a reason to come. They still don't know why Saturday matters."
+       },
+       {
+        "text": "\"Everyone else said yes, so you have to come too.\"",
+        "why": "That makes them feel that they must come, but Kofi still doesn't know why they might stay home."
+       },
+       {
+        "text": "\"Then stay home. I'll do your jobs myself on Saturday.\"",
+        "why": "That sounds helpful, but Kofi needs everyone. He gives up before he knows what the problem is."
+       },
+       {
+        "text": "\"Why is Saturday difficult for you? The stage must be ready by Monday.\"",
+        "right": true
+       }
+      ],
+      "why": "Kofi asks a question, so he can listen first. He also explains why the day matters. A boss would only say, \"Do it.\""
+     }
+    ]
+   },
+   {
+    "slide": "slide14",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Yuki leads a group that makes a short film. Carlos is very good at editing, which means putting the video parts together. Yuki wants to use the delegating style. What should she say?",
+      "choices": [
+       {
+        "text": "\"Carlos, the editing is yours. Tell me if you need help.\"",
+        "right": true
+       },
+       {
+        "text": "\"Carlos, cut every part to 10 seconds and add blue text.\"",
+        "why": "That tells Carlos exactly what to do at each step. It doesn't let him use what he's good at."
+       },
+       {
+        "text": "\"Let's all vote on who should edit the film.\"",
+        "why": "In a vote, the whole group decides together. That's a different style."
+       },
+       {
+        "text": "\"I'll edit the film myself, so it gets done on time.\"",
+        "why": "Then Yuki keeps the job, and nobody uses what Carlos is good at."
+       }
+      ],
+      "why": "Yuki gives the job to the right person and trusts him to do it. She's still there if he needs help."
+     },
+     {
+      "kind": "one",
+      "ask": "Your grandmother arrives in 15 minutes. You and your cousins, Mei and Luca, promised to clean the living room. Nobody knows where to start, and they both look at you. What should you say?",
+      "choices": [
+       {
+        "text": "\"Let's each say how we think we should do this.\"",
+        "why": "Asking for ideas is great when there's time to talk. You have 15 minutes."
+       },
+       {
+        "text": "\"Mei, clean the floor. Luca, clean the table. I'll clean the sofa.\"",
+        "right": true
+       },
+       {
+        "text": "\"You both know how to clean, so do what you think is best.\"",
+        "why": "Your cousins don't know where to start, and this doesn't help them start."
+       },
+       {
+        "text": "\"Just sit down. I'll clean the whole room by myself.\"",
+        "why": "One person would have to do three people's work in 15 minutes."
+       }
+      ],
+      "why": "There's very little time, and nobody knows what to do. Clear instructions help now. That's the directing style."
+     },
+     {
+      "kind": "one",
+      "ask": "Tariq starts a school newspaper with people who have never done this before. He gives each person a page to write and says, \"I trust you.\" He doesn't talk to them again that week. On Friday, no page is finished. What should Tariq do next time?",
+      "choices": [
+       {
+        "text": "Choose people who are ready to work harder",
+        "why": "Nothing here says that people were lazy. They had never made a newspaper before. Think about what they needed first."
+       },
+       {
+        "text": "Write all of the pages himself to save time",
+        "why": "One person would have all the work, and nobody else would learn how to write a page."
+       },
+       {
+        "text": "Show people what to do, and ask how it's going each day",
+        "right": true
+       },
+       {
+        "text": "Tell people more often that he really trusts them",
+        "why": "Trust is good, but it doesn't teach anyone how to write a page."
+       }
+      ],
+      "why": "Tariq gave out the jobs and left people alone. That works when people know what to do. New people need help first, and someone has to ask how it's going."
+     }
+    ]
+   },
+   {
+    "slide": "slide21",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Camila leads a hiking club. On Monday, she asks everyone to vote on where to hike. On Saturday, a storm starts during the hike, and she tells everyone exactly where to go. What is the best way to describe what Camila did?",
+      "choices": [
+       {
+        "text": "She made a mistake, because she didn't ask for a second vote",
+        "why": "Think about the storm. People would stand in the rain while they voted."
+       },
+       {
+        "text": "She stopped being a leader, because she gave orders",
+        "why": "Clear orders can help people. Look at what was happening around them on Saturday."
+       },
+       {
+        "text": "She forgot that a good leader always uses one style",
+        "why": "Leaders don't have to lead in the same way every day. Compare Monday with Saturday."
+       },
+       {
+        "text": "She changed her style, because the situation changed",
+        "right": true
+       }
+      ],
+      "why": "On Monday, there was time to vote. In a storm, people need clear instructions fast. Good leaders choose the style that fits the situation."
+     },
+     {
+      "kind": "all",
+      "ask": "In which two situations should a leader ask for everyone's ideas and then let the group decide together?",
+      "choices": [
+       {
+        "text": "Your family has a month to choose a place for a summer trip",
+        "right": true
+       },
+       {
+        "text": "Someone in your class cuts a hand badly in art class",
+        "why": "That person needs help right away. There's no time to collect ideas."
+       },
+       {
+        "text": "Your class has three weeks to choose a topic for a play",
+        "right": true
+       },
+       {
+        "text": "Your band has played this show ten times and knows every part",
+        "why": "Everyone already knows what to do, so the group has nothing new to decide."
+       }
+      ],
+      "why": "Both times, there's enough time to talk, and the choice matters to everyone in the group. The democratic style works best then."
+     },
+     {
+      "kind": "one",
+      "ask": "Your dance group has done the same show five times, so you let each dancer practice alone. This week, three new dancers join, and they don't know the steps. The other dancers are doing well. What should you do?",
+      "choices": [
+       {
+        "text": "Teach the new dancers each step, and let the others practice",
+        "right": true
+       },
+       {
+        "text": "Nothing, because practicing alone has worked five times",
+        "why": "It worked for people who knew the show. Look at who joined this week."
+       },
+       {
+        "text": "Tell every dancer exactly what to do from now on",
+        "why": "Some dancers already know the show. They may feel that you don't trust them anymore."
+       },
+       {
+        "text": "Ask the whole group to vote on how to practice this week",
+        "why": "The new dancers don't know the steps yet, and a vote won't teach them."
+       }
+      ],
+      "why": "New dancers need clear steps. Dancers who know the show need trust. There's no single best style, so you can use two in one group."
+     }
+    ]
+   }
+  ]
+ },
+ "135": {
+  "slides": [
+   "slide01",
+   "slide02",
+   "slide03",
+   "slide04",
+   "slide05",
+   "slide06",
+   "slide07",
+   "slide08",
+   "slide09",
+   "slide10",
+   "slide11",
+   "slide12",
+   "slide13",
+   "slide14",
+   "slide15",
+   "slide16",
+   "slide17",
+   "slide18",
+   "slide19",
+   "slide20",
+   "slide21",
+   "slide22"
+  ],
+  "links": {
+   "slide10": {
+    "text": "Watch the Video",
+    "url": "https://www.ted.com/talks/julian_treasure_5_ways_to_listen_better"
+   }
+  },
+  "sets": [
+   {
+    "slide": "slide09",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Ngozi tells her group about an idea. Erik looks at his laptop the whole time. She asks if he heard her. He says, \"Yes, it's a good idea,\" and repeats every word. But Ngozi still feels ignored. Why?",
+      "choices": [
+       {
+        "text": "Erik didn't say what he thinks of her idea",
+        "why": "He did say it. He told her that it's a good idea."
+       },
+       {
+        "text": "Erik didn't show that he cared while she was talking",
+        "right": true
+       },
+       {
+        "text": "Erik didn't hear some parts of what she said",
+        "why": "He repeated every word, so he heard all of them."
+       },
+       {
+        "text": "Erik didn't offer to help her with the idea",
+        "why": "Ngozi didn't ask for help. Think about what she could see while she was talking."
+       }
+      ],
+      "why": "Erik heard the words, but his eyes stayed on the laptop. Listening means that the other person can see you care."
+     },
+     {
+      "kind": "all",
+      "ask": "You're on a video call for a school project. Ines is explaining her part, and she talks slowly. Which two things show her that you're listening?",
+      "choices": [
+       {
+        "text": "Look at the screen and nod",
+        "right": true
+       },
+       {
+        "text": "Turn your camera off, so she feels less nervous",
+        "why": "That's a kind thought, but then she can't see if you're paying attention."
+       },
+       {
+        "text": "Finish her sentences when she talks slowly",
+        "why": "It may feel helpful, but she doesn't get to finish her own thought."
+       },
+       {
+        "text": "Wait until she's done, then ask about her part",
+        "right": true
+       }
+      ],
+      "why": "When you nod, Ines can see that you're following her. Your question shows that you thought about what she said."
+     },
+     {
+      "kind": "one",
+      "ask": "Your friend Pavel says, \"My dad may get a job in another city. We don't know yet, and I can't stop thinking about it.\" You want to show that you understood him. What should you say first?",
+      "choices": [
+       {
+        "text": "\"Don't worry! You'll make new friends quickly.\"",
+        "why": "That's kind, but Pavel didn't say anything about friends. Look at what he did say."
+       },
+       {
+        "text": "\"My cousin moved last year, and she's happy now.\"",
+        "why": "Now you're talking about your cousin. Pavel can't tell if you understood him."
+       },
+       {
+        "text": "\"I think your dad should stay in the job he has.\"",
+        "why": "That's your opinion about his dad. Look at what Pavel told you about himself."
+       },
+       {
+        "text": "\"So you may have to move, and you're worried about it.\"",
+        "right": true
+       }
+      ],
+      "why": "You say what you heard in your own words. Pavel can tell that you understood the news and how he feels about it."
+     }
+    ]
+   },
+   {
+    "slide": "slide16",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Your sister uses your phone charger every night, so your phone has no power in the morning. You want her to understand the problem, but you don't want to blame her. What should you say?",
+      "choices": [
+       {
+        "text": "\"You always take my charger at night, and you never even ask me first.\"",
+        "why": "The words \"you always\" and \"you never\" blame her. She may start to argue about them."
+       },
+       {
+        "text": "\"I feel like you don't care about me or about my things.\"",
+        "why": "It starts with \"I feel,\" but it really says what kind of sister she is."
+       },
+       {
+        "text": "\"I feel stressed when my phone has no power. Could we take turns with the charger?\"",
+        "right": true
+       },
+       {
+        "text": "\"It's fine. I can charge my phone at school in the morning.\"",
+        "why": "That sounds nice, but then she doesn't know that there's a problem."
+       }
+      ],
+      "why": "It says how you feel and what happened, and it asks for a fix. It doesn't say that she's a bad sister."
+     },
+     {
+      "kind": "one",
+      "ask": "Bilal tells his teammate, \"I feel annoyed, because this team matters to me. Could we do it differently?\" His teammate looks confused and asks, \"Do what differently?\" What did Bilal forget to say?",
+      "choices": [
+       {
+        "text": "What happened",
+        "right": true
+       },
+       {
+        "text": "How he feels",
+        "why": "He did say how he feels. He said he's annoyed."
+       },
+       {
+        "text": "Why it matters to him",
+        "why": "He did say why. He said that this team matters to him."
+       },
+       {
+        "text": "That he's sorry",
+        "why": "Nothing here says that Bilal did something wrong. Look at what his teammate asks."
+       }
+      ],
+      "why": "His teammate can't fix a problem that Bilal didn't name. The \"when\" part of an I-statement says what happened."
+     },
+     {
+      "kind": "one",
+      "ask": "Hana writes to Jin, \"I feel stressed when you're so lazy, because the project is due on Friday. Could we finish the slides today?\" She wants Jin to help her, not argue with her. What should she change?",
+      "choices": [
+       {
+        "text": "Change \"stressed\" to \"a little sad\"",
+        "why": "Her feeling isn't the problem. She can say how she really feels."
+       },
+       {
+        "text": "Change \"you're so lazy\" to \"the slides aren't done\"",
+        "right": true
+       },
+       {
+        "text": "Remove \"because the project is due on Friday\"",
+        "why": "That part tells Jin why it matters. It helps him understand."
+       },
+       {
+        "text": "Remove \"Could we finish the slides today?\"",
+        "why": "That part tells Jin how he can help. He needs it."
+       }
+      ],
+      "why": "\"Lazy\" says what kind of person Jin is. \"The slides aren't done\" only says what happened, so it's easier for him to help."
+     }
+    ]
+   },
+   {
+    "slide": "slide19",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "In your group chat, you ask, \"Can we meet on Sunday?\" Mina writes, \"fine.\" You think she may be angry, but you can't tell. What should you do first?",
+      "choices": [
+       {
+        "text": "Move the meeting to a day that makes her happy",
+        "why": "You'd change the plan for everyone because of a guess. Sunday may be a good day for her."
+       },
+       {
+        "text": "Ask another friend why Mina is angry",
+        "why": "Your friend would have to guess too. Then two people think that Mina is angry."
+       },
+       {
+        "text": "Write \"fine\" back, so she sees how it sounds",
+        "why": "Then Mina may think that you're angry with her, and there are two unclear messages."
+       },
+       {
+        "text": "Ask Mina if Sunday is really a good day for her",
+        "right": true
+       }
+      ],
+      "why": "A short message doesn't tell you how someone feels. When you ask in a friendly way, you don't have to guess."
+     },
+     {
+      "kind": "one",
+      "ask": "You're packing your bag for soccer practice. Your team's chat has 30 new messages. The last one says, \"So we aren't playing today?\" What should you do first?",
+      "choices": [
+       {
+        "text": "Unpack your bag, because there's no practice",
+        "why": "That message is a question, not news. You don't know yet if there's practice."
+       },
+       {
+        "text": "Write, \"Why does nobody tell me anything?\"",
+        "why": "Maybe someone did tell you. This message could sound angry for no reason."
+       },
+       {
+        "text": "Read the messages that came before it",
+        "right": true
+       },
+       {
+        "text": "Ask everyone to explain what's happening",
+        "why": "They may have explained it already. Then they'd have to write it all again."
+       }
+      ],
+      "why": "The answer may already be there. When you read everything first, you don't react to only one line."
+     },
+     {
+      "kind": "one",
+      "ask": "You lead a project group. In the chat, Tala and Andres argue about the topic. Their messages get longer, and Tala writes, \"You don't even care.\" What should you do next?",
+      "choices": [
+       {
+        "text": "Ask them both to talk on a call with you today",
+        "right": true
+       },
+       {
+        "text": "Write in the chat, \"Please be nice, everyone\"",
+        "why": "It's a kind message, but nobody can hear your voice in a chat. They may think that you're annoyed too."
+       },
+       {
+        "text": "Write in the chat which topic you think is better",
+        "why": "Look at Tala's last message. It isn't about the topic anymore."
+       },
+       {
+        "text": "Wait until they stop, so you don't make it worse",
+        "why": "The messages are already getting worse. Waiting gives them time to write more."
+       }
+      ],
+      "why": "When feelings are hurt, people need to hear each other's voices. On a call, it's easier to hear that someone does care."
+     }
+    ]
+   }
+  ]
+ },
+ "144": {
+  "slides": [
+   "slide01",
+   "slide02",
+   "slide03",
+   "slide04",
+   "slide05",
+   "slide06",
+   "slide07",
+   "slide08",
+   "slide09",
+   "slide10",
+   "slide11",
+   "slide12",
+   "slide13",
+   "slide14",
+   "slide15",
+   "slide16",
+   "slide17",
+   "slide18",
+   "slide19",
+   "slide20",
+   "slide21",
+   "slide22",
+   "slide23",
+   "slide24"
+  ],
+  "links": {},
+  "sets": [
+   {
+    "slide": "slide08",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "All of these people are at your school on Saturday. Which of them are working as a team?",
+      "choices": [
+       {
+        "text": "Six students who study for different tests in the library",
+        "why": "They're in the same room, but each one has a different goal."
+       },
+       {
+        "text": "Four students who paint one big wall, each doing a part",
+        "right": true
+       },
+       {
+        "text": "Fifty parents who watch the same basketball game",
+        "why": "They watch the same thing, but they don't have jobs to do together."
+       },
+       {
+        "text": "Ten runners who each try to win the same race",
+        "why": "They all want to win, but only one of them can. They don't help each other."
+       }
+      ],
+      "why": "They have one goal, and each person has a part. If one of them stops, the wall isn't finished, so they count on each other."
+     },
+     {
+      "kind": "one",
+      "ask": "Your group wants to help a shelter, a place for animals without a home. Your goal is \"Help the animals.\" One person makes a video, and another one collects food. They don't work together. Which goal would help your group the most?",
+      "choices": [
+       {
+        "text": "Help as many animals as we possibly can",
+        "why": "It sounds good, but one person could still make a video while another one collects food."
+       },
+       {
+        "text": "Do something big that everyone will remember",
+        "why": "Each person would imagine something different. Nobody can tell what to do."
+       },
+       {
+        "text": "Work hard for the animals until June 1",
+        "why": "It has an end date, but it still doesn't say what the group will do."
+       },
+       {
+        "text": "Collect 50 bags of pet food by May 10",
+        "right": true
+       }
+      ],
+      "why": "It says what to do, how much and by when, so everyone imagines the same thing. Even the video has a job now. It can ask people to give pet food."
+     },
+     {
+      "kind": "one",
+      "ask": "Your family invites 20 people to dinner. Everyone goes shopping for it. Later, you have three big cakes and nothing to drink. What would have helped the most?",
+      "choices": [
+       {
+        "text": "A list that says who buys what",
+        "right": true
+       },
+       {
+        "text": "More people to help with the shopping",
+        "why": "More people could bring even more cakes. Look at why there are three."
+       },
+       {
+        "text": "More money to spend on the dinner",
+        "why": "Money wasn't the problem. Your family had enough for three big cakes."
+       },
+       {
+        "text": "A reminder that 20 people are coming",
+        "why": "Everyone went shopping for this dinner, so they knew about it. Look at what nobody bought."
+       }
+      ],
+      "why": "Every job needs one person who does it. With clear roles, one person buys a cake, and another one buys the drinks."
+     }
+    ]
+   },
+   {
+    "slide": "slide16",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Salma leads a new game club. At home, she writes 15 rules, and then she puts them on the wall. Two weeks later, nobody follows them. What should she do?",
+      "choices": [
+       {
+        "text": "Write the same rules in bigger letters",
+        "why": "People can already see the rules. Look at how many there are and who wrote them."
+       },
+       {
+        "text": "Choose a punishment for each broken rule",
+        "why": "People might follow the rules because they're afraid, but they never agreed to them."
+       },
+       {
+        "text": "Choose a few rules together with the club",
+        "right": true
+       },
+       {
+        "text": "Read all of the rules at every meeting",
+        "why": "People would hear the rules more often, but 15 is still a lot to remember."
+       }
+      ],
+      "why": "A few rules are easy to remember. When people help to choose the rules, they agree to them."
+     },
+     {
+      "kind": "one",
+      "ask": "Minh said he would bring the camera, and he forgot it twice. Now his group doesn't want to give him a job. He wants them to trust him again. What is the best way to start?",
+      "choices": [
+       {
+        "text": "Offer to do the biggest job, to show he's serious",
+        "why": "He forgot a camera twice. If he forgets something in a big job, the whole group has a problem."
+       },
+       {
+        "text": "Explain how busy he was on both of those days",
+        "why": "It may be true, but it sounds like an excuse. The group still can't count on him."
+       },
+       {
+        "text": "Bring snacks for everyone to the next meeting",
+        "why": "That's a nice thing to do, but the group wants to know if he'll do his job."
+       },
+       {
+        "text": "Say it was his mistake, and do one small job well",
+        "right": true
+       }
+      ],
+      "why": "Trust breaks when people don't keep promises. Minh can build it again when he owns his mistake and keeps a small promise."
+     },
+     {
+      "kind": "all",
+      "ask": "Elif told her team about an idea that wasn't finished, and someone laughed. Now nobody shares ideas anymore. You lead the team. Which two things would help people feel safe again?",
+      "choices": [
+       {
+        "text": "Ask people to share only ideas that are ready",
+        "why": "Then even fewer people would talk. Most ideas aren't finished when they're new."
+       },
+       {
+        "text": "Share an unfinished idea of your own first",
+        "right": true
+       },
+       {
+        "text": "Listen to each idea, and thank the person for it",
+        "right": true
+       },
+       {
+        "text": "Ask Elif in front of everyone why she's quiet",
+        "why": "You want to help, but this could embarrass her even more."
+       }
+      ],
+      "why": "People share ideas when it feels safe. You show that with your own unfinished idea and with how you listen. If someone laughs again, say calmly that your team listens to every idea."
+     }
+    ]
+   },
+   {
+    "slide": "slide21",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "It's the first meeting of a new photo club, and you're the leader. People are polite and quiet, and nobody knows what to do. What should you do first?",
+      "choices": [
+       {
+        "text": "Say nothing, so that nobody feels bossed around",
+        "why": "Giving people space can work later. Right now, they don't know what to do."
+       },
+       {
+        "text": "Tell them the club's goal, and help them meet each other",
+        "right": true
+       },
+       {
+        "text": "Ask them what's wrong and why they're so quiet",
+        "why": "Nothing has to be wrong. People are often quiet when they don't know each other."
+       },
+       {
+        "text": "End the meeting, and try again when they're ready",
+        "why": "Waiting at home won't help them. They still won't know each other or the plan."
+       }
+      ],
+      "why": "A new team is in the forming stage. People need to know why they're there and who the others are."
+     },
+     {
+      "kind": "order",
+      "ask": "Four students start a band. Think about the four team stages. Put these in the order they usually happen.",
+      "choices": [
+       {
+        "text": "They agree to take turns choosing the songs",
+        "place": 3
+       },
+       {
+        "text": "They ask each other's names and favorite songs",
+        "place": 1
+       },
+       {
+        "text": "They play a concert, and everyone knows their part",
+        "place": 4
+       },
+       {
+        "text": "Two of them argue about who chooses the songs",
+        "place": 2
+       }
+      ],
+      "hint": "First people meet. Then they start to disagree. Next they agree on how to work, and after that the work goes well.",
+      "why": "They meet (forming), they disagree (storming), they agree on how to work (norming), and then the work goes well (performing)."
+     },
+     {
+      "kind": "one",
+      "ask": "Your drama club started three weeks ago. Now people argue at every meeting about who gets which part in the play. A friend says, \"This isn't working. Let's end the club.\" What should you say?",
+      "choices": [
+       {
+        "text": "\"Most teams argue at first. Let's agree on how we choose parts.\"",
+        "right": true
+       },
+       {
+        "text": "\"You're right. People in a good team don't argue like this.\"",
+        "why": "Good teams argue too. Look at how new this club is."
+       },
+       {
+        "text": "\"Let's not talk about it. The arguing will stop by itself.\"",
+        "why": "They argue at every meeting, so it isn't stopping by itself."
+       },
+       {
+        "text": "\"Let's ask the people who argue the most to leave the club.\"",
+        "why": "The club would get smaller, and the people who stay could still argue about parts."
+       }
+      ],
+      "why": "Arguing is normal in the storming stage. When everyone agrees on a fair way to choose parts, the team can move to norming."
+     }
+    ]
+   }
+  ]
+ },
+ "153": {
+  "slides": [
+   "slide01",
+   "slide02",
+   "slide03",
+   "slide04",
+   "slide05",
+   "slide06",
+   "slide07",
+   "slide08",
+   "slide09",
+   "slide10",
+   "slide11",
+   "slide12",
+   "slide13",
+   "slide14",
+   "slide15",
+   "slide16",
+   "slide17",
+   "slide18",
+   "slide19",
+   "slide20",
+   "slide21",
+   "slide22",
+   "slide23",
+   "slide24"
+  ],
+  "links": {},
+  "sets": [
+   {
+    "slide": "slide12",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "You and your friend Tala agree to meet \"at the café.\" You wait at the café near school. Tala waits at the café near the park. You both go home angry. What should you do next time, so that you find each other?",
+      "choices": [
+       {
+        "text": "Wait 20 minutes longer before you go home",
+        "why": "You'd wait longer, but look at where Tala was waiting."
+       },
+       {
+        "text": "Tell Tala that you don't like to wait",
+        "why": "Tala had to wait too. Look at where each of you was."
+       },
+       {
+        "text": "Say which café you mean",
+        "right": true
+       },
+       {
+        "text": "Leave home earlier, so you get there first",
+        "why": "You'd get there first, but Tala would still go to a different place."
+       }
+      ],
+      "why": "Nobody did anything mean. It was a misunderstanding about the place, so you fix it by making the facts clear."
+     },
+     {
+      "kind": "one",
+      "ask": "Two sisters, Zainab and Rania, share a bedroom. Zainab wants quiet, so she can study. Rania wants to practice her guitar. Each one knows what the other wants, but they argue every evening. Why do they argue?",
+      "choices": [
+       {
+        "text": "One of them misunderstood the other",
+        "why": "Each sister knows what the other one wants, so nobody misunderstood."
+       },
+       {
+        "text": "One of them does more work than the other",
+        "why": "Nothing here is about who does more work. Look at what each sister wants to do."
+       },
+       {
+        "text": "One of them said something mean to the other",
+        "why": "Nothing here says that someone was mean. Look at what each sister wants to do."
+       },
+       {
+        "text": "They want different things in the same room",
+        "right": true
+       }
+      ],
+      "why": "Quiet and guitar practice don't fit in one room at the same time. Now that they know the cause, they can look for a plan."
+     },
+     {
+      "kind": "one",
+      "ask": "Every evening this month, Dev washed the dishes while his brother watched videos. Tonight, his brother says, \"You missed a plate,\" and Dev shouts at him. What should they talk about to fix the real problem between them?",
+      "choices": [
+       {
+        "text": "How Dev can wash the plates better",
+        "why": "One plate is a small thing. Look at what happened every evening this month."
+       },
+       {
+        "text": "How they can share the work at home",
+        "right": true
+       },
+       {
+        "text": "Why Dev shouldn't shout at his brother",
+        "why": "Shouting didn't help, but this talk wouldn't change what happens every evening."
+       },
+       {
+        "text": "Why it was rude to talk about the plate",
+        "why": "Those words are about one plate. Look at what happened on all the other evenings."
+       }
+      ],
+      "why": "Dev did this work alone for a month. That's an unfair workload, and it would bother almost anyone. When they share the work, they fix the real cause, not only tonight's fight."
+     }
+    ]
+   },
+   {
+    "slide": "slide16",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "You and your cousin both like the window seat on the bus. She always feels sick when she can't look outside. You feel fine in the other seat. It's a two-hour trip. What should you do?",
+      "choices": [
+       {
+        "text": "Let her have the window seat this time",
+        "right": true
+       },
+       {
+        "text": "Trade seats after one hour, so it's fair",
+        "why": "It sounds fair, but your cousin would feel sick for an hour."
+       },
+       {
+        "text": "Take the seat first, because you like it too",
+        "why": "You'd have the window, and she'd feel sick for two hours. Think about what the seat means to each of you."
+       },
+       {
+        "text": "Say nothing, and see who gets on first",
+        "why": "Then it's only luck. Your cousin could still feel sick for two hours."
+       }
+      ],
+      "why": "The window seat matters much more to her than to you. That's a good time to give in, like the Teddy Bear."
+     },
+     {
+      "kind": "one",
+      "ask": "Your group and another group come to a basketball court at the same time. The court closes in 40 minutes, and each group wants to play its own game. What should you do?",
+      "choices": [
+       {
+        "text": "Talk until you find a plan that everyone loves",
+        "why": "That's a good way when there's time. Here, the court could close while you're still talking."
+       },
+       {
+        "text": "Let the other group play, so nobody argues",
+        "why": "Nobody would argue, but your group wouldn't play at all."
+       },
+       {
+        "text": "Let each group play for 20 minutes",
+        "right": true
+       },
+       {
+        "text": "Start your game, and don't leave the court",
+        "why": "Your group would play, but the other group came at the same time and wants to play too."
+       }
+      ],
+      "why": "There isn't much time, and half for each group is fair. That's when the Fox works well. Each side gives up a little."
+     },
+     {
+      "kind": "one",
+      "ask": "Emre's friend took his bike without asking and brought it back later. It felt like a small thing, so Emre said nothing. Now it has happened four times, and Emre is upset. What should he do?",
+      "choices": [
+       {
+        "text": "Say nothing again, because the bike always comes back",
+        "why": "That was fine for a small thing that happened once. Look at how often it happens now."
+       },
+       {
+        "text": "Hide the bike in a place where his friend can't find it",
+        "why": "The bike would be safe, but his friend still wouldn't know that Emre is upset."
+       },
+       {
+        "text": "Take something from his friend, to show how it feels",
+        "why": "Then two people take things without asking, and they still haven't talked about the bike."
+       },
+       {
+        "text": "Ask to talk, and agree on a rule for the bike",
+        "right": true
+       }
+      ],
+      "why": "Staying quiet, like the Turtle, is okay for a tiny problem. This one keeps coming back, and it matters to Emre. It's time to talk, like the Owl, so that both of them know the rule."
+     }
+    ]
+   },
+   {
+    "slide": "slide22",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Your friend puts a funny picture of you online without asking. You're very angry. You want to calm down first, and you also want to fix the problem. What should you write?",
+      "choices": [
+       {
+        "text": "\"Forget it. I don't care what you do with the picture.\"",
+        "why": "That ends the talk, but you do care, and the picture is still there."
+       },
+       {
+        "text": "\"Please take it down. I need some time. Can we talk at 7?\"",
+        "right": true
+       },
+       {
+        "text": "\"How could you do this to me? Answer me right now!\"",
+        "why": "You have a good reason to be angry, but this could start a fight before you're calm."
+       },
+       {
+        "text": "\"It's okay. You can keep the picture there if you want.\"",
+        "why": "You'd give in while you're still angry, and the problem would stay."
+       }
+      ],
+      "why": "You ask for what you need, you take time to cool down, and you say when you'll talk. If the picture stays online, tell an adult you trust."
+     },
+     {
+      "kind": "all",
+      "ask": "Imani's team changed her slides without asking. She's upset, and the team meets in 20 minutes. Which two things would help her talk calmly?",
+      "choices": [
+       {
+        "text": "Write down how she feels and why",
+        "right": true
+       },
+       {
+        "text": "Think about how she can win the argument",
+        "why": "Then she'd come to the meeting ready to fight, not ready to talk."
+       },
+       {
+        "text": "Go for a short walk and breathe slowly",
+        "right": true
+       },
+       {
+        "text": "Ask her friends if they'd be angry too",
+        "why": "If her friends say yes, she may feel even angrier than before."
+       }
+      ],
+      "why": "The walk helps her calm down. Writing helps her find the right words before she talks to the team."
+     },
+     {
+      "kind": "one",
+      "ask": "Two boys in your class argue a lot. Today, one pushes the other one and says, \"I'll be waiting for you after school.\" Your friend says, \"They just need to cool down.\" What should you do first?",
+      "choices": [
+       {
+        "text": "Help them talk with I-statements",
+        "why": "That's a good tool for a disagreement. Here, one boy has already pushed the other."
+       },
+       {
+        "text": "Walk home with the boy who was pushed",
+        "why": "That's kind, but it may not be safe for you. This is too big for two students alone."
+       },
+       {
+        "text": "Tell a teacher about it before school ends",
+        "right": true
+       },
+       {
+        "text": "Wait, and see if they're calm tomorrow",
+        "why": "Look at the words \"after school.\" The boys need help today, so that everyone gets home safely."
+       }
+      ],
+      "why": "One boy was pushed, and someone could get hurt today. When a conflict feels unsafe, tell a trusted adult right away. The adult can help both boys."
+     }
+    ]
+   }
+  ]
+ },
+ "220": {
+  "slides": [
+   "slide01",
+   "slide02",
+   "slide03",
+   "slide04",
+   "slide05",
+   "slide06",
+   "slide07",
+   "slide08",
+   "slide09",
+   "slide10",
+   "slide11",
+   "slide12",
+   "slide13",
+   "slide14",
+   "slide15",
+   "slide16",
+   "slide17",
+   "slide18",
+   "slide19",
+   "slide20",
+   "slide21",
+   "slide22",
+   "slide23",
+   "slide24"
+  ],
+  "links": {},
+  "sets": [
+   {
+    "slide": "slide09",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "You're angry with your brother. You say, \"I need to cool down,\" and go to your room. Three days later, you still haven't talked about the problem. What was missing?",
+      "choices": [
+       {
+        "text": "A time to come back and talk",
+        "right": true
+       },
+       {
+        "text": "A \"sorry\" before you left",
+        "why": "You don't know yet who should say sorry. First you two have to talk about it."
+       },
+       {
+        "text": "A talk while you were still angry",
+        "why": "It was smart to leave first. It's hard to talk kindly when you're angry."
+       },
+       {
+        "text": "More time to cool down",
+        "why": "Three days is a lot of time. Look at what never happened in those three days."
+       }
+      ],
+      "why": "Cooling down means that you come back. If you say, \"Let's talk after dinner,\" you both know when."
+     },
+     {
+      "kind": "one",
+      "ask": "Kenji tells Lucia, \"I feel hurt, because I helped with the poster and my name isn't on it.\" Before they look for a fix, Lucia wants to show that she understood him. What should she say?",
+      "choices": [
+       {
+        "text": "\"I was so busy this week that I forgot. I'm not a mean person.\"",
+        "why": "That's about Lucia. Kenji still doesn't know if she understood how he feels."
+       },
+       {
+        "text": "\"Let's add your name now. Then we can forget about it.\"",
+        "why": "That's a good idea for later. Look at what Lucia wants to do before they look for a fix."
+       },
+       {
+        "text": "\"It's only a poster. Your name will be on the next one.\"",
+        "why": "That tells Kenji that his feeling isn't important. He may feel even more hurt."
+       },
+       {
+        "text": "\"So you're hurt, because you helped and we left your name out?\"",
+        "right": true
+       }
+      ],
+      "why": "Lucia says his feeling and the reason in her own words. Kenji can tell that she understood, and he can correct her if she's wrong."
+     },
+     {
+      "kind": "one",
+      "ask": "Your friend says, \"I felt embarrassed when you told everyone my test score.\" You say, \"So you're angry with me. Is that right?\" Your friend says, \"No, not really.\" What should you do next?",
+      "choices": [
+       {
+        "text": "Explain why it sounds like anger to you",
+        "why": "Only your friend knows how your friend feels. Think about what your friend told you first."
+       },
+       {
+        "text": "Try again, with the word your friend used",
+        "right": true
+       },
+       {
+        "text": "Start to look for a solution together",
+        "why": "It's too early for that. Your friend just told you that you didn't understand yet."
+       },
+       {
+        "text": "Say sorry, and talk about something else",
+        "why": "Saying sorry is kind, but your friend still feels that you didn't understand."
+       }
+      ],
+      "why": "Your friend said \"embarrassed,\" not \"angry.\" That's why you ask if you got it right. If you didn't, you can try again."
+     }
+    ]
+   },
+   {
+    "slide": "slide17",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "You and your sister argue about the messy kitchen. You both agree to \"keep it cleaner.\" A week later, it's messy again, and each of you thinks the other one didn't help. What was missing from your plan?",
+      "choices": [
+       {
+        "text": "A promise that you'd both try much harder",
+        "why": "You can both try hard and still wait for the other one to wash the pots."
+       },
+       {
+        "text": "A punishment for the one who forgets",
+        "why": "You can't say who forgot. Look at what the words \"keep it cleaner\" don't tell you."
+       },
+       {
+        "text": "Who does which job, and on which day",
+        "right": true
+       },
+       {
+        "text": "A parent who makes the plan for you",
+        "why": "You two can make a good plan. But do the words \"keep it cleaner\" tell you enough?"
+       }
+      ],
+      "why": "\"Keep it cleaner\" can mean many things. A plan works better when it says who does what, and by when."
+     },
+     {
+      "kind": "one",
+      "ask": "Tuan and Bao are brothers, and they share one desk. They agree that Tuan uses it before dinner and Bao uses it after. A week later, they talk about how it's going. Bao says he's too tired to study at night. What should they do?",
+      "choices": [
+       {
+        "text": "Find new times that are good for both of them",
+        "right": true
+       },
+       {
+        "text": "Keep the plan, because they both agreed to it",
+        "why": "They did agree, but now they know something new. Look at what Bao said."
+       },
+       {
+        "text": "Stop sharing the desk, because the plan failed",
+        "why": "One part is hard for Bao. That doesn't mean that the whole plan failed."
+       },
+       {
+        "text": "Give Bao the desk all day, because he's tired",
+        "why": "That helps Bao, but then Tuan has no desk."
+       }
+      ],
+      "why": "That's why you check back. A plan can be fair and still need a small change after you try it."
+     },
+     {
+      "kind": "one",
+      "ask": "Nadia and Lena have to share a room this summer. Nadia wants the window open at night, because she gets hot. Lena wants it closed, because the street is loud. What would give both of them what they really need?",
+      "choices": [
+       {
+        "text": "Open the window for half of the night",
+        "why": "It sounds fair, but Nadia would be hot for half the night, and Lena would hear the street for the other half."
+       },
+       {
+        "text": "Let Nadia choose, because heat is worse than noise",
+        "why": "Nadia would sleep well, but Lena would hear the street all night."
+       },
+       {
+        "text": "Close the window, because Lena needs her sleep",
+        "why": "Lena would sleep well, but Nadia would still be hot."
+       },
+       {
+        "text": "Close the window, and put a quiet fan next to Nadia",
+        "right": true
+       }
+      ],
+      "why": "Nadia needs to feel cool, and Lena needs quiet. When you ask what each person needs, you can find a win-win."
+     }
+    ]
+   },
+   {
+    "slide": "slide21",
+    "questions": [
+     {
+      "kind": "all",
+      "ask": "You promised to walk home with your little brother. You forgot, and he waited alone for an hour. Which two things should you say in a real apology?",
+      "choices": [
+       {
+        "text": "\"I'm sorry I forgot you. That was my mistake.\"",
+        "right": true
+       },
+       {
+        "text": "\"I forgot because I had so much homework today.\"",
+        "why": "It may be true, but it's an excuse. It puts the blame on your homework."
+       },
+       {
+        "text": "\"I'm sorry if you got sad.\"",
+        "why": "\"If you got sad\" makes it about his feelings. It doesn't say what you did."
+       },
+       {
+        "text": "\"It must have been hard to wait there alone.\"",
+        "right": true
+       }
+      ],
+      "why": "One says exactly what you did. The other shows that you understand how it felt. After that, say how you'll make it right."
+     },
+     {
+      "kind": "one",
+      "ask": "Gabriel broke his friend's headphones. He said what he did, he said why it was hurtful, and he bought new ones. His friend says, \"Thanks. I'm still a little upset.\" What should Gabriel do now?",
+      "choices": [
+       {
+        "text": "Ask, \"What else do you want from me?\"",
+        "why": "That sounds angry. His friend didn't ask for anything. He only said how he feels."
+       },
+       {
+        "text": "Say that he understands, and give his friend time",
+        "right": true
+       },
+       {
+        "text": "Say sorry every day until his friend feels fine",
+        "why": "Gabriel wants to help, but then his friend may feel that he has to be fine right away."
+       },
+       {
+        "text": "Buy a second gift, so his friend feels better",
+        "why": "His friend already has new headphones. Another gift won't change how he feels today."
+       }
+      ],
+      "why": "Gabriel's apology had all three parts. An apology is a start, and his friend may need more time to feel better."
+     },
+     {
+      "kind": "one",
+      "ask": "For weeks, some students have made jokes about Aisha and left her out on purpose. She tells you about it and says, \"Please don't tell anyone. I don't want to cause trouble.\" What should you do?",
+      "choices": [
+       {
+        "text": "Keep her secret, because she asked you to",
+        "why": "Many secrets are fine to keep. But with this one, nobody can help her while she's being hurt."
+       },
+       {
+        "text": "Be extra kind to her, and wait for it to stop",
+        "why": "Being kind helps her, but this has gone on for weeks. It isn't stopping by itself."
+       },
+       {
+        "text": "Tell an adult you trust, and explain to Aisha why",
+        "right": true
+       },
+       {
+        "text": "Tell those students to stop, and say nothing else",
+        "why": "That's brave, but they've done this for weeks. They may not listen, and it could get worse."
+       }
+      ],
+      "why": "It happens on purpose, again and again, so this is bullying. It isn't Aisha's fault, and it isn't wrong to ask for help. An adult can help to keep her safe."
+     }
+    ]
+   }
+  ]
+ },
+ "231": {
+  "slides": [
+   "slide01",
+   "slide02",
+   "slide03",
+   "slide04",
+   "slide05",
+   "slide06",
+   "slide07",
+   "slide08",
+   "slide09",
+   "slide10",
+   "slide11",
+   "slide12",
+   "slide13",
+   "slide14",
+   "slide15",
+   "slide16",
+   "slide17",
+   "slide18"
+  ],
+  "links": {},
+  "sets": [
+   {
+    "slide": "slide08",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Your school radio team has made 20 shows together, and everyone knows their job. This week, you tell each person what to do, minute by minute. Two people look annoyed. What should you change?",
+      "choices": [
+       {
+        "text": "Trust people to do their jobs, and help if they ask",
+        "right": true
+       },
+       {
+        "text": "Explain each step again, but more slowly",
+        "why": "They've made 20 shows. They already know the steps."
+       },
+       {
+        "text": "Let the team vote on every step of the show",
+        "why": "They'd spend a lot of time voting on things they already know how to do."
+       },
+       {
+        "text": "Do those two people's jobs yourself this week",
+        "why": "They know their jobs. They may feel worse if you take the jobs away."
+       }
+      ],
+      "why": "This team knows what to do. When you tell people every small step, they may feel that you don't trust them. The delegating style fits better."
+     },
+     {
+      "kind": "one",
+      "ask": "At dinner, your mom says, \"Work was so hard today. Two people were sick, and I did everything alone.\" You want to use active listening. What should you say first?",
+      "choices": [
+       {
+        "text": "\"You should tell your boss that you need help.\"",
+        "why": "That's advice. She doesn't know yet if you understood how her day was."
+       },
+       {
+        "text": "\"My day was hard too. I had two tests today.\"",
+        "why": "Now you're talking about your day. She was still telling you about hers."
+       },
+       {
+        "text": "\"Don't think about it now. Let's enjoy our dinner.\"",
+        "why": "You want her to feel better, but it sounds like you don't want to hear about it."
+       },
+       {
+        "text": "\"So you did three people's work? What was the hardest part?\"",
+        "right": true
+       }
+      ],
+      "why": "You say what you heard in your own words, and then you ask a question to learn more. Your mom can tell that you listened."
+     },
+     {
+      "kind": "one",
+      "ask": "When someone on your team makes a mistake, others laugh about it later. Now people hide their mistakes. What should your team work on first?",
+      "choices": [
+       {
+        "text": "A clear goal, so that everyone knows what to do",
+        "why": "People can know the goal and still hide their mistakes. Look at why they hide them."
+       },
+       {
+        "text": "Trust, so that people feel safe with each other",
+        "right": true
+       },
+       {
+        "text": "Clear roles, so that each person knows their job",
+        "why": "People can know their jobs and still hide mistakes. Look at what happens after someone makes one."
+       },
+       {
+        "text": "More rules, so that nobody makes mistakes",
+        "why": "Everyone makes mistakes, even with many rules. Look at what happens after a mistake."
+       }
+      ],
+      "why": "People hide mistakes when they're afraid that others will laugh. When they trust each other, they can talk about a mistake and fix it together."
+     }
+    ]
+   },
+   {
+    "slide": "slide10",
+    "questions": [
+     {
+      "kind": "order",
+      "ask": "You started a game without your friend Wei, and now you're both angry. You want to fix it with the Work-It-Out Method. Put the steps in order.",
+      "choices": [
+       {
+        "text": "You say, \"So you felt left out. Did I get that right?\"",
+        "place": 3
+       },
+       {
+        "text": "You both take a break until after dinner",
+        "place": 1
+       },
+       {
+        "text": "You both think of ideas and agree on a plan",
+        "place": 4
+       },
+       {
+        "text": "Wei says, \"I felt left out when you started without me.\"",
+        "place": 2
+       }
+      ],
+      "hint": "Calm down before you talk. Then show that you understood what the other person said. Look for a plan last.",
+      "why": "You both cool down, Wei says how he feels, and you say it back to him. Now you both know the problem, so you can find a plan that fixes it."
+     },
+     {
+      "kind": "one",
+      "ask": "Olga and Ravi choose a birthday gift for a friend, and Olga pays $30. She thinks Ravi will pay half. Ravi thinks he only helped her choose it. Now they're both upset. What should they do first?",
+      "choices": [
+       {
+        "text": "Find out which one of them is wrong",
+        "why": "Neither of them did anything mean. Look at what each one thought."
+       },
+       {
+        "text": "Agree that Ravi pays $15 right now",
+        "why": "That could be fair, but Ravi still wouldn't know why Olga wants money from him."
+       },
+       {
+        "text": "Tell each other what they thought the plan was",
+        "right": true
+       },
+       {
+        "text": "Stop talking about it, because it's only money",
+        "why": "They're both upset, so the problem won't go away if they're quiet about it."
+       }
+      ],
+      "why": "This is a misunderstanding. When each one hears what the other one thought, they can agree on what's fair."
+     },
+     {
+      "kind": "one",
+      "ask": "Anya always agrees with her friends, so nobody argues. Lately, she feels that her ideas don't count. Tonight, they choose a topic for a big project, and she has an idea that she really likes. What should she do?",
+      "choices": [
+       {
+        "text": "Share her idea, and ask what the others want",
+        "right": true
+       },
+       {
+        "text": "Agree with her friends again, so nobody gets upset",
+        "why": "That's fine for small things. This matters to her, and she already feels that her ideas don't count."
+       },
+       {
+        "text": "Say that she won't work on any other topic",
+        "why": "Her friends would have no choice. Their ideas should count too."
+       },
+       {
+        "text": "Say nothing tonight, and tell one friend later",
+        "why": "They choose the topic tonight, so it would be too late."
+       }
+      ],
+      "why": "Giving in is okay when something is small. When it matters, act like the Owl. Look for a topic that works for everyone, Anya too."
+     }
+    ]
+   },
+   {
+    "slide": "slide16",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Layla writes a goal: \"I will be a better listener.\" Her brother asks, \"How will you know that you did it?\" Which goal would answer his question?",
+      "choices": [
+       {
+        "text": "I will try to listen much more than I did before",
+        "why": "How much is \"much more\"? She couldn't tell if she did it."
+       },
+       {
+        "text": "I will become the best listener in my whole family",
+        "why": "Who decides who is the best? She couldn't tell if she did it."
+       },
+       {
+        "text": "I will think about good listening every morning",
+        "why": "She'd know if she did it. But she could think about listening every morning and still not listen to anyone."
+       },
+       {
+        "text": "I will put my phone away at dinner every day this week",
+        "right": true
+       }
+      ],
+      "why": "Every evening, Layla can tell if she did it, because it says exactly what she will do and when. Putting your phone away is also the first part of active listening."
+     },
+     {
+      "kind": "one",
+      "ask": "Viktor writes, \"The most important thing I learned is to let people finish before I answer.\" His teacher asks, \"And what will you do with that?\" What should he add?",
+      "choices": [
+       {
+        "text": "That the course was fun and interesting",
+        "why": "That's nice to hear, but it isn't about what he'll do with his lesson."
+       },
+       {
+        "text": "That he'll do this at dinner with his family",
+        "right": true
+       },
+       {
+        "text": "That he learned many other things too",
+        "why": "He already has one clear lesson. \"Many other things\" doesn't tell us anything new."
+       },
+       {
+        "text": "That everyone in the world should listen more",
+        "why": "That's about other people. What will Viktor do himself?"
+       }
+      ],
+      "why": "Viktor already named one real lesson. Now he also names one real place where he'll use it."
+     },
+     {
+      "kind": "one",
+      "ask": "Paulo wrote in his reflection, \"I will cool down before I talk about a problem.\" On Saturday, a teammate makes a mistake, and their team loses. Paulo is angry. What would show that he uses what he learned?",
+      "choices": [
+       {
+        "text": "He shouts at his teammate, and then he says sorry",
+        "why": "Saying sorry is good, but he shouted before he was calm."
+       },
+       {
+        "text": "He tells his team about the course he finished",
+        "why": "Telling people about a lesson isn't the same as using it."
+       },
+       {
+        "text": "He takes a short walk, and then he talks to his teammate",
+        "right": true
+       },
+       {
+        "text": "He goes home, and he never talks about the game",
+        "why": "He didn't shout, but look at the second part of what he wrote."
+       }
+      ],
+      "why": "First he cools down, and then he talks. He uses his lesson in a real place, at a difficult moment."
+     }
+    ]
+   }
+  ]
+ }
+}

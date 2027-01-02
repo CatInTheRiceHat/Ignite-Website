@@ -1,0 +1,1129 @@
+{
+ "1017": {
+  "sets": [
+   {
+    "after": "utbothmakebiglosseslesslikely.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Ji-ho owns shares in five companies. All five make video games. He says, \"My money is spread out now.\" What would help him spread it better?",
+      "choices": [
+       {
+        "text": "Shares in five more game companies",
+        "why": "If people buy fewer games, all ten companies could drop together."
+       },
+       {
+        "text": "Companies from other industries too",
+        "right": true
+       },
+       {
+        "text": "Only the best of the five companies",
+        "why": "Then all of his money would be in one company."
+       },
+       {
+        "text": "More money in each of the five",
+        "why": "He would have more money in games. That doesn't spread it."
+       }
+      ],
+      "why": "Game companies can have a bad year at the same time. Other industries often have their good and bad years at different times."
+     },
+     {
+      "kind": "one",
+      "ask": "You spend $6 on apples every week, even when the price changes. Last week one apple cost $2. This week one apple costs $1. What happens this week?",
+      "choices": [
+       {
+        "text": "You get 3 apples, the same as last week",
+        "why": "Last week you got 3 apples for $6. Now each apple costs less."
+       },
+       {
+        "text": "You save $3, because apples cost less",
+        "why": "You still spend $6 every week. Look at how many apples you get."
+       },
+       {
+        "text": "You wait, because the price may drop again",
+        "why": "You buy every week, at any price. You don't try to guess the best day."
+       },
+       {
+        "text": "You get 6 apples, more than last week",
+        "right": true
+       }
+      ],
+      "why": "The same $6 buys more when the price is low. People who invest the same amount every month also get more shares when the price is low, and fewer when it's high."
+     },
+     {
+      "kind": "one",
+      "ask": "Hye-jin invests $30 every month. In May one share costs $30, so she gets 1 share. In June one share costs $10, so she gets 3 shares. How much did she pay for each share on average?",
+      "choices": [
+       {
+        "text": "$15, because she got 4 shares for $60",
+        "right": true
+       },
+       {
+        "text": "$20, because that's between $30 and $10",
+        "why": "$20 is the middle of the two prices. But she didn't buy the same number of shares each month."
+       },
+       {
+        "text": "$10, because most of her shares cost $10",
+        "why": "Three shares cost $10, but one cost $30. Count all four."
+       },
+       {
+        "text": "$30, because she invests $30 every month",
+        "why": "$30 is what she spends in one month. Count her shares too."
+       }
+      ],
+      "why": "$60 ÷ 4 shares = $15. She got more shares in the month with the low price, so her average is closer to $10 than to $30."
+     }
+    ]
+   }
+  ]
+ },
+ "567": {
+  "sets": [
+   {
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "On the stock market, people buy and sell with each other, and prices can change all day. Which of these works most like the stock market?",
+      "choices": [
+       {
+        "text": "A store that sells new games at one set price",
+        "why": "The store is the only seller, and its price stays the same."
+       },
+       {
+        "text": "A library that lends games for free",
+        "why": "Nobody buys or sells there, and there is no price."
+       },
+       {
+        "text": "An app where people sell used games to each other",
+        "right": true
+       },
+       {
+        "text": "A website where you pay $5 a month to play games",
+        "why": "Everyone pays the same price to one company. People don't sell to each other."
+       }
+      ],
+      "why": "Buyers and sellers meet in the app, and a game is worth what a buyer will pay. People trade shares in the same way."
+     },
+     {
+      "kind": "one",
+      "ask": "A toy company has bad news. Today many people want to sell its shares, and only a few want to buy. Your grandmother wants to sell her share today. What will most likely happen?",
+      "choices": [
+       {
+        "text": "She can sell it for yesterday's price",
+        "why": "A share is worth what a buyer will pay today. And today only a few people want to buy."
+       },
+       {
+        "text": "She gets a high price, because many people sell",
+        "why": "Many sellers want the same few buyers. Think about what that does to the price."
+       },
+       {
+        "text": "The company has to buy it back from her",
+        "why": "Investors trade with each other. The company doesn't have to buy her share."
+       },
+       {
+        "text": "She has to sell it for a lower price",
+        "right": true
+       }
+      ],
+      "why": "With more sellers than buyers, the price goes down. The few buyers can choose, so she gets less for her share."
+     },
+     {
+      "kind": "one",
+      "ask": "In a recession, the whole economy gets weaker. One phone company still sells many phones and makes good profits. But its share price drops, like the share prices of many other companies. What is the most likely reason?",
+      "choices": [
+       {
+        "text": "Investors are worried about the whole economy",
+        "right": true
+       },
+       {
+        "text": "People don't like the company's phones anymore",
+        "why": "The company still sells many phones. Look at what is happening to other companies."
+       },
+       {
+        "text": "The company chose a lower price for its shares",
+        "why": "Buyers and sellers set the price, not the company."
+       },
+       {
+        "text": "The company made too much profit this year",
+        "why": "Strong profits often help a share price. Look at what is happening to other companies."
+       }
+      ],
+      "why": "A recession can pull many stocks down, even when one company does well. The reason here is bigger than one company."
+     }
+    ]
+   }
+  ]
+ },
+ "569": {
+  "sets": [
+   {
+    "after": "loweconomy,usuallypullsitdown.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Yesterday people offered you $2 for your game card. Today they offer you $6. The card is the same, and you didn't ask for more. What most likely changed?",
+      "choices": [
+       {
+        "text": "More people want to buy the card now",
+        "right": true
+       },
+       {
+        "text": "More people want to sell the card now",
+        "why": "Then buyers could choose from many cards. Think about what that does to a price."
+       },
+       {
+        "text": "The card is in better condition now",
+        "why": "The story says that the card is the same."
+       },
+       {
+        "text": "Fewer people play the game now",
+        "why": "Then fewer people would want the card. Think about what that does to a price."
+       }
+      ],
+      "why": "When lots of people want to buy the same thing, the price goes up. Share prices move in the same way."
+     },
+     {
+      "kind": "order",
+      "ask": "A bakery company wants to open 20 new shops. Later, Selin owns one share of the company. What happened? Put the steps in order.",
+      "choices": [
+       {
+        "text": "Farid buys one of the first shares with an app",
+        "place": 3
+       },
+       {
+        "text": "Selin buys that share from Farid a year later",
+        "place": 4
+       },
+       {
+        "text": "The company needs money for the new shops",
+        "place": 1
+       },
+       {
+        "text": "The company sells shares to the public for the first time",
+        "place": 2
+       }
+      ],
+      "hint": "Start with the reason why the company sells shares. People can trade a share only after the company has sold it.",
+      "why": "The company needs money, so it sells its first shares. After that, people like Farid and Selin trade the shares with each other."
+     },
+     {
+      "kind": "one",
+      "ask": "Three years ago, a bike company sold its first shares to the public. Today Marek buys one of those shares for $30 on an exchange. Who gets his $30?",
+      "choices": [
+       {
+        "text": "The company, because it's a share of the company",
+        "why": "The company got its money when it first sold the share. Think about who owned it until today."
+       },
+       {
+        "text": "The exchange, because the sale happens there",
+        "why": "An exchange is the place where people trade. It doesn't own the share."
+       },
+       {
+        "text": "The person who owned the share before him",
+        "right": true
+       },
+       {
+        "text": "All the people who own shares in the company",
+        "why": "The others still have their shares. They didn't sell anything to Marek."
+       }
+      ],
+      "why": "After the first sale, people trade shares with each other. So Marek pays the person who sells the share, not the company."
+     }
+    ]
+   }
+  ]
+ },
+ "571": {
+  "slides": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5"
+  ],
+  "links": {
+   "p5": {
+    "text": "Watch the Video",
+    "url": "http://www.youtube.com/watch?v=p7HKvqRI_Bo"
+   }
+  },
+  "sets": [
+   {
+    "slide": "p4",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "20 students each pay $5 to start a small school shop. Each student owns one equal share of it. A year later, the whole shop is worth $200. How much is one share worth now?",
+      "choices": [
+       {
+        "text": "$5, because that's what each student paid",
+        "why": "$5 was the price at the start. Look at what the shop is worth now."
+       },
+       {
+        "text": "$10, because $200 split into 20 shares is $10",
+        "right": true
+       },
+       {
+        "text": "$20, because there are 20 students",
+        "why": "20 is the number of shares, not the price of one."
+       },
+       {
+        "text": "$200, because that's what the shop is worth",
+        "why": "That's the whole shop. Each student owns only a small part of it."
+       }
+      ],
+      "why": "Each student owns a small part of the shop. When the shop is worth more or less, each part is too. A share of a company is the same idea."
+     },
+     {
+      "kind": "all",
+      "ask": "A company makes school bags. Which two pieces of news would most likely make its share price go up?",
+      "choices": [
+       {
+        "text": "It sold many more bags than people expected",
+        "right": true
+       },
+       {
+        "text": "A fire closed its only factory for three months",
+        "why": "Without its factory, it can't make bags. Think about what people do after bad news."
+       },
+       {
+        "text": "Its profits were much weaker than last year",
+        "why": "After weak profits, many people want to sell their shares."
+       },
+       {
+        "text": "The economy is growing, and families buy more",
+        "right": true
+       }
+      ],
+      "why": "Good sales and a growing economy make more people want to own the share. When there are more buyers than sellers, the price goes up."
+     },
+     {
+      "kind": "one",
+      "ask": "A company has good news: strong profits. But on the same day, its share price drops. How is that possible?",
+      "choices": [
+       {
+        "text": "The company chose a lower price that day",
+        "why": "A company doesn't choose its share price each day. Think about who does."
+       },
+       {
+        "text": "Good news always makes the price drop",
+        "why": "Good news often makes the price go up. This day was different."
+       },
+       {
+        "text": "More people wanted to sell than to buy",
+        "right": true
+       },
+       {
+        "text": "Nobody wanted to trade the share that day",
+        "why": "If nobody traded the share, its price would stay the same."
+       }
+      ],
+      "why": "Buyers and sellers set the price, not the news. Maybe many investors had expected even stronger profits, so they sold. When more people want to sell than to buy, the price goes down."
+     }
+    ]
+   }
+  ]
+ },
+ "574": {
+  "sets": [
+   {
+    "after": "moneyyouwon'tneedforafewyears.",
+    "questions": [
+     {
+      "kind": "all",
+      "ask": "Your family has four goals. Which two goals fit a savings account better than investing?",
+      "choices": [
+       {
+        "text": "A school trip that you pay for in three months",
+        "right": true
+       },
+       {
+        "text": "A house in 15 years",
+        "why": "15 years is a long time. You don't need this money soon."
+       },
+       {
+        "text": "Money for your parents in 25 years",
+        "why": "Your parents will use this money many years from now, not soon."
+       },
+       {
+        "text": "A birthday party next month",
+        "right": true
+       }
+      ],
+      "why": "You need the money for the trip and the party soon. In a savings account it stays safe, so it's there when you have to pay."
+     },
+     {
+      "kind": "one",
+      "ask": "Your video channel has 10 fans. Every month, every fan brings one new fan. The new fans start to do this the next month. How many fans do you have after 3 months?",
+      "choices": [
+       {
+        "text": "30, because 10 fans × 3 months is 30",
+        "why": "You already start with 10, and the new fans bring people too. Count one month at a time."
+       },
+       {
+        "text": "40, because 10 new fans come every month",
+        "why": "That counts only the first 10 fans. The new fans bring people too."
+       },
+       {
+        "text": "20, because each fan brings one new fan",
+        "why": "That's after one month. Two more months are left."
+       },
+       {
+        "text": "80, because the number doubles every month",
+        "right": true
+       }
+      ],
+      "why": "10, 20, 40, 80. The new fans bring fans too. Compound growth works like this: the money you earned can start to earn money too."
+     },
+     {
+      "kind": "one",
+      "ask": "You see a post online. It says, \"$100 a month becomes $262,000!\" The lesson uses the same numbers in an example. What important thing does the post not tell you?",
+      "choices": [
+       {
+        "text": "$100 a month is too little money to grow",
+        "why": "The lesson's example uses $100 a month too, and the money can grow. Think about how long that takes."
+       },
+       {
+        "text": "It takes 40 years, and the growth isn't sure",
+        "right": true
+       },
+       {
+        "text": "You have to put in all $262,000 yourself",
+        "why": "In the lesson's example, you put in $48,000. Count how many months of $100 that is."
+       },
+       {
+        "text": "You have to choose the one best company",
+        "why": "The lesson's example isn't about one company. Ask when this happens, and if anyone can be sure."
+       }
+      ],
+      "why": "The lesson's example needs 40 years and about 7% growth a year. Real investments go up and down, so nobody can promise you this number."
+     }
+    ]
+   }
+  ]
+ },
+ "575": {
+  "slides": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "p6",
+   "p7",
+   "p8",
+   "p9",
+   "p10",
+   "p11",
+   "p12",
+   "p13",
+   "s21_slide",
+   "s22_slide",
+   "s23_slide",
+   "s24_slide",
+   "s25_slide",
+   "s26_slide",
+   "p14",
+   "p15",
+   "p16"
+  ],
+  "links": {
+   "p5": {
+    "text": "Watch the Video",
+    "url": "http://www.youtube.com/watch?v=p7HKvqRI_Bo"
+   },
+   "p13": {
+    "text": "Watch the Video",
+    "url": "http://www.youtube.com/watch?v=CMQLdJa64Wk"
+   }
+  },
+  "sets": [
+   {
+    "slide": "p8",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "You want one number that shows how your whole class did on a test. Which number works best?",
+      "choices": [
+       {
+        "text": "The highest score in the class",
+        "why": "That shows only one student. The others could be very different."
+       },
+       {
+        "text": "Your own score on the test",
+        "why": "That shows how you did. It doesn't tell you about the others."
+       },
+       {
+        "text": "The number of students in the class",
+        "why": "That shows how big the class is, not how the test went."
+       },
+       {
+        "text": "The average score of the whole class",
+        "right": true
+       }
+      ],
+      "why": "The average puts all the scores into one number. A stock index does this for the market: one number for a whole group of stocks."
+     },
+     {
+      "kind": "one",
+      "ask": "Jamal bought a share for $40. A year later, the share is worth $43. The company also paid him a $2 dividend. How much did he gain in all?",
+      "choices": [
+       {
+        "text": "$5, from the price and the dividend",
+        "right": true
+       },
+       {
+        "text": "$3, because the share went from $40 to $43",
+        "why": "That's one part. Look at what the company paid him too."
+       },
+       {
+        "text": "$2, because only the dividend is cash",
+        "why": "The dividend is cash. But his share is also worth more than before."
+       },
+       {
+        "text": "$45, because he has $43 and $2",
+        "why": "That's everything he has now. He paid $40 for the share."
+       }
+      ],
+      "why": "The share is worth $3 more, and the dividend adds $2. This was a good year for Jamal. In a bad year, the price can also fall."
+     },
+     {
+      "kind": "one",
+      "ask": "The S&P 500 went up in 17 of the last 20 years. Your friend says, \"So it can't drop next year!\" What is the best answer?",
+      "choices": [
+       {
+        "text": "\"You're right. It goes up almost every year.\"",
+        "why": "Almost every year isn't every year. Look at the other 3 years."
+       },
+       {
+        "text": "\"It went up too often, so it has to drop now.\"",
+        "why": "Good years don't mean that a bad year has to come next. Nobody knows what next year brings."
+       },
+       {
+        "text": "\"It dropped in 3 of those years, so it can drop again.\"",
+        "right": true
+       },
+       {
+        "text": "\"Nobody can lose money when they own 500 companies.\"",
+        "why": "In 2008 the S&P 500 fell 37%, even with 500 companies in it."
+       }
+      ],
+      "why": "17 good years are a lot, but the other 3 were bad years. Nobody knows if next year will be a good one."
+     }
+    ]
+   },
+   {
+    "slide": "s22_slide",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "One shop pays for everything your school club does. Now the shop may close. What is the safest way for the club to get money in the future?",
+      "choices": [
+       {
+        "text": "Ask several shops for a small amount each",
+        "right": true
+       },
+       {
+        "text": "Find one bigger shop to pay for everything",
+        "why": "A bigger shop can close too. Then the club would have the same problem again."
+       },
+       {
+        "text": "Ask the same shop for more money this month",
+        "why": "That helps for a short time. But this shop may close soon."
+       },
+       {
+        "text": "Ask one rich family to pay for everything",
+        "why": "The family could stop paying one day. Then the club would have the same problem again."
+       }
+      ],
+      "why": "If one shop stops paying, the others still help. That's the idea of diversification: one problem can't take everything."
+     },
+     {
+      "kind": "one",
+      "ask": "An ad says, \"Our investment grows as fast as stocks, and it's as safe as a savings account!\" Why should you be careful?",
+      "choices": [
+       {
+        "text": "A savings account isn't a safe place for money",
+        "why": "A savings account has very low risk. Look at the two promises together."
+       },
+       {
+        "text": "Faster growth usually comes with more risk",
+        "right": true
+       },
+       {
+        "text": "Stocks always grow slower than savings accounts",
+        "why": "Stocks have grown faster than cash over many years. Look at the two promises together."
+       },
+       {
+        "text": "A good investment never needs an ad",
+        "why": "Real companies use ads too. Look at what this ad promises."
+       }
+      ],
+      "why": "Something that can grow fast can usually also drop a lot. An ad that promises fast growth with no risk is a reason to stop and ask an adult."
+     },
+     {
+      "kind": "one",
+      "ask": "Your school has 200 students. Imagine that the number grows about 7% every year. The Rule of 72 says that it doubles in about 10 years. About how many students will there be in 20 years?",
+      "choices": [
+       {
+        "text": "400, because the number doubles",
+        "why": "That's after about 10 years. The question asks about 20 years."
+       },
+       {
+        "text": "600, because 200 more come every 10 years",
+        "why": "After 10 years, the school is bigger. So more than 200 new students come in the next 10 years."
+       },
+       {
+        "text": "4,000, because 200 × 20 years is 4,000",
+        "why": "That adds 200 students every year. But 7% of 200 is only 14."
+       },
+       {
+        "text": "800, because the number doubles two times",
+        "right": true
+       }
+      ],
+      "why": "200, 400, 800. The Rule of 72 works for anything that grows by a percent each year, like students or money. It's only an estimate, because real numbers can also go down."
+     }
+    ]
+   },
+   {
+    "slide": "p14",
+    "questions": [
+     {
+      "kind": "all",
+      "ask": "Many investing mistakes happen when fear or excitement makes the decision. That can happen in daily life too. Which two choices come from a strong feeling?",
+      "choices": [
+       {
+        "text": "You quit the team one minute after you lose a game",
+        "right": true
+       },
+       {
+        "text": "You wait one day before you buy a new jacket",
+        "why": "Waiting a day gives you time to think."
+       },
+       {
+        "text": "You buy shoes right after an exciting video",
+        "right": true
+       },
+       {
+        "text": "You compare two phones before you choose one",
+        "why": "You look at the facts first. That's a calm decision."
+       }
+      ],
+      "why": "In both, there was no time to think. Selling in a panic, or buying a stock because it's popular online, is the same mistake with money."
+     },
+     {
+      "kind": "one",
+      "ask": "Your aunt has $2,000 in a fund with a 1% yearly fee. She says, \"I never get a bill, so it's free.\" What is true?",
+      "choices": [
+       {
+        "text": "She's right, because no bill means no fee",
+        "why": "The fund has a 1% fee, even if no bill comes. Find out how much that is."
+       },
+       {
+        "text": "She pays the 1% only once, when she starts",
+        "why": "It's a yearly fee. Think about what happens in the second year."
+       },
+       {
+        "text": "About $20 is taken from her fund every year",
+        "right": true
+       },
+       {
+        "text": "About $200 is taken from her fund every year",
+        "why": "$200 would be 10% of $2,000. The fee is only 1%."
+       }
+      ],
+      "why": "1% of $2,000 is $20. She gets no bill, because the fee comes out of the fund itself. That's easy to miss, so always ask how big the fee is."
+     },
+     {
+      "kind": "one",
+      "ask": "Your grandfather invested $1,000. Now the investment is worth $800. He is scared and wants to sell it today. What happens if he sells?",
+      "choices": [
+       {
+        "text": "He gets his $1,000 back",
+        "why": "Buyers pay today's price. Look at what the investment is worth now."
+       },
+       {
+        "text": "He gets $800, and it won't rise or fall after that",
+        "right": true
+       },
+       {
+        "text": "He loses nothing, because prices can rise again",
+        "why": "Prices can rise again, or they can fall more. But after he sells, he doesn't own the investment."
+       },
+       {
+        "text": "He loses all of the money that he invested",
+        "why": "He still gets something for it. Look at what the investment is worth today."
+       }
+      ],
+      "why": "After he sells, he has $800 and no investment. If he doesn't sell, the price may rise, or it may fall even further. Nobody knows which, so it's better to decide when he is calm."
+     }
+    ]
+   }
+  ]
+ },
+ "579": {
+  "sets": [
+   {
+    "after": "onusuallyholdmorebondsandcash.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "You keep $20 in a drawer. At first, a movie ticket costs $10. Three years later, it costs $12. What happened to your $20?",
+      "choices": [
+       {
+        "text": "It buys less than before",
+        "right": true
+       },
+       {
+        "text": "It buys more than before",
+        "why": "Tickets cost more now. Count how many you can buy with $20."
+       },
+       {
+        "text": "It isn't $20 anymore",
+        "why": "The money in the drawer is still $20. Look at what you can buy with it."
+       },
+       {
+        "text": "Nothing, because it's still $20",
+        "why": "The number is the same. Now count how many tickets you can buy."
+       }
+      ],
+      "why": "You could buy two tickets before, and now only one. When prices rise, the same money buys less. That's inflation."
+     },
+     {
+      "kind": "one",
+      "ask": "Pizza A has 4 slices, and each slice costs $3. Pizza B has 12 slices, and each slice costs $2. Which whole pizza costs more?",
+      "choices": [
+       {
+        "text": "Pizza A, because one slice costs more",
+        "why": "That's the price of one slice. You want the price of the whole pizza."
+       },
+       {
+        "text": "Pizza A, because it has bigger slices",
+        "why": "The story doesn't say that. Use the two numbers you have for each pizza."
+       },
+       {
+        "text": "Pizza B, because all its slices cost $24",
+        "right": true
+       },
+       {
+        "text": "You can't know from the price of one slice",
+        "why": "You also know how many slices there are. Use both numbers."
+       }
+      ],
+      "why": "12 × $2 is $24, and 4 × $3 is only $12. Companies work the same way: market cap is the share price times the number of shares."
+     },
+     {
+      "kind": "one",
+      "ask": "Elif compares game companies. One has a much lower P/E than the others, so people pay less for each $1 it earns. Elif thinks, \"That must be a good share for a low price!\" What should she find out first?",
+      "choices": [
+       {
+        "text": "If the share price is under $10",
+        "why": "The share price on its own doesn't tell you if a stock is cheap."
+       },
+       {
+        "text": "If the company is having trouble",
+        "right": true
+       },
+       {
+        "text": "If she likes the company's games",
+        "why": "She can like the games, and the company can still lose money."
+       },
+       {
+        "text": "If her friends want to buy it too",
+        "why": "Her friends may not know more than she does. Look for a reason why people pay so little."
+       }
+      ],
+      "why": "A low P/E can mean a good share for a low price (a bargain). It can also mean that the company is having trouble. Elif needs to know which one it is."
+     }
+    ]
+   }
+  ]
+ },
+ "586": {
+  "pages": {
+   "29": [
+    {
+     "after": "derstandBorrowingmoneytoinvest",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Nikhil has $300 for a school trip, and he has to pay in two months. A friend says, \"Invest it, so it can grow!\" Why is that a risky idea?",
+       "choices": [
+        {
+         "text": "$300 is too little money to invest",
+         "why": "People can invest small amounts too. Look at when Nikhil needs the money."
+        },
+        {
+         "text": "The value could drop just before he has to pay",
+         "right": true
+        },
+        {
+         "text": "Invested money never grows in the first year",
+         "why": "It can grow in the first year, and it can also drop. Look at when he needs the money."
+        },
+        {
+         "text": "His friend would get a part of his money",
+         "why": "Nothing in the story says that. Look at what can happen to the $300."
+        }
+       ],
+       "why": "Prices can drop, and two months may be too short for them to recover. Needing the money soon makes an investment riskier."
+      },
+      {
+       "kind": "one",
+       "ask": "Your uncle wants to invest in a company. You ask him how the company makes money. He says, \"I don't know, but everyone says it's great.\" What should he do first?",
+       "choices": [
+        {
+         "text": "Invest only half of his money in it",
+         "why": "Half is less. But he would still have money in something he doesn't understand."
+        },
+        {
+         "text": "Ask more people if they like the company",
+         "why": "More people can like it, and he still won't know how it makes money."
+        },
+        {
+         "text": "Buy now, before the price goes up",
+         "why": "Nobody knows if the price will go up. And he still doesn't know what he is buying."
+        },
+        {
+         "text": "Learn how the company makes money",
+         "right": true
+        }
+       ],
+       "why": "It's riskier to buy something you don't understand. When he knows how the company works, he can decide if he wants the risk."
+      },
+      {
+       "kind": "one",
+       "ask": "Petra borrows $500 from a bank and invests all of it. Then her investment falls to $400. How much does she have to pay back to the bank?",
+       "choices": [
+        {
+         "text": "$400, because that's what she has now",
+         "why": "The bank gave her $500. Her loss doesn't change what she owes."
+        },
+        {
+         "text": "$100, because that's what she lost",
+         "why": "$100 is her loss so far. Look at how much she borrowed."
+        },
+        {
+         "text": "$500, plus extra money for the loan",
+         "right": true
+        },
+        {
+         "text": "Nothing, until the price goes up again",
+         "why": "The bank wants its money back, even if the price stays low."
+        }
+       ],
+       "why": "She owes the bank all $500, even when the investment drops. Banks also ask for extra money when they lend. It's called interest. That's why it's riskier to invest borrowed money."
+      }
+     ]
+    }
+   ],
+   "30": [
+    {
+     "after": "llmovethesamewayatthesametime.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "All your photos are in only one place: your phone. You want to use the idea of diversification, so that you can't lose them all at once. What should you do?",
+       "choices": [
+        {
+         "text": "Buy a case that protects the phone",
+         "why": "A case can help. But all the photos would still be in one place."
+        },
+        {
+         "text": "Move all the photos to a new phone",
+         "why": "A new phone can break too. Count how many places have your photos."
+        },
+        {
+         "text": "Keep copies on a computer and online too",
+         "right": true
+        },
+        {
+         "text": "Delete the photos that you don't need",
+         "why": "You would have fewer photos, but they would still be in one place."
+        }
+       ],
+       "why": "If the phone breaks, you still have the other copies. Spreading your money works the same way: one bad result doesn't take everything."
+      },
+      {
+       "kind": "one",
+       "ask": "Oksana sells only umbrellas at a market. On sunny days she sells almost nothing. She wants to earn money in any weather. What should she change?",
+       "choices": [
+        {
+         "text": "Sell sunglasses too",
+         "right": true
+        },
+        {
+         "text": "Sell bigger umbrellas",
+         "why": "On a sunny day, people don't need an umbrella, big or small."
+        },
+        {
+         "text": "Bring more umbrellas",
+         "why": "On sunny days, almost nobody buys the umbrellas she already has."
+        },
+        {
+         "text": "Raise the umbrella price",
+         "why": "She could earn more on rainy days. The sunny days would stay the same."
+        }
+       ],
+       "why": "Umbrellas sell in the rain, and sunglasses sell in the sun. People own different types of investments for the same reason: they don't all move the same way at the same time."
+      },
+      {
+       "kind": "one",
+       "ask": "Chidi put $20 in each of 10 companies, so $200 in all. One company fails, and its shares are worth $0. The other nine stay the same. He says, \"Spreading my money didn't work!\" What is the best answer?",
+       "choices": [
+        {
+         "text": "\"You're right. You should never lose any money.\"",
+         "why": "Spreading money can't stop every loss. Look at how much he still has."
+        },
+        {
+         "text": "\"You should have put it all in one of the other nine.\"",
+         "why": "Before it happened, nobody could know which company would fail."
+        },
+        {
+         "text": "\"You lost all $200, because one company failed.\"",
+         "why": "He had only $20 in that company. Look at the other nine."
+        },
+        {
+         "text": "\"It did work. You lost $20, and you still have $180.\"",
+         "right": true
+        }
+       ],
+       "why": "If all $200 were in the company that failed, he would have nothing. Because he spread his money, he lost only a small part."
+      }
+     ]
+    }
+   ],
+   "31": [
+    {
+     "after": "neyintoanythingyoufoundonline.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "A person in a video says, \"Send me $50, and I guarantee you $500 next week.\" What is the best thing to do?",
+       "choices": [
+        {
+         "text": "Don't send money, and tell an adult you trust",
+         "right": true
+        },
+        {
+         "text": "Send only $10 first, to see if it works",
+         "why": "You could still lose the $10. A smaller amount doesn't make the promise true."
+        },
+        {
+         "text": "Ask the person to show you some proof",
+         "why": "A picture or a video can be fake. Read the promise again."
+        },
+        {
+         "text": "Send the video to friends, so they can decide",
+         "why": "Then your friends could lose money too."
+        }
+       ],
+       "why": "Real investments don't guarantee a big profit. When something sounds too good to be true, an adult can help you check it."
+      },
+      {
+       "kind": "all",
+       "ask": "Your neighbor shows you a message about an investment. Which two sentences in it are warning signs?",
+       "choices": [
+        {
+         "text": "\"Only 10 places left. Join in the next hour!\"",
+         "right": true
+        },
+        {
+         "text": "\"The value can go down as well as up.\"",
+         "why": "That's honest. Every real investment has some risk."
+        },
+        {
+         "text": "\"We can't explain how it works. Just trust us.\"",
+         "right": true
+        },
+        {
+         "text": "\"Please read about our fees before you decide.\"",
+         "why": "That's honest. It gives your neighbor time and information."
+        }
+       ],
+       "why": "One sentence makes your neighbor hurry. The other hides how the investment makes money. You should always have time to think and to ask questions."
+      },
+      {
+       "kind": "one",
+       "ask": "Someone at school asks you to join a \"money club.\" You pay $40 to join. Then you get $10 for each new person you bring. The club sells nothing. Where does your $10 come from?",
+       "choices": [
+        {
+         "text": "From a bank that pays interest",
+         "why": "There is no bank in the story. Look at who puts money into the club."
+        },
+        {
+         "text": "From things that the club sells",
+         "why": "The club sells nothing. Look at who puts money into the club."
+        },
+        {
+         "text": "From the leader's own savings",
+         "why": "The leader doesn't need to use any savings. Look at what each person does to join."
+        },
+        {
+         "text": "From the new people who pay to join",
+         "right": true
+        }
+       ],
+       "why": "The club works only while new people pay. When nobody new joins, the money stops, and the last people lose their $40. That's why it's a warning sign."
+      }
+     ]
+    }
+   ],
+   "32": [
+    {
+     "after": "asrecoveredfromeverydropsofar.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "You follow a training plan for a race in three months. You feel fine, but this week you were slower than last week. What should you do?",
+       "choices": [
+        {
+         "text": "Stop training, because the plan doesn't work",
+         "why": "One slow week doesn't show that. The race is still three months away."
+        },
+        {
+         "text": "Follow your plan again next week",
+         "right": true
+        },
+        {
+         "text": "Run twice as far tomorrow to get faster",
+         "why": "That isn't in your plan. It's a very big change after only one slow week."
+        },
+        {
+         "text": "Check your speed every minute from now on",
+         "why": "Checking all the time doesn't make you faster. It can make you worry more."
+        }
+       ],
+       "why": "One bad week is normal in a long plan. When prices drop, many long-term investors also try to stay calm and think about their plan first."
+      },
+      {
+       "kind": "one",
+       "ask": "Your aunt invested money that she needs in 15 years. This week prices dropped. Now she looks at them every hour and feels worried all day. What could help her feel calmer?",
+       "choices": [
+        {
+         "text": "Look every ten minutes, so she misses nothing",
+         "why": "She would see every small drop. That would give her more to worry about."
+        },
+        {
+         "text": "Decide tonight what to do with all her money",
+         "why": "That's a big decision, and she is very worried tonight. It's easy to make a mistake then."
+        },
+        {
+         "text": "Look less often, and decide things on a calm day",
+         "right": true
+        },
+        {
+         "text": "Try to guess the day when prices are the lowest",
+         "why": "Nobody knows that day until later. She would have to look even more often."
+        }
+       ],
+       "why": "Looking every hour makes each small drop feel big. Prices may recover, or they may drop more. She needs the money in 15 years, so she doesn't have to decide today."
+      },
+      {
+       "kind": "one",
+       "ask": "Thiago invests $100. In the first year, the value drops 50%. In the second year, it goes up 50%. How much is his investment worth now?",
+       "choices": [
+        {
+         "text": "$100, because it dropped 50% and rose 50%",
+         "why": "The second 50% is not 50% of $100. First find how much there is after one year."
+        },
+        {
+         "text": "$50, because it lost half of its value",
+         "why": "That's after the first year. Now add what happens in the second year."
+        },
+        {
+         "text": "$150, because it went up 50%",
+         "why": "That would be true if it never dropped. Start with the first year."
+        },
+        {
+         "text": "$75, because $50 went up by $25",
+         "right": true
+        }
+       ],
+       "why": "$100 drops to $50. 50% of $50 is $25, so it goes up to $75. That's why it can take more than one good year to recover."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "910": {
+  "sets": [
+   {
+    "after": "sInvestingmoneyyouwillneedsoon",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Omar, 19, has $600 and no other savings. He wants to invest all of it. His old phone could break soon, and he needs a phone for work. What should he do first?",
+      "choices": [
+       {
+        "text": "Invest all of it, and sell some if the phone breaks",
+        "why": "Prices could be low on that day. Then he would have to sell at a bad time."
+       },
+       {
+        "text": "Invest all of it now, because prices may go up",
+        "why": "Prices may also go down. And he would have no money for a new phone."
+       },
+       {
+        "text": "Put all of it in one company that he knows well",
+        "why": "If that company has a bad year, he could lose the money he may need soon."
+       },
+       {
+        "text": "Keep it in savings, to be ready for surprises",
+        "right": true
+       }
+      ],
+      "why": "A safety net comes first. If the phone breaks, he can pay for a new one and doesn't have to sell an investment."
+     },
+     {
+      "kind": "one",
+      "ask": "A bank card for students costs $5 every month. A friend says, \"It's only $5!\" You want to keep the card for two years. How much will you pay in fees?",
+      "choices": [
+       {
+        "text": "$5",
+        "why": "The fee isn't only once. It comes every month."
+       },
+       {
+        "text": "$120",
+        "right": true
+       },
+       {
+        "text": "$10",
+        "why": "That's $5 for each year. But the fee comes every month."
+       },
+       {
+        "text": "$60",
+        "why": "That's for one year. You want to keep the card for two."
+       }
+      ],
+      "why": "$5 × 24 months is $120. A small fee gets big when you pay it again and again. The yearly fee of a fund works the same way."
+     },
+     {
+      "kind": "all",
+      "ask": "Dara needs his $900 for college next year. He sees many videos about one company. Now he wants to put all $900 into it today. Which three mistakes are in his plan?",
+      "choices": [
+       {
+        "text": "He buys because it's popular online",
+        "right": true
+       },
+       {
+        "text": "He puts all his money in one company",
+        "right": true
+       },
+       {
+        "text": "He sells in a panic when prices drop",
+        "why": "He hasn't bought anything yet, so he has nothing to sell. Look at what he wants to do today."
+       },
+       {
+        "text": "He invests money that he needs soon",
+        "right": true
+       }
+      ],
+      "why": "The videos make him excited, but he needs this money next year. If this one company has a bad year, he could lose a lot of it."
+     }
+    ]
+   }
+  ]
+ }
+}

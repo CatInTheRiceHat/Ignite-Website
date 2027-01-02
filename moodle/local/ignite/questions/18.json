@@ -1,0 +1,1083 @@
+{
+ "211": {
+  "pages": {
+   "7": [
+    {
+     "after": "sintheextraoxygentothinkfaster",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Hugo is waiting to give a talk in class. His heart beats fast, and he breathes quickly. This happens before every talk and stops soon after. What is the best explanation?",
+       "choices": [
+        {
+         "text": "He didn't prepare enough for his talk",
+         "why": "The story doesn't say that. A heart can beat fast even when you know your talk well."
+        },
+        {
+         "text": "His body is getting ready for a challenge",
+         "right": true
+        },
+        {
+         "text": "He is too shy to speak in front of people",
+         "why": "This happens to people who aren't shy too. Look at what his body is doing."
+        },
+        {
+         "text": "He is getting sick and should go home",
+         "why": "It stops soon after each talk. Look at when it starts."
+        }
+       ],
+       "why": "A talk isn't a real danger, but his body reacts as if it is. A fast heart and quick breathing give him more energy."
+      },
+      {
+       "kind": "one",
+       "ask": "At night, you hear a loud noise. Your heart beats fast right away. Then you see that a book fell from the shelf. Why did your body react before you knew what it was?",
+       "choices": [
+        {
+         "text": "Your brain was sure that it was dangerous",
+         "why": "You only saw the book later, so your brain couldn't be sure of anything yet."
+        },
+        {
+         "text": "Your heart heard the noise before your brain did",
+         "why": "Your heart can't hear. Your ears send the sound to your brain."
+        },
+        {
+         "text": "A book that falls is a big danger to you",
+         "why": "One book isn't a big danger. And your heart was fast before you saw it."
+        },
+        {
+         "text": "Your brain prepares you before it knows for sure",
+         "right": true
+        }
+       ],
+       "why": "Your brain reacts to a possible threat in an instant, so you are ready to fight or run. Later, you learn that it was only a book."
+      },
+      {
+       "kind": "all",
+       "ask": "On a hike, some rocks start to roll down the hill toward you. You see them and run to a safe place. Which two changes in your body helped you?",
+       "choices": [
+        {
+         "text": "Your heart slowed down to keep you calm",
+         "why": "You need a lot of energy to run. A slow heart would give you less."
+        },
+        {
+         "text": "Your muscles got extra oxygen",
+         "right": true
+        },
+        {
+         "text": "Your breathing slowed down to save air",
+         "why": "You need more oxygen when you run, not less."
+        },
+        {
+         "text": "Your eyes let in more light",
+         "right": true
+        }
+       ],
+       "why": "Extra oxygen makes your muscles ready to run. More light in your eyes helps you see the rocks clearly."
+      }
+     ]
+    },
+    {
+     "after": "pletelynormalpartofbeinghuman.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Dario argued with his brother today and felt calm again after an hour. Yasmin has worried about school every day for three months. Who may need more support, and why?",
+       "choices": [
+        {
+         "text": "Dario, because an argument is worse than a worry",
+         "why": "An argument can hurt a lot, but Dario felt calm again after an hour."
+        },
+        {
+         "text": "Dario, because his stress came suddenly",
+         "why": "Sudden stress can feel very strong. But think about how long each of them was stressed."
+        },
+        {
+         "text": "Yasmin, because her stress has lasted much longer",
+         "right": true
+        },
+        {
+         "text": "Neither, because stress is a normal part of life",
+         "why": "Feeling stressed is normal. But one of them has felt it for a very long time."
+        }
+       ],
+       "why": "Stress that lasts for months can make it harder to sleep, focus and stay healthy. Yasmin could start by talking to an adult she trusts."
+      },
+      {
+       "kind": "one",
+       "ask": "Zeki has a big speech tomorrow. His shoulders are tight, his head hurts and he isn't hungry. He doesn't understand why, and that worries him. What could help him first?",
+       "choices": [
+        {
+         "text": "Telling himself, \"This is stress, and it's normal\"",
+         "right": true
+        },
+        {
+         "text": "Telling himself, \"I shouldn't feel like this\"",
+         "why": "That gives him one more thing to worry about. Everyone feels like this sometimes."
+        },
+        {
+         "text": "Searching online for an illness that fits",
+         "why": "That may worry him more. Look at what is happening tomorrow."
+        },
+        {
+         "text": "Learning his speech again until midnight",
+         "why": "He would be more tired tomorrow, and he still wouldn't know why he feels this way."
+        }
+       ],
+       "why": "When you give the feeling a name, it can feel less scary. Then Zeki can look for ways to feel better."
+      },
+      {
+       "kind": "one",
+       "ask": "Marta and Ali both worry about their exams. Marta eats more and sleeps badly. Ali has headaches and isn't hungry. Ali says, \"You aren't stressed. Stress makes people eat less.\" What is true?",
+       "choices": [
+        {
+         "text": "Only Ali is stressed, because he isn't hungry",
+         "why": "Some people eat less when they're stressed. That doesn't mean everyone does."
+        },
+        {
+         "text": "Only Marta is stressed, because she sleeps badly",
+         "why": "Bad sleep can come from stress. But Ali's headaches can too."
+        },
+        {
+         "text": "One of them is just tired, and not stressed",
+         "why": "They both worry about their exams, and they both feel it in their bodies."
+        },
+        {
+         "text": "Both are stressed, but their bodies show it differently",
+         "right": true
+        }
+       ],
+       "why": "Everyone's body reacts to stress in its own way. Marta's signs and Ali's signs are both real."
+      }
+     ]
+    }
+   ],
+   "8": [
+    {
+     "after": "stressfulsituationmorecomplex.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Pavel gets one project a month, and the projects aren't hard for him. He always starts the evening before, and then he feels very stressed. What causes most of his stress?",
+       "choices": [
+        {
+         "text": "Starting his projects so late",
+         "right": true
+        },
+        {
+         "text": "Getting projects that are too hard",
+         "why": "The story says that they aren't hard for him."
+        },
+        {
+         "text": "Having too many projects at once",
+         "why": "He gets only one a month. Look at when he starts."
+        },
+        {
+         "text": "Wanting the best grade in the class",
+         "why": "The story doesn't say that he wants this. What does he do every month?"
+        }
+       ],
+       "why": "The projects aren't the problem. Waiting until the last evening is, and that's something Pavel can change."
+      },
+      {
+       "kind": "all",
+       "ask": "Nina says, \"I'm only stressed because of my math test.\" But last night she argued with her best friend, and then she slept for only four hours. Which two other things in this story add to her stress?",
+       "choices": [
+        {
+         "text": "The argument with her friend",
+         "right": true
+        },
+        {
+         "text": "Homework from her other classes",
+         "why": "Many students have that, but it isn't in Nina's story."
+        },
+        {
+         "text": "Too little sleep last night",
+         "right": true
+        },
+        {
+         "text": "High hopes from her parents",
+         "why": "That can cause stress, but it isn't in Nina's story."
+        }
+       ],
+       "why": "Causes of stress can mix. The test, the argument and the short night together feel harder than the test alone."
+      },
+      {
+       "kind": "one",
+       "ask": "Esra loves to draw. Since she started to post her drawings online, she checks her likes all day and feels bad when there are only a few. Which change could help her most?",
+       "choices": [
+        {
+         "text": "Stop drawing for a week",
+         "why": "Esra loves to draw. Look at when her stress started."
+        },
+        {
+         "text": "Draw for a week without posting",
+         "right": true
+        },
+        {
+         "text": "Post more drawings to get more likes",
+         "why": "Then she has even more likes to check."
+        },
+        {
+         "text": "Draw only what gets the most likes",
+         "why": "Then other people choose what she draws, and she still checks her likes all day."
+        }
+       ],
+       "why": "Drawing isn't the problem. Waiting for other people to like it is, so she takes a break from that part only."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "213": {
+  "sets": [
+   {
+    "after": "eaparent,afriend,ateacher,etc.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Your birthday party is outside on Saturday, and it may rain. You check the weather every hour and feel more and more stressed. What is the best use of your energy?",
+      "choices": [
+       {
+        "text": "Checking three weather apps, not only one",
+        "why": "Then you see more forecasts, but the weather stays the same."
+       },
+       {
+        "text": "Planning games that also work inside",
+        "right": true
+       },
+       {
+        "text": "Hoping that it will be sunny on Saturday",
+        "why": "Hope feels nice, but it doesn't help you if it rains."
+       },
+       {
+        "text": "Canceling the party before it can rain",
+        "why": "Nobody knows yet if it will rain. You can do something that keeps your party."
+       }
+      ],
+      "why": "You can't control the rain, but you can control your plan. Now your party works in any weather."
+     },
+     {
+      "kind": "all",
+      "ask": "On Monday, you start at a new school. You draw a circle for the things that you can control. Which two go inside the circle?",
+      "choices": [
+       {
+        "text": "How the other students feel about you",
+        "why": "You can't control what other people feel. But you can be friendly, and making friends often takes a little time."
+       },
+       {
+        "text": "What you say to the student next to you",
+        "right": true
+       },
+       {
+        "text": "Who is going to be in your class",
+        "why": "The school decides that, not you."
+       },
+       {
+        "text": "Asking a teacher for help",
+        "right": true
+       }
+      ],
+      "why": "You choose your own words, and you choose to ask for help. Use your energy for these two."
+     },
+     {
+      "kind": "one",
+      "ask": "You have a group project, and Ruben hasn't started his work. This stresses you, and you can't make him work. What can you control here?",
+      "choices": [
+       {
+        "text": "How much Ruben cares about the project",
+        "why": "You can't change how he feels about it. Look for something that you do yourself."
+       },
+       {
+        "text": "The day when Ruben finishes his work",
+        "why": "You can remind him, but only he can do that work."
+       },
+       {
+        "text": "Nothing, because it's his work",
+        "why": "His work isn't in your control. But is there something you could say or do?"
+       },
+       {
+        "text": "What you say to him or your teacher today",
+        "right": true
+       }
+      ],
+      "why": "Many problems are a mix. You can't control what Ruben does, but you can control what you say and how early you say it."
+     }
+    ]
+   }
+  ]
+ },
+ "229": {
+  "pages": {
+   "11": [
+    {
+     "after": "ancing,gardening,yoga,anysport",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Your talk starts in two minutes. You are at your desk in class, and your heart beats fast. Which method can you use right there?",
+       "choices": [
+        {
+         "text": "Running around the school",
+         "why": "Exercise helps with stress, but you only have two minutes."
+        },
+        {
+         "text": "Lying on the floor with your legs on a chair",
+         "why": "This can help you relax at home. Look at where you are now."
+        },
+        {
+         "text": "Box breathing in your seat",
+         "right": true
+        },
+        {
+         "text": "Dancing to a song that you like",
+         "why": "Movement helps with stress, but it's hard to dance at your desk just before a talk."
+        }
+       ],
+       "why": "Box breathing is controlled breathing that can lower your heart rate. You can do it in your seat in two minutes."
+      },
+      {
+       "kind": "one",
+       "ask": "You had an argument, and you are very angry. You have a free hour, and there's a park near your home. Which choice fits best?",
+       "choices": [
+        {
+         "text": "Sit in the park and think about the argument",
+         "why": "The park is a nice place, but you would still be thinking about the argument."
+        },
+        {
+         "text": "Stretch for one minute, then argue again",
+         "why": "Stretching is a good idea, but a new argument can make you angry again."
+        },
+        {
+         "text": "Lie in bed and watch videos for an hour",
+         "why": "Videos may feel easy, but your body doesn't move. Look at what you have near your home."
+        },
+        {
+         "text": "Run in the park for half an hour",
+         "right": true
+        }
+       ],
+       "why": "Hard exercise is especially good for anger. Your body also makes chemicals that improve your mood."
+      },
+      {
+       "kind": "one",
+       "ask": "Thandi is stressed about her exams, so she goes for a walk. She thinks about the exams the whole time and comes home still stressed. What could she try on her next walk?",
+       "choices": [
+        {
+         "text": "Planning her study week while she walks",
+         "why": "That's useful work, but she would still be thinking about the exams."
+        },
+        {
+         "text": "Noticing her steps and her breathing",
+         "right": true
+        },
+        {
+         "text": "Taking the same walk, but a longer one",
+         "why": "A longer walk can also mean more time to worry. What was she thinking about?"
+        },
+        {
+         "text": "Taking her notes with her to study outside",
+         "why": "Studying helps with the exams. But this walk is for her stress."
+        }
+       ],
+       "why": "When you notice your breathing and your movement, you don't think about the problem all the time. That gives Thandi a real break."
+      }
+     ]
+    },
+    {
+     "after": "ned,Idon'twantadvicerightnow.\"",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "You try to meditate for one minute. After ten seconds, you are already thinking about dinner. What should you do?",
+       "choices": [
+        {
+         "text": "Notice the thought, then go back to your breath",
+         "right": true
+        },
+        {
+         "text": "Stop, because you aren't good at meditating",
+         "why": "This happens to everyone who meditates. It doesn't mean that you can't do it."
+        },
+        {
+         "text": "Try very hard to think about nothing at all",
+         "why": "That's almost impossible, and it isn't the goal. You are allowed to have thoughts."
+        },
+        {
+         "text": "Finish the thought about dinner first",
+         "why": "One thought leads to the next one, and soon the minute is over."
+        }
+       ],
+       "why": "Going back to your breath is the practice. You aren't doing it wrong when you start to think about something else."
+      },
+      {
+       "kind": "one",
+       "ask": "You told your dad about a bad day, and he gave you a lot of advice. You only wanted him to listen. What could you say at the start next time?",
+       "choices": [
+        {
+         "text": "\"I had a bad day, and I want to tell you about it.\"",
+         "why": "That's a good start, but he still doesn't know if you want advice."
+        },
+        {
+         "text": "\"You never listen to me, so please try today.\"",
+         "why": "That sounds like blame. He gave you a lot of advice, so he did hear you."
+        },
+        {
+         "text": "\"Can you just listen today? I don't need advice.\"",
+         "right": true
+        },
+        {
+         "text": "\"What do you think I should do about this?\"",
+         "why": "That asks him for advice. You didn't want that."
+        }
+       ],
+       "why": "Now your dad knows what you need. Many people give advice because they want to help, so tell them first."
+      },
+      {
+       "kind": "one",
+       "ask": "At night, Olga has many worries in her head. They are so mixed that she can't say what is wrong. What could help her most?",
+       "choices": [
+        {
+         "text": "Stay in bed and think until it's clear",
+         "why": "She is already thinking a lot, and it's still not clear."
+        },
+        {
+         "text": "Wait to write until she knows what is wrong",
+         "why": "That may take a long time. She doesn't need the answer before she starts."
+        },
+        {
+         "text": "Write a list of things she did well today",
+         "why": "That can feel good, but her worries are still mixed."
+        },
+        {
+         "text": "Write or draw all her worries on paper",
+         "right": true
+        }
+       ],
+       "why": "On paper, Olga can look at one worry at a time. Then it's easier to see what she is really stressed about."
+      }
+     ]
+    }
+   ],
+   "12": [
+    {
+     "after": "Ishoulddealwiththissituation?\"",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "On school nights, Lucia goes to bed at 10. On weekends, she goes to bed at 3 in the morning and sleeps until noon. Every Monday, she feels tired and stressed. What should she change first?",
+       "choices": [
+        {
+         "text": "Sleep even longer on Sunday morning",
+         "why": "Then it's even harder to sleep at 10 on Sunday night."
+        },
+        {
+         "text": "Go to bed at about the same time every day",
+         "right": true
+        },
+        {
+         "text": "Take a long nap every Monday after school",
+         "why": "That may help for a few hours, but next weekend it all starts again."
+        },
+        {
+         "text": "Go to bed at 8 every Monday evening",
+         "why": "That changes only one evening. Look at how different her weekends are."
+        }
+       ],
+       "why": "Going to bed and waking up at about the same time each day helps lower stress. Then Mondays can get easier."
+      },
+      {
+       "kind": "one",
+       "ask": "Rohan does chess, drama, choir and swimming, and he has no time for schoolwork. He loves only choir and swimming. He has played chess the longest. What does the lesson suggest?",
+       "choices": [
+        {
+         "text": "Keep choir and swimming, and stop the other two",
+         "right": true
+        },
+        {
+         "text": "Keep chess, because he has done it the longest",
+         "why": "Look at which activities make him happy now, not at how many years he did them."
+        },
+        {
+         "text": "Keep all four, but do a little less of each one",
+         "why": "He would still have four things to think about. The lesson says to choose one or two."
+        },
+        {
+         "text": "Stop all four until the school year is over",
+         "why": "Then he also loses the two things that he loves."
+        }
+       ],
+       "why": "Rohan gets time for school and keeps what he enjoys. It's okay to stop chess, even after many years."
+      },
+      {
+       "kind": "one",
+       "ask": "You want to tell your mom about a problem at school. She is cooking and talking on the phone, and she looks stressed. Your problem can wait until tonight. What should you do?",
+       "choices": [
+        {
+         "text": "Tell her now, because it's important to you",
+         "why": "It is important. But right now she can't really listen to you."
+        },
+        {
+         "text": "Don't tell her, because she looks stressed too",
+         "why": "She is busy right now, but your problem matters too. You can tell her at a better moment."
+        },
+        {
+         "text": "Tell her very quickly while she cooks",
+         "why": "She would hear only half of it. You need more time than that."
+        },
+        {
+         "text": "Ask her, \"Can we talk later tonight?\"",
+         "right": true
+        }
+       ],
+       "why": "When she isn't busy, she can really listen to you. If you are ever in danger, tell an adult right away, even a busy one."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "323": {
+  "pages": {
+   "15": [
+    {
+     "after": "lpmegenerateamorerefinedessay?",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Thiago has a big project for Friday. He is so stressed about it that he plays games every evening. He feels better each time, but on Thursday he still hasn't started. What did his stress make him do?",
+       "choices": [
+        {
+         "text": "Choose the thing that helps him most on Friday",
+         "why": "On Friday he needs a finished project. Look at what he did every evening."
+        },
+        {
+         "text": "Choose the hardest thing and do it first",
+         "why": "The project was the hard thing, and he didn't start it."
+        },
+        {
+         "text": "Choose what feels good now, not what helps later",
+         "right": true
+        },
+        {
+         "text": "Choose his friends, not his schoolwork",
+         "why": "The story doesn't talk about friends. Look at how he felt each time he played."
+        }
+       ],
+       "why": "Stress makes us want something that feels good right away. The games helped for one evening, but Friday got harder."
+      },
+      {
+       "kind": "one",
+       "ask": "You get a low grade and feel very upset. You want to write to your teacher right now that you are leaving the class. What is the best plan?",
+       "choices": [
+        {
+         "text": "Send it now, while your feelings are strong",
+         "why": "Strong feelings can change by tomorrow. Leaving a class changes your whole year."
+        },
+        {
+         "text": "Wait until you feel calm, and then decide",
+         "right": true
+        },
+        {
+         "text": "Ask a friend to write the message for you",
+         "why": "Your friend can find good words, but it's still a big decision in a stressed moment."
+        },
+        {
+         "text": "Send it now, and say sorry later if you need to",
+         "why": "Maybe you can't get your place in the class back. Think about what you want next month."
+        }
+       ],
+       "why": "When you're stressed, it's harder to think about the future. When you're calm, you can see more than today's grade."
+      },
+      {
+       "kind": "one",
+       "ask": "Ravi didn't study for tomorrow's quiz. A friend offers him the answers. Ravi is stressed and wants to say yes. Which question helps him think about more than tomorrow?",
+       "choices": [
+        {
+         "text": "\"How much better will I feel tonight?\"",
+         "why": "That's about tonight. Look for a question about a later time."
+        },
+        {
+         "text": "\"Will my friend be angry if I say no?\"",
+         "why": "That's only about how his friend feels today."
+        },
+        {
+         "text": "\"How many answers do I need to pass the quiz?\"",
+         "why": "That's only about tomorrow's quiz."
+        },
+        {
+         "text": "\"What could happen next month if I do this?\"",
+         "right": true
+        }
+       ],
+       "why": "Stress makes it hard to see what happens later. This question helps Ravi see it. For example, his teacher may not trust him anymore."
+      }
+     ]
+    }
+   ],
+   "17": [
+    {
+     "after": "nsteadofwallowinginyourstress.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Paola is about to sing in the school show. Her heart beats fast. Which thought uses her stress in a helpful way?",
+       "choices": [
+        {
+         "text": "\"My body is giving me energy to sing.\"",
+         "right": true
+        },
+        {
+         "text": "\"I have to calm down now, or I'll fail.\"",
+         "why": "Now she worries about the show and about her stress too."
+        },
+        {
+         "text": "\"A fast heart means that I'm not ready.\"",
+         "why": "Think about why a heart beats faster. What does it give the body?"
+        },
+        {
+         "text": "\"I hope nobody sees how nervous I am.\"",
+         "why": "Then she thinks about the people who watch her, not about her song."
+        }
+       ],
+       "why": "Paola sees her fast heart as help. Her body is getting ready for the challenge, so she can think about her song."
+      },
+      {
+       "kind": "one",
+       "ask": "Before a race, Ken and Mila both have a fast heart. Ken thinks, \"My body is ready.\" Mila thinks, \"This feeling is bad. Why am I so nervous?\" Who can focus better on the race, and why?",
+       "choices": [
+        {
+         "text": "Mila, because she knows that she is nervous",
+         "why": "It's good to know how you feel. But look at what she is thinking about before the race."
+        },
+        {
+         "text": "Ken, because his body has no stress",
+         "why": "His heart beats fast too. His body feels the same as Mila's."
+        },
+        {
+         "text": "Ken, because he isn't worrying about his stress",
+         "right": true
+        },
+        {
+         "text": "Both the same, because both hearts beat fast",
+         "why": "Their bodies do the same thing. Now look at their thoughts."
+        }
+       ],
+       "why": "They feel the same stress, but Ken sees it as something helpful. So he can think about the race."
+      },
+      {
+       "kind": "one",
+       "ask": "Samir has felt stressed every day for two months, and he sleeps badly. A friend says, \"Stress gives you energy, so use it!\" What is the best thing for Samir to do?",
+       "choices": [
+        {
+         "text": "Tell himself, \"I got this,\" and wait",
+         "why": "Those words can help before a test. But Samir has felt this way for two months."
+        },
+        {
+         "text": "Talk to an adult he trusts about it",
+         "right": true
+        },
+        {
+         "text": "Use the energy to study at night",
+         "why": "He already sleeps badly. He needs more rest, not less."
+        },
+        {
+         "text": "Look for even more difficult things to do",
+         "why": "That would add more stress to the two months he already had."
+        }
+       ],
+       "why": "The energy from stress is for a short time, like one race or one test. When stress lasts for months, it's time to get support."
+      }
+     ]
+    }
+   ],
+   "19": [
+    {
+     "after": "milaropportunitiesinthefuture.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Yuki promised to take care of her little cousin on Saturday. Then a friend invites her to a concert that day. For Yuki, a promise to her family matters most. What should she do?",
+       "choices": [
+        {
+         "text": "Go to the concert, because it's only one night",
+         "why": "It sounds like fun, but look at what matters most to her."
+        },
+        {
+         "text": "Say yes to both, and decide on Saturday",
+         "why": "Then a friend or her family has to make a new plan on the same day."
+        },
+        {
+         "text": "Say no to both, so that it's fair to everyone",
+         "why": "Then she loses the concert and breaks her promise too."
+        },
+        {
+         "text": "Keep her promise, and see her friend another day",
+         "right": true
+        }
+       ],
+       "why": "Yuki knows what matters most to her, so the choice gets easier. Her friend should understand, and there will be other concerts."
+      },
+      {
+       "kind": "one",
+       "ask": "Ibrahim has soccer practice four days a week, and he doesn't want to stop. Now he could also join the school newspaper. What should he ask himself first?",
+       "choices": [
+        {
+         "text": "\"Do I have enough time and energy for both?\"",
+         "right": true
+        },
+        {
+         "text": "\"Are any of my friends going to join it too?\"",
+         "why": "Friends make it more fun, but they don't give him more hours in the week."
+        },
+        {
+         "text": "\"Will it look good when I apply to college?\"",
+         "why": "It may look good. But that doesn't tell him if he can really do it."
+        },
+        {
+         "text": "\"Can I join without telling my soccer coach?\"",
+         "why": "Hiding it doesn't give him more hours in the week."
+        }
+       ],
+       "why": "Ibrahim already gives a lot of his week to soccer. If he can't do both, he can say no this year and try again later."
+      },
+      {
+       "kind": "one",
+       "ask": "Your friends want to post a video that makes fun of a new student. You care about your friends. You also believe that nobody should be hurt like that. What should you do first?",
+       "choices": [
+        {
+         "text": "Say nothing, so that you keep your friends",
+         "why": "You keep your friends, but the new student gets hurt."
+        },
+        {
+         "text": "Stop being friends with them right away",
+         "why": "You care about your friends. Is there something you can try before that?"
+        },
+        {
+         "text": "Tell them honestly why they shouldn't post it",
+         "right": true
+        },
+        {
+         "text": "Let them post it, and be nice to the student later",
+         "why": "Being nice later doesn't remove the video. The student still gets hurt."
+        }
+       ],
+       "why": "An honest talk protects both things that matter to you. If they still want to post it, tell an adult you trust."
+      }
+     ]
+    }
+   ],
+   "20": [
+    {
+     "after": "vement,stretchesJournalingetc.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Kenji can play his piano music perfectly at home. On stage, he starts to think about every finger, and he makes mistakes. What could help him next time?",
+       "choices": [
+        {
+         "text": "Watching each finger even more carefully",
+         "why": "He already thinks about every finger, and that's when the mistakes start."
+        },
+        {
+         "text": "Singing the music in his head while he plays",
+         "right": true
+        },
+        {
+         "text": "Learning harder music for the stage",
+         "why": "He already knows this music well. Look at what he does on stage."
+        },
+        {
+         "text": "Telling himself, \"I can't make a mistake\"",
+         "why": "That puts even more pressure on him."
+        }
+       ],
+       "why": "Kenji's hands know the music. Singing in his head keeps his mind busy, so his body can do what it has practiced."
+      },
+      {
+       "kind": "all",
+       "ask": "Next month, you will give a speech to your whole school. You know the text very well, but you get nervous when people watch you. Which two ways to practice will help you most to feel calm on that day?",
+       "choices": [
+        {
+         "text": "Give the speech to your family",
+         "right": true
+        },
+        {
+         "text": "Read the speech quietly in bed",
+         "why": "You already know the text, and nobody watches you in bed."
+        },
+        {
+         "text": "Record the speech, and watch it with a friend",
+         "right": true
+        },
+        {
+         "text": "Make the speech a little longer",
+         "why": "The text isn't the problem. Look at what makes you nervous."
+        }
+       ],
+       "why": "Your family watches you, and your friend watches the video. That's a little like the real speech, so the real day feels less new."
+      },
+      {
+       "kind": "one",
+       "ask": "Mateus gets nervous before games. He wants a warm-up routine that helps him under pressure. Which plan should he choose?",
+       "choices": [
+        {
+         "text": "The same stretches and slow breaths before every game",
+         "right": true
+        },
+        {
+         "text": "A new exercise before each game, so it isn't boring",
+         "why": "New things can be fun, but a routine has to feel normal to him."
+        },
+        {
+         "text": "A very long workout before the biggest game",
+         "why": "One time isn't a routine, and he may be tired when the game starts."
+        },
+        {
+         "text": "Some stretches, but only when he feels nervous",
+         "why": "Then he does it only sometimes. Think about what makes something a routine."
+        }
+       ],
+       "why": "He does the same thing every time. So on a big day, something still feels normal, and that helps him feel calm."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "554": {
+  "pages": {
+   "25": [
+    {
+     "after": "deventuallyapplytoyourownlife.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Amir hoped to be team captain, but the coach chose someone else. Amir is still on the team, but he is disappointed. Is this a setback?",
+       "choices": [
+        {
+         "text": "No, because he is still on the team",
+         "why": "He still has his place. But look at what he hoped for."
+        },
+        {
+         "text": "No, because he did nothing wrong",
+         "why": "A setback doesn't have to be your fault."
+        },
+        {
+         "text": "Yes, because it didn't go the way he hoped",
+         "right": true
+        },
+        {
+         "text": "Yes, because now he can never be captain",
+         "why": "One choice this year doesn't decide every year."
+        }
+       ],
+       "why": "A setback is something that doesn't go as planned or disappoints you. It can happen to anyone, and you can recover from it."
+      },
+      {
+       "kind": "one",
+       "ask": "Freya just got a low grade and feels very sad. Her friend wants to look at all her mistakes right now. But Freya can't focus on a single word. What is the best plan?",
+       "choices": [
+        {
+         "text": "Look at the mistakes now, before she forgets them",
+         "why": "She can't focus right now, so she won't learn much. The test paper will still be there."
+        },
+        {
+         "text": "Look at the mistakes now, but more slowly",
+         "why": "The speed isn't the problem. Look at how she feels."
+        },
+        {
+         "text": "Throw the test away and never look at it again",
+         "why": "Her mistakes can help her with the next test."
+        },
+        {
+         "text": "Take a break first, and look at the mistakes later",
+         "right": true
+        }
+       ],
+       "why": "After a setback, it can be hard to learn for a while. After a break, Freya can understand her mistakes and use them."
+      },
+      {
+       "kind": "one",
+       "ask": "Dae loses in the first round of a chess competition. He wants to recover and get better. Which thought helps him most?",
+       "choices": [
+        {
+         "text": "\"The other player was just lucky.\"",
+         "why": "Maybe, but Dae can't learn anything from luck."
+        },
+        {
+         "text": "\"I lost this game. I can look at why.\"",
+         "right": true
+        },
+        {
+         "text": "\"I should only play people I can beat.\"",
+         "why": "He would win more often, but he wouldn't learn much."
+        },
+        {
+         "text": "\"If I practice enough, I'll never lose again.\"",
+         "why": "Practice helps, but everyone loses sometimes. Then the next setback would feel even worse."
+        }
+       ],
+       "why": "It's honest about the loss, and it looks for something to learn. That's how you recover from a setback and get better."
+      }
+     ]
+    }
+   ],
+   "26": [
+    {
+     "after": "jectsthatcouldappearonthetest.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "You wanted a role in the school play, but you didn't get one. You ask yourself, \"What happened?\" Which answer is a fact that can help you?",
+       "choices": [
+        {
+         "text": "\"I forgot my words when it was my turn.\"",
+         "right": true
+        },
+        {
+         "text": "\"The teacher doesn't like me very much.\"",
+         "why": "That's a guess about the teacher. It blames someone, and it doesn't help you next time."
+        },
+        {
+         "text": "\"I'm just not good enough at acting.\"",
+         "why": "That's an opinion about you, not something that happened."
+        },
+        {
+         "text": "\"It was unfair, because I wanted it the most.\"",
+         "why": "Wanting it is a feeling. Look for something that happened that day."
+        }
+       ],
+       "why": "It really happened, and you can do something about it. Next time, you can practice your words more."
+      },
+      {
+       "kind": "order",
+       "ask": "Your soccer team lost an important game. You want to recover and get better. Put the steps in order.",
+       "choices": [
+        {
+         "text": "Write down the facts: you lost the ball many times",
+         "place": 2
+        },
+        {
+         "text": "Plan to practice passing next week",
+         "place": 4
+        },
+        {
+         "text": "Let yourself feel sad for a while",
+         "place": 1
+        },
+        {
+         "text": "See that you practiced scoring goals, but not passing",
+         "place": 3
+        }
+       ],
+       "hint": "Strong feelings come first, because they make it hard to think. Then come the facts, then where your focus was, and then the plan.",
+       "why": "After you feel the sadness, you can think clearly. The facts and your focus show you what to plan."
+      },
+      {
+       "kind": "one",
+       "ask": "Your phone battery was empty, so your alarm didn't ring, and you missed the class trip. Which thought helps you most next time?",
+       "choices": [
+        {
+         "text": "\"If the bus had waited, I would have been there.\"",
+         "why": "You can't change what the bus does. Look for something that you can do."
+        },
+        {
+         "text": "\"If I were smarter, this wouldn't happen to me.\"",
+         "why": "That criticizes you, and it gives you nothing to do next time."
+        },
+        {
+         "text": "\"If I had charged my phone, I would have heard my alarm.\"",
+         "right": true
+        },
+        {
+         "text": "\"If I had gone, I would have had so much fun.\"",
+         "why": "That's about what you missed. It doesn't help you with the next trip."
+        }
+       ],
+       "why": "It's about one thing that you could have done. Next time you can charge your phone, so the thought gives you a plan."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "657": {
+  "sets": [
+   {
+    "after": "arningfromthemandmakingamends.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Your history poster has everything that the teacher asked for. You want to spend two more hours on the colors. But you have a science test tomorrow, and you haven't studied. What should you do?",
+      "choices": [
+       {
+        "text": "Finish the colors, then study if there's time",
+        "why": "After two hours of colors, there may be no time left. Which one helps you more tomorrow?"
+       },
+       {
+        "text": "Start the poster again, so that it's perfect",
+        "why": "It already has everything. Think about what else you need to do tonight."
+       },
+       {
+        "text": "Stop the poster now and study for the test",
+        "right": true
+       },
+       {
+        "text": "Work on both until very late at night",
+        "why": "You would be tired for the test, and the poster already has everything."
+       }
+      ],
+      "why": "The poster is good enough for full credit. Your time helps you more with the test."
+     },
+     {
+      "kind": "one",
+      "ask": "Silas has a final exam tomorrow. He studies for ten minutes and says, \"That's good enough. I don't want to be a perfectionist.\" What is the problem?",
+      "choices": [
+       {
+        "text": "Nobody should say \"good enough\" about schoolwork",
+        "why": "Sometimes \"good enough\" is a smart choice, for example for a poster that has everything it needs."
+       },
+       {
+        "text": "Only a score of 100% is good enough for an exam",
+        "why": "There is a lot between ten minutes and a perfect score."
+       },
+       {
+        "text": "Nothing, because he isn't a perfectionist",
+        "why": "Maybe he isn't. But ten minutes is very short for a final exam."
+       },
+       {
+        "text": "He uses \"good enough\" to avoid the hard work",
+        "right": true
+       }
+      ],
+      "why": "\"Good enough\" helps with small tasks that already have what they need. A final exam is a time to do your best."
+     },
+     {
+      "kind": "one",
+      "ask": "Gia got a guitar a month ago, but she hasn't played it yet. She is afraid that it will sound bad. What will help her most to learn it?",
+      "choices": [
+       {
+        "text": "Waiting until she has more free time",
+        "why": "She has already waited for a month. What is she afraid of?"
+       },
+       {
+        "text": "Playing for ten minutes today, even badly",
+        "right": true
+       },
+       {
+        "text": "Watching videos until she can play without mistakes",
+        "why": "Videos can help, but her fingers don't learn while she watches."
+       },
+       {
+        "text": "Choosing something that she's already good at",
+        "why": "That feels safe, but then she doesn't learn guitar."
+       }
+      ],
+      "why": "Everyone sounds bad at the start, and mistakes help you learn. When Gia accepts that, she can begin."
+     }
+    ]
+   }
+  ]
+ }
+}

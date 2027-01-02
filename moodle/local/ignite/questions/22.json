@@ -1,0 +1,4932 @@
+{
+ "329": {
+  "pages": {
+   "1": [
+    {
+     "after": "mitmentstootherpeople.Explain.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "You have 20 minutes before you go to your cousin's house. Your room is a mess, and your photos need sorting. Your teammate Bao is at a store that closes soon, and he needs your size to buy your team shirt. What should you do first?",
+       "choices": [
+        {
+         "text": "Clean your room, because it takes the longest",
+         "why": "It takes the longest, but nothing goes wrong if you do it tonight. Look for the job that can't wait."
+        },
+        {
+         "text": "Send Bao your size",
+         "right": true
+        },
+        {
+         "text": "Sort your photos, because you can finish that",
+         "why": "Finishing something feels good, but nobody needs your photos today."
+        },
+        {
+         "text": "Do a little of each, so all three are started",
+         "why": "One of these has very little time left. A little of each may be too late for it."
+        }
+       ],
+       "why": "Bao can't buy the shirt without your size, and the store closes soon. Your room and your photos can wait. Being productive means doing what matters now, not doing the most."
+      },
+      {
+       "kind": "one",
+       "ask": "Your class has a picnic on Friday. Farid buys the food on Thursday morning. To know how much to buy, he needs your list of who is coming. When does your list have to be ready?",
+       "choices": [
+        {
+         "text": "Friday morning, before the picnic",
+         "why": "By Friday morning, the food is already bought. Look at what Farid does before that."
+        },
+        {
+         "text": "Thursday night, after dinner",
+         "why": "Farid goes shopping on Thursday morning. He can't use a list that comes that night."
+        },
+        {
+         "text": "Wednesday night, before bed",
+         "right": true
+        },
+        {
+         "text": "Friday at noon, when people arrive",
+         "why": "Then you know who came, but it's too late to buy the right amount of food."
+        }
+       ],
+       "why": "Farid needs the list before he goes shopping on Thursday morning. Your real deadline is when the next person needs your work. That can be earlier than the big day."
+      },
+      {
+       "kind": "one",
+       "ask": "Your friend asks you to edit a video after school today. It takes one hour, and you say yes. That hour was your only time to practice for tomorrow's music test. What does saying yes cost you?",
+       "choices": [
+        {
+         "text": "Nothing, because you're helping a friend",
+         "why": "Helping is kind, but it still uses your hour. Look at what you planned to do with it."
+        },
+        {
+         "text": "Your friend's video",
+         "why": "You help to finish the video, so you don't lose it. Look at your own plans."
+        },
+        {
+         "text": "The time your friend spent filming",
+         "why": "That was your friend's time, and it's already over. Look at your own hour."
+        },
+        {
+         "text": "Your practice for the music test",
+         "right": true
+        }
+       ],
+       "why": "You can use the hour only once, so you give up the practice. That's the opportunity cost. Saying yes can still be right, but now you know what it costs you."
+      }
+     ]
+    },
+    {
+     "after": "cerningthesamesetofactivities.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Your coach writes, \"Please send me the new team list soon.\" Making the list takes an hour, and you have other things to do today. What should you do?",
+       "choices": [
+        {
+         "text": "Ask which day the coach needs it",
+         "right": true
+        },
+        {
+         "text": "Wait until the coach asks again",
+         "why": "If the coach has to ask again, the list may already be late."
+        },
+        {
+         "text": "Stop everything and make it right now",
+         "why": "Maybe the list is needed next week. You don't know yet if it has to come before your other things."
+        },
+        {
+         "text": "Do it on the weekend, when you're free",
+         "why": "That may be too late. You don't know yet what \"soon\" means to the coach."
+        }
+       ],
+       "why": "\"Soon\" can mean today or next week. One short question gives you the day, and then you know when to make the list."
+      },
+      {
+       "kind": "one",
+       "ask": "You and Kofi give a talk tomorrow. He needs your slides tonight so he can practice. You can finish half of them by 5:00 and the rest by 8:00. Which message helps him the most?",
+       "choices": [
+        {
+         "text": "\"I'm working on it. Don't worry!\"",
+         "why": "That's friendly, but Kofi still doesn't know when he can start."
+        },
+        {
+         "text": "\"I'm really busy today. Sorry!\"",
+         "why": "That tells him about your day. It doesn't tell him when the slides will come."
+        },
+        {
+         "text": "\"You'll have all of it later tonight.\"",
+         "why": "\"Later\" could be 7:00 or 11:00. Kofi can't plan his evening with that."
+        },
+        {
+         "text": "\"First half at 5:00, second half at 8:00.\"",
+         "right": true
+        }
+       ],
+       "why": "It says what he gets and when. Now Kofi can practice the first half at 5:00 and the second half at 8:00."
+      },
+      {
+       "kind": "one",
+       "ask": "You help make costumes for the school play. Tonight, someone will cut the cloth. You have time to check only one thing again before you go home. Which one should it be?",
+       "choices": [
+        {
+         "text": "The costume photos that will go online",
+         "why": "Many people will see them, but you can change a photo on any day."
+        },
+        {
+         "text": "The sizes you wrote for the cloth",
+         "right": true
+        },
+        {
+         "text": "The order of the names on your list",
+         "why": "You can move a name on a list at any time."
+        },
+        {
+         "text": "The color of the labels on the boxes",
+         "why": "The wrong color may look strange, but a new label takes one minute."
+        }
+       ],
+       "why": "Once the cloth is cut, you can't undo it. The photos, the list and the labels are easy to change tomorrow. When you have little time, check what you can't undo."
+      }
+     ]
+    }
+   ],
+   "2": [
+    {
+     "after": "atdoyoumostoftenforgettocheck?",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Ines sings in a concert tomorrow, and she still forgets the words of one song. She is also making a scarf for a birthday next month. The scarf needs five more hours. She has one free hour tonight. What is the best plan?",
+       "choices": [
+        {
+         "text": "Work on the scarf, because it needs more hours",
+         "why": "It needs more hours, but it also has many more days. Look at what happens tomorrow."
+        },
+        {
+         "text": "Practice the song, and give up the scarf",
+         "why": "The scarf still matters to her, and there is a lot of time before the birthday."
+        },
+        {
+         "text": "Rest, because one hour isn't enough for both",
+         "why": "One hour isn't enough for both, but it's enough to help with one of them."
+        },
+        {
+         "text": "Practice the song, and choose other days for the scarf",
+         "right": true
+        }
+       ],
+       "why": "The concert is tomorrow, so the song comes first. The scarf isn't forgotten. It gets its own days, because the birthday is next month."
+      },
+      {
+       "kind": "all",
+       "ask": "It's your first day helping at a bike shop. Your list says, \"Get the red bike ready.\" You don't know what that means. There are instructions on the wall, and the owner, Mr. Okoro, is in the next room. Which two things are good first steps?",
+       "choices": [
+        {
+         "text": "Read the instructions on the wall",
+         "right": true
+        },
+        {
+         "text": "Start with something and hope it's right",
+         "why": "You could do the wrong work, and then someone has to fix it. Help is very close."
+        },
+        {
+         "text": "Ask Mr. Okoro what \"ready\" means",
+         "right": true
+        },
+        {
+         "text": "Clean the shop, because you know how to clean",
+         "why": "Cleaning is useful, but the red bike still won't be ready."
+        }
+       ],
+       "why": "When you don't know how to start, read the instructions or ask a question. Both take only a few minutes, and then you know what to do."
+      },
+      {
+       "kind": "one",
+       "ask": "You have 30 minutes now and two free hours on Saturday. Returning a library book takes 10 minutes, and it's due today. Cleaning your fish tank takes 20 minutes. Painting a sign for Sunday takes two hours. What is the best plan?",
+       "choices": [
+        {
+         "text": "Now: book and fish tank. Saturday: sign.",
+         "right": true
+        },
+        {
+         "text": "Now: book. Saturday: fish tank and sign.",
+         "why": "Add the times for Saturday. That's 20 minutes more than you have."
+        },
+        {
+         "text": "Now: start the sign. Saturday: book and fish tank.",
+         "why": "Look at the day when the book is due."
+        },
+        {
+         "text": "Now: all three, as fast as you can.",
+         "why": "Add the times. That's two and a half hours of work, and you have 30 minutes."
+        }
+       ],
+       "why": "The book is due today, and 10 plus 20 minutes fits into your 30. The sign needs two hours, and Saturday has two. You looked at the due dates and at how long each job takes."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "330": {
+  "pages": {
+   "6": [
+    {
+     "after": "rentapproachesutiliseyourtime.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Zainab makes a poster that shows new students the way to the library. She works on it for two hours. What shows best that the poster works?",
+       "choices": [
+        {
+         "text": "She spent two hours on it",
+         "why": "That shows how long she worked. It doesn't show what the poster does for new students."
+        },
+        {
+         "text": "Her art teacher says it looks great",
+         "why": "A poster can look great and still send people the wrong way."
+        },
+        {
+         "text": "It hangs where everyone walks past it",
+         "why": "That's a good place, but people can see a poster and still get lost."
+        },
+        {
+         "text": "New students find the library without asking",
+         "right": true
+        }
+       ],
+       "why": "Zainab made the poster so that new students can find the library, and now they can. Look at what changes for people, not at how long you worked."
+      },
+      {
+       "kind": "one",
+       "ask": "On Monday you will say a poem in front of your class. You practiced for an hour, and you want to know today if you remember it. Which check tells you the most?",
+       "choices": [
+        {
+         "text": "Count how many times you read it",
+         "why": "You can read a poem ten times and still forget it in front of the class."
+        },
+        {
+         "text": "Say it out loud without looking",
+         "right": true
+        },
+        {
+         "text": "Read it again and see if it feels easy",
+         "why": "Reading is easy when the words are in front of you. On Monday they won't be."
+        },
+        {
+         "text": "Wait and see how it goes on Monday",
+         "why": "That would tell you, but then it's too late to practice more."
+        }
+       ],
+       "why": "You do the same thing you'll do on Monday, and you find out today. You still have time to practice the lines you forgot."
+      },
+      {
+       "kind": "one",
+       "ask": "For a talk, you write on a slide, \"60% of our students walk to school.\" A friend asks, \"How do you know?\" You can't remember where you found the number. Your talk starts in 15 minutes. What should you do first?",
+       "choices": [
+        {
+         "text": "Make the 60% bigger, so it's easy to see",
+         "why": "People would see the number better, but they could still ask how you know."
+        },
+        {
+         "text": "Look for the place where you found the number",
+         "right": true
+        },
+        {
+         "text": "Add two more slides about walking",
+         "why": "More slides don't answer your friend's question."
+        },
+        {
+         "text": "Practice saying it in a strong voice",
+         "why": "A strong voice sounds sure, but you still couldn't say how you know."
+        }
+       ],
+       "why": "You want people to believe you, and they may ask the same question. Knowing where the number comes from helps more than a longer or nicer slide."
+      }
+     ]
+    },
+    {
+     "after": "nlyusefulinspecificsituations.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Nadia will feed your cat while you are away for a week. She has never done it before. Which note helps her the most?",
+       "choices": [
+        {
+         "text": "\"1 small can at 7 a.m. and 1 at 6 p.m. They're under the sink.\"",
+         "right": true
+        },
+        {
+         "text": "\"Please take good care of her. She's very sweet!\"",
+         "why": "It's kind, but Nadia still doesn't know what to do."
+        },
+        {
+         "text": "\"Feed her the way I always do. Thank you so much for your help!\"",
+         "why": "Nadia has never seen how you do it."
+        },
+        {
+         "text": "Six pages about everything your cat likes to do",
+         "why": "It's hard to find the important part in six pages. What does Nadia need every day?"
+        }
+       ],
+       "why": "With this note, Nadia can feed the cat without calling you. A good note gives the next person what they need to do the job."
+      },
+      {
+       "kind": "all",
+       "ask": "You write for the school paper with Hyun. You checked that the concert is on Friday. Someone told you that it starts at 6:00, but you haven't checked that. Hyun finishes the article tonight. Which two notes should you give him?",
+       "choices": [
+        {
+         "text": "\"It's on Friday at 6:00. You can print that.\"",
+         "why": "You checked only one of these two things. Hyun would think that both are sure."
+        },
+        {
+         "text": "\"The concert is on Friday. I checked.\"",
+         "right": true
+        },
+        {
+         "text": "\"It may start at 6:00. I haven't checked yet.\"",
+         "right": true
+        },
+        {
+         "text": "\"I don't know anything about it yet.\"",
+         "why": "You already know one thing for sure, and Hyun can use it tonight."
+        }
+       ],
+       "why": "Hyun can write that the concert is on Friday, and he knows that the time still needs a check. Say what is sure and what isn't, so nobody prints a mistake."
+      },
+      {
+       "kind": "one",
+       "ask": "Your team counts its messages each week to see if people work well together. The number goes up. But last week two people did the wrong work, because they used an old version of the plan. What should you check each week instead?",
+       "choices": [
+        {
+         "text": "How many messages people send each day",
+         "why": "That's still counting messages. People can write a lot and use an old plan."
+        },
+        {
+         "text": "How fast people answer the messages",
+         "why": "Someone can answer fast and still use an old plan."
+        },
+        {
+         "text": "How many people have a copy of the plan",
+         "why": "The two people had a copy too. What was wrong with it?"
+        },
+        {
+         "text": "If everyone uses the newest plan",
+         "right": true
+        }
+       ],
+       "why": "The old plan was the reason for the wrong work, so check exactly that. Messages are easy to count, but the number doesn't show if people do the right work."
+      }
+     ]
+    }
+   ],
+   "7": [
+    {
+     "after": "ne?Isitdependentonanothertask?",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Hugo has to give a speech tomorrow. Tonight he cleans his desk, sharpens all his pencils and answers 12 messages. He did a lot, but he still isn't ready for tomorrow. What should he ask himself?",
+       "choices": [
+        {
+         "text": "\"How can I answer messages faster?\"",
+         "why": "He would finish more messages, but they don't help with tomorrow."
+        },
+        {
+         "text": "\"What do I need to do for the speech?\"",
+         "right": true
+        },
+        {
+         "text": "\"How many more small jobs can I finish?\"",
+         "why": "More small jobs would keep him busy. Look at what happens tomorrow."
+        },
+        {
+         "text": "\"Is there anything else I can clean?\"",
+         "why": "A clean room is nice, but it won't help him in front of people tomorrow."
+        }
+       ],
+       "why": "Hugo was busy, but nothing he did helps with the speech. First ask what you need to achieve, and then choose the job."
+      },
+      {
+       "kind": "one",
+       "ask": "Tonight you cook dinner for your family. For 20 minutes you have looked at your phone, washed one cup and opened the fridge three times. You aren't tired. You just don't know how to begin. What would help you the most?",
+       "choices": [
+        {
+         "text": "Take a nap and try again later",
+         "why": "Rest helps when you're tired. In this story you aren't."
+        },
+        {
+         "text": "Wash the other cups too",
+         "why": "That's one more small job, and dinner still hasn't started."
+        },
+        {
+         "text": "Look in the fridge one more time",
+         "why": "You did that three times, and it didn't show you how to begin."
+        },
+        {
+         "text": "Read step 1 of an easy recipe",
+         "right": true
+        }
+       ],
+       "why": "You did small things because you didn't know how to begin. A clear first step helps with that. If you were tired, something else would help you more."
+      },
+      {
+       "kind": "all",
+       "ask": "Two of these people are busy, but it doesn't bring them closer to what they need. Which two?",
+       "choices": [
+        {
+         "text": "Priya gives a talk tomorrow. All evening she chooses colors for her slides.",
+         "right": true
+        },
+        {
+         "text": "Tomas wants to swim faster. He practices his start for 30 minutes.",
+         "why": "A good start makes a swimmer faster, so this helps with what he wants."
+        },
+        {
+         "text": "Andre's chair is broken. He watches a repair video and fixes it.",
+         "why": "Now the chair works, and that's what he needed."
+        },
+        {
+         "text": "Elif wants a summer job. All week she only looks for a nice photo of herself.",
+         "right": true
+        }
+       ],
+       "why": "Colors don't make Priya ready to talk, and a photo alone doesn't get Elif a job. Busy means you do a lot. Productive means it helps with what you need."
+      }
+     ]
+    }
+   ],
+   "8": [
+    {
+     "after": "progresstowardsoneofyourgoals?",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Mei wants to get better at guitar. On Sunday a friend will ask her, \"What can you do now that you couldn't do last week?\" Which goal gives Mei a clear answer on Sunday?",
+       "choices": [
+        {
+         "text": "Play one whole song without stopping",
+         "right": true
+        },
+        {
+         "text": "Practice as much as I can",
+         "why": "Practice helps, but on Sunday she could only say that she practiced."
+        },
+        {
+         "text": "Play better than last week",
+         "why": "\"Better\" can mean many things. Her friend would ask, \"Better at what?\""
+        },
+        {
+         "text": "Feel good when I play the guitar",
+         "why": "That's a nice feeling, but her friend can't see or hear it."
+        }
+       ],
+       "why": "On Sunday she can play the song, and her friend can hear it. A goal that you can see or hear shows you that you made progress."
+      },
+      {
+       "kind": "one",
+       "ask": "You planned to draw five pages of your comic this weekend. On Sunday night, three pages are finished. What is the most useful thing to do now?",
+       "choices": [
+        {
+         "text": "Start again, because the plan for five didn't work",
+         "why": "You have three finished pages. If you start again, you lose them."
+        },
+        {
+         "text": "Write down what took long, and plan the last two pages",
+         "right": true
+        },
+        {
+         "text": "Plan ten pages for next weekend",
+         "why": "You finished three this weekend. Ten is a bigger plan, not a better one."
+        },
+        {
+         "text": "Say that the comic has only three pages",
+         "why": "Your story needs five. Two parts of it would be missing."
+        }
+       ],
+       "why": "You have three pages, and you know what is left. When you know what took so long, you can make a better plan for the last two."
+      },
+      {
+       "kind": "one",
+       "ask": "You study for a bike safety test. You answer five practice questions and get three right. The two you missed are both about road signs. What should your next small goal be?",
+       "choices": [
+        {
+         "text": "Do the same five questions again",
+         "why": "You would spend most of that time on three questions you already know."
+        },
+        {
+         "text": "Do 50 questions about everything",
+         "why": "That's a lot of work, and most of it isn't about the part you missed."
+        },
+        {
+         "text": "Read the whole bike safety book once again",
+         "why": "Most of the book is about things you already know. Look at the two you missed."
+        },
+        {
+         "text": "Learn the signs, then try five sign questions",
+         "right": true
+        }
+       ],
+       "why": "Your answers show what to practice next: the signs. Five new questions about signs will show if it worked."
+      }
+     ]
+    }
+   ],
+   "9": [
+    {
+     "after": "fyonebarrierandwhatyoucoulddo.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Lucia wants to clean the whole garage. Today she has only 20 minutes before guests arrive. Which plan makes one part of the garage clean today?",
+       "choices": [
+        {
+         "text": "Clean one shelf from start to end",
+         "right": true
+        },
+        {
+         "text": "Take everything out first, then sort it all",
+         "why": "After 20 minutes she would have a big pile on the floor and guests at the door."
+        },
+        {
+         "text": "Clean the whole garage, but very fast",
+         "why": "Even very fast, a whole garage doesn't fit into 20 minutes."
+        },
+        {
+         "text": "Write a plan for a big cleaning day",
+         "why": "A plan can help later, but no part of the garage is clean after that."
+        }
+       ],
+       "why": "One shelf fits into 20 minutes, and then that part is really clean. The next shelf can have its own day."
+      },
+      {
+       "kind": "one",
+       "ask": "You can use the music room for 30 minutes. Getting the drums ready takes 5 minutes, and putting them away takes 5 more. Then the next group comes in. How long can you play?",
+       "choices": [
+        {
+         "text": "30 minutes",
+         "why": "That's your whole time in the room. The drums aren't ready when you walk in."
+        },
+        {
+         "text": "25 minutes",
+         "why": "You counted one job. Read again what you have to do besides playing."
+        },
+        {
+         "text": "20 minutes",
+         "right": true
+        },
+        {
+         "text": "10 minutes",
+         "why": "That's the time for getting ready and putting away. You play in the time that is left."
+        }
+       ],
+       "why": "30 minus 5 minus 5 is 20. Plan with the 20 minutes you can really use, not with the 30 on the clock."
+      },
+      {
+       "kind": "one",
+       "ask": "Sven wants to film three cooking videos on Saturday. He starts at 9:00 and has to leave at 1:00. The first video is finished at noon, much later than he thought. What is a good change to his plan?",
+       "choices": [
+        {
+         "text": "Film the other two before 1:00",
+         "why": "The first video took him three hours. Now he has one hour for two videos."
+        },
+        {
+         "text": "Stop filming, because the plan failed",
+         "why": "One video is finished. The plan only took more time than he thought."
+        },
+        {
+         "text": "Film all three and leave at 3:00",
+         "why": "He has to leave at 1:00. The new plan has to fit that."
+        },
+        {
+         "text": "Film the other two on another day",
+         "right": true
+        }
+       ],
+       "why": "Now he knows how long one video takes, so he can make a plan that fits. Moving work to another day isn't failing."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "379": {
+  "pages": {
+   "13": [
+    {
+     "after": "asandisthereforeinappropriate.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Tariq says, \"I practiced piano from 5:00 to 6:00.\" In that hour he looked for his music book for 5 minutes and talked to his dad for 10 minutes. How long did he really play?",
+       "choices": [
+        {
+         "text": "60 minutes",
+         "why": "That's the whole hour. Tariq did other things in that hour too."
+        },
+        {
+         "text": "55 minutes",
+         "why": "You took away the time for the book. Something else took time too."
+        },
+        {
+         "text": "50 minutes",
+         "why": "You took away the time with his dad. Something else took time too."
+        },
+        {
+         "text": "45 minutes",
+         "right": true
+        }
+       ],
+       "why": "60 minus 5 minus 10 is 45. Both numbers help him plan: he needs a free hour to get 45 minutes of piano."
+      },
+      {
+       "kind": "one",
+       "ask": "You want to learn how good your time guesses are. You clean the kitchen, and it takes 25 minutes. Now you try to remember your guess. Was it 15 minutes or 20? What should you do next time?",
+       "choices": [
+        {
+         "text": "Write your guess down before you start",
+         "right": true
+        },
+        {
+         "text": "Ask someone else to watch the clock",
+         "why": "You already know the cleaning time: 25 minutes. Look at what you can't remember."
+        },
+        {
+         "text": "Clean faster, so it takes 15 minutes",
+         "why": "That changes the cleaning. You want to learn about your guesses."
+        },
+        {
+         "text": "Make your guess when you're halfway",
+         "why": "By then you've seen how it's going, so it isn't a real guess anymore."
+        }
+       ],
+       "why": "A guess on paper doesn't change, and you made it before you knew the answer. Now you can compare it with the real time."
+      },
+      {
+       "kind": "all",
+       "ask": "Hana guessed that she would draw for 30 minutes to make a poster. From start to end, the poster took 50 minutes. In that time a friend called for 15 minutes, and Hana looked for her pens for 5 minutes. Which two are true?",
+       "choices": [
+        {
+         "text": "Hana drew for 30 minutes",
+         "right": true
+        },
+        {
+         "text": "Hana drew for 35 minutes",
+         "why": "You took away the phone call. Something else took time too."
+        },
+        {
+         "text": "Hana drew longer than she guessed",
+         "why": "The poster took longer. But count only the minutes when she was drawing."
+        },
+        {
+         "text": "Her guess about drawing was right",
+         "right": true
+        }
+       ],
+       "why": "50 minus 15 minus 5 is 30 minutes of drawing, just like her guess. Compare drawing time with drawing time, not with the whole time."
+      }
+     ]
+    },
+    {
+     "after": "s,activitiesandtimesmaydiffer.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "You are writing a story. Your brother asks a question, and you talk for 5 minutes. Then you need 3 more minutes to remember what you wanted to write. How much writing time did you lose?",
+       "choices": [
+        {
+         "text": "5 minutes",
+         "why": "That's the talk. Look at what happened after it."
+        },
+        {
+         "text": "3 minutes",
+         "why": "That's only the time after the talk."
+        },
+        {
+         "text": "8 minutes",
+         "right": true
+        },
+        {
+         "text": "2 minutes",
+         "why": "You took 3 away from 5. Did you write in any of those minutes?"
+        }
+       ],
+       "why": "5 minutes of talking plus 3 minutes of remembering is 8. When something stops you, count the time you need to start again too."
+      },
+      {
+       "kind": "one",
+       "ask": "On Monday after school, Camila learned a hard new dance, and it went slowly. On Tuesday night she folded clothes, and it went fast. She says, \"I work better at night.\" What is the problem with her idea?",
+       "choices": [
+        {
+         "text": "Nobody can work well at night",
+         "why": "Some people can. Look at the two things she compared."
+        },
+        {
+         "text": "One job was harder than the other",
+         "right": true
+        },
+        {
+         "text": "She didn't try enough on Monday",
+         "why": "The story doesn't say that. Look at what she did on each day."
+        },
+        {
+         "text": "Folding clothes isn't real work",
+         "why": "It takes time and effort, so it's work. Look at how it's different from Monday."
+        }
+       ],
+       "why": "An easy job goes fast at any time of day. To learn when she works best, Camila has to compare two jobs that are equally hard."
+      },
+      {
+       "kind": "one",
+       "ask": "You are drawing at home, and your phone is off. Sometimes you have to open the door for someone, which takes one minute. Then you need five minutes to remember what you wanted to draw next. What would make those five minutes shorter?",
+       "choices": [
+        {
+         "text": "Write down your next step before you get up",
+         "right": true
+        },
+        {
+         "text": "Turn off all the sounds on your phone",
+         "why": "Your phone is already off. Look at what you do in the five minutes."
+        },
+        {
+         "text": "Walk to the door faster",
+         "why": "That changes the one minute at the door, not the five minutes after it."
+        },
+        {
+         "text": "Draw faster when you come back",
+         "why": "You can't draw faster if you don't know what comes next."
+        }
+       ],
+       "why": "You still have to open the door, but a short note tells you where to continue. Most of the lost time came after the door, not at the door."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "380": {
+  "pages": {
+   "15": [
+    {
+     "after": "ceivingaCellPhoneNotification]",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Luca was late for soccer three times this month. Each time, his phone had no power in the morning, so his alarm didn't ring. Which note helps him fix this?",
+       "choices": [
+        {
+         "text": "\"Late 3 times. No phone power each time.\"",
+         "right": true
+        },
+        {
+         "text": "\"I'm always late for everything.\"",
+         "why": "It was three times, and only for soccer. This note doesn't say what happened."
+        },
+        {
+         "text": "\"I have to care more about soccer.\"",
+         "why": "Maybe he already cares a lot. What was the same each time?"
+        },
+        {
+         "text": "\"Soccer starts much too early for me.\"",
+         "why": "This note doesn't say what went wrong. What was the same each time?"
+        }
+       ],
+       "why": "It says what happened, how often it happened and what was the same each time. Now he knows what to change."
+      },
+      {
+       "kind": "one",
+       "ask": "Aisha wants to sew a bag. She has all the cloth, a free afternoon and a quiet room. After ten minutes she stops, because she doesn't know how to add the zipper. What does she need most?",
+       "choices": [
+        {
+         "text": "A longer afternoon",
+         "why": "She has enough time. More hours won't tell her what to do next."
+        },
+        {
+         "text": "A room with less noise",
+         "why": "Her room is already quiet. Look at why she stopped."
+        },
+        {
+         "text": "More cloth to work with",
+         "why": "She has all the cloth she needs. Look at why she stopped."
+        },
+        {
+         "text": "Someone to show her how",
+         "right": true
+        }
+       ],
+       "why": "She stopped at a step that she hasn't learned yet. When you know where you stopped and why, you know what kind of help to look for."
+      },
+      {
+       "kind": "all",
+       "ask": "Pavel makes short videos on the family computer. He is free from 5:00 to 7:00, but his sister needs the computer then for her online class. Her class can't change. Which two ideas help him?",
+       "choices": [
+        {
+         "text": "Write the words for his video on paper",
+         "right": true
+        },
+        {
+         "text": "Sit next to his sister and wait until 7:00",
+         "why": "Then his free time is over, and he has nothing for his video."
+        },
+        {
+         "text": "Ask his sister to leave her class early",
+         "why": "Her class can't change. Look for something Pavel can do himself."
+        },
+        {
+         "text": "Ask if he can use a computer at the library",
+         "right": true
+        }
+       ],
+       "why": "He can't change his sister's class, but he still has choices. He can do a part that needs no computer, or he can look for another computer."
+      }
+     ]
+    },
+    {
+     "after": "ementingamoredetailedresponse.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "You want to test if practice before school helps you score more in basketball. You plan to practice on three mornings. On the second morning it rains, and you can't go out. What should you write for that day?",
+       "choices": [
+        {
+         "text": "\"Morning practice doesn't work.\"",
+         "why": "You didn't practice that day, so the day tells you nothing about practice."
+        },
+        {
+         "text": "\"No practice today, because of rain.\"",
+         "right": true
+        },
+        {
+         "text": "\"I practiced, like on the first day.\"",
+         "why": "That isn't true, and later you would learn something wrong from it."
+        },
+        {
+         "text": "\"The test is over, because I failed.\"",
+         "why": "Rain isn't your mistake, and you can still practice on another morning."
+        }
+       ],
+       "why": "It says what really happened. A day without practice can't show if practice helps, so you need another morning for your test."
+      },
+      {
+       "kind": "one",
+       "ask": "Chidi wants to know if music helps him draw faster. Today he draws a big city without music. That's hard, and it takes him 40 minutes. What should he draw tomorrow to find out?",
+       "choices": [
+        {
+         "text": "A small cat, with music",
+         "why": "A small cat is easier. He would be faster even if the music didn't help."
+        },
+        {
+         "text": "A small cat, without music",
+         "why": "Without music, he can't learn anything about music. And a small cat is easier."
+        },
+        {
+         "text": "Another big city, without music",
+         "why": "That's the same as today. What does he want to learn about?"
+        },
+        {
+         "text": "Another big city, with music",
+         "right": true
+        }
+       ],
+       "why": "Only one thing is different: the music. If he is faster this time, the music may be the reason."
+      },
+      {
+       "kind": "one",
+       "ask": "On Sunday night, Ximena packs her bag, chooses her clothes and sets a louder alarm. On Monday she is ready ten minutes early. She wants to keep only the change that helped. What should she do next?",
+       "choices": [
+        {
+         "text": "Try the changes one at a time",
+         "right": true
+        },
+        {
+         "text": "Keep only the louder alarm",
+         "why": "Maybe it was the alarm. But it could also be the bag or the clothes."
+        },
+        {
+         "text": "Add two more changes next week",
+         "why": "Then she would have five changes, and it would be even harder to see what helped."
+        },
+        {
+         "text": "Ask a friend which change helped",
+         "why": "Her friend can only guess too."
+        }
+       ],
+       "why": "She changed three things on the same night, so nobody can say which one helped. One at a time, she can see what each change does."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "383": {
+  "pages": {
+   "17": [
+    {
+     "after": "tionsweremoreclearlyexplained.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Bilal built two birdhouses, one on Monday and one on Friday. Each took 50 minutes. On Monday he lost 15 minutes because he couldn't find his tools. On Friday his tools were ready, but he used his phone for 15 minutes. How can he be faster next time?",
+       "choices": [
+        {
+         "text": "Only have his tools ready",
+         "why": "He did that on Friday, and it still took 50 minutes. Why?"
+        },
+        {
+         "text": "Only put his phone away",
+         "why": "That helps with Friday's problem. What was the problem on Monday?"
+        },
+        {
+         "text": "He can't, because both days took 50 minutes",
+         "why": "The total is the same. Look at where the 15 minutes went each day."
+        },
+        {
+         "text": "Have his tools ready and put his phone away",
+         "right": true
+        }
+       ],
+       "why": "Both days took 50 minutes, but for different reasons. When you look at the parts and not only the total, you see two things to change."
+      },
+      {
+       "kind": "one",
+       "ask": "On Friday, Emeka ran one mile. On Saturday he ran one mile in new shoes, and he was faster. On Saturday it was also less hot outside, and he had slept longer. What can he say about the shoes?",
+       "choices": [
+        {
+         "text": "\"The shoes made me faster.\"",
+         "why": "Maybe they did. But the shoes weren't the only new thing on Saturday."
+        },
+        {
+         "text": "\"Maybe they helped, but I'm not sure.\"",
+         "right": true
+        },
+        {
+         "text": "\"They did nothing. It was the weather.\"",
+         "why": "He can't know that either. How many things were different on Saturday?"
+        },
+        {
+         "text": "\"These shoes make every runner faster.\"",
+         "why": "One person ran two times. That can't tell him about every runner."
+        }
+       ],
+       "why": "Three things were different on Saturday: the shoes, the weather and his sleep. Any of them could be the reason, so he needs another test to be sure."
+      },
+      {
+       "kind": "one",
+       "ask": "Bianca draws people at a market. For each picture, she needs 10 minutes to get ready and 20 minutes to draw. It's 2:35 now. Hiro wants a picture, but he has to leave at 3:00. What should she tell him?",
+       "choices": [
+        {
+         "text": "\"Yes, I can draw you in 20 minutes.\"",
+         "why": "That's only the drawing. What else does she do for each picture?"
+        },
+        {
+         "text": "\"Yes, and you'll have 5 minutes left.\"",
+         "why": "Look at what she does before she draws."
+        },
+        {
+         "text": "\"No, I need 30 minutes, and you have 25.\"",
+         "right": true
+        },
+        {
+         "text": "\"I can't know. Every face is different.\"",
+         "why": "Faces are different, but she knows how long she needs for each picture."
+        }
+       ],
+       "why": "10 minutes to get ready plus 20 minutes to draw is 30. From 2:35 to 3:00 is only 25. Count everything you have to do, not only the main part."
+      }
+     ]
+    },
+    {
+     "after": "utisrecognisedasanobservation.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Freya often starts her chores late. She puts a list on her door to help her start. What should she write down each day to see if the list helps?",
+       "choices": [
+        {
+         "text": "What time she starts",
+         "right": true
+        },
+        {
+         "text": "What time she finishes",
+         "why": "Some days may have more chores. The end time doesn't show when she started."
+        },
+        {
+         "text": "How many chores are on the list",
+         "why": "That shows how much there is to do. It doesn't show if the list helps her."
+        },
+        {
+         "text": "How tired she feels at the end",
+         "why": "That's good to know, but it isn't the problem she wants to fix."
+        }
+       ],
+       "why": "Her problem is starting late, so she has to look at the start. Measure the thing you want to change."
+      },
+      {
+       "kind": "one",
+       "ask": "Each day, Arjun counts how many songs he practices on his violin. On Wednesday he practiced at his aunt's house, which is very quiet. He played more songs than on other days. What should he do with Wednesday's number?",
+       "choices": [
+        {
+         "text": "Delete it, because that day was different",
+         "why": "A different day can still teach him something."
+        },
+        {
+         "text": "Keep it, and write that the house was quiet",
+         "right": true
+        },
+        {
+         "text": "Keep it, and say nothing about the house",
+         "why": "Next month he would see a high number and not know why."
+        },
+        {
+         "text": "Keep only this day, because it was the best",
+         "why": "One very good day doesn't show what his normal days are like."
+        }
+       ],
+       "why": "The number is true, and the note explains it. Now he also has a new idea to test: does a quiet place help him?"
+      },
+      {
+       "kind": "one",
+       "ask": "For two days you studied while standing, and both times you remembered more. Your friend says, \"Then everybody should stand!\" What is the most honest answer?",
+       "choices": [
+        {
+         "text": "\"Yes, I tested it, so it's true for everyone.\"",
+         "why": "You tested one person: you. Other people may be different."
+        },
+        {
+         "text": "\"It helped me twice. I don't know about others.\"",
+         "right": true
+        },
+        {
+         "text": "\"No, it works only for me and nobody else.\"",
+         "why": "You didn't test other people, so you can't know that."
+        },
+        {
+         "text": "\"Two days are too few, so I learned nothing.\"",
+         "why": "Two days can't prove much, but you did learn something about those two days."
+        }
+       ],
+       "why": "You say what you saw and what you don't know yet. A small true answer is better than a big one that you can't prove."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "384": {
+  "pages": {
+   "19": [
+    {
+     "after": "tionspriortomakingacommitment.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Helping people is important to Kavya. Now she wants a goal: one thing she can do and then say, \"I did it.\" Which of these is a goal like that?",
+       "choices": [
+        {
+         "text": "Be a kind person",
+         "why": "That's something she cares about. When could she say, \"I did it\"?"
+        },
+        {
+         "text": "Help everyone who needs help",
+         "why": "There will always be one more person. She could never say, \"I did it.\""
+        },
+        {
+         "text": "Teach my neighbor to send photos",
+         "right": true
+        },
+        {
+         "text": "Care more about other people",
+         "why": "That's a good thought, but how would she know that she did it?"
+        }
+       ],
+       "why": "Helping people is what she values. Teaching her neighbor is one clear thing she can do and finish. One value can lead to many goals."
+      },
+      {
+       "kind": "all",
+       "ask": "Signe is 13 and loves taking care of animals. She wants to help at the animal shelter, but helpers have to be 16. Which two ideas still fit what she cares about?",
+       "choices": [
+        {
+         "text": "Walk a neighbor's dog on Saturdays",
+         "right": true
+        },
+        {
+         "text": "Help at a shoe store on Saturdays",
+         "why": "That's useful work, but what does Signe love to do?"
+        },
+        {
+         "text": "Tell the shelter that she is 16",
+         "why": "That isn't true, and a rule like this helps to keep people safe."
+        },
+        {
+         "text": "Collect old towels for the shelter's animals",
+         "right": true
+        }
+       ],
+       "why": "The shelter said no, but what she cares about is still the same. Both ideas let her do something good for animals now."
+      },
+      {
+       "kind": "one",
+       "ask": "Nele and Tuan both have three free hours a week to learn piano. Nele has a piano at home. Tuan can play only in the music room at school. He wants to practice as much as Nele. What should he find out first?",
+       "choices": [
+        {
+         "text": "Which songs Nele is learning",
+         "why": "He can learn any songs he likes. Look at what Nele has and he doesn't."
+        },
+        {
+         "text": "How many free hours he has",
+         "why": "You already know that: three, the same as Nele."
+        },
+        {
+         "text": "If Nele likes piano more than he does",
+         "why": "Even if he loves piano more, he still needs one to play on."
+        },
+        {
+         "text": "When he can use the music room",
+         "right": true
+        }
+       ],
+       "why": "They have the same free time, but not the same things to use. His plan works only if the room is open when he is free."
+      }
+     ]
+    },
+    {
+     "after": "rableorunfavourableexperience.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "You work at a bakery every Saturday morning. A friend invites you to go hiking this Saturday morning, and you want to go. What should you do first?",
+       "choices": [
+        {
+         "text": "Say yes to your friend, and tell your boss on Friday",
+         "why": "On Friday, your boss has very little time to find someone else."
+        },
+        {
+         "text": "Ask your boss if someone else can work that day",
+         "right": true
+        },
+        {
+         "text": "Go hiking, because you've worked many Saturdays",
+         "why": "Your boss still expects you this Saturday."
+        },
+        {
+         "text": "Tell your boss that you're sick that day",
+         "why": "That isn't true, and your boss may stop trusting you."
+        }
+       ],
+       "why": "You already promised that morning. Maybe your boss finds someone else, and then you can go. Until then, you still work on Saturday."
+      },
+      {
+       "kind": "one",
+       "ask": "The yearbook team makes a book with photos of everyone at school. It meets three times a week and needs more people. You can come only once a week, but you want to help. What should you say?",
+       "choices": [
+        {
+         "text": "\"I'll be the leader of the team and come when I can.\"",
+         "why": "The leader is needed at most meetings. You can come to only one."
+        },
+        {
+         "text": "\"I'll help with something. Just ask me!\"",
+         "why": "That's kind, but the team can't plan with it. What will you do, and when?"
+        },
+        {
+         "text": "\"By Friday, I'll write people's names under the photos.\"",
+         "right": true
+        },
+        {
+         "text": "\"I can't help, because I have no time.\"",
+         "why": "You do have some time each week. Look for something that fits into it."
+        }
+       ],
+       "why": "It's one clear job with a clear day, and it fits the time you have. A small promise you can keep helps more than a big one you can't."
+      },
+      {
+       "kind": "one",
+       "ask": "Salma wants to run every morning this year. First she tries it for one week. She runs on two mornings. On the other five, she has to get her little brother ready for the day. What is the most useful thing she learned?",
+       "choices": [
+        {
+         "text": "Two mornings a week fit her life right now",
+         "right": true
+        },
+        {
+         "text": "She isn't good at running",
+         "why": "The story doesn't say that. Look at why she didn't run on five mornings."
+        },
+        {
+         "text": "A test week is a waste of time",
+         "why": "The week showed her something before she made a plan for a whole year."
+        },
+        {
+         "text": "She has to run on all seven days anyway",
+         "why": "Her brother still needs her on five of those mornings."
+        }
+       ],
+       "why": "One week showed her what is possible before she planned a whole year. Now she can plan two runs a week, or test another time of day."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "385": {
+  "pages": {
+   "21": [
+    {
+     "after": "seisgenuinelyrelatedtoyouraim.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Nadir wants to get into the school choir. He has to sing one song, and the music teacher decides who gets in. Which goal can Nadir check by himself at home?",
+       "choices": [
+        {
+         "text": "Get into the school choir",
+         "why": "That's what he wants, but the teacher decides it."
+        },
+        {
+         "text": "Be the best of all the singers",
+         "why": "He would have to hear all the others to know that."
+        },
+        {
+         "text": "Make the teacher like my voice",
+         "why": "He can't check at home what the teacher thinks."
+        },
+        {
+         "text": "Sing the whole song from memory",
+         "right": true
+        }
+       ],
+       "why": "He can try it tonight and know the answer. The teacher still decides about the choir, but this goal shows him if he is getting closer."
+      },
+      {
+       "kind": "one",
+       "ask": "For three weeks, you practiced a flute song every Monday and Wednesday, just as you planned. But you still make the same mistake in the same line every time. What should you change?",
+       "choices": [
+        {
+         "text": "How many days: practice on Friday too",
+         "why": "One more day of the same practice will probably give you the same result."
+        },
+        {
+         "text": "Which days: take Tuesday and Thursday",
+         "why": "You practiced every time you planned to, so the days aren't the problem."
+        },
+        {
+         "text": "How you practice: play that line very slowly",
+         "right": true
+        },
+        {
+         "text": "Your goal: stop playing this song",
+         "why": "One hard line isn't a reason to stop. Look at what stayed the same each time."
+        }
+       ],
+       "why": "You did all the practice you planned, and the mistake is still there. So change how you practice, not when or how often."
+      },
+      {
+       "kind": "one",
+       "ask": "You write an article about the river near your school. You want readers to understand why it should stay clean. What shows you that it worked?",
+       "choices": [
+        {
+         "text": "Two readers can say why the river should stay clean",
+         "right": true
+        },
+        {
+         "text": "The article is three pages long",
+         "why": "You can write three pages, and readers may still not understand why."
+        },
+        {
+         "text": "You wrote it in only one evening",
+         "why": "That shows how fast you were, not what readers understand."
+        },
+        {
+         "text": "Every word in the article is spelled correctly",
+         "why": "Good spelling makes it easier to read, but it doesn't show what readers learned about the river."
+        }
+       ],
+       "why": "You want readers to understand something, so ask them. Pages and minutes are easy to count, but they don't show what people understood."
+      }
+     ]
+    },
+    {
+     "after": "lelyononeeasilyobtainedfigure.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Anton wants to type faster. In one month he goes from 30 to 50 words a minute. But now one word in five is wrong. What should he add to his goal?",
+       "choices": [
+        {
+         "text": "A higher speed",
+         "why": "He is already fast. Look at what got worse."
+        },
+        {
+         "text": "A limit for mistakes",
+         "right": true
+        },
+        {
+         "text": "A longer text to type",
+         "why": "He would type more, but the wrong words would stay."
+        },
+        {
+         "text": "A better keyboard",
+         "why": "The story doesn't say that his keyboard is bad. Look at what changed in that month."
+        }
+       ],
+       "why": "He measured only speed, and speed doesn't show mistakes. With both numbers, he can see if he really types better."
+      },
+      {
+       "kind": "order",
+       "ask": "Today is Monday. You want to get better at juggling with three balls. On Sunday you want to see if you are better than today. Put the steps in order.",
+       "choices": [
+        {
+         "text": "Count your catches again on Sunday",
+         "place": 3
+        },
+        {
+         "text": "Count how many catches you can do today",
+         "place": 1
+        },
+        {
+         "text": "Compare the two numbers",
+         "place": 4
+        },
+        {
+         "text": "Practice ten minutes a day until Sunday",
+         "place": 2
+        }
+       ],
+       "hint": "To see a change, you have to know where you started. Count first, practice, and then count again. You can compare only when you have both numbers.",
+       "why": "The first count shows where you started. Without it, the number on Sunday couldn't tell you if you got better."
+      },
+      {
+       "kind": "one",
+       "ask": "Yara is learning chess. In March she solves 4 of 10 hard puzzles, and then she reads all the answers. In April she solves 8 of 10 easy puzzles. She wants to know if she got better. What should she do?",
+       "choices": [
+        {
+         "text": "Compare the 8 with the 4",
+         "why": "Look at the puzzles in March and in April. They weren't the same kind."
+        },
+        {
+         "text": "Solve the 10 puzzles from March again",
+         "why": "She has read those answers. Maybe she only remembers them."
+        },
+        {
+         "text": "Solve 10 new hard puzzles",
+         "right": true
+        },
+        {
+         "text": "Solve 10 new easy puzzles",
+         "why": "In March she didn't do easy ones, so she has nothing to compare them with."
+        }
+       ],
+       "why": "The new puzzles are as hard as the ones in March, and she hasn't read the answers. Now she can compare the new number with the 4."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "386": {
+  "pages": {
+   "23": [
+    {
+     "after": "ctedbyalteredworkrequirements.",
+     "questions": [
+      {
+       "kind": "all",
+       "ask": "Your band wants to play in the park on Saturday. The city has to say yes first, and it may rain. Which two things can you decide yourself?",
+       "choices": [
+        {
+         "text": "If the city says yes",
+         "why": "You can ask, but someone at the city decides."
+        },
+        {
+         "text": "Which songs you practice",
+         "right": true
+        },
+        {
+         "text": "When you ask the city",
+         "right": true
+        },
+        {
+         "text": "If it rains on Saturday",
+         "why": "Nobody can decide that. You can only plan for it."
+        }
+       ],
+       "why": "You can't decide the city's answer or the weather. So use your time for the things that you can decide."
+      },
+      {
+       "kind": "one",
+       "ask": "Ingrid asked if her club can use the gym on Friday. She has no answer yet. A friend asks, \"Are we in the gym on Friday?\" What should Ingrid say?",
+       "choices": [
+        {
+         "text": "\"Yes, I asked for the gym!\"",
+         "why": "She asked, but nobody has said yes."
+        },
+        {
+         "text": "\"I asked, and I'm waiting for an answer.\"",
+         "right": true
+        },
+        {
+         "text": "\"No, we can't use the gym.\"",
+         "why": "Nobody has said no."
+        },
+        {
+         "text": "\"I think so. Tell everyone to come!\"",
+         "why": "If the answer is no, everyone comes to a gym they can't use."
+        }
+       ],
+       "why": "That's exactly what she knows today. Her friend now understands that the plan can still change."
+      },
+      {
+       "kind": "one",
+       "ask": "The school workshop closes at 4:00. Yusuf is building a chair there, and he asked if he can stay until 5:00 today. It's 3:00, and he has no answer yet. What should he do now?",
+       "choices": [
+        {
+         "text": "Work slowly, because he may get an extra hour",
+         "why": "If the answer is no, he loses a part of the only hour he has."
+        },
+        {
+         "text": "Wait for the answer before he starts",
+         "why": "While he waits, the workshop is open, and he isn't using it."
+        },
+        {
+         "text": "Go home, because one hour is too short",
+         "why": "One hour isn't enough for everything, but it's enough for a part of the chair."
+        },
+        {
+         "text": "Do the most important part before 4:00",
+         "right": true
+        }
+       ],
+       "why": "Until someone says yes, the workshop still closes at 4:00. If he gets an extra hour, he can do more. If not, the most important part is finished."
+      }
+     ]
+    },
+    {
+     "after": "nsarefavourableorunfavourable.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "You are making a goodbye card for your coach, and you want to use one of Dana's photos. You'll print the card on Thursday afternoon. Which message is the easiest for Dana to answer?",
+       "choices": [
+        {
+         "text": "\"Hi! Do you have any photos for me?\"",
+         "why": "Dana would have to write back and ask, \"Which ones, and what for?\""
+        },
+        {
+         "text": "\"I need a photo from you. It's really important!\"",
+         "why": "Dana still doesn't know which photo you want, or when you need it."
+        },
+        {
+         "text": "\"Can you send me every photo you have of the team?\"",
+         "why": "That's a lot of work for Dana, and you need only one photo."
+        },
+        {
+         "text": "\"Can I use photo 12? I need to know by Thursday noon.\"",
+         "right": true
+        }
+       ],
+       "why": "Dana can answer with one word. The message says which photo you want and when you need to know."
+      },
+      {
+       "kind": "one",
+       "ask": "Your dance group asked to use the big stage on Saturday. You'll get the answer on Friday. If it's no, you'll dance in the small hall. What can you do today that helps in both cases?",
+       "choices": [
+        {
+         "text": "Print posters that say \"Big Stage\"",
+         "why": "If the answer is no, the posters are wrong."
+        },
+        {
+         "text": "Practice the dance together",
+         "right": true
+        },
+        {
+         "text": "Wait, and start to practice on Friday",
+         "why": "Then you have very little time to practice, with a yes or with a no."
+        },
+        {
+         "text": "Add moves that fit only on the big stage",
+         "why": "If the answer is no, you can't dance those moves in the small hall."
+        }
+       ],
+       "why": "You need the dance for the big stage and for the small hall. While you wait for an answer, do work that helps with a yes and with a no."
+      },
+      {
+       "kind": "one",
+       "ask": "You want to film in the school kitchen, and you need permission. You asked your classmate Goran three times. Each time he says, \"I can't decide that.\" What should you do?",
+       "choices": [
+        {
+         "text": "Find out who decides, and ask that person",
+         "right": true
+        },
+        {
+         "text": "Ask Goran one more time, but nicely",
+         "why": "The way you ask isn't the problem. Read his answer again."
+        },
+        {
+         "text": "Film anyway, because nobody said no",
+         "why": "Nobody said yes either, and you need permission."
+        },
+        {
+         "text": "Ask Goran's friends to remind him",
+         "why": "He didn't forget. Read his answer again."
+        }
+       ],
+       "why": "Goran can't say yes, even if he wants to. A question helps only if it goes to the person who can answer it."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "387": {
+  "pages": {
+   "25": [
+    {
+     "after": "durationsandtheimpactofdelays.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Vikram wants to show a video at his grandmother's party on Saturday at 6:00. He has never used the big screen in that room. When should he test it?",
+       "choices": [
+        {
+         "text": "On Thursday, two days before the party",
+         "right": true
+        },
+        {
+         "text": "At 5:50, right before the party",
+         "why": "If something doesn't work, he has only ten minutes to fix it."
+        },
+        {
+         "text": "During the party, when everyone is there",
+         "why": "If something doesn't work, everyone has to wait."
+        },
+        {
+         "text": "Never, because the video works on his phone",
+         "why": "His phone isn't the big screen. One can work while the other doesn't."
+        }
+       ],
+       "why": "If something doesn't work on Thursday, he still has time to fix it or to find another screen. Test early, while you can still change the plan."
+      },
+      {
+       "kind": "order",
+       "ask": "Your class needs 30 T-shirts for a race on Saturday. You print them yourselves, and you don't want 30 shirts with the same mistake. Put the steps in order.",
+       "choices": [
+        {
+         "text": "Fix what looks wrong on the test shirt",
+         "place": 2
+        },
+        {
+         "text": "Give the shirts to the runners",
+         "place": 4
+        },
+        {
+         "text": "Print one shirt as a test",
+         "place": 1
+        },
+        {
+         "text": "Print the other 29 shirts",
+         "place": 3
+        }
+       ],
+       "hint": "Each step needs the one before it. You can only fix a mistake that you can see, and you want to fix it before you print many shirts.",
+       "why": "One test shirt shows you a mistake while it's still easy to fix. Then you can print the other 29 and give them to the runners."
+      },
+      {
+       "kind": "one",
+       "ask": "Your party is on Saturday evening. Today is Tuesday, and you have time for only one job. Which job can't wait until tomorrow?",
+       "choices": [
+        {
+         "text": "Order the balloons. They need two days to arrive.",
+         "why": "Count two days from tomorrow. Is that still before the party?"
+        },
+        {
+         "text": "Ask Lin for music. She needs one day to choose songs.",
+         "why": "Count one day from tomorrow. Is that still before the party?"
+        },
+        {
+         "text": "Order the cake. The bakery needs four days to make it.",
+         "right": true
+        },
+        {
+         "text": "Buy the drinks. The store is open every day until Friday.",
+         "why": "The store is open tomorrow too, and that's still before the party."
+        }
+       ],
+       "why": "If you order it today, it's ready on Saturday. If you order it tomorrow, it's ready on Sunday, and that's too late. Count back from the day of the party to see which job comes first."
+      }
+     ]
+    },
+    {
+     "after": "nerecogniseswhichversiontouse.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Nour sings at a street party. Her loudspeaker gets electricity through a cable. But there may be no electricity in that street all evening. Which backup plan works if that happens?",
+       "choices": [
+        {
+         "text": "A second loudspeaker with a cable",
+         "why": "It needs electricity too, so it would stop for the same reason as the first one."
+        },
+        {
+         "text": "Start to sing ten minutes later",
+         "why": "There may be no electricity all evening. Ten minutes won't change that."
+        },
+        {
+         "text": "A loudspeaker with full batteries",
+         "right": true
+        },
+        {
+         "text": "A longer cable for her loudspeaker",
+         "why": "The cable can be as long as she wants. What has to come through it?"
+        }
+       ],
+       "why": "The batteries give it electricity without a cable. A good backup plan still works when the thing you needed for the first plan is missing."
+      },
+      {
+       "kind": "one",
+       "ask": "Your family wants to eat in the park on Sunday at 1:00, but it may rain. You want a plan that is clear before Sunday. Which one is the clearest?",
+       "choices": [
+        {
+         "text": "\"If something goes wrong, we'll fix it.\"",
+         "why": "What could go wrong, and what will you do then? Your family would still have to decide that on Sunday."
+        },
+        {
+         "text": "\"If it rains at noon, we'll eat at home.\"",
+         "right": true
+        },
+        {
+         "text": "\"Let's wait and see how the day goes.\"",
+         "why": "Then you have no plan yet, and your family has to decide everything on Sunday."
+        },
+        {
+         "text": "\"It won't rain, so we don't need a plan.\"",
+         "why": "Nobody can know that before Sunday."
+        }
+       ],
+       "why": "It says what may happen, when you'll check and what you'll do then. On Sunday, nobody has to discuss it."
+      },
+      {
+       "kind": "one",
+       "ask": "Your group has a quiz game for the school party. The app for it broke, so you practiced all week with paper cards. One hour before the party, the app works again. Nobody has practiced with it. What is the safest choice?",
+       "choices": [
+        {
+         "text": "Use the paper cards at the party",
+         "right": true
+        },
+        {
+         "text": "Use the app, because it was the first idea",
+         "why": "It was the first idea, but look at what your group did all week."
+        },
+        {
+         "text": "Change from cards to app in the middle",
+         "why": "The players would have to wait, and your group hasn't practiced that change."
+        },
+        {
+         "text": "Let each person choose cards or app",
+         "why": "Then your group plays two different games, and it practiced only one."
+        }
+       ],
+       "why": "Your group knows the cards, and they work. Maybe the app is nicer, but one hour is very short to test it and practice with it."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "388": {
+  "pages": {
+   "27": [
+    {
+     "after": "entof,orassistancefor,herwork.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Kwame is making a short film for a contest next week. On Thursday he can show his work to a film teacher for ten minutes. He can finish only one scene before then. What should he bring?",
+       "choices": [
+        {
+         "text": "One finished scene and one question",
+         "right": true
+        },
+        {
+         "text": "A small piece of every scene",
+         "why": "The teacher would see many pieces, but no finished scene to talk about."
+        },
+        {
+         "text": "Nothing, because the film isn't finished",
+         "why": "Then he gets no advice while he can still change the film."
+        },
+        {
+         "text": "A list of films that he likes",
+         "why": "That's interesting, but the teacher can't see his own work in it."
+        }
+       ],
+       "why": "The teacher can see how he works and answer his question. Then Kwame can use the advice in all the other scenes."
+      },
+      {
+       "kind": "one",
+       "ask": "You want to go to a game in the next town. Plan A works if your uncle is free and if his car is fixed in time. Plan B is a bus, and you already have the ticket. Both arrive before the game. Which plan is safer?",
+       "choices": [
+        {
+         "text": "Plan A, because your uncle often says yes",
+         "why": "Often isn't always. And his yes isn't the only thing this plan needs."
+        },
+        {
+         "text": "Both are the same, because both arrive in time",
+         "why": "They arrive in time if they work. What does each plan still need?"
+        },
+        {
+         "text": "Plan B, because you have what you need for it",
+         "right": true
+        },
+        {
+         "text": "Plan A, because a car is more comfortable",
+         "why": "Maybe it is, but that doesn't make the plan safer."
+        }
+       ],
+       "why": "Plan A needs two things that you don't know yet. For Plan B, you already have the ticket. The fewer open questions, the safer the plan."
+      },
+      {
+       "kind": "one",
+       "ask": "You promised to paint a big sign for a café by Sunday. Now the owner asks, \"Can I have it on Friday?\" You want to help, but you can't work more hours before Friday. What is the best answer?",
+       "choices": [
+        {
+         "text": "\"Sure! I'll try to finish the big sign by Friday.\"",
+         "why": "You already know that you don't have the hours. The owner would plan with a sign that isn't there."
+        },
+        {
+         "text": "\"No. You said Sunday, so you'll get it on Sunday.\"",
+         "why": "That's true, but you want to help. Is there something you can do by Friday?"
+        },
+        {
+         "text": "\"I can do a small sign by Friday. Would that help?\"",
+         "right": true
+        },
+        {
+         "text": "\"Maybe. I'll tell you on Friday if it's finished.\"",
+         "why": "On Friday it's too late for the owner to make another plan."
+        }
+       ],
+       "why": "You say what is really possible, and the owner can decide. If you have fewer days and no extra hours, the job has to get smaller."
+      }
+     ]
+    },
+    {
+     "after": "linformationtoaidorganisation.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Bea plays in a band, and she wants to help her grandfather in his garden. Both are on Saturday at 10:00. The band can't change its time. Her grandfather is at home all weekend. What small change lets her do both?",
+       "choices": [
+        {
+         "text": "Leave the band",
+         "why": "Then she loses one of the two things she cares about."
+        },
+        {
+         "text": "Ask the band to start later",
+         "why": "The band can't change its time. Who can?"
+        },
+        {
+         "text": "Help in the garden on Sunday",
+         "right": true
+        },
+        {
+         "text": "Go to the band only every second week",
+         "why": "Then she misses half of the band. Look for a change that keeps all of it."
+        }
+       ],
+       "why": "She keeps both things she cares about and changes only one day. Before you give something up, check if a new time is enough."
+      },
+      {
+       "kind": "all",
+       "ask": "Your club needs food for Saturday, and you want to bring 20 sandwiches. A good promise is one that you can keep and that the club can plan with. Which two things help you make a good promise?",
+       "choices": [
+        {
+         "text": "You check if you have enough time and money",
+         "right": true
+        },
+        {
+         "text": "You promise it in front of the whole club",
+         "why": "More people hear it, but that doesn't help you make the sandwiches."
+        },
+        {
+         "text": "You say what you'll bring and at what time",
+         "right": true
+        },
+        {
+         "text": "You tell them that everyone will love the food",
+         "why": "That sounds nice, but the club still doesn't know what to plan with."
+        }
+       ],
+       "why": "You can keep it, because you checked first. The club can plan with it, because it knows what you'll bring and when."
+      },
+      {
+       "kind": "one",
+       "ask": "Renata wants to get better at swimming on her back. Her coach planned to watch her on Thursday, but now the coach is sick. An older swimmer on her team is also at the pool on Thursday. What should Renata do?",
+       "choices": [
+        {
+         "text": "Ask the older swimmer to watch, and the coach for a new day",
+         "right": true
+        },
+        {
+         "text": "Skip Thursday, and wait until the coach writes to her",
+         "why": "She would lose a day, and there is still no new day with the coach."
+        },
+        {
+         "text": "Ask the coach to come to the pool anyway",
+         "why": "The coach is sick and needs rest. Who else could watch her?"
+        },
+        {
+         "text": "Stop practicing until the coach is healthy again",
+         "why": "There is something useful she can do before that."
+        }
+       ],
+       "why": "Thursday is still useful, because the older swimmer can watch her and give her advice. And the coach can help her on another day."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "392": {
+  "pages": {
+   "29": [
+    {
+     "after": "responsewheresomeoneiswaiting.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Urgent means it can't wait. Important means it really matters. It's 3:00 now. Which one of these is urgent and important?",
+       "choices": [
+        {
+         "text": "A game says, \"Free hat! Only one hour left!\"",
+         "why": "It can't wait, but what happens if you miss it?"
+        },
+        {
+         "text": "Your little brother is waiting for you at school",
+         "right": true
+        },
+        {
+         "text": "You want to learn to swim this year",
+         "why": "It matters, but you can also start tomorrow."
+        },
+        {
+         "text": "You want to sort your old photos",
+         "why": "You can do that on any day, and nobody needs it."
+        }
+       ],
+       "why": "Your brother can't wait, and he matters a lot. The hat is only urgent. Swimming is only important. The photos are neither."
+      },
+      {
+       "kind": "one",
+       "ask": "Jamal needs a letter from a teacher for a summer program. The letter is due in two months. Every day for three weeks, he has thought, \"I can ask tomorrow.\" What should he do?",
+       "choices": [
+        {
+         "text": "Wait until the two months are almost over",
+         "why": "Then the teacher has very little time to write a good letter."
+        },
+        {
+         "text": "Ask when he has nothing else to do",
+         "why": "He has already waited three weeks. A day with nothing else to do may not come."
+        },
+        {
+         "text": "Choose a day this week to ask, and write it down",
+         "right": true
+        },
+        {
+         "text": "Forget the letter, because it isn't urgent",
+         "why": "It isn't urgent today, but without the letter he can't join the program."
+        }
+       ],
+       "why": "Important things that aren't urgent yet are easy to forget. A fixed day helps you do them before you have to hurry."
+      },
+      {
+       "kind": "one",
+       "ask": "On Monday your dad says, \"Please get the package from the shop this week.\" You plan to go on Friday. Then he tells you that Grandma's new glasses are in it, and she can't read without them. What should you do?",
+       "choices": [
+        {
+         "text": "Go today, because Grandma needs it now",
+         "right": true
+        },
+        {
+         "text": "Go on Friday, because that's still this week",
+         "why": "That plan was fine before you knew what's in the package."
+        },
+        {
+         "text": "Go on Friday, but very early in the morning",
+         "why": "That's only a few hours earlier. Think about Grandma's week."
+        },
+        {
+         "text": "Tell Grandma that you already have a plan",
+         "why": "A plan can change when you learn something new."
+        }
+       ],
+       "why": "It's the same package, but now you know that someone needs it. New information can make a small job urgent."
+      }
+     ]
+    },
+    {
+     "after": "st(fordifferentcircumstances).",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Your friend sends you 11 messages: \"HURRY! Which movie do we watch next week?\" Your aunt sends one: \"I'm buying the concert tickets now. Do you want one?\" Who should you answer first?",
+       "choices": [
+        {
+         "text": "Your friend, because there are 11 messages",
+         "why": "Many messages don't mean that the answer can't wait. Look at when each person needs it."
+        },
+        {
+         "text": "Your friend, because the message says \"HURRY\"",
+         "why": "The word sounds urgent. Look at when you'll watch the movie."
+        },
+        {
+         "text": "Nobody yet, because you can answer both tonight",
+         "why": "That's fine for one of them. For the other it's too late."
+        },
+        {
+         "text": "Your aunt, because she needs the answer now",
+         "right": true
+        }
+       ],
+       "why": "Your aunt is buying the tickets now. The movie is next week. Look at when someone really needs the answer, not at how urgent the message sounds."
+      },
+      {
+       "kind": "all",
+       "ask": "The school calendar shows one thing for you this week: a test on Friday. Which two other things should you also write in your calendar for this week?",
+       "choices": [
+        {
+         "text": "You take your sister home every Wednesday",
+         "right": true
+        },
+        {
+         "text": "A club that you left last month meets on Tuesday",
+         "why": "You aren't in that club anymore, so nobody waits for you there."
+        },
+        {
+         "text": "You promised to feed a neighbor's rabbits every day",
+         "right": true
+        },
+        {
+         "text": "You may watch a movie if you have time",
+         "why": "That's nice, but you said \"if you have time,\" so it can wait."
+        }
+       ],
+       "why": "Your sister and the rabbits need you, even if the school calendar doesn't show it. Write these things down before you plan anything else."
+      },
+      {
+       "kind": "one",
+       "ask": "You take care of your little sister every Tuesday. Now your theater group wants to meet on Tuesday too. Maybe your cousin can stay with your sister, but she hasn't answered yet. What is your plan for now?",
+       "choices": [
+        {
+         "text": "Stay with your sister until your cousin says yes",
+         "right": true
+        },
+        {
+         "text": "Go to the theater group, because your cousin will say yes",
+         "why": "You don't know that yet, and your sister needs someone on Tuesday."
+        },
+        {
+         "text": "Say yes to both, and decide on Tuesday",
+         "why": "Then someone who needs you finds out too late that you aren't coming."
+        },
+        {
+         "text": "Leave the theater group today",
+         "why": "Maybe you don't have to. Your cousin could still say yes."
+        }
+       ],
+       "why": "Your sister needs someone, and for now that's you. When your cousin says yes, you can change the plan."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "393": {
+  "pages": {
+   "31": [
+    {
+     "after": "ing;andLeroy–AttentionResidue.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "You want to bake a cake and write a card for a friend's birthday tomorrow. It's 4:00 now. Your mom needs the oven until 5:00. You want to finish as early as you can. What is the best plan?",
+       "choices": [
+        {
+         "text": "Wait for the oven, then bake, then write the card",
+         "why": "Then you do nothing for an hour, and you finish later than you could."
+        },
+        {
+         "text": "Write the card now, and bake after 5:00",
+         "right": true
+        },
+        {
+         "text": "Bake now, and write the card after 5:00",
+         "why": "Look at who needs the oven now."
+        },
+        {
+         "text": "Bake tomorrow, and write the card then too",
+         "why": "Tomorrow is the birthday. You have time today."
+        }
+       ],
+       "why": "The cake needs the oven, but the card doesn't. When one job has to wait, do the one that is ready."
+      },
+      {
+       "kind": "one",
+       "ask": "You answer all your messages once a day, at 8:00 in the evening. At 4:00 a teammate writes, \"You have the key! We can't get into the club room.\" What should you do?",
+       "choices": [
+        {
+         "text": "Answer at 8:00, as you always do",
+         "why": "Your team would stand in front of a locked door for four hours."
+        },
+        {
+         "text": "Answer all your messages right now",
+         "why": "Most of them can wait. Look for the one that can't."
+        },
+        {
+         "text": "Answer this one now, and the others at 8:00",
+         "right": true
+        },
+        {
+         "text": "Never answer messages once a day again",
+         "why": "It works well on most days. This is one special message."
+        }
+       ],
+       "why": "Doing similar jobs together saves time. But when people can't continue without you, that one job comes first."
+      },
+      {
+       "kind": "one",
+       "ask": "Your report about bees is due in two weeks. A beekeeper visits your school today, and she won't come again. Students can ask her questions. What should you do today?",
+       "choices": [
+        {
+         "text": "Nothing yet, because you have two weeks",
+         "why": "You have two weeks for the report. How long is the beekeeper here?"
+        },
+        {
+         "text": "Write the whole report today",
+         "why": "You don't have to do that today. Look for the part that you can do only today."
+        },
+        {
+         "text": "Ask your teacher for more time",
+         "why": "You have two weeks. More time won't bring the beekeeper back."
+        },
+        {
+         "text": "Ask the beekeeper your questions",
+         "right": true
+        }
+       ],
+       "why": "The report can wait, but the beekeeper is here only today. Look at the due date, and also at when the people you need are there."
+      }
+     ]
+    },
+    {
+     "after": "ngtore-establishitfromscratch.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "You are making a slide show for your dad's birthday. Your mom knows if he would like 10 photos or 100. When should you ask her?",
+       "choices": [
+        {
+         "text": "Before you start to choose photos",
+         "right": true
+        },
+        {
+         "text": "When you have chosen 100 photos",
+         "why": "If she says 10, you did a lot of work that you don't need."
+        },
+        {
+         "text": "When you are halfway",
+         "why": "Halfway to 10 or halfway to 100? You don't know that yet."
+        },
+        {
+         "text": "After you have shown it to your dad",
+         "why": "Then it's too late to change anything."
+        }
+       ],
+       "why": "Her answer changes how much work you have to do. Ask a question like this at the start, while the answer can still help you."
+      },
+      {
+       "kind": "order",
+       "ask": "You and a friend are making a comic. Your friend writes the words, and you draw pictures that fit the words. Put the steps in order.",
+       "choices": [
+        {
+         "text": "You draw pictures that fit the words",
+         "place": 3
+        },
+        {
+         "text": "You both choose what the story is about",
+         "place": 1
+        },
+        {
+         "text": "You show the finished comic to your class",
+         "place": 4
+        },
+        {
+         "text": "Your friend writes the words",
+         "place": 2
+        }
+       ],
+       "hint": "Ask what each step needs. You can't draw pictures for words that aren't there yet, and your friend can't write before you have chosen a story.",
+       "why": "Each step needs the one before it. Now you both know who starts and who has to wait."
+      },
+      {
+       "kind": "one",
+       "ask": "Farah has to write four short messages and one long letter for a summer job. She can write short messages anywhere, but she needs quiet for the letter. Today she has a noisy bus ride and then one quiet hour at home. What is the best plan?",
+       "choices": [
+        {
+         "text": "All five at home, because it's all writing",
+         "why": "The short messages would use a part of her only quiet hour."
+        },
+        {
+         "text": "Messages on the bus, the letter at home",
+         "right": true
+        },
+        {
+         "text": "The letter on the bus, messages at home",
+         "why": "The bus is noisy. What does she need for the letter?"
+        },
+        {
+         "text": "All five on the bus, so she's free at home",
+         "why": "That works for four of them. What does she need for the letter?"
+        }
+       ],
+       "why": "Each job goes to a place where she can do it well. The messages don't need quiet, so the quiet hour is free for the letter."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "394": {
+  "pages": {
+   "33": [
+    {
+     "after": "ethereisafixedendtoyourperiod.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "The last three times, Dario needed 25, 30 and 40 minutes to clean the kitchen. The kitchen looks the same as always today. He says, \"I'll be finished in 10 minutes!\" What is a better guess?",
+       "choices": [
+        {
+         "text": "10 minutes, if he hurries",
+         "why": "He has never been that fast. Look at the last three times."
+        },
+        {
+         "text": "25 minutes, his fastest time",
+         "why": "That happened once. Look at the other two times."
+        },
+        {
+         "text": "About 30 minutes, maybe 40",
+         "right": true
+        },
+        {
+         "text": "95 minutes, all three times together",
+         "why": "He cleans the kitchen once today, not three times."
+        }
+       ],
+       "why": "The last three times show what really happens, not what he hopes for. 30 is in the middle, and the 40 reminds him that it can take longer."
+      },
+      {
+       "kind": "one",
+       "ask": "Your train leaves at 5:00, and the walk to the station takes 20 minutes. You plan to leave at 4:30, so you have 10 extra minutes. What should you keep them for?",
+       "choices": [
+        {
+         "text": "One more game before you leave",
+         "why": "Then you leave at 4:40. What if the walk takes longer today?"
+        },
+        {
+         "text": "A problem on the way to the station",
+         "right": true
+        },
+        {
+         "text": "A stop at a new shop on the way",
+         "why": "Then the extra minutes are gone. What if something else happens?"
+        },
+        {
+         "text": "Nothing, so you can leave at 4:40",
+         "why": "Then you arrive at 5:00, the minute the train leaves. What if something happens?"
+        }
+       ],
+       "why": "If nothing goes wrong, you wait for the train a little. If a street is closed, you can still be there in time. Extra minutes help only if you don't fill them."
+      },
+      {
+       "kind": "one",
+       "ask": "Ismael will paint his friend's door on Saturday. He wants to guess how long it will take him. Which of these helps him guess the best?",
+       "choices": [
+        {
+         "text": "His uncle, a painter, paints a door in 20 minutes",
+         "why": "His uncle is a painter. Ismael isn't, so he may need much longer."
+        },
+        {
+         "text": "Ismael painted a small picture in one hour",
+         "why": "A picture and a door are very different jobs."
+        },
+        {
+         "text": "Ismael and six people painted a house in a week",
+         "why": "That job was much bigger, and he wasn't alone."
+        },
+        {
+         "text": "Ismael painted a door like this in two hours",
+         "right": true
+        }
+       ],
+       "why": "It's the same person and the same kind of job. To guess well, look for something you did before that is very close to the new job."
+      }
+     ]
+    },
+    {
+     "after": "odwhichtheycannoteasilyre-use.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "You want to work on a painting today. Each time you start, you need 5 minutes to get your paints ready. You have two free times today: 20 minutes and 30 minutes. How many minutes can you paint?",
+       "choices": [
+        {
+         "text": "50 minutes",
+         "why": "That's all your free time. You can't paint while you get ready."
+        },
+        {
+         "text": "45 minutes",
+         "why": "You took away 5 minutes once. How many times do you start today?"
+        },
+        {
+         "text": "40 minutes",
+         "right": true
+        },
+        {
+         "text": "25 minutes",
+         "why": "That's the painting time in one of your two free times."
+        }
+       ],
+       "why": "15 minutes plus 25 minutes is 40. You start two times, so you need the 5 minutes two times."
+      },
+      {
+       "kind": "one",
+       "ask": "You have 40 minutes to make 20 paper lanterns for a party. Then you have to leave. After 20 minutes, 5 lanterns are finished, and nobody can help you. What is the best change?",
+       "choices": [
+        {
+         "text": "Keep the plan, and hope to get faster",
+         "why": "You made 5 in the first 20 minutes. Now you would need 15 in the same time."
+        },
+        {
+         "text": "Start the other 15 all at the same time",
+         "why": "You would leave with many lanterns that aren't finished."
+        },
+        {
+         "text": "Stop now, because 20 isn't possible",
+         "why": "20 isn't possible, but you still have 20 minutes."
+        },
+        {
+         "text": "Plan to finish about 10 lanterns",
+         "right": true
+        }
+       ],
+       "why": "You made 5 in 20 minutes, so about 10 in 40 is possible. You checked in the middle, so you still had time to change the plan."
+      },
+      {
+       "kind": "one",
+       "ask": "Two friends make short videos. Tala needs 1 hour, but she counts only the filming. Erik needs 2 hours, because he counts the filming, the editing and putting it online. You want to make your first video and put it online today. How much time should you plan?",
+       "choices": [
+        {
+         "text": "1 hour, because Tala is faster",
+         "why": "You don't know if she is faster. Look at what she counts."
+        },
+        {
+         "text": "1 and a half hours, because it's in the middle",
+         "why": "Tala and Erik don't count the same things. Look at what you want to do today."
+        },
+        {
+         "text": "At least 2 hours, because it has to be online",
+         "right": true
+        },
+        {
+         "text": "3 hours, because you add both times",
+         "why": "Erik's 2 hours already have the filming in them."
+        }
+       ],
+       "why": "You have to film, edit and put it online, just like Erik. Before you use someone's time, ask what they counted."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "395": {
+  "pages": {
+   "35": [
+    {
+     "after": "ibilitytheremaybeinagivenweek.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Today you have three short gaps: 10 minutes before school, 10 minutes at lunch and 10 minutes on the bus. Which job fits into them the best?",
+       "choices": [
+        {
+         "text": "Film a scene with three friends",
+         "why": "When everyone is ready to film, the 10 minutes may be over."
+        },
+        {
+         "text": "Learn a few new words each time",
+         "right": true
+        },
+        {
+         "text": "Bake a loaf of bread for dinner",
+         "why": "Bread needs a long time in one place. You're in three places."
+        },
+        {
+         "text": "Write a long story without stopping",
+         "why": "With three gaps, you have to stop two times."
+        }
+       ],
+       "why": "You can learn a few words, stop and continue later. Three gaps of 10 minutes aren't the same as 30 minutes in one place."
+      },
+      {
+       "kind": "one",
+       "ask": "School ends at 3:00, and choir starts at 5:00. The bus home takes 30 minutes. Then you eat for 30 minutes. The way to choir takes 15 minutes. How much time is really free?",
+       "choices": [
+        {
+         "text": "2 hours",
+         "why": "That's all the time between school and choir. What else happens in it?"
+        },
+        {
+         "text": "1 hour and 30 minutes",
+         "why": "You took away 30 minutes. Count all the things you have to do."
+        },
+        {
+         "text": "1 hour",
+         "why": "You took away the bus home and the food. One thing is missing."
+        },
+        {
+         "text": "45 minutes",
+         "right": true
+        }
+       ],
+       "why": "30 plus 30 plus 15 is 75 minutes, and 120 minus 75 is 45. A gap can look big until you add the trips and the meals."
+      },
+      {
+       "kind": "one",
+       "ask": "You want to record a song on Thursday. But maybe you have to take care of your cousin that day. You'll know on Wednesday night, and your other days get full very quickly. Where should you put the song in your calendar now?",
+       "choices": [
+        {
+         "text": "Only on Thursday, because it will be fine",
+         "why": "Maybe it will. But what happens to the song if it isn't?"
+        },
+        {
+         "text": "On no day this week, to be safe",
+         "why": "You don't know yet if you have to take care of your cousin."
+        },
+        {
+         "text": "On no day yet, until you know on Wednesday",
+         "why": "By Wednesday night, your other days may be full."
+        },
+        {
+         "text": "On Thursday with \"maybe,\" and on a second day",
+         "right": true
+        }
+       ],
+       "why": "The \"maybe\" reminds you that Thursday isn't sure. If you have to take care of your cousin, the song already has another day."
+      }
+     ]
+    },
+    {
+     "after": "dwhentheyshouldbere-evaluated.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "You want to do four things on Sunday, and each one takes an hour. You have three free hours. You changed the order five times, and it still doesn't fit. What will help?",
+       "choices": [
+        {
+         "text": "Try one more order",
+         "why": "In any order, four things still take four hours."
+        },
+        {
+         "text": "Move one thing to another day",
+         "right": true
+        },
+        {
+         "text": "Start with the hardest thing",
+         "why": "That can be a good habit, but the four things still take four hours."
+        },
+        {
+         "text": "Write the plan in a better app",
+         "why": "A better app can't give you a fourth hour."
+        }
+       ],
+       "why": "4 hours of work don't fit into 3 hours, in any order. Something has to move or get smaller."
+      },
+      {
+       "kind": "one",
+       "ask": "You want to sew a costume. You can use the school's sewing machine only on Thursday, for one hour. The cloth has to be cut first, and you can do that at home. What should you do before Thursday?",
+       "choices": [
+        {
+         "text": "Nothing, because the machine is at school",
+         "why": "Sewing needs the machine. Does every part of the work need it?"
+        },
+        {
+         "text": "Cut half of the cloth, and the rest on Thursday",
+         "why": "What will you do in your one hour at the machine?"
+        },
+        {
+         "text": "Draw how the finished costume will look",
+         "why": "A drawing can help you, but you still can't start to sew on Thursday."
+        },
+        {
+         "text": "Cut all of the cloth",
+         "right": true
+        }
+       ],
+       "why": "You have the machine for only one hour. Do everything that doesn't need it before Thursday, and then you can sew for the whole hour."
+      },
+      {
+       "kind": "all",
+       "ask": "You and Viktor want to paint the stage on Tuesday afternoon. Now your soccer game moves to Tuesday afternoon, and that can't change. Which two things should you do?",
+       "choices": [
+        {
+         "text": "Tell Viktor today that you can't come on Tuesday",
+         "right": true
+        },
+        {
+         "text": "Put the painting on Thursday, your busiest day",
+         "why": "You already have a lot to do on Thursday. You would have the same problem two days later."
+        },
+        {
+         "text": "Keep the painting on Tuesday in your calendar",
+         "why": "You can't be at the game and at the stage at the same time."
+        },
+        {
+         "text": "Look for a new time when you are both free",
+         "right": true
+        }
+       ],
+       "why": "The painting needs a new time that really works, and Viktor has to know about the change. Then he doesn't wait for you on Tuesday."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "396": {
+  "pages": {
+   "37": [
+    {
+     "after": "s,ExploringthePlanningFallacy)",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Gita is making a computer game. She needs one hour at a computer to finish it, and she has no laptop. This week she has 90 free minutes: 40 on the bus and 50 in the park with her dog. What does she still need?",
+       "choices": [
+        {
+         "text": "More free minutes",
+         "why": "She has 90 free minutes, and she needs 60. The number isn't the problem."
+        },
+        {
+         "text": "A shorter bus ride",
+         "why": "That changes her trip. She still couldn't work on her game."
+        },
+        {
+         "text": "A place with a computer",
+         "right": true
+        },
+        {
+         "text": "A faster way to work",
+         "why": "Even fast work on the game isn't possible on the bus or in the park. Why not?"
+        }
+       ],
+       "why": "She has enough minutes, but not in the right place. When you plan, ask how long you have and also what you can use there."
+      },
+      {
+       "kind": "one",
+       "ask": "You and Kaito need 30 minutes to practice a dance together. You are free on Monday from 4:00 to 5:00 and on Wednesday from 5:00 to 6:00. Kaito is free on Monday from 5:00 to 6:00 and on Wednesday from 5:30 to 6:30. When can you start?",
+       "choices": [
+        {
+         "text": "On Monday at 4:30",
+         "why": "You are free then. Look at when Kaito is free on Monday."
+        },
+        {
+         "text": "On Monday at 5:00",
+         "why": "Kaito is free then. Look at when your free time on Monday is over."
+        },
+        {
+         "text": "On Wednesday at 5:00",
+         "why": "You are free then. Look at when Kaito's free time starts on Wednesday."
+        },
+        {
+         "text": "On Wednesday at 5:30",
+         "right": true
+        }
+       ],
+       "why": "From 5:30 to 6:00 on Wednesday you are both free, and that's exactly 30 minutes. Each of you has two free hours, but only this half hour is at the same time."
+      },
+      {
+       "kind": "one",
+       "ask": "You want to send a drawing to a contest today. You need Wi-Fi, so you'll go to a café. You plan 20 extra minutes in case of a problem. Which problem can't be fixed with extra minutes?",
+       "choices": [
+        {
+         "text": "The café's Wi-Fi is slow today",
+         "why": "Then sending takes longer, and you have some extra time for that."
+        },
+        {
+         "text": "You have to wait for an empty table",
+         "why": "You have some extra time to wait."
+        },
+        {
+         "text": "The café is closed all day",
+         "right": true
+        },
+        {
+         "text": "You still have to write your name on the drawing",
+         "why": "That takes a minute, and you have some extra time."
+        }
+       ],
+       "why": "If the café is closed all day, 20 more minutes don't open it. Extra time helps when things are slow. For a closed door, you need another place with Wi-Fi."
+      }
+     ]
+    },
+    {
+     "after": "lingpriortoundertakinganywork.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "You and Mira make a photo wall for a school party. Mira paints the frames at home. You print the photos on Tuesday, the only day when the computer room is open. Now you have to go to the dentist on Tuesday. What is the best next step?",
+       "choices": [
+        {
+         "text": "Ask Mira if she can print and you can paint",
+         "right": true
+        },
+        {
+         "text": "Put Mira's name next to your job in the plan",
+         "why": "She hasn't said yes, and maybe she can't do it on Tuesday."
+        },
+        {
+         "text": "Print the photos on Wednesday instead",
+         "why": "The computer room is open only on Tuesday."
+        },
+        {
+         "text": "Tell everyone that there is no photo wall",
+         "why": "It's too early for that. There are two jobs and two people."
+        }
+       ],
+       "why": "Mira could print on Tuesday, and you could paint at home on another day. But that works only if she says yes, so ask before you change the plan."
+      },
+      {
+       "kind": "all",
+       "ask": "Your part of a group report is finished, and your group needs it tonight. But your internet at home stopped working. You can still send short messages with your phone. Which three things should you tell your group?",
+       "choices": [
+        {
+         "text": "\"My part is finished.\"",
+         "right": true
+        },
+        {
+         "text": "\"I can't send it from home tonight.\"",
+         "right": true
+        },
+        {
+         "text": "\"My internet was slow last week too.\"",
+         "why": "That's about last week. It doesn't help your group decide what to do tonight."
+        },
+        {
+         "text": "\"I can send it from school at 8 a.m.\"",
+         "right": true
+        }
+       ],
+       "why": "Your group now knows what is ready, what the problem is and when your part will come. They can decide if 8 a.m. is early enough."
+      },
+      {
+       "kind": "one",
+       "ask": "You have to send a form for summer camp by Friday, and you can send it only from the library. You plan to go on Friday. Then you think, \"What if the library is closed that day?\" What is the best change?",
+       "choices": [
+        {
+         "text": "Go to the library early on Friday",
+         "why": "If the library is closed on Friday, it's closed in the morning too."
+        },
+        {
+         "text": "Fill in the form very carefully",
+         "why": "That's good to do, but you still have to send it by Friday."
+        },
+        {
+         "text": "Keep the plan, because it's usually open",
+         "why": "Usually it is. But if it isn't, you have no day left."
+        },
+        {
+         "text": "Go to the library on Wednesday",
+         "right": true
+        }
+       ],
+       "why": "If something goes wrong on Wednesday, you still have two days. Ask what happens to your plan if the last day is gone."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "399": {
+  "pages": {
+   "39": [
+    {
+     "after": "cognisingreasonsforworkdelays.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Kofi has to write about the \"turning point\" of a book. He doesn't know what a turning point is. For three days he has cleaned his room instead. What should he do first?",
+       "choices": [
+        {
+         "text": "Ask his teacher what \"turning point\" means",
+         "right": true
+        },
+        {
+         "text": "Tell himself to try harder tomorrow",
+         "why": "He can try very hard and still not know what to write about. Look at what he doesn't understand."
+        },
+        {
+         "text": "Make a nice cover page for his work",
+         "why": "A cover page feels like work, but the hard part stays the same."
+        },
+        {
+         "text": "Wait until he feels ready to write",
+         "why": "That feeling may not come, because something in the task isn't clear to him."
+        }
+       ],
+       "why": "He isn't starting because one thing isn't clear. One exact question can fix that."
+      },
+      {
+       "kind": "one",
+       "ask": "Ines has to record a short talk in Spanish. She knows what to say, but she's afraid it will sound bad, so she keeps waiting. What would help her start?",
+       "choices": [
+        {
+         "text": "Ask the teacher to explain the task again",
+         "why": "She already knows what to do. Look at what she's afraid of."
+        },
+        {
+         "text": "Wait until she can say it without mistakes",
+         "why": "Without any practice, that day may never come. She needs a way to begin now."
+        },
+        {
+         "text": "Make a practice recording that only she hears",
+         "right": true
+        },
+        {
+         "text": "Read more about how to use a microphone",
+         "why": "She'd be busy, but she'd still be afraid of how the talk sounds."
+        }
+       ],
+       "why": "Nobody will grade a practice recording, so it's easier to begin. Then she can hear which part needs more work."
+      },
+      {
+       "kind": "one",
+       "ask": "Tariq didn't start his history poster because he didn't understand the task. He asked his teacher, and now it's clear. But at his desk he still opens a game every time. What does this tell him?",
+       "choices": [
+        {
+         "text": "Asking the teacher was a mistake",
+         "why": "Asking helped. He understands the task now, so that problem is gone."
+        },
+        {
+         "text": "He should ask the same question again",
+         "why": "He already got a clear answer. Look at what he does when he sits at his desk."
+        },
+        {
+         "text": "He isn't good at history",
+         "why": "Nothing here shows that. He hasn't started the poster yet."
+        },
+        {
+         "text": "He has a second reason for not starting",
+         "right": true
+        }
+       ],
+       "why": "You can have more than one reason for not starting. One is fixed. Now he can work on the other one: a game that is easy to open."
+      }
+     ]
+    },
+    {
+     "after": "Clearlyidentifywhathasaltered.",
+     "questions": [
+      {
+       "kind": "all",
+       "ask": "Sometimes it's smart to wait. Which two of these are good reasons to wait until tomorrow?",
+       "choices": [
+        {
+         "text": "The paint on your model plane is still wet.",
+         "right": true
+        },
+        {
+         "text": "The task looks a little boring.",
+         "why": "It will look just as boring tomorrow, and you'll have less time."
+        },
+        {
+         "text": "You need your partner's numbers, and they come tonight.",
+         "right": true
+        },
+        {
+         "text": "You don't feel like starting today.",
+         "why": "You may feel the same way tomorrow. Is there anything that really stops you today?"
+        }
+       ],
+       "why": "Both times, something you need isn't ready yet, and you know when it will be. That's a good plan, not a way to avoid the work."
+      },
+      {
+       "kind": "one",
+       "ask": "Priya wants to interview the art teacher for the school newspaper. He says, \"I'm busy. I'll tell you when I have time.\" Today is Monday, and the article is due in two weeks. What is the best plan?",
+       "choices": [
+        {
+         "text": "Do nothing until he says that he has time",
+         "why": "He didn't name a day. What if he has time only after the article is due?"
+        },
+        {
+         "text": "Wait until Friday, and then ask him again",
+         "right": true
+        },
+        {
+         "text": "Ask him every hour if he has time now",
+         "why": "He's busy, and he already knows that she's waiting."
+        },
+        {
+         "text": "Write his answers for him, because he's busy",
+         "why": "Then they aren't his answers. Readers believe that he really said them."
+        }
+       ],
+       "why": "Waiting is fine if it has an end. If he has no time on Friday, she can still ask another teacher before the article is due."
+      },
+      {
+       "kind": "one",
+       "ask": "Viktor doesn't know how to begin his story for class. Every evening he opens the class page, reads the task and closes it. He can already say the task from memory. What should he do tomorrow?",
+       "choices": [
+        {
+         "text": "Write one simple first sentence, even a bad one",
+         "right": true
+        },
+        {
+         "text": "Read the task one more time, very slowly",
+         "why": "He can already say it from memory, so reading it again won't give him anything new."
+        },
+        {
+         "text": "Open the class page in the morning instead",
+         "why": "It would be the same page at a different time, and he'd still have no story."
+        },
+        {
+         "text": "Look at the pages of his other classes too",
+         "why": "That feels like work, but it has nothing to do with his story."
+        }
+       ],
+       "why": "Opening the page feels like work, but nothing changes. One bad sentence gives him something that he can make better."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "400": {
+  "pages": {
+   "41": [
+    {
+     "after": "hichwillprovidenewinformation.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Bao wants to make a comic. He has 10 minutes today. Which of these really starts the comic?",
+       "choices": [
+        {
+         "text": "Look for the best pens in an online store",
+         "why": "Good pens are nice, but after 10 minutes he'd still have an empty page."
+        },
+        {
+         "text": "Make a new folder and call it \"My Comic\"",
+         "why": "That helps him find things later. But what would be in the folder today?"
+        },
+        {
+         "text": "Watch a video about how artists work",
+         "why": "It may be interesting, but he'd still have nothing of his own."
+        },
+        {
+         "text": "Draw a quick sketch of the first picture",
+         "right": true
+        }
+       ],
+       "why": "The other three only get things ready. A sketch, even a quick one, shows him what to draw next."
+      },
+      {
+       "kind": "one",
+       "ask": "Hugo has to write a letter to ask for money for his club. He has never written a letter like that, and he doesn't know how to begin. What is a good first step?",
+       "choices": [
+        {
+         "text": "Write the date and choose a nice font",
+         "why": "That's quick, but he still doesn't know what to write first."
+        },
+        {
+         "text": "Read a good letter from another club",
+         "right": true
+        },
+        {
+         "text": "Try to write the whole letter at once",
+         "why": "He doesn't know how to begin yet, so a whole letter is a very big first step."
+        },
+        {
+         "text": "Wait until he has a good idea",
+         "why": "He doesn't know what a letter like this needs. Waiting won't show him."
+        }
+       ],
+       "why": "When something is completely new, start with a good example. He can see which parts a letter needs, and then he can write his own."
+      },
+      {
+       "kind": "one",
+       "ask": "Yara has to draw a plant cell with the school's microscope. It's in a locked room, and only the teacher has the key. Yara splits the task into five small steps, but she still can't start. What should she do first?",
+       "choices": [
+        {
+         "text": "Split the task into ten even smaller steps",
+         "why": "Smaller steps don't open a locked room. Look at what she can't do alone."
+        },
+        {
+         "text": "Draw the cell from a picture she finds online",
+         "why": "The task says to use the microscope, so this drawing may not count."
+        },
+        {
+         "text": "Ask the teacher when she can use the microscope",
+         "right": true
+        },
+        {
+         "text": "Set a timer and work as fast as she can",
+         "why": "A timer helps when you can already work. She has no microscope yet."
+        }
+       ],
+       "why": "Small steps help only if you can do the first one. She can't open the room alone, so asking is her first step."
+      }
+     ]
+    },
+    {
+     "after": "hichtodeterminefurtheractions.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "On Friday you have a quiz about the countries of Africa. You want to find out which ones you already know. What should you do first?",
+       "choices": [
+        {
+         "text": "Name as many as you can without a map",
+         "right": true
+        },
+        {
+         "text": "Read the list of countries three times",
+         "why": "Reading helps you learn, but it doesn't show what you already remember."
+        },
+        {
+         "text": "Copy the list in your best handwriting",
+         "why": "You can copy a list and not remember any of it."
+        },
+        {
+         "text": "Watch a video about animals in Africa",
+         "why": "That may be interesting, but it won't show which countries you know."
+        }
+       ],
+       "why": "You see right away which ones you know and which ones are missing. A good first step tells you what you want to find out."
+      },
+      {
+       "kind": "one",
+       "ask": "A friend asks you to look for mistakes in her 20-page story by Thursday. You want to help, but you don't know if you have enough time. What is a good first step?",
+       "choices": [
+        {
+         "text": "Say yes, and start on Wednesday night",
+         "why": "If it takes longer than one night, she finds out too late."
+        },
+        {
+         "text": "Say no, because 20 pages sound like a lot",
+         "why": "Maybe it's quick. You don't know yet how long one page takes you."
+        },
+        {
+         "text": "Tell her that you'll see how it goes",
+         "why": "That's friendly, but she still doesn't know if you'll finish by Thursday."
+        },
+        {
+         "text": "Read two pages now, and see how long it takes",
+         "right": true
+        }
+       ],
+       "why": "Two pages show you how long all 20 will take. Then you can tell her today what you can really do."
+      },
+      {
+       "kind": "one",
+       "ask": "Mateo paints model cars. He has 15 minutes before soccer practice. But it takes him 10 minutes to get the paint and brushes ready, so he has very little time to paint. What would help most?",
+       "choices": [
+        {
+         "text": "Paint faster when everything is ready",
+         "why": "He'd still have only 5 minutes. Look at where the other 10 go."
+        },
+        {
+         "text": "Set a timer that rings after 15 minutes",
+         "why": "He already knows how long he has. Look at what he does in the first 10 minutes."
+        },
+        {
+         "text": "Get the paint and brushes ready the night before",
+         "right": true
+        },
+        {
+         "text": "Start with the most difficult part of the car",
+         "why": "He'd still need 10 minutes before he can paint anything."
+        }
+       ],
+       "why": "Then he can paint for all 15 minutes. If getting ready takes most of your time, do that part earlier."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "401": {
+  "pages": {
+   "43": [
+    {
+     "after": "ountbothworkandrelatedfactors.",
+     "questions": [
+      {
+       "kind": "all",
+       "ask": "You're practicing the piano for 30 minutes. Four messages come. Which two should you answer right away?",
+       "choices": [
+        {
+         "text": "A game: \"Your free gift is here!\"",
+         "why": "No person is waiting for you, and the gift can wait 30 minutes."
+        },
+        {
+         "text": "Your mom: \"I'm outside without my key. Please open the door.\"",
+         "right": true
+        },
+        {
+         "text": "Your coach: \"The game starts an hour earlier today. Can you come?\"",
+         "right": true
+        },
+        {
+         "text": "A friend: \"Do you like my new shoes?\"",
+         "why": "Your friend would like an answer, but it's fine if it comes in 30 minutes."
+        }
+       ],
+       "why": "Your mom and your coach need you now. The other two messages can wait until you're done."
+      },
+      {
+       "kind": "one",
+       "ask": "You're studying for a test. Suddenly you remember that you have to bring back a library book tomorrow. What is the best thing to do?",
+       "choices": [
+        {
+         "text": "Write \"library book\" on paper and keep studying",
+         "right": true
+        },
+        {
+         "text": "Stop studying and look for the book",
+         "why": "You don't need the book until tomorrow. If you look for it now, you stop your work on the test."
+        },
+        {
+         "text": "Keep saying \"library book\" in your head",
+         "why": "Then you're thinking about the book and not about the test."
+        },
+        {
+         "text": "Keep studying and hope that you remember it",
+         "why": "You could easily forget it after an hour of studying."
+        }
+       ],
+       "why": "The note remembers the book for you, so you can think about the test. Look at the note when you're done."
+      },
+      {
+       "kind": "one",
+       "ask": "Deniz had a quiet hour to write a song. His phone was off, and nobody came in. After the hour, his page was still empty, because he didn't know which part to write. What should he change next time?",
+       "choices": [
+        {
+         "text": "Plan two quiet hours",
+         "why": "With more time, he could look at the same empty page for longer."
+        },
+        {
+         "text": "Find a quieter room",
+         "why": "Nobody came in, and his phone was off. Noise wasn't the problem."
+        },
+        {
+         "text": "Turn off his computer too",
+         "why": "Nothing here says that the computer bothered him. Look at what he didn't know."
+        },
+        {
+         "text": "Choose one small goal first",
+         "right": true
+        }
+       ],
+       "why": "Quiet time helps only if you know what you want to finish. \"Write four lines for the beginning\" would be a clear goal."
+      }
+     ]
+    },
+    {
+     "after": "onsibilitiesneedtobeaddressed.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Selin is making a video about volcanoes. Her brother needs her help for a few minutes. Which note will help her most when she comes back?",
+       "choices": [
+        {
+         "text": "\"Finish the video today\"",
+         "why": "She already knows that. It doesn't tell her where to begin again."
+        },
+        {
+         "text": "\"The video looks good so far\"",
+         "why": "It's nice to read, but it doesn't say what to do."
+        },
+        {
+         "text": "\"Next: add music to scene 2\"",
+         "right": true
+        },
+        {
+         "text": "\"I worked for 25 minutes\"",
+         "why": "That tells her about time. She needs to know something about the video."
+        }
+       ],
+       "why": "She can start again right away, because the note tells her the exact next step."
+      },
+      {
+       "kind": "one",
+       "ask": "Ravi has 30 minutes to read. His phone shows a new message six times, and he looks at each one for about 10 seconds. He reads much less than usual. What is the most likely reason?",
+       "choices": [
+        {
+         "text": "The messages took most of the 30 minutes",
+         "why": "Six times 10 seconds is only one minute. Look for the rest of the lost time."
+        },
+        {
+         "text": "Each time, he had to find the right line again",
+         "right": true
+        },
+        {
+         "text": "30 minutes is too short for reading",
+         "why": "He usually reads more in the same time. Look at what was different today."
+        },
+        {
+         "text": "He looked at each message for too long",
+         "why": "10 seconds is very short. Think about what happens right after he puts the phone away."
+        }
+       ],
+       "why": "A message takes more time than the 10 seconds you look at it. After each one, you also have to find where you stopped reading."
+      },
+      {
+       "kind": "one",
+       "ask": "You have a dentist appointment at 4:00. The trip takes 20 minutes, and before that you need 10 minutes to pack. You want a timer to tell you when to stop working. What time should it ring?",
+       "choices": [
+        {
+         "text": "3:30",
+         "right": true
+        },
+        {
+         "text": "3:40",
+         "why": "That leaves 20 minutes for the trip. What do you have to do before you go?"
+        },
+        {
+         "text": "3:50",
+         "why": "That leaves time to pack, but not for the trip."
+        },
+        {
+         "text": "4:00",
+         "why": "At 4:00 you should already be at the dentist."
+        }
+       ],
+       "why": "You need 10 minutes to pack and 20 minutes for the trip, so you stop 30 minutes before 4:00. Plan for when you have to stop, not for when the appointment starts."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "402": {
+  "pages": {
+   "45": [
+    {
+     "after": "externalfactors)areunreliable.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Your poster is due tomorrow morning. The internet didn't work all afternoon, so now you have only 30 minutes left. Two facts are missing, and the edge of the poster has no color yet. What should you do first?",
+       "choices": [
+        {
+         "text": "Color the edge",
+         "why": "A nice edge doesn't help much if something important is missing."
+        },
+        {
+         "text": "Start again with a better idea",
+         "why": "With 30 minutes left, you may have two posters that aren't finished."
+        },
+        {
+         "text": "Make the title bigger",
+         "why": "The title is already there. Look at what the poster still needs."
+        },
+        {
+         "text": "Add the missing facts",
+         "right": true
+        }
+       ],
+       "why": "The poster isn't complete without the facts. When you lose time, do the most important part first and the extra parts last."
+      },
+      {
+       "kind": "all",
+       "ask": "Your group needs your photos at 5:00. At 3:00 you see that you can't finish all of them before 7:00. Which two things should you do at 3:00?",
+       "choices": [
+        {
+         "text": "Tell the group right away",
+         "right": true
+        },
+        {
+         "text": "Wait until 5:00, and then tell the group",
+         "why": "Then the group loses two hours in which it could change its plan."
+        },
+        {
+         "text": "Send the photos that are ready",
+         "right": true
+        },
+        {
+         "text": "Work faster and say nothing",
+         "why": "You already know that you can't finish before 7:00. Who else has to know that?"
+        }
+       ],
+       "why": "The group has two more hours to change its plan, and it can already start with some of the photos."
+      },
+      {
+       "kind": "one",
+       "ask": "On Mondays at 5:00, Aylin draws for an art contest. But on the last three Mondays, her basketball practice ended late, and she got home at 6:00. What should she do?",
+       "choices": [
+        {
+         "text": "Keep 5:00 and hope that practice ends on time",
+         "why": "Practice has ended late three times. It will probably happen again."
+        },
+        {
+         "text": "Set a louder alarm for 5:00",
+         "why": "At 5:00 she's still away from home. A louder alarm can't change that."
+        },
+        {
+         "text": "Plan to draw after 6:00 on Mondays",
+         "right": true
+        },
+        {
+         "text": "Draw twice as fast on Mondays",
+         "why": "She isn't home at 5:00, so she can't draw then, fast or not."
+        }
+       ],
+       "why": "One late practice can happen to anyone. Three late practices show that the plan doesn't fit, so she should change the plan."
+      }
+     ]
+    },
+    {
+     "after": "larsituationsonfutureprojects.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Your story is due at 9:00 tonight. It's 8:30, and the class website has failed four times. You don't know why. What should you do now?",
+       "choices": [
+        {
+         "text": "Save your story and email the teacher about it",
+         "right": true
+        },
+        {
+         "text": "Keep pressing \"Send\" until the website works",
+         "why": "Four tries failed, and you don't know why. More tries could use all the time you have left."
+        },
+        {
+         "text": "Turn off the computer and go to sleep",
+         "why": "Then nobody knows that your story is finished, or that the website failed."
+        },
+        {
+         "text": "Write the whole story again from the beginning",
+         "why": "Your story is fine. Look at what isn't working."
+        }
+       ],
+       "why": "Your story is safe, and your teacher hears about the problem before 9:00. Your teacher can tell you another way to send it."
+      },
+      {
+       "kind": "one",
+       "ask": "Five minutes before school, Kamila's printer had no ink. A neighbor printed her report, so this time everything was fine. What will help her most next time?",
+       "choices": [
+        {
+         "text": "Ask the same neighbor to print it for her again",
+         "why": "That worked once, but the neighbor may not be home next time."
+        },
+        {
+         "text": "Buy ink, and print her work the evening before",
+         "right": true
+        },
+        {
+         "text": "Write shorter reports, so she needs less ink",
+         "why": "Without any ink, she can't print a short report either."
+        },
+        {
+         "text": "Get up five minutes earlier to print it",
+         "why": "In five minutes, she can't get new ink."
+        }
+       ],
+       "why": "Ink fixes this problem. If something else goes wrong in the evening, she still has time. After a quick fix, change something so the problem doesn't come back."
+      },
+      {
+       "kind": "one",
+       "ask": "Your group measures a plant every day for a week. On day 3, everyone forgets. The report needs a number for every day. What should you do?",
+       "choices": [
+        {
+         "text": "Write a number between day 2 and day 4",
+         "why": "It may be close, but it's a guess. Nobody measured the plant that day."
+        },
+        {
+         "text": "Leave day 3 out and hope that no one asks",
+         "why": "Then the people who read the report don't know that something is missing."
+        },
+        {
+         "text": "Measure twice on day 4 and use one for day 3",
+         "why": "Both numbers would be from day 4. Neither of them shows day 3."
+        },
+        {
+         "text": "Say that day 3 is missing and ask the teacher",
+         "right": true
+        }
+       ],
+       "why": "It's honest, and the teacher can tell you what to do next. Always say which part of your work is complete and which part isn't."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "403": {
+  "pages": {
+   "47": [
+    {
+     "after": "asily.(Leroy,AttentionResidue)",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "On Monday, Chidi wrote 12 answers in his practice book in 30 minutes. On Tuesday, he wrote 8 answers in 30 minutes. He says that Monday was the better day. What did he forget to check?",
+       "choices": [
+        {
+         "text": "How many answers were right",
+         "right": true
+        },
+        {
+         "text": "How many pages he used",
+         "why": "Pages don't show if the work is good. Big handwriting uses more pages too."
+        },
+        {
+         "text": "How many answers are left in the book",
+         "why": "That shows how much there is to do. It doesn't show which day was better."
+        },
+        {
+         "text": "How he felt when he stopped",
+         "why": "It's good to know how you feel, but you can feel great after a page of mistakes."
+        }
+       ],
+       "why": "If 10 of Monday's 12 answers were wrong, Tuesday may be the better day. Look at how good the work is, not only at how much there is."
+      },
+      {
+       "kind": "one",
+       "ask": "On Saturday, Emre solved 10 puzzles in 20 minutes. On Sunday, he solved 15 puzzles in 60 minutes. All the puzzles were equally hard. On which day was he faster?",
+       "choices": [
+        {
+         "text": "On Sunday, because he solved more puzzles",
+         "why": "He did solve more, but he also worked much longer. How long did he need for one puzzle?"
+        },
+        {
+         "text": "On both days, he was equally fast",
+         "why": "Find out how many minutes he needed for one puzzle on each day."
+        },
+        {
+         "text": "On Saturday, with 2 minutes for each puzzle",
+         "right": true
+        },
+        {
+         "text": "Nobody can know that from these numbers",
+         "why": "You know the number of puzzles and the time for both days. That's enough."
+        }
+       ],
+       "why": "On Sunday, he needed 4 minutes for each puzzle. If you write down the time and the result, you can really compare two days."
+      },
+      {
+       "kind": "one",
+       "ask": "Laila wants to know if she works better at the library or at home. What is the best way to find out?",
+       "choices": [
+        {
+         "text": "Go to the library once and see how it feels",
+         "why": "One visit isn't much, and she'd have nothing from home to compare it with."
+        },
+        {
+         "text": "Do hard work at home and easy work at the library",
+         "why": "Then the library could look better only because the work is easier there."
+        },
+        {
+         "text": "Ask three friends where they work best",
+         "why": "Their answers are about them. What works for her could be different."
+        },
+        {
+         "text": "Do the same kind of work for an hour in each place",
+         "right": true
+        }
+       ],
+       "why": "The work and the time are the same, so only the place is different. That makes it a fair test."
+      }
+     ]
+    },
+    {
+     "after": "paredtotheissuebeingaddressed.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Your baby sister wakes up at 4:30 every day, and then you look after her. At 4:00 you always start something that takes an hour, so you have to stop in the middle. What should you try?",
+       "choices": [
+        {
+         "text": "Start at 4:15 instead of 4:00",
+         "why": "Then you have only 15 minutes before she wakes up."
+        },
+        {
+         "text": "Choose something you can finish by 4:30",
+         "right": true
+        },
+        {
+         "text": "Turn off your phone at 4:00",
+         "why": "Your phone isn't what stops you. Look at what happens at 4:30."
+        },
+        {
+         "text": "Hope that she sleeps a little longer today",
+         "why": "She wakes up at 4:30 every day, so it will probably happen today too."
+        }
+       ],
+       "why": "You can't change when she wakes up, but you can choose work that ends before that."
+      },
+      {
+       "kind": "one",
+       "ask": "Before every 5-minute break, Noor writes half a page about what she did, so she knows how to go on after the break. That takes her 10 minutes. What is a better way?",
+       "choices": [
+        {
+         "text": "Write one sentence about the next step",
+         "right": true
+        },
+        {
+         "text": "Work without any breaks",
+         "why": "The breaks are short. Look at what takes 10 minutes."
+        },
+        {
+         "text": "Write the half page during the break",
+         "why": "Then she has no break, and it still takes 10 minutes."
+        },
+        {
+         "text": "Write a full page, so she forgets nothing",
+         "why": "That would take even longer. How much does she really need to read after the break?"
+        }
+       ],
+       "why": "One sentence is enough to start again. A note should save more time than it takes."
+      },
+      {
+       "kind": "all",
+       "ask": "You forgot your sports shoes, and practice starts in 20 minutes. Which two ideas stop this from happening again?",
+       "choices": [
+        {
+         "text": "Borrow shoes from a teammate",
+         "why": "That helps you today. Next week you could forget your shoes again."
+        },
+        {
+         "text": "Put a note about your shoes on your front door",
+         "right": true
+        },
+        {
+         "text": "Tell the coach what happened",
+         "why": "That's a good thing to do today, but it won't help you remember your shoes next week."
+        },
+        {
+         "text": "Keep an extra pair of shoes in your locker",
+         "right": true
+        }
+       ],
+       "why": "Both help before the next practice, so the problem doesn't start. Solving today's problem is one job, and stopping the next one is another."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "406": {
+  "pages": {
+   "49": [
+    {
+     "after": "oucanflexiblyapplyinformation.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Thiago can play a whole song on the drums, but he always makes mistakes in the fast part. He has 15 minutes to practice. What helps him most?",
+       "choices": [
+        {
+         "text": "Play the whole song three times",
+         "why": "Then he spends most of his time on parts that he already plays well."
+        },
+        {
+         "text": "Play the parts that he already does well",
+         "why": "That feels good, but his mistakes are somewhere else."
+        },
+        {
+         "text": "Practice only the fast part",
+         "right": true
+        },
+        {
+         "text": "Listen to the song again and again",
+         "why": "He knows how the song goes. What he needs is to play something better."
+        }
+       ],
+       "why": "The fast part is where the mistakes happen. Work on one weak part helps more than playing everything again."
+      },
+      {
+       "kind": "one",
+       "ask": "Mei wants to learn 20 French words and remember them for a long time. This week she has only 30 minutes for them. What is the best way to use the 30 minutes?",
+       "choices": [
+        {
+         "text": "30 minutes at one time on Monday",
+         "why": "After Monday, she doesn't see the words again all week."
+        },
+        {
+         "text": "30 minutes at one time on Sunday",
+         "why": "That's only one time too. Think about how often she sees the words."
+        },
+        {
+         "text": "30 minutes only on the easy words",
+         "why": "She wants to learn all 20 words, and the hard ones need more practice."
+        },
+        {
+         "text": "10 minutes on three different days",
+         "right": true
+        }
+       ],
+       "why": "She comes back to the words three times, and each time she sees what she still remembers. That's called spaced practice."
+      },
+      {
+       "kind": "order",
+       "ask": "Your teacher gives you a new kind of math problem. You have never done one like it. Put the steps in order.",
+       "choices": [
+        {
+         "text": "Solve another problem without the example",
+         "place": 3
+        },
+        {
+         "text": "Read one finished example",
+         "place": 1
+        },
+        {
+         "text": "Two days later, test yourself with a new problem",
+         "place": 4
+        },
+        {
+         "text": "Solve a problem with the example next to you",
+         "place": 2
+        }
+       ],
+       "hint": "Start with the most help, and use less help each time. The test comes at the end.",
+       "why": "You start with a lot of help, and then you need less and less. The test two days later shows if you can still do it."
+      }
+     ]
+    },
+    {
+     "after": "nre-visitingallaspectsequally.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Olga is making her first scarf out of wool, line by line. If there's a mistake in the first line, every line after it will be wrong too. When should she ask her aunt to check her work?",
+       "choices": [
+        {
+         "text": "When the scarf is finished",
+         "why": "If the first line is wrong, she has to make the whole scarf again."
+        },
+        {
+         "text": "After the first line",
+         "right": true
+        },
+        {
+         "text": "After about 50 lines",
+         "why": "If the first line is wrong, she has to make all 50 lines again."
+        },
+        {
+         "text": "Only if the scarf looks strange",
+         "why": "Some mistakes are hard to see. There could be many wrong lines by then."
+        }
+       ],
+       "why": "One early mistake would change everything after it. When you learn something new, ask for help early."
+      },
+      {
+       "kind": "one",
+       "ask": "Pavel is learning English. On Monday he writes 20 sentences about yesterday, and on Tuesday 20 about tomorrow. Every sentence is correct. But in his stories, he writes things like \"Yesterday I will go.\" What should he practice?",
+       "choices": [
+        {
+         "text": "20 more sentences about yesterday",
+         "why": "He can already do these when he knows that they're all about yesterday."
+        },
+        {
+         "text": "Longer sentences, all about tomorrow",
+         "why": "They're longer, but he knows before he starts that they're all about tomorrow."
+        },
+        {
+         "text": "The rules, by reading them one more time",
+         "why": "All 40 sentences were correct, so he knows the rules. Look at where he makes mistakes."
+        },
+        {
+         "text": "Sentences about both days, in mixed order",
+         "right": true
+        }
+       ],
+       "why": "In a story, nobody tells him if he needs the words for yesterday or for tomorrow. Mixed practice teaches him to choose."
+      },
+      {
+       "kind": "one",
+       "ask": "Gabriel got a chess puzzle wrong. He looked at the answer and then solved the same puzzle right away. What would best show that he really learned it?",
+       "choices": [
+        {
+         "text": "He solves a new puzzle like it next week",
+         "right": true
+        },
+        {
+         "text": "He solves the same puzzle again tonight",
+         "why": "He could still remember the answer from today."
+        },
+        {
+         "text": "He says that the answer makes sense now",
+         "why": "An answer often makes sense when you see it. Can he also find one without help?"
+        },
+        {
+         "text": "He copies the answer into his notebook",
+         "why": "You can copy an answer and not understand it."
+        }
+       ],
+       "why": "He has never seen the new puzzle, so he can't just remember the answer. He has to use the idea himself."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "407": {
+  "pages": {
+   "51": [
+    {
+     "after": "rstoidentifythemindependently.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "A friend reads your story and says, \"I was confused.\" You want to make the story better. What should you ask?",
+       "choices": [
+        {
+         "text": "\"Did you like the story?\"",
+         "why": "A yes or a no doesn't tell you what to change."
+        },
+        {
+         "text": "\"Where did you get confused?\"",
+         "right": true
+        },
+        {
+         "text": "\"Is it better than my last one?\"",
+         "why": "That compares two stories. It doesn't tell you what to change in this one."
+        },
+        {
+         "text": "\"Should I make it longer?\"",
+         "why": "A longer story can be just as confusing. Find out more about the problem first."
+        }
+       ],
+       "why": "\"I was confused\" could be about anything. Now you find out which part to fix."
+      },
+      {
+       "kind": "one",
+       "ask": "Lucia's teacher writes, \"You forgot to say where your pictures come from.\" It's the third project with this note. Lucia fixes it every time. What would stop the problem?",
+       "choices": [
+        {
+         "text": "Fix it faster the next time",
+         "why": "It would still be missing when the teacher reads the project."
+        },
+        {
+         "text": "Use only one picture in each project",
+         "why": "She could forget it for one picture too."
+        },
+        {
+         "text": "Ask a friend to choose the pictures for her",
+         "why": "Then she knows even less about where they come from."
+        },
+        {
+         "text": "Check every picture before she hands in her work",
+         "right": true
+        }
+       ],
+       "why": "Fixing it later helps only that one project. A check at the end changes how she works, so it helps with every project."
+      },
+      {
+       "kind": "one",
+       "ask": "Your speech starts with a joke, and your friend loves it. Your teacher says, \"I didn't know your main idea until the end.\" You get a better grade if your main idea is clear. What should you do?",
+       "choices": [
+        {
+         "text": "Change nothing, because your friend loves it",
+         "why": "Your friend is talking about the joke. Look at what helps your grade."
+        },
+        {
+         "text": "Add two more jokes at the beginning",
+         "why": "Then your main idea comes even later."
+        },
+        {
+         "text": "Tell the joke, then say your main idea right away",
+         "right": true
+        },
+        {
+         "text": "Take out the joke and change nothing else",
+         "why": "Your main idea would still come at the end."
+        }
+       ],
+       "why": "You keep what your friend likes and fix what your teacher noticed. Two people can both be right, because they talk about different things."
+      }
+     ]
+    },
+    {
+     "after": "thanasetofseparatesuggestions.",
+     "questions": [
+      {
+       "kind": "order",
+       "ask": "You made a card game. Your friends say that the rules are confusing. Put the steps in order.",
+       "choices": [
+        {
+         "text": "Write that rule in a clearer way",
+         "place": 2
+        },
+        {
+         "text": "Watch new players use the new rule without help",
+         "place": 3
+        },
+        {
+         "text": "Ask your friends which rule confused them",
+         "place": 1
+        },
+        {
+         "text": "Keep the new rule, because the players understood it",
+         "place": 4
+        }
+       ],
+       "hint": "Find the exact problem before you change anything. Then test the change before you decide to keep it.",
+       "why": "You found the problem, changed one thing and tested it. Now you know that the new rule is better."
+      },
+      {
+       "kind": "one",
+       "ask": "A friend says that Ewa's cookies are too dry. Ewa bakes them again with more butter. What is the best way to find out if that helped?",
+       "choices": [
+        {
+         "text": "Look at the color of the new cookies",
+         "why": "The color doesn't tell her if they're still dry."
+        },
+        {
+         "text": "Ask her brother, who likes every cookie",
+         "why": "He likes dry cookies too, so he may not notice a change."
+        },
+        {
+         "text": "Give one to the same friend and ask again",
+         "right": true
+        },
+        {
+         "text": "Add more sugar the next time too",
+         "why": "That's a new change. She doesn't know yet if the butter helped."
+        }
+       ],
+       "why": "The friend noticed the problem, so the friend can also say if it's gone. After a change, find out if it fixed what people told you."
+      },
+      {
+       "kind": "one",
+       "ask": "You show your slides tomorrow, and you have one hour left. Ben, Kiri and Sven couldn't read the small words on slide 3. Lin wants new colors on all 15 slides. What should you do first?",
+       "choices": [
+        {
+         "text": "Change the colors, because that's more work",
+         "why": "That could take the whole hour. How many people asked for it?"
+        },
+        {
+         "text": "Make the words on slide 3 bigger",
+         "right": true
+        },
+        {
+         "text": "Ask more friends, so you get more ideas",
+         "why": "You have one hour and already two ideas. More ideas won't help you choose."
+        },
+        {
+         "text": "Take out slide 3",
+         "why": "Then nobody can read those words at all. Is there a smaller change?"
+        }
+       ],
+       "why": "Three people had the same problem, and you can fix it in a few minutes. Then you may still have time for the colors."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "408": {
+  "pages": {
+   "53": [
+    {
+     "after": "onsofinformationareup-to-date.",
+     "questions": [
+      {
+       "kind": "all",
+       "ask": "Some things happen at a fixed time, so they belong in your calendar. Which two of these belong there?",
+       "choices": [
+        {
+         "text": "Clean out my school bag",
+         "why": "You can do this at any time, so it fits better on a to-do list."
+        },
+        {
+         "text": "Swimming lesson on Tuesday at 3:30",
+         "right": true
+        },
+        {
+         "text": "Find a funny photo of the team",
+         "why": "This has no day and no time. You can do it when you have a free moment."
+        },
+        {
+         "text": "School concert on Friday at 7:00",
+         "right": true
+        }
+       ],
+       "why": "Both have a day and a time that you can't change. Things that you can do at any time go on a to-do list."
+      },
+      {
+       "kind": "one",
+       "ask": "Your to-do list says \"Science.\" Two days later, you don't remember what you meant. Which of these would be the clearest?",
+       "choices": [
+        {
+         "text": "\"Draw the frog for science\"",
+         "right": true
+        },
+        {
+         "text": "\"Important science homework!\"",
+         "why": "It looks important, but it still doesn't say what to do."
+        },
+        {
+         "text": "\"Science, this week\"",
+         "why": "Now you know when, but not what."
+        },
+        {
+         "text": "\"Do some science\"",
+         "why": "It has an action, but what exactly will you do?"
+        }
+       ],
+       "why": "It tells you exactly what to do. Start with an action word, like \"draw,\" \"read\" or \"call.\""
+      },
+      {
+       "kind": "one",
+       "ask": "Last week you took a photo of a note at school. It says that the form for the class trip is due on Friday. Today the school website says Wednesday. What should you do?",
+       "choices": [
+        {
+         "text": "Use Friday, because your photo can't change",
+         "why": "That's the problem. Your photo still shows what the school said last week."
+        },
+        {
+         "text": "Hand it in on Thursday, between the two dates",
+         "why": "If Wednesday is right, Thursday is too late."
+        },
+        {
+         "text": "Write both of the dates in your calendar",
+         "why": "Then you have two dates, and you still don't know which one to use."
+        },
+        {
+         "text": "Follow the website and delete the old photo",
+         "right": true
+        }
+       ],
+       "why": "The website is the official place, and it's newer. Without the old photo, you can't use the wrong date by mistake."
+      }
+     ]
+    },
+    {
+     "after": "henonlylimitedtimeisavailable.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Jonas promised to send you the team photo. He hasn't sent it yet. What is the best thing to write on your list?",
+       "choices": [
+        {
+         "text": "\"Photo from Jonas: done\"",
+         "why": "He promised it, but you don't have the photo yet."
+        },
+        {
+         "text": "\"Photo from Jonas: he said that he'll send it\"",
+         "why": "That's true, but what will you do if the photo doesn't come?"
+        },
+        {
+         "text": "\"Photo from Jonas: ask again on Wednesday\"",
+         "right": true
+        },
+        {
+         "text": "\"Photo from Jonas: very important\"",
+         "why": "It may be important. But when will you do something about it?"
+        }
+       ],
+       "why": "You're waiting for someone else, so choose a day to check again. Without a day, you may both forget the photo."
+      },
+      {
+       "kind": "one",
+       "ask": "All your plans are on your phone. Tomorrow the phone goes to a repair shop for three days. What is most useful to write on paper tonight?",
+       "choices": [
+        {
+         "text": "All your events and tasks for the next year",
+         "why": "That's a lot of writing. How long will your phone be away?"
+        },
+        {
+         "text": "Your events and tasks for those three days",
+         "right": true
+        },
+        {
+         "text": "The names of the apps that you use to plan",
+         "why": "Without your phone, you can't open them. Think about what is in the apps."
+        },
+        {
+         "text": "Your passwords, so you can sign in at school",
+         "why": "Other people could find a password on paper. And it doesn't tell you what to do next."
+        }
+       ],
+       "why": "You need only enough to keep going until your phone comes back. Keep it short, and don't write private things on it."
+      },
+      {
+       "kind": "one",
+       "ask": "Hamza's work times are in an app. His band's concerts are in a different calendar. This morning he saw that he has work and a concert today, both at 4:00. What would help him see this earlier next time?",
+       "choices": [
+        {
+         "text": "Look at both together once a week",
+         "right": true
+        },
+        {
+         "text": "Write the concerts in a brighter color",
+         "why": "He'd see the concerts better, but not his work times."
+        },
+        {
+         "text": "Look at today's times every morning",
+         "why": "That's what he did this morning, and it was too late."
+        },
+        {
+         "text": "Open the work app more often",
+         "why": "The concerts aren't in that app."
+        }
+       ],
+       "why": "Once a week, he sees both plans early enough to change something. Two calendars are fine if you compare them."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "409": {
+  "pages": {
+   "55": [
+    {
+     "after": "mationtomanageyourcommitments.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "You missed two violin practices this week. The first time, your aunt came to visit. The second time, you couldn't find your music book. What should you change for next week?",
+       "choices": [
+        {
+         "text": "Practice for twice as long every day",
+         "why": "A longer practice doesn't help if you can't find your music book."
+        },
+        {
+         "text": "Ask your aunt not to visit you anymore",
+         "why": "A visit is something special. It doesn't happen every week."
+        },
+        {
+         "text": "Stop planning when to practice",
+         "why": "The plan helped you see what went wrong. Look at what happened the second time."
+        },
+        {
+         "text": "Always keep your music book in the same place",
+         "right": true
+        }
+       ],
+       "why": "The visit was special, but you could lose your music book again any week. Two missed practices can have two different reasons."
+      },
+      {
+       "kind": "one",
+       "ask": "Three weeks ago, you wrote \"Lend Farah my art book\" on your list, because you promised it to her. You haven't done it yet. Now you want a shorter list. What should you do first?",
+       "choices": [
+        {
+         "text": "Delete it, because it's three weeks old",
+         "why": "Farah may still be waiting for the book."
+        },
+        {
+         "text": "Move it to next week again",
+         "why": "Then it stays on your list, and nothing is decided."
+        },
+        {
+         "text": "Ask Farah if she still needs the book",
+         "right": true
+        },
+        {
+         "text": "Write it at the top of the list in red",
+         "why": "It's easier to see now, but your list isn't shorter."
+        }
+       ],
+       "why": "If she needs it, you can choose a day. If she doesn't, you can delete it. Ask before you remove a promise."
+      },
+      {
+       "kind": "one",
+       "ask": "Milan planned five runs this week. His notes say that he ran three times and missed one run. For Friday he wrote nothing, and he can't remember. Which sentence is true?",
+       "choices": [
+        {
+         "text": "He ran three times and missed the other two runs",
+         "why": "He doesn't know that he missed Friday. He only knows that he wrote nothing."
+        },
+        {
+         "text": "He ran three times, missed one, and one is unknown",
+         "right": true
+        },
+        {
+         "text": "He ran four times and missed one run",
+         "why": "He can't be sure that he ran on Friday."
+        },
+        {
+         "text": "He planned four runs and missed one of them",
+         "why": "He planned five. Friday still counts, even without a note."
+        }
+       ],
+       "why": "He wrote nothing for Friday, but maybe he ran. If you don't know something, say so, and don't guess."
+      }
+     ]
+    },
+    {
+     "after": "alysetoinformfurtherdecisions.",
+     "questions": [
+      {
+       "kind": "all",
+       "ask": "It's Friday, and you have only five minutes to look at your week. Which two things are the most useful?",
+       "choices": [
+        {
+         "text": "Find out what is due next",
+         "right": true
+        },
+        {
+         "text": "Write your whole list again in nice handwriting",
+         "why": "It would look better, but you wouldn't know anything new."
+        },
+        {
+         "text": "Choose the first thing to do on Monday",
+         "right": true
+        },
+        {
+         "text": "Count how many minutes you worked this year",
+         "why": "That takes a long time, and it doesn't help you plan next week."
+        }
+       ],
+       "why": "Now you know what comes next and how to start. Five minutes are enough if they help you decide."
+      },
+      {
+       "kind": "one",
+       "ask": "You edit videos three times a week. Twice this week you started 15 minutes late, because the computer was installing updates. What should you try next week?",
+       "choices": [
+        {
+         "text": "Turn on the computer 15 minutes earlier",
+         "right": true
+        },
+        {
+         "text": "Plan to edit five times a week",
+         "why": "Then you could start late five times. Look at why you had to wait."
+        },
+        {
+         "text": "Write down how you feel after each video",
+         "why": "That can be good to know, but it doesn't make the computer ready."
+        },
+        {
+         "text": "Edit shorter videos for a while",
+         "why": "The updates would still make you wait."
+        }
+       ],
+       "why": "Now the updates can finish before you want to start. Next week you can see if you really start on time."
+      },
+      {
+       "kind": "one",
+       "ask": "Rania finished less this week than last week, because she was on a school trip for two days. She did finish the two things that other people needed from her. What is the best way to describe her week?",
+       "choices": [
+        {
+         "text": "It was a bad week, because she did less",
+         "why": "Count the days that she had for her work this week."
+        },
+        {
+         "text": "She has to do twice as much next week",
+         "why": "Look at what she did finish. Is anything important missing?"
+        },
+        {
+         "text": "She should say no to the next school trip",
+         "why": "The trip was part of her week. It wasn't a mistake."
+        },
+        {
+         "text": "She had less time, and the main things are done",
+         "right": true
+        }
+       ],
+       "why": "A weekly review doesn't give you a grade. She had two days less and still did what mattered most."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "410": {
+  "pages": {
+   "57": [
+    {
+     "after": "dTimperley,ThePowerofFeedback.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Arturo writes his exam dates in three different apps. When a date changes, he often forgets to change it in one of them. A friend shows him a beautiful fourth app. What would help him most?",
+       "choices": [
+        {
+         "text": "Add the fourth app too",
+         "why": "Then he has to change every date in four places. Three is already hard."
+        },
+        {
+         "text": "Use one app for all the dates",
+         "right": true
+        },
+        {
+         "text": "Give the three apps the same colors",
+         "why": "It looks nicer, but he still has to change every date three times."
+        },
+        {
+         "text": "Open all three apps every hour",
+         "why": "That takes a lot of time, and he still has three places to change."
+        }
+       ],
+       "why": "With one app, he changes a date once, and it's right. A new tool helps only if it fixes the real problem."
+      },
+      {
+       "kind": "one",
+       "ask": "You write a song with two friends. Your shared folder has three files: \"song,\" \"song new\" and \"song final.\" Yesterday, one of you changed the wrong file by mistake. What would help most?",
+       "choices": [
+        {
+         "text": "Put the date in the name of every file",
+         "right": true
+        },
+        {
+         "text": "Call the newest file \"song final final\"",
+         "why": "Next week there may be a newer one. What will you call that?"
+        },
+        {
+         "text": "Put a star on the file that you like best",
+         "why": "The file you like best may not be the newest one."
+        },
+        {
+         "text": "Ask your friends each time which file to use",
+         "why": "They don't always know that either. One of you used the wrong file yesterday."
+        }
+       ],
+       "why": "With a date, everyone can see which file is the newest, also next month. Nobody has to guess or ask."
+      },
+      {
+       "kind": "one",
+       "ask": "You write, \"80% of students want a longer lunch break.\" Your teacher asks, \"80% of how many?\" What should you add?",
+       "choices": [
+        {
+         "text": "How long the lunch break is now",
+         "why": "That's interesting, but it doesn't answer your teacher's question."
+        },
+        {
+         "text": "What students do in the lunch break",
+         "why": "That's a new topic. Read your teacher's question again."
+        },
+        {
+         "text": "How many students you asked",
+         "right": true
+        },
+        {
+         "text": "A more exact number, like 80.4%",
+         "why": "It looks more exact, but the reader still can't see how many people that is."
+        }
+       ],
+       "why": "80% of 5 students is only 4 people. 80% of 500 students is 400. Now the reader knows what your number means."
+      }
+     ]
+    },
+    {
+     "after": "llasestablishmentof,processes.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Every morning, Ola checks the bus times for one minute. Last month, that saved her from five long waits. Every evening, she copies her class plan by hand for 20 minutes, but she never looks at the copy. What should she stop?",
+       "choices": [
+        {
+         "text": "Checking the bus times, because she does it every day",
+         "why": "It takes one minute, and it saved her from five long waits."
+        },
+        {
+         "text": "Both, because then she saves 21 minutes a day",
+         "why": "Most of those minutes come from only one of the two. Look at what each one gives her."
+        },
+        {
+         "text": "Neither, because both help her plan",
+         "why": "Do both really help her? Look at what she does with the copy."
+        },
+        {
+         "text": "Copying the plan, because she never uses the copy",
+         "right": true
+        }
+       ],
+       "why": "20 minutes a day is a lot of time for something that she never uses. The bus check is short, and it really helps her."
+      },
+      {
+       "kind": "all",
+       "ask": "Salma sorted the shelf in the art club room. She wants to know if it works for everybody. Which two facts show that it does?",
+       "choices": [
+        {
+         "text": "New members find the brushes without help",
+         "right": true
+        },
+        {
+         "text": "Salma finds everything in a few seconds",
+         "why": "She sorted the shelf, so she knows where everything is. What about the others?"
+        },
+        {
+         "text": "The shelf looks very tidy",
+         "why": "Maybe Salma cleans it every day. That doesn't show if other people can use it."
+        },
+        {
+         "text": "Other members put things back in the right place",
+         "right": true
+        }
+       ],
+       "why": "Both show that other people can use the shelf without Salma. Something can be easy for the person who made it and hard for everyone else."
+      },
+      {
+       "kind": "one",
+       "ask": "Your club has a new sign-up page. This week 3 people used it, and it worked well. Next month there's a big party, and 200 people will use the page on the same day. What should the club do?",
+       "choices": [
+        {
+         "text": "Use it for the party, because it worked",
+         "why": "It worked for 3 people. Think about how many will use it on that day."
+        },
+        {
+         "text": "First let 50 students try it at the same time",
+         "right": true
+        },
+        {
+         "text": "Close the page, because it may not work",
+         "why": "Maybe it will work well. The club doesn't know that yet."
+        },
+        {
+         "text": "Ask the 3 people if they like the colors",
+         "why": "That tells the club about colors. It doesn't tell them about a very busy day."
+        }
+       ],
+       "why": "The first test shows that the page works on a quiet day. A bigger test shows what happens when many people come."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "413": {
+  "pages": {
+   "59": [
+    {
+     "after": "uitableforaparticularoccasion.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Every morning, Valentina makes tea. She also has to feed her fish every morning, but she often forgets. Which plan is the easiest to remember?",
+       "choices": [
+        {
+         "text": "\"I'll feed the fish when I think of it.\"",
+         "why": "She does that now, and she often forgets."
+        },
+        {
+         "text": "\"I'll feed the fish right after I make tea.\"",
+         "right": true
+        },
+        {
+         "text": "\"I'll feed the fish at a new time every day.\"",
+         "why": "Then she has to remember a different time every day."
+        },
+        {
+         "text": "\"I'll feed the fish when I have a free minute.\"",
+         "why": "On a busy morning there may be no free minute, and nothing reminds her."
+        }
+       ],
+       "why": "She makes tea every morning, so the tea reminds her of the fish. A reminder like that is called a cue."
+      },
+      {
+       "kind": "one",
+       "ask": "After school, Sana always stretches, runs 2 kilometers and writes down her time. She wants to keep this habit every day. Today she gets home late and has only five minutes. What is the best plan for today?",
+       "choices": [
+        {
+         "text": "Skip today and run 4 kilometers tomorrow",
+         "why": "Then she does nothing today, and she wants to keep the habit every day."
+        },
+        {
+         "text": "Run 2 kilometers as fast as she can",
+         "why": "That takes more than five minutes."
+        },
+        {
+         "text": "Only stretch today",
+         "right": true
+        },
+        {
+         "text": "Stop until she has more time again",
+         "why": "There will always be some busy days. She needs a plan for those days too."
+        }
+       ],
+       "why": "Stretching fits into five minutes, and she keeps her habit. It helps to have a short version for busy days."
+      },
+      {
+       "kind": "one",
+       "ask": "Every evening at home, Arjun puts his keys next to his bag. When he sees them there, he remembers to pack his trumpet. On Wednesday he slept at his cousin's house and forgot the trumpet. What was different on Wednesday?",
+       "choices": [
+        {
+         "text": "He saw his keys and bag but didn't care",
+         "why": "Could he see his keys next to his bag that evening? Read again where he was."
+        },
+        {
+         "text": "He didn't want to play the trumpet",
+         "why": "He forgot it. That isn't the same as not wanting to play."
+        },
+        {
+         "text": "He had too many things to pack",
+         "why": "The story says nothing about other things to pack."
+        },
+        {
+         "text": "His keys weren't next to his bag",
+         "right": true
+        }
+       ],
+       "why": "He wasn't home, so he didn't see his keys next to his bag, and nothing reminded him. He needs another reminder for days like that."
+      }
+     ]
+    },
+    {
+     "after": "rebyretainingitseffectiveness.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Nikolai writes in his English diary every day after dinner. He did it for 12 days and forgot it yesterday. What should he do today?",
+       "choices": [
+        {
+         "text": "Write after dinner, like on the other days",
+         "right": true
+        },
+        {
+         "text": "Start again next month with day 1",
+         "why": "That's a long time to wait after one missed day."
+        },
+        {
+         "text": "Write three pages, because he missed a day",
+         "why": "That makes today much harder, and he may not want to write tomorrow."
+        },
+        {
+         "text": "Choose a new habit, because this one failed",
+         "why": "He wrote on 12 of 13 days. That isn't a habit that failed."
+        }
+       ],
+       "why": "Missing one day doesn't break a habit. It helps most to go on at the next usual time."
+      },
+      {
+       "kind": "one",
+       "ask": "Every evening, Linh opens her language app, looks at it and marks the day as done. After 30 days, she doesn't know any new words. What should she change?",
+       "choices": [
+        {
+         "text": "Open the app in the morning instead",
+         "why": "She'd still only look at it. The time of day isn't the problem."
+        },
+        {
+         "text": "Learn three words before she marks the day",
+         "right": true
+        },
+        {
+         "text": "Open the app twice every day",
+         "why": "Then she looks at it twice, but what does she learn?"
+        },
+        {
+         "text": "Mark the days in a much nicer calendar",
+         "why": "The marks show how often she opens the app. They don't show what she learns."
+        }
+       ],
+       "why": "She had a habit, but it didn't help with her goal. Now every mark means that she learned something."
+      },
+      {
+       "kind": "all",
+       "ask": "Some things can become a habit, so you do them without much thinking. For other things, you have to think every time. Which two can become a habit?",
+       "choices": [
+        {
+         "text": "Putting your bag by the door",
+         "right": true
+        },
+        {
+         "text": "Deciding if you have time for a new club",
+         "why": "It depends on your week, so you have to think about it each time."
+        },
+        {
+         "text": "Hanging up your keys when you come home",
+         "right": true
+        },
+        {
+         "text": "Choosing which friend to help first",
+         "why": "It depends on what each friend needs, so the answer isn't always the same."
+        }
+       ],
+       "why": "You do these the same way every day, so they can become easy. Then you have more energy for real decisions."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "414": {
+  "pages": {
+   "61": [
+    {
+     "after": "orrespondwithhowpeopleusethem.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Every day at 1:00, Nia's phone reminds her to water the garden. At 1:00 she's at school. When she gets home, she has forgotten it. What should she change?",
+       "choices": [
+        {
+         "text": "Make the sound of the reminder louder",
+         "why": "She hears it. But what can she do about the garden at 1:00?"
+        },
+        {
+         "text": "Let the phone remind her three times at 1:00",
+         "why": "She would be at school all three times."
+        },
+        {
+         "text": "Ask a classmate to remind her at 1:00 too",
+         "why": "Her classmate can remind her, but the garden is still far away."
+        },
+        {
+         "text": "Set the reminder for a time when she's at home",
+         "right": true
+        }
+       ],
+       "why": "A reminder helps only if you can do something right then. At home, she can go and water the garden."
+      },
+      {
+       "kind": "all",
+       "ask": "You want to draw every day after school. Which two things make it easier to start?",
+       "choices": [
+        {
+         "text": "Leave your sketchbook open on your desk",
+         "right": true
+        },
+        {
+         "text": "Promise to draw for two hours each time",
+         "why": "Two hours is a lot on a school day. That can make it harder to start."
+        },
+        {
+         "text": "Put your pencils next to your sketchbook",
+         "right": true
+        },
+        {
+         "text": "Keep everything in a box under your bed",
+         "why": "It's tidy, but then you have to get the box and open it first every day."
+        }
+       ],
+       "why": "Everything is ready, so you can sit down and draw. With fewer steps before you start, it's easier to begin."
+      },
+      {
+       "kind": "one",
+       "ask": "Luca builds model planes. But he often takes his phone without thinking and plays a game for an hour. He doesn't want to delete the game. What would help him most while he builds?",
+       "choices": [
+        {
+         "text": "Put the phone on the table with the screen down",
+         "why": "It's still next to his hand, so it's just as easy to take."
+        },
+        {
+         "text": "Promise himself to play less",
+         "why": "He takes the phone without thinking, so he may not think of his promise."
+        },
+        {
+         "text": "Leave the phone in another room",
+         "right": true
+        },
+        {
+         "text": "Play for an hour before he starts",
+         "why": "The phone is still next to him when he builds, so it can happen again."
+        }
+       ],
+       "why": "Now he has to stand up and get it, so he has time to think. Sometimes an extra step is good."
+      }
+     ]
+    },
+    {
+     "after": "eand/orselectingadifferentcue.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Bianca writes in many chats at the same time. Today she sent a private message to the whole class chat by mistake. Which extra step would help her?",
+       "choices": [
+        {
+         "text": "Check the name of the chat before she sends",
+         "right": true
+        },
+        {
+         "text": "Write shorter messages in all her chats",
+         "why": "A short message can go to the wrong chat too."
+        },
+        {
+         "text": "Turn off the sound of the class chat",
+         "why": "The sound wasn't the problem. Look at where the message went."
+        },
+        {
+         "text": "Send messages only in the evening",
+         "why": "She can choose the wrong chat in the evening too."
+        }
+       ],
+       "why": "It takes one second, and she sees the mistake before it happens. Some extra steps are worth it because they protect you."
+      },
+      {
+       "kind": "one",
+       "ask": "Yusuf wants to read for an hour, but he gets too many messages. Sometimes his mom writes because she needs help with his little sister right away. What should he do?",
+       "choices": [
+        {
+         "text": "Turn off his phone for the whole hour",
+         "why": "Then he can't see it when his mom needs help."
+        },
+        {
+         "text": "Keep all sounds on and try not to look",
+         "why": "He'd still hear every message from everyone."
+        },
+        {
+         "text": "Turn off all sounds and check after an hour",
+         "why": "His mom may need him sooner than that."
+        },
+        {
+         "text": "Turn off the sound for everyone except his mom",
+         "right": true
+        }
+       ],
+       "why": "He can read without the other messages, and his mom can still reach him. Before you turn something off, think about what you still need."
+      },
+      {
+       "kind": "one",
+       "ask": "Your family has one big table, and everyone needs it in the evening. You want to sew there, but it always takes you a long time to find your things. Which plan is fair and helps you start faster?",
+       "choices": [
+        {
+         "text": "Ask everyone to stay away from it every evening",
+         "why": "Everyone needs the table, so that isn't fair to the others."
+        },
+        {
+         "text": "Leave your things on the table, so it's ready",
+         "why": "It's ready for you, but nobody else can use it."
+        },
+        {
+         "text": "Agree on a time, and keep your things in one box",
+         "right": true
+        },
+        {
+         "text": "Wait until nobody needs the table anymore",
+         "why": "Everyone needs it in the evening, so you may wait for a very long time."
+        }
+       ],
+       "why": "Everyone gets time at the table, and with the box you can start fast. A good change works for the other people too."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "415": {
+  "pages": {
+   "63": [
+    {
+     "after": "lantoreturntostandardpractice.",
+     "questions": [
+      {
+       "kind": "all",
+       "ask": "It's evening, and you don't have much energy left. Which two are good things to do now?",
+       "choices": [
+        {
+         "text": "Pack your bag for tomorrow",
+         "right": true
+        },
+        {
+         "text": "Learn a new and difficult kind of math",
+         "why": "New and difficult things need a lot of thinking. Choose a time when you have more energy."
+        },
+        {
+         "text": "Look again at words that you already know",
+         "right": true
+        },
+        {
+         "text": "Choose your classes for all of next year",
+         "why": "That's a big decision. It's better to make it when you can think well."
+        }
+       ],
+       "why": "Both are easy, because you already know how to do them. Keep new and difficult things for a time when you have more energy."
+      },
+      {
+       "kind": "one",
+       "ask": "Jorge has a lot of energy on the bus to school. He tries to draw his poster there, but the bus shakes, and the lines look bad. What should he change?",
+       "choices": [
+        {
+         "text": "Draw faster, because he has a lot of energy",
+         "why": "He has enough energy. Look at where he is."
+        },
+        {
+         "text": "Draw on the bus only when he has even more energy",
+         "why": "He already has a lot of energy there. Something else makes it hard."
+        },
+        {
+         "text": "Draw at a table, and do something else on the bus",
+         "right": true
+        },
+        {
+         "text": "Draw with thicker pens, so the lines look better",
+         "why": "The pens would be different, but his hand would still shake."
+        }
+       ],
+       "why": "Energy is only one part. The place has to fit the work too, and a shaking bus isn't a good place to draw."
+      },
+      {
+       "kind": "one",
+       "ask": "Dylan wants to take a 5-minute break. He starts to watch videos, and 40 minutes later he's still watching. This happens almost every day. What should he try?",
+       "choices": [
+        {
+         "text": "Work without any breaks",
+         "why": "Taking a break is a good idea. Look at how this one ends."
+        },
+        {
+         "text": "Set a timer before the break starts",
+         "right": true
+        },
+        {
+         "text": "Take the break later in the day",
+         "why": "It could still take 40 minutes, only later."
+        },
+        {
+         "text": "Look for more interesting videos",
+         "why": "Then it's even harder to stop."
+        }
+       ],
+       "why": "The timer tells him when the 5 minutes are over. A good break has a clear end."
+      }
+     ]
+    },
+    {
+     "after": "hatcanbesupportedatthesetimes.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "Ximena sings in a choir, has a small job and makes all the costumes for the school theater. She has no free evening left, not even to rest. What would help her most?",
+       "choices": [
+        {
+         "text": "Ask if someone else can make some of the costumes",
+         "right": true
+        },
+        {
+         "text": "Plan every evening in pieces of 10 minutes each",
+         "why": "Her evenings would be just as full, only in smaller pieces."
+        },
+        {
+         "text": "Make the costumes during her classes",
+         "why": "Then she misses her classes, and she still has to do everything."
+        },
+        {
+         "text": "Find a better app for her to-do list",
+         "why": "An app shows her tasks, but she still has just as many."
+        }
+       ],
+       "why": "A better plan can't add hours to an evening. When there's no time left to rest, give some of the work away or ask for help."
+      },
+      {
+       "kind": "one",
+       "ask": "Twice, Oskar wrote a good song late in the evening. Now he says, \"I can write songs only in the evening.\" What should he do before he decides that?",
+       "choices": [
+        {
+         "text": "Write one more song in the evening",
+         "why": "That tells him more about evenings. What about the rest of the day?"
+        },
+        {
+         "text": "Ask his friends when they write songs",
+         "why": "Their best time could be different from his."
+        },
+        {
+         "text": "Move all his other work to the morning",
+         "why": "That's a big change after only two songs."
+        },
+        {
+         "text": "Try to write songs at other times too",
+         "right": true
+        }
+       ],
+       "why": "He needs something to compare the evenings with. Two good evenings are a start, but they don't prove it."
+      },
+      {
+       "kind": "one",
+       "ask": "Ingrid tried the same physics problem in the morning, after lunch and in the evening. She had enough energy each time, but she never understood step 3. What should she do next?",
+       "choices": [
+        {
+         "text": "Try it again at a fourth time of day",
+         "why": "She has already tried three times of day, and step 3 was hard every time."
+        },
+        {
+         "text": "Ask someone to explain step 3",
+         "right": true
+        },
+        {
+         "text": "Take a longer break before she tries again",
+         "why": "She had enough energy each time. Look at what stayed the same."
+        },
+        {
+         "text": "Read the whole problem faster",
+         "why": "Reading faster won't make step 3 any clearer."
+        }
+       ],
+       "why": "The time of day changed, but step 3 was always the problem. She doesn't need a better time. She needs an explanation."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "416": {
+  "pages": {
+   "65": [
+    {
+     "after": "ilyoucanconfirmthatyoucandoso.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "You keep the chess boards at home and bring them to the chess club every Friday. Next Friday you're away, but the club still wants to play. What is the most important thing to do before you leave?",
+       "choices": [
+        {
+         "text": "Tell everyone how sorry you are",
+         "why": "That's kind, but what will they play with on Friday?"
+        },
+        {
+         "text": "Plan a longer meeting for the week after",
+         "why": "The club wants to play next Friday too. What does it need for that?"
+        },
+        {
+         "text": "Give the boards to someone who will be there",
+         "right": true
+        },
+        {
+         "text": "Make a new plan for every Friday",
+         "why": "You're away only once. The plan is fine for the other Fridays."
+        }
+       ],
+       "why": "Without the boards, nobody can play. A good plan keeps the most important part working when something changes."
+      },
+      {
+       "kind": "one",
+       "ask": "Tomas's plan has worked well for two months. Yesterday his phone battery was empty, so his reminder didn't ring, and he missed band practice. What should he do?",
+       "choices": [
+        {
+         "text": "Charge his phone and keep the plan",
+         "right": true
+        },
+        {
+         "text": "Make a completely new plan",
+         "why": "The plan worked for two months. Look at what went wrong yesterday."
+        },
+        {
+         "text": "Stop using reminders",
+         "why": "His reminders helped him for two months. What was different yesterday?"
+        },
+        {
+         "text": "Leave the band, because he has no time",
+         "why": "He had time for practice. He just didn't think of it."
+        }
+       ],
+       "why": "Only one small thing went wrong, so he fixes only that. If he changed everything, he'd lose what works well."
+      },
+      {
+       "kind": "one",
+       "ask": "You read at the library for an hour every Tuesday. Now it's closed for a few weeks, so you read at home for 15 minutes. Which rule tells you best when to go back to your old plan?",
+       "choices": [
+        {
+         "text": "\"I'll go back when I feel like it.\"",
+         "why": "That could be next week or never. You need something more exact."
+        },
+        {
+         "text": "\"From now on, 15 minutes are enough.\"",
+         "why": "Then you never go back, and your old plan worked well."
+        },
+        {
+         "text": "\"I'll go next Tuesday, even if it's closed.\"",
+         "why": "If the library is closed, you can't read there."
+        },
+        {
+         "text": "\"I'll go on the first Tuesday after it opens.\"",
+         "right": true
+        }
+       ],
+       "why": "It says what has to happen first and on which day you start again. So the short plan doesn't stay forever by accident."
+      }
+     ]
+    },
+    {
+     "after": "ationandanalysesinsystemnotes.",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "You organize the soccer game on Saturday. Your computer is broken, and you have only two minutes to write to the team. Which message is the most useful?",
+       "choices": [
+        {
+         "text": "\"Big game on Saturday! I hope that you're all ready!\"",
+         "why": "It sounds great, but the players have a question: when and where?"
+        },
+        {
+         "text": "\"Game on Saturday at 10:00 on the school field.\"",
+         "right": true
+        },
+        {
+         "text": "\"Sorry, my computer is broken. I'll write more soon.\"",
+         "why": "Now they know about your computer, but nothing about the game."
+        },
+        {
+         "text": "\"Saturday is game day. Please don't be late!\"",
+         "why": "How can they be on time? Look at what the message doesn't say."
+        }
+       ],
+       "why": "The players know when and where to come, and they need that most. A short version is enough if the key facts are in it."
+      },
+      {
+       "kind": "one",
+       "ask": "Four tasks are left from this week, and each one takes an hour. Today is Sunday, and you have only three free hours. Which task can wait until next Saturday?",
+       "choices": [
+        {
+         "text": "Write the page that your partner needs on Monday",
+         "why": "Your partner can't go on without it on Monday."
+        },
+        {
+         "text": "Fill in the form that is due on Tuesday",
+         "why": "Tuesday comes before Saturday, so the form would be late."
+        },
+        {
+         "text": "Sort your photos from last summer",
+         "right": true
+        },
+        {
+         "text": "Practice for your test on Wednesday",
+         "why": "On Saturday, the test is already over."
+        }
+       ],
+       "why": "Nobody is waiting for the photos, and they have no due date. When there isn't enough time, move the task that can wait."
+      },
+      {
+       "kind": "one",
+       "ask": "Mina's plan was too long, and she often didn't use it. Now she has a short plan and uses it every day. But last week she forgot one due date. What should she do?",
+       "choices": [
+        {
+         "text": "Keep the short plan, and look at due dates once a week",
+         "right": true
+        },
+        {
+         "text": "Go back to the long plan, because it had everything",
+         "why": "It had everything, but she often didn't use it."
+        },
+        {
+         "text": "Make the short plan even shorter",
+         "why": "Then she could forget even more dates."
+        },
+        {
+         "text": "Stop using a plan, because she still forgets things",
+         "why": "She forgot one date. The plan helps her every day."
+        }
+       ],
+       "why": "The short plan works, and only one thing is missing. She adds that one thing and keeps the rest."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "417": {
+  "pages": {
+   "67": [
+    {
+     "after": "reaks,Well-BeingandPerformance",
+     "questions": [
+      {
+       "kind": "one",
+       "ask": "On school days, Paulo packs his sports bag right after his last class. On Saturdays he has no class, and he often forgets the bag. What should he try?",
+       "choices": [
+        {
+         "text": "Pack it right after breakfast on Saturdays",
+         "right": true
+        },
+        {
+         "text": "Pack it after his last class on Saturdays too",
+         "why": "He has no class on Saturdays, so that moment never comes."
+        },
+        {
+         "text": "Stop doing sports on Saturdays",
+         "why": "He only forgets his bag. He doesn't have to stop his sport for that."
+        },
+        {
+         "text": "Tell himself not to forget it on Saturdays",
+         "why": "He probably does that already. What could remind him on a Saturday?"
+        }
+       ],
+       "why": "Two kinds of days need two reminders. He eats breakfast every Saturday, so it can remind him of the bag."
+      },
+      {
+       "kind": "one",
+       "ask": "Bruno made a short plan for busy weeks. He has now used it for seven weeks. Every week, he says that next week will be normal again. What does this show?",
+       "choices": [
+        {
+         "text": "Next week will surely be normal again",
+         "why": "He has said that for seven weeks. Look at what really happened."
+        },
+        {
+         "text": "A short plan is always a bad plan",
+         "why": "His short plan has helped him for seven weeks."
+        },
+        {
+         "text": "His normal plan doesn't fit his life now",
+         "right": true
+        },
+        {
+         "text": "He should put more tasks into every day",
+         "why": "His weeks are already busy. More tasks would make them even harder."
+        }
+       ],
+       "why": "Seven busy weeks in a row aren't special anymore. He needs a normal plan that fits the weeks he really has."
+      },
+      {
+       "kind": "one",
+       "ask": "For music class, you have to record a song. Today your microphone broke, and the song is due tomorrow. You could write about the song instead. What should you do first?",
+       "choices": [
+        {
+         "text": "Hand in two written pages and explain it later",
+         "why": "If writing isn't allowed, you find out too late."
+        },
+        {
+         "text": "Ask your teacher if you can write about it",
+         "right": true
+        },
+        {
+         "text": "Write ten pages about it, so it counts",
+         "why": "Ten pages still aren't a recording. Who decides if they count?"
+        },
+        {
+         "text": "Wait until you have a new microphone",
+         "why": "The song is due tomorrow, and nobody would know why it's late."
+        }
+       ],
+       "why": "Another way can be fine, but your teacher decides that. Ask before you do work that may not count."
+      }
+     ]
+    },
+    {
+     "after": "yoursystemisintendedtosupport.",
+     "questions": [
+      {
+       "kind": "all",
+       "ask": "You were away for a week, and now your to-do list is very long. Which two tasks can you delete?",
+       "choices": [
+        {
+         "text": "Make a poster for a concert that was yesterday",
+         "right": true
+        },
+        {
+         "text": "Send your part of the project, due on Monday",
+         "why": "Your group still needs it, and Monday isn't here yet."
+        },
+        {
+         "text": "Vote for the class trip (the vote ended on Friday)",
+         "right": true
+        },
+        {
+         "text": "Bring back a library book, due next week",
+         "why": "The library still wants the book back."
+        }
+       ],
+       "why": "Nobody can use these two anymore. After time away, first delete what isn't needed, and then plan the rest."
+      },
+      {
+       "kind": "one",
+       "ask": "Today is Monday. You want to clean your bike on Tuesday and make your part of a group video on Thursday. Now the group needs the video on Wednesday morning, and that can't change. What should you do?",
+       "choices": [
+        {
+         "text": "Keep your plan, because you made it first",
+         "why": "Then your group has no video from you on Wednesday morning."
+        },
+        {
+         "text": "Make the video on Tuesday and clean the bike on Thursday",
+         "right": true
+        },
+        {
+         "text": "Clean the bike on Tuesday and make the video on Wednesday night",
+         "why": "Look at the time of day when the group needs the video."
+        },
+        {
+         "text": "Ask the group to make your part of the video",
+         "why": "You still have time on Tuesday. Look at what else can move."
+        }
+       ],
+       "why": "The video has a new date, and the bike can wait. When one date changes, look at what else can move."
+      },
+      {
+       "kind": "order",
+       "ask": "Your tablet was broken for a week, so you wrote your due dates on paper. Now the tablet works again. The class page always shows the newest dates. Put the steps in order.",
+       "choices": [
+        {
+         "text": "Correct the wrong dates on your paper",
+         "place": 3
+        },
+        {
+         "text": "Open the class page on the tablet",
+         "place": 1
+        },
+        {
+         "text": "Plan your week with the correct dates",
+         "place": 4
+        },
+        {
+         "text": "Compare the class page with the dates on your paper",
+         "place": 2
+        }
+       ],
+       "hint": "Find the newest dates before you compare. Correct the mistakes before you make your plan.",
+       "why": "A date may have changed while your tablet was broken. Now you plan with the correct dates."
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

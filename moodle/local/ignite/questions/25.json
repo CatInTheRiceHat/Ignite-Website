@@ -1,0 +1,1531 @@
+{
+ "478": {
+  "slides": [
+   "slide01",
+   "slide02",
+   "slide03",
+   "slide04",
+   "slide05",
+   "slide06",
+   "slide07",
+   "slide08",
+   "slide09",
+   "slide10",
+   "slide11",
+   "slide12",
+   "slide13",
+   "slide14",
+   "slide15",
+   "slide16",
+   "slide17",
+   "slide18",
+   "slide19",
+   "slide20",
+   "slide21",
+   "slide22",
+   "slide23",
+   "slide24",
+   "slide25",
+   "slide26"
+  ],
+  "links": {},
+  "sets": [
+   {
+    "slide": "slide12",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Linh uses your calculator almost every day and never asks first. You need it in class too, and you get annoyed each time. But you have never told her. What should you do first?",
+      "choices": [
+       {
+        "text": "Leave the calculator at home from now on",
+        "why": "Then you can't use it in class either, and Linh still doesn't know what you're okay with."
+       },
+       {
+        "text": "Wait for Linh to notice that you are annoyed",
+        "why": "She uses it almost every day and hasn't noticed yet. Waiting longer may not change that."
+       },
+       {
+        "text": "Use something of Linh's without asking her",
+        "why": "Then both of you are annoyed, and Linh may still not know why."
+       },
+       {
+        "text": "Tell Linh that you'd like her to ask first",
+        "right": true
+       }
+      ],
+      "why": "Linh can't follow a boundary that she has never heard. Saying it out loud helps people treat you the way you want."
+     },
+     {
+      "kind": "one",
+      "ask": "Yusuf wants to play online with you every evening. You like playing with him, but now you are tired all week. Which sentence is about the boundary you need?",
+      "choices": [
+       {
+        "text": "\"Please don't use my game account.\"",
+        "why": "That protects your account, but Yusuf isn't using it. Look at why you are tired."
+       },
+       {
+        "text": "\"I can play on two evenings a week.\"",
+        "right": true
+       },
+       {
+        "text": "\"Please ask before you use my controller.\"",
+        "why": "That protects your things. In this story, nobody is taking your things."
+       },
+       {
+        "text": "\"I don't want to talk about my feelings.\"",
+        "why": "That protects your private feelings, but Yusuf isn't asking about them."
+       }
+      ],
+      "why": "You are tired because Yusuf wants your time every evening. This sentence protects your time and energy, and you can still play together."
+     },
+     {
+      "kind": "all",
+      "ask": "Your brother takes your diary out of your desk without asking. A diary is a paper notebook for private thoughts. He reads a page about why you were sad. Which two kinds of boundaries did he cross?",
+      "choices": [
+       {
+        "text": "Digital, because he read what you wrote",
+        "why": "He read paper, not your phone. Digital is about your phone, your accounts and your online life."
+       },
+       {
+        "text": "Belongings, because he took your diary",
+        "right": true
+       },
+       {
+        "text": "Time, because you needed a long time to write it",
+        "why": "He didn't ask for your time or energy. Look at what he took and what he read."
+       },
+       {
+        "text": "Emotional, because he read about your feelings",
+        "right": true
+       }
+      ],
+      "why": "The diary is your thing, and the page is about your feelings. One situation can cross more than one boundary."
+     }
+    ]
+   },
+   {
+    "slide": "slide18",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Your neighbor asks you to take her dog for a walk on Saturday and Sunday. You like the dog, but you have a family lunch on Sunday. Which answer is a healthy boundary?",
+      "choices": [
+       {
+        "text": "\"I can take him on Saturday, but not on Sunday.\"",
+        "right": true
+       },
+       {
+        "text": "\"Sure, both days. My family can eat without me.\"",
+        "why": "You say yes to everything and miss something that matters to you. That gate never closes."
+       },
+       {
+        "text": "\"No, I don't do things for neighbors.\"",
+        "why": "You like the dog, and you are free on Saturday. This answer closes the gate on everything."
+       },
+       {
+        "text": "\"Maybe. I'm not sure yet. Ask me again later.\"",
+        "why": "You already know that Sunday doesn't work. A healthy boundary is clear about that."
+       }
+      ],
+      "why": "You say yes to the day that works for you and no to the day that doesn't. Your gate can open and close."
+     },
+     {
+      "kind": "one",
+      "ask": "Last month, Elif didn't want to talk about changing schools. Today she tells you all about it. A classmate says, \"So that was never a real boundary.\" What is true?",
+      "choices": [
+       {
+        "text": "The classmate is right. A real boundary never changes.",
+        "why": "Think of the fence with a gate. A gate isn't made to stay closed forever."
+       },
+       {
+        "text": "The classmate is right. Now Elif has to tell everyone.",
+        "why": "Elif told you, not everyone. She still decides who hears about it."
+       },
+       {
+        "text": "It was real. Elif chose to open the gate today.",
+        "right": true
+       },
+       {
+        "text": "It was real, but now Elif can't close the gate again.",
+        "why": "Elif told you one time. That doesn't mean she has to talk about it tomorrow."
+       }
+      ],
+      "why": "Elif holds the key. She can keep something private for a month and share it when she feels ready."
+     },
+     {
+      "kind": "one",
+      "ask": "Arjun doesn't understand the new math lessons. A teacher he trusts offers to help him after class. Arjun says, \"No, I never need help from anyone.\" Which change makes his boundary healthy?",
+      "choices": [
+       {
+        "text": "Say no again, but in a kinder voice",
+        "why": "Kinder words are nice, but the wall is still there. Arjun still has no help with math."
+       },
+       {
+        "text": "Say yes to every person who offers help",
+        "why": "That opens the gate to everyone. Healthy boundaries are in the middle, so he can still choose."
+       },
+       {
+        "text": "Ask the teacher to stop offering help",
+        "why": "That makes the wall even higher, and Arjun still doesn't understand the math."
+       },
+       {
+        "text": "Let this one teacher help him with math",
+        "right": true
+       }
+      ],
+      "why": "Arjun's wall had no gate. Now he opens it for one person he trusts, and he can still say no to others."
+     }
+    ]
+   },
+   {
+    "slide": "slide21",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "You and Tomas watch a movie at your house. He talks a lot, and you can't hear the movie. Which sentence says what YOU will do?",
+      "choices": [
+       {
+        "text": "\"You can't talk until the movie is over.\"",
+        "why": "That is a rule for Tomas. You can't control what he does."
+       },
+       {
+        "text": "\"I'm going to pause the movie until we finish talking.\"",
+        "right": true
+       },
+       {
+        "text": "\"I think people should be quiet during a movie.\"",
+        "why": "That's your opinion about other people. It doesn't say what you will do."
+       },
+       {
+        "text": "\"You should be quiet when I ask you to.\"",
+        "why": "That is still about what Tomas should do, not about you."
+       }
+      ],
+      "why": "You can't control if Tomas talks. You can decide to pause your movie, so this sentence is about your own choice."
+     },
+     {
+      "kind": "one",
+      "ask": "In your family, people often take food from each other's plates. At lunch, your new friend Noor says, \"Please don't take food from my plate.\" What should you do next time?",
+      "choices": [
+       {
+        "text": "Explain that your family shares, then take some",
+        "why": "You can tell Noor about your family. But Noor already said what is not okay."
+       },
+       {
+        "text": "Put some of your own food on Noor's plate",
+        "why": "That is friendly, but Noor didn't ask for it. Think again about what Noor said."
+       },
+       {
+        "text": "Eat from your own plate, and don't touch Noor's",
+        "right": true
+       },
+       {
+        "text": "Sit with someone whose family eats like yours",
+        "why": "You can still be friends with someone who has a different boundary."
+       }
+      ],
+      "why": "Noor's boundary is different from what your family does, and that's okay. It isn't wrong. It's just Noor's."
+     },
+     {
+      "kind": "order",
+      "ask": "Some friends want to play a game where everyone tells a secret. You don't want to. Put the steps in order, from the first sign to what you say.",
+      "choices": [
+       {
+        "text": "Decide that you won't tell a secret",
+        "place": 3
+       },
+       {
+        "text": "Notice that your stomach feels tight",
+        "place": 1
+       },
+       {
+        "text": "Tell your friends, \"I don't want to tell one\"",
+        "place": 4
+       },
+       {
+        "text": "Think, \"I'm not okay with telling a secret\"",
+        "place": 2
+       }
+      ],
+      "hint": "Your body gives the first sign. Then you name the problem, choose what to do, and only then tell your friends.",
+      "why": "First you notice the feeling, then you name it, and then you decide. After that, you know what to say to your friends."
+     }
+    ]
+   }
+  ]
+ },
+ "603": {
+  "slides": [
+   "slide01",
+   "slide02",
+   "slide03",
+   "slide04",
+   "slide05",
+   "slide06",
+   "slide07",
+   "slide08",
+   "slide09",
+   "slide10",
+   "slide11",
+   "slide12",
+   "slide13",
+   "slide14",
+   "slide15",
+   "slide16",
+   "slide17",
+   "slide18",
+   "slide19",
+   "slide20",
+   "slide21",
+   "slide22",
+   "slide23",
+   "slide24",
+   "slide25"
+  ],
+  "links": {
+   "slide22": {
+    "text": "Watch the Video",
+    "url": "https://www.youtube.com/watch?v=ymQsBWEYyKY"
+   }
+  },
+  "sets": [
+   {
+    "slide": "slide12",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "At a café, you order a cheese sandwich. The worker gives you one with fish, and you don't eat fish. You look down and say very quietly, \"Oh, it's fine.\" What will most likely happen next?",
+      "choices": [
+       {
+        "text": "The worker sees your face and brings the right one",
+        "why": "You looked down and said it's fine. The worker can't guess that something is wrong."
+       },
+       {
+        "text": "The worker gets angry and argues with you",
+        "why": "People often argue back when someone is loud or harsh. You were very quiet."
+       },
+       {
+        "text": "You still have the wrong lunch, and the worker doesn't know",
+        "right": true
+       },
+       {
+        "text": "The worker is more careful with your next order",
+        "why": "The worker heard \"it's fine,\" so there is no reason to change anything."
+       }
+      ],
+      "why": "That was the Mouse. When you say it's fine and it isn't, nothing changes and you feel worse."
+     },
+     {
+      "kind": "one",
+      "ask": "You and Wei have a project for tomorrow, and Wei's part is missing. You want to write, \"You are so lazy!\" Which message says it the \"Me\" way?",
+      "choices": [
+       {
+        "text": "\"Your part is missing. Can you send it by 6 tonight?\"",
+        "right": true
+       },
+       {
+        "text": "\"It's okay, don't worry. I'll do your part too.\"",
+        "why": "It sounds kind, but it isn't okay for you, and Wei won't know what you need."
+       },
+       {
+        "text": "\"Send your part now! Everyone is angry with you!\"",
+        "why": "It's loud, and it blames Wei. It will probably start an argument."
+       },
+       {
+        "text": "\"Some people never do their part of a project.\"",
+        "why": "Wei may not know who you mean or what you want to happen."
+       }
+      ],
+      "why": "It says what the problem is and what you need, with no insult. That's honest, calm and respectful."
+     },
+     {
+      "kind": "one",
+      "ask": "You and Ines watch a movie every Friday. For three weeks, Ines chose the movie. Today you say calmly, \"I'd like to choose this time.\" Ines looks disappointed, and you start to worry. What is true?",
+      "choices": [
+       {
+        "text": "You were a Monster, because Ines is disappointed",
+        "why": "A Monster yells, blames or is harsh. Look at how you said it."
+       },
+       {
+        "text": "You were honest and calm, so you weren't mean",
+        "right": true
+       },
+       {
+        "text": "You were a Mouse, because you started to worry",
+        "why": "A Mouse doesn't say what it wants. Look at what you told Ines."
+       },
+       {
+        "text": "You were too fast. Wait until Ines offers you a turn",
+        "why": "Ines may not know that you want a turn. She has already chosen three times."
+       }
+      ],
+      "why": "You can care about Ines and still say what you want. A friend can be disappointed even when you are kind."
+     }
+    ]
+   },
+   {
+    "slide": "slide15",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Your sister plays loud music while you study. You tell her, \"When the music is loud, I feel frustrated.\" She says, \"Okay,\" and the music stays loud. Which part is missing from what you said?",
+      "choices": [
+       {
+        "text": "What happened",
+        "why": "You said that the music is loud, so that part is there."
+       },
+       {
+        "text": "How you feel",
+        "why": "You said that you feel frustrated, so that part is there."
+       },
+       {
+        "text": "Why you have to study",
+        "why": "You can add a reason if you want to, but it isn't one of the three parts. Would your sister know what to change?"
+       },
+       {
+        "text": "What you need her to do",
+        "right": true
+       }
+      ],
+      "why": "Your sister knows how you feel, but not what to change. \"I need you to use headphones\" would tell her."
+     },
+     {
+      "kind": "one",
+      "ask": "Your friend came 20 minutes late three times this month. You want to talk about it, and you begin with \"When...\" Which beginning only says what happened?",
+      "choices": [
+       {
+        "text": "\"When you don't care about my time,\"",
+        "why": "That is a guess about what your friend thinks. Your friend may care and still be late."
+       },
+       {
+        "text": "\"When you are always so rude to me,\"",
+        "why": "\"Rude\" is an insult, and three times isn't \"always.\""
+       },
+       {
+        "text": "\"When I wait 20 minutes for you,\"",
+        "right": true
+       },
+       {
+        "text": "\"When you ruin our plans again,\"",
+        "why": "\"Ruin\" blames your friend. Then your friend will probably stop listening."
+       }
+      ],
+      "why": "It's a fact, so your friend can't argue with it. Facts help people listen. Blame makes them defend themselves."
+     },
+     {
+      "kind": "all",
+      "ask": "In art class, Bao draws on your paper as a joke. You say, \"When you draw on my paper, I feel annoyed.\" Now you need the last part. Which two sentences are good?",
+      "choices": [
+       {
+        "text": "\"I need you to stop being so childish.\"",
+        "why": "That is an insult. It doesn't tell Bao what to do with your paper."
+       },
+       {
+        "text": "\"I need you to use your own paper.\"",
+        "right": true
+       },
+       {
+        "text": "\"I need you to ask me before you draw on it.\"",
+        "right": true
+       },
+       {
+        "text": "\"I need you to know how annoying you are.\"",
+        "why": "You already said how you feel. This blames Bao and doesn't say what should happen next."
+       }
+      ],
+      "why": "Both tell Bao exactly what you want to happen next, and neither one is an insult."
+     }
+    ]
+   },
+   {
+    "slide": "slide21",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Camila asks you to join her dance group. You don't want to, but you answer, \"Maybe, I'll think about it.\" On Monday, she tells the group that you are coming. What was the biggest problem with your answer?",
+      "choices": [
+       {
+        "text": "It didn't say no clearly",
+        "right": true
+       },
+       {
+        "text": "It didn't give a good reason",
+        "why": "You can give a reason if you want to, but you don't have to. Look at what Camila thought you meant."
+       },
+       {
+        "text": "It didn't offer another plan",
+        "why": "Another plan is a kind thing to add. But Camila first has to know your answer."
+       },
+       {
+        "text": "It didn't sound friendly",
+        "why": "It was friendly. The problem is what Camila thought you meant."
+       }
+      ],
+      "why": "You meant no, but Camila heard yes. A Kind No starts with the word no, or with something just as clear."
+     },
+     {
+      "kind": "one",
+      "ask": "Hugo asks you to sleep at his house on Friday. You like Hugo, but you don't want to, and your reason is private. Which answer is honest, clear and kind?",
+      "choices": [
+       {
+        "text": "\"I can't, I'm sick.\" (You aren't sick.)",
+        "why": "It may feel easier, but it isn't honest. You don't have to invent a reason."
+       },
+       {
+        "text": "\"Okay, I guess I can come.\"",
+        "why": "Hugo will be happy, but you said yes to something you don't want."
+       },
+       {
+        "text": "\"Why do you always ask me that?\"",
+        "why": "Hugo was being friendly. This sounds like blame, and he still has no answer."
+       },
+       {
+        "text": "\"No, thanks. Want to meet on Saturday?\"",
+        "right": true
+       }
+      ],
+      "why": "It says no, and it offers something else. Your reason can stay private, because you don't owe anyone a long explanation."
+     },
+     {
+      "kind": "one",
+      "ask": "You can't go to Tala's game because of a family dinner. She says, \"You could eat later. Or come for ten minutes.\" You have already said no two times. What should you do now?",
+      "choices": [
+       {
+        "text": "Give her more reasons until she agrees",
+        "why": "She has an answer for each reason, so this could take a long time. Tala doesn't have to agree."
+       },
+       {
+        "text": "Say calmly again, \"I can't come today\"",
+        "right": true
+       },
+       {
+        "text": "Say \"Okay, maybe\" so that she stops asking",
+        "why": "She will stop for now, but then she'll wait for you at the game."
+       },
+       {
+        "text": "Tell her that good friends don't ask so much",
+        "why": "That is blame, and it may start an argument. Tala may just be disappointed."
+       }
+      ],
+      "why": "This is called the \"broken record.\" You don't need a perfect reason, and a real friend will respect your no."
+     }
+    ]
+   }
+  ]
+ },
+ "613": {
+  "slides": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "p6",
+   "p7",
+   "p8",
+   "p9",
+   "p10",
+   "p11",
+   "p12",
+   "p13",
+   "p14",
+   "p15",
+   "p16",
+   "p17",
+   "p18",
+   "p19",
+   "p20",
+   "p21",
+   "p22",
+   "p23",
+   "p24"
+  ],
+  "links": {},
+  "sets": [
+   {
+    "slide": "p11",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "You want to talk about a game you love. Four classmates are sitting near you. Who gives you a green light?",
+      "choices": [
+       {
+        "text": "Farah says \"Mm-hm\" and looks at the clock",
+        "why": "Farah's eyes are on the clock, not on you. That can mean it's time to go."
+       },
+       {
+        "text": "Ivan says \"Cool\" and goes back to his book",
+        "why": "\"Cool\" is a friendly word, but look at what Ivan does next."
+       },
+       {
+        "text": "Sena turns to you and asks about the game",
+        "right": true
+       },
+       {
+        "text": "Tuan smiles at you and puts on his coat",
+        "why": "The smile is friendly, but look at the coat. Tuan may be leaving."
+       }
+      ],
+      "why": "Sena's words and body say the same thing: keep going. Sena faces you and wants to hear more."
+     },
+     {
+      "kind": "one",
+      "ask": "You are splashing water on Pablo at the pool. He laughs, but he moves away and holds up his hands. Your friend says, \"Keep going, he's laughing!\" What should you do?",
+      "choices": [
+       {
+        "text": "Stop and ask Pablo, \"Is this okay with you?\"",
+        "right": true
+       },
+       {
+        "text": "Keep going until Pablo says the word \"stop\"",
+        "why": "People don't always say the word. Look at what his body already tells you."
+       },
+       {
+        "text": "Keep going, but with a lot less water",
+        "why": "Look at his hands and where he is going. Does he want a little water, or none?"
+       },
+       {
+        "text": "Let your friend splash him for a while",
+        "why": "Pablo would still get wet. The problem isn't who does it."
+       }
+      ],
+      "why": "People also laugh when they're nervous. Pablo's body says stop. That's a red light, so you stop and ask him."
+     },
+     {
+      "kind": "all",
+      "ask": "You ask Keiko if you can have her last cookie. She says, \"Sure, take it,\" in a flat voice. She gives you the cookie and looks away. Which two cues show that she may want to keep it?",
+      "choices": [
+       {
+        "text": "Her voice is flat",
+        "right": true
+       },
+       {
+        "text": "She says, \"Sure, take it\"",
+        "why": "Those words sound like a yes. Look for the cues that don't match the words."
+       },
+       {
+        "text": "She looks away",
+        "right": true
+       },
+       {
+        "text": "She gives you the cookie",
+        "why": "That looks like a yes too. Which cues say something else?"
+       }
+      ],
+      "why": "Her words say yes, but her voice and her face don't match them. You could ask, \"Are you sure? You can keep it.\""
+     }
+    ]
+   },
+   {
+    "slide": "p17",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Nadia has new braids in her hair, and you think they look great. You would love to touch them. What should you do?",
+      "choices": [
+       {
+        "text": "Touch them gently, so that it doesn't hurt",
+        "why": "Gentle is better than rough, but Nadia still didn't choose it."
+       },
+       {
+        "text": "Ask Nadia, and only touch them if she says yes",
+        "right": true
+       },
+       {
+        "text": "Tell her they look great, and then touch them",
+        "why": "The nice words are a good idea. But they aren't a question."
+       },
+       {
+        "text": "Wait and see if someone else touches them first",
+        "why": "What other people do doesn't tell you what Nadia wants."
+       }
+      ],
+      "why": "It's her hair, so it's her choice. A real question leaves room for a no."
+     },
+     {
+      "kind": "one",
+      "ask": "Samir doesn't want you to try his new skateboard. You say, \"Okay, no problem.\" Ten minutes later, you still really want to try it. What should you do?",
+      "choices": [
+       {
+        "text": "Ask him one more time, but very nicely",
+        "why": "A nice voice doesn't change the question. Samir already gave you his answer."
+       },
+       {
+        "text": "Ask his brother if you can try it",
+        "why": "It's Samir's skateboard, and Samir already said no."
+       },
+       {
+        "text": "Tell him that you always share with him",
+        "why": "That can make him feel guilty. Then he may say yes when he means no."
+       },
+       {
+        "text": "Do something else with him and stay friendly",
+        "right": true
+       }
+      ],
+      "why": "Accepting a no means that you stop asking, even when you still want it. Samir learns that he can trust you."
+     },
+     {
+      "kind": "one",
+      "ask": "Idris won a prize for a poem. Zainab asks him, \"Can I tell our class?\" Idris looks down and says, \"Um... I guess so.\" What should Zainab do?",
+      "choices": [
+       {
+        "text": "Tell the class, because he said yes",
+        "why": "Look at how he said it. His words and his face don't match."
+       },
+       {
+        "text": "Tell only one friend from the class",
+        "why": "One friend can tell another friend. Look at how Idris gave his answer."
+       },
+       {
+        "text": "Say, \"You can tell them when you want to\"",
+        "right": true
+       },
+       {
+        "text": "Say, \"But this is such great news!\"",
+        "why": "That pushes him to say yes. It's his news, even when it's good news."
+       }
+      ],
+      "why": "Idris isn't sure, so Zainab treats it like a no. It's his news, and he can choose who hears it."
+     }
+    ]
+   },
+   {
+    "slide": "p21",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "As a joke, you hid Abel's shoes after gym. He couldn't find them, and he missed his bus. Which apology is best?",
+      "choices": [
+       {
+        "text": "\"Sorry, but it was only a joke.\"",
+        "why": "The word \"but\" cancels the sorry. Abel still missed his bus."
+       },
+       {
+        "text": "\"Sorry that you got so upset.\"",
+        "why": "That makes Abel's feelings the problem. What about the shoes?"
+       },
+       {
+        "text": "\"Sorry! I'll buy you a snack, and then we're fine.\"",
+        "why": "A snack is kind, but Abel doesn't hear what you did or what will change."
+       },
+       {
+        "text": "\"Sorry I hid your shoes. I won't do it again.\"",
+        "right": true
+       }
+      ],
+      "why": "You say what you did, you don't make excuses, and you say what will change. That's a real repair."
+     },
+     {
+      "kind": "one",
+      "ask": "In the team chat, you write, \"Goran, you were so slow today!\" He sends a laughing emoji and then writes nothing all evening. He usually writes a lot. What is the best next step?",
+      "choices": [
+       {
+        "text": "Nothing, because he sent a laughing emoji",
+        "why": "An emoji can hide how someone feels. Look at what else is different this evening."
+       },
+       {
+        "text": "Write only to him, \"Was that okay with you?\"",
+        "right": true
+       },
+       {
+        "text": "Write in the team chat, \"Goran, are you angry?\"",
+        "why": "Now the whole team is watching, so it's harder for him to be honest."
+       },
+       {
+        "text": "Send him a funny picture to make him laugh",
+        "why": "It's friendly, but you still won't know if your message hurt him."
+       }
+      ],
+      "why": "Goran is quieter than usual, and you can't see his face. A private message makes it easier for him to tell you. If your message hurt him, say sorry."
+     },
+     {
+      "kind": "one",
+      "ask": "Kwame wrote in Yara's book. He said, \"I'm sorry I wrote in your book,\" and he made no excuses. A week later, he borrows another book from her and writes in it again. What is missing from his repair?",
+      "choices": [
+       {
+        "text": "Doing something different the next time",
+        "right": true
+       },
+       {
+        "text": "Saying exactly what he did wrong",
+        "why": "He did that part. He said that he wrote in her book."
+       },
+       {
+        "text": "Explaining that he didn't mean to hurt her",
+        "why": "That may be true. But now Yara has writing in two of her books."
+       },
+       {
+        "text": "Saying sorry to her two or three times",
+        "why": "His first sorry was already good. Look at what happened a week later."
+       }
+      ],
+      "why": "Kwame said sorry well, but then he did the same thing again. A repair is a real apology and a change in what you do."
+     }
+    ]
+   }
+  ]
+ },
+ "634": {
+  "slides": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "p6",
+   "p7",
+   "p8",
+   "p9",
+   "p10",
+   "p11",
+   "p12",
+   "p13",
+   "p14",
+   "p15",
+   "p16",
+   "p17",
+   "p18",
+   "p19",
+   "p20",
+   "p21",
+   "p22",
+   "p23",
+   "p24",
+   "p25"
+  ],
+  "links": {},
+  "sets": [
+   {
+    "slide": "p11",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "On Friday, Petra tells you that she's nervous about her piano concert on Sunday. You see her on Monday. Which question shows best that you listened on Friday?",
+      "choices": [
+       {
+        "text": "\"How was your weekend?\"",
+        "why": "It's a friendly question, but you could ask anyone that. Use something that Petra told you."
+       },
+       {
+        "text": "\"How was your piano concert?\"",
+        "right": true
+       },
+       {
+        "text": "\"Are you often nervous?\"",
+        "why": "You remembered one word, but not what made her nervous."
+       },
+       {
+        "text": "\"Did you do the homework?\"",
+        "why": "That's about school. Think about what Petra told you on Friday."
+       }
+      ],
+      "why": "You remembered what was important to her and asked about it later. That's part of being a good listener."
+     },
+     {
+      "kind": "one",
+      "ask": "At art club, a girl you don't know is painting a big blue whale. You want to start a conversation. Which sentence helps her talk the most?",
+      "choices": [
+       {
+        "text": "\"Hi! Do you like to paint?\"",
+        "why": "She can answer with one word. And you can already see that she paints."
+       },
+       {
+        "text": "\"Hi! That's a really nice whale.\"",
+        "why": "That's kind, but she may just say \"thanks.\" It doesn't ask her anything."
+       },
+       {
+        "text": "\"Hi! How did you get the idea for the whale?\"",
+        "right": true
+       },
+       {
+        "text": "\"Hi! I'm good at painting animals too.\"",
+        "why": "That's about you. Ask about her or about what she is doing."
+       }
+      ],
+      "why": "It starts with \"how,\" so she can say more than one word. It's also about something you can see, her whale."
+     },
+     {
+      "kind": "one",
+      "ask": "Emeka says, \"I helped my uncle fix an old car this weekend.\" You say, \"Cool! I went to the beach,\" and you talk about it for five minutes. Emeka stops talking. What should you do next time?",
+      "choices": [
+       {
+        "text": "Tell a shorter story about the beach",
+        "why": "Shorter is better, but it's still about you. What did Emeka want to talk about?"
+       },
+       {
+        "text": "Say \"Cool!\" in a more excited voice",
+        "why": "It shows that you heard him. But then you still change the topic."
+       },
+       {
+        "text": "Tell him about your own uncle",
+        "why": "It's closer to his topic, but it's still about you."
+       },
+       {
+        "text": "Ask him what was wrong with the car",
+        "right": true
+       }
+      ],
+      "why": "That's a follow-up question. It shows that you listened, and Emeka can tell you more about his weekend."
+     }
+    ]
+   },
+   {
+    "slide": "p14",
+    "questions": [
+     {
+      "kind": "order",
+      "ask": "Three classmates are talking about a game that you play too. You want to join them. Put the steps in order.",
+      "choices": [
+       {
+        "text": "Say something about the same game",
+        "place": 3
+       },
+       {
+        "text": "Stand near them and listen",
+        "place": 1
+       },
+       {
+        "text": "See if they turn to you after you speak",
+        "place": 4
+       },
+       {
+        "text": "Wait until there is a pause",
+        "place": 2
+       }
+      ],
+      "hint": "Learn what they are talking about before you speak. You can only see how they react after you say something.",
+      "why": "You listened first, so you knew the topic, and you didn't interrupt. If they turn to you, stay and talk. If they don't, that's okay. You can try another group."
+     },
+     {
+      "kind": "one",
+      "ask": "Two classmates you don't know well sit close together in a corner and talk very quietly. One of them looks sad. You want to sit with them and talk about your day. What should you do?",
+      "choices": [
+       {
+        "text": "Give them space now and talk to them later",
+        "right": true
+       },
+       {
+        "text": "Wait for a pause, then tell them about your day",
+        "why": "Waiting for a pause is often a good idea. But look at the cues. What kind of talk is this?"
+       },
+       {
+        "text": "Sit down quietly and listen to them",
+        "why": "When people talk this quietly, they may not want anyone to hear them. Listening first is for an open group."
+       },
+       {
+        "text": "Tell them a joke to make the sad one smile",
+        "why": "You want to help, but you don't know what is wrong. A joke could hurt right now."
+       }
+      ],
+      "why": "They sit close, they talk quietly, and one looks sad. These cues show a private talk, so you let them finish."
+     },
+     {
+      "kind": "one",
+      "ask": "Desta is new, and you invite her to your lunch table. Your friends talk about last year's class trip. Desta wasn't there, so she only listens. What gives her a turn to talk?",
+      "choices": [
+       {
+        "text": "Telling her the whole story of the trip",
+        "why": "It's friendly, but then you talk and she still only listens."
+       },
+       {
+        "text": "Telling your friends to be nicer to her",
+        "why": "The story doesn't say that they are mean. They chose a topic that she can't talk about."
+       },
+       {
+        "text": "Asking her about trips with her old class",
+        "right": true
+       },
+       {
+        "text": "Leaving her alone, so she isn't embarrassed",
+        "why": "She may feel more alone this way. An invitation is only the start."
+       }
+      ],
+      "why": "It's the same topic, but now Desta has something to say. After you invite someone, a question helps them join in."
+     }
+    ]
+   },
+   {
+    "slide": "p21",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Nobody is a perfect friend. But which of these is a red flag?",
+      "choices": [
+       {
+        "text": "Milan forgot your birthday once and said sorry",
+        "why": "It happened one time, and he said sorry. A red flag is something that keeps happening."
+       },
+       {
+        "text": "Carmen didn't want to lend you her jacket",
+        "why": "It's her jacket, and she can say no. You can say no to her too."
+       },
+       {
+        "text": "Ting joined a chess club, and you don't like chess",
+        "why": "It can feel a little sad, but friends can like different things. You can still do other things together."
+       },
+       {
+        "text": "Oscar often tells you who you can talk to",
+        "right": true
+       }
+      ],
+      "why": "Telling you who your friends can be is controlling, and Oscar does it often. That's different from one bad day."
+     },
+     {
+      "kind": "one",
+      "ask": "You and Salma want different songs for your dance show. You argue about it. Which ending shows a healthy friendship?",
+      "choices": [
+       {
+        "text": "You both explain why, and then you agree on one song",
+        "right": true
+       },
+       {
+        "text": "You agree to her song, because you're scared to say no",
+        "why": "Feeling scared to say no is a sign that something isn't healthy. A friend accepts your no."
+       },
+       {
+        "text": "Salma decides, because she always decides",
+        "why": "One person always gets what she wants here. What about your ideas?"
+       },
+       {
+        "text": "You don't say what you want, so nobody is upset",
+        "why": "There's no more arguing, but Salma never hears what you wanted."
+       }
+      ],
+      "why": "You both feel heard, and you find an answer together. Friends can argue and still be friends after."
+     },
+     {
+      "kind": "one",
+      "ask": "Your old friend Erik is on the swim team now and eats lunch with his team. He still smiles and says hi to you. You miss him. What should you do?",
+      "choices": [
+       {
+        "text": "Tell him to choose between you and the team",
+        "why": "People can have new friends and old friends. Erik doesn't have to lose one of them."
+       },
+       {
+        "text": "Ask him to do something with you on Saturday",
+        "right": true
+       },
+       {
+        "text": "Stop saying hi, so he sees that you are sad",
+        "why": "Erik may think that you don't like him anymore. He can't guess what you feel."
+       },
+       {
+        "text": "Join the swim team, even if you don't like it",
+        "why": "You don't have to do something you don't like to keep a friend."
+       }
+      ],
+      "why": "Erik has new friends, and he is still friendly to you. Friendships change, and that's normal. If it feels very lonely, talk to an adult you trust."
+     }
+    ]
+   }
+  ]
+ },
+ "658": {
+  "slides": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "p6",
+   "p7",
+   "p8",
+   "p9",
+   "p10",
+   "p11",
+   "p12",
+   "p13",
+   "p14",
+   "p15",
+   "p16",
+   "p17",
+   "p18",
+   "p19",
+   "p20",
+   "p21",
+   "p22",
+   "p23",
+   "p24"
+  ],
+  "links": {
+   "p21": {
+    "text": "Watch the Video",
+    "url": "https://www.youtube.com/watch?v=3K6fH4ZtqFU"
+   }
+  },
+  "sets": [
+   {
+    "slide": "p12",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "On the bus, everyone in your group starts to draw on the seats. Nobody asks you to do it, but you feel that you should. You don't think it's right. What should you do?",
+      "choices": [
+       {
+        "text": "Draw something very small, so that you fit in",
+        "why": "Small or big, you would still do something that you don't think is right."
+       },
+       {
+        "text": "Wait until someone asks you, and then draw",
+        "why": "You don't want to do it. That doesn't change when someone asks you."
+       },
+       {
+        "text": "Don't draw. You don't have to explain why",
+        "right": true
+       },
+       {
+        "text": "Ask your friends if you should draw too",
+        "why": "They are all drawing, so you can guess their answer. What do you think is right?"
+       }
+      ],
+      "why": "Nobody said anything, but you still felt pressure. You can simply not do it. It's your choice, even when friends are watching."
+     },
+     {
+      "kind": "one",
+      "ask": "Your friends have the answers to tomorrow's test. You say, \"No, I don't want to cheat.\" You still want to help your friends, but not with cheating. What could you say next?",
+      "choices": [
+       {
+        "text": "\"Let's study together after school today.\"",
+        "right": true
+       },
+       {
+        "text": "\"I'll only look at two or three answers.\"",
+        "why": "Two or three answers are still cheating."
+       },
+       {
+        "text": "\"You use them, and I'll watch for the teacher.\"",
+        "why": "You don't look at the answers, but you help other people cheat."
+       },
+       {
+        "text": "\"Let's ask someone if the answers are right.\"",
+        "why": "Then you are still working with the answers, and that's cheating too."
+       }
+      ],
+      "why": "Step 3 of the Say-No Plan is to suggest something else. You help your friends, and you still don't cheat."
+     },
+     {
+      "kind": "one",
+      "ask": "Lamar hurt his knee, but he wants to play in today's game. He asks Ayo to lie and tell the coach, \"Lamar is okay.\" Ayo says no, but Lamar still plans to play. What should Ayo do now?",
+      "choices": [
+       {
+        "text": "Say nothing, because he already said no",
+        "why": "Ayo didn't lie, and that's good. But Lamar could still hurt his knee more."
+       },
+       {
+        "text": "Play too, and help Lamar if his knee hurts",
+        "why": "Ayo wants to be a good friend. But then the help comes after Lamar is in pain."
+       },
+       {
+        "text": "Tell Lamar to run slowly in the game",
+        "why": "That's a kind idea, but nobody knows yet if the knee is okay for a game."
+       },
+       {
+        "text": "Tell the coach or another trusted adult",
+        "right": true
+       }
+      ],
+      "why": "Lamar could hurt his knee more, and Ayo can't fix that alone. Telling an adult isn't mean. It's a way to take care of a friend."
+     }
+    ]
+   },
+   {
+    "slide": "p14",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "You have a funny photo of your class. Rania's eyes are closed in it. You think, \"I would be okay with a photo like that of me.\" Which question do you still need to ask before you post it?",
+      "choices": [
+       {
+        "text": "Is the photo funny enough to post?",
+        "why": "Something funny for you may not be funny for the person in the photo."
+       },
+       {
+        "text": "Will your friends like the post?",
+        "why": "Likes come after you post. Think about who is in the photo."
+       },
+       {
+        "text": "Is Rania okay with you posting it?",
+        "right": true
+       },
+       {
+        "text": "Has Rania posted photos of you before?",
+        "why": "That doesn't tell you what she wants for this photo."
+       }
+      ],
+      "why": "You would be okay with it, but Rania may feel different. Ask before you post a photo of someone."
+     },
+     {
+      "kind": "one",
+      "ask": "You are angry with your coach. You want to send a friend a mean message about the coach and delete it after one minute. Why isn't this plan safe?",
+      "choices": [
+       {
+        "text": "Your friend may not read it in one minute",
+        "why": "Maybe, but that doesn't make it unsafe. What could your friend do with the message in one minute?"
+       },
+       {
+        "text": "Someone could take a screenshot in that minute",
+        "right": true
+       },
+       {
+        "text": "Your friend may be angry with the coach too",
+        "why": "That doesn't change how safe it is. Where could the message go in one minute?"
+       },
+       {
+        "text": "Your coach may not use the same app",
+        "why": "The coach doesn't need the app to see it. How could the message still get to the coach?"
+       }
+      ],
+      "why": "You can delete a message, but you can't delete someone else's screenshot. Before you send it, ask yourself if you would say it to the coach."
+     },
+     {
+      "kind": "all",
+      "ask": "Minh told you in private that he is moving to another city. You want to write in the class chat. First, you ask yourself the three questions from the lesson. Which two messages are okay to send?",
+      "choices": [
+       {
+        "text": "\"I'm so sad that Minh is moving away!\"",
+        "why": "It's kind, but Minh told you this in private. Is it yours to share?"
+       },
+       {
+        "text": "\"Does anyone want to study on Thursday?\"",
+        "right": true
+       },
+       {
+        "text": "\"Paola's talk today was so boring.\"",
+        "why": "Would you say that to Paola? Would you be okay if she got a screenshot of it?"
+       },
+       {
+        "text": "\"Our group needs one more person.\"",
+        "right": true
+       }
+      ],
+      "why": "You could say both of them to anyone, a screenshot would be no problem, and they don't share anyone's private news."
+     }
+    ]
+   },
+   {
+    "slide": "p20",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "You find a page online that makes fun of your classmate Suki. There are new posts every day. You want to help. What should you do?",
+      "choices": [
+       {
+        "text": "Save a picture of the page to show a trusted adult",
+        "right": true
+       },
+       {
+        "text": "Share the page, so everyone sees how mean it is",
+        "why": "You want to help, but then more people see the posts that hurt Suki."
+       },
+       {
+        "text": "Write an angry comment under every post",
+        "why": "Angry comments often bring more mean posts, and the page is still there."
+       },
+       {
+        "text": "Tell Suki not to look at the page",
+        "why": "Suki may still hear about it at school, and there are new posts every day."
+       }
+      ],
+      "why": "It keeps happening, and it hurts Suki. The picture shows the adult what happened, and then you don't have to handle it alone."
+     },
+     {
+      "kind": "one",
+      "ask": "An older student takes Joon's lunch money every Monday. Joon tells you and says, \"Please don't tell anyone.\" You want to be a good friend. What should you do?",
+      "choices": [
+       {
+        "text": "Keep it secret, because Joon asked you to",
+        "why": "You want to be a good friend. But when someone is being hurt, don't keep it secret, even if they ask you to."
+       },
+       {
+        "text": "Share your lunch with Joon every Monday",
+        "why": "That's kind, and Joon will eat. But the older student will still take the money."
+       },
+       {
+        "text": "Go to the older student and say, \"Stop it\"",
+        "why": "That's brave, but you could get hurt too. You don't have to handle this alone."
+       },
+       {
+        "text": "Tell a trusted adult, and tell Joon why",
+        "right": true
+       }
+      ],
+      "why": "Joon isn't safe, and it happens every week. This is telling, not tattling, because you want to get help for Joon."
+     },
+     {
+      "kind": "one",
+      "ask": "Every night, people in a group chat write mean things about Kiri. She told a teacher, and the teacher said, \"Just don't read it.\" The messages haven't stopped. What should Kiri do?",
+      "choices": [
+       {
+        "text": "Stop talking about it, because an adult decided",
+        "why": "One adult gave one answer. The messages haven't stopped, so Kiri still needs help."
+       },
+       {
+        "text": "Tell another adult she trusts, like the counselor",
+        "right": true
+       },
+       {
+        "text": "Wait, and tell someone only if it gets worse",
+        "why": "It's already happening every night. She doesn't have to wait until it's worse."
+       },
+       {
+        "text": "Write mean things back, so they know how it feels",
+        "why": "Then there are even more mean messages, and Kiri still has no help."
+       }
+      ],
+      "why": "The first answer didn't help, so she tells someone else. That isn't rude. Keep telling until someone listens. None of this is Kiri's fault."
+     }
+    ]
+   }
+  ]
+ },
+ "715": {
+  "slides": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "p6",
+   "p7",
+   "p8",
+   "p9",
+   "p10",
+   "p11",
+   "p12",
+   "p13",
+   "p14",
+   "p15",
+   "p16",
+   "p17",
+   "p18",
+   "p19"
+  ],
+  "links": {},
+  "sets": [
+   {
+    "slide": "p6",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "You tell Hiro a long story about your trip. He gives short answers and looks at the door. Which tool from your toolbox helps you most right now?",
+      "choices": [
+       {
+        "text": "Conversation starter: ask him one more question",
+        "why": "Questions are great when someone wants to talk. First, look at what Hiro is showing you."
+       },
+       {
+        "text": "Social cues: he may need to go, so stop your story",
+        "right": true
+       },
+       {
+        "text": "Boundary statement: tell him that you feel hurt",
+        "why": "Hiro may not want to hurt you. First, try to see what he needs."
+       },
+       {
+        "text": "Say-No Plan: say no clearly, then leave",
+        "why": "Nobody is pushing you to do something, so you don't need to say no."
+       }
+      ],
+      "why": "Short answers and a look at the door are cues. Hiro may need to go, so you can finish your story another time."
+     },
+     {
+      "kind": "all",
+      "ask": "At a party, your friend Alma starts to film you while you dance. She doesn't know that you don't like it. Which two answers fit this situation?",
+      "choices": [
+       {
+        "text": "Boundary statement: \"When I'm filmed, I feel shy. I need you to stop.\"",
+        "right": true
+       },
+       {
+        "text": "Block, report, tell: block her number and report her",
+        "why": "That's for someone who keeps hurting you online. Alma doesn't know yet that you don't like it."
+       },
+       {
+        "text": "Kind No: \"No, please don't film me. Want to dance with me?\"",
+        "right": true
+       },
+       {
+        "text": "Open gate: \"It's fine, you can film me if you want.\"",
+        "why": "It sounds easy, but it isn't fine for you. Alma will think that you like it."
+       }
+      ],
+      "why": "Both tell Alma clearly and kindly what you want. She's a friend who doesn't know yet, so you can start with words."
+     },
+     {
+      "kind": "one",
+      "ask": "Viktor wants you to do his homework. You have said no kindly three times. Now he says, \"Do it, or I'll tell everyone your secret.\" What fits best now?",
+      "choices": [
+       {
+        "text": "Kind No: offer to do half of his homework",
+        "why": "Half is still doing it for him. And now there is a threat, not only a question."
+       },
+       {
+        "text": "Boundary statement: explain again how you feel",
+        "why": "You told him three times, so he knows what you want. Now there is a threat too."
+       },
+       {
+        "text": "Say-No Plan: leave and tell a trusted adult",
+        "right": true
+       },
+       {
+        "text": "Ask first: ask him to please keep your secret",
+        "why": "Then he learns that the threat works, and he can use it again."
+       }
+      ],
+      "why": "You said no clearly, and now there is a threat. That's not okay, and it's not your fault. You can tell an adult about the threat, even if you don't want to say what the secret is."
+     }
+    ]
+   },
+   {
+    "slide": "p10",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Your friend asks, \"How did you know that Nikhil was upset?\" Which answer explains it best?",
+      "choices": [
+       {
+        "text": "\"He just looked a little upset to me.\"",
+        "why": "That may be true, but it doesn't say what you saw."
+       },
+       {
+        "text": "\"He is often upset on Mondays.\"",
+        "why": "That's about other days. What did you see or hear today?"
+       },
+       {
+        "text": "\"I always know how my friends feel.\"",
+        "why": "Your friend can't learn anything from that. What did you see or hear?"
+       },
+       {
+        "text": "\"He looked down, and his voice was quiet.\"",
+        "right": true
+       }
+      ],
+      "why": "It names two cues, one from his face and one from his voice. Now your friend knows what you noticed."
+     },
+     {
+      "kind": "one",
+      "ask": "Dina shouted at Felix during a game. Her first idea is to say, \"Sorry about everything.\" Which sentence is the best apology?",
+      "choices": [
+       {
+        "text": "\"I'm sorry I shouted. Next time I'll stay calm.\"",
+        "right": true
+       },
+       {
+        "text": "\"I'm so, so sorry! I feel terrible about it.\"",
+        "why": "It's a big sorry, but it's about how Dina feels. It doesn't say what she did."
+       },
+       {
+        "text": "\"I'm sorry if I did something wrong.\"",
+        "why": "\"If\" sounds like she doesn't know what she did. Felix knows."
+       },
+       {
+        "text": "\"I'm sorry I shouted, but we were losing.\"",
+        "why": "The start is good, but then the \"but\" turns it into an excuse."
+       }
+      ],
+      "why": "It says exactly what she did and what she will change. Felix doesn't have to guess what \"everything\" means."
+     },
+     {
+      "kind": "one",
+      "ask": "Your brother comes into your room without knocking. Your first idea is to say, \"Don't come into my room!\" But it sounds harsh. Which sentence says clearly and kindly what you need?",
+      "choices": [
+       {
+        "text": "\"When you come in like that, you make me so angry!\"",
+        "why": "It sounds like blame, and it doesn't say what you need."
+       },
+       {
+        "text": "\"When you don't knock, I feel annoyed. I need you to knock.\"",
+        "right": true
+       },
+       {
+        "text": "\"I feel like you never think about me. I need you to be nicer.\"",
+        "why": "\"Nicer\" can mean many things. Your brother still doesn't know what to do at your door."
+       },
+       {
+        "text": "\"It's okay, you can come in when you want. I don't mind.\"",
+        "why": "It sounds kind, but you do mind. So nothing will change."
+       }
+      ],
+      "why": "It says what happened, how you feel and what you need. Your brother knows exactly what to do next time."
+     }
+    ]
+   },
+   {
+    "slide": "p14",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Tevin writes, \"I will use the Kind No in my life.\" His teacher asks him to name one real place. Which ending is best?",
+      "choices": [
+       {
+        "text": "\"...with people who ask me for things.\"",
+        "why": "That can be anyone, anywhere. Where will Tevin be?"
+       },
+       {
+        "text": "\"...every day, because it's important.\"",
+        "why": "\"Every day\" says how often. It doesn't say where."
+       },
+       {
+        "text": "\"...at home, when my cousins want my tablet.\"",
+        "right": true
+       },
+       {
+        "text": "\"...everywhere I go, not only at school.\"",
+        "why": "\"Everywhere\" is too big. One place is easier to remember."
+       }
+      ],
+      "why": "It says where he will be, who will be there and what they will ask. Tevin will know when to use his skill."
+     },
+     {
+      "kind": "one",
+      "ask": "Hassan writes, \"The most important skill I learned is reading cues. I will use it at basketball practice.\" What is still missing from his reflection?",
+      "choices": [
+       {
+        "text": "One skill that he learned",
+        "why": "He names one: reading cues."
+       },
+       {
+        "text": "One real place to use it",
+        "why": "He names one: basketball practice."
+       },
+       {
+        "text": "More skills from other weeks",
+        "why": "One skill is enough for this. Look at what he says about that skill."
+       },
+       {
+        "text": "Why this skill matters to him",
+        "right": true
+       }
+      ],
+      "why": "Hassan has a skill and a place. He could add, \"because my teammates don't always say when they're tired.\""
+     },
+     {
+      "kind": "one",
+      "ask": "You want to be more friendly to new people at your swimming club. Which plan will help you most this week?",
+      "choices": [
+       {
+        "text": "\"On Tuesday, I'll ask the new girl how she started to swim.\"",
+        "right": true
+       },
+       {
+        "text": "\"This week, I'll try to talk to more people at the club.\"",
+        "why": "It's a good wish, but it doesn't say who, when or what you will say."
+       },
+       {
+        "text": "\"From now on, I'll use everything that I learned here.\"",
+        "why": "That's a lot at once. It's easier to start with one skill."
+       },
+       {
+        "text": "\"I'll be a much better teammate than I was last year.\"",
+        "why": "What would people see you do? The plan doesn't say it yet."
+       }
+      ],
+      "why": "It has one skill, one place and one day. When Tuesday comes, you know exactly what to do."
+     }
+    ]
+   }
+  ]
+ }
+}

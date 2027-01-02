@@ -1,0 +1,1546 @@
+{
+ "816": {
+  "slides": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "p6",
+   "p7",
+   "p8",
+   "p9",
+   "p10",
+   "p11",
+   "p12",
+   "p13",
+   "p14",
+   "p15",
+   "p16",
+   "p17",
+   "p18",
+   "p19",
+   "p20",
+   "p21",
+   "p22",
+   "p23",
+   "p24",
+   "p25",
+   "p26",
+   "p27"
+  ],
+  "links": {
+   "p24": {
+    "text": "Watch the Video",
+    "url": "https://www.youtube.com/watch?v=Zl4fmEoyyw4"
+   }
+  },
+  "sets": [
+   {
+    "slide": "p12",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Last Friday your team sold 40 smoothies at $5 each. This Friday the price is $3. The smoothies, the place and the weather are the same. How many smoothies will people want to buy?",
+      "choices": [
+       {
+        "text": "Fewer than 40, because the team earns less",
+        "why": "Earning less matters to your team. Think about the people who buy."
+       },
+       {
+        "text": "About 40, because the smoothies are the same",
+        "why": "The smoothies are the same, but the price isn't. Look at what changed for the buyers."
+       },
+       {
+        "text": "More than 40, because each one costs less",
+        "right": true
+       },
+       {
+        "text": "Fewer than 40, because a low price looks bad",
+        "why": "A few people may think that. But these are the same smoothies people bought last Friday."
+       }
+      ],
+      "why": "When the price goes down, people buy more. So your team should be ready to make more than 40."
+     },
+     {
+      "kind": "one",
+      "ask": "A school magazine pays students $1 for each drawing. One drawing takes about an hour, and only 3 students send one. The magazine wants many more students to draw for it. Which change will help the most?",
+      "choices": [
+       {
+        "text": "Pay $6 for each drawing",
+        "right": true
+       },
+       {
+        "text": "Pay 50 cents for each drawing",
+        "why": "The magazine would save money. But fewer students would work an hour for 50 cents."
+       },
+       {
+        "text": "Give students two more days to finish",
+        "why": "More days are nice, but students would still get only $1 for an hour of work."
+       },
+       {
+        "text": "Ask for bigger drawings for the same $1",
+        "why": "Bigger drawings take more time. Students would do more work for the same money."
+       }
+      ],
+      "why": "The students are the sellers here. When the price goes up, more of them want to make and sell a drawing."
+     },
+     {
+      "kind": "one",
+      "ask": "A small shop at the beach sells cups of fruit for $5 each. Today the shop made 50 cups, but people bought only 20. The other 30 went in the trash. What should the shop try tomorrow?",
+      "choices": [
+       {
+        "text": "Raise the price and make more cups",
+        "why": "At a higher price, fewer people buy. Even more cups would go in the trash."
+       },
+       {
+        "text": "Keep the price and make more cups",
+        "why": "At $5, people bought only 20 cups. Making more doesn't bring more buyers."
+       },
+       {
+        "text": "Raise the price and make the same number",
+        "why": "Each cup would earn more, but even fewer people would buy one."
+       },
+       {
+        "text": "Lower the price and make fewer cups",
+        "right": true
+       }
+      ],
+      "why": "At a lower price, more people buy. With fewer cups made, fewer are left. When buyers want exactly as many cups as the shop makes, that's the market price."
+     }
+    ]
+   },
+   {
+    "slide": "p19",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Your old winter coat is too small now, and your family wants to sell it online. Winters are cold where you live. When can you most likely get the highest price for it?",
+      "choices": [
+       {
+        "text": "In summer, when few people are selling coats",
+        "why": "Few people sell coats in summer. But think about how many people want to buy one."
+       },
+       {
+        "text": "At the start of winter, when it gets cold",
+        "right": true
+       },
+       {
+        "text": "At the end of winter, when stores have sales",
+        "why": "Stores have sales then because fewer people still want a coat."
+       },
+       {
+        "text": "Any time, because the coat stays the same",
+        "why": "The coat stays the same. The number of people who want one changes during the year."
+       }
+      ],
+      "why": "Many people need a coat when it gets cold, so demand goes up. More demand often means a higher price."
+     },
+     {
+      "kind": "one",
+      "ask": "A small bakery sells bagels for $1 each. They are all gone by 7:30 every morning. After that, many more people come to buy one. The bakery can't make any more. What does this most likely tell you?",
+      "choices": [
+       {
+        "text": "The price may be too low",
+        "right": true
+       },
+       {
+        "text": "The price may be too high",
+        "why": "If the price were too high, some bagels would still be there at the end of the day."
+       },
+       {
+        "text": "Too few people know about the bagels",
+        "why": "Many people come for a bagel, even after 7:30. So people do know about the bagels."
+       },
+       {
+        "text": "The bakery makes too many bagels",
+        "why": "The bagels are gone by 7:30, and people still want more."
+       }
+      ],
+      "why": "At $1, people want more bagels than the bakery has. That's a shortage, and prices often go up in a shortage."
+     },
+     {
+      "kind": "all",
+      "ask": "Tomatoes cost more than last month in every store in your town. Which two of these could be the reason?",
+      "choices": [
+       {
+        "text": "Bugs ate half the tomatoes on the farms near you",
+        "right": true
+       },
+       {
+        "text": "A new machine helps farms grow more tomatoes",
+        "why": "With the machine, there are more tomatoes to sell. Think about what more supply does to a price."
+       },
+       {
+        "text": "A popular video makes many people cook tomato pasta",
+        "right": true
+       },
+       {
+        "text": "Many people in town now grow their own tomatoes",
+        "why": "People with their own tomatoes buy fewer at the store. That doesn't make the price go up."
+       }
+      ],
+      "why": "Fewer tomatoes on the farms means less supply. More people who cook with them means more demand. Both can make the price go up."
+     }
+    ]
+   },
+   {
+    "slide": "p23",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Your family wants no phones at dinner. A positive incentive is a reward that makes people want to do something. Which idea is a positive incentive?",
+      "choices": [
+       {
+        "text": "Anyone who uses a phone at dinner washes the dishes",
+        "why": "That's a cost for using a phone. It may work, but it isn't a reward."
+       },
+       {
+        "text": "Put a sign near the table that says \"No phones\"",
+        "why": "A sign tells people the rule. Nobody gets a reward for following it."
+       },
+       {
+        "text": "Talk about why phones are a problem at dinner",
+        "why": "Talking can help, but it doesn't give anyone a reward."
+       },
+       {
+        "text": "After five dinners with no phones, everyone gets ice cream",
+        "right": true
+       }
+      ],
+      "why": "The ice cream is a reward for dinners with no phones. People get something good, so they want to do it."
+     },
+     {
+      "kind": "one",
+      "ask": "You draw people's pets for $15, and each drawing takes you two weeks. Now another artist draws pets for $10, and the drawings are as good as yours. You can't lower your price. Which change gives people a good reason to choose you?",
+      "choices": [
+       {
+        "text": "Raise your price to $20",
+        "why": "The other artist is just as good and asks for only $10. At $20, people would have even less reason to choose you."
+       },
+       {
+        "text": "Draw only dogs, no other pets",
+        "why": "People with a cat or a bird would have to go to the other artist."
+       },
+       {
+        "text": "Finish each drawing in two days",
+        "right": true
+       },
+       {
+        "text": "Tell people that you started first",
+        "why": "That doesn't change what buyers get from you."
+       }
+      ],
+      "why": "Your price is higher, but people get their drawing much sooner. Sellers can compete by being better, not only by being cheaper."
+     },
+     {
+      "kind": "one",
+      "ask": "A teacher gives one point for every book a student finishes. Now most students choose very short books to get more points. The teacher wants them to read longer books too. What should the teacher change?",
+      "choices": [
+       {
+        "text": "Give two points for every book",
+        "why": "Very short books would still be the fastest way to get points."
+       },
+       {
+        "text": "Give one point for every 20 pages",
+        "right": true
+       },
+       {
+        "text": "Show everyone's points on the wall",
+        "why": "Students may try to get even more points. Very short books would still be the fastest way."
+       },
+       {
+        "text": "Give the points at the end of the month",
+        "why": "Students would get the points later, but they would earn them in the same way."
+       }
+      ],
+      "why": "Now a long book earns more points than a short one. An incentive changes what people do, so choose carefully what you reward."
+     }
+    ]
+   }
+  ]
+ },
+ "867": {
+  "slides": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "p6",
+   "p7",
+   "p8",
+   "p9",
+   "p10",
+   "p11",
+   "p12",
+   "p13",
+   "p14",
+   "p15",
+   "p16",
+   "p17",
+   "p18",
+   "p19",
+   "p20",
+   "p21",
+   "p22",
+   "p23",
+   "p24",
+   "p25",
+   "p26",
+   "p27",
+   "p28"
+  ],
+  "links": {},
+  "sets": [
+   {
+    "slide": "p12",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Noor has a job for next summer. She will teach kids to swim at the town pool. The pool gives better pay to people with more skills. Noor has $60 to spend now. What should she spend it on to earn more?",
+      "choices": [
+       {
+        "text": "A new swimsuit and a bag",
+        "why": "They look nice, but they don't teach Noor anything new."
+       },
+       {
+        "text": "Flyers with her name on them",
+        "why": "Flyers can help people find a job, but Noor already has one. She wants better pay."
+       },
+       {
+        "text": "A first aid class",
+        "right": true
+       },
+       {
+        "text": "A ticket to a big swim race",
+        "why": "Watching a race is fun. But after it, Noor can't do anything new at the pool."
+       }
+      ],
+      "why": "In the class, Noor learns something new that is useful at a pool. Skills like this are human capital, and they can help her earn more."
+     },
+     {
+      "kind": "one",
+      "ask": "You need $80 every week for a summer class. Job A pays $12 an hour, and you work 10 hours a week. Job B pays $20 for each bike you sell, but some weeks nobody buys one. Which job should you choose?",
+      "choices": [
+       {
+        "text": "Job A, because you earn $120 every week",
+        "right": true
+       },
+       {
+        "text": "Job B, because $20 is more than $12",
+        "why": "One sale pays more than one hour. But some weeks there are no sales at all."
+       },
+       {
+        "text": "Job B, because you could sell 10 bikes in a week",
+        "why": "That would be a great week. But you also need $80 in the weeks when nobody buys."
+       },
+       {
+        "text": "Both are the same, because both pay for your work",
+        "why": "Both pay you, but not in the same way. Think about what you would get in a bad week."
+       }
+      ],
+      "why": "A wage pays you for every hour, so you know you will earn $120 before taxes. Pay for each sale can be higher, but it changes from week to week."
+     },
+     {
+      "kind": "one",
+      "ask": "You need running shoes. The workers in this store get a commission: 10% of what they sell. A worker tells you to buy the $90 pair, not the $40 pair. What should you remember?",
+      "choices": [
+       {
+        "text": "The worker earns the same with both pairs",
+        "why": "That would be true with pay by the hour. Look at how this store pays its workers."
+       },
+       {
+        "text": "The worker loses money if you buy the $40 pair",
+        "why": "The worker still earns something from a $40 sale. Find 10% of each price."
+       },
+       {
+        "text": "The $90 pair must be better for your feet",
+        "why": "It may be better. But a higher price alone doesn't show that, so ask what makes it better."
+       },
+       {
+        "text": "The worker earns more if you buy the $90 pair",
+        "right": true
+       }
+      ],
+      "why": "10% of $90 is $9, and 10% of $40 is only $4. The advice can still be good, but ask why that pair is right for you."
+     }
+    ]
+   },
+   {
+    "slide": "p17",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Your first paycheck says 10 hours at $15 an hour. You expect $150, but the paycheck is for only $128. What most likely happened?",
+      "choices": [
+       {
+        "text": "The boss paid you for fewer hours",
+        "why": "The paycheck shows all 10 hours. Look for another reason."
+       },
+       {
+        "text": "Taxes were taken out of your pay",
+        "right": true
+       },
+       {
+        "text": "Your pay for each hour went down",
+        "why": "The paycheck still says $15 an hour."
+       },
+       {
+        "text": "The bank kept some of the money",
+        "why": "The money was already missing on the paycheck, before it got to a bank."
+       }
+      ],
+      "why": "$150 is your gross pay. After taxes, your net pay is $128. This happens with most paychecks, so nobody made a mistake."
+     },
+     {
+      "kind": "all",
+      "ask": "Andrei sees that $30 of his pay went to taxes. He says, \"I get nothing for that money.\" Which two of these do taxes help pay for?",
+      "choices": [
+       {
+        "text": "The public library where he studies",
+        "right": true
+       },
+       {
+        "text": "The café where he buys lunch",
+        "why": "A café is a business. Its customers pay for it when they buy something."
+       },
+       {
+        "text": "The music app on his phone",
+        "why": "A company makes the app. It gets its money from the people who use it."
+       },
+       {
+        "text": "The traffic lights on his way to school",
+        "right": true
+       }
+      ],
+      "why": "Everyone shares the library and the traffic lights, so everyone helps pay for them with taxes. One person couldn't pay for them alone."
+     },
+     {
+      "kind": "one",
+      "ask": "Linh's pay is $100 a week before taxes and $80 after taxes. She saves every paycheck for a $400 laptop. How many weeks does she need?",
+      "choices": [
+       {
+        "text": "4 weeks",
+        "why": "That works only with $100 a week. But $100 is her pay before taxes."
+       },
+       {
+        "text": "3 weeks",
+        "why": "That counts $100 and $80 together. They are the same pay, before and after taxes."
+       },
+       {
+        "text": "5 weeks",
+        "right": true
+       },
+       {
+        "text": "20 weeks",
+        "why": "That uses only the $20 that goes to taxes. Look at the money Linh keeps."
+       }
+      ],
+      "why": "$400 ÷ $80 = 5. Her net pay is the money she really has, so she plans with $80, not $100."
+     }
+    ]
+   },
+   {
+    "slide": "p23",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Your friend makes bracelets. She says, \"People paid me $90 this month!\" You want to know if she made a profit. What should you ask her?",
+      "choices": [
+       {
+        "text": "How much did you spend on beads and string?",
+        "right": true
+       },
+       {
+        "text": "How many people follow you online?",
+        "why": "Followers can help her sell. They don't show how much of the $90 she keeps."
+       },
+       {
+        "text": "Which color did people buy the most?",
+        "why": "That helps her choose what to make next. It doesn't show how much of the $90 she keeps."
+       },
+       {
+        "text": "What will your price be next month?",
+        "why": "That's about next month. You want to know about this month's $90."
+       }
+      ],
+      "why": "$90 is her revenue. Profit is what is left after the costs, so you need to know what she spent."
+     },
+     {
+      "kind": "one",
+      "ask": "Your club wants to earn money for a trip. It has time for only one event. Which event leaves the most money for the trip?",
+      "choices": [
+       {
+        "text": "A concert that brings in $200 and costs $170",
+        "why": "It brings in the most money. But it costs $170, so only $30 is left."
+       },
+       {
+        "text": "A craft sale that brings in $70 and costs $20",
+        "why": "It costs the least, and $50 is left. Find out if another event leaves more."
+       },
+       {
+        "text": "A game night that brings in $120 and costs $80",
+        "why": "$120 minus $80 is $40. Find out if another event leaves more."
+       },
+       {
+        "text": "A car wash that brings in $90 and costs $30",
+        "right": true
+       }
+      ],
+      "why": "$90 minus $30 leaves $60. That's the biggest profit, even though the concert brings in more money."
+     },
+     {
+      "kind": "one",
+      "ask": "Imani wants to sell shirts for $15 each, but she doesn't know if people will buy them. A shop can print 100 shirts now for $400. Or it can print one shirt each time someone buys one, for $8. What is the least risky way to start?",
+      "choices": [
+       {
+        "text": "Print 100 shirts now, because each one costs only $4",
+        "why": "$4 is a low cost. But if nobody buys, Imani has already spent $400."
+       },
+       {
+        "text": "Print one shirt each time someone buys one, for $8",
+        "right": true
+       },
+       {
+        "text": "Print 100 shirts now, and sell them for $20 each",
+        "why": "A higher price doesn't help if people don't buy. The $400 is already spent."
+       },
+       {
+        "text": "Borrow $400 first, and then print 100 shirts",
+        "why": "If nobody buys, Imani still has to pay back the $400."
+       }
+      ],
+      "why": "Imani pays for a shirt only when someone buys one. She earns less on each shirt, but she can't lose $400."
+     }
+    ]
+   }
+  ]
+ },
+ "902": {
+  "slides": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "p6",
+   "p7",
+   "p8",
+   "p9",
+   "p10",
+   "p11",
+   "p12",
+   "p13",
+   "p14",
+   "p15",
+   "p16",
+   "p17",
+   "p18",
+   "p19",
+   "p20",
+   "p21",
+   "p22",
+   "p23",
+   "p24",
+   "p25",
+   "p26"
+  ],
+  "links": {
+   "p23": {
+    "text": "Watch the Video",
+    "url": "https://www.youtube.com/watch?v=jGCkQ24nSZ4"
+   }
+  },
+  "sets": [
+   {
+    "slide": "p13",
+    "questions": [
+     {
+      "kind": "all",
+      "ask": "It's the end of May, and you are writing your budget for June. Which two costs do you already know exactly?",
+      "choices": [
+       {
+        "text": "Your monthly bus pass",
+        "right": true
+       },
+       {
+        "text": "Snacks after practice",
+        "why": "Some weeks you buy more snacks than others. You can plan an amount, but you don't know it yet."
+       },
+       {
+        "text": "Days out with friends",
+        "why": "This cost depends on how often you go out and what you do."
+       },
+       {
+        "text": "Your monthly team fee",
+        "right": true
+       }
+      ],
+      "why": "The bus pass and the team fee cost the same every month. They're fixed expenses, so you can put them in your budget first."
+     },
+     {
+      "kind": "one",
+      "ask": "Tariq gets $60 every month. This month he spends all of it. Then he borrows $20 from his sister for a game, and he must pay her back next month. How much can he use for other things next month?",
+      "choices": [
+       {
+        "text": "$80",
+        "why": "This month he had $80 to use, with the $20 he borrowed. Next month is different."
+       },
+       {
+        "text": "$60",
+        "why": "He will get $60. But some of it has to go to his sister."
+       },
+       {
+        "text": "$40",
+        "right": true
+       },
+       {
+        "text": "$20",
+        "why": "$20 is what he has to pay his sister. Look at what is left after that."
+       }
+      ],
+      "why": "$60 minus $20 is $40. When you borrow for something you want, you have less money next month."
+     },
+     {
+      "kind": "one",
+      "ask": "Diego has $15 for fun this month. His friends want to eat out three times, and it costs $10 each time. He wants to see his friends, but he doesn't want to spend more than he planned. What should he do?",
+      "choices": [
+       {
+        "text": "Eat with them once, and meet them in the park another day",
+        "right": true
+       },
+       {
+        "text": "Go all three times, and take the rest from his savings",
+        "why": "He would see his friends, but he would spend $30. He planned only $15."
+       },
+       {
+        "text": "Stay home all three times, and keep the $15",
+        "why": "A budget doesn't mean saying no to everything. He has $15 for fun, so he can use it."
+       },
+       {
+        "text": "Go all three times, and borrow the rest from a friend",
+        "why": "Then he spends $30, and he has to pay some of it back next month."
+       }
+      ],
+      "why": "He sees his friends more than once and spends only $10. A budget helps you say yes to what matters most."
+     }
+    ]
+   },
+   {
+    "slide": "p17",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Aisha gets $40 on the first day of every month. She wants to save what is left at the end of the month, but nothing is ever left. What should she change?",
+      "choices": [
+       {
+        "text": "Wait until she gets more than $40 a month",
+        "why": "With more money, the same thing can happen. Look at when she saves."
+       },
+       {
+        "text": "Ask a friend to remind her on the last day",
+        "why": "By the last day, the money is already gone."
+       },
+       {
+        "text": "Write a list of all the things she wants",
+        "why": "A list can help her choose. But she could still spend all $40 before she saves."
+       },
+       {
+        "text": "Put $8 in savings on the first day",
+        "right": true
+       }
+      ],
+      "why": "She saves first and then spends what is left. That's called paying yourself first."
+     },
+     {
+      "kind": "one",
+      "ask": "You use three jars for your money: 20% Save, 70% Spend and 10% Share. In May you earn $50. In June you earn $100 and use the same percents. What happens in June?",
+      "choices": [
+       {
+        "text": "Only the Save jar gets more money",
+        "why": "Saving more sounds smart. But then the percents would change, and you keep them the same."
+       },
+       {
+        "text": "Each jar gets twice as much money",
+        "right": true
+       },
+       {
+        "text": "Each jar gets the same as in May",
+        "why": "The percents are the same, but 20% of $100 is not the same as 20% of $50."
+       },
+       {
+        "text": "All of the extra $50 goes in the Spend jar",
+        "why": "Then Spend would get more than 70%. You use the same percents in June."
+       }
+      ],
+      "why": "Save goes from $10 to $20, Spend from $35 to $70, and Share from $5 to $10. A plan with percents still works when you earn more."
+     },
+     {
+      "kind": "one",
+      "ask": "An emergency fund is only for real surprises, like a broken phone. Sofia has $35 in hers. Tickets for a show she likes cost $30 today and $40 next month. What should she do?",
+      "choices": [
+       {
+        "text": "Use the fund, because the tickets cost less today",
+        "why": "A low price can feel like a reason to hurry. But it isn't the kind of surprise the fund is for."
+       },
+       {
+        "text": "Use the fund now, and put the money back later",
+        "why": "Her phone could break before she puts the money back."
+       },
+       {
+        "text": "Don't use the fund, and save for a ticket",
+        "right": true
+       },
+       {
+        "text": "Use half of the fund, and borrow the rest",
+        "why": "Half of the fund would be gone, and Sofia would also owe money."
+       }
+      ],
+      "why": "The ticket will cost $10 more next month. But the show is something she wants, not a surprise. If she saves for it, the fund is still there when something breaks."
+     }
+    ]
+   },
+   {
+    "slide": "p22",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Hugo's only money is $15 a week from pet sitting. He writes, \"I'll save $90 for a skateboard by saving $30 a week for 3 weeks.\" What is the problem with his goal?",
+      "choices": [
+       {
+        "text": "It doesn't say what he wants to buy",
+        "why": "It does say that. Read his goal again and look for the thing he wants."
+       },
+       {
+        "text": "It doesn't say how much money he needs",
+        "why": "It does say that. Read his goal again and look for the full amount."
+       },
+       {
+        "text": "It doesn't say how long it will take",
+        "why": "It does say that. Look at the end of his goal."
+       },
+       {
+        "text": "He doesn't get enough to save $30 a week",
+        "right": true
+       }
+      ],
+      "why": "He gets only $15 a week, so he can't save $30. A SMART goal is achievable, which means you can really do it."
+     },
+     {
+      "kind": "one",
+      "ask": "Amina wants an $80 jacket, and she saves $10 a week. After 3 weeks she has $30. Then the store lowers the price to $60. How many more weeks does she need to save?",
+      "choices": [
+       {
+        "text": "3 more weeks",
+        "right": true
+       },
+       {
+        "text": "5 more weeks",
+        "why": "That was true for the old price, $80. Look at the new price."
+       },
+       {
+        "text": "6 more weeks",
+        "why": "That's the time for all $60. Amina already has some of it."
+       },
+       {
+        "text": "8 more weeks",
+        "why": "That was her plan at the start. Now the price is lower, and she already has some money."
+       }
+      ],
+      "why": "She needs $60 and has $30, so she still has to save $30. $30 ÷ $10 = 3 weeks."
+     },
+     {
+      "kind": "one",
+      "ask": "A class trip costs $70, and you have to pay in 10 weeks. The most you can save is $8 a week. Which plan works?",
+      "choices": [
+       {
+        "text": "Save $6 a week for 10 weeks",
+        "why": "You can do that in time, but you would have only $60."
+       },
+       {
+        "text": "Save $7 a week for 10 weeks",
+        "right": true
+       },
+       {
+        "text": "Save $5 a week for 14 weeks",
+        "why": "You would have $70, but 4 weeks too late."
+       },
+       {
+        "text": "Save $10 a week for 7 weeks",
+        "why": "You would have $70 in time. But $10 a week is more than you can save."
+       }
+      ],
+      "why": "$7 × 10 = $70. You have enough money, you have it in time, and $7 a week is an amount you can really save."
+     }
+    ]
+   }
+  ]
+ },
+ "939": {
+  "slides": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "p6",
+   "p7",
+   "p8",
+   "p9",
+   "p10",
+   "p11",
+   "p12",
+   "p13",
+   "p14",
+   "p15",
+   "p16",
+   "p17",
+   "p18",
+   "p19",
+   "p20",
+   "p21",
+   "p22",
+   "p23",
+   "p24",
+   "p25",
+   "p26",
+   "p27"
+  ],
+  "links": {},
+  "sets": [
+   {
+    "slide": "p16",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Mateo earns $80 at his weekend job. He needs $20 for food this week. The other $60 is for a laptop next year. Where should he put the money?",
+      "choices": [
+       {
+        "text": "All $80 in a checking account",
+        "why": "It's easy to spend from checking. But the laptop money would earn little or no interest there."
+       },
+       {
+        "text": "All $80 in a savings account",
+        "why": "The money could grow there. But he needs some of it for food this week."
+       },
+       {
+        "text": "$20 in savings and $60 in checking",
+        "why": "Look at which money he needs this week and which money can wait."
+       },
+       {
+        "text": "$20 in checking and $60 in savings",
+        "right": true
+       }
+      ],
+      "why": "Checking is for the food money, because he spends it soon. The laptop money can wait, so it can earn interest in savings."
+     },
+     {
+      "kind": "one",
+      "ask": "Your older brother buys $60 shoes with a credit card. The card charges 20% interest a year. When the bill comes, he pays back all $60 on time. How much do the shoes cost him?",
+      "choices": [
+       {
+        "text": "$72, because the card charges 20%",
+        "why": "That would be the cost if he waited a whole year. Look at when he pays the money back."
+       },
+       {
+        "text": "$60, because he pays it all back on time",
+        "right": true
+       },
+       {
+        "text": "$0, because the bank paid the store",
+        "why": "The bank paid first, but it only lent him the money. He has to pay the bank."
+       },
+       {
+        "text": "$120, because he pays the store and the bank",
+        "why": "The bank already paid the store. He pays only the bank."
+       }
+      ],
+      "why": "If you pay back everything on time, you pay no interest. So the shoes cost $60, the same as the price tag."
+     },
+     {
+      "kind": "one",
+      "ask": "Yara, 20, has $100 that she doesn't need right now. A savings account pays 5% interest a year. She also owes $100 on a credit card that charges 20% a year. What helps her money the most this year?",
+      "choices": [
+       {
+        "text": "Pay back the card, so it doesn't cost her $20",
+        "right": true
+       },
+       {
+        "text": "Put it in savings, because that earns her $5",
+        "why": "She would earn $5. But look at what the card costs her in the same year."
+       },
+       {
+        "text": "Put $50 in savings, and pay back $50",
+        "why": "She would still owe $50, and the card charges much more than savings pay."
+       },
+       {
+        "text": "Keep it at home, because that is safe",
+        "why": "At home it earns nothing, and the card still charges her interest."
+       }
+      ],
+      "why": "The card would cost her $20 in a year, and savings would pay her only $5. So paying back the card helps her more."
+     }
+    ]
+   },
+   {
+    "slide": "p21",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "You look at headphones online. A clock on the page says, \"The price goes up in 5 minutes!\" You look again the next two days. Each time, the clock starts again at 5 minutes, and the price is the same. What does this show?",
+      "choices": [
+       {
+        "text": "The headphones are almost sold out",
+        "why": "The clock is about time. It doesn't say how many headphones are left."
+       },
+       {
+        "text": "You must buy now, before the price goes up",
+        "why": "The page said that on the other days too. Look at what happened to the price."
+       },
+       {
+        "text": "The clock is there to make you hurry",
+        "right": true
+       },
+       {
+        "text": "You were lucky to see the same price again",
+        "why": "It wasn't luck. Look at what the clock does every day."
+       }
+      ],
+      "why": "The price never went up. A clock like this is a trick to make you buy before you think."
+     },
+     {
+      "kind": "one",
+      "ask": "One cup of yogurt costs $1. A box of 12 cups costs $9. You eat only 4 cups before the yogurt goes bad, and nobody else wants any. What should you buy?",
+      "choices": [
+       {
+        "text": "The box, because each cup costs only 75 cents",
+        "why": "Each cup costs less. But count how many cups you would throw away."
+       },
+       {
+        "text": "The box, because a bigger size is always cheaper",
+        "why": "Bigger isn't always cheaper. And here you would use only 4 of the 12 cups."
+       },
+       {
+        "text": "Two boxes, so you don't have to shop again soon",
+        "why": "Yogurt goes bad. You would throw away even more."
+       },
+       {
+        "text": "Four single cups, because you will eat them all",
+        "right": true
+       }
+      ],
+      "why": "You pay $4 and eat everything. The box has a lower unit price, but you would pay $9 and throw away 8 cups."
+     },
+     {
+      "kind": "all",
+      "ask": "An app is free for 7 days. After that, it costs $12 every month until you cancel. You need it only for a school project this week. Which two things should you and a parent check before you start?",
+      "choices": [
+       {
+        "text": "How you can cancel the app",
+        "right": true
+       },
+       {
+        "text": "How many people use the app",
+        "why": "Many people can use it, and you could still pay $12 every month."
+       },
+       {
+        "text": "The day you pay the first $12",
+        "right": true
+       },
+       {
+        "text": "Which famous people use the app",
+        "why": "A famous person doesn't tell you what the app will cost you."
+       }
+      ],
+      "why": "\"Free\" can still cost money later. If you know the day and how to cancel, you can stop before you pay."
+     }
+    ]
+   },
+   {
+    "slide": "p23",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "You get a text with a link. It says, \"We can't deliver your package. Pay $2 here today.\" You didn't order anything. What should you do?",
+      "choices": [
+       {
+        "text": "Pay it, because $2 isn't much money",
+        "why": "It isn't about the $2. A scammer can use your card number to take much more."
+       },
+       {
+        "text": "Open the link to see what the package is",
+        "why": "The link is the dangerous part. It can open a fake page that asks for your information."
+       },
+       {
+        "text": "Don't open the link, and show a parent the text",
+        "right": true
+       },
+       {
+        "text": "Answer the text and ask who sent it",
+        "why": "A scammer won't tell you the truth, and your answer shows that someone reads your texts."
+       }
+      ],
+      "why": "You ordered nothing, and the text wants money fast. Stop, don't click, and tell an adult you trust."
+     },
+     {
+      "kind": "all",
+      "ask": "Kofi, 16, gets a message about a job. He would watch videos online on Saturdays for $200 a day. First he has to pay $30 for training. Which two parts are red flags of a scam?",
+      "choices": [
+       {
+        "text": "It pays $200 a day for very easy work",
+        "right": true
+       },
+       {
+        "text": "The work is only on Saturdays",
+        "why": "Many real jobs are on Saturdays."
+       },
+       {
+        "text": "He can do the work online",
+        "why": "Many real jobs are online. Look for something a real company wouldn't ask for."
+       },
+       {
+        "text": "He has to pay before he starts",
+        "right": true
+       }
+      ],
+      "why": "$200 a day for watching videos is too good to be true. And a real job pays you. You don't pay to start."
+     },
+     {
+      "kind": "one",
+      "ask": "Your cousin typed her password on a page that looked real. Now she thinks it was a scam. She is afraid that people will laugh at her, so she tells nobody. What should she do first?",
+      "choices": [
+       {
+        "text": "Tell a parent now, and change the password together",
+        "right": true
+       },
+       {
+        "text": "Wait a week to see if something bad happens",
+        "why": "In a week, someone could already use her password. It's better to act quickly."
+       },
+       {
+        "text": "Close the page and try to forget about it",
+        "why": "Closing the page doesn't change her password. Someone could still use it."
+       },
+       {
+        "text": "Ask the people who made the page to delete her password",
+        "why": "People who make a fake page won't help her. They made it to get passwords."
+       }
+      ],
+      "why": "Scams trick many people, so nobody should laugh at her. A parent can help her, and a new password keeps her account safe."
+     }
+    ]
+   }
+  ]
+ },
+ "948": {
+  "slides": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "p6",
+   "p7",
+   "p8",
+   "p9",
+   "p10",
+   "p11",
+   "p12",
+   "p13",
+   "p14",
+   "p15",
+   "p16",
+   "p17",
+   "p18",
+   "p19",
+   "p20",
+   "p21"
+  ],
+  "links": {},
+  "sets": [
+   {
+    "slide": "p7",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Your family needs rice. A small bag and a big bag have different sizes and different prices. What should you compare to find the better deal?",
+      "choices": [
+       {
+        "text": "The prices of the two bags",
+        "why": "A small bag can have a lower price and still cost more for the same amount of rice."
+       },
+       {
+        "text": "The price for the same amount of rice",
+        "right": true
+       },
+       {
+        "text": "The sizes of the two bags",
+        "why": "That tells you how much rice you get. You also need to know what you pay for it."
+       },
+       {
+        "text": "The sale stickers on the two bags",
+        "why": "A bag on sale can still cost more than the other bag for the same amount of rice."
+       }
+      ],
+      "why": "That's the unit price, like the price of one ounce. With it, you can compare two bags of different sizes."
+     },
+     {
+      "kind": "order",
+      "ask": "You start a new job, and you want to save for a $240 bike. You want to know how many weeks it will take. Put the steps in order.",
+      "choices": [
+       {
+        "text": "Divide $240 by the amount you save each week",
+        "place": 4
+       },
+       {
+        "text": "Take away the taxes to find your net pay",
+        "place": 2
+       },
+       {
+        "text": "Multiply your hours in a week by your pay for one hour",
+        "place": 1
+       },
+       {
+        "text": "Choose how much of your net pay to save each week",
+        "place": 3
+       }
+      ],
+      "hint": "Each step uses the number from the step before. Start with the hours you work in a week.",
+      "why": "First you find your gross pay, then your net pay, then the amount you save. Only then can you find the number of weeks."
+     },
+     {
+      "kind": "one",
+      "ask": "Kenji works 10 hours a week. This Saturday he can earn $40 extra, or he can take a free class. After the class, he gets $2 more for every hour he works. Why could the class be the better choice?",
+      "choices": [
+       {
+        "text": "The class is free, so he gives up nothing",
+        "why": "He pays no money for the class. But think about what he can't earn on Saturday."
+       },
+       {
+        "text": "His pay goes up by $2 for the whole week",
+        "why": "It's $2 more for each hour. Think about how many hours he works in a week."
+       },
+       {
+        "text": "He gets the extra $40 and the higher pay too",
+        "why": "He can't work and take the class on the same Saturday."
+       },
+       {
+        "text": "In three weeks, his higher pay gives him $60 more",
+        "right": true
+       }
+      ],
+      "why": "$2 × 10 hours is $20 more every week, so $60 more in three weeks. That's already more than the $40 he gives up on Saturday."
+     }
+    ]
+   },
+   {
+    "slide": "p11",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Farah copies her old homework into her final project. Her teacher marked two of the answers \"Not yet.\" The project is due tomorrow. What should she do first?",
+      "choices": [
+       {
+        "text": "Choose nicer colors for the pages",
+        "why": "Nice pages are good, but the two answers would still need work."
+       },
+       {
+        "text": "Take the two answers out of the project",
+        "why": "Then a part of her project would be missing."
+       },
+       {
+        "text": "Fix the two answers that say \"Not yet\"",
+        "right": true
+       },
+       {
+        "text": "Hand it in now, because most of it is right",
+        "why": "Most of it is right. But there is still time today to make it better."
+       }
+      ],
+      "why": "\"Not yet\" shows her exactly where to work. When she fixes those two answers, the whole project gets better."
+     },
+     {
+      "kind": "one",
+      "ask": "Min-jun writes a plan: \"I'll sell 30 bookmarks to students at the library for $2 each. My profit will be $60.\" Paper and ink cost $15. What is wrong with the plan?",
+      "choices": [
+       {
+        "text": "He forgot to take away his costs",
+        "right": true
+       },
+       {
+        "text": "He doesn't say who will buy them",
+        "why": "He does say that. Look for the people and the place in his plan."
+       },
+       {
+        "text": "He doesn't say what the price is",
+        "why": "He does say that: $2 for each bookmark."
+       },
+       {
+        "text": "30 bookmarks for $2 each isn't $60",
+        "why": "30 × $2 is $60, so that number is right. Ask what the $60 really is."
+       }
+      ],
+      "why": "$60 is the revenue. After $15 for paper and ink, the profit is $45."
+     },
+     {
+      "kind": "one",
+      "ask": "Bilal writes, \"I'll save $150 for a guitar in 4 months.\" But the most he can save is $25 a month, and the guitar won't get cheaper. How should he fix his goal?",
+      "choices": [
+       {
+        "text": "Change 4 months to 5 months",
+        "why": "$25 × 5 is $125. He still wouldn't have enough for the guitar."
+       },
+       {
+        "text": "Change 4 months to 6 months",
+        "right": true
+       },
+       {
+        "text": "Take out the number of months",
+        "why": "Then the goal doesn't say when he will have the money. A SMART goal has a time."
+       },
+       {
+        "text": "Add the color of the guitar",
+        "why": "That makes the goal more exact. But after 4 months he still wouldn't have enough money."
+       }
+      ],
+      "why": "$25 × 6 = $150. Now the price, the time and the amount he can save each month fit together."
+     }
+    ]
+   },
+   {
+    "slide": "p15",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "You want a summer job at a library. They ask, \"What did you learn from your last school project?\" Which answer tells them the most?",
+      "choices": [
+       {
+        "text": "\"I learned so many things, and it was a really great project.\"",
+        "why": "It sounds happy, but it doesn't name one thing you learned."
+       },
+       {
+        "text": "\"I learned a lot of skills that I will use later in my life.\"",
+        "why": "Which skills, and when? The people at the library still don't know."
+       },
+       {
+        "text": "\"I worked very hard for three weeks and got a good grade.\"",
+        "why": "That tells them how it went. It doesn't tell them what you learned."
+       },
+       {
+        "text": "\"I learned to make a plan first. Now I do that before every test.\"",
+        "right": true
+       }
+      ],
+      "why": "It names one skill and a real time when you use it. That tells them much more than \"I learned a lot.\""
+     },
+     {
+      "kind": "one",
+      "ask": "Thandi writes, \"The most important thing I learned is how to spot a scam. It matters to me because my grandfather almost lost money.\" What should she add to make it better?",
+      "choices": [
+       {
+        "text": "The skill that she learned",
+        "why": "She does name a skill. Look at her first sentence."
+       },
+       {
+        "text": "The reason why it matters to her",
+        "why": "She does give a reason. She writes about her grandfather."
+       },
+       {
+        "text": "A real time when she will use it",
+        "right": true
+       },
+       {
+        "text": "The amount of money he almost lost",
+        "why": "That could be interesting, but it doesn't show how Thandi will use her skill."
+       }
+      ],
+      "why": "She has a skill and a reason. A real time, like the next strange text she gets, shows how she will use it."
+     },
+     {
+      "kind": "one",
+      "ask": "Four students want to save more money. Each one writes a plan. Which plan is the easiest to follow, starting this week?",
+      "choices": [
+       {
+        "text": "\"Every Friday when I get paid, I'll save $5 first.\"",
+        "right": true
+       },
+       {
+        "text": "\"When I have a real job, I'll save half of my pay.\"",
+        "why": "That plan can't start this week. It waits for a job."
+       },
+       {
+        "text": "\"From now on, I'll save as much money as I can.\"",
+        "why": "It can start now. But how much is that, and on which day?"
+       },
+       {
+        "text": "\"I'll save some money each time I remember to.\"",
+        "why": "It's easy to forget. Nothing in this plan tells the student when to save."
+       }
+      ],
+      "why": "It has an amount and a day, so the student knows exactly what to do and when."
+     }
+    ]
+   }
+  ]
+ },
+ "794": {
+  "slides": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "p6",
+   "p7",
+   "p8",
+   "p9",
+   "p10",
+   "p11",
+   "p12",
+   "p13",
+   "p14",
+   "p15",
+   "p16",
+   "p17",
+   "p18",
+   "p19",
+   "p20",
+   "p21",
+   "p22",
+   "p23",
+   "p24",
+   "p25"
+  ],
+  "links": {
+   "p22": {
+    "text": "Watch the Video",
+    "url": "https://www.youtube.com/watch?v=x-hYzRncxTc"
+   }
+  },
+  "sets": [
+   {
+    "slide": "p7",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Scarce means there isn't enough of something. Sam has two free hours tonight and wants to study for a test, play online with a friend and wash some clothes. Each one takes at least an hour. What is scarce for Sam?",
+      "choices": [
+       {
+        "text": "Money",
+        "why": "Nothing here says Sam needs more money. Look at why Sam can't do all three things."
+       },
+       {
+        "text": "Time",
+        "right": true
+       },
+       {
+        "text": "Things to do",
+        "why": "Sam has plenty of things to do. Look at why Sam can't do them all."
+       },
+       {
+        "text": "Friends",
+        "why": "Sam's friend is ready to play. Look at why Sam can't do all three things."
+       }
+      ],
+      "why": "Sam can't do all three things in two hours, so Sam has to choose. That's scarcity."
+     },
+     {
+      "kind": "one",
+      "ask": "Which of these best shows scarcity?",
+      "choices": [
+       {
+        "text": "A store has more notebooks than it can sell",
+        "why": "That store has too many. Scarcity means there isn't enough."
+       },
+       {
+        "text": "Your friend doesn't like the taste of pizza",
+        "why": "That's about taste. It doesn't say there isn't enough pizza."
+       },
+       {
+        "text": "Every student who wants a locker gets one",
+        "why": "Everyone who wants a locker has one, so nobody has to choose."
+       },
+       {
+        "text": "A school has 20 laptops, and 28 students need one",
+        "right": true
+       }
+      ],
+      "why": "There aren't enough laptops for everyone who needs one, so someone has to choose who gets them."
+     },
+     {
+      "kind": "one",
+      "ask": "Your school bag has room for one more thing. You want to bring a football, a jacket and a book. What is scarce?",
+      "choices": [
+       {
+        "text": "Space in your bag",
+        "right": true
+       },
+       {
+        "text": "Money to buy a book",
+        "why": "You already have all three things. Look at why you can't bring them all."
+       },
+       {
+        "text": "Time to pack your bag",
+        "why": "Nothing here says you have to hurry. Look at why you can't bring all three."
+       },
+       {
+        "text": "Things to bring",
+        "why": "You have three things to bring. Look at why they don't all fit."
+       }
+      ],
+      "why": "Only one of the three fits, so you have to choose. Scarcity isn't only about money and time."
+     }
+    ]
+   },
+   {
+    "slide": "p14",
+    "questions": [
+     {
+      "kind": "all",
+      "ask": "Your winter coat is too small now, and you have $60 to spend. Which of these could you buy to stay warm this winter?",
+      "choices": [
+       {
+        "text": "A plain warm coat for $35",
+        "right": true
+       },
+       {
+        "text": "New headphones for $50",
+        "why": "Headphones are nice to have, but you would still be cold."
+       },
+       {
+        "text": "A used warm coat for $20",
+        "right": true
+       },
+       {
+        "text": "A thin jacket from a famous brand for $58",
+        "why": "You would pay for the brand, and a thin jacket won't keep you warm in winter."
+       }
+      ],
+      "why": "Both keep you warm and cost less than $60. The used one also leaves you $40 for something else."
+     },
+     {
+      "kind": "one",
+      "ask": "Ana has $20 left this week. Each of these costs $20, so she can only pick one. Which one should she buy?",
+      "choices": [
+       {
+        "text": "A movie ticket, because her friends are going",
+        "why": "A movie with friends is fun, but she can live without it this week."
+       },
+       {
+        "text": "A phone case, because hers looks old",
+        "why": "An old case still works, so a new one can wait."
+       },
+       {
+        "text": "Shoes, because her only pair has holes",
+        "right": true
+       },
+       {
+        "text": "A game, because it's on sale today",
+        "why": "A sale can make a want feel like a need. It's still a want."
+       }
+      ],
+      "why": "Shoes without holes keep her feet safe and dry, so they're a need. The other three are wants, and they can wait."
+     },
+     {
+      "kind": "one",
+      "ask": "You want to earn money by cutting grass for your neighbors. What are you selling?",
+      "choices": [
+       {
+        "text": "A good, because you can touch a lawn mower",
+        "why": "You keep the lawn mower. Look at what they pay you for."
+       },
+       {
+        "text": "A service, because you do work for them",
+        "right": true
+       },
+       {
+        "text": "A need, because the grass keeps growing",
+        "why": "Nobody needs short grass to live. Look at what your neighbors pay you to do."
+       },
+       {
+        "text": "A natural resource, because grass grows outside",
+        "why": "Grass is natural, but you aren't selling the grass."
+       }
+      ],
+      "why": "Your neighbors pay for work you do for them. That's a service, and it makes you a producer."
+     }
+    ]
+   },
+   {
+    "slide": "p19",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Band and soccer meet at the same time. Band is your first choice, and soccer is your second. You pick band. What is your opportunity cost?",
+      "choices": [
+       {
+        "text": "The fun of playing in the band",
+        "why": "You still get that, because you picked band. Look at what you gave up."
+       },
+       {
+        "text": "Band",
+        "why": "Band is what you picked. The cost is what you gave up."
+       },
+       {
+        "text": "Both band and soccer",
+        "why": "You still get band. Look only at what you gave up."
+       },
+       {
+        "text": "Soccer",
+        "right": true
+       }
+      ],
+      "why": "Soccer was your next-best choice, so that's what you gave up. That doesn't mean picking band was a mistake."
+     },
+     {
+      "kind": "one",
+      "ask": "A store near you sells the shoes you want. A store far away sells them for $5 less, but that trip takes two hours longer. What do you give up if you go to the far store?",
+      "choices": [
+       {
+        "text": "Two hours of your free time",
+        "right": true
+       },
+       {
+        "text": "Nothing, because the shoes cost less",
+        "why": "You pay $5 less, but you still give something up. Look at how much longer the trip is."
+       },
+       {
+        "text": "The $5 that you save",
+        "why": "You keep the $5. Look at how much longer the trip is."
+       },
+       {
+        "text": "The shoes you wanted to buy",
+        "why": "You still get the shoes, because both stores sell them."
+       }
+      ],
+      "why": "You save $5 and pay with two hours. Now you can decide if that's a good trade."
+     },
+     {
+      "kind": "one",
+      "ask": "Three things happen on Sunday at 4, and you can only do one. Your first choice is a friend's party, which is free. Your second is helping your uncle for $25. Your third is a movie with your cousin. You go to the party. What is your opportunity cost?",
+      "choices": [
+       {
+        "text": "Nothing, because the party is free",
+        "why": "The party costs no money, but you still miss something else you wanted to do."
+       },
+       {
+        "text": "The movie with your cousin",
+        "why": "The movie was your third choice. Look at your second choice."
+       },
+       {
+        "text": "Earning $25 with your uncle",
+        "right": true
+       },
+       {
+        "text": "The $25 and the movie",
+        "why": "You can only do one thing at 4. Without the party you would help your uncle, so that's what you gave up."
+       }
+      ],
+      "why": "Helping your uncle was your next-best choice, so that's what the party costs you. Even free things have an opportunity cost."
+     }
+    ]
+   }
+  ]
+ }
+}

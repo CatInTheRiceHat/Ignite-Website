@@ -1,0 +1,2190 @@
+{
+ "674": {
+  "sets": [
+   {
+    "after": "tictocompletewithinmydeadline?",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Mei has two weeks for a school project about sleep. She works alone, and she has to collect all the data herself. Which question could she really answer in that time?",
+      "choices": [
+       {
+        "text": "Why do animals all over the world need to sleep?",
+        "why": "That question is very big. Think about what one student can find out in two weeks."
+       },
+       {
+        "text": "How long do students in my class sleep on school nights?",
+        "right": true
+       },
+       {
+        "text": "How does sleep change between age 10 and age 60?",
+        "why": "She would need people of many ages, or 50 years to follow the same people."
+       },
+       {
+        "text": "How do teenagers in different countries sleep?",
+        "why": "She would need to reach teenagers in many countries in only two weeks."
+       }
+      ],
+      "why": "She can ask her class and get the answers in two weeks. A good question fits the time and the people you have."
+     },
+     {
+      "kind": "one",
+      "ask": "Omar wants to study homework. His question is \"How does homework affect people?\" His teacher says it's too broad. Which new question fixes that best?",
+      "choices": [
+       {
+        "text": "How does homework affect people's sleep, grades, friends and health?",
+        "why": "This adds more topics, so the question gets even bigger."
+       },
+       {
+        "text": "Why does homework matter to students and teachers in every country?",
+        "why": "Students and teachers in every country are still a very large group."
+       },
+       {
+        "text": "How does homework affect the sleep of 8th graders at my school?",
+        "right": true
+       },
+       {
+        "text": "Does homework affect people, or does it not affect them at all?",
+        "why": "This asks for a yes or a no, and it's still about all people."
+       }
+      ],
+      "why": "It names one group, one place and one effect to study. Now Omar knows who to ask and what to ask them."
+     },
+     {
+      "kind": "order",
+      "ask": "You want to do a research project that helps your town. Put the steps in order.",
+      "choices": [
+       {
+        "text": "Read articles about buses in many towns",
+        "place": 2
+       },
+       {
+        "text": "Write a clear question about why buses in your town are late",
+        "place": 4
+       },
+       {
+        "text": "Choose buses as your topic",
+        "place": 1
+       },
+       {
+        "text": "Notice that no article explains why buses in your town are late",
+        "place": 3
+       }
+      ],
+      "hint": "Start with a big topic and make it smaller. You can only see what is missing after you read what others found.",
+      "why": "You choose a topic, read about it, see what nobody has answered yet, and then write a question about exactly that."
+     }
+    ]
+   }
+  ]
+ },
+ "680": {
+  "sets": [
+   {
+    "after": "esstimeonsocialmediabeforebed.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Fatima wants to know how water affects her bean plants. She writes four sentences in her notebook. Which one is a hypothesis she can test?",
+      "choices": [
+       {
+        "text": "Beans watered every day will grow taller than beans watered once a week",
+        "right": true
+       },
+       {
+        "text": "Do bean plants grow better with a lot of water or with a little?",
+        "why": "That's a good question, but a hypothesis says what you think the answer will be."
+       },
+       {
+        "text": "I will water my beans every day and write down what I see",
+        "why": "That's her plan. It doesn't say what she thinks will happen."
+       },
+       {
+        "text": "Beans are the nicest plants to grow at home in a small space",
+        "why": "That's an opinion. It doesn't say what will happen when she changes the water."
+       }
+      ],
+      "why": "It says what she will change, what she will measure and what she thinks will happen. That makes it a prediction she can test."
+     },
+     {
+      "kind": "one",
+      "ask": "You write, \"There is a connection between breakfast and quiz scores.\" Your teacher asks you to predict if breakfast makes scores higher or lower. Which sentence does that?",
+      "choices": [
+       {
+        "text": "There is no connection between breakfast and quiz scores",
+        "why": "This says breakfast makes no difference. Your teacher asked for higher or lower."
+       },
+       {
+        "text": "Breakfast and quiz scores are connected in some way",
+        "why": "This says almost the same as your first sentence."
+       },
+       {
+        "text": "Breakfast could make quiz scores higher or lower",
+        "why": "This allows both answers. Your teacher wants you to choose one."
+       },
+       {
+        "text": "Students who eat breakfast will get higher quiz scores",
+        "right": true
+       }
+      ],
+      "why": "It says the scores will be higher, not just different. That's a directional hypothesis, because it predicts the direction."
+     },
+     {
+      "kind": "one",
+      "ask": "Nadia writes this hypothesis: \"People feel better when they listen to good music.\" She wants to test it with her friends, but she doesn't know what to play or what to measure. What is the problem with her sentence?",
+      "choices": [
+       {
+        "text": "It makes a prediction, and it should ask a question",
+        "why": "A hypothesis should make a prediction. Look at the words she uses."
+       },
+       {
+        "text": "It doesn't say what \"good\" and \"better\" mean",
+        "right": true
+       },
+       {
+        "text": "It might be wrong, so she can't use it",
+        "why": "Any hypothesis might be wrong. That's why people test them."
+       },
+       {
+        "text": "It's about music, and nobody can test music",
+        "why": "People can test music. For example, they can play one song for half of a group."
+       }
+      ],
+      "why": "Her friends may not agree on what good music is. She needs clear words and something to measure, like a mood score from 1 to 10."
+     }
+    ]
+   }
+  ]
+ },
+ "684": {
+  "sets": [
+   {
+    "after": "ssentialforscientificprogress.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "A gecko is a small lizard that can walk up a wall. A team of scientists studies its feet to learn how it holds on. They have no plan to make a product. What is the goal of this research?",
+      "choices": [
+       {
+        "text": "To make a new kind of tape",
+        "why": "Somebody may do that later. Read what this team wants now."
+       },
+       {
+        "text": "To learn how something works",
+        "right": true
+       },
+       {
+        "text": "To keep geckos out of houses",
+        "why": "That would solve a problem at home. Read why the team studies the feet."
+       },
+       {
+        "text": "To sell better climbing shoes",
+        "why": "The team has no plan to make a product."
+       }
+      ],
+      "why": "They want new knowledge, not a product. That's basic research."
+     },
+     {
+      "kind": "all",
+      "ask": "Your school has a science prize for applied research, which uses what we know to solve a real problem. Which two projects could win it?",
+      "choices": [
+       {
+        "text": "Testing if an extra bus helps students get to school on time",
+        "right": true
+       },
+       {
+        "text": "Studying why some birds fly in the shape of a V",
+        "why": "This helps us understand birds. It doesn't try to fix a problem."
+       },
+       {
+        "text": "Studying how bees show each other where flowers are",
+        "why": "This asks how something works. Nobody's problem gets solved yet."
+       },
+       {
+        "text": "Building a water filter that a small town can afford",
+        "right": true
+       }
+      ],
+      "why": "Both try to solve a real problem: students who come late and water that isn't clean. The other two are about how nature works."
+     },
+     {
+      "kind": "one",
+      "ask": "Yusuf says basic research isn't useful, because it doesn't fix a problem right away. Which example best shows him that it can be useful?",
+      "choices": [
+       {
+        "text": "A company tested a new shoe, and then many people bought it",
+        "why": "Testing a product is applied research. Yusuf is talking about basic research."
+       },
+       {
+        "text": "Many universities do basic research and also teach students",
+        "why": "That shows where it happens. It doesn't show how it helped anyone."
+       },
+       {
+        "text": "People learned how brain cells send signals, then made treatments",
+        "right": true
+       },
+       {
+        "text": "Some people enjoy studying numbers that have no use yet",
+        "why": "That shows it can be fun. Yusuf wants to see how it can help."
+       }
+      ],
+      "why": "First people learned how something works. Then others used that knowledge to help patients. Basic research often comes first."
+     }
+    ]
+   }
+  ]
+ },
+ "687": {
+  "sets": [
+   {
+    "after": "lifeacrossthousandsofpatients.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "A team made a small device that could help people hear. It worked well in lab tests, but no person has tried it yet. What should the team do next?",
+      "choices": [
+       {
+        "text": "Test if it's safe and works in a study with people",
+        "right": true
+       },
+       {
+        "text": "Give it to every hospital that wants to use it",
+        "why": "No person has tried it yet, so nobody knows if it's safe for people."
+       },
+       {
+        "text": "Study how it changed the lives of thousands of people",
+        "why": "Nobody is using the device yet, so there's nothing to study there."
+       },
+       {
+        "text": "Go back and study how the ear works",
+        "why": "They needed that knowledge to make the device. Look at what hasn't happened yet."
+       }
+      ],
+      "why": "After lab tests comes a study with people. In translational research, that step is called clinical research (T2)."
+     },
+     {
+      "kind": "order",
+      "ask": "A team hopes to make a medicine for people who can't move easily. Put the steps in order.",
+      "choices": [
+       {
+        "text": "Test the medicine in animals",
+        "place": 2
+       },
+       {
+        "text": "Hospitals start to give the medicine to patients",
+        "place": 4
+       },
+       {
+        "text": "Learn how brain cells control movement",
+        "place": 1
+       },
+       {
+        "text": "Test the medicine in a study with people",
+        "place": 3
+       }
+      ],
+      "hint": "Learn first, then test. Tests with people come after tests in animals, and hospitals wait until the tests are done.",
+      "why": "Each step prepares the next one: learn how the brain works, test in animals, test with people, and then use it in hospitals."
+     },
+     {
+      "kind": "one",
+      "ask": "Hana sees this headline online: \"New medicine gives you a better memory!\" The article says the medicine was only tested on mice. What is wrong with the headline?",
+      "choices": [
+       {
+        "text": "It's about mice, and mice can't remember anything",
+        "why": "Mice can remember things. Look at who the headline is talking to."
+       },
+       {
+        "text": "It should say how much the medicine costs",
+        "why": "The price isn't the problem. Look at what the headline promises."
+       },
+       {
+        "text": "It's about animal tests, and those are never useful",
+        "why": "Animal tests are an early step that scientists use. Look at what the headline promises."
+       },
+       {
+        "text": "It says \"you\", but it was never tested on people",
+        "right": true
+       }
+      ],
+      "why": "A result in mice is an early step. Nobody knows yet if the medicine is safe and works for people."
+     }
+    ]
+   }
+  ]
+ },
+ "689": {
+  "sets": [
+   {
+    "after": "ausedbytheindependentvariable.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Amara wants to know if paper planes with longer wings fly farther. She makes three planes from the same paper, each with a different wing length. She throws them all the same way. What should she measure to answer her question?",
+      "choices": [
+       {
+        "text": "How long the wings are",
+        "why": "She chose the wing lengths herself before the test. Look at what she wants to find out about the planes."
+       },
+       {
+        "text": "How heavy the paper is",
+        "why": "All three planes use the same paper, so this can't show a difference between them."
+       },
+       {
+        "text": "How far each plane flies",
+        "right": true
+       },
+       {
+        "text": "How hard she throws each plane",
+        "why": "She throws them all the same way, so this stays the same."
+       }
+      ],
+      "why": "She changes the wings and measures how far the planes fly. That makes the distance her dependent variable, the result she checks."
+     },
+     {
+      "kind": "one",
+      "ask": "You want to know if music changes how well you learn words. You study 20 words with music and 20 new words without music, for the same amount of time. Then you test yourself. What is the independent variable?",
+      "choices": [
+       {
+        "text": "How many words you remember",
+        "why": "That's the result you check at the end. Look for the thing you did differently."
+       },
+       {
+        "text": "If music is playing or not",
+        "right": true
+       },
+       {
+        "text": "How many words you study",
+        "why": "You study 20 words both times, so this stays the same."
+       },
+       {
+        "text": "How long you study the words",
+        "why": "You study for the same amount of time both times. Look for what is different."
+       }
+      ],
+      "why": "Music is the one thing you change, so it's the independent variable. How many words you remember may depend on it."
+     },
+     {
+      "kind": "one",
+      "ask": "Diego has two plants of the same kind. Plant A gets 2 hours of light a day and 1 cup of water a week. Plant B gets 6 hours of light a day and 3 cups of water a week. Plant B grows taller, so he says that light helps plants grow. What is wrong with his test?",
+      "choices": [
+       {
+        "text": "He should have measured the light, not the height",
+        "why": "He already knows how much light each plant got. The height is the result he wants to compare."
+       },
+       {
+        "text": "He gave plant B too much light every day",
+        "why": "Plant B grew well, so it wasn't too much light. Look at what else was different for plant B."
+       },
+       {
+        "text": "He didn't give the plants any fertilizer",
+        "why": "Neither plant got fertilizer, so it can't explain why one grew taller."
+       },
+       {
+        "text": "He changed the light and the water at the same time",
+        "right": true
+       }
+      ],
+      "why": "Plant B got more light and more water, so he can't know which one helped. Change one thing at a time and keep everything else the same."
+     }
+    ]
+   }
+  ]
+ },
+ "789": {
+  "sets": [
+   {
+    "after": "eedasummaryofexistingresearch.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "You write a report about your school in 1995. Your neighbor was a student there that year. Which source gives you first-hand information?",
+      "choices": [
+       {
+        "text": "A new textbook chapter about schools in the 1990s",
+        "why": "A textbook explains what other people found."
+       },
+       {
+        "text": "An interview with your neighbor about that year",
+        "right": true
+       },
+       {
+        "text": "An encyclopedia article about the history of your town",
+        "why": "An encyclopedia explains what other sources say. Its writers were probably not at your school."
+       },
+       {
+        "text": "A book that a writer made last year from old letters",
+        "why": "The old letters are first-hand. The book is the writer's explanation of them."
+       }
+      ],
+      "why": "Your neighbor was there, so this comes straight from someone who lived it. That makes the interview a primary source."
+     },
+     {
+      "kind": "one",
+      "ask": "Ravi has to do a project about volcanoes. He knows almost nothing about them, and he wants to understand the basics. Which source should he read first?",
+      "choices": [
+       {
+        "text": "A list of 5,000 temperatures from one volcano",
+        "why": "These are only numbers. They're hard to understand before he knows the basics."
+       },
+       {
+        "text": "The diary of a person who lived near a volcano",
+        "why": "It shows what one person saw. It may not explain how volcanoes work."
+       },
+       {
+        "text": "The photos a scientist took at a volcano last week",
+        "why": "They show one volcano, but they don't explain what he sees."
+       },
+       {
+        "text": "An encyclopedia article that explains volcanoes",
+        "right": true
+       }
+      ],
+      "why": "It explains what people already know. Secondary sources like this are good for background information."
+     },
+     {
+      "kind": "one",
+      "ask": "Noor wants to know how often science textbooks show women as scientists. She takes ten textbooks and counts the photos herself. What kind of source are the textbooks in her project?",
+      "choices": [
+       {
+        "text": "Primary sources, because her data comes straight from them",
+        "right": true
+       },
+       {
+        "text": "Secondary sources, because textbooks are always secondary",
+        "why": "Textbooks often are, but it depends on how you use them. Look at what Noor does with them."
+       },
+       {
+        "text": "Secondary sources, because she counted the photos herself",
+        "why": "When she counts something herself, she gets new, original data. A secondary source gives you another person's explanation."
+       },
+       {
+        "text": "Not sources, because she only looks at the photos",
+        "why": "Photos can be a source too. Look at where her numbers come from."
+       }
+      ],
+      "why": "Noor doesn't use the books to learn science. She studies the books themselves, so here they're primary sources."
+     }
+    ]
+   }
+  ]
+ },
+ "804": {
+  "sets": [
+   {
+    "after": "heworkafterithasbeenpublished.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Elif writes a paper that says naps help all teenagers learn. Two experts read it before the journal publishes it. They say that a test with six students isn't enough to show this. What should Elif do?",
+      "choices": [
+       {
+        "text": "Ask the journal to find two kinder experts",
+        "why": "Kinder experts wouldn't change the study. It would still have only six students."
+       },
+       {
+        "text": "Put the paper on her own website without changes",
+        "why": "More people would read it, but the problem would still be there."
+       },
+       {
+        "text": "Test more students, then send the paper again",
+        "right": true
+       },
+       {
+        "text": "Change the title and send the same study again",
+        "why": "A new title doesn't change what's inside. Look at what the experts said."
+       }
+      ],
+      "why": "The experts found a problem, and Elif can fix it. That's how peer review makes research better."
+     },
+     {
+      "kind": "one",
+      "ask": "A science journal sees a problem. Its reviewers are often kinder to papers from famous scientists. What could the journal do so that every paper is treated the same?",
+      "choices": [
+       {
+        "text": "Hide the reviewers' names from the scientists",
+        "why": "Then the scientists don't know who reviews them. But the reviewers still know whose paper it is."
+       },
+       {
+        "text": "Hide the scientists' names from the reviewers",
+        "right": true
+       },
+       {
+        "text": "Ask famous scientists to review each other",
+        "why": "They would still know whose paper they're reading."
+       },
+       {
+        "text": "Ask the reviewers to read each paper twice",
+        "why": "They would see the same famous name both times."
+       }
+      ],
+      "why": "If reviewers don't know who wrote a paper, they can only judge the work. Double-blind review does this."
+     },
+     {
+      "kind": "one",
+      "ask": "You want to know if chewing gum helps people focus. A peer-reviewed study says it helps only a little. A gum company's video says it helps a lot, and a million people have watched it. Which do you trust more, and why?",
+      "choices": [
+       {
+        "text": "The video, because a million people have watched it",
+        "why": "Views show that people saw it. They don't show that it's true."
+       },
+       {
+        "text": "The video, because the company knows a lot about gum",
+        "why": "It may know a lot, but it also wants to sell gum."
+       },
+       {
+        "text": "The study, because peer-reviewed studies are never wrong",
+        "why": "Peer review finds many mistakes, but not every one. Look for a better reason."
+       },
+       {
+        "text": "The study, because experts checked how it was done",
+        "right": true
+       }
+      ],
+      "why": "Experts looked at its methods and results before it was published. That doesn't make it perfect, but it makes it easier to trust."
+     }
+    ]
+   }
+  ]
+ },
+ "806": {
+  "sets": [
+   {
+    "after": "ofthearticleusingyourownwords.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "You find 12 long articles for a project about sleep. You have one hour to choose the ones you can use. What should you do with each article first?",
+      "choices": [
+       {
+        "text": "Read the abstract, the short summary at the start",
+        "right": true
+       },
+       {
+        "text": "Read every word, from the first page to the last",
+        "why": "After one hour, you might still be reading the first or second article."
+       },
+       {
+        "text": "Count the pages and keep the longest articles",
+        "why": "A long article isn't always about your topic."
+       },
+       {
+        "text": "Check if you know the names of the authors",
+        "why": "A name doesn't tell you what the article is about."
+       }
+      ],
+      "why": "The abstract gives you the question, the methods and the main findings in a few lines. Then you can decide if you can use the article."
+     },
+     {
+      "kind": "one",
+      "ask": "An article says that students who took a nap remembered more words. You want to know how long the naps were. Which part of the article should you read?",
+      "choices": [
+       {
+        "text": "Introduction",
+        "why": "It gives the background and the research question. You want to know what the students did."
+       },
+       {
+        "text": "Discussion",
+        "why": "It explains what the findings mean. You want a detail about the naps."
+       },
+       {
+        "text": "Methods",
+        "right": true
+       },
+       {
+        "text": "Conclusion",
+        "why": "It gives the main answer at the end. You want a detail about the naps."
+       }
+      ],
+      "why": "The Methods part tells you how the study was done, so you can find the length of the naps there."
+     },
+     {
+      "kind": "one",
+      "ask": "Chidi reads an article about plants and copies ten sentences from it into his notes. The next day, he can't explain what the study found. What should he do next time?",
+      "choices": [
+       {
+        "text": "Copy twenty sentences, so that he has more notes",
+        "why": "More copied sentences won't help if he doesn't understand them."
+       },
+       {
+        "text": "Write what each part says in his own words",
+        "right": true
+       },
+       {
+        "text": "Skip the results, because they have many numbers",
+        "why": "The results tell him what the study found. That's what he couldn't explain."
+       },
+       {
+        "text": "Read the article faster and take no notes",
+        "why": "Then he'd have nothing to read again later. Look at how he took his notes."
+       }
+      ],
+      "why": "To use your own words, you have to understand the text first. That also helps you remember it."
+     }
+    ]
+   }
+  ]
+ },
+ "826": {
+  "sets": [
+   {
+    "after": "questionsbeforemakingadecision",
+    "questions": [
+     {
+      "kind": "all",
+      "ask": "Your science club wants to test a memory game with students from other classes. Which two things should you tell them before they decide?",
+      "choices": [
+       {
+        "text": "Most of their friends have already said yes",
+        "why": "That could make them feel they have to join. Each person should choose freely."
+       },
+       {
+        "text": "They can stop the test at any time",
+        "right": true
+       },
+       {
+        "text": "What they will do and how long it takes",
+        "right": true
+       },
+       {
+        "text": "The club will be sad if they say no",
+        "why": "That puts pressure on them. They should feel free to say no."
+       }
+      ],
+      "why": "People need clear information, and they need to know they can change their mind. Then they can really choose."
+     },
+     {
+      "kind": "one",
+      "ask": "Ines signed a form to join a sleep study for five nights. After two nights, she wants to stop. She asks you if she has to stay because she signed. What is true?",
+      "choices": [
+       {
+        "text": "She can stop now, even though she signed",
+        "right": true
+       },
+       {
+        "text": "She has to stay, because she signed the form",
+        "why": "The form shows that she agreed to start. It's not a promise to finish."
+       },
+       {
+        "text": "She can stop only if the researcher agrees",
+        "why": "This isn't the researcher's choice. Think about who decides."
+       },
+       {
+        "text": "She can stop only if she has a good reason",
+        "why": "She doesn't have to explain why. Look at what people may do after they say yes."
+       }
+      ],
+      "why": "Consent isn't only a signature. People can change their mind and leave a study at any time."
+     },
+     {
+      "kind": "one",
+      "ask": "A teacher wants to study how his students learn. The form says that anyone can say no. Then he tells the class, \"I will remember who helped me.\" What is the problem?",
+      "choices": [
+       {
+        "text": "Teachers aren't allowed to study how students learn",
+        "why": "Teachers can do research. Look at what he said to the class."
+       },
+       {
+        "text": "The form shouldn't say that students can say no",
+        "why": "That part of the form is right. Students need to know it."
+       },
+       {
+        "text": "The form should come after the study is over",
+        "why": "People have to decide before a study starts, not after it."
+       },
+       {
+        "text": "Students may feel that they have to say yes",
+        "right": true
+       }
+      ],
+      "why": "His words put pressure on the students, even if he didn't mean to. Consent only counts when people choose freely."
+     }
+    ]
+   }
+  ]
+ },
+ "829": {
+  "sets": [
+   {
+    "after": "teriaandinvolveverylittlerisk.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "A team at a university wants to ask 200 people about their health. The plan is ready. When should the IRB look at it?",
+      "choices": [
+       {
+        "text": "When all 200 people have answered",
+        "why": "If there's a problem in the plan, it would be too late to protect these people."
+       },
+       {
+        "text": "When the results are ready to share",
+        "why": "By then, the study is over. Think about when people need to be protected."
+       },
+       {
+        "text": "Before they ask the first person",
+        "right": true
+       },
+       {
+        "text": "Only if one of the 200 people complains",
+        "why": "Then somebody already had a problem. The IRB tries to prevent that."
+       }
+      ],
+      "why": "An IRB checks the plan before the study starts. That way, problems can be fixed before anyone takes part."
+     },
+     {
+      "kind": "one",
+      "ask": "An IRB has to review four new studies. The one with the most risk needs a full board review. Which study is that?",
+      "choices": [
+       {
+        "text": "Asking adults what music they like",
+        "why": "Questions about music have very little risk."
+       },
+       {
+        "text": "Testing a new medicine with patients",
+        "right": true
+       },
+       {
+        "text": "Counting how many people use the stairs",
+        "why": "Nobody has to do anything new, so there's very little risk."
+       },
+       {
+        "text": "Asking teachers which books they use",
+        "why": "Questions about books have very little risk."
+       }
+      ],
+      "why": "A new medicine can have effects that nobody knows yet. That's more than minimal risk, so the full board looks at it."
+     },
+     {
+      "kind": "one",
+      "ask": "Tala wants to study sleep for a school project. Her plan is to keep ten friends awake all night and then give them a test. She says it's fine, because they all said yes. What would a review board tell her?",
+      "choices": [
+       {
+        "text": "They agreed, but the plan could still harm them",
+        "right": true
+       },
+       {
+        "text": "It's fine, because all ten friends agreed to do it",
+        "why": "It matters that they agreed. But a board also looks at what could happen to them."
+       },
+       {
+        "text": "It's fine, because she will learn something new",
+        "why": "Learning something new is good, but a board compares it with the risks."
+       },
+       {
+        "text": "She can never do a study with people her age",
+        "why": "Young people can take part in studies. Look at what she wants them to do."
+       }
+      ],
+      "why": "A whole night without sleep can make people feel unwell, and a board wants to prevent that. Tala could ask her friends how long they normally sleep instead."
+     }
+    ]
+   }
+  ]
+ },
+ "835": {
+  "sets": [
+   {
+    "after": "vacy,andensuretheirwell-being.",
+    "questions": [
+     {
+      "kind": "all",
+      "ask": "Your class wants to do research about people, not about things. Which two projects are about people?",
+      "choices": [
+       {
+        "text": "Asking 40 students how they get to school",
+        "right": true
+       },
+       {
+        "text": "Measuring how fast ice melts in three cups",
+        "why": "This project collects information about ice."
+       },
+       {
+        "text": "Watching where people like to sit in a park",
+        "right": true
+       },
+       {
+        "text": "Counting the stars in a photo of the sky",
+        "why": "A person does the counting, but the project is about stars."
+       }
+      ],
+      "why": "One project asks people questions, and the other one watches what they do. Both collect information about people."
+     },
+     {
+      "kind": "one",
+      "ask": "Researchers ask 500 teenagers how long they use their phones and how long they sleep. They don't ask anyone to change anything. What kind of study is this?",
+      "choices": [
+       {
+        "text": "Interventional, because a phone is a device",
+        "why": "In an interventional study, researchers can test a device. Here they don't test the phones."
+       },
+       {
+        "text": "Interventional, because they ask questions",
+        "why": "Asking questions doesn't change what people do. In an interventional study, researchers give people something to test, like a new treatment."
+       },
+       {
+        "text": "Observational, because it's about sleep",
+        "why": "The topic doesn't decide the kind of study. Look at what the researchers do."
+       },
+       {
+        "text": "Observational, because they only collect facts",
+        "right": true
+       }
+      ],
+      "why": "They don't give a treatment or change anyone's day. They only collect information, so it's an observational study."
+     },
+     {
+      "kind": "one",
+      "ask": "For a school project, Zuri asks ten classmates how they spend their money. Her teacher says the project doesn't need a review board. What should Zuri still do?",
+      "choices": [
+       {
+        "text": "Show the class who spends the most money",
+        "why": "Her classmates may not want others to know that."
+       },
+       {
+        "text": "Keep her classmates' names out of the report",
+        "right": true
+       },
+       {
+        "text": "Ask other students to check the answers",
+        "why": "Then more people would see answers that are private."
+       },
+       {
+        "text": "Use real names, so the report looks better",
+        "why": "Think about what the names would tell everyone who reads it."
+       }
+      ],
+      "why": "Even small projects need respect for people. Leaving out the names protects their privacy."
+     }
+    ]
+   }
+  ]
+ },
+ "837": {
+  "sets": [
+   {
+    "after": "lbyresearchoversightcommittees",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "An embryo is a baby animal at the very start, before it's born or comes out of its egg. A scientist wants to watch an embryo grow in real time. Which animal fits best?",
+      "choices": [
+       {
+        "text": "Mice",
+        "why": "A mouse embryo is hidden inside its mother."
+       },
+       {
+        "text": "Monkeys",
+        "why": "Monkeys help with questions about complex brains. Their embryos are hidden inside the mother."
+       },
+       {
+        "text": "Zebrafish",
+        "right": true
+       },
+       {
+        "text": "Rats",
+        "why": "Rats and humans have many similar genes, but rat embryos are hidden inside the mother."
+       }
+      ],
+      "why": "You can see through zebrafish embryos, so scientists can watch them grow while it happens."
+     },
+     {
+      "kind": "one",
+      "ask": "For a school project, Hiroshi wants to see how eye color passes from parents to their babies. He wants to follow ten generations in one school year. Why are fruit flies a better choice than dogs?",
+      "choices": [
+       {
+        "text": "Fruit flies have babies much faster than dogs",
+        "right": true
+       },
+       {
+        "text": "Fruit flies are more similar to us than dogs are",
+        "why": "Dogs are more similar to us than flies are. Hiroshi needs ten generations in only one year."
+       },
+       {
+        "text": "Fruit flies are the only animals with eye color",
+        "why": "Dogs have different eye colors too. Look at what he wants to do in one year."
+       },
+       {
+        "text": "Fruit flies don't need any rules or good care",
+        "why": "All animals in a study need good care."
+       }
+      ],
+      "why": "Fruit flies have short lives and have babies quickly. Ten generations of dogs would take many years."
+     },
+     {
+      "kind": "one",
+      "ask": "A team plans to test a new hand cream on 200 mice. Then they learn that a test without animals can answer the same question just as well. What should the team do?",
+      "choices": [
+       {
+        "text": "Use the mice, because the plan is already written",
+        "why": "A plan can change. Think about the rules for using animals."
+       },
+       {
+        "text": "Do both tests, because more tests are always better",
+        "why": "The second test wouldn't tell them anything new, and it would use 200 animals."
+       },
+       {
+        "text": "Use 400 mice, so the result is more certain",
+        "why": "That would use even more animals to answer the same question."
+       },
+       {
+        "text": "Change the plan and do the test without animals",
+        "right": true
+       }
+      ],
+      "why": "The rules ask scientists to use another method whenever possible. Here it gives the same answer, so no animals are needed."
+     }
+    ]
+   }
+  ]
+ },
+ "841": {
+  "sets": [
+   {
+    "after": "astheyacthonestlyandethically.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Mateo has to ask 30 students about school lunch. His report is due today, and he can't get more time. He has asked only 22 students. What should he do?",
+      "choices": [
+       {
+        "text": "Copy 8 of the answers he already has",
+        "why": "Then the report would count some students twice."
+       },
+       {
+        "text": "Write in the report that he asked 22 students",
+        "right": true
+       },
+       {
+        "text": "Add 8 answers that other students would probably give",
+        "why": "These 8 students never said that. He would be guessing."
+       },
+       {
+        "text": "Use the average of the 22 answers for the other 8",
+        "why": "It looks like good math, but 8 of the answers would still not be real."
+       }
+      ],
+      "why": "His report must show what he really did. Adding answers that nobody gave is called fabrication, even if they seem likely."
+     },
+     {
+      "kind": "one",
+      "ask": "You and a partner test if plants grow faster with music. Three of the ten plants with music stay very small. Your partner wants to leave these three out of the report, so the result looks better. What should you do?",
+      "choices": [
+       {
+        "text": "Leave them out, because three plants aren't many",
+        "why": "Three of ten can change the result a lot. Your readers would never know about them."
+       },
+       {
+        "text": "Keep them, but write that they grew a little more",
+        "why": "Then some numbers in your report wouldn't be true."
+       },
+       {
+        "text": "Keep them and show the real sizes of all ten plants",
+        "right": true
+       },
+       {
+        "text": "Leave them out and say that you tested seven plants",
+        "why": "You tested ten. Your readers would get a wrong idea of what happened."
+       }
+      ],
+      "why": "All ten plants are part of what happened. Leaving out data to make a result look better is called falsification."
+     },
+     {
+      "kind": "one",
+      "ask": "Four students each made a poster for a science project. Which student only made an honest mistake?",
+      "choices": [
+       {
+        "text": "One typed 51 instead of 15, saw it later and fixed it",
+        "right": true
+       },
+       {
+        "text": "One copied a page from a website and didn't say so",
+        "why": "Readers would think the words are the student's own."
+       },
+       {
+        "text": "One forgot to measure on Friday and invented a number",
+        "why": "Forgetting was an accident. Look at what the student did next."
+       },
+       {
+        "text": "One changed two numbers to make the graph look better",
+        "why": "The student did this on purpose. A mistake happens by accident."
+       }
+      ],
+      "why": "The wrong number was an accident, and the student fixed it. Honest mistakes aren't research misconduct."
+     }
+    ]
+   }
+  ]
+ },
+ "846": {
+  "sets": [
+   {
+    "after": "epDependentVariable=Testscores",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Soo-jin wants to know if sleep changes how well people play a memory game. She makes two groups. What should be different between the groups?",
+      "choices": [
+       {
+        "text": "Which memory game they play",
+        "why": "If the games are different, one of them could just be easier."
+       },
+       {
+        "text": "How many points they get",
+        "why": "She can't choose the points. They're the result she waits for."
+       },
+       {
+        "text": "How old the players are",
+        "why": "Then she wouldn't know if age or something else made the difference."
+       },
+       {
+        "text": "How many hours they sleep",
+        "right": true
+       }
+      ],
+      "why": "Her question is about sleep, so sleep is the one thing she changes. That makes it the independent variable."
+     },
+     {
+      "kind": "one",
+      "ask": "You write, \"If I practice basketball for more minutes each day, then I will score more points.\" You test this for two months. What is the independent variable?",
+      "choices": [
+       {
+        "text": "How many points you score",
+        "why": "That's the result you hope for. Look for the part that you decide."
+       },
+       {
+        "text": "How many minutes you practice",
+        "right": true
+       },
+       {
+        "text": "How many people watch you play",
+        "why": "Your sentence says nothing about people who watch."
+       },
+       {
+        "text": "How many months the test takes",
+        "why": "That's the length of the whole test. Look at your \"if, then\" sentence."
+       }
+      ],
+      "why": "You choose the minutes and see what they do to your points. In an \"if, then\" sentence, the part after \"if\" is often what you change."
+     },
+     {
+      "kind": "one",
+      "ask": "Pavel drops a ball from 1 meter, 2 meters and 3 meters. Each time, he measures how high it bounces. He wants to show this on a graph. What goes on the x-axis, the line at the bottom?",
+      "choices": [
+       {
+        "text": "How high the ball bounces",
+        "why": "He measures the bounce after each drop. Look for what he decides before it."
+       },
+       {
+        "text": "How many balls he uses",
+        "why": "He uses the same ball every time, so there's nothing to show."
+       },
+       {
+        "text": "How high he drops it from",
+        "right": true
+       },
+       {
+        "text": "How long the ball falls",
+        "why": "He doesn't measure any times in this test."
+       }
+      ],
+      "why": "Pavel chooses the drop height, so it's the independent variable. That one usually goes on the x-axis."
+     }
+    ]
+   }
+  ]
+ },
+ "848": {
+  "sets": [
+   {
+    "after": "epDependentVariable=Testscores",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Anika wants to know which cup keeps hot chocolate warm the best. She puts the same amount of hot chocolate into a metal cup, a paper cup and a glass cup. What should she measure?",
+      "choices": [
+       {
+        "text": "How warm each drink is after 20 minutes",
+        "right": true
+       },
+       {
+        "text": "What each cup is made of",
+        "why": "She chose the cups, so she knows this already. Look at what she wants to learn."
+       },
+       {
+        "text": "How much hot chocolate is in each cup",
+        "why": "She puts the same amount into every cup, so this stays the same."
+       },
+       {
+        "text": "How good each drink tastes",
+        "why": "Her question is about warm drinks, not about taste."
+       }
+      ],
+      "why": "She changes the cup and measures how warm the drink stays. The temperature is the dependent variable."
+     },
+     {
+      "kind": "one",
+      "ask": "Jamal thinks a morning walk makes students \"better at school\". He wants to test this, but \"better at school\" is hard to measure. What could he measure?",
+      "choices": [
+       {
+        "text": "How long each morning walk takes",
+        "why": "That's about the walk, the thing he changes. He needs a result."
+       },
+       {
+        "text": "How clever the students seem",
+        "why": "Two people could disagree about that. Look for something he can count."
+       },
+       {
+        "text": "How much the students try",
+        "why": "It's hard to see how much someone tries. Look for something he can count."
+       },
+       {
+        "text": "How many quiz answers are right",
+        "right": true
+       }
+      ],
+      "why": "Right answers can be counted in the same way for every student. A dependent variable must be clear, so you can measure it."
+     },
+     {
+      "kind": "all",
+      "ask": "You get many messages while you do homework. For one week you turn them off, and for the next week you leave them on. You want to know if this changes your homework. Which two results could you measure?",
+      "choices": [
+       {
+        "text": "If the messages are on or off",
+        "why": "That's what you change. Look for something that may change because of it."
+       },
+       {
+        "text": "How long your homework takes",
+        "right": true
+       },
+       {
+        "text": "How many mistakes you make",
+        "right": true
+       },
+       {
+        "text": "What kind of phone you have",
+        "why": "You have the same phone in both weeks."
+       }
+      ],
+      "why": "Time and mistakes may change when the messages are off. Both are results you can count."
+     }
+    ]
+   }
+  ]
+ },
+ "850": {
+  "sets": [
+   {
+    "after": "aplaceboinsteadofthemedication",
+    "questions": [
+     {
+      "kind": "all",
+      "ask": "Your class tests which brand of paper towel holds the most water. You put one sheet of each brand into a bowl of water. Which two things should you keep the same?",
+      "choices": [
+       {
+        "text": "The size of each sheet",
+        "right": true
+       },
+       {
+        "text": "The brand of each sheet",
+        "why": "If every sheet is the same brand, you have nothing to compare."
+       },
+       {
+        "text": "How much water each sheet holds",
+        "why": "That's the result you want to find out. You can't decide it before the test."
+       },
+       {
+        "text": "How long each sheet stays in the water",
+        "right": true
+       }
+      ],
+      "why": "A bigger sheet can hold more water, and a sheet that stays in longer can take in more. If both stay the same, a difference comes from the brand."
+     },
+     {
+      "kind": "one",
+      "ask": "Wen wants to know if music helps him run faster. On Monday he runs with music on a dry road. On Tuesday he runs on the same road without music, in heavy rain. He's faster on Monday. Why can't he be sure that the music helped?",
+      "choices": [
+       {
+        "text": "He forgot to measure how fast he ran",
+        "why": "He knows that he was faster on Monday, so he did measure it."
+       },
+       {
+        "text": "He should run with music on both days",
+        "why": "Then he couldn't compare running with music and without it."
+       },
+       {
+        "text": "The rain could be why he was slower on Tuesday",
+        "right": true
+       },
+       {
+        "text": "He should run on a different road each day",
+        "why": "Then even more things would be different."
+       }
+      ],
+      "why": "Two things were different: the music and the weather. He has to keep the weather the same to test only the music."
+     },
+     {
+      "kind": "one",
+      "ask": "A class tests a new plant food. Ten plants get water with the plant food. Ten other plants get only water. All 20 plants get the same light. Which plants are the control group?",
+      "choices": [
+       {
+        "text": "The ten plants that get the plant food",
+        "why": "They get the thing that's being tested."
+       },
+       {
+        "text": "The ten plants that get only water",
+        "right": true
+       },
+       {
+        "text": "All 20 plants, because the light is the same",
+        "why": "The same light is a control variable. A control group is something else."
+       },
+       {
+        "text": "The ten plants that grow the most",
+        "why": "You choose the control group before the test, not when you see the results."
+       }
+      ],
+      "why": "These plants don't get the new food, so the class can see what happens without it. The same light for all is a control variable."
+     }
+    ]
+   }
+  ]
+ },
+ "854": {
+  "sets": [
+   {
+    "after": "pantstomaintainbalancedgroups.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "A sports teacher wants to test a new warm-up. She needs two groups of 15 students, and the groups should be as similar as possible. How should she make them?",
+      "choices": [
+       {
+        "text": "Let students choose the group they like",
+        "why": "Students who like sports may all choose the same group."
+       },
+       {
+        "text": "Put the 15 fastest students in one group",
+        "why": "Then one group is faster before the test even starts."
+       },
+       {
+        "text": "Put the first 15 who arrive in one group",
+        "why": "Students who arrive early may be different from the others."
+       },
+       {
+        "text": "Pull names out of a bag without looking",
+        "right": true
+       }
+      ],
+      "why": "Every student has the same chance to be in each group. That's randomization, and it helps to make the groups similar."
+     },
+     {
+      "kind": "one",
+      "ask": "Bilal tests a new way to study. The first 15 students who ask for it can use it. Another 15 students study as usual. The first group gets better scores. Why can't Bilal be sure that the new way works?",
+      "choices": [
+       {
+        "text": "Students who ask first may already study more",
+        "right": true
+       },
+       {
+        "text": "Both groups should have used the new way",
+        "why": "Then he'd have no group to compare with."
+       },
+       {
+        "text": "Better scores show that it doesn't work",
+        "why": "Better scores could mean that it works. Look at how he made the groups."
+       },
+       {
+        "text": "The groups should have different sizes",
+        "why": "Groups of the same size are good. Look at who is in them."
+       }
+      ],
+      "why": "The groups may have been different before the test began. Bilal should put students into groups by chance."
+     },
+     {
+      "kind": "one",
+      "ask": "A team tests a reading app with 20 second graders and 20 eighth graders. They want to make two groups by chance. Each group must have 10 students from each grade. What should they do?",
+      "choices": [
+       {
+        "text": "Flip a coin for all 40 students",
+        "why": "By chance, one group could get many more older students."
+       },
+       {
+        "text": "Split each grade into two halves by chance",
+        "right": true
+       },
+       {
+        "text": "Put one grade in each group",
+        "why": "Then one group would be much older than the other."
+       },
+       {
+        "text": "Let the eighth graders choose first",
+        "why": "Then the students would decide, not chance."
+       }
+      ],
+      "why": "Chance still decides who goes where, but each group gets the same mix of ages. That's stratified randomization."
+     }
+    ]
+   }
+  ]
+ },
+ "858": {
+  "sets": [
+   {
+    "after": "validmeasureisusuallyreliable.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "You put the same bag of rice on a kitchen scale three times. It shows 500 grams, then 320 grams, then 710 grams. What do you know about the scale?",
+      "choices": [
+       {
+        "text": "It works well, because it shows a number each time",
+        "why": "Look at the three numbers. The bag didn't change."
+       },
+       {
+        "text": "It's reliable, because you used it three times",
+        "why": "Using it three times is a good test. Now look at what the test shows."
+       },
+       {
+        "text": "It isn't reliable, because the numbers don't match",
+        "right": true
+       },
+       {
+        "text": "It's right at least once, so you can trust it",
+        "why": "You can't know which number is right, or if any of them is."
+       }
+      ],
+      "why": "The same bag should give about the same number every time. Reliable means consistent."
+     },
+     {
+      "kind": "all",
+      "ask": "Farah tests how many words people can remember. Some people do it in a quiet room, others in a loud hall. Some get long instructions, others get short ones. Which two changes make her test more reliable?",
+      "choices": [
+       {
+        "text": "Use the quiet room for everyone",
+        "right": true
+       },
+       {
+        "text": "Give a prize to the best player",
+        "why": "A prize doesn't change the rooms or the instructions."
+       },
+       {
+        "text": "Stop after the first three people",
+        "why": "With fewer people, she has less data. Look at what's different from person to person."
+       },
+       {
+        "text": "Read the same instructions to everyone",
+        "right": true
+       }
+      ],
+      "why": "Now every person is tested in the same way. Different rooms and instructions can't change the scores anymore."
+     },
+     {
+      "kind": "one",
+      "ask": "When it's 8:00, the clock in your kitchen shows 8:10. When it's 9:00, it shows 9:10. This happens every day. What can you say about the clock?",
+      "choices": [
+       {
+        "text": "It's reliable and valid, because it never changes",
+        "why": "It never changes, but does it show the right time?"
+       },
+       {
+        "text": "It isn't reliable, because the time is wrong",
+        "why": "Reliable doesn't mean right. It means consistent. Is the mistake the same every day?"
+       },
+       {
+        "text": "It's valid but not reliable, because it shows the time",
+        "why": "Valid means accurate. Compare 8:00 with what the clock shows."
+       },
+       {
+        "text": "It's reliable but not valid, because the time is wrong",
+        "right": true
+       }
+      ],
+      "why": "It makes the same mistake every day, so it's consistent. But it doesn't show the right time, so it isn't accurate."
+     }
+    ]
+   }
+  ]
+ },
+ "861": {
+  "sets": [
+   {
+    "after": "tshouldbebothreliableandvalid.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "A teacher wants to know if students can multiply. The test is a long story in very hard English. Some students who multiply well get a low score, because they can't read it. What is wrong with the test?",
+      "choices": [
+       {
+        "text": "It measures reading, not only multiplying",
+        "right": true
+       },
+       {
+        "text": "It gives a new score every time you take it",
+        "why": "That would be a problem with reliability. The story doesn't say that this happens."
+       },
+       {
+        "text": "It has too many numbers in it",
+        "why": "The numbers aren't the problem. Look at why some students get a low score."
+       },
+       {
+        "text": "It should be harder for good students",
+        "why": "A harder test wouldn't help them. Look at why they get a low score."
+       }
+      ],
+      "why": "The teacher wanted to measure multiplying, but the score also depends on reading. A valid test measures what it should measure."
+     },
+     {
+      "kind": "one",
+      "ask": "Researchers ask 300 students at a sports school how long they sleep. Most of them say 9 hours. Then a website writes, \"Teenagers everywhere sleep 9 hours.\" What is wrong with this?",
+      "choices": [
+       {
+        "text": "Students can't know how long they sleep",
+        "why": "Most people can tell you about how long they sleep. Look at which students were asked."
+       },
+       {
+        "text": "The researchers should have asked only one student",
+        "why": "One student would tell them even less about teenagers everywhere."
+       },
+       {
+        "text": "Sports students may sleep more than other teenagers",
+        "right": true
+       },
+       {
+        "text": "The website should have asked the 300 students again",
+        "why": "Their answers would still come from the same school."
+       }
+      ],
+      "why": "The study looked at one kind of school. External validity asks if a result also fits other people and places."
+     },
+     {
+      "kind": "one",
+      "ask": "Leila tries a new way to learn Spanish words. In the same month, she also starts lessons with a tutor. Her scores go up, and she says, \"The new way works!\" What should she think about?",
+      "choices": [
+       {
+        "text": "Scores can't show anything about learning",
+        "why": "Scores can show a lot. Look at what else changed that month."
+       },
+       {
+        "text": "The tutor could be the reason for her scores",
+        "right": true
+       },
+       {
+        "text": "Her scores went up, so she must be right",
+        "why": "Something made her scores go up. Was there only one new thing?"
+       },
+       {
+        "text": "A month is too short to learn new words",
+        "why": "Her scores went up, so she did learn something."
+       }
+      ],
+      "why": "Two things changed in the same month, so she can't know which one helped. Internal validity asks if something else could be the cause."
+     }
+    ]
+   }
+  ]
+ },
+ "884": {
+  "sets": [
+   {
+    "after": "atmentdecisionsandpatientcare.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Your aunt joins a sleep study that uses an EEG. The team asks her to come with clean hair, without gel or oil. Why does this matter?",
+      "choices": [
+       {
+        "text": "Hair gel changes the way the brain works",
+        "why": "Gel stays on the hair. It doesn't reach the brain."
+       },
+       {
+        "text": "Small sensors have to stick to the skin on her head",
+        "right": true
+       },
+       {
+        "text": "An EEG takes photos of the hair on her head",
+        "why": "An EEG doesn't take photos. Think about how it records the brain."
+       },
+       {
+        "text": "An EEG needs hair to carry the signals from the brain",
+        "why": "Hair doesn't carry the signals. Think about where the small sensors go."
+       }
+      ],
+      "why": "Gel or oil could make it harder to attach the sensors. They stay on top of the skin, and it doesn't hurt."
+     },
+     {
+      "kind": "one",
+      "ask": "A team wants to follow the brain's electrical signals, second by second, while people fall asleep. Why is an EEG a good choice?",
+      "choices": [
+       {
+        "text": "It takes clear pictures of the brain's shape",
+        "why": "An EEG shows brain waves. It doesn't take pictures."
+       },
+       {
+        "text": "It shows what people are dreaming about",
+        "why": "An EEG can't show dreams. Think about what it records."
+       },
+       {
+        "text": "It uses radiation to follow the signals",
+        "why": "An EEG doesn't use radiation."
+       },
+       {
+        "text": "It records brain activity as it happens",
+        "right": true
+       }
+      ],
+      "why": "An EEG records electrical signals in real time, so the team can see the brain waves change as people fall asleep."
+     },
+     {
+      "kind": "one",
+      "ask": "A team records students' brain waves for 30 minutes in a quiet lab. But they really want to know about a normal school day, with classes, lunch and sports. What should they change?",
+      "choices": [
+       {
+        "text": "Use a portable EEG that students can wear all day",
+        "right": true
+       },
+       {
+        "text": "Ask students to think about school in the lab",
+        "why": "Thinking about school isn't the same as being there."
+       },
+       {
+        "text": "Record for 40 minutes instead of 30 minutes",
+        "why": "Ten more minutes in a quiet lab still isn't a school day."
+       },
+       {
+        "text": "Play sounds from a school in the lab",
+        "why": "The students would still sit in a lab. They wouldn't eat lunch or play sports."
+       }
+      ],
+      "why": "A portable EEG, called an ambulatory EEG, records while people live their normal day. That fits the team's question."
+     }
+    ]
+   }
+  ]
+ },
+ "887": {
+  "sets": [
+   {
+    "after": "implantsorsevereclaustrophobia",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Your cousin joins an fMRI study about music. In the scanner, she starts to move her head to the song. The researcher asks her to stop. Why?",
+      "choices": [
+       {
+        "text": "Moving uses the oxygen that her brain needs",
+        "why": "Her brain still gets its oxygen. Think about what the scanner is making."
+       },
+       {
+        "text": "Moving makes the music harder to hear",
+        "why": "The problem isn't the music. Think about what the scanner is making."
+       },
+       {
+        "text": "Moving makes the brain images less clear",
+        "right": true
+       },
+       {
+        "text": "Moving stops the magnets in the scanner",
+        "why": "The magnets keep working. Think about what happens when you move while someone takes your photo."
+       }
+      ],
+      "why": "The scanner takes many images, and fMRI is sensitive to movement. It's like a photo: if you move, it isn't clear."
+     },
+     {
+      "kind": "one",
+      "ask": "In an fMRI study, people do math problems in their heads. The team wants to know which brain areas work harder during math. What should they compare these brain images with?",
+      "choices": [
+       {
+        "text": "Nothing, because the images show active areas",
+        "why": "Many brain areas are active all the time. How would the team know which ones work harder during math?"
+       },
+       {
+        "text": "Images of the same people while they rest",
+        "right": true
+       },
+       {
+        "text": "A drawing of the brain from a textbook",
+        "why": "A drawing shows where the areas are. It doesn't show how active they are."
+       },
+       {
+        "text": "The math problems that the people solved",
+        "why": "The problems show what the people did. They don't show what the brain did."
+       }
+      ],
+      "why": "If an area is more active during math than at rest, it probably helps with math. fMRI studies usually compare two conditions."
+     },
+     {
+      "kind": "all",
+      "ask": "A team can use an EEG or an fMRI for its next study, but not both. Which two questions fit an fMRI better than an EEG?",
+      "choices": [
+       {
+        "text": "Does the brain react to a sound in less than half a second?",
+        "why": "fMRI follows blood flow, and that changes too slowly for this."
+       },
+       {
+        "text": "Which parts of the brain are active when people read?",
+        "right": true
+       },
+       {
+        "text": "How do the brain's electrical signals change during sleep?",
+        "why": "fMRI doesn't measure electrical signals. An EEG does."
+       },
+       {
+        "text": "Which parts of the brain work harder when people are happy?",
+        "right": true
+       }
+      ],
+      "why": "Both ask where in the brain something happens, and fMRI is very good at showing that. An EEG is better for fast electrical signals."
+     }
+    ]
+   }
+  ]
+ },
+ "890": {
+  "sets": [
+   {
+    "after": "cializedequipmentandfacilities",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "One map of your town shows where the streets are. Another map shows which streets are busy right now. Which map is more similar to a PET scan, and why?",
+      "choices": [
+       {
+        "text": "The second map, because it shows activity",
+        "right": true
+       },
+       {
+        "text": "The second map, because it shows the streets better",
+        "why": "Both maps show the streets. Look at what only the second map shows."
+       },
+       {
+        "text": "The first map, because it shows where things are",
+        "why": "That's more like an image of the body's structure. Think about what a PET scan measures."
+       },
+       {
+        "text": "The first map, because it always stays the same",
+        "why": "A PET scan shows something that can change from day to day."
+       }
+      ],
+      "why": "A PET scan shows how active the cells are, not only what the body looks like. The second map shows activity too: the streets that are busy."
+     },
+     {
+      "kind": "one",
+      "ask": "In a PET study, healthy people play a memory game. On the image, one area of the brain is much brighter than the rest. What does the bright area tell the team?",
+      "choices": [
+       {
+        "text": "This area is bigger than the others",
+        "why": "Bright doesn't mean big. Think about where the tracer goes."
+       },
+       {
+        "text": "This area has no tracer in it",
+        "why": "The scanner detects the tracer. An area without any tracer would be dark."
+       },
+       {
+        "text": "The cells there were more active",
+        "right": true
+       },
+       {
+        "text": "This area was closer to the scanner",
+        "why": "The scanner is a ring around the person. Think about why cells take in the tracer."
+       }
+      ],
+      "why": "Active cells need more energy, so they take in more of the tracer. More tracer makes the area look brighter."
+     },
+     {
+      "kind": "one",
+      "ask": "A team wants to see which brain areas are active while healthy students play a game. A PET scan and an fMRI could both show this. For a PET scan, a tracer has to go into the body first. The team wants the simplest scan for the students. Which one should they choose?",
+      "choices": [
+       {
+        "text": "PET, because it always costs less",
+        "why": "PET costs more than some other scans. Look at how the two scans are different in the story."
+       },
+       {
+        "text": "fMRI, because it works without a tracer",
+        "right": true
+       },
+       {
+        "text": "PET, because it shows more structure",
+        "why": "PET shows less structure than MRI. And this team wants to see activity."
+       },
+       {
+        "text": "fMRI, because it records electrical signals",
+        "why": "fMRI follows blood flow, not electrical signals. Look for a better reason."
+       }
+      ],
+      "why": "Both scans can answer the question, but an fMRI doesn't need a tracer. A PET scan uses only a small amount of it, and it's the better tool for some other questions."
+     }
+    ]
+   }
+  ]
+ },
+ "893": {
+  "sets": [
+   {
+    "after": "ailthanMRIforcertainconditions",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "You take one photo of a statue from the front. Your friend walks around it and takes 30 photos from every side. Whose photos are more similar to a CT scan, and why?",
+      "choices": [
+       {
+        "text": "Yours, because a CT scan only looks from the front",
+        "why": "A CT scanner moves around the body. It doesn't stay in one place."
+       },
+       {
+        "text": "Yours, because one clear image is enough",
+        "why": "One image is more similar to a normal X-ray."
+       },
+       {
+        "text": "Your friend's, because the photos are newer",
+        "why": "It doesn't matter when they were taken. Look at how your friend took them."
+       },
+       {
+        "text": "Your friend's, because they show many angles",
+        "right": true
+       }
+      ],
+      "why": "A CT scan takes many X-ray images from different angles. A computer puts them together, so they show much more than one image."
+     },
+     {
+      "kind": "one",
+      "ask": "A soccer player falls on her arm. A normal X-ray doesn't clearly show if a small bone is broken, and the doctors want to know soon. Why could a CT scan help?",
+      "choices": [
+       {
+        "text": "It's fast and shows bones in more detail",
+        "right": true
+       },
+       {
+        "text": "It shows how much energy the bone cells use",
+        "why": "That's closer to a PET scan. Think about what a CT scan shows."
+       },
+       {
+        "text": "It makes images without any radiation",
+        "why": "A CT scan uses X-rays, and X-rays are a kind of radiation."
+       },
+       {
+        "text": "It shows the electrical signals in her arm",
+        "why": "Electrodes record electrical signals. A CT scan uses X-rays."
+       }
+      ],
+      "why": "A CT scan is quick, and it can show small details that may not appear on a normal X-ray."
+     },
+     {
+      "kind": "one",
+      "ask": "A team wants to see how the brain changes while people learn a language. They plan to take brain images of healthy students every week for a year. Why is a CT scan a poor choice?",
+      "choices": [
+       {
+        "text": "It can't make images of the brain",
+        "why": "CT scans can show the brain too. Think about how the images are made."
+       },
+       {
+        "text": "It takes too long to do every week",
+        "why": "A CT scan is fast. Think about how the images are made."
+       },
+       {
+        "text": "It uses radiation, and they plan 52 scans",
+        "right": true
+       },
+       {
+        "text": "It only works one time for each person",
+        "why": "People can have more than one CT scan. Think about how the images are made."
+       }
+      ],
+      "why": "Doctors use a CT scan when it helps a person, and they keep the radiation low. These students are healthy and don't need one, so a tool without radiation fits better."
+     }
+    ]
+   }
+  ]
+ },
+ "900": {
+  "sets": [
+   {
+    "after": "timeDataanalysiscanbecomplex",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "A sports lab wants to know which leg muscles work hardest when you jump. What should it record?",
+      "choices": [
+       {
+        "text": "Signals from the scalp (EEG)",
+        "why": "That shows what the brain does. Look at which part of the body the lab asks about."
+       },
+       {
+        "text": "Signals from the muscles (EMG)",
+        "right": true
+       },
+       {
+        "text": "Signals from the heart (ECG)",
+        "why": "That shows how the heart beats. The lab asks about your legs."
+       },
+       {
+        "text": "Signals from one single brain cell",
+        "why": "One brain cell can't show how hard your legs work."
+       }
+      ],
+      "why": "Muscles make electrical signals when they work, and an EMG records them. The lab can compare the signals of each muscle."
+     },
+     {
+      "kind": "one",
+      "ask": "A team wants to know what one single brain cell does. Someone says, \"Let's put EEG sensors on the scalp.\" Why won't this work?",
+      "choices": [
+       {
+        "text": "An EEG is too slow to follow brain signals",
+        "why": "An EEG is very good at showing when things happen. Think about how many cells it records."
+       },
+       {
+        "text": "An EEG can only record signals from the heart",
+        "why": "An EEG records the brain. An ECG records the heart."
+       },
+       {
+        "text": "An EEG shows the brain's shape, not its signals",
+        "why": "An EEG does record signals. Think about how many cells they come from."
+       },
+       {
+        "text": "An EEG records large groups of cells together",
+        "right": true
+       }
+      ],
+      "why": "From the scalp, you get the signals of many cells at once. To study one cell, an electrode has to be inside it or very near it."
+     },
+     {
+      "kind": "all",
+      "ask": "Electrophysiology records electrical signals in the body. Which two questions could it help to answer?",
+      "choices": [
+       {
+        "text": "How quickly does the brain react to a sound?",
+        "right": true
+       },
+       {
+        "text": "What shape are the bones in a hand?",
+        "why": "Electrical signals don't show shapes. You need an image for that."
+       },
+       {
+        "text": "Is the heartbeat steady while a person sleeps?",
+        "right": true
+       },
+       {
+        "text": "How much blood flows to one part of the brain?",
+        "why": "Blood flow isn't an electrical signal."
+       }
+      ],
+      "why": "The brain and the heart both use electrical signals. Recording them shows very well when things happen."
+     }
+    ]
+   }
+  ]
+ },
+ "913": {
+  "sets": [
+   {
+    "after": "eybeforeusingitinthefullstudy.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "You want to know what students think of the school lunch. You write a survey. Which question lets everyone give an honest answer?",
+      "choices": [
+       {
+        "text": "Why is the school lunch so bad this year?",
+        "why": "This question already says that the lunch is bad."
+       },
+       {
+        "text": "Don't you agree that the lunch is too cold?",
+        "why": "This pushes people to say yes."
+       },
+       {
+        "text": "How do you rate the school lunch, from 1 to 5?",
+        "right": true
+       },
+       {
+        "text": "How much do you love our great new lunch?",
+        "why": "This question already says that the lunch is great."
+       }
+      ],
+      "why": "It doesn't tell people what to think. People who like the lunch and people who don't can both answer it."
+     },
+     {
+      "kind": "order",
+      "ask": "Your class wants to know how students get to school. Put the steps for your survey in order.",
+      "choices": [
+       {
+        "text": "Send the survey to the whole school",
+        "place": 4
+       },
+       {
+        "text": "Write the questions",
+        "place": 2
+       },
+       {
+        "text": "Try the questions with five friends and fix what is unclear",
+        "place": 3
+       },
+       {
+        "text": "Decide exactly what you want to find out",
+        "place": 1
+       }
+      ],
+      "hint": "You can't write good questions before you know your goal. Find problems with a few people before everyone sees the survey.",
+      "why": "You know your goal, write questions for it, and test them with a few people. Then the whole school gets a survey that works."
+     },
+     {
+      "kind": "one",
+      "ask": "In Santiago's survey, 95 of 100 students say they always recycle their bottles. But every day, the trash at school is full of bottles. How can he learn what students really do?",
+      "choices": [
+       {
+        "text": "Count the bottles in the trash and in the recycling bin",
+        "right": true
+       },
+       {
+        "text": "Ask the same 100 students the same question again",
+        "why": "They would probably give the same answers."
+       },
+       {
+        "text": "Ask the teachers to guess how many students recycle",
+        "why": "A guess doesn't show what students do."
+       },
+       {
+        "text": "Ask only the five students who didn't say \"always\"",
+        "why": "They already told him that they don't always recycle. What about the other 95?"
+       }
+      ],
+      "why": "People don't always report their own behavior correctly. Counting shows what they do, not only what they say."
+     }
+    ]
+   }
+  ]
+ },
+ "917": {
+  "sets": [
+   {
+    "after": "lguidelinesthroughoutthestudy.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "A school librarian wants to know if students borrow books more often when the books are near the door. She knows how often each book was borrowed last month. What should she do next?",
+      "choices": [
+       {
+        "text": "Ask students if they like coming to the library",
+        "why": "That's about the whole library, not about where a book is."
+       },
+       {
+        "text": "Count how many books there are on every shelf",
+        "why": "That number doesn't show if the place of a book matters."
+       },
+       {
+        "text": "Ask students which ten books in the library they like the most",
+        "why": "That shows which books are popular. She wants to know if the place near the door makes a difference."
+       },
+       {
+        "text": "Put some books near the door and count how often they're borrowed",
+        "right": true
+       }
+      ],
+      "why": "She changes one thing and compares the result with last month. That's an experiment, and it can show if one thing causes another."
+     },
+     {
+      "kind": "one",
+      "ask": "A survey shows that 70 of 100 students left the chess club after one month. The numbers don't say why. What should the club do next?",
+      "choices": [
+       {
+        "text": "Make a graph that shows the 70 students",
+        "why": "A graph shows the same number in a new way. It doesn't give a reason."
+       },
+       {
+        "text": "Talk with some of the students who left",
+        "right": true
+       },
+       {
+        "text": "Ask the 30 students who stayed why they like it",
+        "why": "They can say why they stayed. The club wants to know why others left."
+       },
+       {
+        "text": "Count the 100 students again next month",
+        "why": "That would give the club one more number, but no reason."
+       }
+      ],
+      "why": "Numbers show what happened. A talk can show why. Using both is called mixed methods."
+     },
+     {
+      "kind": "one",
+      "ask": "Viktor says, \"My test shows that people remember more words on blue paper.\" When you ask how he did the test, he says it's a secret. Why is this a problem in research?",
+      "choices": [
+       {
+        "text": "Research should always have a surprising result",
+        "why": "A result doesn't have to be surprising."
+       },
+       {
+        "text": "Nobody is allowed to test paper and memory",
+        "why": "This is a normal thing to test. Look at what he does after the test."
+       },
+       {
+        "text": "Nobody can repeat the test and check the result",
+        "right": true
+       },
+       {
+        "text": "He shouldn't tell anyone about his result",
+        "why": "Sharing a result is good. Look at the part he doesn't share."
+       }
+      ],
+      "why": "Other people must be able to do the same test. If they get the same result, everyone can trust it more."
+     }
+    ]
+   }
+  ]
+ },
+ "920": {
+  "sets": [
+   {
+    "after": "ent,andscientificallyreliable.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Two hospitals test the same cream for dry skin. One uses it twice a day. The other one uses it once a week. Now nobody can compare the results. What was missing?",
+      "choices": [
+       {
+        "text": "One plan that both hospitals had to follow",
+        "right": true
+       },
+       {
+        "text": "A third hospital to test the same cream",
+        "why": "A third hospital could use the cream in a third way."
+       },
+       {
+        "text": "More patients who have very dry skin",
+        "why": "More patients wouldn't help if each hospital uses the cream in its own way."
+       },
+       {
+        "text": "A stronger cream that works more quickly",
+        "why": "Both hospitals had the same cream. Look at how they used it."
+       }
+      ],
+      "why": "A protocol is a plan that says how a treatment is given. When everyone follows it, the results can be compared."
+     },
+     {
+      "kind": "one",
+      "ask": "You see this ad online: \"Our vitamin candy is proven to work! Five people tried it and felt great.\" What would best show you if the candy really works?",
+      "choices": [
+       {
+        "text": "A video of the five people who felt great",
+        "why": "It would show the same five people again."
+       },
+       {
+        "text": "More people who say that it tastes good",
+        "why": "Taste doesn't show that it works."
+       },
+       {
+        "text": "A famous athlete who eats it every day",
+        "why": "That's only one more person, and the company may pay that person."
+       },
+       {
+        "text": "A large study that compares it with normal candy",
+        "right": true
+       }
+      ],
+      "why": "Five people are very few, and they may have felt great without it. A large study with a comparison can show if the candy makes a difference."
+     },
+     {
+      "kind": "order",
+      "ask": "A new medicine for coughs goes through several tests. Put the steps in order.",
+      "choices": [
+       {
+        "text": "Compare it, in a very large group, with the medicine that doctors use now",
+        "place": 3
+       },
+       {
+        "text": "Test if it's safe in a small group",
+        "place": 1
+       },
+       {
+        "text": "Keep looking for problems after it's approved",
+        "place": 4
+       },
+       {
+        "text": "See how well it works for people who have a cough",
+        "place": 2
+       }
+      ],
+      "hint": "Safety comes first, with only a few people. The large test comes later, and the checks don't stop after approval.",
+      "why": "First safe, then helpful, then compared with what we have, and then years of checking. These are the four phases of a clinical trial."
+     }
+    ]
+   }
+  ]
+ },
+ "924": {
+  "sets": [
+   {
+    "after": "dtobiasedormisleadingfindings.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Your school has 800 students. You want to know if they like the new school hours, but you can only ask 50. Which 50 students should you ask?",
+      "choices": [
+       {
+        "text": "50 students from the computer club",
+        "why": "They're easy to find, but they may not think like the rest of the school."
+       },
+       {
+        "text": "50 students chosen by chance from the full list",
+        "right": true
+       },
+       {
+        "text": "The first 50 who arrive in the morning",
+        "why": "Students who come early may like the new hours more than others do."
+       },
+       {
+        "text": "50 students that you and your friends know",
+        "why": "Friends often think alike. Most of the school would be missing."
+       }
+      ],
+      "why": "Everyone on the list has the same chance, so your 50 are more likely to be similar to the whole school."
+     },
+     {
+      "kind": "one",
+      "ask": "Your class wants to interview people in your town who keep bees. There are very few of them, and there's no list. Your teacher already knows two. What is a good way to find more?",
+      "choices": [
+       {
+        "text": "Choose every tenth name from a list of the town",
+        "why": "Most people in town don't keep bees, so you'd find almost nobody."
+       },
+       {
+        "text": "Talk to people who are sitting in the library",
+        "why": "They're easy to reach, but probably none of them keeps bees."
+       },
+       {
+        "text": "Ask those two if they know others who keep bees",
+        "right": true
+       },
+       {
+        "text": "Put all the names in town in a hat and pull ten",
+        "why": "Very few people in town keep bees. You would probably pull ten wrong names."
+       }
+      ],
+      "why": "People who keep bees often know each other. This is called snowball sampling, and it helps with groups that are hard to find."
+     },
+     {
+      "kind": "one",
+      "ask": "A town asks 500 people at the swimming pool if it should build a second pool. 460 of them say yes. The newspaper writes, \"Our town wants a second pool.\" What is the problem?",
+      "choices": [
+       {
+        "text": "People at a pool may like pools more than others do",
+        "right": true
+       },
+       {
+        "text": "500 people are too few to learn anything",
+        "why": "500 people can be enough. Look at where they were asked."
+       },
+       {
+        "text": "460 out of 500 people is less than half",
+        "why": "Half of 500 is 250, so 460 is much more than half."
+       },
+       {
+        "text": "The newspaper should have asked more swimmers",
+        "why": "More swimmers would give the same kind of answer."
+       }
+      ],
+      "why": "All 500 people came from one place, so they may think differently from the rest of the town. A big sample can still be a poor one."
+     }
+    ]
+   }
+  ]
+ }
+}

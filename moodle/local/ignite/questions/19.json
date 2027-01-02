@@ -1,0 +1,940 @@
+{
+ "256": {
+  "sets": [
+   {
+    "after": "kepredictionsorcreateananswer.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "You listen to a lot of piano songs in a music app. The next day, the app shows you new piano songs that you may like. You didn't ask for them. How did the app choose them?",
+      "choices": [
+       {
+        "text": "It saw a pattern in the songs you play",
+        "right": true
+       },
+       {
+        "text": "A person at the company knows you well",
+        "why": "Millions of people use an app like this. Nobody could choose songs for each of them."
+       },
+       {
+        "text": "It picked new songs with no reason",
+        "why": "Then you would see all kinds of music. Look at what you played and what it showed you."
+       },
+       {
+        "text": "It asked your friends what you like",
+        "why": "Nothing here says that it asked anyone. Look at what you did in the app."
+       }
+      ],
+      "why": "The app noticed that you often play piano songs and predicted that you want more. Many AI tools use patterns like this."
+     },
+     {
+      "kind": "one",
+      "ask": "Mei wants a picture of a dragon that plays chess. Nobody has made a picture like this before. Which kind of AI tool can help her?",
+      "choices": [
+       {
+        "text": "One that finds pictures already online",
+        "why": "It can only find pictures that someone has made. This one doesn't exist yet."
+       },
+       {
+        "text": "One that sorts her photos by date",
+        "why": "It puts her own photos in order. She has no photo of a dragon."
+       },
+       {
+        "text": "One that makes new pictures from words",
+        "right": true
+       },
+       {
+        "text": "One that unlocks a phone with a face",
+        "why": "It looks at a face and decides if it's you. It doesn't draw anything."
+       }
+      ],
+      "why": "Mei writes what she wants, and the tool makes a new picture. AI that creates new things is called generative AI."
+     },
+     {
+      "kind": "one",
+      "ask": "Kwame has an app that finds faces in photos. He says, \"It uses AI, so it can teach me Korean too.\" What should you tell him?",
+      "choices": [
+       {
+        "text": "The app needs a few days to learn Korean",
+        "why": "Time won't change it. The app was made to find faces."
+       },
+       {
+        "text": "AI tools are built for different jobs",
+        "right": true
+       },
+       {
+        "text": "AI can't help anyone learn a language",
+        "why": "Some AI tools can, for example translation tools. Look at what this app does."
+       },
+       {
+        "text": "He needs a newer phone for that",
+        "why": "A new phone doesn't change what this app was made to do."
+       }
+      ],
+      "why": "An app that is great with faces can't always help with languages. He needs a tool that was made for that job."
+     }
+    ]
+   }
+  ]
+ },
+ "262": {
+  "sets": [
+   {
+    "after": "erisnotalwaysthecorrectanswer.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "A computer learns from 1,000 photos of cats and dogs. All the cats are on a sofa, and all the dogs are on grass. Then it sees a cat on grass. Which mistake could it make?",
+      "choices": [
+       {
+        "text": "It says that there is no animal",
+        "why": "Every photo it learned from has an animal. Think about what it saw on grass each time."
+       },
+       {
+        "text": "It says that the sofa is a cat",
+        "why": "There is no sofa in the new photo. Look at what is there."
+       },
+       {
+        "text": "It can't give any answer at all",
+        "why": "It will still make a prediction. Think about which old photos look like the new one."
+       },
+       {
+        "text": "It says that the cat is a dog",
+        "right": true
+       }
+      ],
+      "why": "In all its examples, the animal on grass was a dog. It compares the new photo to that pattern, so it can make a mistake."
+     },
+     {
+      "kind": "one",
+      "ask": "Imani asks a chatbot, \"What is my dog's name?\" She never told it. The chatbot says, \"Your dog's name is Max.\" That's wrong. Why did it say Max?",
+      "choices": [
+       {
+        "text": "Many dogs are called Max, so it guessed",
+        "right": true
+       },
+       {
+        "text": "It looked at the photos on her phone",
+        "why": "Nothing here says that it saw her photos. And a photo of her dog wouldn't show the name Max."
+       },
+       {
+        "text": "It thought that she was someone else",
+        "why": "It doesn't know who anyone is. Think about how it chooses its words."
+       },
+       {
+        "text": "It wanted to make her laugh",
+        "why": "It doesn't think or joke the way a person does. Think about how it chooses its words."
+       }
+      ],
+      "why": "It had no facts about her dog, so it gave a likely name from its patterns. A likely answer isn't always a true one."
+     },
+     {
+      "kind": "one",
+      "ask": "A chatbot tells two friends, \"I'm sure the library closes at 8 today.\" On the library's door, a sign says, \"Today we close at 6.\" What should they believe, and why?",
+      "choices": [
+       {
+        "text": "The chatbot, because it sounds very sure",
+        "why": "It can sound sure and still be wrong. It predicts words that fit the question."
+       },
+       {
+        "text": "The sign, because chatbots are always wrong",
+        "why": "Chatbots are right many times, so \"always\" isn't true. There is a better reason."
+       },
+       {
+        "text": "The sign, because the library knows its own hours",
+        "right": true
+       },
+       {
+        "text": "The chatbot, because it has learned from so much text",
+        "why": "It learned from older examples. Today's hours may not be in them."
+       }
+      ],
+      "why": "The chatbot only gives the most likely answer. The library wrote the sign for today, so it really knows."
+     }
+    ]
+   }
+  ]
+ },
+ "264": {
+  "sets": [
+   {
+    "after": "oeseruptin5simplebulletpoints.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "You are studying rivers for a test. You type, \"Tell me about rivers.\" The answer is long and too hard for you. Which prompt is better?",
+      "choices": [
+       {
+        "text": "Please tell me more about rivers, with all the details.",
+        "why": "You would get an even longer answer. Tell the AI what you need."
+       },
+       {
+        "text": "Tell me about rivers again, but do it really well.",
+        "why": "The AI can't know what \"well\" means for you."
+       },
+       {
+        "text": "My test is tomorrow, so tell me about rivers fast!",
+        "why": "The AI still doesn't know your grade or what you want to learn about rivers."
+       },
+       {
+        "text": "I'm in Grade 6. Explain how rivers form in 4 short points.",
+        "right": true
+       }
+      ],
+      "why": "It says who you are, what you want to know and how the answer should look. So the answer will be easier for you to use."
+     },
+     {
+      "kind": "all",
+      "ask": "Sofia needs an invitation to her little brother's birthday party. She types, \"Write an invitation.\" The result sounds like a letter from a bank. Which two lines should she add to her prompt?",
+      "choices": [
+       {
+        "text": "It's for a child's birthday party in the park.",
+        "right": true
+       },
+       {
+        "text": "Make it as long as you can.",
+        "why": "A very long invitation is hard to read. Look at what the AI didn't know."
+       },
+       {
+        "text": "His friends are six, so use simple, happy words.",
+        "right": true
+       },
+       {
+        "text": "I really need a good invitation.",
+        "why": "That doesn't tell the AI what \"good\" means for this party."
+       }
+      ],
+      "why": "The AI didn't know what the party was or who would read the invitation. Now it has both facts."
+     },
+     {
+      "kind": "one",
+      "ask": "Andrei's little brother is five. The little boy asks why it gets dark at night. Andrei wants to get an answer from AI and read it to his brother. Which prompt is best?",
+      "choices": [
+       {
+        "text": "I'm in Grade 9. Explain why it gets dark, in 3 sentences.",
+        "why": "The length is good, but this answer would be for someone in Grade 9. Look at who will listen."
+       },
+       {
+        "text": "Tell a five-year-old why it gets dark, in 3 sentences.",
+        "right": true
+       },
+       {
+        "text": "Explain why it gets dark, and use the right science words.",
+        "why": "His brother may not know those words yet."
+       },
+       {
+        "text": "Why does it get dark? Write as much as you can about it.",
+        "why": "A five-year-old won't listen to a very long answer."
+       }
+      ],
+      "why": "The prompt says who the answer is for and how long it should be. So the words will fit his brother."
+     }
+    ]
+   }
+  ]
+ },
+ "266": {
+  "sets": [
+   {
+    "after": "eatpromptinglikeaconversation.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "You ask an AI for three gifts under $10 for your dad. You love the first two, but the third one costs $90. What should you type next?",
+      "choices": [
+       {
+        "text": "Replace the third gift with one under $10.",
+        "right": true
+       },
+       {
+        "text": "Give me three new gifts for my dad, please.",
+        "why": "Then you lose the two gifts you love. Only one of them is a problem."
+       },
+       {
+        "text": "That's wrong. Please try it again.",
+        "why": "The AI won't know what is wrong. Two of the gifts were good."
+       },
+       {
+        "text": "Thank you! These are all perfect.",
+        "why": "One gift costs $90. Compare it with what you asked for."
+       }
+      ],
+      "why": "You keep what is good and say exactly what to change. That's how you improve an answer."
+     },
+     {
+      "kind": "order",
+      "ask": "You want to understand how volcanoes work, and you use an AI to help you learn. Put the steps in order.",
+      "choices": [
+       {
+        "text": "Ask, \"Can you explain that part with an example?\"",
+        "place": 3
+       },
+       {
+        "text": "Ask, \"How do volcanoes work?\"",
+        "place": 1
+       },
+       {
+        "text": "Read the example and see if it all makes sense now",
+        "place": 4
+       },
+       {
+        "text": "Read the answer and find the part that confuses you",
+        "place": 2
+       }
+      ],
+      "hint": "Start with your question. You can only ask about a confusing part after you have read the answer.",
+      "why": "You ask, check and improve. You can do this again and again until you understand."
+     },
+     {
+      "kind": "one",
+      "ask": "You ask an AI for the rules of a card game for two players. The answer is good, but it also has the rules for three, four and five players. You want a short page to print. What should you do?",
+      "choices": [
+       {
+        "text": "Print it all, because the AI wrote it that way",
+        "why": "The AI doesn't know that you want a short page. You can still ask for changes."
+       },
+       {
+        "text": "Ask it for a different card game",
+        "why": "The game is fine. Only a part of the answer is a problem."
+       },
+       {
+        "text": "Ask it to keep only the rules for two players",
+        "right": true
+       },
+       {
+        "text": "Type \"Make it better\" and print the result",
+        "why": "The AI has to guess what \"better\" means for you. The text could even get longer."
+       }
+      ],
+      "why": "You saw what you don't need and asked for exactly that change. Now the page is short and has every rule for your game."
+     }
+    ]
+   }
+  ]
+ },
+ "273": {
+  "sets": [
+   {
+    "after": "risnotthesameasacorrectanswer.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "A chatbot gives you a beautiful quote from a famous writer. You look in her books and on trusted websites, but the quote isn't there. What most likely happened?",
+      "choices": [
+       {
+        "text": "The quote is real, because it sounds like her",
+        "why": "An AI can copy how a writer sounds. That doesn't mean she said it."
+       },
+       {
+        "text": "She said it, but nobody else wrote it down",
+        "why": "If nobody wrote it down, the chatbot had nothing to learn it from."
+       },
+       {
+        "text": "The books and the websites all have a mistake",
+        "why": "It isn't likely that all of them forgot it. Only one source has this quote."
+       },
+       {
+        "text": "The chatbot invented the quote",
+        "right": true
+       }
+      ],
+      "why": "AI can invent quotes, names and dates that sound real. If you can't find a quote anywhere else, don't use it."
+     },
+     {
+      "kind": "one",
+      "ask": "You ask an AI who plays for your city's basketball team. It names a player who moved to another team last month. Why is the answer wrong?",
+      "choices": [
+       {
+        "text": "Its information is older than the change",
+        "right": true
+       },
+       {
+        "text": "It likes that player more than the others",
+        "why": "An AI doesn't have a favorite player. Look for another reason."
+       },
+       {
+        "text": "You asked the question in the wrong way",
+        "why": "Your question was clear. Look at when the player moved."
+       },
+       {
+        "text": "It can't answer questions about sports",
+        "why": "It can talk about many sports. Look at what happened last month."
+       }
+      ],
+      "why": "Some AI tools don't know about recent changes. For news, check a source that is up to date, like the team's own website."
+     },
+     {
+      "kind": "one",
+      "ask": "Valentina asks an AI tool for ten pictures of a doctor. All ten show men. She knows many doctors who are women. What does this most likely show about the tool?",
+      "choices": [
+       {
+        "text": "It checked, and almost all doctors are men",
+        "why": "Valentina knows many doctors who are women. A tool like this copies patterns and doesn't check facts."
+       },
+       {
+        "text": "It learned from pictures with too few women",
+        "right": true
+       },
+       {
+        "text": "It can't make good pictures of people",
+        "why": "The pictures can look good. Look at who is missing from them."
+       },
+       {
+        "text": "It needs more than ten pictures to be fair",
+        "why": "Ten pictures are enough to show both men and women. Think about what the tool learned from."
+       }
+      ],
+      "why": "AI learns from things that people made. If those examples are unfair, the results can be unfair too. This is called bias."
+     }
+    ]
+   }
+  ]
+ },
+ "275": {
+  "sets": [
+   {
+    "after": "eylineConfidenceisnotevidence.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "An AI says, \"Your town's pool is free for students this summer.\" You want to go with your friends. What is the best way to find out if it's true?",
+      "choices": [
+       {
+        "text": "Ask the same AI if it's really sure",
+        "why": "It can say yes and still be wrong. You need a different source."
+       },
+       {
+        "text": "Ask a friend who uses the same AI",
+        "why": "Your friend may have the same wrong answer."
+       },
+       {
+        "text": "Look at the pool's own website",
+        "right": true
+       },
+       {
+        "text": "See if the answer sounds sure",
+        "why": "An AI can sound sure about anything. That doesn't prove it."
+       }
+      ],
+      "why": "The pool decides what it costs, so its own website is a good place to check."
+     },
+     {
+      "kind": "one",
+      "ask": "An AI helps you learn about your city for a school report. Your teacher wants you to check the facts. Which sentence is the most important one to check?",
+      "choices": [
+       {
+        "text": "In 1962, 48 percent of the people here were farmers.",
+        "right": true
+       },
+       {
+        "text": "Some people like big cities, and others like small towns.",
+        "why": "Most people would agree with this. Look for a sentence that is more exact."
+       },
+       {
+        "text": "A city has many streets, shops, homes and schools.",
+        "why": "You can see this every day. Look for something you can't see yourself."
+       },
+       {
+        "text": "People in a city often travel to school or to work.",
+        "why": "You know this from your own life. Look for something that is new to you."
+       }
+      ],
+      "why": "It has a year and a number, and an AI can get both wrong. Always check dates and statistics in another source."
+     },
+     {
+      "kind": "one",
+      "ask": "An AI says that a bridge opened in 1941. A university's website and a museum's website both say 1932. You can write only one year on your poster. Which one do you choose, and why?",
+      "choices": [
+       {
+        "text": "1941, because the AI explained it so well",
+        "why": "A good explanation can still have a wrong year in it."
+       },
+       {
+        "text": "1941, because the AI is newer than the websites",
+        "why": "Being new doesn't make an answer true. Look at which sources agree."
+       },
+       {
+        "text": "1932, because the older year is always safer",
+        "why": "An older year isn't always the true one. There is a better reason to choose."
+       },
+       {
+        "text": "1932, because two trusted sources agree",
+        "right": true
+       }
+      ],
+      "why": "You compared the sources, and two good ones say the same. That is stronger than one answer from an AI."
+     }
+    ]
+   }
+  ]
+ },
+ "279": {
+  "sets": [
+   {
+    "after": "?Iftheanswerisno,donotshareit.",
+    "questions": [
+     {
+      "kind": "all",
+      "ask": "You want an AI to help you write a birthday poem for your grandfather. Which two things are safe to tell it?",
+      "choices": [
+       {
+        "text": "He loves fishing and old songs",
+        "right": true
+       },
+       {
+        "text": "His home address, to make the poem personal",
+        "why": "An address is private information, and a poem doesn't need it."
+       },
+       {
+        "text": "He tells the same funny joke every Sunday",
+        "right": true
+       },
+       {
+        "text": "A private photo of him in the hospital",
+        "why": "He may not want anyone else to see that photo."
+       }
+      ],
+      "why": "Both help with the poem, and neither one tells strangers who he is or where he lives."
+     },
+     {
+      "kind": "one",
+      "ask": "You don't understand one question on a form for a library card. You have already written your address and your school ID number on the form. How can you safely ask an AI for help?",
+      "choices": [
+       {
+        "text": "Upload a photo of the whole form",
+        "why": "The photo also shows your address and your school ID number."
+       },
+       {
+        "text": "Type only the question you don't understand",
+        "right": true
+       },
+       {
+        "text": "Type everything, then delete the chat",
+        "why": "You can delete the chat, but you can't be sure that your details are really gone."
+       },
+       {
+        "text": "Type your school ID number, but no address",
+        "why": "That number is private too, and it won't help the AI explain the question."
+       }
+      ],
+      "why": "The AI can explain the question without knowing anything about you."
+     },
+     {
+      "kind": "one",
+      "ask": "Your friend is sad and told you about a private family problem. You want to help, so you ask a chatbot for ideas. Which message is best?",
+      "choices": [
+       {
+        "text": "Here are all of my friend's messages. What should I say?",
+        "why": "Your friend wrote those messages to you, not to a chatbot."
+       },
+       {
+        "text": "My friend Pia Berg from Hill School is sad. What can I do?",
+        "why": "The name and the school tell others who is sad. Your friend may not want that."
+       },
+       {
+        "text": "Here is my friend's secret. What do you think about it?",
+        "why": "Your friend trusted you with this. Other people may be able to see what you type."
+       },
+       {
+        "text": "My friend is sad. How can I be a good friend right now?",
+        "right": true
+       }
+      ],
+      "why": "You get ideas, and your friend's story stays private. If anyone could be in danger, tell an adult you trust right away."
+     }
+    ]
+   }
+  ]
+ },
+ "281": {
+  "sets": [
+   {
+    "after": "creating:FearExcitementUrgency",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "You get a message: \"You won a new phone! Click here in the next 10 minutes!\" You never entered a contest. What should you do?",
+      "choices": [
+       {
+        "text": "Click the link before the time is over",
+        "why": "The 10 minutes are there to make you hurry. Look at what you know about this contest."
+       },
+       {
+        "text": "Send it to your friends, so they can win too",
+        "why": "Then your friends could click on a dangerous link."
+       },
+       {
+        "text": "Don't click, and show it to an adult you trust",
+        "right": true
+       },
+       {
+        "text": "Write back and ask if it's really true",
+        "why": "The person who sent it can just say yes. You still wouldn't know."
+       }
+      ],
+      "why": "You can't win a contest that you never entered. A scam often makes you excited and asks you to hurry."
+     },
+     {
+      "kind": "one",
+      "ask": "Your grandmother gets a call. It sounds just like your cousin Pavel. The voice says, \"I need money now. Please don't tell anyone.\" What should she do?",
+      "choices": [
+       {
+        "text": "End the call and call Pavel's usual number",
+        "right": true
+       },
+       {
+        "text": "Send the money, because it's Pavel's voice",
+        "why": "AI can copy a voice. Hearing it doesn't prove that it's Pavel."
+       },
+       {
+        "text": "Ask the caller, \"Are you really Pavel?\"",
+        "why": "The caller can just say yes, even if it isn't true."
+       },
+       {
+        "text": "Send a little money now and the rest later",
+        "why": "If it's a scam, even a little money is gone. She needs to know first who is calling."
+       }
+      ],
+      "why": "If Pavel really needs help, he can tell her on his own phone. \"Now\" and \"don't tell anyone\" are signs of a scam. It's always OK to end a call like this and find out first."
+     },
+     {
+      "kind": "one",
+      "ask": "In a video, your principal says, \"No school tomorrow!\" It looks real. A new account with no name posted it. What is the best way to find out if it's true?",
+      "choices": [
+       {
+        "text": "Watch it again and look closely at the face",
+        "why": "A fake video can look perfect. The face alone won't tell you."
+       },
+       {
+        "text": "Look at the school's own website",
+        "right": true
+       },
+       {
+        "text": "Count how many people shared it",
+        "why": "Many people share things without checking them first."
+       },
+       {
+        "text": "Ask the account that posted it",
+        "why": "You don't know who owns that account, and they may not tell you the truth."
+       }
+      ],
+      "why": "The school's own website is a source you can trust. Where a video comes from tells you more than how real it looks."
+     }
+    ]
+   }
+  ]
+ },
+ "283": {
+  "sets": [
+   {
+    "after": "portyourthinking,notreplaceit.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "You are writing an essay. Your teacher says, \"You may use AI for ideas, but every sentence must be your own.\" What is OK?",
+      "choices": [
+       {
+        "text": "Ask AI for an essay and change a few words",
+        "why": "Most of the sentences would still come from AI."
+       },
+       {
+        "text": "Ask AI to write only the last paragraph",
+        "why": "The sentences in that paragraph wouldn't be yours. Read your teacher's rule again."
+       },
+       {
+        "text": "Ask AI for an essay that sounds like you",
+        "why": "It could sound like you, but you wouldn't have written it."
+       },
+       {
+        "text": "Ask AI for three ideas for the introduction",
+        "right": true
+       }
+      ],
+      "why": "You get ideas, and then you choose one and write it yourself. That follows your teacher's rule."
+     },
+     {
+      "kind": "one",
+      "ask": "You have a math test on Friday, and fractions are hard for you. Your teacher says AI is fine for practice. Which prompt will help you the most on Friday?",
+      "choices": [
+       {
+        "text": "Do my fraction homework and give me only the answers.",
+        "why": "Your homework would be done, but you wouldn't learn how to do it on Friday."
+       },
+       {
+        "text": "Solve 20 fraction questions so that I can read them.",
+        "why": "Reading can help a little, but on Friday you have to solve them yourself."
+       },
+       {
+        "text": "Give me 5 questions. I'll solve them, and you check my steps.",
+        "right": true
+       },
+       {
+        "text": "Tell me which questions my teacher will put on the test.",
+        "why": "The AI can't know that. You need to be ready for any question."
+       }
+      ],
+      "why": "You do the thinking, and the AI shows you which step to look at again. On Friday, you will be able to do it without help."
+     },
+     {
+      "kind": "one",
+      "ask": "Thandi wrote a poem for school. Her teacher allows AI only for spelling. The AI fixes three words, but it also adds two new lines. What should Thandi do?",
+      "choices": [
+       {
+        "text": "Keep the new lines, because they sound good",
+        "why": "They may sound good, but she didn't write them. Look at what her teacher allows."
+       },
+       {
+        "text": "Keep the fixed words and delete the new lines",
+        "right": true
+       },
+       {
+        "text": "Keep the new lines, but change a word in each",
+        "why": "The lines would still come from AI, even with one new word."
+       },
+       {
+        "text": "Delete the new lines and the fixed words",
+        "why": "Her teacher allows help with spelling, so she doesn't have to delete all of it."
+       }
+      ],
+      "why": "Spelling help is allowed, and every line of the poem is still hers. The AI supported her work and didn't replace it."
+     }
+    ]
+   }
+  ]
+ },
+ "285": {
+  "sets": [
+   {
+    "after": "achshouldnotplaythegameforyou.",
+    "questions": [
+     {
+      "kind": "one",
+      "ask": "Your teacher lets you use AI for a report. You like one sentence from the AI, but you can't explain what it means. What should you do before you give the report to your teacher?",
+      "choices": [
+       {
+        "text": "Keep it, because it makes the report sound smart",
+        "why": "If your teacher asks about it, you won't have an answer."
+       },
+       {
+        "text": "Change two words in it, so it sounds like you",
+        "why": "You still wouldn't know what it means."
+       },
+       {
+        "text": "Learn what it means and say it in your own words",
+        "right": true
+       },
+       {
+        "text": "Ask the AI to make it sound even better",
+        "why": "It may sound better, but ask yourself if you could explain it."
+       }
+      ],
+      "why": "Now you understand it and can explain it. That's a good test for any work you give to a teacher."
+     },
+     {
+      "kind": "all",
+      "ask": "You want to be class president, and you have to give a speech. You want AI to help you like a coach. Which two messages should you send?",
+      "choices": [
+       {
+        "text": "Which part of my speech is hard to understand?",
+        "right": true
+       },
+       {
+        "text": "Write my speech, and I will practice reading it.",
+        "why": "Then the AI does the main work for you. A coach doesn't play the game for you."
+       },
+       {
+        "text": "Ask me questions that my class could ask me.",
+        "right": true
+       },
+       {
+        "text": "Decide what I should promise to my class.",
+        "why": "That's an important decision, and it should be yours."
+       }
+      ],
+      "why": "A coach gives feedback and asks questions. You still decide what to say, and you write it yourself."
+     },
+     {
+      "kind": "one",
+      "ask": "Your teacher's rule is, \"If you used AI, say how.\" An AI gave you three ideas for your report. You wrote all of the text yourself. What should you do?",
+      "choices": [
+       {
+        "text": "Say that AI gave you three ideas",
+        "right": true
+       },
+       {
+        "text": "Say nothing, because you wrote the text",
+        "why": "You did write the text, but that isn't the whole story. Read the rule again."
+       },
+       {
+        "text": "Say it only if your teacher asks you",
+        "why": "The rule already asks you. You don't have to wait for a question."
+       },
+       {
+        "text": "Say that AI wrote the report",
+        "why": "That isn't true. You wrote all of the text."
+       }
+      ],
+      "why": "It's honest, and it follows the rule. Your teacher can see what AI did and what you did."
+     }
+    ]
+   }
+  ]
+ },
+ "287": {
+  "sets": [
+   {
+    "after": "keepsyouincontroloftheproject.",
+    "questions": [
+     {
+      "kind": "order",
+      "ask": "You start a school project about your town, and your teacher lets you use AI for help. Put the steps in order.",
+      "choices": [
+       {
+        "text": "Write down what you already know about that question",
+        "place": 2
+       },
+       {
+        "text": "Open the AI tool and ask about those parts",
+        "place": 4
+       },
+       {
+        "text": "Choose one question that your project will answer",
+        "place": 1
+       },
+       {
+        "text": "Mark the parts where you still need help",
+        "place": 3
+       }
+      ],
+      "hint": "First you need a goal. Then you see what you already know, and that shows you where you need help. The AI tool comes last.",
+      "why": "Your plan is ready before you type a word. So you lead the project, and the AI only helps."
+     },
+     {
+      "kind": "one",
+      "ask": "Nikolai has no plan. He types, \"Make a project about birds,\" and gets five pages. He doesn't like them, and he doesn't know what he wants to show. What should he do now?",
+      "choices": [
+       {
+        "text": "Type the same words into another AI tool",
+        "why": "Another tool doesn't know what he wants either."
+       },
+       {
+        "text": "Ask for ten pages and keep the best five",
+        "why": "More pages won't tell him what he wants to show."
+       },
+       {
+        "text": "Stop, and decide on his goal and his own part",
+        "right": true
+       },
+       {
+        "text": "Choose a topic that is easier than birds",
+        "why": "Birds are a good topic. Look at what was missing before he typed."
+       }
+      ],
+      "why": "When he knows his goal and what he will do himself, he can ask for the right help. A plan keeps him in control."
+     },
+     {
+      "kind": "one",
+      "ask": "You are making a project about your family's recipes. Your teacher lets you use AI for some parts. Which part can an AI not do for you?",
+      "choices": [
+       {
+        "text": "Check the spelling of the recipes",
+        "why": "AI can help with spelling. Think about something it can't know."
+       },
+       {
+        "text": "Find a few ideas for the title",
+        "why": "AI can give you ideas for a title, and then you choose one."
+       },
+       {
+        "text": "Put the recipes into a table",
+        "why": "AI can turn a list into a table. Think about something it can't know."
+       },
+       {
+        "text": "Ask your family for its stories",
+        "right": true
+       }
+      ],
+      "why": "Your family's stories aren't in any AI tool. When you plan, decide which parts you should do yourself."
+     }
+    ]
+   }
+  ]
+ },
+ "289": {
+  "sets": [
+   {
+    "after": "rsjustasmuchasthefinalproduct.",
+    "questions": [
+     {
+      "kind": "all",
+      "ask": "Your teacher lets you use AI for a project. Your teacher wants to see how you worked, not only the final page. Which two things should you keep?",
+      "choices": [
+       {
+        "text": "An idea that you decided not to use",
+        "right": true
+       },
+       {
+        "text": "Notes from a friend who had the same topic",
+        "why": "Those show how your friend worked. Your teacher wants to see how you worked."
+       },
+       {
+        "text": "The questions that you typed into the AI",
+        "right": true
+       },
+       {
+        "text": "New notes you write at the end to look like early ones",
+        "why": "These notes would only look real. They wouldn't show how you really worked."
+       }
+      ],
+      "why": "Both show what you thought and chose while you worked. Even an idea you didn't use is part of your project."
+     },
+     {
+      "kind": "one",
+      "ask": "An AI gave you a wrong date. You found the mistake with a library book and fixed it. Now your teacher asks you to write about how you worked. What should you say about the date?",
+      "choices": [
+       {
+        "text": "The AI gave a wrong date, and I fixed it with a book.",
+        "right": true
+       },
+       {
+        "text": "Nothing, because the mistake isn't there anymore.",
+        "why": "Then your teacher wouldn't know that you checked the facts. That was good work."
+       },
+       {
+        "text": "There were no mistakes in this project from the start.",
+        "why": "That isn't true, and it hides the work you did."
+       },
+       {
+        "text": "The AI was right about everything, so I used it all.",
+        "why": "One date was wrong. Your teacher wants to know what really happened."
+       }
+      ],
+      "why": "It says what the AI got wrong and what you changed. That shows your teacher that you check facts."
+     },
+     {
+      "kind": "one",
+      "ask": "You made a computer game for a club contest. The rules allow some help from AI. A judge asks, \"What did you decide yourself?\" Which answer fits the question best?",
+      "choices": [
+       {
+        "text": "The game has 12 levels, and it works on every phone.",
+        "why": "That tells the judge about the game, not about your decisions."
+       },
+       {
+        "text": "I worked on the game every day for a whole month.",
+        "why": "That shows that you worked hard. The judge asks what you chose."
+       },
+       {
+        "text": "AI is a big help when you want to make a game.",
+        "why": "That's about AI. The judge asks about you."
+       },
+       {
+        "text": "I chose the story and the rules. AI helped with names.",
+        "right": true
+       }
+      ],
+      "why": "It names your own choices and is honest about the help. If you keep notes while you work, a question like this is easy."
+     }
+    ]
+   }
+  ]
+ }
+}
