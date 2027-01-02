@@ -88,7 +88,7 @@ const Supporters = () => {
   const ink = (y: number) => (y > 0.61 ? 'text-[var(--text-charcoal)]' : 'text-white');
 
   return (
-    <section className="relative flex min-h-[calc(100svh-var(--header))] flex-col justify-end overflow-hidden bg-[#29213f]" aria-labelledby="supporters-heading">
+    <section className="relative flex min-h-[calc(100svh-var(--header))] flex-col justify-end overflow-hidden bg-[#141C45]" aria-labelledby="supporters-heading">
       <img src={art('Wall Sky.webp')} alt="" width="1536" height="2221" draggable="false" style={{ height: `max(144.6vw, ${100 / end}%, var(--least))`, transform: `translateY(${-end * 100}%)` }} className="absolute left-0 top-full w-full max-w-none object-cover [--least:106rem] md:[--least:132rem]" />
       <div className={`relative ${ranks.length || loading ? 'pb-32 pt-14 md:pb-[max(8rem,8.6vw)] md:pt-20' : 'my-auto py-14'} ${!ranks.length && loading ? 'mb-auto' : ''}`}>
         <div className={`px-4 text-center ${ranks.length ? `pb-[4.5rem] md:pb-[max(6rem,6.4vw)] ${ink(place(0) - 0.11)}` : 'text-white'}`}>

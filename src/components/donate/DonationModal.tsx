@@ -32,7 +32,7 @@ export default function DonationModal({ amount, onClose }: { amount: number; onC
     if (choice === 'other' && pointer.current) customInput.current?.focus();
   }, [choice]);
 
-  return <dialog ref={dialog} className="donation-dialog" style={{ '--tier-color': look.color } as CSSProperties} aria-labelledby={`${id}-title`} onClose={onClose}
+  return <dialog ref={dialog} className="donation-dialog" style={{ '--tier-color': look.color } as CSSProperties} data-light={look.light || undefined} aria-labelledby={`${id}-title`} onClose={onClose}
     onMouseDown={(event) => { if (event.target === dialog.current) dialog.current?.close(); }}>
     <form className="donation-form" onSubmit={(event) => { event.preventDefault(); pay.current?.click(); }}>
       <header className="donation-head">
@@ -48,7 +48,7 @@ export default function DonationModal({ amount, onClose }: { amount: number; onC
         <fieldset>
           <legend>Choose an Amount</legend>
           <div className="donation-amounts" onPointerDown={() => { pointer.current = true; }} onKeyDown={() => { pointer.current = false; }}>
-            {tierLooks.map((tier, index) => <label key={tier.name} style={{ '--tier-color': tier.color } as CSSProperties}>
+            {tierLooks.map((tier, index) => <label key={tier.name} style={{ '--tier-color': tier.color } as CSSProperties} data-light={tier.light || undefined}>
               <input type="radio" name="amount" value={DONATION_AMOUNTS[index]} checked={choice === DONATION_AMOUNTS[index]} onChange={() => setChoice(DONATION_AMOUNTS[index])} />
               <b>{formatDollars(DONATION_AMOUNTS[index])}</b> <span>{tier.name}</span>
             </label>)}

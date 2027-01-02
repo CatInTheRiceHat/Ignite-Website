@@ -9,8 +9,8 @@ const tiers = [
   ['Ember', '$250–$999', 'rgb(245, 164, 155)'],
   ['Flare', '$1,000–$4,999', 'rgb(255, 188, 135)'],
   ['Solaris', '$5,000–$9,999', 'rgb(248, 219, 138)'],
-  ['Cobalt', '$10,000–$49,999', 'rgb(157, 191, 242)'],
-  ['Nova', '$50,000+', 'rgb(206, 185, 243)'],
+  ['Cobalt', '$10,000–$49,999', 'rgb(238, 243, 250)'],
+  ['Nova', '$50,000+', 'rgb(157, 191, 242)'],
 ];
 
 async function expectSettledAt(page: Page, index: number) {
@@ -99,13 +99,14 @@ test('the camera climbs through the original PNGs and the five exact tiers', asy
     const tier = page.locator('.sponsor-tier').nth(i);
     const card = tier.locator('.sponsor-tier-card');
     await expect(card).toHaveCSS('opacity', '1');
-    const ink = isPhone(page) ? 'rgb(0, 0, 0)' : 'rgb(255, 255, 255)';
+    // White words cannot be read on the white tier, so its words are dark.
+    const ink = isPhone(page) ? 'rgb(0, 0, 0)' : name === 'Cobalt' ? 'rgb(53, 43, 41)' : 'rgb(255, 255, 255)';
     await expect(card).toHaveCSS('background-color', isPhone(page) ? 'rgba(255, 255, 255, 0.75)' : color);
     await expect(card).toHaveCSS('color', ink);
     await expect(card.locator('h2')).toHaveCSS('color', ink);
     await expect(card.locator('h2')).toHaveText(`${name} Tier`);
     await expect(card.locator('.sponsor-tier-range')).toHaveText(range);
-    await expect(page.locator('.sponsor-character').nth(i).locator('img')).toHaveAttribute('src', `/sponsors/sponsorship/${name}.png?v=20261106-2046`);
+    await expect(page.locator('.sponsor-character').nth(i).locator('img')).toHaveAttribute('src', `/sponsors/sponsorship/${name}.png?v=20270101-1650`);
     await expect.poll(async () => (await glass.boundingBox())!.x).toBeCloseTo(opening!.x, 0);
     // The original, shorter thermometer shows one tier at a time.
     if (i > 0) await expect(page.locator('.sponsor-tier-card').nth(i - 1)).toHaveCSS('opacity', '0');

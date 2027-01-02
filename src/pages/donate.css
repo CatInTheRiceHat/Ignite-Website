@@ -25,7 +25,7 @@
 .donate-hint-button:hover { border-color: var(--primary-orange-dark); background: var(--primary-orange-dark); }
 
 .donation-dialog { width: min(560px, calc(100vw - 24px)); max-width: none; max-height: none; margin: auto; padding: 0; border: 0; border-radius: 28px; background: var(--bg-cream); color: #352B29; overflow: hidden; }
-.donation-dialog::backdrop { background: #29213fb3; }
+.donation-dialog::backdrop { background: #141c45b3; }
 .donation-form { display: flex; flex-direction: column; max-height: calc((100dvh - 24px) / var(--donation-zoom, 1)); }
 /* Bigger on computers, as far as the screen is tall enough to show all of it. */
 @media (min-width: 700px) and (min-height: 880px) { .donation-dialog { --donation-zoom: 1.05; zoom: 1.05; } }
@@ -36,6 +36,9 @@
 .donation-head p { margin: 4px 0 0; font-size: 18px; font-weight: 800; line-height: 1.4; }
 .donation-close { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; }
 .donation-close:hover { background: #ffffff40; }
+/* The white tier: white words cannot be read on it, so they are dark. */
+.donation-dialog[data-light] .donation-head { color: #352B29; text-shadow: none; }
+.donation-dialog[data-light] .donation-close:hover { background: #352b291a; }
 .donation-body { display: grid; gap: 20px; min-height: 0; padding: 20px 24px; overflow-y: auto; overscroll-behavior: contain; }
 .donation-body :is(legend, h3) { margin-bottom: 10px; font-family: var(--font-heading); font-size: 17px; font-weight: 700; line-height: 1.4; }
 .donation-amounts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -44,6 +47,7 @@
 .donation-amounts b { font-size: 21px; font-weight: 800; line-height: 1.3; }
 .donation-amounts span { font-size: 14px; font-weight: 700; line-height: 1.4; text-align: center; }
 .donation-amounts label:hover, .donation-amounts label:has(:checked) { border-color: #352B29; background: var(--tier-color); color: #FFFFFF; text-shadow: 0 1px 2px #352b2926; }
+.donation-amounts label[data-light]:is(:hover, :has(:checked)) { color: #352B29; text-shadow: none; }
 .donation-amounts label:has(:focus-visible), .donation-custom { margin-top: 14px; }
 .donation-custom label { font-size: 15px; font-weight: 800; }
 .donation-custom > div { display: flex; align-items: center; gap: 6px; margin-top: 6px; padding: 0 16px; border: 2px solid #352b2959; border-radius: 14px; background: #FFFFFF; font-size: 20px; font-weight: 800; }
