@@ -43,16 +43,16 @@ function Merch() {
         <h2 id="merch-heading" className={`${headingStyles} text-[var(--primary-orange)]`}>Ignite Merch</h2>
         <p className="mx-auto mt-4 max-w-2xl text-xl leading-relaxed text-[var(--text-light)]">Take a little Sol with you. These are on the way. Start learning now to earn Embers, and save them to trade for your favorites.</p>
       </div>
-      <ul className="mx-auto mt-12 flex max-w-6xl flex-wrap justify-center gap-3 sm:gap-4">
+      <ul className="mx-auto mt-12 flex max-w-7xl flex-wrap justify-center gap-3 sm:gap-4">
         {merch.map((item, i) => (
-          <li key={item.name} className="w-[calc(50%-.375rem)] sm:w-[calc(33.333%-.75rem)] lg:w-[calc(20%-.8rem)]"><BlurFade delay={(i % 5) * 0.06} className={`h-full overflow-hidden rounded-3xl bg-white text-center text-[var(--text-charcoal)] transition-transform duration-300 hover:-translate-y-2 hover:rotate-0 ${i % 2 ? 'rotate-1' : '-rotate-1'}`}>
+          <li key={item.name} className="w-[calc(50%-.375rem)] sm:w-[calc(33.333%-.75rem)] lg:w-[calc(16.666%-.84rem)]"><BlurFade delay={(i % 6) * 0.06} className={`h-full overflow-hidden rounded-3xl bg-white text-center text-[var(--text-charcoal)] transition-transform duration-300 hover:-translate-y-2 hover:rotate-0 ${i % 2 ? 'rotate-1' : '-rotate-1'}`}>
             <img src={`/shop/${encodeURIComponent(item.art)}.webp`} alt="" width={1024} height={1024} loading="lazy" className="aspect-square w-full object-cover" />
             <p className="px-2 pt-3 font-display text-lg font-bold leading-snug">{item.name}</p>
             <p className="px-2 pb-4 pt-1 text-base leading-snug text-[var(--text-light)]">{item.text}</p>
           </BlurFade></li>
         ))}
         {/* A prize still to be decided, as in the shop. */}
-        <li className="w-[calc(50%-.375rem)] sm:w-[calc(33.333%-.75rem)] lg:w-[calc(20%-.8rem)]"><BlurFade delay={(merch.length % 5) * 0.06} className="flex h-full items-center justify-center rounded-3xl bg-[var(--primary-orange)] py-12 font-rammetto text-8xl text-white transition-transform duration-300 hover:-translate-y-2 hover:rotate-0 rotate-1">?</BlurFade></li>
+        <li className="w-[calc(50%-.375rem)] sm:w-[calc(33.333%-.75rem)] lg:w-[calc(16.666%-.84rem)]"><BlurFade delay={(merch.length % 6) * 0.06} className="flex h-full items-center justify-center rounded-3xl bg-[var(--primary-orange)] py-12 font-rammetto text-8xl text-white transition-transform duration-300 hover:-translate-y-2 hover:rotate-0 rotate-1">?</BlurFade></li>
       </ul>
     </section>
   );
