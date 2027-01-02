@@ -347,43 +347,43 @@ describe('POST /api/second-life', () => {
       for (const request of [{ action: 'start', round: 1 }, { action: 'answer', round: 1, answer: 'a hat' }, { action: 'results' }]) expect(await ask(request)).toMatchObject(signIn);
     });
 
-    it('moves into the account the player signs in with, and the game goes on from there', async () => {
+    it('is not part of the account’s game: signing in starts at the first round', async () => {
       const { ask, jar } = browser();
-      await ask({ action: 'start', round: 0 });
-      await ask({ action: 'answer', round: 0, answer: 'flame  a lamp shade' });
-      jar.pass = pass({}, token(5));
-      const back = (await ask({ action: 'state' })).json.game;
-      expect(back).toMatchObject({ total: 50, rounds: [{ answer: 'flame a lamp shade' }] });
-      expect(back.guest).toBeUndefined();
-      await ask({ action: 'start', round: 1 });
-      expect((await ask({ action: 'answer', round: 1, answer: 'spark  a door stop' })).json.game).toMatchObject({ total: 75 });
-      // A second account in the same browser does not get the same round.
-      jar.pass = pass({}, token(6));
-      expect((await ask({ action: 'state' })).json.game.rounds).toHaveLength(0);
-    });
-
-    it('never touches a game the account has already begun', async () => {
-      const store = memoryStore();
-      await call({ action: 'start', round: 0 }, { store, cookie: pass({}, token(5)) });
-      await call({ action: 'answer', round: 0, answer: 'kindling  a cleaning rag' }, { store, cookie: pass({}, token(5)) });
-      const { ask, jar } = browser({ store });
       await ask({ action: 'start', round: 0 });
       await ask({ action: 'answer', round: 0, answer: 'inferno  a dropped earring finder' });
       jar.pass = pass({}, token(5));
-      expect((await ask({ action: 'state' })).json.game).toMatchObject({ total: 10 });
+      const fresh = (await ask({ action: 'state' })).json.game;
+      expect(fresh).toMatchObject({ total: 0, rounds: [], current: null });
+      expect(fresh.guest).toBeUndefined();
+      expect((await ask({ action: 'start', round: 0 })).json.game).toMatchObject({ current: { round: 0, leftMs: 30000 } });
+      expect((await ask({ action: 'answer', round: 0, answer: 'spark  a door stop' })).json.game).toMatchObject({ total: 25 });
     });
 
-    it('is free once in a browser, and stays behind when someone signs in much later', async () => {
+    it('leaves the day’s numbers alone', async () => {
+      const store = memoryStore();
+      const answers = async (ask: (request: unknown) => ReturnType<typeof call>, round: number) => {
+        await ask({ action: 'start', round });
+        return ask({ action: 'answer', round, answer: 'inferno  the very same idea' });
+      };
+      // Many free tries with one idea do not make it a common one.
+      for (let i = 0; i < 24; i++) expect((await answers(browser({ store }).ask, 0)).json.game.rounds[0]).toMatchObject({ points: 100 });
+      const { ask, jar } = browser({ store });
+      jar.pass = pass({}, token(5));
+      let last = await answers(ask, 0);
+      expect(last.json.game.rounds[0]).toMatchObject({ points: 100 });
+      for (let round = 1; round < 5; round++) last = await answers(ask, round);
+      // The player is the only one the day has counted, for the first object as for the others.
+      const stats = last.json.results.rounds as { similar: number | null }[];
+      expect(last.json.results.players).toBe(1);
+      expect(stats[0].similar).toEqual(stats[1].similar);
+    });
+
+    it('is free once in a browser', async () => {
       const yesterday = guestCookie({ token: token(7), began: START - 86400000 }, true);
       expect(yesterday).toMatch(/; Path=\/api\/second-life; Max-Age=31536000; HttpOnly; SameSite=Lax; Secure$/);
       const cookie = yesterday.split(';')[0];
       for (const request of [{ action: 'state' }, { action: 'start', round: 0 }]) expect(await call(request, { cookie })).toMatchObject(signIn);
       expect((await call({ action: 'state' }, { cookie: `${cookie}; ${pass({}, token(5))}` })).status).toBe(200);
-      const store = memoryStore();
-      const early = guestCookie({ token: token(7), began: START - 3600000 }, false).split(';')[0];
-      await call({ action: 'start', round: 0 }, { store, cookie: early });
-      await call({ action: 'answer', round: 0, answer: 'flame  a lamp shade' }, { store, cookie: early });
-      expect((await call({ action: 'state' }, { store, cookie: `${early}; ${pass({}, token(5))}` })).json.game.rounds).toHaveLength(0);
     });
   });
 

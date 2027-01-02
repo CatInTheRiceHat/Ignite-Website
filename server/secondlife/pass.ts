@@ -4,8 +4,7 @@ import { isPlayer } from '../../src/secondlife/shared/protocol.js';
 // Who may play. A whole game is for people signed in to the Learning Hub. The Hub's page for the game (moodle/local/ignite/play.php) gives the
 // browser a signed cookie and sends it here. The cookie holds a scrambled number for the account, so nothing in it says who it is,
 // and one account has one game a day on every device. The secret is the one the Hub and this server already share for Sol.
-// Everyone else gets the first round once. A cookie with a random number remembers it, and the round moves into their account's game
-// when they sign in.
+// Everyone else gets the first round once, as a try. A cookie with a random number remembers it. It is not part of their account's game.
 
 export const PASS_COOKIE = 'ignite_second_life';
 export const GUEST_COOKIE = 'ignite_second_life_guest';

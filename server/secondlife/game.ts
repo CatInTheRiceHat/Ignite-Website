@@ -142,7 +142,8 @@ export function createGame({ store, prefix, salt, judge, now = Date.now, perMinu
       const count = new Map(pairs(perRound[i * 2 + 1]));
       const ideas: { label: string; level: Level; count: number }[] = [];
       for (const [id, text] of pairs(perRound[i * 2])) {
-        if (id === round.group) continue;
+        // An idea nobody had in a game of their own came from a free try.
+        if (id === round.group || !(Number(count.get(id)) > 0)) continue;
         try {
           const idea = JSON.parse(text) as Idea;
           // Only the judge's own short words are shown, never what a player typed, and only for ideas it found fit to share.
@@ -163,19 +164,6 @@ export function createGame({ store, prefix, salt, judge, now = Date.now, perMinu
   const reply = async (key: Keys, day: string, saved: Saved): Promise<Reply> => ({ game: view(day, saved, now()), ...(saved.done ? { results: await results(key, saved) } : {}) });
 
   return {
-    /** Moves the free round someone played before signing in into their account's game, unless that game has already begun. */
-    adopt: async (token: string, guest: string): Promise<void> => {
-      const day = dayKey(now());
-      const [to, from] = [keys(day, scramble('player', token)), scramble('player', guest)];
-      const begun = (saved: Saved) => saved.rounds.length > 0 || !!saved.pending;
-      if (begun(await load(to, day, scramble('player', token)))) return;
-      const played = await load(keys(day, from), day, from);
-      if (!begun(played)) return;
-      // One free round goes to one account.
-      const [first] = await store.run([['SET', `${prefix}:${day}:moved:${from}`, '1', 'NX', 'EX', KEEP]]);
-      if (first) await save(to, played);
-    },
-
     /** Where the player's game stands today. */
     state: async (token: string): Promise<Reply> => {
       const day = dayKey(now());
@@ -201,8 +189,11 @@ export function createGame({ store, prefix, salt, judge, now = Date.now, perMinu
       return reply(key, day, saved);
     },
 
-    /** Takes the one answer of a round and rates it. Sending it again gives the same result back. */
-    answer: async (token: string, round: number, text: string): Promise<Reply> => {
+    /**
+     * Takes the one answer of a round and rates it. Sending it again gives the same result back. A free try (`counts` false) is rated like
+     * any other answer but leaves the day's numbers alone: the same person may answer the same object again once they are signed in.
+     */
+    answer: async (token: string, round: number, text: string, counts = true): Promise<Reply> => {
       const day = dayKey(now());
       const player = scramble('player', token);
       const key = keys(day, player);
@@ -221,10 +212,11 @@ export function createGame({ store, prefix, salt, judge, now = Date.now, perMinu
         const object = objectsFor(day)[round];
         const rated = pending.answer ? await rate(key, object, pending.answer) : { level: 0 as Level, group: '', reason: 'No answer this round.' };
         // How common the idea is among real players can lower the rating, never raise it.
+        const one = counts ? 1 : 0;
         const [all, same] = await store.run([
-          ['HINCRBY', key.counts(object.id), '_all', 1], ...(rated.group ? [['HINCRBY', key.counts(object.id), rated.group, 1]] : []), ['EXPIRE', key.counts(object.id), KEEP],
+          ['HINCRBY', key.counts(object.id), '_all', one], ...(rated.group ? [['HINCRBY', key.counts(object.id), rated.group, one]] : []), ['EXPIRE', key.counts(object.id), KEEP],
         ]);
-        const level = Math.min(rated.level, rated.group ? rarityCap(Number(same), Number(all)) : 5) as Level;
+        const level = Math.min(rated.level, rated.group ? rarityCap(Number(same) + 1 - one, Number(all) + 1 - one) : 5) as Level;
         const reason = level < rated.level ? `${rated.reason} Many players had this idea today, so it scores as ${ratingOf(level)!.name}.` : rated.reason;
         saved.rounds.push({ object: object.id, answer: pending.answer, level, points: pointsFor(level), reason, group: rated.group });
         saved.pending = null;

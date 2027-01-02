@@ -315,11 +315,11 @@ export default function SecondLifeGame() {
           {screen === 'loading' && <p role="status" className="mt-6 text-lg">Lighting the fire…</p>}
           {screen === 'failed' && <button type="button" className="sl-button mt-6" onClick={() => void load()}>Try Again</button>}
           {screen === 'signin' && <>
-            <a className="sl-button mt-6" href={SECOND_LIFE_SIGN_IN_URL}>{played ? 'Sign In to Keep Playing' : 'Sign In to Play'}</a>
+            <a className="sl-button mt-6" href={SECOND_LIFE_SIGN_IN_URL}>Sign In to Play</a>
             <p className="mt-3 text-base font-bold">It is free with an Ignite account.</p>
           </>}
           {screen === 'intro' && <button type="button" className="sl-button mt-6" disabled={busy} onClick={() => void begin(played)}>{played ? `Continue With Round ${played + 1}/${ROUNDS}` : 'Play Today’s Game'}</button>}
-          {screen === 'intro' && game?.guest && <p className="mt-3 text-base font-bold">Play the first round now. Sign in for the other four.</p>}
+          {screen === 'intro' && game?.guest && <p className="mt-3 text-base font-bold">Try one round now. Sign in to play all five.</p>}
           {problem && screen !== 'throw' && screen !== 'reveal' && <p role="alert" className="mt-4 text-lg font-bold">{problem}</p>}
           {!played && screen !== 'signin' && <p className="mt-5 text-sm text-white/75">An AI scores your answers, so please leave out names and other personal details.</p>}
         </div>
@@ -380,7 +380,7 @@ export default function SecondLifeGame() {
         <div className="mb-[max(clamp(2.5rem,6.5vh,3.5rem),env(safe-area-inset-bottom))] flex w-full max-w-[40rem] flex-col items-center gap-4 px-4 text-center">
           {problem && <p role="alert" className="text-lg font-bold">{problem}</p>}
           {game && usedUp(game)
-            ? <a ref={onward} className="sl-button" href={SECOND_LIFE_SIGN_IN_URL}>Sign In to Keep Playing</a>
+            ? <a ref={onward} className="sl-button" href={SECOND_LIFE_SIGN_IN_URL}>Sign In to Play All Five</a>
             : <button ref={onward} type="button" className="sl-button" disabled={busy || screen !== 'reveal'} onClick={() => { if (round + 1 < ROUNDS) void begin(round + 1); else { sound.current?.press(); showResults(); } }}>{round + 1 < ROUNDS ? 'Next Round' : 'See My Results'}</button>}
         </div>
       </section>

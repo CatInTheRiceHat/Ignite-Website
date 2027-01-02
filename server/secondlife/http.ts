@@ -21,8 +21,6 @@ type Dependencies = {
 
 /** What every visitor at one network address may ask in a minute, whatever they ask. A classroom shares one address. */
 const REQUESTS_PER_MINUTE = 240;
-/** How long after a free round a sign-in in the same browser takes it along. Later it may be someone else at a shared computer. */
-const GUEST_MOVES_FOR = 60 * 60 * 1000;
 /** Only for a computer with no keys, where nothing is kept anyway. */
 const LOCAL_SALT = 'second-life-development-only-not-a-secret';
 const isLocalPage = (origin: string) => /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
@@ -39,7 +37,7 @@ let localStore: Store | null = null;
  * POST /api/second-life is the whole game: where a player's day stands, starting a round, rating an answer, and the day's results.
  * On the website it needs the same keys as Sol and fails closed without them. Answers are never written to a log.
  * A whole game needs the pass the Learning Hub gives to people who are signed in there. Without it only the first round is open, once
- * in a browser (./pass.ts).
+ * in a browser (./pass.ts), and it is only a try: signing in starts the day's game from the beginning.
  */
 export function createSecondLifeHandler(dependencies: Dependencies = {}) {
   return async (req: IncomingMessage & { body?: unknown }, res: ServerResponse) => {
@@ -102,14 +100,13 @@ export function createSecondLifeHandler(dependencies: Dependencies = {}) {
         const token = `guest:${visitor.token}`;
         const marked = ({ game: view }: Reply): Reply => ({ game: { ...view, guest: true } });
         if (asked.action === 'state') return send(200, marked(await game.state(token)));
-        if (asked.action === 'answer') return guestToday ? send(200, marked(await game.answer(token, asked.round, asked.answer))) : fail(401, 'sign_in');
+        if (asked.action === 'answer') return guestToday ? send(200, marked(await game.answer(token, asked.round, asked.answer, false))) : fail(401, 'sign_in');
         if (asked.action !== 'start') return fail(401, 'sign_in');
         const begun = marked(await game.start(token, asked.round, ip));
         // Only playing leaves a cookie, looking at the page does not.
         if (!guestToday) res.setHeader('Set-Cookie', guestCookie(visitor, onVercel));
         return send(200, begun);
       }
-      if (guestToday && asked.action !== 'answer' && now() - guestToday.began < GUEST_MOVES_FOR) await game.adopt(player, `guest:${guestToday.token}`);
       if (asked.action === 'state') return send(200, await game.state(player));
       if (asked.action === 'start') return send(200, await game.start(player, asked.round, ip));
       if (asked.action === 'answer') return send(200, await game.answer(player, asked.round, asked.answer));
