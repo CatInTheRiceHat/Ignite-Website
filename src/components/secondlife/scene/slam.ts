@@ -5,8 +5,8 @@ import { seeded } from '../../home/camp/kit';
 // front. It pops up the moment the log is in and is gone before the fire starts to climb, so it never covers a score. It is always
 // red and yellow, because the other colors of the game say what an answer earned.
 
-/** What each throw sounds like, in the order of THROWS. A day's game has every throw once, so it has every word once. */
-export const WORDS = ['BAM!', 'SLAM!', 'KABLAM!', 'BOOM!', 'POW!'] as const;
+/** The word of each throw that hits hard, by its place in THROWS: the Slam Dunk and the Baseball Pitch. The others land without a burst. */
+export const WORDS: Readonly<Record<number, string>> = { 1: 'SLAM!', 2: 'KABLAM!' };
 
 const INK = '#1d1038';
 /** How long the whole thing is on screen, in seconds, and the parts of it that are the pop at the start and the snap shut at the end. */
@@ -138,23 +138,24 @@ const drawWord = (pen: CanvasRenderingContext2D, text: string) => {
 export function createSlam(scene: Object3D) {
   const lines = picture(768, 768, drawLines);
   const burst = picture(768, 768, drawBurst);
-  let said: string = WORDS[1];
+  let said = '';
   const word = picture(768, 384, (pen) => drawWord(pen, said));
   // The word is never hidden by Sol or the fire. The burst is behind both.
   word.look.depthTest = false;
   word.sprite.renderOrder = 30;
   const parts = [lines, burst, word];
   for (const { sprite } of parts) scene.add(sprite);
-  void document.fonts?.load('100px "Rammetto One"', WORDS.join('')).then(word.redraw).catch(() => { /* It keeps the plain letters. */ });
+  void document.fonts?.load('100px "Rammetto One"', Object.values(WORDS).join('')).then(word.redraw).catch(() => { /* It keeps the plain letters. */ });
 
   let t = LASTS;
   let wide = 1;
   const show = (on: boolean) => { for (const { sprite } of parts) sprite.visible = on; };
   return {
     /** Writes the word of a throw, by its place in THROWS, while the throw begins. */
-    say: (kind: number) => { said = WORDS[kind] ?? WORDS[0]; word.redraw(); },
-    /** The hit. `size` is how wide the burst is. */
+    say: (kind: number) => { said = WORDS[kind] ?? ''; word.redraw(); },
+    /** The hit, for a throw that has a word. `size` is how wide the burst is. */
     hit: (size: number) => {
+      if (!said) return;
       t = 0;
       wide = size;
       show(true);
