@@ -8,8 +8,9 @@ const { createHandler } = await import('../server/sol/http.js');
 const { createMentorHandler } = await import('../server/sol/mentor-http.js');
 const { createUnsubscribeHandler } = await import('../server/unsubscribe/http.js');
 const { createSuggestHandler } = await import('../server/suggest/http.js');
+const { createSecondLifeHandler } = await import('../server/secondlife/http.js');
 
-const handlers = { '/api/chat': createHandler('chat'), '/api/guides': createHandler('guides'), '/api/status': createHandler('status'), '/api/mentor': createMentorHandler(), '/api/unsubscribe': createUnsubscribeHandler(), '/api/suggest': createSuggestHandler() };
+const handlers = { '/api/chat': createHandler('chat'), '/api/guides': createHandler('guides'), '/api/status': createHandler('status'), '/api/mentor': createMentorHandler(), '/api/unsubscribe': createUnsubscribeHandler(), '/api/suggest': createSuggestHandler(), '/api/second-life': createSecondLifeHandler() };
 const api = createHttpServer((req, res) => {
   const handler = handlers[new URL(req.url || '/', 'http://localhost').pathname as keyof typeof handlers];
   if (!handler) { res.statusCode = 404; res.end(); return; }
@@ -22,7 +23,7 @@ const apiPort = (api.address() as { port: number }).port;
 
 const vite = await createViteServer({ server: {
   host: '127.0.0.1', port: Number(process.env.SOL_DEV_PORT || 5173), strictPort: true,
-  proxy: { '^/api/(chat|guides|status|mentor|unsubscribe|suggest)(?:\\?|$)': `http://127.0.0.1:${apiPort}` },
+  proxy: { '^/api/(chat|guides|status|mentor|unsubscribe|suggest|second-life)(?:\\?|$)': `http://127.0.0.1:${apiPort}` },
 } });
 await vite.listen();
 vite.printUrls();
